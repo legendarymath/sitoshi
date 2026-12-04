@@ -45,9 +45,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -484,13 +485,70 @@ footer {
   gap: 12px;
 }
 
+.mobile-scroll-hint {
+  display: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
 @media (max-width: 980px) {
   .hero-grid, .manifesto-grid, .two-col { grid-template-columns: 1fr; gap: 26px; }
   .agents-grid { grid-template-columns: repeat(2, 1fr); }
   .debate-entry { grid-template-columns: 1fr; gap: 10px; }
+  .table-scroll { -webkit-overflow-scrolling: touch; }
+  .mobile-scroll-hint { display: block; }
 }
-@media (max-width: 560px) {
-  .agents-grid { grid-template-columns: 1fr; }
-  .wordmark { font-size: 32px; }
+@media (max-width: 680px) {
+  .topbar { font-size: 10.5px; }
+  .topbar-inner { gap: 6px; }
+  header.masthead { padding: 14px 0 12px; }
+  .masthead-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .brand-lockup { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .wordmark { font-size: 30px; }
+  nav.primary-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    padding-bottom: 4px;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+  }
+  nav.primary-nav::-webkit-scrollbar { display: none; }
+  nav.primary-nav a, .theme-btn { white-space: nowrap; flex-shrink: 0; min-height: 36px; display: inline-flex; align-items: center; }
   .wrap { padding: 0 16px; }
+  .hero { padding: 28px 0 26px; }
+  .hero h2 { font-size: 30px; line-height: 1.16; }
+  .hero-lead { font-size: 15px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; width: 100%; min-height: 44px; }
+  section.band { padding: 30px 0; }
+  .section-head h3 { font-size: 24px; }
+  .manifesto-quote { font-size: 20px; padding-left: 14px; }
+  .agents-grid { grid-template-columns: 1fr; gap: 10px; }
+  .agent-card { padding: 14px; min-height: 44px; }
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; max-width: 100%; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn { white-space: nowrap; flex-shrink: 0; min-height: 36px; }
+  .debate-headline { font-size: 19px; }
+  details.raw-log pre { font-size: 11px; padding: 12px; }
+  table.data-table { font-size: 12.5px; }
+  table.data-table th, table.data-table td { padding: 9px 10px; }
+  table.data-table th:first-child,
+  table.data-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+    z-index: 2;
+    min-width: 155px;
+    max-width: 190px;
+    box-shadow: 1px 0 0 var(--rule);
+  }
+  table.data-table th:first-child { background: var(--surface); z-index: 3; }
+  table.data-table tbody tr:hover td:first-child { background: var(--surface); }
+  .repo-item { padding: 12px; }
+  .repo-path { font-size: 12px; }
 }
