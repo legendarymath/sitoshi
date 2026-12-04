@@ -1,0 +1,71 @@
+{
+  "project": "Sitoshi — Post-Quantum Bitcoin Specification Council",
+  "domain": "sitoshi.org",
+  "repo_url": "https://github.com/legendarymath/sitoshi",
+  "spec_id": "SIT-BIP-0001",
+  "current_version": "v0.1-baseline",
+  "consensus_signed": 2,
+  "consensus_required": 5,
+  "pod_status": "AWAITING_DEDICATED_POD",
+  "total_turns": 5,
+  "benchmarks_run": 8,
+  "proposals_cataloged": 8,
+  "updated_at_utc": "2026-12-04T23:32:00Z",
+  "agents": [
+    {
+      "id": "surveyor",
+      "num": "01",
+      "name": "Surveyor",
+      "role": "Cryptography & Literature Auditor",
+      "accent": "#2563EB",
+      "state": "READY",
+      "turns": 1,
+      "signed_off": true,
+      "last_action": "Cataloged 8 candidate PQ-Bitcoin proposals & NIST FIPS 204/205/206 specs"
+    },
+    {
+      "id": "architect",
+      "num": "02",
+      "name": "Architect",
+      "role": "Protocol & Soft-Fork Designer",
+      "accent": "#D95D16",
+      "state": "READY",
+      "turns": 1,
+      "signed_off": true,
+      "last_action": "Drafted witness-v2 P2QRH container eliminating Taproot key-path exposure"
+    },
+    {
+      "id": "benchmarker",
+      "num": "03",
+      "name": "Benchmarker",
+      "role": "Implementation & Systems Engineer",
+      "accent": "#0F766E",
+      "state": "CALIBRATING",
+      "turns": 1,
+      "signed_off": false,
+      "last_action": "Published BIP-141 4,000,000 WU baseline simulator across 8 schemes"
+    },
+    {
+      "id": "red-team",
+      "num": "04",
+      "name": "Red-Team",
+      "role": "Adversarial Cryptanalyst (Veto)",
+      "accent": "#B91C1C",
+      "state": "AUDITING",
+      "turns": 1,
+      "signed_off": false,
+      "last_action": "Opened 3 blocking attacks: FN-DSA signer FP risk, SLH-DSA weight, P2PK legacy gap"
+    },
+    {
+      "id": "release-editor",
+      "num": "05",
+      "name": "Release Editor",
+      "role": "Formal Proofs & Public PDF Scribe",
+      "accent": "#4338CA",
+      "state": "READY",
+      "turns": 1,
+      "signed_off": false,
+      "last_action": "Prepared Typst archival template & Z3 commit-reveal formal harness"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "bip-360-p2qrh",
+    "name": "BIP-360 (P2QRH / Pay-to-Quantum-Resistant-Hash)",
+    "category": "Output & Script Architecture",
+    "assumption": "Removes key-path spend; script-tree commitments over PQC/hash primitives",
+    "standard_status": "Draft BIP (Active Bitcoin Dev Discussion)",
+    "pubkey_bytes": 32,
+    "sig_bytes": 0,
+    "verify_ms_est": 0.0,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Leading candidate for the witness-v2/v3 output container by eliminating vulnerable Taproot key-path spends; concrete signature algorithm(s) still being benchmarked.",
+    "pros": [
+      "Clean soft-fork path via SegWit witness version upgrade",
+      "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
+      "Algorithm-agile script tree allows pairing conservative hash-based fallback with compact lattice signatures"
+    ],
+    "risks": [
+      "Still requires choosing concrete signature primitives and witness-discount economics",
+      "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "slh-dsa-128s",
+    "name": "SLH-DSA-SHA2-128s (SPHINCS+ Small)",
+    "category": "Stateless Hash-Based Signature",
+    "assumption": "Hash-function preimage / second-preimage resistance only (SHA-256)",
+    "standard_status": "NIST FIPS 205 (Final Standard)",
+    "pubkey_bytes": 32,
+    "sig_bytes": 7856,
+    "verify_ms_est": 1.15,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Most conservative cryptographic assumption (pure SHA-256, identical to Bitcoin PoW), but 7,856-byte signatures shrink single-input throughput by ~12x without aggregation or witness adjustment.",
+    "pros": [
+      "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
+      "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
+      "Tiny 32-byte public keys fit naturally in Bitcoin output scripts"
+    ],
+    "risks": [
+      "7,856-byte signatures severely constrain block throughput",
+      "Slow signing (~200–400 ms on embedded hardware wallets)"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "fn-dsa-512",
+    "name": "FN-DSA-512 (Falcon-512)",
+    "category": "Lattice-Based Signature (NTRU)",
+    "assumption": "NTRU / Short Integer Solution (SIS) over cyclotomic rings",
+    "standard_status": "NIST FIPS 206 (Draft Standard)",
+    "pubkey_bytes": 897,
+    "sig_bytes": 666,
+    "verify_ms_est": 0.08,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Smallest NIST PQC signature (666 bytes) and ultra-fast verification (~0.08 ms), but complex floating-point Gaussian sampling raises hardware-wallet implementation and side-channel concerns.",
+    "pros": [
+      "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
+      "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
+      "Strong candidate for high-frequency retail spending"
+    ],
+    "risks": [
+      "Requires constant-time IEEE-754 double-precision floating point during signing",
+      "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "ml-dsa-44",
+    "name": "ML-DSA-44 (Dilithium2)",
+    "category": "Lattice-Based Signature (Module-LWE / SIS)",
+    "assumption": "Module-LWE and Module-SIS over structured lattices",
+    "standard_status": "NIST FIPS 204 (Final Standard)",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.14,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Clean integer-only arithmetic ideal for hardware wallets and fast verification, with moderate 2,420-byte signatures and 1,312-byte public keys.",
+    "pros": [
+      "Pure integer arithmetic (no floating-point traps like FN-DSA)",
+      "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
+      "Fast signing and verification (~0.14 ms)"
+    ],
+    "risks": [
+      "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
+      "Newer algebraic assumption than pure SHA-256 hash-based schemes"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "stark-sig-aggregation",
+    "name": "Cross-Input STARK Signature Aggregation",
+    "category": "Post-Quantum Zero-Knowledge Aggregation",
+    "assumption": "Collision-resistant hash functions (FRI / Reed-Solomon IOP)",
+    "standard_status": "Research / Active Prototyping (OP_CAT / Consensus Prover)",
+    "pubkey_bytes": 32,
+    "sig_bytes": 45000,
+    "verify_ms_est": 8.5,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Amortizes hundreds or thousands of hash-based/lattice signatures per block into a single ~40–60 KB STARK proof, potentially restoring pre-quantum TPS while preserving hash-only security.",
+    "pros": [
+      "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
+      "Post-quantum secure with transparent (no trusted setup) hash assumptions",
+      "Eliminates the hash-based witness-size bottleneck at block level"
+    ],
+    "risks": [
+      "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
+      "Consensus-critical STARK verifier adds substantial attack surface if rushed"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "xmss-stateful-hash",
+    "name": "XMSS / LMS Stateful Hash-Based Signatures",
+    "category": "Stateful Hash-Based Signature",
+    "assumption": "Hash-function security only (SHA-256)",
+    "standard_status": "RFC 8391 / NIST SP 800-208",
+    "pubkey_bytes": 64,
+    "sig_bytes": 2500,
+    "verify_ms_est": 0.45,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Compact hash-only signatures (~2.5 KB) ideal for cold-storage vaults or single-spend UTXOs, but catastrophic key loss if state index is ever reused across wallet backups.",
+    "pros": [
+      "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
+      "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
+    ],
+    "risks": [
+      "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
+      "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "commit-reveal-migration",
+    "name": "Two-Phase Commit-Reveal Quantum Migration",
+    "category": "Legacy Coin Migration Protocol",
+    "assumption": "SHA-256 preimage hardness + bounded quantum key-recovery latency",
+    "standard_status": "Research Proposal (Multiple Mailing List Variants)",
+    "pubkey_bytes": 32,
+    "sig_bytes": 64,
+    "verify_ms_est": 0.05,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Lets unexposed P2PKH/P2WPKH holders migrate safely even after CRQCs emerge by committing to a destination hash k blocks before revealing their classical public key.",
+    "pros": [
+      "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
+      "Requires zero pre-quantum action from dormant hashed-pubkey holders"
+    ],
+    "risks": [
+      "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
+      "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
+    ],
+    "decided_in_turn": null
+  },
+  {
+    "id": "hybrid-ecdsa-pqc",
+    "name": "Dual-Signature Hybrid Anchor (Schnorr + PQC)",
+    "category": "Defense-in-Depth Transition",
+    "assumption": "Secure as long as EITHER discrete log OR the chosen PQC scheme holds",
+    "standard_status": "Engineering Pattern (Recommended Transition Safeguard)",
+    "pubkey_bytes": 929,
+    "sig_bytes": 730,
+    "verify_ms_est": 0.13,
+    "soft_fork": true,
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Requires both a classical Schnorr signature and a PQC signature during the transition era so a sudden classical cryptanalysis break in a new lattice scheme can never steal funds.",
+    "pros": [
+      "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
+      "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
+    ],
+    "risks": [
+      "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
+    ],
+    "decided_in_turn": null
+  }
+]
