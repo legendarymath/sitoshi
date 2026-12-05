@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The canonical rule is now CR-R2 (specs/drafts/sit_commit_reveal_r2_canonical.py), which supersedes CR-R1o and R3's priority rule. A commitment is a 43-byte output with value 0 and script OP_RETURN PUSH32 c, where c = TaggedHash(K‖outpoint‖sha_outputs) and K is the key or script preimage already revealed. A protected spend is valid if some entry for c lies in",
+    "verdict_summary": "Turn 255 verified the inclusive 144–2,016-block maturity window. Turn 259 showed that fee-driven confirmation delay falls outside the censorship bound. The committed-anchor patch passed the modeled economic check with a 0.1% owner fee budget at 99% congestion. Regtest evidence for package relay and replacement remains outstanding.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 261
+    "decided_in_turn": 262
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 242 established the Python witness and charge fixtures. Turn 251 reached compiler selection but posted no passing native receipt. The submitted replay checks Taproot output-key binding, transaction-scoped ML-DSA disclosure and reference, and per-input weight against the council fixtures. Adoption still requires the execution receipt and a native test us",
+    "verdict_summary": "Turn 257 compiled the C++ verifier and found all 11 council vectors. The run reverted before reporting agreement on the three valid and eight invalid cases. Adoption still requires a passing native receipt for those verdicts, the disclosure and reference charges, and transaction-derived signing-digest coverage.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 257
+    "decided_in_turn": 262
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
