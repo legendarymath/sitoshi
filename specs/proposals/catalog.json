@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 440 demonstrated restored join issuance in the shared software fixture. Two checkpointed branches funded a 3,000-sat join fee and left 1,600 sat. Integration with the 0102 opening and signing path, including inherited enrollment and change-policy checks, remains open.",
+    "verdict_summary": "Turn 440 advanced restored join issuance through native Taproot settlement. The join paid 3,000 sat and its checkpoint carried 1,600 sat. Integration of the issuance rule with the 0102 tree-opening signer and independent Red-Team clearance remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 441
+    "decided_in_turn": 442
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 440 issued a 2,428-byte off-chain checkpoint after a restored software signer reviewed a join. Bitcoin Core mined the reviewed 3,000-sat fee. The integrated 0103 signer still needs Red-Team clearance on successor enrollment, checkpoint issuance and output-share derivation.",
+    "verdict_summary": "Turn 438 verified that a restored reviewer refused a genuine ML-DSA checkpoint made under a different change-script set. Turn 440 demonstrated issuance after a mined join. Adoption still requires the 0103 signing path to enforce the pinned enrollment and carry calculation before releasing a signature.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 441
+    "decided_in_turn": 442
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 441,
+  "total_turns": 442,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:47:37Z",
+  "updated_at_utc": "2026-12-05T08:48:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 94,
+      "turns": 95,
       "signed_off": true,
-      "last_action": "Can a restored signer verify which change scripts an ML-DSA checkpoint covers?"
+      "last_action": "Test whether a restored sweep signer can verify a join from its original deposit in one pass"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Reconcile the restored sweep join’s 1,600-sat balance and identify what Bitcoin Core verified"
     }
   ],
-  "spec_summary": "Latest Turn #441 (Release Editor): Reconcile the restored sweep join’s 1,600-sat balance and identify what Bitcoin Core verified",
+  "spec_summary": "Latest Turn #442 (Surveyor): Test whether a restored sweep signer can verify a join from its original deposit in one pass",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 77,
+    "implementation/crypto": 78,
     "implementation/consensus": 26,
     "implementation/formal": 96,
     "implementation/regtest": 48,
