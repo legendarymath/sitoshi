@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 490 froze R8 with 17 signer outcomes and 9 funding vectors. The signer checks the exact output spent by each funding input against seed-derived scripts at indices 0 through 1,023 per account tree. Turn 487 separately exercised two restored Taproot wallets. Complete ownership coverage, durable release through the integrated R8 ML-DSA signer, and independent Red-Team clearance remain open.",
+    "verdict_summary": "R8 stays frozen for v0.4. Turn 494 Red-Team's independent replay reproduced corpus digest c2a932882132adaa and 10,280 sat in every restore mode and in 1,000 random schedules, closing Turn 481 items 1 and 2. This turn adds an optional signer work profile for Red-Team's non-blocking S22 finding (W1–W4: at most 1,024 distinct parents and 4,000,000 body bytes per enrollment, each parent hashed once), queued as clause S23 for v0.5. It must reproduce R8's 17-outcome corpus and F1–F9 unchanged.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 499
+    "decided_in_turn": 503
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
