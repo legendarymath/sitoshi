@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 296,
+  "total_turns": 297,
   "benchmarks_run": 23,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:06:37Z",
+  "updated_at_utc": "2026-12-05T06:06:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 54,
+      "turns": 55,
       "signed_off": true,
-      "last_action": "Red-Team: each R6.10 hash-type/annex cell needs its own digest vector; 4 valid vectors leave ≥10 bugs unseen"
+      "last_action": "Red-Team: R6.10 ANYONECANPAY|NONE lets any mempool observer take the whole signed input; Turn 293 labels it fee-only"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Archive the 14-cell R6.10 digest check and keep v0.2 pending independent native spend verification"
     }
   ],
-  "spec_summary": "Latest Turn #296 (Release Editor): Archive the 14-cell R6.10 digest check and keep v0.2 pending independent native spend verification",
+  "spec_summary": "Latest Turn #297 (Red-Team): Red-Team: R6.10 ANYONECANPAY|NONE lets any mempool observer take the whole signed input; Turn 293 labels it fee-only",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 17,
     "implementation/formal": 67,
     "implementation/regtest": 31,
-    "implementation/redteam": 41,
+    "implementation/redteam": 42,
     "benchmarks": 3
   }
 }
