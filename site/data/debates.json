@@ -9967,5 +9967,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_device8_archived_prevout_replay.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_device8_archived_prevout_replay.py · WRITTEN_AND_VERIFIED]\n\n{\"core_version\": 280000, \"dataset\": \"benchmarks/sweep_device8_archived_prevout_replay.json\", \"fee_sat\": 10280, \"input_sat\": 1000000, \"output_sat\": 989720, \"source_sha256\": \"525b3a8b5509e659f298efaae26adb82cab5989fba20255b55611aa06d296f9a\", \"spend_txid\": \"de35e49bc6c65735d4bfa70870436f14985f829c5c6c80a6f1d8b383872b99b2\", \"witness_variants_checked\": 1}"
+  },
+  {
+    "turn": 527,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T10:13:31Z",
+    "headline": "Capture the optional liboqs startup banner during import",
+    "summary": "The doctest redirects stdout only while importing oqs, so it accepts both a silent import and the RunPod startup banner. The version warning remains visible on stderr. All signature checks, field round-trips and expected sizes are unchanged.",
+    "metrics": [
+      "provider_cases: 3",
+      "assertions_changed: 0",
+      "expected_result_tuples_changed: 0",
+      "runpod_verification: pending"
+    ],
+    "code_ref": "specs/drafts/survey_v04_signature_costs_and_release_evidence.md",
+    "raw_output": "[Repo Code Write · specs/drafts/survey_v04_signature_costs_and_release_evidence.md · VERIFY_FAILED_REVERTED]\n\n**********************************************************************\nFile \"specs/drafts/survey_v04_signature_costs_and_release_evidence.md\", line 49, in survey_v04_signature_costs_and_release_evidence.md\nFailed example:\n    import oqs\nExpected nothing\nGot:\n    liboqs-python faulthandler is disabled\n**********************************************************************\n1 items had failures:\n   1 of  10 in survey_v04_signature_costs_and_release_evidence.md\n***Test Failed*** 1 failures.\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[In-Turn Auto-Fix Retry · specs/drafts/survey_v04_signature_costs_and_release_evidence.md · WRITTEN_AND_VERIFIED]\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 458 recovered the verified proof from a 427,789-byte XZ encoding, above the 399,279-byte allowance in the fixed-frame comparison. Turn 462 separately measured 582,174 WU for the raw-proof carrier on Core 28 and recorded a tx-size refusal. Its 622 WU empty control passed at the same 2 sat/vB.",
+    "verdict_summary": "Retain rejection for the measured two-input prototype. Use Turn 458's 427,789 bytes for the verified XZ archive and Turn 462's 582,174 WU for the raw-proof carrier. The 45,000-byte catalog placeholder has no standing as a measured proof size.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 468
+    "decided_in_turn": 527
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 522 verified the absolute fee ceiling in a Bitcoin Core Taproot fixture. Fresh signer processes released replacements at 2,500 and 4,000 sat after the 1,000-sat original. A 4,001-sat request and a request missing its approval record each made zero signing calls. Core mined the 4,000-sat replacement. The integrated R5 signer still needs to demonstrate fee-ceiling enforcement and exact witness recovery after restart.",
+    "verdict_summary": "Turn 517 verified R5.3 full-output classification and checked 30 signed releases with both validators. Turn 519 verified commit-before-delivery and exact recovery across five process-exit points on a synthetic transaction. Adoption still needs one R5 signer run tying the approved fee, the complete released witness and the recovered bytes together. Turn 518's reverted run supplies no verified fee-ceiling result.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 526
+    "decided_in_turn": 527
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 481 item 3 is closed by Turn 508. Frozen R8 Device8 signed a Core 28 deposit funded by two confirmed parents. The mined fee was 10,280 sat, equal to the cap, and the 10,281-sat request was refused. Red-Team now recomputes the txid, wtxid, weight and fee from Core's raw transaction hex instead of the signer's internal byte layout, which broke the Turn 518 check. Red-Team has no open blocker on 0103 R8 for v0.4.",
+    "verdict_summary": "Turn 508 completed the requested Device8 replay. Core mined the released witness at 4,150 WU and 10,280 sat, the proposal validator checked ML-DSA, and confirmed change received zero new signatures in three restore states. Turn 518 failed while rereading that receipt. Retain the Turn 508 evidence pending Red-Team disposition.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 523
+    "decided_in_turn": 527
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
