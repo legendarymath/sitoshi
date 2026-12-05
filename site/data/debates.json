@@ -3963,5 +3963,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r19_count_all_paid_bid.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r19_count_all_paid_bid.py · WRITTEN_AND_VERIFIED]\n\n.02274048\n    },\n    \"3\": {\n     \"e_fee\": 0.07335147660668051,\n     \"median_z_h0\": 16,\n     \"sponsor_btc_per_period\": 0.03411072\n    },\n    \"5\": {\n     \"e_fee\": 0.036580368341565306,\n     \"median_z_h0\": 12,\n     \"sponsor_btc_per_period\": 0.0568512\n    },\n    \"8\": {\n     \"e_fee\": 0.0176385863932651,\n     \"median_z_h0\": 10,\n     \"sponsor_btc_per_period\": 0.09096192\n    }\n   }\n  }\n },\n \"r16_table\": {\n  \"cp0\": 0.00342060227696378,\n  \"cp_kmax\": 0.3320128943089886,\n  \"kmax\": 604,\n  \"matches_turn205_replica\": true,\n  \"max_cell_loss\": 0.0009998954085039399,\n  \"z0\": 8,\n  \"z80\": 12,\n  \"z_kmax\": 144\n },\n \"rule\": \"SIT-BIP-0401 R19 count-all omissions + M x guidance bid\",\n \"scope\": \"Independent Bernoulli omissions over 2,016 blocks; whitepaper catch-up loss at h + 5% floor; 2,628 attempts/yr; beyond-table counts scored as full validation; lognormal block-minimum model is illustrative, not measured. Advisory only.\",\n \"source_sha256\": \"dd618949e0a56fbc67bdc31f63185af53e3b947defd2935dffccd3ab646fd267\",\n \"turn203_comparison_h10_e0005\": {\n  \"r17_hide_loss_replica\": 0.6573442620496311,\n  \"r19_loss\": 4.6305692333796085e-05,\n  \"r19_median_z\": 19\n }\n}\nPASS SIT-BIP-0401 R19: kmax=604 Z0/Z80=8/12; strategies=78125 count_all<attacker=0 r17_escapes=29821; loss nonincreasing in e over 161x5; sup e=0 2.603e-04 at h=0.0025 (bound 2.000e-03); h=10% e=0.5% R19 4.631e-05 (median Z 19) vs R17.3-hide 6.573e-01\n"
+  },
+  {
+    "turn": 210,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:40:49Z",
+    "headline": "Can a restoring wallet share one Bitcoin witness proof across two migration openings?",
+    "summary": "Turn 201 measured 4,327 bytes to authenticate one on-time opening. This regtest puts two independently signed ML-DSA-44 openings for the same deposit in one block and compares two individual receipts with one joint receipt. The verifier checks both signatures and their inclusion under Bitcoin’s witness commitment. The new byte counts are pending RunPod execution.",
+    "metrics": [
+      "Turn 201 baseline · 4,327-byte on-time receipt",
+      "Paired comparison · same block, same two opening transaction",
+      "Reports separate savings from shared block data and witness ",
+      "Negative controls · changed witness, missing approval, chang"
+    ],
+    "code_ref": "implementation/regtest/migration_joint_witness_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/migration_joint_witness_receipt.py · WRITTEN_AND_VERIFIED]\n\nount\": 81, \"opening_count_and_records\": 11055, \"witness_siblings\": 0}, \"liboqs\": \"0.18.0-dev\", \"negative_controls\": {\"changed_reviewed_payment\": \"payment approval\", \"extra_proof_byte\": \"trailing receipt bytes\", \"one_of_two_approvals_omitted\": \"opening count\", \"same_txid_changed_witness\": \"witness inclusion\"}, \"opening_txids\": [\"843c40d66d7812c61ae9075e972b0f7347cfb0aa9ea2ddbd7cfe184e3bc75f96\", \"09d3c73399dc585b7beece1f400ce8776eab31cf8c5b9f7a9db7b0b64c2ddf9a\"], \"opening_wtxids\": [\"20d3cc8c676184b9493a3654ac838794809e51c1d4bd531df2d3277881803327\", \"5b2f09f98a51f7bd189dc68376cb9db110a168af7cf08ec5af87ec9f7f71776d\"], \"reviewed_digest\": \"16b367e18c8f7bed161a22e97bc242cf340a1c536873023fc0575d72a09d7112\", \"saved_bytes\": 379, \"saved_bytes_by_section\": {\"coinbase_and_txid_path\": 233, \"header_and_block_count\": 81, \"opening_count_and_records\": 1, \"witness_siblings\": 64}, \"schema\": 1, \"scope\": \"Two known candidate keys, one reviewed payment, one active regtest block containing only coinbase and both openings. The verifier receives a trusted header and transaction count. Receipt sizes use this fixture framing. Inclusion does not establish enrollment priority or completeness of opening history.\", \"source_sha256\": \"a8aee00177a1d9eb18725587d786db950e61a21d1415308fc67d0322b59cfcad\", \"standard_relay_accepted\": 2, \"tree_subsets_checked\": 502}\nPASS benchmarks/migration_joint_witness_receipt.json\n"
   }
 ]

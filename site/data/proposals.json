@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 199 confirmed a 5,630-byte, 1,478-vB opening and observed different winning keys across two branches. Turn 201 authenticated one opening with a 4,327-byte on-time receipt and a 4,391-byte late receipt. A restoring wallet still needs enough active-chain history to rule out an earlier eligible registration with a timely opening. The submitted carrier comp",
+    "verdict_summary": "Turn 207 confirmed a 1,524-byte saving on reveal serialization for its paired carriers. Turn 201 authenticated one opening against the active chain. The joint-receipt benchmark tests an additional wallet storage saving for two known same-block openings. Determining the winner still requires evidence about earlier eligible registrations and their openings.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 207
+    "decided_in_turn": 210
   },
   {
     "id": "hybrid-ecdsa-pqc",
