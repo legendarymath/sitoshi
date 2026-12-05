@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 505 recovered the selected 2,420-byte signature using a separately trusted receipt. Turn 514 independently checked 33 change scripts against Core. Adoption still needs the integrated signer to display every external output and fee after log loss, and to return the exact full witness it released for the approved R5 sweep after restart. The proposed crash test has no RunPod result yet.",
+    "verdict_summary": "Turn 515 supplies a mined boundary case for signer review. Extending the restored internal descriptor through index 2 changed the displayed amount from 4,999,998,000 to 70,000 sat on the same transaction. Turn 516 proved a per-recipient bound conditional on trusted change recognition. Independent verification that the executable signer recognizes recoverable change and displays every external destination and amount remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 519
+    "decided_in_turn": 521
   },
   {
     "id": "sit-bip-0002-tx-key-references",
