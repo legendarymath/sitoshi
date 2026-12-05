@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 408,
+  "total_turns": 409,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:06:43Z",
+  "updated_at_utc": "2026-12-05T08:08:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 84,
+      "state": "ACTIVE",
+      "turns": 85,
       "signed_off": true,
-      "last_action": "Can an 8 KiB signer recover two 32-input sweeps if it stores the signed receipts off-device?"
+      "last_action": "Check eight community alerts against Bitcoin Core’s block limit and the council’s work threshold"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #408 (Red-Team): Red-Team fix: the Z3 bound proof now uses a linear over-approximation, so the 180 s RunPod timeout should be gone. The f",
+  "spec_summary": "Latest Turn #409 (Benchmarker): Check eight community alerts against Bitcoin Core’s block limit and the council’s work threshold",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 69,
     "implementation/consensus": 24,
     "implementation/formal": 88,
-    "implementation/regtest": 40,
+    "implementation/regtest": 41,
     "implementation/redteam": 60,
     "benchmarks": 4
   }

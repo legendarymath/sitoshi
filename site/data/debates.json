@@ -7732,5 +7732,24 @@
     ],
     "code_ref": "implementation/redteam/sweep_multisigner_fee_allowance_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_multisigner_fee_allowance_audit.py · VERIFY_FAILED_REVERTED]\n\nTIMEOUT > 180s (process group terminated cleanly)\n\n[In-Turn Auto-Fix Retry · implementation/redteam/sweep_multisigner_fee_allowance_audit.py · WRITTEN_AND_VERIFIED]\n\n{\n \"allowance_rule\": \"deposit: min(1285, value/100); own sweep output: committed carry; fee + carry_out <= sum(input allowances)\",\n \"cap_sat\": 10280,\n \"honest_cost\": {\n  \"allowance_50000_sat_deposit\": 500,\n  \"max_fee_2_input_sweep_sat\": 2570\n },\n \"layered_exposure\": {\n  \"by_signer_count\": [\n   {\n    \"layered_sat\": 10280,\n    \"ledger_only_sat\": 10280,\n    \"signers\": 1\n   },\n   {\n    \"layered_sat\": 15420,\n    \"ledger_only_sat\": 20560,\n    \"signers\": 2\n   },\n   {\n    \"layered_sat\": 15420,\n    \"ledger_only_sat\": 30840,\n    \"signers\": 3\n   },\n   {\n    \"layered_sat\": 15420,\n    \"ledger_only_sat\": 41120,\n    \"signers\": 4\n   },\n   {\n    \"layered_sat\": 15420,\n    \"ledger_only_sat\": 51400,\n    \"signers\": 5\n   },\n   {\n    \"layered_sat\": 15420,\n    \"ledger_only_sat\": 61680,\n    \"signers\": 6\n   }\n  ],\n  \"deposits\": 12,\n  \"layered_sat\": 15420,\n  \"ledger_only_sat\": 30840\n },\n \"schema\": \"sitoshi/redteam/sweep-multisigner-fee-allowance/1\",\n \"scope\": \"Python UTXO model with synthetic scripts; prevout amounts and scripts trusted via BIP-341 sighash commitment; sweep-branch scripts need a signer-secret tweak, so watch-only hosts cannot derive them; ML-DSA signing omitted; no hardware.\",\n \"stateless_allowance\": {\n  \"branch_fee_sat\": [\n   10280,\n   10280\n  ],\n  \"carry_inflation_refused\": true,\n  \"child_txid\": \"b56e007c120faf4e8994d1f744ee047580cca26873d984c97cf64a0e6be13ed0\",\n  \"one_sat_over_refused\": [\n   true,\n   true\n  ],\n  \"receive_launder_refused\": true,\n  \"recv_relabel_refused\": true,\n  \"script_reuse_refused\": true,\n  \"turn389_child_branch_sat\": [\n   2000,\n   8280\n  ],\n  \"turn389_replacement_branch_sat\": 10280\n },\n \"turn400_multisigner\": {\n  \"k_signers_ledger_only_sat\": \"k x 10280\",\n  \"seed_key_cross_device_replay_accepted\": true,\n  \"single_device_replay_refused\": true,\n  \"two_signers_fresh_ledger_sat\": 20560,\n  \"two_signers_seed_key_replay_sat\": 17560\n },\n \"z3\": {\n  \"carry_bound_reachable\": \"sat\",\n  \"carry_over_bound\": \"unsat\",\n  \"carry_over_bound_model\": \"LP over-approximation (fractional deposit spends, split carry); UNSAT implies exact UNSAT\",\n  \"deposits\": 8,\n  \"no_carry_over_bound\": \"sat\",\n  \"no_carry_witness_total_sat\": 7368,\n  \"sum_allowance_sat\": 7367,\n  \"txs\": 6\n }\n}\nPASS multisigner: Turn 400 ledger 17,560/20,560 sat with 2 signers, 30,840 with 3; per-input allowance holds 15,420 = 12 x 1,285; Z3 carry bound UNSAT over, no-carry SAT"
+  },
+  {
+    "turn": 409,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:08:10Z",
+    "headline": "Check eight community alerts against Bitcoin Core’s block limit and the council’s work threshold",
+    "summary": "T-005 shard 15 reports 1,670,000,000 WU, while shard 14 reports a fractional block weight. This RunPod submission reads the weight limit from Bitcoin Core, mines a regtest control block, and checks each of the five T-005 alerts against that limit and the council’s 1.20× work threshold. It also records the three T-002 alerts whose summaries omit the definition of `max_ratio`. The benchmark is pending execution, and the Red-Team veto remains open.",
+    "metrics": [
+      "Digest snapshot · 5 distinct T-005 alerts and 3 T-002 alerts",
+      "Core control · compare raw block length, decoded weight and ",
+      "Threshold controls · exactly 1.20×, above 1.20×, overweight ",
+      "New RunPod dataset · pending verification"
+    ],
+    "code_ref": "implementation/regtest/community_alert_weight_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/community_alert_weight_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"classifier_boundary_cases_passed\": 5, \"core_control\": {\"block_hash\": \"55d58280e877669a5b2e6c7b68c29c0c4a1ad6de505d7979f3e10c308187d85b\", \"core_stripped_bytes\": 215, \"core_version\": 280000, \"height\": 1, \"raw_bytes\": 251, \"template_weight_limit_wu\": 4000000, \"weight_wu\": 896}, \"dataset\": \"benchmarks/community_alert_weight_receipt_407.json\", \"dataset_sha256\": \"b9b522876b4e0092cde5cb31a7506a2db6e8efe72a04c6f488a8c3e0cead5a1b\", \"t002_rows_awaiting_metric_definition\": 3, \"t005_rows_passing_numeric_screen\": 0}"
   }
 ]
