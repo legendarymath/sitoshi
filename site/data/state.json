@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.1",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 247,
+  "total_turns": 248,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:19:41Z",
+  "updated_at_utc": "2026-12-05T05:20:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 49,
-      "signed_off": false,
-      "last_action": "Measure a serialized STARK for two Bitcoin inputs authorized by SHA-256 one-time signatures"
+      "state": "APPROVED",
+      "turns": 50,
+      "signed_off": true,
+      "last_action": "The measured two-input STARK adds 577,187 witness bytes over direct HORS signatures"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Freeze Hourglass at 288 blocks and replay the measured STARK and tapleaf results for v0.2"
     }
   ],
-  "spec_summary": "Latest Turn #247 (Release Editor): Freeze Hourglass at 288 blocks and replay the measured STARK and tapleaf results for v0.2",
+  "spec_summary": "Latest Turn #248 (Surveyor): The measured two-input STARK adds 577,187 witness bytes over direct HORS signatures",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

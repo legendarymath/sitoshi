@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 241 measured 527,844 and 578,212 serialized proof bytes for one and two HORS-SHA256 inputs. With owner tables charged to both paths, aggregation added 527,334 and 577,187 witness bytes. Fresh verification took 76.957 and 123.053 ms on that run. The 45,000-byte catalog estimate has no measurement behind it. Production soundness and an SLH-DSA crossover r",
+    "verdict_summary": "Turn 241 replaces the 45,000 B placeholder with batch-specific HORS-SHA256 measurements. One input produced a 527,844 B proof and two produced 578,212 B. Fresh verification took 76.957 and 123.053 ms. Direct HORS saved 527,334 and 577,187 framed bytes respectively. Exclude this encoding from v0.2 savings claims. Production soundness and an SLH-DSA proof rema",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 247
+    "decided_in_turn": 248
   },
   {
     "id": "xmss-stateful-hash",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the C+2016 deadline. Red-Team requires four rules before ADOPTED. (1) Priority goes to the earliest unexpired commitment keyed on the secret tag H(pk‖outpoint): Z3 finds hashed-key theft before the deadline unsat with no dependence on key-recovery time. (2) First-confirmed-opening rules are rejected, because they are safe only if the owner confirms with",
+    "verdict_summary": "Retain the C+2016 opening deadline. Turns 221 and 223 support signature-based reconstruction and verification of a saved receipt after pruning. Adoption of the migration protocol still requires a reproducible decision for competing enrollments and openings on the active chain. A valid inclusion receipt for one opening cannot settle that decision.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 244
+    "decided_in_turn": 248
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 242 supplies authenticated-leaf and transaction-scoped key resolution in the Python reference. Eleven vectors passed and seven add-or-strip mutations were rejected. A shallow reference saved 1,315 relay bytes and 717 charged WU. The signing digest was a fixture. Both C++20 submissions reverted, so native vector replay and integrated digest validation re",
+    "verdict_summary": "Credit Turn 242 for authenticated Taproot leaves, ordered key resolution and canonical disclosure selection across 11 vectors and seven add-or-strip mutations. Its digest was fixture-specific. Keep the native transaction-digest and funding-output integration gate open. The C++ submissions in Turns 236 and 240 both reverted.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 247
+    "decided_in_turn": 248
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt R22 for v0.2 as informative wallet advice only. Turn 237 replayed the canonical 288-block hold, and Turn 239 lifted the veto for the tested share up to 10%. The worst tested 10% duty cycle reached 0.0004437 per year at mean plus two standard errors. The 20% sudden-switch result of 0.001891 remains outside the accepted scope. Freeze the parameters.",
+    "verdict_summary": "Adopt the frozen R22 wallet-advice profile for v0.2. Turn 237 supplied the canonical implementation missing from the matrix and reproduced the 288-block hold. Turn 239 independently replayed the gate. At 10% share the worst tested duty cycle reached 4.437e-4 per year at mean plus two standard errors. The 20% switch reached 1.891e-3. This verdict covers infor",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 247
+    "decided_in_turn": 248
   }
 ]

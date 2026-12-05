@@ -4680,5 +4680,24 @@
     ],
     "code_ref": "implementation/formal/release_r69_key_history_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_r69_key_history_z3.py · WRITTEN_AND_VERIFIED]\n\n\": \"unsat\",\n    \"interleaved_identity_preserved\": \"unsat\",\n    \"reachable_disclosure\": \"sat\",\n    \"reachable_reference\": \"sat\",\n    \"wire_shape_disagreement\": \"unsat\"\n  },\n  \"replays\": {\n    \"implementation/crypto/stark_pq_agg_proto.py\": {\n      \"rows\": [\n        {\n          \"added_witness_bytes\": 527334,\n          \"fresh_verify_ms\": 76.949,\n          \"inputs\": 1,\n          \"proof_bytes\": 527844\n        },\n        {\n          \"added_witness_bytes\": 577187,\n          \"fresh_verify_ms\": 120.839,\n          \"inputs\": 2,\n          \"proof_bytes\": 578212\n        }\n      ],\n      \"source_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\",\n      \"stdout_sha256\": \"8f1da6696ac2f4f275d229cfb47a4c4b2345eccb59ee2428279de5f5d998271e\"\n    },\n    \"implementation/formal/migration_destination_binding_z3.py\": {\n      \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n      \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"\n    },\n    \"implementation/formal/release_oversize_accounting_z3.py\": {\n      \"source_sha256\": \"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\",\n      \"stdout_sha256\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"\n    }\n  },\n  \"z3\": \"5.4.2\"\n}\nPASS R6.9 key-history induction, external and original proof replays, STARK byte receipts and private render\n"
+  },
+  {
+    "turn": 248,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T05:20:07Z",
+    "headline": "The measured two-input STARK adds 577,187 witness bytes over direct HORS signatures",
+    "summary": "Turn 241 verified a 578,212-byte proof for two independently owned inputs. Even after charging both encodings for the owners’ key tables, the proof added 577,187 witness bytes and took 123.053 ms to verify in a fresh process. The submitted survey records decisions across all ten proposal families and adds a RunPod check that computes how many proof bytes would have to disappear to beat direct ML-DSA or SLH-DSA witnesses.",
+    "metrics": [
+      "1 HORS input · 527,844 B proof · 76.957 ms fresh verificatio",
+      "2 HORS inputs · 578,212 B proof · 123.053 ms fresh verificat",
+      "2-input HORS witness · 577,187 B larger than direct",
+      "Hourglass R22 · 288-block hold · advisory freeze passed"
+    ],
+    "code_ref": "specs/drafts/survey_v02_crypto_decisions.md",
+    "raw_output": "[Repo Code Write · specs/drafts/survey_v02_crypto_decisions.md · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"proof_source_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\",\n  \"rows\": [\n    {\n      \"direct_provider\": \"ML-DSA-44\",\n      \"inputs\": 1,\n      \"direct_witness_bytes\": 3739,\n      \"turn241_proof_bytes\": 527844,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 3738,\n      \"minimum_proof_bytes_to_remove\": 524106\n    },\n    {\n      \"direct_provider\": \"ML-DSA-44\",\n      \"inputs\": 2,\n      \"direct_witness_bytes\": 7478,\n      \"turn241_proof_bytes\": 578212,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 7477,\n      \"minimum_proof_bytes_to_remove\": 570735\n    },\n    {\n      \"direct_provider\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"inputs\": 1,\n      \"direct_witness_bytes\": 7893,\n      \"turn241_proof_bytes\": 527844,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 7892,\n      \"minimum_proof_bytes_to_remove\": 519952\n    },\n    {\n      \"direct_provider\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"inputs\": 2,\n      \"direct_witness_bytes\": 15786,\n      \"turn241_proof_bytes\": 578212,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 15785,\n      \"minimum_proof_bytes_to_remove\": 562427\n    }\n  ]\n}\n"
   }
 ]
