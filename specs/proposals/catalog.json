@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold the v0.5 fee display. Turn 681 measured the same 100-output P2PKH transaction at 3,468 vB and 3,500 vB on adjacent settings 34 and 35. Turn 682 admitted the 40,800-sat paired quote on its three tested receivers for one direct bare-multisig conflict. The signer still needs a verified bound covering the receiving policies it claims to support.",
+    "verdict_summary": "R5.4 remains adopted for public v0.4. For v0.5, R5.7-g4o-σ replaces g4o-s (Turn 683). In the Turn 683 run Core 28 refused g4o-s in 8 of 16 cases (worst case: 3,553 sat shown, 4,800 needed) and admitted σ in all 16. Handoff R4 makes the v0.5 release gate re-run the σ gate and pin those results, with the declared peer range at the default [20,20]. The paired-peer quote (sigma-p) prices both transactions at the same peer setting and saved up to 119,201 sat in Turn 682. It never quotes more than σ and is identical to σ at [20,20]. It is deferred to v0.6 as a candidate, so v0.5 is not reopened.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 686
+    "decided_in_turn": 687
   },
   {
     "id": "sit-bip-0002-tx-key-references",
