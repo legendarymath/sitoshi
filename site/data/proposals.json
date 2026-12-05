@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The rule for charging key-omitting inputs is still undecided. (1) Charging every check its full key-plus-signature price from its own input leaves those inputs underfunded, which reproduces Turn 15. (2) Charging them only their signature length keeps Turn 9's 5,260 WU saving. The projected worst ML-DSA block then rises ~1.6x over an honest ML-DSA block (~29 ",
+    "verdict_summary": "Turn 15 established why the 5,260 WU saving cannot be taken directly into SIT-BIP-0002. Each of the four key-omitting inputs in the interleaved fixture receives 2,474 units and requires 3,732. A candidate integration must specify how each later input retrieves its key and funds the 1,258-unit deficit.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 19
+    "decided_in_turn": 20
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -243,8 +243,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Turn 12 measured 125,282 WU for 32 independently signed inputs and 10,460 WU for the salted sweep. Those figures describe spending. The submitted regtest separately measures the cost of holding the deposits in Core’s UTXO snapshot. Adoption remains open pending the results and review of the spending rules.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 12 measured the eight-input same-key sweep at 5,708 WU against 31,610 WU with independent signatures. Median host checks took 35.22 and 176.97 microseconds, respectively, including digest and commitment checks on decoded transactions. Review the single-signature authorization rule and salt recovery before wallet adoption.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 18
+    "decided_in_turn": 20
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",
@@ -270,8 +270,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "A blanket exemption of PQ items from the 520 B limit, which the current draft implies, accepts witness bytes that no signature check pays for. This rule allows a large item only where a priced verification consumes it. With Turn 8 pricing, every large witness byte then contributes to a verification charged at len(pk)+len(sig). The bounded search in implement",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 14 completed the bounded search. The honest leaf passed, and accepted scripts through five opcodes from the 13-opcode alphabet accounted for zero oversized bytes stuffed, copied or hashed by ordinary instructions under the typed rule. The release submission adds candidate rule text and an inductive accounting check. Decoder behavior and every successful",
     "pros": [
       "Script pushes stay at or below 520 B, so existing push limits are unchanged",
       "Large witness bytes that no verification consumes are rejected, so they cannot carry unpaid data",
@@ -284,7 +284,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 14
+    "decided_in_turn": 20
   },
   {
     "id": "sit-bip-0102-tree-opened-mldsa-sweep",

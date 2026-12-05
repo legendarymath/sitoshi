@@ -358,5 +358,24 @@
     ],
     "code_ref": "implementation/redteam/first_use_amplification_z3.py",
     "raw_output": "[Repo Code Write · implementation/redteam/first_use_amplification_z3.py · WRITTEN_AND_VERIFIED]\n\nst_x\": 1.024,\n          \"no_larger_block\": \"unsat\",\n          \"block_shape\": [\n            {\n              \"kc\": 0,\n              \"ko\": 6,\n              \"wit_B\": 47395,\n              \"count\": 83\n            },\n            {\n              \"kc\": 1,\n              \"ko\": 5,\n              \"wit_B\": 47428,\n              \"count\": 1\n            }\n          ],\n          \"interleaved_fixture\": {\n            \"valid\": true,\n            \"carried_keys\": 4,\n            \"witness_saved_WU\": 132,\n            \"saving_if_valid_WU\": 132\n          },\n          \"within_global_envelope\": true,\n          \"within_standalone_1_2x\": true\n        }\n      }\n    }\n  ],\n  \"elapsed_s\": 1.39,\n  \"failures\": [],\n  \"scope\": \"Byte-level witness model; one attacker transaction; liboqs host timings; key references limited to the same transaction.\"\n}\n[PASS] ML-DSA-44          honest=18.0 ms  R_full_per_input=1051 (18.8 ms, 1.045x)  R_sig_per_input=1605 (28.8 ms, 1.595x)  R_full_pooled=1066 (19.1 ms, 1.060x)\n[PASS] Falcon-padded-512  honest=80.6 ms  R_full_per_input=2444 (88.9 ms, 1.102x)  R_sig_per_input=5429 (197.4 ms, 2.449x)  R_full_pooled=2528 (91.9 ms, 1.140x)\n[PASS] SLH-DSA-SHA2-128s  honest=200.1 ms  R_full_per_input=504 (205.0 ms, 1.024x)  R_sig_per_input=504 (205.0 ms, 1.024x)  R_full_pooled=504 (205.0 ms, 1.024x)\n[PASS] optima proven; R_sig worst blocks within 240.2 ms global envelope; Turn 9 saving = 5260 WU\n"
+  },
+  {
+    "turn": 20,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T01:36:22Z",
+    "headline": "Put the 520-byte exception into the draft and test who pays for every oversized operand",
+    "summary": "The Red-Team search found zero oversized bytes copied, hashed by ordinary opcodes, or discarded without payment in its five-opcode search. The submitted draft makes the acceptance rule explicit and adds a Z3 induction check for successful executions of any length, conditional on every instruction and exit enforcing that rule. The release check also reconstructs the archived 31,390 and 26,130 WU transaction weights from witness framing before installing a privately compiled draft. Public v0.2 stays on hold at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 14 bounded search · 0 oversized bytes copied, hashed or",
+      "Turn 9 Core fixture · 5,260 WU saved across 8 interleaved in",
+      "Turn 15 · each key-omitting input falls 1,258 units short",
+      "New induction check and private compile · pending RunPod exe"
+    ],
+    "code_ref": "implementation/formal/release_oversize_accounting_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_oversize_accounting_z3.py · WRITTEN_AND_VERIFIED]\n\nry_invariant_violation\": \"unsat\",\n    \"ordinary_step_invariant_violation\": \"unsat\",\n    \"ordinary_size_control_schnorr\": \"sat\",\n    \"ML-DSA-44/ordinary_size_gate\": \"unsat\",\n    \"ML-DSA-44/pq_step_invariant_violation\": \"unsat\",\n    \"ML-DSA-44/one_pair_accounting_feasible\": \"sat\",\n    \"Falcon-padded-512/ordinary_size_gate\": \"unsat\",\n    \"Falcon-padded-512/pq_step_invariant_violation\": \"unsat\",\n    \"Falcon-padded-512/one_pair_accounting_feasible\": \"sat\",\n    \"SLH-DSA-SHA2-128s/ordinary_size_gate\": \"unsat\",\n    \"SLH-DSA-SHA2-128s/pq_step_invariant_violation\": \"unsat\",\n    \"SLH-DSA-SHA2-128s/one_pair_accounting_feasible\": \"sat\",\n    \"successful_exit_with_unpaid_admitted_bytes\": \"unsat\",\n    \"nonempty_success_control\": \"sat\"\n  },\n  \"turn_9_weight_replay\": {\n    \"full\": {\n      \"bytes\": 30283,\n      \"WU\": 31390,\n      \"budget_by_input\": [\n        3789,\n        3789,\n        3789,\n        3789,\n        3789,\n        3789,\n        3789,\n        3789\n      ]\n    },\n    \"first_use\": {\n      \"bytes\": 25023,\n      \"WU\": 26130,\n      \"budget_by_input\": [\n        3789,\n        3789,\n        2474,\n        3789,\n        2474,\n        3789,\n        2474,\n        2474\n      ]\n    }\n  },\n  \"verified_public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"privately_compiled_typst_source_sha256\": \"7d21b8da54ee1f66015f180c197bba870a39c29e1abaadd334869edd8c16f6f5\"\n}\n"
   }
 ]
