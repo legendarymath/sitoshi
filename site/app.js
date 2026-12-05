@@ -7,6 +7,10 @@ const V2_API_BASE = "https://api.sitoshi.org";
 
 let appState = null;
 let allDebates = [];
+let debateIndex = null;
+const debateChunks = new Map();
+const debateChunkInFlight = new Map();
+let debateArchiveLoading = false;
 let activeAgentFilter = "all";
 let activeTagFilter = "all";
 let currentPage = 1;
@@ -77,7 +81,7 @@ function renderState(st) {
   const elBench = document.getElementById("statBench");
   if (elBench) elBench.textContent = st.benchmarks_run ?? 0;
   const elTurns = document.getElementById("statTurns");
-  if (elTurns) elTurns.textContent = allDebates.length || st.total_turns || 0;
+  if (elTurns) elTurns.textContent = (debateIndex && debateIndex.total_turns) || st.total_turns || allDebates.length || 0;
 
   const podBadge = document.getElementById("podBadge");
   const podSt = String(st.pod_status || "").toUpperCase();
@@ -167,9 +171,115 @@ function renderFilters() {
   });
 }
 
-function renderPagination(totalItems, totalPages, startIdx, endIdx) {
+function rebuildLoadedDebates() {
+  if (!debateIndex || !Array.isArray(debateIndex.chunks)) return;
+  const merged = [];
+  for (const ch of debateIndex.chunks) {
+    const arr = debateChunks.get(ch.id);
+    if (Array.isArray(arr)) merged.push(...arr);
+  }
+  allDebates = merged;
+}
+
+async function loadDebateChunk(chunk, forceRefresh = false) {
+  if (!chunk || !chunk.id) return [];
+  if (!forceRefresh && debateChunks.has(chunk.id)) return debateChunks.get(chunk.id);
+  const key = `${chunk.id}:${forceRefresh ? "r" : "c"}`;
+  if (debateChunkInFlight.has(key)) return debateChunkInFlight.get(key);
+  const p = fetchJsonLive(chunk.site_json || `debates/${chunk.id}.json`, { immutable: Boolean(chunk.immutable && !forceRefresh) })
+    .then(arr => {
+      const safe = Array.isArray(arr) ? arr : [];
+      debateChunks.set(chunk.id, safe);
+      rebuildLoadedDebates();
+      return safe;
+    })
+    .finally(() => {
+      debateChunkInFlight.delete(key);
+    });
+  debateChunkInFlight.set(key, p);
+  return p;
+}
+
+function getChunksForReverseRange(startIdx, endIdx) {
+  if (!debateIndex || !Array.isArray(debateIndex.chunks)) return [];
+  const needed = [];
+  let cursor = 0;
+  for (let i = debateIndex.chunks.length - 1; i >= 0; i -= 1) {
+    const ch = debateIndex.chunks[i];
+    const c = Number(ch.count || 0);
+    const revStart = cursor;
+    const revEnd = cursor + c;
+    if (revEnd > startIdx && revStart < endIdx) {
+      needed.push({ chunk: ch, revStart, revEnd });
+    }
+    cursor = revEnd;
+  }
+  return needed;
+}
+
+async function ensureChunksForRange(startIdx, endIdx) {
+  const spans = getChunksForReverseRange(startIdx, endIdx);
+  const missing = spans.filter(s => !debateChunks.has(s.chunk.id)).map(s => s.chunk);
+  if (!missing.length) return;
+  await Promise.all(missing.map(ch => loadDebateChunk(ch)));
+  renderDebates();
+}
+
+function getRelevantUnloadedChunks() {
+  if (!debateIndex || !Array.isArray(debateIndex.chunks)) return [];
+  const out = [];
+  for (let i = debateIndex.chunks.length - 1; i >= 0; i -= 1) {
+    const ch = debateIndex.chunks[i];
+    if (debateChunks.has(ch.id)) continue;
+    if (activeAgentFilter !== "all" && ch.agent_counts && !ch.agent_counts[activeAgentFilter]) continue;
+    if (activeTagFilter !== "all" && ch.tag_counts && !ch.tag_counts[activeTagFilter]) continue;
+    out.push(ch);
+  }
+  return out;
+}
+
+async function ensureFilteredChunksLoaded() {
+  if (debateArchiveLoading) return;
+  const missing = getRelevantUnloadedChunks();
+  if (!missing.length) return;
+  debateArchiveLoading = true;
+  try {
+    const BATCH = 4;
+    for (let i = 0; i < missing.length; i += BATCH) {
+      await Promise.all(missing.slice(i, i + BATCH).map(ch => loadDebateChunk(ch).catch(() => [])));
+      renderDebates();
+    }
+  } finally {
+    debateArchiveLoading = false;
+    renderDebates();
+  }
+}
+
+async function syncDebatesLive() {
+  try {
+    const idx = await fetchJsonLive("debates/index.json");
+    if (idx && Array.isArray(idx.chunks) && idx.chunks.length) {
+      debateIndex = idx;
+      const chunks = idx.chunks;
+      const newest = chunks[chunks.length - 1];
+      const toLoad = [loadDebateChunk(newest, !newest.immutable || !debateChunks.has(newest.id))];
+      if (chunks.length >= 2 && Number(newest.count || 0) < 50 && !debateChunks.has(chunks[chunks.length - 2].id)) {
+        toLoad.push(loadDebateChunk(chunks[chunks.length - 2], false));
+      }
+      await Promise.all(toLoad);
+      if (activeAgentFilter !== "all" || activeTagFilter !== "all") {
+        ensureFilteredChunksLoaded().catch(() => {});
+      }
+      return;
+    }
+  } catch {}
+  debateIndex = null;
+  allDebates = await fetchJsonLive("debates.json");
+}
+
+function renderPagination(totalItems, totalPages, startIdx, endIdx, extraNote = "") {
   const html = `
-    <div>SHOWING ${totalItems ? startIdx + 1 : 0}&ndash;${endIdx} OF ${totalItems} ENTRIES</div>
+    <div>SHOWING ${totalItems ? startIdx + 1 : 0}&ndash;${endIdx} OF ${totalItems} ENTRIES${extraNote ? ` &middot; <span style="color:var(--accent)">${esc(extraNote)}</span>` : ""}</div>
     <div class="per-page-group">
       <span>PER PAGE:</span>
       ${[10, 20, 30, 50].map(n => `
@@ -209,25 +319,61 @@ function renderPagination(totalItems, totalPages, startIdx, endIdx) {
 function renderDebates() {
   const agentColors = {};
   (appState?.agents || []).forEach(a => { agentColors[a.id] = a.accent; });
-
-  const filtered = allDebates
-    .slice()
-    .reverse()
-    .filter(d => (activeAgentFilter === "all" || d.agent_id === activeAgentFilter))
-    .filter(d => (activeTagFilter === "all" || d.tag === activeTagFilter));
-
-  const totalItems = filtered.length;
-  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-  if (currentPage > totalPages) currentPage = totalPages;
-  const startIdx = (currentPage - 1) * pageSize;
-  const endIdx = Math.min(totalItems, startIdx + pageSize);
-  const pageSlice = filtered.slice(startIdx, endIdx);
-
-  renderPagination(totalItems, totalPages, startIdx, endIdx);
-
   const list = document.getElementById("debateList");
+
+  const isUnfiltered = activeAgentFilter === "all" && activeTagFilter === "all";
+  let pageSlice = [];
+  let totalItems = 0;
+  let totalPages = 1;
+  let startIdx = 0;
+  let endIdx = 0;
+  let extraNote = "";
+
+  if (isUnfiltered && debateIndex && Array.isArray(debateIndex.chunks) && debateIndex.chunks.length) {
+    totalItems = Number(debateIndex.total_turns || allDebates.length || 0);
+    totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    startIdx = (currentPage - 1) * pageSize;
+    endIdx = Math.min(totalItems, startIdx + pageSize);
+
+    const spans = getChunksForReverseRange(startIdx, endIdx);
+    const missing = spans.filter(s => !debateChunks.has(s.chunk.id));
+    if (missing.length) {
+      renderPagination(totalItems, totalPages, startIdx, endIdx, "Loading volume…");
+      list.innerHTML = `<div style="padding:24px 0;color:var(--ink-muted);font-family:var(--mono);font-size:12.5px">Loading archived symposium volume (${esc(missing.map(m => m.chunk.id).join(", "))})&hellip;</div>`;
+      ensureChunksForRange(startIdx, endIdx).catch(() => {});
+      return;
+    }
+
+    for (const s of spans) {
+      const revArr = (debateChunks.get(s.chunk.id) || []).slice().reverse();
+      const localStart = Math.max(0, startIdx - s.revStart);
+      const localEnd = Math.min(revArr.length, endIdx - s.revStart);
+      pageSlice.push(...revArr.slice(localStart, localEnd));
+    }
+  } else {
+    if (debateIndex && getRelevantUnloadedChunks().length) {
+      extraNote = `Loading archive (${debateChunks.size}/${debateIndex.chunks.length} vols)…`;
+      ensureFilteredChunksLoaded().catch(() => {});
+    }
+    const filtered = allDebates
+      .slice()
+      .reverse()
+      .filter(d => (activeAgentFilter === "all" || d.agent_id === activeAgentFilter))
+      .filter(d => (activeTagFilter === "all" || d.tag === activeTagFilter));
+
+    totalItems = filtered.length;
+    totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    if (currentPage > totalPages) currentPage = totalPages;
+    startIdx = (currentPage - 1) * pageSize;
+    endIdx = Math.min(totalItems, startIdx + pageSize);
+    pageSlice = filtered.slice(startIdx, endIdx);
+  }
+
+  renderPagination(totalItems, totalPages, startIdx, endIdx, extraNote);
+
   if (!pageSlice.length) {
-    list.innerHTML = `<div style="padding:24px 0;color:var(--ink-muted);font-family:var(--mono);font-size:12.5px">No symposium entries match the current filter.</div>`;
+    list.innerHTML = `<div style="padding:24px 0;color:var(--ink-muted);font-family:var(--mono);font-size:12.5px">${extraNote ? "Scanning archived volumes for matching entries&hellip;" : "No symposium entries match the current filter."}</div>`;
     return;
   }
 
@@ -751,13 +897,14 @@ function initNavigation() {
   });
 }
 
-async function fetchJsonLive(filename) {
-  const bust = Math.floor(Date.now() / 30000);
+async function fetchJsonLive(filename, { immutable = false } = {}) {
+  const qs = immutable ? "" : `?t=${Math.floor(Date.now() / 30000)}`;
+  const fetchOpts = immutable ? {} : { cache: "no-store" };
   try {
-    const r = await fetch(`${LIVE_RAW_DATA}${filename}?t=${bust}`, { cache: "no-store" });
+    const r = await fetch(`${LIVE_RAW_DATA}${filename}${qs}`, fetchOpts);
     if (r.ok) return await r.json();
   } catch {}
-  const local = await fetch(`/data/${filename}?t=${bust}`, { cache: "no-store" });
+  const local = await fetch(`/data/${filename}${qs}`, fetchOpts);
   return local.json();
 }
 
@@ -771,9 +918,9 @@ async function fetchRepoJsonLive(relPath) {
 }
 
 async function refreshAll() {
-  const [st, debates, proposals, benchmarks, releases, liboqs, z3] = await Promise.all([
+  const [st, _debatesOk, proposals, benchmarks, releases, liboqs, z3] = await Promise.all([
     fetchJsonLive("state.json"),
-    fetchJsonLive("debates.json"),
+    syncDebatesLive(),
     fetchJsonLive("proposals.json"),
     fetchJsonLive("benchmarks.json"),
     fetchJsonLive("releases.json"),
@@ -781,7 +928,6 @@ async function refreshAll() {
     fetchRepoJsonLive("benchmarks/formal_migration_z3.json"),
     refreshV2All().catch(() => {}),
   ]);
-  allDebates = debates;
   renderState(st);
   renderFilters();
   renderDebates();

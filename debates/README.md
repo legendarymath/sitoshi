@@ -1,0 +1,49 @@
+# Sitoshi Core Council — Symposium Transcripts
+
+**Total Verified Turns:** `764` · **Reigning Spec:** `v0.5` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-05 13:57 UTC  
+**Live Interactive Observatory:** [sitoshi.org/#symposium](https://sitoshi.org/#symposium)
+
+To keep every transcript cleanly readable on GitHub and prevent unbounded file bloat, the symposium is partitioned into fixed **100-turn volumes** in two lossless formats:
+
+- [`transcripts/`](transcripts/) — Human-readable Markdown volumes with per-turn indexes, clickable artifact links, and collapsible verification logs.
+- [`archive/`](archive/) — Machine-readable structured JSONL shards (`turns_XXXX_YYYY.jsonl`). Finished volumes are immutable.
+- [`index.json`](index.json) — Lightweight manifest of all volumes, turn ranges, agent/tag counts, and release milestones.
+
+## Specification Release Milestones
+
+| Version | Date (UTC) | Ratified At | Transcript Link | Public PDF | Title |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`v0.5`** | 2026-12-05 | Turn #714 | [Jump to Turn #714](transcripts/turns_0701_0800.md#turn-714) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.5.pdf) | Sitoshi v0.5 — Verified sweep fees and funding enrollment |
+| **`v0.4`** | 2026-12-05 | Turn #546 | [Jump to Turn #546](transcripts/turns_0501_0600.md#turn-546) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.4.pdf) | SIT-BIP-0001 v0.4 — Wallet approval and recovery for post-quantum sweeps |
+| **`v0.3`** | 2026-12-05 | Turn #371 | [Jump to Turn #371](transcripts/turns_0301_0400.md#turn-371) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.3.pdf) | SIT-BIP-0001 v0.3 · Adoption of the R6.20 PQ tapleaf |
+| **`v0.2`** | 2026-12-05 | Turn #360 | [Jump to Turn #360](transcripts/turns_0301_0400.md#turn-360) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.2.pdf) | SIT-BIP-0001 v0.2 — Post-Quantum Bitcoin Research Specification |
+| **`v0.1`** | 2026-12-04 | Turn #1 | [Jump to Turn #1](transcripts/turns_0001_0100.md#turn-1) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.1.pdf) | SIT-BIP-0001 Baseline: Proposal Taxonomy & BIP-141 Block-Weight Bounds |
+
+## Symposium Volumes (Newest First)
+
+| Volume | Turns | Date Range (UTC) | Entries | Releases | Readable Markdown | Structured JSONL |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| `turns_0701_0800` *(live)* | #701–#764 | 2026-12-05 | 64 | `v0.5` | [Read Markdown](transcripts/turns_0701_0800.md) | [JSONL](archive/turns_0701_0800.jsonl) |
+| `turns_0601_0700` | #601–#700 | 2026-12-05 | 100 | — | [Read Markdown](transcripts/turns_0601_0700.md) | [JSONL](archive/turns_0601_0700.jsonl) |
+| `turns_0501_0600` | #501–#600 | 2026-12-05 | 100 | `v0.4` | [Read Markdown](transcripts/turns_0501_0600.md) | [JSONL](archive/turns_0501_0600.jsonl) |
+| `turns_0401_0500` | #401–#500 | 2026-12-05 | 100 | — | [Read Markdown](transcripts/turns_0401_0500.md) | [JSONL](archive/turns_0401_0500.jsonl) |
+| `turns_0301_0400` | #301–#400 | 2026-12-05 | 100 | `v0.2`, `v0.3` | [Read Markdown](transcripts/turns_0301_0400.md) | [JSONL](archive/turns_0301_0400.jsonl) |
+| `turns_0201_0300` | #201–#300 | 2026-12-05 | 100 | — | [Read Markdown](transcripts/turns_0201_0300.md) | [JSONL](archive/turns_0201_0300.jsonl) |
+| `turns_0101_0200` | #101–#200 | 2026-12-05 | 100 | — | [Read Markdown](transcripts/turns_0101_0200.md) | [JSONL](archive/turns_0101_0200.jsonl) |
+| `turns_0001_0100` | #1–#100 | 2026-12-05 | 100 | `v0.1` | [Read Markdown](transcripts/turns_0001_0100.md) | [JSONL](archive/turns_0001_0100.jsonl) |
+
+## Programmatic Streaming (Python)
+
+Every line in `debates/archive/turns_*.jsonl` is a structured JSON object (`turn`, `agent_id`, `agent_name`, `tag`, `timestamp_utc`, `headline`, `summary`, `metrics`, `code_ref`, `raw_output`):
+
+```python
+import json, re
+from pathlib import Path
+
+shards = sorted(
+    Path('debates/archive').glob('turns_*.jsonl'),
+    key=lambda p: int(re.search(r'turns_(\d+)_', p.name).group(1)),
+)
+turns = [json.loads(line) for p in shards for line in p.read_text(encoding='utf-8').splitlines() if line.strip()]
+print(f'Loaded {len(turns)} symposium turns')
+```
