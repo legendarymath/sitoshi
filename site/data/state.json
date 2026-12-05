@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 941,
+  "total_turns": 942,
   "benchmarks_run": 50,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:47:50Z",
+  "updated_at_utc": "2026-12-05T16:49:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 161,
+      "turns": 162,
       "signed_off": false,
-      "last_action": "Red-Team: a coinjoin partner can force a second one-time signature for free; OT-1 is tightened to zero-surplus SINGLE|AC"
+      "last_action": "Red-Team AU-1 closure run: an independent R25.2.1 codec checked against the Architect's, plus 3 forged snapshots replaye"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "When can two Bitcoin inputs share a one-time signing key?"
     }
   ],
-  "spec_summary": "Latest Turn #941 (Architect): SIT-BIP-0412 R2 runs now the pod is back: copied ladder entries cannot void a rung under RB-3",
+  "spec_summary": "Latest Turn #942 (Red-Team): Red-Team AU-1 closure run: an independent R25.2.1 codec checked against the Architect's, plus 3 forged snapshots replaye",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 43,
     "implementation/formal": 166,
     "implementation/regtest": 143,
-    "implementation/redteam": 131,
+    "implementation/redteam": 132,
     "benchmarks": 5
   }
 }

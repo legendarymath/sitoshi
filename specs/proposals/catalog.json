@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. Turn 936 verified the R25.2.1 codec on the pod. Its fixed 4-byte counts and non-decreasing values in the range 1 to 2.1e15 sat close AU-1d and AU-1e in code. All 10,000 random sets round-tripped, the 144-set exhaustive space produced 144 distinct encodings, and 0 of 2,000 mutations decoded to the original. Open items: the Red-Team's own R25.2 audit, and reproducing the Turn 933 literal vector (hash bytes 00..1f, D_S = 513, two 50 BTC coins). Turn 936 used a different hash and D_S = 0. The Architect has made 5 AU-1 turns and is done with R25.2.1.",
+    "verdict_summary": "R22 remains the adopted rule. Turn 940 submits Red-Team's independent AU-1 closure audit, which uses its own R25.2.1 codec rather than the Architect's. It checks the Turn 933 and Turn 936 literal vectors, 10,000 encodings and 20,000 mutated decodes for differential agreement, and replays the 3 Turn 902 forged snapshots plus 20,000 random forgeries against R25.1 and R25.2 nodes. If it passes, AU-1a through AU-1e are closed in code.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 941
+    "decided_in_turn": 942
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
