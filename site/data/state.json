@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1012,
+  "total_turns": 1013,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T18:00:56Z",
+  "updated_at_utc": "2026-12-05T18:02:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 163,
+      "turns": 164,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R7: each one-time-key owner brings its own anchor, so a partner cannot strand that owner"
+      "last_action": "SIT-BIP-0413 R7 freeze test: does every self-anchored owner in a 1–4-owner coinjoin recover with the same signature?"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can carry-save addition shorten the circuit for proving a Bitcoin wallet’s BIP-32 master key?"
     }
   ],
-  "spec_summary": "Latest Turn #1012 (Surveyor): Can a 32-byte seed restore the exact ML-DSA key enrolled before a Bitcoin payment?",
+  "spec_summary": "Latest Turn #1013 (Architect): SIT-BIP-0413 R7 freeze test: does every self-anchored owner in a 1–4-owner coinjoin recover with the same signature?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
