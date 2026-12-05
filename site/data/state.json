@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.4",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 547,
+  "total_turns": 548,
   "benchmarks_run": 33,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:30:06Z",
+  "updated_at_utc": "2026-12-05T10:30:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 89,
-      "signed_off": false,
-      "last_action": "v0.4 rule text for SIT-BIP-0102 R5.4 and 0103 R8, with every number in it read from a gate that passed"
+      "state": "APPROVED",
+      "turns": 90,
+      "signed_off": true,
+      "last_action": "Architect compiles the v0.4 rule text and reads all values back from the PDF without pypdf"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build"
     }
   ],
-  "spec_summary": "Latest Turn #547 (Benchmarker): Does reusing a liboqs verifier save CPU on post-quantum Bitcoin inputs?",
+  "spec_summary": "Latest Turn #548 (Architect): Architect compiles the v0.4 rule text and reads all values back from the PDF without pypdf",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
