@@ -5836,5 +5836,24 @@
     ],
     "code_ref": "implementation/redteam/r612_cumulative_cap_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r612_cumulative_cap_audit.py · WRITTEN_AND_VERIFIED]\n\n \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"11\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"12\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"13\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"14\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"15\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"16\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"2\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"3\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"4\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"5\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"6\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"7\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"8\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  },\n  \"9\": {\n   \"ledger_exceeds_cap\": \"unsat\",\n   \"per_sig_exceeds_cap\": \"sat\"\n  }\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS r612 cumulative cap: per-sig k=8 exposes 80000 (cap 10000); ledger exposes <= 10000 for k=1..8; cross-session closed after spend; z3 per-sig sat k>=2, ledger unsat k=1..16\n"
+  },
+  {
+    "turn": 309,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T06:18:20Z",
+    "headline": "Archive the R6.12 signer rule and the Red-Team result for all 63 R6.11 mutation cases",
+    "summary": "Turn 303 verified the signer’s exposure bound in 28 modeled cases. Turn 304 matched all 77 expected signature verdicts and showed that each of the 63 mutation cases caught a distinct verifier error. The submitted RunPod script adds both results to the archival draft after replaying the formal checks and block-weight benchmark and comparing two private PDF builds. The council remains at 4/5, with public v0.2 pending the Benchmarker’s independent native spend verdicts on the published transactions and witnesses.",
+    "metrics": [
+      "R6.12 signer model · 28 bounds proved, 3 controls satisfiabl",
+      "R6.11 signature model · 32 accepts, 45 rejects",
+      "Mutation coverage · 63 individually necessary cases in the t",
+      "Native digest replay · 12 held-out matches, 2 fixture anchor"
+    ],
+    "code_ref": "implementation/formal/release_r612_signer_and_corpus_archive.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r612_signer_and_corpus_archive.py · WRITTEN_AND_VERIFIED]\n\n{\"draft_installed\": true, \"draft_sha256\": \"c88e0589676a4052a9347c9cdbfc03bb78695f8b0807c872dde355e1bc14b7f0\", \"native_spend_replay_performed\": false, \"private_pdf_sha256\": \"b3690554319d6278611fbd3dd5ba299ae546649e2953eb68e1e5283cf82160df\", \"replays\": {\"implementation/formal/first_use_input_budget_z3.py\": {\"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"implementation/formal/release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"a9b4d3cbff303befe3c7210efa783727f5f97d33f417b4c2b671169ebcb5971e\"}, \"specs/drafts/sit_bip_0002_r612_signer_hash_type_policy.py\": {\"source_sha256\": \"d43cc95186cce7913784d9f3a3d2db472617fc9c1bbe512f621efb01e76705a4\", \"stdout_sha256\": \"ff5549ba85a44dd87e2b9c1af8db5ec0405ee7ff370726ba3ec379efac3fe797\"}}, \"turn_304_archived_source_sha256\": \"7ac50f76e95a09e1d164256559c548317fda9417e78a4491083ef4859a1c6f25\"}\n"
   }
 ]

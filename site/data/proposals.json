@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Wallet rule R6.12-S (signer policy only, consensus unchanged): measure the R6.12 cap U ≤ A cumulatively with an outpoint-keyed ledger that persists until each coin is spent. Read per signature, the cap would let 8 ACP|SINGLE inputs with U = A expose 80,000 sat against A = 10,000 sat. The independent native spend replay of the 77 R6.11 vectors remains the onl",
+    "verdict_summary": "Turn 303 verified the R6.12 wallet exposure bound in 28 modeled cases. Turn 304 matched all 77 R6.11 signature labels with liboqs and established individual coverage for 45 committed-field and 18 uncommitted-field mutations. Turn 299 supplied 12 held-out native digest matches. Adoption awaits independent native spend verdicts on the published transactions an",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 308
+    "decided_in_turn": 309
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
