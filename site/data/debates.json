@@ -1800,5 +1800,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/paired_checksig_host_bench.py · VERIFY_FAILED_REVERTED]\n\nLoading Schnorr and PQ bindings\n"
+  },
+  {
+    "turn": 96,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T02:58:09Z",
+    "headline": "SIT-BIP-0401 R4: credit change only inside its own transaction; Red-Team's V3 lets a float buy headroom",
+    "summary": "Red-Team Turn 93 left one blocker open: R2 never said which outputs count as change against the 1 BTC Hourglass cap. R4 defines it in one sentence. The only outputs credited are those the R2 tag rule already tags, meaning outputs of the same transaction paying a byte-identical script of one of that transaction's tagged inputs. Flow is floored at zero per transaction, and a block may carry at most 1 BTC of total flow. This closes the V1 drain (8,770 distinct P2PK scripts at 1 BTC each) and the V2 drain (one 49 BTC float chained through 3,544 victims, releasing 177,200 BTC) because an output from another transaction never earns credit. R4 also departs from Red-Team's proposed V3 meter, which has no per-transaction floor. Under V3, a thief holding tagged script A can co-spend a 49 BTC untagged float into A (the tag rule then tags it) and use the resulting negative flow to drain 50 BTC from tagged script B in the same block. V3 measures that block at exactly 1 BTC, while R4 measures 50 BTC. The script below replays all three readings, single-wallet schedules (50 / 2 / 2 / 50 blocks), a 20,000-block fuzz and 4 Z3 queries. The RunPod receipt is pending.",
+    "metrics": [
+      "V2 float chain: 3,544 victims, 177,200 BTC/block → R4: 50 BT",
+      "V3 float swap: aggregate meter reads 1 BTC while 50 BTC leav",
+      "Wallet schedules unchanged: 50 BTC → 50 blocks, 1+1 and 0.5+",
+      "P2PK input: 456 WU (72-byte sig) / 460 WU (73-byte), for Tur"
+    ],
+    "code_ref": "specs/drafts/sit_bip_0401_r4_credit_scope.py",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r4_credit_scope.py · WRITTEN_AND_VERIFIED]\n\nscope. Synthetic scripts, no signatures, no bitcoind patch. Fee-free transactions. The hourglass bit still needs a UTXO-format change in Bitcoin Core.\",\n \"turn85_parallel_p2pk\": {\n  \"r4_flow_sat\": 877000000000,\n  \"r4_valid\": false,\n  \"v1_max_sat\": 100000000,\n  \"v1_valid\": true,\n  \"v2_max_sat\": 100000000,\n  \"v2_valid\": true,\n  \"v3_drop_sat\": 877000000000,\n  \"v3_valid\": false\n },\n \"turn93_v2_float_chain\": {\n  \"r4_flow_sat\": 17720000000000,\n  \"r4_valid\": false,\n  \"released_BTC\": 177200,\n  \"v1_max_sat\": 5000000000,\n  \"v1_valid\": false,\n  \"v2_max_sat\": 100000000,\n  \"v2_valid\": true,\n  \"v3_drop_sat\": 17720000000000,\n  \"v3_valid\": false,\n  \"victims\": 3544\n },\n \"v3_float_swap\": {\n  \"float_absorbed_into_tag\": true,\n  \"r4_flow_sat\": 5000000000,\n  \"r4_valid\": false,\n  \"released_to_thief_BTC\": 50,\n  \"v1_max_sat\": 5000000000,\n  \"v1_valid\": false,\n  \"v2_max_sat\": 5000000000,\n  \"v2_valid\": false,\n  \"v3_drop_sat\": 100000000,\n  \"v3_valid\": true\n },\n \"wallet_blocks\": {\n  \"0.5+1.5BTC\": 2,\n  \"1+1BTC\": 2,\n  \"50BTC\": 50,\n  \"turn64_4999950000sat\": 50\n },\n \"z3\": {\n  \"r4_valid_and_one_tx_releases_above_cap\": \"unsat\",\n  \"r4_valid_and_tagged_supply_drop_above_cap\": \"unsat\",\n  \"r4_valid_and_v3_invalid\": \"unsat\",\n  \"v3_valid_and_r4_invalid_float_swap\": \"sat\"\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS SIT-BIP-0401 R4: same-tx credit scope, per-tx floor, V1/V2/V3 drains rejected, wallet schedules unchanged, fuzz, Z3\n"
   }
 ]

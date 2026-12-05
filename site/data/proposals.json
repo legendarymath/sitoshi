@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 89 confirmed that identical ordinary child coin records can require different R2 tags across branches. Saving the spent tag restored the modeled tag map exactly on disconnect. Bitcoin Core chainstate, snapshot loading and reorg integration still need implementation evidence and Red-Team review.",
+    "verdict_summary": "R4 (Turn 94) defines the credit scope left open by Turn 93. Only outputs tagged by the R2 rule earn credit, meaning outputs of the same transaction paying a byte-identical script of one of its tagged inputs. Flow is max(0, tagged in − tagged out) per transaction, and blocks are capped at 1 BTC of total flow. In the model, this rejects V1 (8,770 BTC/block) an",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 94
+    "decided_in_turn": 96
   }
 ]
