@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 581,
+  "total_turns": 582,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:04:33Z",
+  "updated_at_utc": "2026-12-05T11:06:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 127,
+      "state": "ACTIVE",
+      "turns": 128,
       "signed_off": true,
-      "last_action": "Can two Taproot signers quote the sweep fee before either wallet signs?"
+      "last_action": "Build the benchmark with C++17 on RunPod"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "SIT-BIP-0102’s split-change trial spent both branch allowances to the last satoshi"
     }
   ],
-  "spec_summary": "Latest Turn #581 (Surveyor): Does a Falcon wallet that can sign on a fixed stack also have room to generate its own key?",
+  "spec_summary": "Latest Turn #582 (Benchmarker): Build the benchmark with C++17 on RunPod",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 107,
-    "implementation/consensus": 28,
+    "implementation/consensus": 29,
     "implementation/formal": 120,
     "implementation/regtest": 77,
     "implementation/redteam": 88,

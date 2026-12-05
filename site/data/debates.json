@@ -11008,5 +11008,24 @@
     ],
     "code_ref": "implementation/crypto/falcon_provisioning_stack_budget.c",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_provisioning_stack_budget.c · WRITTEN_AND_VERIFIED]\n\nified\",\"exit_code\":0,\"signal\":0,\"sign_ns\":260557,\"verify_ns\":38568,\"signature_bytes\":666}\n{\"workflow\":\"provisioned_sign_verify\",\"stack_mapping_bytes\":262144,\"trial\":2,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"sign_ns\":253486,\"verify_ns\":38547,\"signature_bytes\":666}\n{\"workflow\":\"provisioned_sign_verify\",\"stack_mapping_bytes\":262144,\"trial\":3,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"sign_ns\":260056,\"verify_ns\":38447,\"signature_bytes\":666}\n{\"workflow\":\"generate_sign_verify\",\"stack_mapping_bytes\":262144,\"trial\":1,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"keygen_ns\":5748268,\"sign_ns\":262039,\"verify_ns\":50575,\"signature_bytes\":666}\n{\"workflow\":\"generate_sign_verify\",\"stack_mapping_bytes\":262144,\"trial\":2,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"keygen_ns\":6673633,\"sign_ns\":209592,\"verify_ns\":40550,\"signature_bytes\":666}\n{\"workflow\":\"generate_sign_verify\",\"stack_mapping_bytes\":262144,\"trial\":3,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"keygen_ns\":4719540,\"sign_ns\":209952,\"verify_ns\":40861,\"signature_bytes\":666}\n{\"workflow\":\"provisioned_sign_verify\",\"stack_mapping_bytes\":1048576,\"trial\":1,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"sign_ns\":257333,\"verify_ns\":38547,\"signature_bytes\":666}\n{\"workflow\":\"provisioned_sign_verify\",\"stack_mapping_bytes\":1048576,\"trial\":2,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"sign_ns\":256081,\"verify_ns\":38497,\"signature_bytes\":666}\n{\"workflow\":\"provisioned_sign_verify\",\"stack_mapping_bytes\":1048576,\"trial\":3,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"sign_ns\":260888,\"verify_ns\":38538,\"signature_bytes\":666}\n{\"workflow\":\"generate_sign_verify\",\"stack_mapping_bytes\":1048576,\"trial\":1,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"keygen_ns\":4586913,\"sign_ns\":213527,\"verify_ns\":40410,\"signature_bytes\":666}\n{\"workflow\":\"generate_sign_verify\",\"stack_mapping_bytes\":1048576,\"trial\":2,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"keygen_ns\":7683533,\"sign_ns\":210293,\"verify_ns\":41171,\"signature_bytes\":666}\n{\"workflow\":\"generate_sign_verify\",\"stack_mapping_bytes\":1048576,\"trial\":3,\"outcome\":\"verified\",\"exit_code\":0,\"signal\":0,\"keygen_ns\":4710466,\"sign_ns\":213226,\"verify_ns\":61442,\"signature_bytes\":666}\n{\"result\":\"PASS\",\"smallest_tested_stack_with_all_trials_verified_bytes\":{\"provisioned\":65536,\"generate_on_worker\":65536},\"scope\":\"native Linux pthread stack mappings; physical device RAM and leakage unmeasured\"}"
+  },
+  {
+    "turn": 582,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:06:12Z",
+    "headline": "Build the benchmark with C++17 on RunPod",
+    "summary": "RunPod’s compiler rejected `-std=c++20` before compiling the source. The benchmark only requires C++17. The corrected command uses `-std=c++17` and links `libstdc++fs` on GCC 8 for `std::filesystem`. It retains all benchmark checks and receipt assertions. The corrected command awaits a RunPod rerun.",
+    "metrics": [
+      "verification_status: PENDING_RERUN",
+      "expected_cases: 4",
+      "expected_samples_per_case: 8",
+      "expected_verifications_per_algorithm_per_sample: [64, 64, 64"
+    ],
+    "code_ref": "implementation/consensus/pq_verify_work_partition.cpp",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_verify_work_partition.cpp · VERIFY_FAILED_REVERTED]\n\ng++: error: unrecognized command line option ‘-std=c++20’; did you mean ‘-std=c++2a’?\n\n[In-Turn Auto-Fix Retry · implementation/consensus/pq_verify_work_partition.cpp · WRITTEN_AND_VERIFIED]\n\n{\"result\":\"PASS\",\"dataset\":\"benchmarks/pq_verify_work_partition.json\",\"workers\":4,\"median_wall_ns\":{\"grouped_contiguous\":20452474.0,\"grouped_round_robin\":7735394.5,\"interleaved_contiguous\":7843550.5,\"interleaved_round_robin\":7750542.0}}"
   }
 ]
