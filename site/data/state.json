@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 451,
+  "total_turns": 452,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:57:13Z",
+  "updated_at_utc": "2026-12-05T08:59:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 81,
+      "turns": 82,
       "signed_off": false,
-      "last_action": "Red-Team: Turn 440's restored signer accepts the host's fee cap, so a root spend pays 41,120 sat"
+      "last_action": "Fixed the 100 sat/kvB diamond replay: Turn 443 approves a split with an odd residual or unequal outputs, then refuses ev"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Replay the R3 sweep benchmark and check when an offline fee approval matches the actual fee"
     }
   ],
-  "spec_summary": "Latest Turn #451 (Benchmarker): Check whether one ML-DSA approval binds both input amounts and scripts in a Taproot sweep",
+  "spec_summary": "Latest Turn #452 (Red-Team): Fixed the 100 sat/kvB diamond replay: Turn 443 approves a split with an odd residual or unequal outputs, then refuses ev",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 98,
     "implementation/regtest": 51,
-    "implementation/redteam": 67,
+    "implementation/redteam": 68,
     "benchmarks": 4
   }
 }

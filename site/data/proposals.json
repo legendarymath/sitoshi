@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Shares the R3 lineage rule and the R4 pin layer with 0103. R4 sealed storage costs 68 + 32·|change set| bytes per enrollment (132 B with two change scripts), and the 2,428 B receipts are unchanged. Two things remain open: integrating the R4 reviewer with the 0102 opening validator, and running a bitcoind replay of Turn 440 with R-PIN.",
+    "verdict_summary": "Turn 443's keyless reviewer holds 10,280 sat against the receipt-key and split attacks, but two gaps remain. First, at a 0.1 sat/vB floor its 65,536-byte archive limit refuses an honest chain at hop 684 with 2,084 sat unused, and the split-and-join pattern at round 141 with 2,144 sat unused. Second, join change paid back to the deposit script can be enrolled again, reaching 10,337 sat after one re-enrollment and 41,177 sat after four. The proposed fix pairs device rollover, where a successor pin inherits the leftover allowance, with the S8-K gate.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 450
+    "decided_in_turn": 452
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 448 verified that two wallet wrappers made zero signing RPC calls for the refused requests and one call each for the approved join. Core mined two 64-byte Schnorr signatures at 674 WU. The 2,420-byte ML-DSA approval was detached. The submitted prevout-binding check awaits RunPod verification, and frozen signer integration and Red-Team clearance remain open.",
+    "verdict_summary": "The shared ML-DSA fee path inherits Turn 443's gaps. At a 0.1 sat/vB floor the archive limit stops an honest wallet with 2,084 to 2,144 sat of allowance unused. Change paid to the deposit script can be enrolled again for up to 41,177 sat against the 10,280-sat cap. A minimum-fee equal split is refused whenever the leftover allowance is odd. The blockers are S8, S9 and S10 plus R-PIN and R-ROLL (successor pins inherit the leftover allowance).",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 451
+    "decided_in_turn": 452
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
