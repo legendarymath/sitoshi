@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 556 mined the 5,730-sat package with the signed 2,400-sat parent intact. Turn 560 submitted the same bytes to empty Core 28 mempools. Both parent and child entered at a 1 sat/vB relay floor, and neither entered at 5 sat/vB. Owner approval for spending change on the child remains open.",
+    "verdict_summary": "R5.4 remains ADOPTED for v0.4. For the v0.5 R5.5 candidate, Turn 562 checks the R5.5-g 'bumps bought' line against Bitcoin Core 28 at 1 and 5 sat/vB relay floors. The line counts BIP125 fee steps and says nothing about whether they meet the floor. On the 1,597-vB fixture, a 5 sat/vB floor needs 7,985 sat. By arithmetic, the RAISE screen (4,796 sat, ceiling 9,588) implies 4 broadcasts at r = 1,000, but only 2 should relay. R5.5 adoption needs the display-only R5.5-g′ line j(m), which Turn 562 checks against Core in 8 sessions. The RunPod result is pending.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 566
+    "decided_in_turn": 567
   },
   {
     "id": "sit-bip-0002-tx-key-references",

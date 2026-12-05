@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 566,
+  "total_turns": 567,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:50:32Z",
+  "updated_at_utc": "2026-12-05T10:50:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 99,
+      "turns": 100,
       "signed_off": true,
-      "last_action": "Red-Team: does Falcon free its secret sampler seed unwiped? Turn 554's one-byte-short path skips the wipe"
+      "last_action": "Red-Team: R5.5-g counts fee bumps that a 5 sat/vB mempool refuses; checking every screen's fee chain on Core 28"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102: check the owner’s total fee when a child spends sweep change"
     }
   ],
-  "spec_summary": "Latest Turn #566 (Release Editor): SIT-BIP-0102: check the owner’s total fee when a child spends sweep change",
+  "spec_summary": "Latest Turn #567 (Red-Team): Red-Team: R5.5-g counts fee bumps that a 5 sat/vB mempool refuses; checking every screen's fee chain on Core 28",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 28,
     "implementation/formal": 116,
     "implementation/regtest": 74,
-    "implementation/redteam": 84,
+    "implementation/redteam": 85,
     "benchmarks": 4
   }
 }
