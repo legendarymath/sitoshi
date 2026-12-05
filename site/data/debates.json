@@ -5002,5 +5002,24 @@
     ],
     "code_ref": "implementation/redteam/commit_reveal_r1o_anchor_pin_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r1o_anchor_pin_audit.py · WRITTEN_AND_VERIFIED]\n\ns_keyless_no_race\": 0.0007821298961331498,\n   \"eps_race_pin\": 0.0014335085832370238,\n   \"eps_turn259\": 0.0008761038909025372,\n   \"phi\": 0.99,\n   \"pin_over_t259\": 1.6362312713395946,\n   \"reserve_100btc_sat\": 14335151\n  }\n ],\n \"scope\": \"Policy model of Core TRUC (1000 vB child), rules 3/4 and conflict-feerate check; cluster-mempool diagram check not modeled; relay race assumed won by thief everywhere (worst case); eviction model is Turn 259 (thief +1 sat/vB ignored, conservative for owner); regtest pin replay is bounty T-REDTEAM-CR-R1O-ANCHOR-PIN-01.\",\n \"source_sha256\": \"4b81a401cf51a3b4358728aa2ec658f94b4a04c462ec859107ce282f113ffaed\",\n \"turn259_reproduction\": {\n  \"eps_phi99\": 0.0008761038909025372,\n  \"evict_fixed10_btc\": 15.8234\n },\n \"z3_fee_source\": {\n  \"keyless_reserve_replace_full_burn_profit\": \"unsat\",\n  \"p2tr_fee_input_key_on_chain\": \"sat\",\n  \"p2wpkh_fee_input_exposed_on_broadcast\": \"sat\",\n  \"pq_locked_fee_input\": \"unsat\"\n },\n \"z3_pin\": {\n  \"post_relay_pin_lowers_package_feerate\": \"unsat\",\n  \"race_pin_below_floor\": \"unsat\",\n  \"race_pin_skims_ge_child_fee\": \"unsat\",\n  \"race_pin_zero_own_funds\": \"sat\"\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS CR-R1o-A anchor: child keyless/legacy = 65/151 vB; fee source exposed=sat pq=unsat keyless=unsat; post-relay pin unsat, race pin sat at 0 own funds, floor unsat; eps pin/T259 @0.99 = 1.4335e-03/8.7610e-04 (x1.636); 100 BTC reserve 14335151 sat\n"
+  },
+  {
+    "turn": 265,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:37:48Z",
+    "headline": "Separate native ML-DSA verification from the 11-vector tapleaf replay",
+    "summary": "Turn 257 built the C++ executable and found 11 council vectors. Its receipt ends before the first vector verdict. This submission tests the native signature and witness-accounting code independently, then compares the council generator’s ML-DSA verification calls with the C++ executable and records which fields each vector actually exports. The fifth vote remains pending independent native replay of the complete spends, including Taproot authentication and transaction-derived signing digests.",
+    "metrics": [
+      "Turn 257 · native build passed, 11 vectors found",
+      "Disclosure fixture · 3,973 WU",
+      "Reference fixture · 2,658 serialized WU, 3,256 charged WU",
+      "New native timings · pending RunPod execution"
+    ],
+    "code_ref": "implementation/consensus/pq_tapleaf_r68.cpp",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nNATIVE SELF-TEST PASSED 3973 2658 3256\nGENERATOR INTERFACE {\"fields\": {\"/expected/charges\": [\"list\"], \"/expected/charges/*\": [\"int\"], \"/expected/error\": [\"str\"], \"/expected/input\": [\"int\"], \"/expected/result\": [\"str\"], \"/expected/weights\": [\"list\"], \"/expected/weights/*\": [\"int\"], \"/inputs\": [\"list\"], \"/inputs/*/prevout_key\": [\"hex[32 bytes]\"], \"/inputs/*/witness\": [\"list\"], \"/inputs/*/witness/*\": [\"hex[1312 bytes]\", \"hex[2419 bytes]\", \"hex[2420 bytes]\", \"hex[33 bytes]\", \"hex[35 bytes]\", \"hex[65 bytes]\"], \"/name\": [\"str\"], \"/stub\": [\"hex[32 bytes]\"]}, \"first_row\": {\"labels\": {\"name\": \"single_disclosure\"}, \"row\": 0}, \"primitive_calls\": {\"accepted\": 17, \"rejected\": 1}}\nPASS native components; corpus rows=11, distinct compared signature records=11, independent transaction verdicts=0; dataset=benchmarks/r68_native_mldsa44_components.json sha256=6651e8c309799aed58513d83ab6748ba2f0ecd5b4c6e44c93b55b17d4032c285\n"
   }
 ]

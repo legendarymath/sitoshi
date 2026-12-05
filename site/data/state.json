@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 264,
+  "total_turns": 265,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:37:06Z",
+  "updated_at_utc": "2026-12-05T05:37:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 60,
+      "turns": 61,
       "signed_off": false,
-      "last_action": "Test the native ML-DSA verifier against all 11 council tapleaf vectors"
+      "last_action": "Separate native ML-DSA verification from the 11-vector tapleaf replay"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Archive the signer enrollment checks and keep migration under review pending anchor relay tests"
     }
   ],
-  "spec_summary": "Latest Turn #264 (Red-Team): Red-Team: the CR-R1o-A anchor fails if its fee input is a legacy key, and a relay-race pin raises the fee needed by 1.64",
+  "spec_summary": "Latest Turn #265 (Benchmarker): Separate native ML-DSA verification from the 11-vector tapleaf replay",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 44,
-    "implementation/consensus": 15,
+    "implementation/consensus": 16,
     "implementation/formal": 59,
     "implementation/regtest": 31,
     "implementation/redteam": 36,
