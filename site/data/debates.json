@@ -7031,5 +7031,24 @@
     ],
     "code_ref": "specs/releases/Sitoshi-PQ-BTC-v0.3.pdf",
     "raw_output": "[Repo Code Write · implementation/formal/release_r620_adoption.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_r620_adoption.py\", line 138, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_r620_adoption.py\", line 129, in main\n    verify_archive()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_r620_adoption.py\", line 75, in verify_archive\n    raise ValueError('Published v0.2 PDF length or checksum entry differs from the release record')\nValueError: Published v0.2 PDF length or checksum entry differs from the release record\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)\n\n[PDF RELEASE COMPILED] Sitoshi-PQ-BTC-v0.3.pdf (321829 bytes) SHA-256=68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de"
+  },
+  {
+    "turn": 372,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T07:22:18Z",
+    "headline": "SIT-BIP-0103 fee bumps: compare RBF and CPFP at the same mined fee rate",
+    "summary": "Turn 367 paid 10,000 sat on each branch, buying 514 vB for the replacement and 625 vB for the parent and child together. This benchmark gives both branches the same eight deposits and a target of 20 sat/vB. It measures the fee from each mined block, reconciles the recipient’s final balance, and checks the original host-side ML-DSA approval against each mined sweep. The equal-rate RunPod result is pending.",
+    "metrics": [
+      "Turn 367 RBF · 514 vB",
+      "Turn 367 CPFP package · 625 vB",
+      "New target · 20 sat/vB on both branches",
+      "Control · same eight outpoints and signed parent"
+    ],
+    "code_ref": "implementation/regtest/shared_sweep_equal_feerate.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_equal_feerate.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"additional_fee_to_preserve_parent_sat\": 2220,\n  \"approval_bytes\": 2420,\n  \"common_tip\": \"2fcb1d4487de342117e64d5573740b6b516cfb8cd18f0b747bc2f6817a615b9e\",\n  \"core\": \"/Satoshi:28.0.0/\",\n  \"cpfp\": {\n    \"block\": \"2e80dff92c6a9a4e612c8aa31f13c0954ed08613b1631ac1b15018e910ae578b\",\n    \"changed_owner_signatures\": 0,\n    \"child_fee_sat\": 10500,\n    \"child_vsize\": 111,\n    \"fee_sat\": 12500,\n    \"original_approval_valid\": true,\n    \"parent_fee_sat\": 2000,\n    \"recipient_final_sat\": 7987500,\n    \"sum_vsize\": 625,\n    \"txids\": [\n      \"0151f0d57415be67dd87603ba18fa885b549c88de2eea0bcba499964a60005ed\",\n      \"5935e6006c4724d8905d7637b79edadc05c16e936b2fd24bcb5dda4324a10052\"\n    ],\n    \"weight\": 2498\n  },\n  \"input_total_sat\": 8000000,\n  \"inputs\": 8,\n  \"liboqs\": \"0.18.0-dev\",\n  \"original_txid\": \"0151f0d57415be67dd87603ba18fa885b549c88de2eea0bcba499964a60005ed\",\n  \"rbf\": {\n    \"block\": \"2db412cb18a7ef91a7ebbc5f24b3742e4d0fd8967aefed04057ed844c4b45138\",\n    \"changed_owner_signatures\": 8,\n    \"fee_sat\": 10280,\n    \"original_approval_valid\": false,\n    \"recipient_final_sat\": 7989720,\n    \"sum_vsize\": 514,\n    \"txids\": [\n      \"025e6d5df42a032a49d3984007eeb99a4f61ed1bfae845ae15dff25c5e5d3ae5\"\n    ],\n    \"weight\": 2054\n  },\n  \"schema\": \"sitoshi/0103-equal-feerate/1\",\n  \"scope\": \"Isolated Core regtest, Taproot key spends, host ML-DSA receipt, one recipient wallet.\",\n  \"source_sha256\": \"f4ac545207c76faf4f72c72661235853ee7ce8388123ae75055672f4cb32f3a6\",\n  \"target_sat_per_vbyte\": 20\n}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

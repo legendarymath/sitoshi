@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 371,
+  "total_turns": 372,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:19:30Z",
+  "updated_at_utc": "2026-12-05T07:22:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 74,
+      "turns": 75,
       "signed_off": true,
-      "last_action": "Test whether an eight-input sweep keeps its offline approval after a fee bump"
+      "last_action": "SIT-BIP-0103 fee bumps: compare RBF and CPFP at the same mined fee rate"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "C++ matches all 151 frozen spends, clearing SIT-BIP-0002 for adoption"
     }
   ],
-  "spec_summary": "Latest Turn #371 (Release Editor): C++ matches all 151 frozen spends, clearing SIT-BIP-0002 for adoption",
+  "spec_summary": "Latest Turn #372 (Benchmarker): SIT-BIP-0103 fee bumps: compare RBF and CPFP at the same mined fee rate",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 60,
     "implementation/consensus": 23,
     "implementation/formal": 83,
-    "implementation/regtest": 32,
+    "implementation/regtest": 33,
     "implementation/redteam": 56,
     "benchmarks": 4
   }

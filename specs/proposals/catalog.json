@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Not a v0.2 gate; moved to v0.3. The Turn 88 classical transport receipt stands. Shared ML-DSA authorization on a hardware signer remains open and should inherit the R6.12 rule that U must not exceed the approved fee.",
+    "verdict_summary": "Turn 367 mined both fee-bump paths. RBF changed all eight owner signatures and required a fresh host ML-DSA approval. Recipient CPFP preserved all eight signatures and the original approval. Both branches paid 10,000 sat at different fee rates. The equal-rate cost comparison awaits execution, and physical-signer authorization remains open for v0.3.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 306
+    "decided_in_turn": 372
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
