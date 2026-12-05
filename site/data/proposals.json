@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for the measured two-input HORS-SHA256 construction. Turn 611 recorded 578,212 serialized proof bytes and 119.968 ms for one-core verification. Turn 462 recorded 582,174 WU for the transaction. The catalog's 45,000-byte numeric field is a placeholder and needs correction to 578,212 for this prototype. Other constructions and batch sizes require their own measurements.",
+    "verdict_summary": "Use 578,212 serialized bytes and 119.968 ms on one core for the two-input HORS-SHA256 prototype measured in Turn 611. Its catalog signature-size field still shows the 45,000-byte paper estimate. The rejection applies to this measured construction and batch size.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1242
+    "decided_in_turn": 1250
   },
   {
     "id": "xmss-stateful-hash",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1242 closed the exceptional-addition check for its serial fixed-base circuit. All 64 exception queries were unsatisfiable, and the offset construction used 1,409 multiplication rows against 1,473 with explicit inverse checks. Turn 1241 separately verified public derivation through 1,024 outputs from an authenticated account xpub. The balanced account-point experiment awaits RunPod verification. Seed authentication, complete-proof soundness and carrier weight remain release blockers.",
+    "verdict_summary": "Turn 1248 passed on 217 scalar fixtures. Both schedules checked 63 affine joins and 189 affine multiplication equations over secp256k1. The balanced schedule reduced dependent joins from 63 to 6. This closes the pending balanced-tree comparison in the catalog. The BabyBear tree replay submitted this turn awaits verification. Seed binding, complete-proof soundness and spend weight remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1248
+    "decided_in_turn": 1250
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
