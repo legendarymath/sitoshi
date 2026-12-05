@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1001 closes the pending entropy-coding measurement for Falcon-padded-512. Across 1,024 signatures from 16 keys, the encoded items totaled 667,135 bytes with CompactSize framing, versus 673,979 trimmed and 685,056 padded. Every signature recovered byte for byte. Reconstruction plus liboqs verification took 415,354 ns per signature on the entropy path and 40,347 ns on the trimmed path. Retain standard framing for the research baseline. The small-table native comparator awaits execution. Physical peak signer RAM, signing leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Close the native small-table comparator. Turn 1006 verified all 1,024 reconstructed Falcon-padded-512 signatures. The 130-byte table produced 666,186 framed bytes versus 673,784 after trimming. Median host CPU time per reconstructed and verified signature was 54,722 ns versus 40,331 ns. Retain standard framing for the baseline. Physical signer RAM, signing leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1006
+    "decided_in_turn": 1008
   },
   {
     "id": "ml-dsa-44",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Independent R5 clearance remains open. Turn 992 used a 4,000-WU covenant cap. Turn 994 verified the confirmation wait and sponsor fee payment on stock Core 28. Turn 999 proved that six confirmed fee coins suffice and five cannot cover all nine alternative whole-rate quotes from 2 through 10 sat/vB for one modeled challenge with at most two sponsor inputs.",
+    "verdict_summary": "Record the Turn 1000 R6 receipt. With two sponsor inputs, the depth-indexed model capped a challenge at 1,495 WU and found a worst owner replacement cost of 571 sat against a 197-sat honest challenge. Z3 excluded a ratio of 2.90 or higher over the tested domain. Independent clearance of the rule and its fee-model assumptions remains open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1002
+    "decided_in_turn": 1008
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 is proposed as the freeze candidate. It removes 0x40/0x41, keeps 0x01 and the R5 0x42/A-1 rules, and deletes C-1 because A-1 implies it. External fee sponsorship moves into a 0x83 child, the pattern Turn 998 confirmed on Core 28 with 2,000- and 8,000-sat sponsors. Expected results, pending verify_cmd: zero third-party txid changes across the F, K, L and P parents; R6 accepts a strict subset of R5, and every transaction only R5 accepts uses a retired hash type; 0x42 costs +1 WU and the child route +273 WU in the model. Awaiting the RunPod receipt and Red-Team review of the R4 veto.",
+    "verdict_summary": "Record the passing Turn 1005 receipt. Across 128 R6 parents and 1,152 variants, zero valid third-party changes produced a new txid. R6 retains the R5 0x42 anchor-holder authority implicated in Turn 1004. Keep the co-owner stranding veto open. A separately enrolled recovery branch would apply only to outputs funded with that policy and requires its own execution receipt.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1005
+    "decided_in_turn": 1008
   }
 ]
