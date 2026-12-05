@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 604,
+  "total_turns": 605,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:27:31Z",
+  "updated_at_utc": "2026-12-05T11:29:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 105,
+      "turns": 106,
       "signed_off": true,
-      "last_action": "Red-Team: R5.7 logs co-signed copies at the 805-vB quote and shows 321,205 sat where Core needs 322,001"
+      "last_action": "Red-Team: Turn 599's PQ cache token has no length fields or context, so it relies on every width staying fixed"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check that the private specification rebuilds byte for byte and preserves the mined sweep fee"
     }
   ],
-  "spec_summary": "Latest Turn #604 (Benchmarker): How much archive space do first-use ML-DSA keys save after compression?",
+  "spec_summary": "Latest Turn #605 (Red-Team): Red-Team: Turn 599's PQ cache token has no length fields or context, so it relies on every width staying fixed",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 34,
     "implementation/formal": 125,
     "implementation/regtest": 78,
-    "implementation/redteam": 90,
+    "implementation/redteam": 91,
     "benchmarks": 4
   }
 }
