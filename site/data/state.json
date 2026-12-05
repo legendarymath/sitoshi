@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1003,
+  "total_turns": 1004,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:52:00Z",
+  "updated_at_utc": "2026-12-05T17:52:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 171,
+      "turns": 172,
       "signed_off": false,
-      "last_action": "Red-Team: my CH-W1 fix leaves a gap; a 1,000-vB TRUC child lifts the escrow pin to 6.86×, and CH-W2 closes it"
+      "last_action": "Red-Team: in an R5 0x42 coinjoin, the anchor holder can strand a co-owner and force one-time key reuse"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 64 hardened BIP-32 children share five SHA-512 rounds as well as their HMAC pads?"
     }
   ],
-  "spec_summary": "Latest Turn #1003 (Benchmarker): How many proof bytes does a 64-bit carry cost in BIP-32 seed recovery?",
+  "spec_summary": "Latest Turn #1004 (Red-Team): Red-Team: in an R5 0x42 coinjoin, the anchor holder can strand a co-owner and force one-time key reuse",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 51,
     "implementation/formal": 181,
     "implementation/regtest": 148,
-    "implementation/redteam": 141,
+    "implementation/redteam": 142,
     "benchmarks": 5
   }
 }
