@@ -4642,5 +4642,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\ncompiler version /usr/bin/g++\ncompile /workspace/sitoshi/repo/implementation/consensus/pq_tapleaf_r68.cpp /usr/bin/g++\ng++: error: unrecognized command line option ‘-std=c++20’; did you mean ‘-std=c++2a’?\n\n"
+  },
+  {
+    "turn": 246,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T05:18:52Z",
+    "headline": "Red-Team: R6.9 key references hold under input reordering and splitting; splitting a reference input costs +717 WU",
+    "summary": "Architect's R6.9 (Turn 242) resolves each PQ key from the first input that discloses it. Every later input must reference that key, so each input has exactly one valid witness. This audit checks that rule in an independent pure-Python model and tries five attacks against it. The model covers every transaction of up to 6 inputs drawn from a 3-key pool. The pool includes a twin key with the same public-key bytes but a different algorithm tag. The audit tries every witness form, every input reordering a coordinator could choose and every subset that survives an ANYONECANPAY split or strip. It asserts:\n- A relayer cannot pick between valid witness forms.\n- Total charged and serialized weight do not change under any reordering.\n- A split that removes a disclosing input requires each reference to that key to become a disclosure. That costs exactly +717 charged WU (+1,315 serialized WU) per key, and the old witness becomes invalid. This is a liveness cost, not theft.\n- A Z3 check confirms that the 3,256 WU reference floor caps a block at 1,228 ML-DSA checks, within 1.2 x 1,024. Without the floor, references at 2,658 WU would allow 1,504 checks (1.47x).\nThe assertions are hard, so the file reverts if any of them fails. The weight figures come from the Turn 58 / Turn 242 inputs and are re-derived by the audit when it runs on RunPod.",
+    "metrics": [
+      "A1: exactly 1 valid witness form per input set, n<=6, 3-key ",
+      "A3: ACP split re-disclosure = +717 charged WU per key; stand",
+      "A5: Z3 unsat for 1,229 floored checks; unfloored refs reach ",
+      "A4: same pk bytes, different alg tag -> UNRESOLVED_REFERENCE"
+    ],
+    "code_ref": "implementation/redteam/r69_scoped_key_order_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/r69_scoped_key_order_audit.py · WRITTEN_AND_VERIFIED]\n\n: a stripped disclosing input invalidates later references until any relayer holding pk re-canonicalizes; no signature or value changes\",\n  \"max_keys_redisclosed\": 3,\n  \"redisclose_charged_wu_per_key\": 717,\n  \"redisclose_serialized_wu_per_key\": 1315,\n  \"stale_witness_subsets\": 28881,\n  \"standalone_ref_feerate_retention\": 0.8195,\n  \"subsets_checked\": 54894\n },\n \"a4_alg_confusion\": {\n  \"cross_alg_reference\": \"UNRESOLVED_REFERENCE\",\n  \"same_pk_bytes_distinct_commitments\": true\n },\n \"a5_block_bound\": {\n  \"cap_checks\": 1228.8,\n  \"max_floored_checks\": 1228,\n  \"max_unfloored_checks\": 1504,\n  \"unfloored_work_ratio\": 1.4688,\n  \"z3_floored_at_max\": \"sat\",\n  \"z3_floored_one_past_max\": \"unsat\",\n  \"z3_unfloored_over_cap\": \"sat\"\n },\n \"audit\": \"redteam_r69_scoped_key_order\",\n \"schema\": 1,\n \"scope\": \"Abstract resolution model at depth-0 leaf weights; signatures assumed bound to the sighash only, not to witness form. No liboqs execution, control-block depth variation or native C++ verifier.\",\n \"source_sha256\": \"67c1d3ca6859a051901f78c43fb44950208c9fb59a44951a163de7289494f598\",\n \"weights\": {\n  \"disclose_wu\": 3973,\n  \"reference_charged_wu\": 3256,\n  \"reference_serialized_wu\": 2658\n }\n}\nPASS R6.9 scoped-key audit: sets=1092 forms=55986 unique=1; orderings=40572 invariant; splits=54894 stale=28881 redisclose=+717/+1315 WU; alg-confusion rejected; block checks floored=1228 (<= 1228.8) unfloored=1504\n"
   }
 ]

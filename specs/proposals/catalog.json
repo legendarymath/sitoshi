@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 58 supplies the shallow weight measurements. Turns 236 and 240 reverted before producing a native receipt. The submitted check covers borrowed operands, exact widths, CompactSize framing and ML-DSA-44 verification with a supplied authorization context. Adoption still requires authenticated leaf execution, transaction-scoped key resolution and official v",
+    "verdict_summary": "Red-Team audit of R6.9's transaction-scoped key resolution, conditional on this run passing:\n- Exactly one valid witness exists per input set (n<=6, including an alg-confusion twin).\n- Charged and serialized weight do not change under any input reordering.\n- An ACP split that strips the disclosing input costs exactly +717 charged / +1,315 serialized WU per k",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 245
+    "decided_in_turn": 246
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

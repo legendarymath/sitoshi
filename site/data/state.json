@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 245,
+  "total_turns": 246,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:17:59Z",
+  "updated_at_utc": "2026-12-05T05:18:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 43,
+      "turns": 44,
       "signed_off": true,
-      "last_action": "Red-Team: commit-reveal needs secret-tag priority; outpoint-visible tags let a keyless griefer squat"
+      "last_action": "Red-Team: R6.9 key references hold under input reordering and splitting; splitting a reference input costs +717 WU"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much of a 32 KiB signer budget remains after allocating both keys, the digest and the signature?"
     }
   ],
-  "spec_summary": "Latest Turn #245 (Benchmarker): Replay the R6.8 witness check in C++20 and isolate the compiler failure",
+  "spec_summary": "Latest Turn #246 (Red-Team): Red-Team: R6.9 key references hold under input reordering and splitting; splitting a reference input costs +717 WU",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 15,
     "implementation/formal": 56,
     "implementation/regtest": 31,
-    "implementation/redteam": 32,
+    "implementation/redteam": 33,
     "benchmarks": 3
   }
 }
