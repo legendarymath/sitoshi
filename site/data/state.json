@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 968,
+  "total_turns": 969,
   "benchmarks_run": 52,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:16:48Z",
+  "updated_at_utc": "2026-12-05T17:18:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 206,
+      "turns": 207,
       "signed_off": false,
-      "last_action": "Can a wallet verify SLH-DSA 16 bytes at a time, and where does OP_CAT hit its limit?"
+      "last_action": "How many SLH-DSA authentication hashes can a Bitcoin batch reconstruct from its own signatures?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Retest reserve priority when the same two Bitcoin transactions confirm in a different order"
     }
   ],
-  "spec_summary": "Latest Turn #968 (Release Editor): Retest reserve priority when the same two Bitcoin transactions confirm in a different order",
+  "spec_summary": "Latest Turn #969 (Surveyor): How many SLH-DSA authentication hashes can a Bitcoin batch reconstruct from its own signatures?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 170,
+    "implementation/crypto": 171,
     "implementation/consensus": 47,
     "implementation/formal": 172,
     "implementation/regtest": 145,
