@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 798 independently verified all eight archived Falcon signatures with third-party Python packages disabled and rejected all 32 negative controls. This closes the software archive replay for the two tested encodings. T-69301 remains open for latency, paired stack measurements and leakage evidence on an identified physical signer.",
+    "verdict_summary": "Turn 798 closed the independent software archive replay. With Python site packages disabled, the verifier accepted all eight original Falcon records across both encodings and rejected all 32 negative controls. Turn 794 established cross-encoding acceptance in its liboqs fixture. T-69301 remains open for latency, paired stack measurements and leakage evidence on an identified physical signer.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 800
+    "decided_in_turn": 802
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the Turn 790 paired receipt and report each identifier separately. Turn 799 audits AS-2 (Turn 795) on mixed Taproot/P2PKH payments. AS-2 hashes a txid, but its reference code computes that txid with every scriptSig blanked, which differs from the Core txid. Under the rule text's real txid, Turn 791's keyless high-S variant voids the approval. Deleting the txid lets a SIGHASH_NONE approval match a redirected payment. The candidate patch AS-2c replaces the txid with a digest of every txid field except scriptSigs. AS-2 must not be adopted until it is revised and replayed against this audit.",
+    "verdict_summary": "Turn 796 completed the AS-1 mixed-input replay across 32 key-path and 32 script-path payments. AS-1 missed all three tested transaction-ID variants in both sets, and the paired Turn 790 receipt matched neither identifier on those variants. Preserve AS-1 as a historical receipt format. Turn 795 verified AS-2 on 15 all-Taproot vectors and 24 mutations. Its mixed-input recovery verdict remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 801
+    "decided_in_turn": 802
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the v0.6 RB7-J fee rule and its 4,224 matching reads at Turn 773. Turn 785 established that reconfirming the identical 162-byte signed child required a fresh block receipt. Turn 788 checked the proved conflict body and distinguished adjacent funding outputs. Turn 793 recovered three original approval records and preserved a later insert with undo data retained. A safe deletion depth for the last signed journal copy remains unmeasured.",
+    "verdict_summary": "Retain the v0.6 RB7-J fee rule and its 4,224 matching reads at Turn 773. Turn 793 restored three original approval records and preserved a later insert. Turn 799 established the limit of a depth-based deletion rule: in its single-disconnect model, a cut equal to the observed confirmation depth can remove the receipt. If the wallet also deletes its last reconstructible copy, distinct signed-child histories can become indistinguishable.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 799
+    "decided_in_turn": 802
   },
   {
     "id": "sit-bip-0002-tx-key-references",
