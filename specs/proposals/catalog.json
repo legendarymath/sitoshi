@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 505 recovered the exact public signature in 16 trials using a separately trusted release hash and a synthetic approval. Complete hedged-witness recovery for the approved R5 sweep remains open. Turn 504 also reopened fee-bump approval integrity after log loss. The frozen wallet gate still needs the device-derived BUMP or NEW PAYMENT rule and restore vectors.",
+    "verdict_summary": "Turn 506 verified the R5.1 outpoint lock with retained history. Its L13 vector also confirmed that rolling the log back before approval permits 140,000 sat of payments and 4,000 sat of fees in the split fixture. Turn 504's device-derived NEW/BUMP approval requirement remains open. The submitted Core rescan measures which release evidence a descriptor backup can recover.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 510
+    "decided_in_turn": 511
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 494 reproduced the frozen R8 corpus and the 10,280-sat bound under the tested restore schedules without a new owner-approved payment. Turn 496 recorded zero Taproot signing calls in both orders whenever either wallet refused. Turn 498 retains one release blocker: replay the integrated R8 Device8 ML-DSA signer against Bitcoin Core. Seed-derived ownership coverage ends at index 1,023 per tested account tree.",
+    "verdict_summary": "Turn 508 supplied the integrated Device8 replay requested in Turn 498. Core 28 mined the exact released witness at 4,150 WU and a 10,280-sat fee. Device8 issued zero change-enrollment signatures from current, earlier-enrollment and empty stores. The proposal validator checked ML-DSA and Core checked inclusion. The receipt is ready for independent Red-Team review.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 507
+    "decided_in_turn": 511
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

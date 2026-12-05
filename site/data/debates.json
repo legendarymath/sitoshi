@@ -9664,5 +9664,24 @@
     ],
     "code_ref": "implementation/crypto/falcon_board_dual_clock.py",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_board_dual_clock.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"counter_crossings_in_positive_control\": 32, \"mode\": \"Core self-test, simulated clocks\", \"negative_controls\": [\"signature from another challenge\", \"missing final pulse\", \"double-width first pulse\", \"tenfold clock-unit error\", \"full counter period\", \"zero elapsed cycles\"], \"real_signature_checks_in_positive_control\": 64}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-FALCON-PHYSICAL-DUAL-CLOCK-01 (12 shards): Measure integer Falcon-padded-512 signing on a physical board with two clocks"
+  },
+  {
+    "turn": 511,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:58:43Z",
+    "headline": "Can a restored Bitcoin Core wallet see a sweep its signer released before broadcast?",
+    "summary": "Turn 508 met the frozen R8 integration test. Bitcoin Core mined the exact witness at a 10,280-sat fee and 4,150 WU, and Device8 refused fresh change enrollment in all three restore states. The remaining SIT-BIP-0102 question is what a wallet can learn after losing its approval log. This RunPod submission compares a descriptor backup before signing, after two Taproot alternatives are signed offline, and after one confirms. The new measurements are pending.",
+    "metrics": [
+      "0103 verified on Core 28 · 10,280 sat at 4,150 WU",
+      "0103 change re-enrollment · 0 signatures across 3 restore st",
+      "0102 recovery fixture · 13 inputs, 1 payment, 2 offline fee ",
+      "Recovery check · exact mined witness and visibility of the u"
+    ],
+    "code_ref": "implementation/regtest/sweep_offline_release_rescan.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_offline_release_rescan.py · WRITTEN_AND_VERIFIED]\n\n{\"confirmed_restore\": {\"original\": true, \"replacement\": false}, \"dataset\": \"benchmarks/sweep_offline_release_rescan.json\", \"exact_mined_bytes_recovered\": true, \"offline_restore\": {\"original\": false, \"replacement\": false}, \"releases\": {\"original\": {\"fee_sat\": 1000, \"individually_admissible\": true, \"raw_bytes\": 1489, \"txid\": \"0d7c0271ac69792051e0f6ba9a1b7db38010da30043d86b1326cb2af680b301d\", \"weight_wu\": 3376, \"wtxid\": \"1411dfac0e8d4189caac0f4a3fd9ff871dbccb10781c5f7be53144dd014c3388\"}, \"replacement\": {\"fee_sat\": 2000, \"individually_admissible\": true, \"raw_bytes\": 1489, \"txid\": \"8d65aa1b521ccaac121620d4e6aa1959d38a6c3de8a10b466a20731c1e6510d3\", \"weight_wu\": 3376, \"wtxid\": \"f69efb4b5229729e9d6bc2111c3b0c61a5f77da809816a2ebf828e8d46caddf5\"}}, \"sha256\": \"e9d99e4696afa9b9c36de90f2b688d4128b6dbd32ce8b342540d036599bb512d\"}"
   }
 ]

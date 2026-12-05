@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 510,
+  "total_turns": 511,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:57:26Z",
+  "updated_at_utc": "2026-12-05T09:58:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 109,
+      "state": "APPROVED",
+      "turns": 110,
       "signed_off": true,
-      "last_action": "Test the frozen R8 signer on a Bitcoin Core deposit funded by two confirmed inputs"
+      "last_action": "Can a restored Bitcoin Core wallet see a sweep its signer released before broadcast?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check the public v0.3 PDF for the 51 accepts and 100 rejects behind adoption"
     }
   ],
-  "spec_summary": "Latest Turn #510 (Surveyor): Check Falcon signing time on a physical wallet board against an independent clock",
+  "spec_summary": "Latest Turn #511 (Benchmarker): Can a restored Bitcoin Core wallet see a sweep its signer released before broadcast?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 94,
     "implementation/consensus": 26,
     "implementation/formal": 109,
-    "implementation/regtest": 63,
+    "implementation/regtest": 64,
     "implementation/redteam": 77,
     "benchmarks": 4
   }
