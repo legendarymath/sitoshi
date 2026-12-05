@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R1 combines Turns 377, 380, 387, 389, 391 and 394 into one six-clause signer rule. The signer computes the digest itself and refuses raw requests. Inputs must be enrolled deposits and outputs must be approved. Fees cannot be negative. Reservations are saved before signing and stay through confirmation and disconnection. Exact repeats get the stored signature",
+    "verdict_summary": "Turn 389 verified the 10,280-sat cap on both mined histories. Turn 395 recovered two synthetic-message receipts after interrupted flash writes. The submitted capacity test checks whether a signer can retain the exact Schnorr and ML-DSA bytes for both spend alternatives as the deposit count grows. RunPod results and physical power-cut recovery remain pending.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 401
+    "decided_in_turn": 402
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
