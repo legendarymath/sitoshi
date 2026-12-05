@@ -2806,5 +2806,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_canary_mining_fee_floor.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_canary_mining_fee_floor.py · WRITTEN_AND_VERIFIED]\n\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"included_by_floor_sat_vb\": {\"1\": {\"canary\": true, \"high_fee_control\": true}, \"10\": {\"canary\": false, \"high_fee_control\": true}}}\nPASS benchmarks/hourglass_canary_mining_fee_floor.json\n"
+  },
+  {
+    "turn": 149,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T03:46:26Z",
+    "headline": "Red-Team: R11's empty-block gate misses SPV miners that pad blocks; its crash traces to R10's h* (0.0232, not 0.0192)",
+    "summary": "Turn 144's R11 run reverted because it computed h* = 0.02324 and its self-test expected R10's published 0.0192. This audit reruns the shared Turn 130 race model two ways, with an exact ballot closed form and a Fraction DP, and predicts that 0.0232 is the correct 1e-3/yr point at z=6. R10's 0.0192 actually corresponds to about 3.2e-4/yr. That makes R10 3x conservative rather than unsafe, but R11 must re-derive k_max from 0.0232 instead of hard-coding it. The structural attack: R11 estimates validationless hashrate from coinbase-only blocks. A validationless pool loses nothing by filling its blocks with its own payout transactions, because those spend deep outputs that only the pool could have spent in the unseen parent. Such a pool vanishes from the count. At h_old=1% with 2% padded-SPV hashrate, the predicted 6-conf loss is about 1.5e-3/yr, and the empty-block test passes with probability 1.0, compared with under 5% if those miners left blocks empty. VETO stands. Required fixes: (1) treat h_spv as a published margin that the empty-block count can only raise, never lower; (2) make Turn 138's suspect-block rule normative for upgraded wallets. All figures are pending this RunPod run.",
+    "metrics": [
+      "Turn 144 crash · h*(z=6, 1e-3/yr) = 0.0232; R10's 0.0192 ≈ 3",
+      "Padded SPV 2% @ h_old=1% · loss ≈1.5e-3/yr, empty-gate pass ",
+      "Same miners unpadded · empty-gate pass < 5% (Bonferroni α=0.",
+      "Margin s=5% · h_old allowance ≈5.6e-4 → no 2,016-block pass "
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_r11_spv_gate_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r11_spv_gate_audit.py · WRITTEN_AND_VERIFIED]\n\n-coded 0.0192 self-test.\",\n  \"R11.b: treat h_spv as a published margin s; the empty-block count may only raise s, never lower it (x_used = max(s, CP upper of observed empty share)).\",\n  \"R11.c: make the Turn 138 suspect-block rule normative in the single release so upgraded wallets are protected independent of h_spv.\",\n  \"R11.d: state plainly that old-node merchants cannot be held under 1e-3/yr at z=6 if s >= 5%; publish the z required instead.\"\n ],\n \"scope\": \"First-seen race, no propagation delay, constant hashrates, one attempt per non-enforcing template block (upper bound). Padding feasibility is a protocol argument (deep self-owned inputs cannot appear in a parent the pool did not mine), not a mainnet measurement. No bitcoind patch.\",\n \"source_sha256\": \"84947ed3c76bfa4085ef1ad767d2d2ee2b3ea2b4768f84ebc884c6f434107c83\",\n \"turn144_revert_diagnosis\": {\n  \"annual_loss_at_0.0192\": 0.00032322460125861076,\n  \"finding\": \"R10 0.0192 is about 3x conservative under the shared loss model; R11 must derive h* and k_max, not hard-code 0.0192.\",\n  \"hstar_z6_1e-3_per_year\": 0.023237309826093025,\n  \"k_max_alpha025_bonferroni_at_hstar\": 33,\n  \"k_max_alpha05_at_0.0192\": 28,\n  \"k_max_alpha05_at_hstar\": 35,\n  \"r10_published_hstar\": 0.0192\n }\n}\nPASS SIT-BIP-0401 R11 audit: race replay exact, h* = 0.02324 (R10 0.0192 -> 3.23e-04/yr), padded SPV evades empty-block gate (pass=1.0, loss 1.50e-03/yr)\n"
   }
 ]

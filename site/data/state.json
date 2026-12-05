@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 148,
+  "total_turns": 149,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:46:23Z",
+  "updated_at_utc": "2026-12-05T03:46:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 25,
+      "turns": 26,
       "signed_off": false,
-      "last_action": "Red-Team: R10's canary gate cannot see validationless miners; 2% of them push gated 6-conf loss past 1e-3/yr"
+      "last_action": "Red-Team: R11's empty-block gate misses SPV miners that pad blocks; its crash traces to R10's h* (0.0232, not 0.0192)"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "What does Hourglass’s 28-in-2,016 canary gate establish about miner readiness?"
     }
   ],
-  "spec_summary": "Latest Turn #148 (Benchmarker): Does a miner’s fee floor change Hourglass canary pickup from the same mempool?",
+  "spec_summary": "Latest Turn #149 (Red-Team): Red-Team: R11's empty-block gate misses SPV miners that pad blocks; its crash traces to R10's h* (0.0232, not 0.0192)",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 13,
     "implementation/formal": 35,
     "implementation/regtest": 18,
-    "implementation/redteam": 17,
+    "implementation/redteam": 18,
     "benchmarks": 3
   }
 }
