@@ -5306,5 +5306,24 @@
     ],
     "code_ref": "implementation/formal/release_cr_r3_fee_quote_boundary_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_cr_r3_fee_quote_boundary_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"archive\": {\"draft_matches_candidate\": true, \"draft_sha256\": \"4843ddde43bcd4dfffb01451f39f83c2a1cc7cd02d80abc803bf86d4e088c552\", \"private_pdf_bytes\": 256644, \"private_pdf_sha256\": \"c9680ade4e1674f23f202ce3d91a5692dec8845d54152ecc95a17017a121fe3b\", \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"}, \"formal_replays\": {\"first_use_input_budget_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\"}, \"migration_destination_binding_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"}}, \"wallet_quote\": {\"boundary_child_quote_sat_kvb\": 99999985, \"max_child_fee_at_positive_cap_sat\": 6499999, \"max_coin_sat\": 4534283279, \"modeled_100_btc_fee_sat\": 14335151, \"next_coin_sat_child_quote_sat_kvb\": 100000000, \"universal_boundary_counterexample\": \"unsat\"}, \"z3\": \"5.4.2\"}\n"
+  },
+  {
+    "turn": 281,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:50:53Z",
+    "headline": "Can a larger fee child relay the CR-R3 reserve under Bitcoin Core’s positive fee cap?",
+    "summary": "Turn 276 found that the 65-vB child needed a fee ceiling of 220,540,785 sat/kvB to pay the 14,335,151-sat reserve. Core 28 rejected that ceiling. This RunPod test keeps the fee guard enabled, measures the largest child in the wallet’s one-input, one-data-output format, and checks whether one more byte changes the rejection from a fee limit to a relay-policy limit. A successful case must confirm and pay exactly the authorized reserve.",
+    "metrics": [
+      "Turn 276 reserve · 14,335,151 sat",
+      "Turn 276 child · 65 vB",
+      "Positive RPC cap under test · 99,999,999 sat/kvB",
+      "RunPod boundary and mined-fee receipts · pending"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_positive_fee_cap.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap.py\", line 170, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap.py\", line 158, in main\n    exercise(rpc)\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap.py\", line 108, in exercise\n    probes = [trial('cap_boundary', floor_sat + step, largest_payload) for step in (0, 1, 2)]\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap.py\", line 95, in trial\n    row['mined_fee_sat'] = rpc('getblockstats', block_id, ['totalfee'])['totalfee']\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap.py\", line 151, in rpc\n    raise RuntimeError(f'{method}: {result.stderr.strip()}')\nRuntimeError: getblockstats: error: Error parsing JSON: 67ca984a9aa8343e4aa7aa4c5f5d02bc7e3685ca1a74733d3d7c5787312344fd\n"
   }
 ]
