@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team opens blocker B7; the RunPod check is pending. The frozen R1-F text applies the fallback max(weight, ceil(r_FE·K)) 'automatically' on any platform measuring r_FE above 1,483/K = 1.02594. If each node uses its own CPU's r_FE, x86 nodes accept a 2,696-disclosure, 3,999,186 WU block that any node above 1.02594 rejects, which is a chain split. Without the fallback, the 1.2× budget breaks above 1.02641.",
+    "verdict_summary": "Turn 1141 established stock Core block carriage at 2,592 WU. In Turn 1151 the reconstructed 2,586-WU spend failed source, standard-peer and permissive-peer mempool preflight on the reserved Taproot leaf version. The source never announced it. Both receivers returned the exact 222-byte ordinary payment control. Relay under an FE-1-aware policy and ARM64 pricing or its specified fallback remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1155
+    "decided_in_turn": 1156
   }
 ]
