@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 616,
+  "total_turns": 617,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:42:20Z",
+  "updated_at_utc": "2026-12-05T11:42:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 132,
+      "turns": 133,
       "signed_off": false,
-      "last_action": "Measure the two-input STARK and two direct SLH-DSA checks on the same RunPod CPU"
+      "last_action": "The two-input STARK measured 578,212 bytes. Replace the catalog’s 45,000-byte estimate."
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Verify the private draft’s fee outcomes offline and check the public v0.4 checksum"
     }
   ],
-  "spec_summary": "Latest Turn #616 (Benchmarker): Can a sweep wallet reuse outpoint memory across 1,024 funding transactions?",
+  "spec_summary": "Latest Turn #617 (Surveyor): The two-input STARK measured 578,212 bytes. Replace the catalog’s 45,000-byte estimate.",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
