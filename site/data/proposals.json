@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 938 measured five independent padded Falcon checks in 205,237 ns of median batch CPU time on one pinned RunPod CPU. Their two-item witnesses occupied 7,850 B of the 8,192 B budget. The ML-DSA-44 control fit two checks in 7,478 B and took 59,629 ns. These figures cover host verification. Physical-signer RAM, signing latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 938 adds host verification evidence for Falcon-padded-512. Five independently keyed, 1,570-byte frames occupied 7,850 bytes of the 8 KiB budget and took 205,237 ns median batch CPU time. Turn 891 covers the software signer round trip. Physical-signer memory, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 943
+    "decided_in_turn": 945
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the FIPS 204 software profile and the R6.20 framing verified in Turn 359. The candidate hint encoding has a separate research test. Its acceptance criteria include byte-for-byte recovery of each signed fixture, successful liboqs verification, and reporting both framed item size and paired decode-plus-verify time. The RunPod measurement is pending.",
+    "verdict_summary": "Retain FIPS 204 ML-DSA-44 with the adopted R6.20 framing. Turn 940 verified exact signature recovery on 32 signed fixtures. Rice packing saved 32–46 framed bytes per fixture, with a 39-byte median saving and a 36,279 ns paired median decode-plus-verify penalty in Python/liboqs. Keep the alternate wire format experimental. The submitted counting bound will quantify the scope for further worst-case savings from hint encoding alone.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 940
+    "decided_in_turn": 945
   },
   {
     "id": "stark-sig-aggregation",

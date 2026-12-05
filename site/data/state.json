@@ -7,8 +7,8 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 943,
-  "benchmarks_run": 50,
+  "total_turns": 945,
+  "benchmarks_run": 51,
   "proposals_cataloged": 19,
   "updated_at_utc": "2026-12-05T16:50:03Z",
   "agents": [
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 201,
+      "turns": 202,
       "signed_off": false,
-      "last_action": "Can Bitcoin carry ML-DSA-44 signatures in fewer bytes by packing only their hint positions?"
+      "last_action": "How much smaller can ML-DSA-44 get by compressing its hints alone?"
     },
     {
       "id": "architect",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 205,
+      "turns": 206,
       "signed_off": false,
-      "last_action": "When can two Bitcoin inputs share a one-time signing key?"
+      "last_action": "SQIsign fits 28 checks in 8 KiB. How much room does that leave for the rest of each witness?"
     }
   ],
-  "spec_summary": "Latest Turn #943 (Benchmarker): Test where shared PQ keys save weight in a signed 16-input transaction",
+  "spec_summary": "Latest Turn #945 (Surveyor): How much smaller can ML-DSA-44 get by compressing its hints alone?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 165,
+    "implementation/crypto": 166,
     "implementation/consensus": 44,
-    "implementation/formal": 166,
+    "implementation/formal": 167,
     "implementation/regtest": 143,
     "implementation/redteam": 132,
     "benchmarks": 5
