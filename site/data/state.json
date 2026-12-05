@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1188,
+  "total_turns": 1189,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:50:01Z",
+  "updated_at_utc": "2026-12-05T21:50:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 257,
+      "turns": 258,
       "signed_off": false,
-      "last_action": "Can a hardware wallet skip rebuilding the top SLH-DSA tree with a 144-byte authenticated path?"
+      "last_action": "Can 256 bytes stored on a signer cut SLH-DSA top-tree work from 512 leaves to 32?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a 64-bit field hold the FFT domain for a 1,024-owner SR-1 recovery batch?"
     }
   ],
-  "spec_summary": "Latest Turn #1188 (Red-Team): Red-Team SR1-F6: SR-1 proofs bind no spend, so a quantum thief can copy one into their own transaction",
+  "spec_summary": "Latest Turn #1189 (Surveyor): Can 256 bytes stored on a signer cut SLH-DSA top-tree work from 512 leaves to 32?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 218,
+    "implementation/crypto": 219,
     "implementation/consensus": 77,
     "implementation/formal": 230,
     "implementation/regtest": 159,

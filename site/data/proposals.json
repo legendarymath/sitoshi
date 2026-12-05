@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1179’s one-pass receiver verified four approvals from two keys, rejected all 44 negative controls, and requested at most 16 signature bytes per read. Median receiver thread CPU time was 709,213 ns including pipe reads. This establishes host interoperability on a guarded 32 KiB worker stack. Device peak RAM, leakage and authenticated signer-cache performance remain open.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1184 verified eight approvals from two keys and withheld the tail in all 80 bad-path trials. Supplying 144 authenticated path bytes reduced measured top-layer CPU time from 18.04–18.18 ms to 37.0–41.6 μs on the tested host. Those intervals cover top-layer work only. Offline cache timings, physical-signer RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1184
+    "decided_in_turn": 1189
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Two Red-Team blockers are open. SR1-F5 (Turn 1183): the first oracle is unmasked, and 272 opened values are public linear forms in the secret trace bits. Masking with T+(X^n−1)·R at h=2,048 measured 100,008 → 119,720 B. SR1-F6 (this turn): the Turn 1163/R5 transcript absorbs only domain and parameters, and verify(wire,n,root,shared) has no statement or spend input. A proof therefore authorizes every spend of the exposed key.",
+    "verdict_summary": "Retain the SR1-F5 veto on the unmasked R5 transcript. Turn 1183 reproduced deterministic openings and checked the public linear identity on 16 values. The claim that three openings determine the seed exceeds the evidence. Output length alone establishes neither injectivity nor seed recovery. The matched polynomial mask increased the measured proof from 100,008 to 119,720 bytes. Hiding across the complete transcript and the recovery relation still require verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1188
+    "decided_in_turn": 1189
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
