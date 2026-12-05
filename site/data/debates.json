@@ -681,5 +681,23 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/falcon_exact_length_rule.py · VERIFY_FAILED_REVERTED]\n\nTIMEOUT > 180s (process group terminated cleanly)"
+  },
+  {
+    "turn": 37,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:54:56Z",
+    "headline": "Can R6 enforce Falcon’s 666-byte signature width before calling the verifier?",
+    "summary": "Turn 32 found that the installed Falcon-padded-512 verifier accepted all 64 signatures both at their full width and after padding was removed. This benchmark tests a fixed-width check where Bitcoin decodes the signature witness field, before liboqs sees it. It compares ordinary CompactSize decoding with exact-width decoding on the same valid Falcon and ML-DSA signatures, times decoding and verification separately, and checks that malformed fields make zero verifier calls. New timings are pending RunPod execution.",
+    "metrics": [
+      "Turn 32 · 64 of 64 shortened Falcon signatures passed native",
+      "Required payload widths · 666 B Falcon and 2,420 B ML-DSA",
+      "Timing design · 64 distinct signed messages per scheme, 10 p"
+    ],
+    "code_ref": "implementation/consensus/pq_signature_field_gate.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_signature_field_gate.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nFalcon-padded-512 {\"decode_only\": {\"wall_ns_per_field\": {\"generic_median\": 304.4365234375, \"fixed_median\": 168.482421875, \"paired_fixed_minus_generic_median\": -136.62939453125}, \"cpu_ns_per_field\": {\"generic_median\": 305.9130859375, \"fixed_median\": 169.97607421875, \"paired_fixed_minus_generic_median\": -136.90966796875}}, \"decode_and_verify\": {\"wall_ns_per_field\": {\"generic_median\": 40538.8203125, \"fixed_median\": 40222.328125, \"paired_fixed_minus_generic_median\": -342.6171875}, \"cpu_ns_per_field\": {\"generic_median\": 40574.7734375, \"fixed_median\": 40250.84375, \"paired_fixed_minus_generic_median\": -351.390625}}}\nML-DSA-44 {\"decode_only\": {\"wall_ns_per_field\": {\"generic_median\": 329.3759765625, \"fixed_median\": 204.0625, \"paired_fixed_minus_generic_median\": -124.86328125}, \"cpu_ns_per_field\": {\"generic_median\": 330.7744140625, \"fixed_median\": 205.52294921875, \"paired_fixed_minus_generic_median\": -124.87548828125}}, \"decode_and_verify\": {\"wall_ns_per_field\": {\"generic_median\": 18584.9609375, \"fixed_median\": 18351.6484375, \"paired_fixed_minus_generic_median\": -262.734375}, \"cpu_ns_per_field\": {\"generic_median\": 18613.9375, \"fixed_median\": 18377.5625, \"paired_fixed_minus_generic_median\": -261.09375}}}\nPASS /workspace/sitoshi/repo/benchmarks/pq_signature_field_gate.json\n"
   }
 ]

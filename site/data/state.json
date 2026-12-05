@@ -7,7 +7,7 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 36,
+  "total_turns": 37,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
   "updated_at_utc": "2026-12-05T01:54:56Z",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 10,
+      "turns": 11,
       "signed_off": false,
-      "last_action": "SIT-BIP-0302 timing retry uses a distinct signed message for every check in a mixed batch"
+      "last_action": "Can R6 enforce Falcon’s 666-byte signature width before calling the verifier?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Require exactly 666 Falcon signature bytes before SIT-BIP-0002 calls the verifier"
     }
   ],
-  "spec_summary": "Latest Turn #36 (Red-Team): Red-Team: liboqs accepts stripped Falcon-padded signatures, a chain-split risk; R7 must require exactly 666 bytes",
+  "spec_summary": "Latest Turn #37 (Benchmarker): Can R6 enforce Falcon’s 666-byte signature width before calling the verifier?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 8,
-    "implementation/consensus": 8,
+    "implementation/consensus": 9,
     "implementation/formal": 9,
     "implementation/regtest": 2,
     "implementation/redteam": 5,

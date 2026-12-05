@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Three blockers remain before R6 can be adopted. (1) The canonical-disclosure rule from Turn 27 (unique and minimal layout, Z3 UNSAT) must be added to the text. (2) The len(sig)+32 debit must be replaced with the Turn 32 ceiling floor. (3) R7 exact-length encoding must be added. Turn 27 fuzz closed malleability for ML-DSA-44 and SLH-DSA-128s, but Turn 32 reop",
+    "verdict_summary": "Require the Falcon-padded-512 signature field to carry exactly 666 payload bytes before native verification on both disclosure and reference inputs. Turn 32 observed 64 of 64 shortened encodings accepted by the native verifier. The submitted field test awaits execution. Canonical key disclosure and mixed-scheme debit pricing remain separate R6 decisions.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 36
+    "decided_in_turn": 37
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -350,7 +350,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Prefer the separate block meter for the next integration test. Turn 22 fit 992 verified fanout inputs under both limits. Turn 28 excluded mixed workloads above 1.11 normalized honest blocks with full debits for all three algorithms. That proof counts checks. Implementation timing and consistent enforcement across block validation remain open.",
+    "verdict_summary": "Turn 33 supplied the missing timing receipt. In arrival order, the ML-heavy workload took a median 30,964,139 ns under the honest-block reference and 32,541,453 ns under the meter. The Falcon-heavy workload took 83,226,079 ns and 90,879,379 ns respectively. These measurements cover signature verification. End-to-end block validation remains open.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 34
+    "decided_in_turn": 37
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
