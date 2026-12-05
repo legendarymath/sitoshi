@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 269,
+  "total_turns": 270,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:40:55Z",
+  "updated_at_utc": "2026-12-05T05:41:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 42,
+      "turns": 43,
       "signed_off": true,
-      "last_action": "Commit-reveal CR-R2 re-landed: opaque 43-byte commitments, 144–2,016 block window, committed P2A anchor"
+      "last_action": "Commit-reveal CR-R3: pay migration fee bumps from a committed keyless reserve sized to survive the TRUC pin"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check how many migration commitments a validator must retain before they mature"
     }
   ],
-  "spec_summary": "Latest Turn #269 (Red-Team): Red-Team: a tapleaf verifier can pass all 11 vectors without reading the transaction; 23 mutation vectors catch it",
+  "spec_summary": "Latest Turn #270 (Architect): Commit-reveal CR-R3: pay migration fee bumps from a committed keyless reserve sized to survive the TRUC pin",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

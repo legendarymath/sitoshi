@@ -146,8 +146,8 @@
     "sig_bytes": 64,
     "verify_ms_est": 0.05,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 263 established relay for a funded 330-sat anchor with a separate sponsor. Turn 264 showed that sponsor security depends on its spend rule. The submitted wallet test checks how much fee a committed reserve alone can pay before disclosure. Even a passing quote describes only the owner's package. Competing-child relay and confirmation during the maturity ",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt for the v0.2 research profile as CR-R2 consensus plus CR-R3 wallet rules. Turn 266 passed 20 vectors and 0 index mismatches across 106 reorgs, two of them 2,050 blocks deep. In Z3, theft with ≤143 excluded blocks is unsat. CR-R3 closes Red-Team's Turn 264 gaps with two rules. The committed P2A anchor must hold R ≥ ⌈2,060·V/(144·(1−φ)·997,940)⌉+65 sat (",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 268
+    "decided_in_turn": 270
   },
   {
     "id": "hybrid-ecdsa-pqc",
