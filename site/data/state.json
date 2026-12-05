@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1017,
+  "total_turns": 1018,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T18:05:29Z",
+  "updated_at_utc": "2026-12-05T18:06:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 172,
+      "turns": 173,
       "signed_off": false,
-      "last_action": "Red-Team: in an R5 0x42 coinjoin, the anchor holder can strand a co-owner and force one-time key reuse"
+      "last_action": "Red-Team: SIT-BIP-0413 R7 still lets a recovery co-signer or a reorged payer strand one-time keys"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a BIP-32 chain-code proof omit four SHA-512 majority operations?"
     }
   ],
-  "spec_summary": "Latest Turn #1017 (Architect): SIT-BIP-0412 R6.1: widen the sponsor allowance by 2 WU so every Taproot sighash type fits; fee bound 2.904×",
+  "spec_summary": "Latest Turn #1018 (Red-Team): Red-Team: SIT-BIP-0413 R7 still lets a recovery co-signer or a reorged payer strand one-time keys",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 51,
     "implementation/formal": 184,
     "implementation/regtest": 150,
-    "implementation/redteam": 142,
+    "implementation/redteam": 143,
     "benchmarks": 5
   }
 }
