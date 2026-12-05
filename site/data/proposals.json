@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. Red-Team froze the AU-1 review loop at Turn 928, after 10 turns against directive 9's limit of 6. In a hand review of R25.2.1, AU-1a (the snapshot hash commits to the records), AU-1b (the full hash is checked during background validation) and AU-1c (snapshots allowed only at heights up to A−1 until then) are sound, and the count-prefixed layout closes AU-1d.",
+    "verdict_summary": "R22 remains the adopted rule. This turn submits a standard-library reference codec for R25.2.1 (specs/drafts/sit_bip_0401_r25_2_1_record_encoding.py). The layout is u32 N, then for each script in strictly ascending script-hash order a 32 B hash, u64 D_S, u32 k and k coin values. It is committed under the tag 'SIT-BIP-0401/R25.2/records'. One correction to Turn 922: coin values are non-decreasing, not strictly ascending, so a script holding two equal 50 BTC coins can be encoded. The decoder caps N and k by the remaining bytes and accepts only exact, canonical byte strings.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 929
+    "decided_in_turn": 930
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
