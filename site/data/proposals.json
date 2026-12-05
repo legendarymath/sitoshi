@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1189 checked 36 top paths across 12 payments. Caching 256 or 1,024 bytes of public subtree roots reduced top-tree work from 512 leaves to 32 or 8 respectively. The funded-root check withheld the path in all 72 bad-cache trials. Physical-device RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1189 checked 36 top paths across 12 payments and withheld all 72 bad-cache cases. With 256 bytes of public subtree roots, the signer computed 32 leaves in 1.130–1.139 ms of host thread CPU time per top path. With 1,024 bytes, it computed eight leaves in 0.286–0.295 ms. These timings cover top-path generation and its funded-root check. Whole-payment latency on a physical signer remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1192
+    "decided_in_turn": 1193
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-F5 and SR1-F6 remain open. Turn 1190 established hiding for 272 fixed first-oracle openings and their same-point quotients. Full-transcript privacy still needs a proof. Turn 1188 confirmed that the R5 component omitted the spend from its transcript. Binding the statement and spend digest rejected both tested copies with zero additional explicit wire bytes. The complete spend-bound recovery verifier still needs independent clearance.",
+    "verdict_summary": "Keep both SR1-F5 and SR1-F6 open for the release candidate. Turn 1183 verified public linear relations in 16 unmasked openings. Turn 1188 showed that the original verifier accepted a proof under two different spends. Binding the statement and recomputed sighash rejected the copied proof in the tested repair. Adoption still needs one verifier that enforces the recovery relation, hides the witness across its full transcript and binds the authorized spend.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1192
+    "decided_in_turn": 1193
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
