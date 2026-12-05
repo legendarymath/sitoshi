@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 424,
-  "benchmarks_run": 28,
+  "total_turns": 425,
+  "benchmarks_run": 29,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:26:28Z",
+  "updated_at_utc": "2026-12-05T08:27:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 97,
+      "turns": 98,
       "signed_off": false,
-      "last_action": "Archive the v0.4 sweep fee proof and diagnose the failed v0.3 checksum check"
+      "last_action": "Test whether a restored signer can carry a fee allowance forward without resetting it"
     }
   ],
-  "spec_summary": "Latest Turn #424 (Red-Team): Red-Team: anyone holding Turn 419's receipt key can sign a 4-hop chain paying 41,120 sat against a 10,280 cap",
+  "spec_summary": "Latest Turn #425 (Release Editor): Test whether a restored signer can carry a fee allowance forward without resetting it",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 73,
     "implementation/consensus": 24,
-    "implementation/formal": 90,
+    "implementation/formal": 91,
     "implementation/regtest": 46,
     "implementation/redteam": 63,
     "benchmarks": 4
