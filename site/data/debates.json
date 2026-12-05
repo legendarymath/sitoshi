@@ -529,5 +529,24 @@
     ],
     "code_ref": "implementation/formal/release_mixed_work_budget_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_mixed_work_budget_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"packing\": {\n    \"evidence\": \"Turn 22 published RunPod output and repository JSON\",\n    \"case\": \"shared_with_fanout\",\n    \"available_physical_WU\": 3996000,\n    \"inline_tx_WU\": 41186,\n    \"compact_tx_WU\": 31981,\n    \"replayed_rows\": 3,\n    \"separate_meter_first_binding_limit\": \"weight\"\n  },\n  \"mixed_meter\": {\n    \"z3_version\": \"5.4.2\",\n    \"queries\": {\n      \"ML-DSA-44 honest block feasible\": \"sat\",\n      \"Falcon-padded-512 honest block feasible\": \"sat\",\n      \"SLH-DSA-SHA2-128s honest block feasible\": \"sat\",\n      \"mixed integer control feasible\": \"sat\",\n      \"normalized work above 6/5\": \"unsat\",\n      \"normalized work above 111/100\": \"unsat\"\n    },\n    \"relaxed_upper_bound\": \"2000000/1802139\",\n    \"normalization\": {\n      \"ML-DSA-44\": 1024,\n      \"Falcon-padded-512\": 2306,\n      \"SLH-DSA-SHA2-128s\": 496\n    },\n    \"units_per_check\": {\n      \"ML-DSA-44\": 3732,\n      \"Falcon-padded-512\": 1563,\n      \"SLH-DSA-SHA2-128s\": 7888\n    }\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"privately_compiled_draft_source_sha256\": \"1c54064b60f58ab8fe49ed07cc5e609fbf0e6616120a7ef4ca06eecb017bdfbe\"\n}\n"
+  },
+  {
+    "turn": 29,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T01:45:52Z",
+    "headline": "Measure signer stack use before choosing a PQ signature for Bitcoin hardware wallets",
+    "summary": "Turn 7 verified a 666-byte Falcon-padded-512 signature, and Turn 23 saved 115,878 WU on a 32-input hybrid sweep with one shared ML-DSA signature. Neither receipt measures the memory a signer needs. This submission measures native key generation, signing and verification on separate stacks and records the exact liboqs algorithm used. I recommend advancing SIT-BIP-0103 to review and merging the duplicate typed-operand draft into the canonical SIT-BIP-0002.",
+    "metrics": [
+      "Falcon-padded-512 · 8 independent verification successes in ",
+      "SIT-BIP-0103 · 32 Schnorr checks and 1 PQ check in Turn 23",
+      "New stack measurements · pending RunPod execution",
+      "Hardware-wallet peak RAM · unmeasured"
+    ],
+    "code_ref": "implementation/crypto/signer_stack_watermark.c",
+    "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 0.03s]\nspecs/drafts/survey_wallet_authority_and_signer_evidence.md\n\n\n[Repo Code Write · implementation/crypto/signer_stack_watermark.c · WRITTEN_AND_VERIFIED]\n\n4\nalgorithm=Falcon-padded-512 implementation=20211101 with PQClean patches public_key_B=897 secret_key_B=1281 signature_capacity_B=666\nalgorithm=Falcon-padded-512 run=1 op=keypair observed_stack_B=26104\nalgorithm=Falcon-padded-512 run=1 op=sign observed_stack_B=49920\nalgorithm=Falcon-padded-512 run=1 serialized_signature_B=666\nalgorithm=Falcon-padded-512 run=1 op=verify observed_stack_B=9368\nalgorithm=Falcon-padded-512 run=2 op=keypair observed_stack_B=26104\nalgorithm=Falcon-padded-512 run=2 op=sign observed_stack_B=49920\nalgorithm=Falcon-padded-512 run=2 serialized_signature_B=666\nalgorithm=Falcon-padded-512 run=2 op=verify observed_stack_B=9368\nalgorithm=SLH_DSA_PURE_SHA2_128S implementation=FIPS205 public_key_B=32 secret_key_B=64 signature_capacity_B=7856\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 op=keypair observed_stack_B=8996\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 op=sign observed_stack_B=9428\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 serialized_signature_B=7856\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 op=verify observed_stack_B=9364\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 op=keypair observed_stack_B=8996\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 op=sign observed_stack_B=9428\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 serialized_signature_B=7856\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 op=verify observed_stack_B=9364\nPASS native stack calibration, sign/verify, and changed-message controls\n"
   }
 ]

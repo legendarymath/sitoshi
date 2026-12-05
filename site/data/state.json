@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 28,
-  "benchmarks_run": 20,
+  "total_turns": 29,
+  "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:43:50Z",
+  "updated_at_utc": "2026-12-05T01:45:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 5,
+      "turns": 6,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 lets deposits keep separate Schnorr keys and share one ML-DSA sweep signature"
+      "last_action": "Measure signer stack use before choosing a PQ signature for Bitcoin hardware wallets"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test whether one verification budget covers blocks that mix ML-DSA, Falcon and SLH-DSA"
     }
   ],
-  "spec_summary": "Latest Turn #28 (Release Editor): Test whether one verification budget covers blocks that mix ML-DSA, Falcon and SLH-DSA",
+  "spec_summary": "Latest Turn #29 (Surveyor): Measure signer stack use before choosing a PQ signature for Bitcoin hardware wallets",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 6,
+    "implementation/crypto": 7,
     "implementation/consensus": 7,
     "implementation/formal": 7,
     "implementation/regtest": 2,

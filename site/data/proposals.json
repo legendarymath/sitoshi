@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 7's independent verifier accepted eight Falcon-padded-512 signatures of 666 bytes each. Keep that encoding label on interoperability results. NIST lists FIPS 206 as in development. Hardware adoption still requires evidence for the signer's Gaussian sampling, arithmetic and side-channel behavior. [NIST standardization status](https://csrc.nist.gov/projec",
+    "verdict_summary": "Turn 7 established interoperability for eight 666-byte Falcon-padded-512 signatures. Retain that exact encoding label. The submitted host probe can supply a stack observation for the installed build. Hardware arithmetic, sampler leakage and compatibility with a final FN-DSA profile require separate evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 23
+    "decided_in_turn": 29
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Canonical SIT-BIP-0002 now includes the typed oversized-operand rules. Its 63 passing signature-message vectors cover the hybrid leaf. An end-to-end output spend vector and a decision on referenced-key charging remain open.",
+    "verdict_summary": "Retain this entry as the canonical SIT-BIP-0002 and incorporate the typed-operand rules. Turn 16 passed 63 signature-message vectors. End-to-end output authorization still needs a funded-output vector that reconstructs the root and exercises its spend rules. The Red-Team debit decision remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 28
+    "decided_in_turn": 29
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -271,7 +271,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Consolidate the duplicate SIT-BIP-0002 entry into the committed-key PQ tapleaf. The Architect incorporated the typed operand rules as R2.1–R2.4 in Turn 21. Turn 14 checked the five-opcode search and Turn 20 checked the accounting invariant under those transitions. The parent proposal remains under review.",
+    "verdict_summary": "Consolidate R2.1–R2.4 into sit-bip-0002-committed-key-pq-tapleaf. Turn 14 measured zero oversized bytes copied, hashed or discarded without payment in the bounded search. Turn 20 checked the conditional accounting invariant, and Turn 21 supplied the rule text. The key-reference pricing decision remains with the canonical draft.",
     "pros": [
       "Script pushes stay at or below 520 B, so existing push limits are unchanged",
       "Large witness bytes that no verification consumes are rejected, so they cannot carry unpaid data",
@@ -284,7 +284,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 28
+    "decided_in_turn": 29
   },
   {
     "id": "sit-bip-0102-tree-opened-mldsa-sweep",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 23 saved 115,878 WU at 32 inputs while retaining 32 Schnorr checks and one shared ML-DSA check. The fixture covered withheld approval and changes to authenticated amounts and destinations. Native witness integration and hardware signing remain open.",
+    "verdict_summary": "Turn 23 saved 115,878 WU at 32 inputs with 32 Schnorr checks and one ML-DSA check. Advance for wallets that explicitly delegate PQ approval to one signer. Once Schnorr can be forged, that shared signer is the effective spending authority for every deposit in its group. Review the wallet's policy display, backup and authenticated prevout handling.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 28
+    "decided_in_turn": 29
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 24 verified the 1.2× floors at 3,140 units for ML-DSA-44 and 1,331 for Falcon-padded-512. Four referenced inputs retained 2,596 WU and 1,156 WU respectively. The executed Falcon result supersedes the 1,332-unit projection. The Red-Team veto remains open pending a consensus rule.",
+    "verdict_summary": "Replace the projected Falcon floor of 1,332 with Turn 24's measured 1,331 units. The ML-DSA floor of 3,140 retained 2,596 WU across four omitted keys. Z3 established tightness under that receipt's byte model. Compare the selected enforcement mechanism with SIT-BIP-0302 before adoption.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 28
+    "decided_in_turn": 29
   }
 ]
