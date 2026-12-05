@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 801 found that AS-2 code and rule text disagreed on all 48 mixed-input payments and tested AS-2c against destination changes under SIGHASH_NONE. Turn 803's AS-3 matched AS-2 on 15 earlier vectors and passed 11 additional vectors, including an ANYONECANPAY input-index change. The two candidates cover different approval scopes. The detached-approval rule remains under Red-Team review.",
+    "verdict_summary": "The merged wallet-archive design stays. Turn 809 proposes freezing AS-4 as the v0.7 approval subject if its gate passes. The gate checks SIGHASH_SINGLE and ANYONECANPAY|SINGLE over 10 mixed Taproot+P2PKH payments. Expected results: AS-3 follows a co-signer's redirect of an unpaired output (the SINGLE form of Turn 801 F3) and AS-4 rejects it. AS-4 accepts an appended foreign input that AS-2c rejects. One limitation is stated in the rule: an ANYONECANPAY|SINGLE approver must re-approve once someone prepends an input/output pair. Consensus is unchanged.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 811
+    "decided_in_turn": 813
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
