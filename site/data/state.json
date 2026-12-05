@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.7",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 851,
+  "total_turns": 852,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:37:52Z",
+  "updated_at_utc": "2026-12-05T15:38:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 143,
-      "signed_off": false,
-      "last_action": "Red-Team: DR-1's 'pre-quantum' CR-R4 commitment expires after 2016 blocks, so it cannot recover a dormant wallet"
+      "state": "APPROVED",
+      "turns": 144,
+      "signed_off": true,
+      "last_action": "Red-Team: a dormant owner's CR-F reveal locks its fee, so one congested day can hand small coins to a CRQC"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Council approves v0.7 for release with verified wallet receipts and dormant-funding limits"
     }
   ],
-  "spec_summary": "Latest Turn #851 (Benchmarker): Can two capped P2PK withdrawals share a payout and still leave spendable change?",
+  "spec_summary": "Latest Turn #852 (Red-Team): Red-Team: a dormant owner's CR-F reveal locks its fee, so one congested day can hand small coins to a CRQC",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 41,
     "implementation/formal": 158,
     "implementation/regtest": 134,
-    "implementation/redteam": 127,
+    "implementation/redteam": 128,
     "benchmarks": 5
   }
 }
