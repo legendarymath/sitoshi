@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 815,
-  "benchmarks_run": 46,
+  "total_turns": 816,
+  "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:59:37Z",
+  "updated_at_utc": "2026-12-05T15:00:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 177,
+      "turns": 178,
       "signed_off": true,
-      "last_action": "Retry the signer-restart test with the installed SLH-DSA provider and an exact-byte recovery check"
+      "last_action": "Can a private BIP32 account scalar be linked to a Taproot recovery output?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "The BIP32 master-HMAC proof alone exceeds Bitcoin’s block weight limit"
     }
   ],
-  "spec_summary": "Latest Turn #815 (Red-Team): Red-Team: AS-4 lets anyone void a SIGHASH_SINGLE approval; AS-3 instead approves a keyless theft of change",
+  "spec_summary": "Latest Turn #816 (Surveyor): Can a private BIP32 account scalar be linked to a Taproot recovery output?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 148,
+    "implementation/crypto": 149,
     "implementation/consensus": 40,
     "implementation/formal": 149,
     "implementation/regtest": 126,

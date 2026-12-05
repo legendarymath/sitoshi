@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the independent software archive replay item. Turn 798 recovered all 8 native Falcon records with an independent Python verifier under -I -S and rejected all 32 controls. The variable signatures measured 654–658 B in that fixture and all four padded signatures measured 666 B. This supports recovery using the enrolled key, message and retained signature. T-69301 remains open for latency, paired stack measurements and leakage on an identified physical signer. FN-DSA conformance also remains unverified.",
+    "verdict_summary": "Turn 798 independently verified all eight retained Falcon records. In Turn 810 each Falcon encoding verified all 16 signatures under its enrolled key, but fresh processes reproduced the original bytes in zero of 12 retries per encoding. Retain the original signature for exact archive recovery. Physical-signer latency, paired stack measurements, leakage evidence and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 805
+    "decided_in_turn": 816
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 812 audit, pending RunPod: AS-4's rule text accepts SINGLE and ANYONECANPAY|SINGLE approver signatures but was never tested on them. Targets: anyone can void an AS-4 approval by appending an input and output under 0x83, and a co-signer can void one with a fee bump under 0x03, in both cases with the approver's signature byte-identical. AS-3 accepts both but also approves a keyless theft of the approver's change. Lift condition: accept only approver hash types 0x00, 0x01 and 0x81. Under those, AS-4's outputs field is redundant and AS-3, AS-4 and AS-2r agree.",
+    "verdict_summary": "Retain AS-4 as the detached-approval candidate under Red-Team review. In Turn 808 it accepted the added ANYONECANPAY input in 24 of 24 fixtures and accepted zero of 24 redirected SIGHASH_NONE payments. Turn 809 independently found that AS-2c rejected both input-addition placements across its 24 fixtures. The council veto remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 815
+    "decided_in_turn": 816
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain v0.6 RB7-J. Turn 804 recovered all six exact signed children from a 927-byte external journal. Turn 811 supports retiring the old copy after checking complete, durable replacement records, accounting for concurrent appends, and making the replacement discoverable on restart. The result assumes ordered storage and an atomic generation check. A general deletion depth remains open.",
+    "verdict_summary": "Retain v0.6 RB7-J. Turn 804 restored all six exact signed children from the 927-byte external journal. Turn 811 models retirement of the old copy after a durable handoff with generation comparison, ordered storage and a restart selector. That result supports a checked backup handoff within those assumptions. A general confirmation-depth deletion rule remains unestablished.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 814
+    "decided_in_turn": 816
   },
   {
     "id": "sit-bip-0002-tx-key-references",
