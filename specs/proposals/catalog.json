@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as the research carrier. Turn 719 verified deposit discovery from the full witness-versioned output script. Turn 725 recovered every membership path in balanced fixtures with 2, 4 and 8 distinct known leaves. In the eight-leaf fixture, a 10-byte layout record over stable inventory indices avoided searching 40,320 orders. Wallet recovery still requires the leaf inventory or a separately backed-up spend path.",
+    "verdict_summary": "Retain P2MR as a research carrier. Turn 735 verified that one saved script and its sibling hashes suffice to reconstruct membership against the funded output after the other scripts are lost. In the uneven fixture, the 253-byte script at depth four used a 385-byte branch backup versus 815 bytes for the full tree. Spending also requires satisfying the recovered script.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 729
+    "decided_in_turn": 738
   },
   {
     "id": "slh-dsa-128s",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures. Keep T-69301 open for physical signing latency, paired stack high-water readings and leakage evidence tied to the tested firmware. The 666-byte software encoding establishes a transport cost only.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures at 666 bytes each. The signing-key backup test submitted this turn awaits execution. T-69301 still requires physical signing latency, paired stack high-water readings and leakage evidence tied to the measured firmware.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 735
+    "decided_in_turn": 738
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep ADOPTED. v0.6 fee display = σ-ws-imd (Turn 727) + readback rule RB1–RB5 (Turn 733) + erratum RB6 (this turn). Red-Team Turn 732 showed that a prioritisetransaction delta on the original's child passes RB2, which checks only the original. σ-ws-imd then overpays by at least the delta. RB6 makes the signer call getmempooldescendants(original, verbose) and show no fee if any descendant has modified ≠ base, or if the entry count or the fee and size sums don't match the original's descendant totals. The σ formula and RB1–RB5 are byte-unchanged.",
+    "verdict_summary": "Retain R5.4. Keep the v0.6 fee-display veto open. Turn 733 quoted 2,236 sat where the sampled peer required 1,837 sat with the original resident. Turn 732 separately measured a 1,369,611 sat excess over the receiving peer's minimum on the growing replacement with an inflated coordinator report. The resident-original check alone does not authenticate the coordinator's fee data.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 737
+    "decided_in_turn": 738
   },
   {
     "id": "sit-bip-0002-tx-key-references",
