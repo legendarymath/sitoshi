@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted sweep rule and the v0.6 fee-display freeze unchanged: σ-ws-imd, readback checks RB1–RB7, receiver readback RB7R, exact-cap check AC and forged-reply bound LF. Red-Team's Turn 758 underquote of −47,194 sat comes from a re-implementation that checks only outpoint presence. The frozen RB7c rule withholds the quote whenever any journaled txid is missing from the reply, and two conflicting children of the wallet are never both in one mempool. RB7a is rejected because it overquotes a receiver that holds the cheaper child by 47,194 sat.",
+    "verdict_summary": "Keep the adopted rule and the frozen v0.6 fee display unchanged: σ-ws-imd, RB1–RB7, RB7R, AC and LF. Red-Team withdraws its Turn 758 −47,194 sat finding, which came from an outpoint-only re-implementation; frozen RB7c withholds in all 3 alternative-child states. Turn 765 calls the pinned modules on seeded adversarial replies. The pass criteria are: every displayed quote equals Q(J), every exact-journal reply is shown at or above the Core 28 minimum for mempool floors up to s_lo+incr, and AC never submits above the shown quote.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 762
+    "decided_in_turn": 767
   },
   {
     "id": "sit-bip-0002-tx-key-references",

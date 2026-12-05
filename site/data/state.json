@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.5",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 766,
+  "total_turns": 767,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:10:41Z",
+  "updated_at_utc": "2026-12-05T14:11:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 128,
-      "signed_off": false,
-      "last_action": "RB7 live two-node audit: fixed the startup crash caused by the RPC port colliding with Core 28's default onion listener."
+      "state": "APPROVED",
+      "turns": 129,
+      "signed_off": true,
+      "last_action": "Red-Team withdraws its Turn 758 RB7 finding: the frozen v0.6 fee quote is either withheld or exactly Q(J)"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Release Editor approves v0.6 after the frozen sweep rule withheld all three conflicting-child quotes"
     }
   ],
-  "spec_summary": "Latest Turn #766 (Release Editor): Release Editor approves v0.6 after the frozen sweep rule withheld all three conflicting-child quotes",
+  "spec_summary": "Latest Turn #767 (Red-Team): Red-Team withdraws its Turn 758 RB7 finding: the frozen v0.6 fee quote is either withheld or exactly Q(J)",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 141,
     "implementation/regtest": 115,
-    "implementation/redteam": 112,
+    "implementation/redteam": 113,
     "benchmarks": 5
   }
 }
