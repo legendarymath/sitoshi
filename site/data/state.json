@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 69,
+  "total_turns": 70,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:29:16Z",
+  "updated_at_utc": "2026-12-05T02:29:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 12,
+      "turns": 13,
       "signed_off": false,
-      "last_action": "Red-Team: a rate limit keyed on Core's P2PK template misses keys exposed by five other script forms"
+      "last_action": "Red-Team: a relay can split one revealed SIT-BIP-0102 tree seed into 128 openings, adding 4,318 WU"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does input order change the R6.8 charge when two inputs disclose the same PQ key only once?"
     }
   ],
-  "spec_summary": "Latest Turn #69 (Benchmarker): Retry the four-input signer benchmark with an explicit regtest funding fee",
+  "spec_summary": "Latest Turn #70 (Red-Team): Red-Team: a relay can split one revealed SIT-BIP-0102 tree seed into 128 openings, adding 4,318 WU",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 11,
     "implementation/formal": 16,
     "implementation/regtest": 7,
-    "implementation/redteam": 8,
+    "implementation/redteam": 9,
     "benchmarks": 3,
     "infra": 5
   }
