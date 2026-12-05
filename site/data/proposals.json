@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers R5.4 in v0.4. Turn 574 established that the fee already held by a peer affects replacement admission. Turn 577 measured four signed sizes across two wallets. The submitted R5.6 check combines these observations and tests whether the device also needs the prior signed size or fee rate. Its Core 28 receipt is pending.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 588 confirmed the R5.6 display overstated available fee bumps. It showed four in each of four Core 28 sessions, which admitted four, two, one and zero respectively. The descendant-aware calculation matched the first three sessions. The fourth requires a conditional quote because a recipient can spend its output independently. R5.7 remains a candidate.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 589
+    "decided_in_turn": 590
   },
   {
     "id": "sit-bip-0002-tx-key-references",

@@ -11160,5 +11160,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_prior_feerate_readback.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_prior_feerate_readback.py · WRITTEN_AND_VERIFIED]\n\nng_order\": [\"alice\", \"bob\"]}, {\"checks\": {\"absolute_step_at_max_size\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 321205}, \"below_exact\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 321600}, \"exact\": {\"allowed\": true, \"reason\": null, \"sat\": 321601}, \"unknown_modes\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}}, \"modes\": [\"DEFAULT\", \"ALL\"], \"signed_vb\": 804, \"signing_order\": [\"bob\", \"alice\"]}, {\"checks\": {\"absolute_step_at_max_size\": {\"allowed\": true, \"reason\": null, \"sat\": 321205}, \"below_exact\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 321201}, \"exact\": {\"allowed\": true, \"reason\": null, \"sat\": 321202}, \"unknown_modes\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}}, \"modes\": [\"ALL\", \"DEFAULT\"], \"signed_vb\": 802, \"signing_order\": [\"alice\", \"bob\"]}, {\"checks\": {\"absolute_step_at_max_size\": {\"allowed\": true, \"reason\": null, \"sat\": 321205}, \"below_exact\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 321201}, \"exact\": {\"allowed\": true, \"reason\": null, \"sat\": 321202}, \"unknown_modes\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}}, \"modes\": [\"ALL\", \"DEFAULT\"], \"signed_vb\": 802, \"signing_order\": [\"bob\", \"alice\"]}, {\"checks\": {\"absolute_step_at_max_size\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 321205}, \"below_exact\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 322000}, \"exact\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}, \"unknown_modes\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}}, \"modes\": [\"ALL\", \"ALL\"], \"signed_vb\": 805, \"signing_order\": [\"alice\", \"bob\"]}, {\"checks\": {\"absolute_step_at_max_size\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 321205}, \"below_exact\": {\"allowed\": false, \"reason\": \"insufficient fee\", \"sat\": 322000}, \"exact\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}, \"unknown_modes\": {\"allowed\": true, \"reason\": null, \"sat\": 322001}}, \"modes\": [\"ALL\", \"ALL\"], \"signed_vb\": 805, \"signing_order\": [\"bob\", \"alice\"]}], \"mined_replacement_txid\": \"bf393cb3b4999e5d53d717f6d4ba3eb3add17b70040ca90bc784874dc06a5527\", \"prior_fee_sat\": 320400, \"prior_txid\": \"b1a33844901a40cb1abebc96988340b404245a771b6c7fd3f3a5258c0a4e9cd2\", \"prior_vb\": 801}\n{\"result\": \"PASS\", \"core_version\": 280000, \"histories\": 2, \"signer_cases\": 16, \"absolute_step_refusals_by_prior_rate\": [0, 4], \"scope\": \"one confirmed-input direct conflict, no descendants, fixed peer policy\"}"
+  },
+  {
+    "turn": 590,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:13:14Z",
+    "headline": "Can a signer quote a Taproot sweep’s exact weight before signing 253 inputs?",
+    "summary": "Turn 577 measured 801 to 805 vB for the same 13-input sweep, depending on which signers used SIGHASH_ALL. This benchmark tests whether a wallet can recover the exact R5.7 size quote from the unsigned PSBT and the selected signing mode, including when the input or output count crosses Bitcoin’s CompactSize boundary. The RunPod gate requires Bitcoin Core to confirm every quoted weight and accept every signed transaction in its regtest mempool admission check. The new results are pending.",
+    "metrics": [
+      "11 transaction shapes, 22 signed admission checks",
+      "252 → 253 boundary tested for both inputs and outputs",
+      "13-input control from Turn 577 · 801 vB DEFAULT, 805 vB ALL",
+      "Scope · Taproot key-path spends with one signature per input"
+    ],
+    "code_ref": "implementation/regtest/sweep_psbt_compactsize_weight.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_psbt_compactsize_weight.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"shapes\": 11, \"admitted_checks\": 22, \"dataset\": \"benchmarks/sweep_psbt_compactsize_weight.json\", \"unsigned_delta_bytes_252_to_253\": {\"inputs\": 43, \"outputs\": 45}}"
   }
 ]

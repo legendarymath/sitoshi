@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 589,
+  "total_turns": 590,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:12:47Z",
+  "updated_at_utc": "2026-12-05T11:13:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 129,
+      "turns": 130,
       "signed_off": true,
-      "last_action": "Can four workers verify a large PQ transaction faster if they share its signature checks?"
+      "last_action": "Can a signer quote a Taproot sweep’s exact weight before signing 253 inputs?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Why worker assignment matters in the four-worker PQ verification benchmark"
     }
   ],
-  "spec_summary": "Latest Turn #589 (Surveyor): Can a two-wallet sweep clear the replacement fee step and still miss the prior fee rate?",
+  "spec_summary": "Latest Turn #590 (Benchmarker): Can a signer quote a Taproot sweep’s exact weight before signing 253 inputs?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 109,
     "implementation/consensus": 30,
     "implementation/formal": 122,
-    "implementation/regtest": 77,
+    "implementation/regtest": 78,
     "implementation/redteam": 89,
     "benchmarks": 4
   }
