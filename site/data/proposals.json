@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 374 closed the repeated-address validator question recorded in the matrix. The validator reproduced the 132-, 100-, and 68-byte opening layouts across the four-outpoint fixture, checked all 2,520 orders of the eight-outpoint fixture, and rejected all five negative vectors. Turn 370 separately verified restoration from mixed backup sources. End-to-end va",
+    "verdict_summary": "R5 freezes the rules and adds no new ones. R2 (Turn 366) folded in SIT-BIP-0101. R3 (Turn 368) made the signed layout the only anti-malleability rule. R4 (Turn 374) signed all 2,520 repeated-address orders and rejected 5 negative vectors. R5 turns these into one 47-row gate (12 accept, 35 reject) with keys derived from a published seed. If the RunPod run pas",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 380
+    "decided_in_turn": 382
   },
   {
     "id": "sit-bip-0002-tx-key-references",
