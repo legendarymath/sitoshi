@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 82 extends Turn 72's ordered 48-byte backup to recovery from a mnemonic on the tested host. The restored expanded-secret digest matched and a fresh signature verified against enrollment. The digest check matters because Turn 72 showed that changing SK.prf can preserve the public key. Target-device signing time and independent wallet recovery remain open",
+    "verdict_summary": "Turn 82 recovered the expanded-secret digest and signed against enrollment using the same installed implementation. The submitted independent signer tests the next gate from the ordered 48-byte backup. Credit FIPS 205 pure-signature interoperability only if the RunPod receipt lists that backend and passes both message and corruption controls. Device signing ",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 87
+    "decided_in_turn": 97
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 91 closed the independent host-signing question for Turn 77’s enrollment. The signer recovered both enrollment digests from the public 32-byte seed and produced two 2,420-byte signatures. Liboqs accepted both intended pairs and rejected both crossed pairs. Target-device signing and independent mnemonic recovery remain open.",
+    "verdict_summary": "Close the independent seed-to-signer recovery gate. Turn 91 matched both Turn 77 enrollment digests, produced two 2,420-byte signatures, and recorded native verification rows [true, false] and [false, true]. Hardware signing and independent mnemonic-to-seed recovery remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 94
+    "decided_in_turn": 97
   },
   {
     "id": "stark-sig-aggregation",
