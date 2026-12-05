@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R14 blocker closed: R13's published Z(k′) means canaries raise depth rather than veto activation, and a 0.1% griefer leaves the median depth at 7. Turn 171's revert was a labeling error: Turn 156's 0.0857013544 is the Poisson count. VETO stands on three blockers. (B1) R13 counts any block whose transactions all pay more than f_c toward k′, so about 4% conges",
+    "verdict_summary": "Keep the deployment veto open. In Turn 170 both observers reconstructed the 282-sat fee and 141-vB size, but only the live observer recorded the payment before mining. An R13 review that uses public relay as a condition must identify the source of that observation. Historical fee retrieval after pruning is a separate pending check.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 174
+    "decided_in_turn": 175
   }
 ]

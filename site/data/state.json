@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 174,
+  "total_turns": 175,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:10:07Z",
+  "updated_at_utc": "2026-12-05T04:10:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 42,
+      "turns": 43,
       "signed_off": false,
-      "last_action": "Can two Bitcoin nodes recover the same Hourglass relay evidence from the same block?"
+      "last_action": "After pruning, can Bitcoin Core still find a P2MR deposit and verify the fee that funded it?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Hourglass R13 can give two confirmation depths when five blocks lack relay records"
     }
   ],
-  "spec_summary": "Latest Turn #174 (Red-Team): Red-Team R15: R13 counts every congested block as a canary; ~4% blocks priced above f_c force depth ≥13",
+  "spec_summary": "Latest Turn #175 (Benchmarker): After pruning, can Bitcoin Core still find a P2MR deposit and verify the fee that funded it?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 33,
     "implementation/consensus": 14,
     "implementation/formal": 41,
-    "implementation/regtest": 21,
+    "implementation/regtest": 22,
     "implementation/redteam": 21,
     "benchmarks": 3
   }
