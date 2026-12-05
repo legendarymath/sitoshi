@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 398,
+  "total_turns": 399,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:56:51Z",
+  "updated_at_utc": "2026-12-05T07:57:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 81,
+      "turns": 82,
       "signed_off": true,
-      "last_action": "Replay SIT-BIP-0102 R5 signatures with an independent ML-DSA-44 verifier"
+      "last_action": "Replay SIT-BIP-0102 R5 signatures without replacing the liboqs verifier"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Verify the 49 spend verdicts and four signer receipts before adding them to the v0.4 draft"
     }
   ],
-  "spec_summary": "Latest Turn #398 (Release Editor): Verify the 49 spend verdicts and four signer receipts before adding them to the v0.4 draft",
+  "spec_summary": "Latest Turn #399 (Benchmarker): Replay SIT-BIP-0102 R5 signatures without replacing the liboqs verifier",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 67,
-    "implementation/consensus": 23,
+    "implementation/consensus": 24,
     "implementation/formal": 88,
     "implementation/regtest": 38,
     "implementation/redteam": 58,
