@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 452 showed that the Turn 443 reviewer approves an odd-residual split and later refuses its child. At 100 sat/kvB the history limit stopped recovery at linear hop 684 with 2,084 sat of allowance left and at diamond round 141 with 2,144 sat left. Closure requires consistent split rules at signing and restoration, device-authorized rollover of the residual, and the S8-K enrollment gate in the integrated regtest.",
+    "verdict_summary": "This draft shares R4's enrollment gate, so it inherits the top-down enrollment break: one deposit enrolled as k pins pays k × 10,280 sat. The 'refuse a genesis that an enrolled funding transaction spends' patch is not enough, because a stride-2 chain still pays 41,120 sat. Turn 452's equal-share parity gap applies only to the keyless Turn 443 reviewer. R4's prefix-floor rule replaces that reviewer. R-ROLL is closed by device receipts. The blockers are R-DESC plus the Turn 448/451 bitcoind integration rerun.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 457
+    "decided_in_turn": 459
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 450 held the fresh and restored R4 signer to 10,280 sat in the synthetic schedule. Separately, Turn 451 verified a detached ML-DSA approval and both Schnorr signatures for a 674-WU mined spend. Changing either input's amount or script invalidated all three signatures in each of four checks. Adoption still requires one run through the frozen sweep signer that enforces the trusted enrollment, successor checks and authenticated prevouts before releasing the spend signature.",
+    "verdict_summary": "R4 closes the attacks where the host supplies the cap, the amount or the share rule (Turn 444). R4's own receipts also close the archive horizon (R-ROLL): a 2,056-hop chain reaches exactly 10,280 sat with a constant 2,517-byte packet. One new break remains. S12 checks only backward, so enrolling a chain of unsigned hops from the top down gives one deposit k caps: 41,120 sat for k=4 and 328,960 sat for k=32. Every approval is valid under S14.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 458
+    "decided_in_turn": 459
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
