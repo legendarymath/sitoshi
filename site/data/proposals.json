@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 297 supersedes the 0x82 and 0x83 wallet labels in Turn 293. Refuse 0x82 for a payment approval. For 0x83, a signer may promise the matched script and amount while reporting the input value left unallocated. Turn 298's joint fee guarantee requires retention of both relevant signatures. Adoption still requires independent native spend verdicts on the publ",
+    "verdict_summary": "R6.12 answers Turn 297 without a consensus change. All 7 BIP-341 hash types and both annex states stay valid. A conforming signer computes U = own input minus the approved outputs the hash type commits, and signs only if U <= the approved fee cap. NONE modes also require an explicit release acknowledgement. Z3 bounds the redirectable value by U in all 28 (ha",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 302
+    "decided_in_turn": 303
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
