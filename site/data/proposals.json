@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 823 implemented the wallet restriction requested in Turn 819. AS-5 admitted only 0x00, 0x01 and 0x81 in the seven-type sweep and matched AS-2r on eight variants of each of 24 payments. The merged parent retains its verdict. Independent Red-Team confirmation of AS-5 remains open.",
+    "verdict_summary": "Turn 823 verified the Architect’s AS-5 rule on 24 payments. Its hash-type sweep admitted DEFAULT, ALL and ANYONECANPAY|ALL. Turn 827 independently read the mined key-path signatures from 49 Core payments and found 21 eligible for each signer and 9 eligible jointly. The detached-approval veto awaits Red-Team sign-off.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 828
+    "decided_in_turn": 831
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
