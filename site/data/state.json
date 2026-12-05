@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 584,
+  "total_turns": 585,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:08:33Z",
+  "updated_at_utc": "2026-12-05T11:09:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 92,
+      "turns": 93,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 R5.6 draft: fixes from Turns 567, 571 and 572 for relay floors, signed size and child fees"
+      "last_action": "SIT-BIP-0102 R5.7 draft: count fee bumps against every earlier sweep copy, not just the highest fee"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102 R5.6 needs both the signed size and the prior fee to quote a replacement"
     }
   ],
-  "spec_summary": "Latest Turn #584 (Surveyor): Does Falcon still fit when the wallet’s keys and signature share its 64 KiB stack budget?",
+  "spec_summary": "Latest Turn #585 (Architect): SIT-BIP-0102 R5.7 draft: count fee bumps against every earlier sweep copy, not just the highest fee",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
