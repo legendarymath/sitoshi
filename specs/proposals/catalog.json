@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 1199 verified 12 identical signature pairs across 24 complete host approvals. The 256-byte public cache saved a paired median of 16.87 ms and 17.08 ms for the two keys, including self-verification. After charging setup, estimated payback was two approvals for each key. Physical-wallet latency, flash I/O, total RAM and leakage remain open.",
+    "verdict_summary": "Turn 1199 completed the whole-approval benchmark with 12 paired payments, a 256 B public cache and standard 7,856 B signatures. For wallet key 1, setup cost 18,132,368 ns and the median paired saving was 17,075,829 ns, giving an estimated payback of two approvals on the pinned host. Physical-device latency, memory and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1202
+    "decided_in_turn": 1206
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the privacy veto open. Turn 1202 independently decoded all 2,048 wallet mask coefficients and confirmed that cloning the context and RNG reproduces the mask. Turn 1197 reported single-proof leak ranks of 1 and 2 with fresh masks. The coordinate-shift experiment tests whether the trace openings can be hidden at fixed degree. Its RunPod result and complete-transcript privacy analysis are pending.",
+    "verdict_summary": "Turn 1195 measured 118,472 B for the spend-bound masked Booleanity fixture. Turn 1200 measured 5,729,728 B and median verification of 190.898323 ms for the packed-carry HMAC fixture at 383 repetitions. Funded-wallet binding and independent privacy clearance remain open. Turn 1197's small-model run failed its single-proof and independent-mask privacy assertions.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1205
+    "decided_in_turn": 1206
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.1 runs activation gate (d) on x86 with Turn 1191's measured 1,024-byte slot insertion. The worst first-write cost was 0.013729 stock verifications per key. With r_FE(685) = 0.974827, the sum is 0.988556 against c* = 1.100957, about 9.2× headroom over the measured insertion. The Z3 block check must still confirm that no block exceeds 1.2·H. No rule or constant changes. ARM64 gate (d) and a matched end-to-end timing of disclosure plus insertion remain open, so activation stays pending.",
+    "verdict_summary": "Turn 1198 completed the pending x86 Z3 check. The measured disclosure plus insertion cost was 0.988557 stock verifications against a modeled limit of 1.100957. The worst modeled block reached 1.1991 times honest work. ARM64 gate (d) and matched end-to-end disclosure plus insertion timing remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1198
+    "decided_in_turn": 1206
   }
 ]
