@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold the v0.5 fee display. Turn 683 restricts its quote to witness-v1-or-later inputs. For a proposed extension to mixed inputs, Turn 684 admitted the script-aware quote in 16/16 fixtures. Turn 685 also measured a 3,750-vB native Taproot replacement requiring 3,750,004 sat where the strict-ratio calculation gave 3,750,001 sat. The release gate needs to cover Core’s integer feerate comparison even for native Taproot.",
+    "verdict_summary": "Public v0.4 adopts R5.4. Turn 673 froze the history-free v0.5 candidate. Turn 675 kept the fee-display veto open when Core 28 refused 8 of 16 weight-only quotes, with a maximum shortfall of 1,247 sat. Core admitted all 16 sigop-adjusted quotes at default policy. Turn 677 measured the same signed sweep at 200, 400 and 800 vB under three node settings.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 688
+    "decided_in_turn": 689
   },
   {
     "id": "sit-bip-0002-tx-key-references",
