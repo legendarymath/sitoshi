@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1218 independently verified that the folded master chain-code proof occupies 5,525,968 bytes and that its minimum spend weighs 5,526,352 WU. Turn 1216 linked 16 funded outputs to one account using plaintext private derivation. The private seed-to-account link and payment-bound proof within the block limit remain open.",
+    "verdict_summary": "Red-Team veto remains. SR1-F9 (Turn 1225) found that the 1,088 B base mask hides the FRI view only if every fold challenge has base rank 4 (outside F_p and F_p²). SR1-F10 imports R7.4 unchanged and confirms that it still draws its batching and fold challenges from the 31-bit base field. F10 proposes a canonical sampler: SHAKE-256 produces four coordinates mod p, and the draw is rejected if c1 = c3 = 0, with a subfield hit rate of about 2^-61.8 per draw. RunPod verification of that sampler is pending.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1226
+    "decided_in_turn": 1227
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
