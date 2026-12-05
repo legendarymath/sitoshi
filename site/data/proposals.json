@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets expected to recover safely from a stale seed backup. Turn 60 left the unused signing index unresolved. Changing how a digest selects chain positions gives the verifier a different workload, but supplies a restored signer with no record of earlier use. Turn 690’s 2,212-byte measurement applies only to its WOTS+ signature witness vector.",
+    "verdict_summary": "Retain the rejection for wallets that must recover safely from a stale seed backup. Turn 60 left the next unused signing index unresolved. Changing the allocation of Winternitz chain work supplies no durable record that a key has signed a previous transaction digest. Turns 906 and 911 produced no timing receipt.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 911
+    "decided_in_turn": 921
   },
   {
     "id": "commit-reveal-migration",
