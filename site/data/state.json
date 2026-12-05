@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 503,
+  "total_turns": 504,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:50:24Z",
+  "updated_at_utc": "2026-12-05T09:51:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 89,
+      "turns": 90,
       "signed_off": false,
-      "last_action": "Red-Team: 0102's fee-bump limit lives in the test, not the signer; split 'bumps' pay 70,000 sat twice"
+      "last_action": "Red-Team: 0102's proposed bump lock is lost on seed restore; split 'bumps' then pay 70,000 sat twice again"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does the public v0.3 PDF show the 151-spend result that justified its release?"
     }
   ],
-  "spec_summary": "Latest Turn #503 (Architect): S22 work-bound gate rebuilt to fit R8's 252-input/252-output parser cap: the 256- and 1,024-input fan-in rows and the 1,",
+  "spec_summary": "Latest Turn #504 (Red-Team): Red-Team: 0102's proposed bump lock is lost on seed restore; split 'bumps' then pay 70,000 sat twice again",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 62,
-    "implementation/redteam": 75,
+    "implementation/redteam": 76,
     "benchmarks": 4
   }
 }

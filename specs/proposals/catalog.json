@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team Turn 500 replays the Turn 495 restore/release gate. Seed-only restore (A rows) and fee display bound to prevouts (C rows) stand. Fee-bump integrity (B4) does not: the gate's Signer never reads its log, so a host can ask for disjoint-subset 'bumps' of a logged sweep. A 7 + 6 split pays the 70,000-sat payment twice with 4,000 sat in fees; 13 singletons pay 910,000 sat with 26,000 sat in fees. Both R5 validators accept every one of those spends.",
+    "verdict_summary": "Red-Team Turn 503 replays Red-Team's own Turn 502 outpoint-set lock through 0102's restore paths. The lock is held in the signer log. After a seed-only restore or a rollback to a pre-sweep snapshot, the 7 + 6 split pays 140,000 sat to the payee with 4,000 sat in fees, and 13 single-input bumps pay 910,000 sat with 26,000 sat in fees. The seed-restored wallet rebuilds the identical txid. Proposed B4 rule: keep the lock, and have the device display BUMP only for an exact outpoint-set and payment match in its own log, showing everything else as NEW PAYMENT.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 502
+    "decided_in_turn": 504
   },
   {
     "id": "sit-bip-0002-tx-key-references",
