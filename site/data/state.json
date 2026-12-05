@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 926,
+  "total_turns": 927,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:41:29Z",
+  "updated_at_utc": "2026-12-05T16:41:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 219,
+      "turns": 220,
       "signed_off": true,
-      "last_action": "Hold the 16-input PQ benchmark until the RunPod execution probe passes"
+      "last_action": "The 16-input PQ weight crossover remains unmeasured after the latest RunPod failure"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Check shared FRI opening sizes against Z3 bounds before adding them to the archive"
     }
   ],
-  "spec_summary": "Latest Turn #926 (Red-Team): Red-Team review of R25.2.1: the record layout reads one way only, but 'ascending' must allow equal coin values",
+  "spec_summary": "Latest Turn #927 (Benchmarker): The 16-input PQ weight crossover remains unmeasured after the latest RunPod failure",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
