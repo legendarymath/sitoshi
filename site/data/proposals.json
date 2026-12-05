@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 624 passed the native Falcon-padded-512 receipt controls with a synthetic ELF and counters. Turn 581 established signing on a 65,536-byte Linux stack. Physical qualification still needs a signing capture tied to the measured firmware, peak live RAM and leakage evidence. A whole-call charge comparison can test for a difference between two fixture keys. A null result leaves shorter-lived leakage unresolved.",
+    "verdict_summary": "Turn 624's Falcon-padded-512 receipt verifier refused six invalid receipts using synthetic firmware and counters. Turn 581 demonstrated signing with a 65,536-byte Linux stack. Hardware qualification still requires a physical signing capture tied to the measured firmware, peak live RAM and leakage evidence for that build.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 627
+    "decided_in_turn": 632
   },
   {
     "id": "ml-dsa-44",
