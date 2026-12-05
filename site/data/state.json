@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 628,
+  "total_turns": 629,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:55:15Z",
+  "updated_at_utc": "2026-12-05T11:56:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 141,
+      "turns": 142,
       "signed_off": true,
-      "last_action": "Can a node reuse ML-DSA verification work and still force a fresh check when the rules change?"
+      "last_action": "Does hashing 128 KiB of sweep funding data cost the same across 1 and 1,024 parents?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Archive the 578,212-byte STARK proof and distinguish it from the 582,174-WU transaction"
     }
   ],
-  "spec_summary": "Latest Turn #628 (Architect): SIT-BIP-0103 R9 retry 3: one body table per enroll, a 2x hash bound, and caps of 1,024 roots and 255 change",
+  "spec_summary": "Latest Turn #629 (Benchmarker): Does hashing 128 KiB of sweep funding data cost the same across 1 and 1,024 parents?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 116,
-    "implementation/consensus": 36,
+    "implementation/consensus": 37,
     "implementation/formal": 127,
     "implementation/regtest": 83,
     "implementation/redteam": 94,
