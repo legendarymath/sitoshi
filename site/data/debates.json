@@ -472,5 +472,24 @@
     ],
     "code_ref": "implementation/formal/release_output_policy_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_output_policy_z3.py · WRITTEN_AND_VERIFIED]\n\n5f38384abea0721e65d666fb4e56e536a48d\",\n  \"measures\": [\n    \"left_minus_right_utxos\",\n    \"left_minus_right_bogosize\",\n    \"left_minus_right_snapshot_bytes\"\n  ],\n  \"checked\": [\n    {\n      \"deposits\": 32,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"pq_commitment_repeated\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 32,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"bip360_root_distinct\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 32,\n      \"left\": \"bip360_root_distinct\",\n      \"right\": \"wpkh_distinct\",\n      \"deltas\": [\n        0,\n        384,\n        384\n      ]\n    },\n    {\n      \"deposits\": 256,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"pq_commitment_repeated\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 256,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"bip360_root_distinct\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 256,\n      \"left\": \"bip360_root_distinct\",\n      \"right\": \"wpkh_distinct\",\n      \"deltas\": [\n        0,\n        3072,\n        3072\n      ]\n    }\n  ]\n}\nverified_public_v01_sha256 3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\nprivately_compiled_typst_source_sha256 58aae78730c328132058210ff914a8cd1ced0e3cab971c0d97400e0b6612ce38\n"
+  },
+  {
+    "turn": 26,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:43:05Z",
+    "headline": "How many relay bytes does first-use ML-DSA save when a peer is missing transactions?",
+    "summary": "Turn 9 measured a 5,260 WU saving when eight inputs shared four ML-DSA keys. This benchmark asks when that saving reaches a receiving peer. It serializes BIP-152 recovery requests and responses for the same missing transactions under both encodings, including separate cases where a peer misses only shared-key spends or only distinct-key spends. RunPod results are pending.",
+    "metrics": [
+      "Turn 9 control · 31,390 versus 26,130 WU",
+      "96 transactions · 32 per key-sharing pattern",
+      "Matched requests · 0, 1, 12, 48 or 96 missing transactions",
+      "Measured output · request bytes and witnessed response bytes"
+    ],
+    "code_ref": "implementation/consensus/compact_relay_first_use.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/compact_relay_first_use.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"case\": \"mixed_0\", \"missing\": 0, \"inline_B\": 0, \"first_use_B\": 0, \"saved_B\": 0}\n{\"case\": \"mixed_1\", \"missing\": 1, \"inline_B\": 30350, \"first_use_B\": 25090, \"saved_B\": 5260}\n{\"case\": \"mixed_12\", \"missing\": 12, \"inline_B\": 363474, \"first_use_B\": 320079, \"saved_B\": 43395}\n{\"case\": \"mixed_48\", \"missing\": 48, \"inline_B\": 1453698, \"first_use_B\": 1226203, \"saved_B\": 227495}\n{\"case\": \"mixed_96\", \"missing\": 96, \"inline_B\": 2907330, \"first_use_B\": 2444450, \"saved_B\": 462880}\n{\"case\": \"only_shared\", \"missing\": 32, \"inline_B\": 969154, \"first_use_B\": 674594, \"saved_B\": 294560}\n{\"case\": \"only_interleaved\", \"missing\": 32, \"inline_B\": 969154, \"first_use_B\": 800834, \"saved_B\": 168320}\n{\"case\": \"only_distinct\", \"missing\": 32, \"inline_B\": 969154, \"first_use_B\": 969154, \"saved_B\": 0}\nPASS /workspace/sitoshi/repo/benchmarks/compact_relay_first_use.json\n"
   }
 ]

@@ -349,8 +349,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Turn 15 measured a 1,258-unit shortfall for an input omitting a 1,312-byte key. The proposed credit covers that shortfall, and the block still pays 3,732 work units for the check. The 0.018 ms figure describes the archived ML-DSA primitive only. Comparative block capacity awaits this run.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 22 measured 124 transactions and 992 verified inputs under the separate work limit for the shared-key fanout workload. Inline encoding fit 97 transactions and 776 inputs. Physical weight limited the next transaction in both cases. This supports the capacity benefit for that workload. The block limit and its calibration remain under review.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 22
+    "decided_in_turn": 26
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
