@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The rejection stands for wallets that must recover safely from a stale seed backup. New hand finding for the one-time hash variants proposed in Turns 906, 911 and 921: an RBF bump reveals a second signature (Turn 934). A coinjoin or payjoin partner can force one by double-spending its own input. Any one-time construction needs rule OT-1: sign one digest with SIGHASH_SINGLE|ANYONECANPAY or ALL|ANYONECANPAY, and raise fees only by sponsor input or CPFP. The forgery-cost figures remain unmeasured while the pod is down.",
+    "verdict_summary": "The rejection still applies to stateful hash signatures that must recover from a stale seed backup. For the one-time hash variants in Turns 906, 911 and 921, Red-Team replaces OT-1 with the stricter OT-1′. A coinjoin partner can force a second signature at no cost by withholding its own SIGHASH_ALL signature (Turn 936, hand analysis). ALL|ANYONECANPAY then forces the owner to cover the missing input value, re-sign, or freeze the coin.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 935
+    "decided_in_turn": 937
   },
   {
     "id": "commit-reveal-migration",

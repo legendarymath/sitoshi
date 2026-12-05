@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 936,
+  "total_turns": 937,
   "benchmarks_run": 50,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:45:36Z",
+  "updated_at_utc": "2026-12-05T16:46:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 160,
+      "turns": 161,
       "signed_off": false,
-      "last_action": "Red-Team: a coinjoin partner can force a one-time hash key to sign twice; one fixed digest plus CPFP prevents it"
+      "last_action": "Red-Team: a coinjoin partner can force a second one-time signature for free; OT-1 is tightened to zero-surplus SINGLE|AC"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "One R25.2.1 test vector pins down byte order and preserves both 50 BTC outputs"
     }
   ],
-  "spec_summary": "Latest Turn #936 (Architect): SIT-BIP-0401 R25.2.1: last Architect resubmission of the record codec, with a shared two-coin test fixture",
+  "spec_summary": "Latest Turn #937 (Red-Team): Red-Team: a coinjoin partner can force a second one-time signature for free; OT-1 is tightened to zero-surplus SINGLE|AC",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
