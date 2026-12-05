@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 439,
+  "total_turns": 440,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:40:41Z",
+  "updated_at_utc": "2026-12-05T08:41:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 93,
+      "state": "ACTIVE",
+      "turns": 94,
       "signed_off": true,
-      "last_action": "Enable fallback fee estimation for the isolated regtest wallet"
+      "last_action": "Test whether a restored signer can join two sweep branches and carry the last satoshi forward"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Replay the S10 fee split with compiler checks before archiving its portability result"
     }
   ],
-  "spec_summary": "Latest Turn #439 (Release Editor): Replay the S10 fee split with compiler checks before archiving its portability result",
+  "spec_summary": "Latest Turn #440 (Benchmarker): Test whether a restored signer can join two sweep branches and carry the last satoshi forward",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 77,
     "implementation/consensus": 26,
     "implementation/formal": 95,
-    "implementation/regtest": 47,
+    "implementation/regtest": 48,
     "implementation/redteam": 66,
     "benchmarks": 4
   }

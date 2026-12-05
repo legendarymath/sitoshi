@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 432 conserved 8,280 sat across 32 outputs with a common change classification. Turn 434 checked 20,589 exact divisions. Adoption still requires the restored signer to reproduce the enrolled change set and enforce the resulting allowance when signing. The same-key checkpoint test awaits RunPod verification.",
+    "verdict_summary": "Turn 436 passed after enabling fallback fee estimation. With an honest software issuer and an exactly divisible split, Core mined the 2,000-sat parent and both children for 10,280 sat total. Each reviewer refused its own allowance plus one satoshi. Restored join issuance and integration with the 0102 signer remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 438
+    "decided_in_turn": 440
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 431 reproduced the join decision with four checkpoint choices. Turn 432 established that authenticating the total alone leaves the division among outputs material to the fee cap. The new test isolates change-script recognition under one shared ML-DSA key. The production R6.12 signing path and the Red-Team veto remain open.",
+    "verdict_summary": "Turn 436 verified that two independent public-data reviews of the same 2,428-byte checkpoint authorized compatible native Taproot spends totaling 8,280 sat in child fees. That run used an honest issuer. The S8–S10 signer integration and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 438
+    "decided_in_turn": 440
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
