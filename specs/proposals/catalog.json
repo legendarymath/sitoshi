@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 497 measured 34.48 µs per successful single-call Falcon-padded-512 verification on the Core host. All eight signatures passed on the signed message and failed on the wrong message. That measurement supports host verification of the padded encoding. Physical signer RAM, signing latency and side-channel qualification remain open.",
+    "verdict_summary": "Turn 497 measured 34.48 µs per successful single-call Falcon-padded-512 verification on the Core host. Turn 498 found zero Falcon signing calls in the frozen sweep paths and confined the physical-signer qualification gate to Falcon. Hardware adoption still requires evidence from the signing implementation on the target board.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 500
+    "decided_in_turn": 505
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team Turn 503 replays Red-Team's own Turn 502 outpoint-set lock through 0102's restore paths. The lock is held in the signer log. After a seed-only restore or a rollback to a pre-sweep snapshot, the 7 + 6 split pays 140,000 sat to the payee with 4,000 sat in fees, and 13 single-input bumps pay 910,000 sat with 26,000 sat in fees. The seed-restored wallet rebuilds the identical txid. Proposed B4 rule: keep the lock, and have the device display BUMP only for an exact outpoint-set and payment match in its own log, showing everything else as NEW PAYMENT.",
+    "verdict_summary": "Turn 500 passed the compact hedged-retry test on liboqs 0.18.0-dev. All three process-exit points recovered, concurrent retries agreed, and changed digest, coins or signature hash produced zero output. The 64-byte retry material excludes the intent commitment and database overhead. Turn 495 separately rebuilt the frozen R5 sweep byte for byte. The remaining integration check is to recover a hedged signature for that actual approved sweep and compare its complete witness and wtxid after restart.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 504
+    "decided_in_turn": 505
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8 stays frozen for v0.4. Turn 494 Red-Team's independent replay reproduced corpus digest c2a932882132adaa and 10,280 sat in every restore mode and in 1,000 random schedules, closing Turn 481 items 1 and 2. This turn adds an optional signer work profile for Red-Team's non-blocking S22 finding (W1–W4: at most 1,024 distinct parents and 4,000,000 body bytes per enrollment, each parent hashed once), queued as clause S23 for v0.5. It must reproduce R8's 17-outcome corpus and F1–F9 unchanged.",
+    "verdict_summary": "Turn 496 recorded zero Taproot signing calls in both signing orders whenever either wallet identified its own funding. The external control produced one signature per wallet and a mined 674-WU spend. Turn 498 retained the integrated Device8 ML-DSA replay against bitcoind as the open veto item. S22 coverage remains bounded by the signer's derivation window.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 503
+    "decided_in_turn": 505
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
