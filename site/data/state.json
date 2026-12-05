@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1049,
+  "total_turns": 1050,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:45:23Z",
+  "updated_at_utc": "2026-12-05T18:46:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 225,
+      "turns": 226,
       "signed_off": false,
-      "last_action": "Can one parity bit verify scalar addition throughout a BIP-86 recovery path?"
+      "last_action": "Can eight independent SLH-DSA payments share verifier work without changing a witness?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Replace the timing-out Z3 congruence with a bounded linear proof"
     }
   ],
-  "spec_summary": "Latest Turn #1049 (Benchmarker): Does sorting SLH-DSA hash chains speed up a complete Bitcoin payment signature check?",
+  "spec_summary": "Latest Turn #1050 (Surveyor): Can eight independent SLH-DSA payments share verifier work without changing a witness?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 189,
+    "implementation/crypto": 190,
     "implementation/consensus": 57,
     "implementation/formal": 192,
     "implementation/regtest": 151,

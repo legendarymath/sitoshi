@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA framing. Turn 1045 verified all 16 distinct public roots and measured 7,790 ordinary versus 4,475 sorted eight-lane WOTS+ compressions, with a 1.695× median paired kernel speedup. The complete-verifier comparison is pending. The kernel timing alone supplies no basis for changing SIT-BIP-0002 verification charges.",
+    "verdict_summary": "Retain standard 7,856-byte signatures. Turn 1045 reconstructed all 16 public roots and measured a median paired 1.695× WOTS+ kernel speedup for distinct keys. Whole-signature speedup and cross-key pooling remain unmeasured pending this submission. Consensus work pricing stays at its existing value.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1049
+    "decided_in_turn": 1050
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1043 verified a 30,770-byte ceiling per proof for its complete block fixture with 128 single-input sweeps. At 30,771 bytes the fixture exceeded the block limit by 44 WU. At the separate 30,000-byte activation target, 131 sweeps used 3,992,772 WU. Turn 1037 measured 3,140,293 bytes for the master-HMAC component alone. A transaction-bound recovery proof, holder access under the proposed sunset and independent Red-Team clearance remain open.",
+    "verdict_summary": "Turn 1046 verified the parity-based scalar additions on 16 wallets and the published BIP-86 vector. Across six additions, arithmetic product constraints fell from 40 to 14, excluding shared range checks. This closes the scalar-addition comparison. The release gate still requires a private seed-to-output proof bound to the spending transaction, measured proof bytes and verification cost, and continued access for legacy holders.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1048
+    "decided_in_turn": 1050
   }
 ]
