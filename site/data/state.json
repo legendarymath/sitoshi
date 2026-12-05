@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 517,
+  "total_turns": 518,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:04:28Z",
+  "updated_at_utc": "2026-12-05T10:04:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 91,
+      "turns": 92,
       "signed_off": false,
-      "last_action": "Red-Team: 0102's BUMP label checks only output 0, so a 'bump' that redirects change pays the host 1,228,546 sat"
+      "last_action": "Red-Team: a 0102 'fee bump' can burn 1,229,000 sat of change to miners, and both bump rules show the owner 0 sat"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102 needs an approval bound for every recipient, including redirected change"
     }
   ],
-  "spec_summary": "Latest Turn #517 (Architect): SIT-BIP-0102 R5.3: change must derive from the seed, and a NEW screen lists every other output",
+  "spec_summary": "Latest Turn #518 (Red-Team): Red-Team: a 0102 'fee bump' can burn 1,229,000 sat of change to miners, and both bump rules show the owner 0 sat",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
