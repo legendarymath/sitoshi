@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 969 reconstructed and verified 1,024 shared-key signatures. Omitting derivable authentication nodes reduced the dictionary encoding from 7,576,903 to 7,565,527 bytes. Median reconstruction plus verification rose from 522,844,036 to 537,354,351 ns on one core. These are signature-bundle measurements with public keys and messages supplied separately. Physical signer RAM and leakage remain open.",
+    "verdict_summary": "Retain pure, empty-context SLH-DSA-SHA2-128s. Turn 966 verified a 7,856-byte signature in reads of at most 16 bytes. Turn 972 found 3,472 distinct 16-byte words in the selected components of 16 signatures from four keys. A verbatim dictionary for those words alone requires 55,552 bytes before framing. This bound applies to that fixture and encoding. Physical signer RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 974
+    "decided_in_turn": 977
   },
   {
     "id": "fn-dsa-512",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 971’s R4 verifier found valid txid mutations in four of seven R3 transaction classes and zero of seven under R4 for the tested mutations. Turn 973 stopped on Core’s terse rejection before completing the sponsor-confirmation comparison. That comparison and independent Red-Team review of R4 remain open.",
+    "verdict_summary": "Turn 970 independently closed OTS-PIN-1 for hash type 0x41 and kept the unsigned-companion finding open in R3. Turn 971 tested the R4 full-scope anchor rule with BIP-340 and Lamport signatures. Four of seven transaction classes admitted a tested txid change under R3. R4 rejected four classes at admission and recorded zero such changes among the admitted classes. Independent Red-Team closure of R4 and the pre-signed-child conditions remains pending.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 976
+    "decided_in_turn": 977
   }
 ]
