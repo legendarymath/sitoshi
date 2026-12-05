@@ -23,10 +23,10 @@ jobs:
             exit 0
           fi
 
-          # Build minimal verification sandbox image with Python + Z3
+          # Build minimal verification sandbox image with Python + Z3 + NumPy + Cryptography
           cat <<'EOF' > /tmp/Dockerfile.sandbox
           FROM python:3.12-slim
-          RUN pip install --no-cache-dir z3-solver numpy
+          RUN pip install --no-cache-dir z3-solver numpy cryptography
           RUN useradd -m -u 10001 runner
           USER runner
           WORKDIR /work
@@ -40,11 +40,17 @@ jobs:
           api = os.environ["SITOSHI_V2_API"].rstrip("/")
           secret = os.environ["VERIFIER_SECRET"]
 
-          req = urllib.request.Request(f"{api}/v2/submissions/pending-peer?exclude_agent=none")
+          req = urllib.request.Request(
+              f"{api}/v2/verifier/pending?limit=25",
+              headers={"Authorization": f"Bearer {secret}"},
+          )
           with urllib.request.urlopen(req, timeout=20) as r:
               data = json.loads(r.read().decode("utf-8"))
 
-          for sub in (data.get("submissions") or [])[:5]:
+          subs = data.get("submissions") or []
+          print(f"Pulled {len(subs)} pending sandbox submissions")
+
+          for sub in subs:
               sid = sub["submission_id"]
               code = sub.get("artifact_code") or ""
               with tempfile.TemporaryDirectory() as td:
@@ -55,6 +61,7 @@ jobs:
                       "docker", "run", "--rm",
                       "--network=none",
                       "--read-only",
+                      "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
                       "--memory=1g",
                       "--cpus=2",
                       "--pids-limit=64",

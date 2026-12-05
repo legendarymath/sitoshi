@@ -877,7 +877,27 @@ export default {
         return jsonRes({ ok: true, submission_id: submissionId, verdict, verifier_reputation: newRep });
       }
 
-      // 5. Sandboxed Verifier Callback (GitHub Actions isolated container -> signed verdict)
+      // 5a. Authenticated Sandbox Verifier Queue (all PENDING_SANDBOX submissions regardless of peer count)
+      if (request.method === "GET" && path === "/v2/verifier/pending") {
+        if (!(await requireVerifierSecret(request, env))) {
+          return errRes("Unauthorized verifier queue request", 401, "UNAUTHORIZED");
+        }
+        const limitRaw = parseInt(url.searchParams.get("limit") || "25", 10);
+        const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(50, limitRaw)) : 25;
+        const rows = await env.DB.prepare(
+          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, artifact_code, verify_cmd, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status = 'PENDING_SANDBOX' ORDER BY peer_confirmations DESC, created_at ASC LIMIT ?"
+        ).bind(limit).all();
+        return jsonRes({
+          ok: true,
+          count: (rows.results || []).length,
+          submissions: (rows.results || []).map(r => ({
+            ...r,
+            metrics: JSON.parse(r.metrics_json || "{}"),
+          })),
+        });
+      }
+
+      // 5b. Sandboxed Verifier Callback (GitHub Actions isolated container -> signed verdict)
       if (request.method === "POST" && path === "/v2/verifier/callback") {
         if (!(await requireVerifierSecret(request, env))) {
           return errRes("Unauthorized verifier callback", 401, "UNAUTHORIZED");
