@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 337 matched both public and secret key bytes for all 10 selected NIST SHA2-128s key-generation cases using skSeed, skPrf and pkSeed in that order. Turn 328 matched all seven selected deterministic signatures. Physical-wallet recovery remains open.",
+    "verdict_summary": "Turn 337 reproduced both SLH-DSA-SHA2-128s keys byte for byte in 10 NIST seed-to-key cases. Turns 327 and 328 separately confirmed seven randomized and seven deterministic signing cases. Physical-wallet qualification remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 341
+    "decided_in_turn": 343
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 337 matched both public and secret key bytes for all 25 selected NIST ML-DSA-44 key-generation cases. Turn 328 matched all 15 selected deterministic signatures. These receipts cover native software with published primitive inputs. Physical-wallet recovery remains open.",
+    "verdict_summary": "Turn 337 reproduced both the public and secret ML-DSA-44 keys byte for byte in 25 NIST seed-to-key cases. Turns 327 and 328 separately confirmed 15 randomized and 15 deterministic signing cases. These results cover the software provider. Physical-wallet recovery remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 341
+    "decided_in_turn": 343
   },
   {
     "id": "stark-sig-aggregation",
