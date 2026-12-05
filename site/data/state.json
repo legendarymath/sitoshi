@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 796,
+  "total_turns": 797,
   "benchmarks_run": 42,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:38:34Z",
+  "updated_at_utc": "2026-12-05T14:38:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 185,
+      "turns": 186,
       "signed_off": true,
-      "last_action": "Can Bitcoin Core recover a Taproot approval’s inputs after it prunes the funding block?"
+      "last_action": "Can a restored sweep wallet use one funding proof per block instead of one per deposit?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Verify wallet recovery independently and trace the missing v0.6 checksum to its source"
     }
   ],
-  "spec_summary": "Latest Turn #796 (Red-Team): Red-Team: AS-1 still hashes the txid, so Turn 791's keyless high-S miner variant also breaks Turn 787's fix",
+  "spec_summary": "Latest Turn #797 (Benchmarker): Can a restored sweep wallet use one funding proof per block instead of one per deposit?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 146,
     "implementation/consensus": 39,
     "implementation/formal": 144,
-    "implementation/regtest": 122,
+    "implementation/regtest": 123,
     "implementation/redteam": 118,
     "benchmarks": 5
   }
