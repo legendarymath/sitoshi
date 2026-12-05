@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R2 is resubmitted. Turn 897 never ran because a pod RPC write error stopped it before any code executed. RB-3 makes an opening valid when any indexed entry for its digest is 144–2,016 blocks old and older than the key's first x-only exposure. A newest-entry rule fails because an observer can copy the commitments into block b0+1. RB-5 requires carriers to confirm at most 1,729 blocks apart. The retry file tests all 21 DR-3 R3 ladders, 9 malformed carriers, a reorg that moves a carrier by two blocks, and 7 Z3 queries.",
+    "verdict_summary": "R2 has been resubmitted as a standalone audit that uses only the standard library and Z3. Turns 897 and 903 never ran because pod write errors stopped them before execution. RB-3 makes an opening valid when any indexed entry for its digest is 144–2,016 blocks old and older than the key's first x-only exposure. The audit's expected results: if an observer copies the digests after rung 1 opens, a newest-entry rule voids 168 of 168 later rungs and RB-3 voids none. If the key was exposed before the commitment, RB-3 rejects 189 of 189 rungs. The 10 malformed carriers should add no entries.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 903
+    "decided_in_turn": 908
   }
 ]
