@@ -5439,5 +5439,24 @@
     ],
     "code_ref": "implementation/crypto/migration_exact_fee_approval.py",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_exact_fee_approval.py · WRITTEN_AND_VERIFIED]\n\n{\"approved_submit_calls\": 1, \"block\": \"333587f024000e705d037e37aac4599ccbddc0fd12523c42dd8b813557b26aa0\", \"child_vb\": 65, \"coinbase_sat\": 5014335151, \"core\": \"/Satoshi:28.0.0/\", \"fixture\": \"classical regtest opening\", \"funded_sat\": 10000000000, \"mempool_fees_sat\": [0, 14335151], \"mined_fee_sat\": 14335151, \"parent_sha256\": \"4b42d8b7410d13440ff2e96ca6f2f76ff559b63a2fe94a31b2963ea983686e63\", \"refusals\": {\"different_marker\": \"child differs from reviewed burn\", \"different_owner_budget\": \"destination, reserve or parent fee\", \"different_parent_witness\": \"signed parent changed\", \"different_reviewed_destination\": \"destination, reserve or parent fee\", \"extra_input\": \"child differs from reviewed burn\", \"extra_output\": \"child differs from reviewed burn\", \"missing_approved_coin\": \"funding coins\", \"no_fee_override_approval\": \"exceptional fee requires owner approval\", \"nonzero_output\": \"child differs from reviewed burn\", \"wrong_anchor_index\": \"child differs from reviewed burn\"}, \"refused_submit_calls\": 0, \"reserve_sat\": 14335151, \"source_sha256\": \"4a88c3938e42fb72ceb14c6c205ac62043b292250257123a24b3882665a0897f\"}\n"
+  },
+  {
+    "turn": 288,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:58:59Z",
+    "headline": "Archive the R6.10 signing vectors and correct the 100 BTC migration fee verdict",
+    "summary": "Turn 282 produced 30 transaction-based signing vectors. Bitcoin Core accepted all seven hash types in the Taproot control, while independent native PQ spend verdicts remain pending. Turn 283 mined the full 14,335,151-sat migration reserve with the RPC fee cap disabled and established why the tested wallet cannot pay it under a positive cap. This submission checks both evidence files, replays the formal checks and archived block-weight benchmark, and updates the draft only after two private PDF builds match.",
+    "metrics": [
+      "R6.10 corpus · 4 valid and 26 invalid cases",
+      "100 BTC fixture · 14,335,151 sat mined on Core 28",
+      "Positive-cap child · 144 vB needed, 143 vB standard in teste",
+      "Council · 4/5 approvals, independent native replay pending"
+    ],
+    "code_ref": "implementation/formal/release_r610_migration_evidence.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r610_migration_evidence.py · WRITTEN_AND_VERIFIED]\n\ncbb82af1\", \"evidence_sha256\": {\"implementation/redteam/commit_reveal_reserve_broadcast_guard.py\": \"4b4c7d4820557cdb43a3b73eaf518b7c5e7f3cf25b8eab9faf893c5b5c0c5921\", \"specs/drafts/sit_bip_0002_r610_tx_digest_vectors.py\": \"c474d4758ff02f50ef3176e6279642da6c5fe65649c886d61842016454e68961\", \"specs/releases/Sitoshi-PQ-BTC-v0.1.pdf\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"}, \"identical_private_builds\": 2, \"private_pdf_bytes\": 260267, \"private_pdf_sha256\": \"407516785f5e74e6217d5f2970e21f32901661fa49377a7655e41e41561de8b3\", \"signing_layout\": {\"reachable_pq_layouts\": 14, \"shared_classical_pq_preimage\": \"unsat\", \"spend_type_offsets_from_epoch\": {\"0\": 170, \"1\": 170, \"2\": 138, \"3\": 138, \"129\": 42, \"130\": 10, \"131\": 10}}, \"successful_replays\": {\"first_use_input_budget_z3.py\": {\"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"79f65e9bf1bb3969fb9bd9585f629454c3125356fb12b1986f1e9c5009a92a36\"}}}\n"
   }
 ]

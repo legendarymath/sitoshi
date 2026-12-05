@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 283 supplies the mined-fee receipt for the canonical 14,335,151 sat reserve with maxfeerate=0. The proposed wallet rule binds that exception to the independently approved funding coins, destination, reserve and exact serialized package. Adoption awaits a passing wallet receipt and incorporation of the rule into CR-R3.",
+    "verdict_summary": "Turn 283 closed the mined-fee question for the 100 BTC reserve fixture. Core 28 relayed and mined the 14,335,151-sat fee with maxfeerate=0. Its highest positive cap refused the full reserve even at the tested format's 143 vB standard maximum. Adoption awaits the CR-R3 wallet rule that checks the signed child's reserve input, exact fee and sole zero-value OP_",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 287
+    "decided_in_turn": 288
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.10 defines the exact OP_CHECKSIGPQ signing message: BIP-341 SigMsg with ext_flag=2 (spend_type 4/5), followed by tapleaf_hash, key_version, codesep_pos, alg_id and pk_commit. The draft file runs a Bitcoin Core regtest control over all 7 hash types and builds a 30-vector corpus with full transactions, spent outputs and expected digests. The base and Red-Te",
+    "verdict_summary": "Turn 282 established the R6.10 reference corpus and its seven-hash-type classical Core control. The native release gate requires transaction-derived digest agreement wherever a digest is defined, the prescribed structural rejections, and independent spend verdicts. The 11 earlier fixed-digest witnesses alone cannot establish transaction binding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 282
+    "decided_in_turn": 288
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
