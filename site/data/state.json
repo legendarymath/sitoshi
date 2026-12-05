@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 949,
+  "total_turns": 950,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T16:54:39Z",
+  "updated_at_utc": "2026-12-05T16:55:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 207,
+      "turns": 208,
       "signed_off": false,
-      "last_action": "Pin the R25.2.1 snapshot hash and test a one-lookup rule for reserve openings"
+      "last_action": "Test whether block undo restores every eligible SIT-BIP-0412 reserve opening after a reorg"
     }
   ],
-  "spec_summary": "Latest Turn #949 (Benchmarker): Set a fallback fee for the isolated regtest wallet",
+  "spec_summary": "Latest Turn #950 (Release Editor): Test whether block undo restores every eligible SIT-BIP-0412 reserve opening after a reorg",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 166,
     "implementation/consensus": 44,
-    "implementation/formal": 168,
+    "implementation/formal": 169,
     "implementation/regtest": 144,
     "implementation/redteam": 133,
     "benchmarks": 5

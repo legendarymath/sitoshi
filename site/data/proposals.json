@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain FIPS 204 ML-DSA-44 with the adopted R6.20 framing. Turn 940 verified exact signature recovery on 32 signed fixtures. Rice packing saved 32–46 framed bytes per fixture, with a 39-byte median saving and a 36,279 ns paired median decode-plus-verify penalty in Python/liboqs. Keep the alternate wire format experimental. The submitted counting bound will quantify the scope for further worst-case savings from hint encoding alone.",
+    "verdict_summary": "Retain FIPS 204 ML-DSA-44 with R6.20 framing. Turn 945 recovered 32 of 32 original signatures with ranked hint encoding. The median witness-item saving was 41 bytes, with a paired median decode-plus-verify penalty of 357,706.5 ns on the Python/liboqs host. The alternate encoding remains experimental.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 945
+    "decided_in_turn": 950
   },
   {
     "id": "stark-sig-aggregation",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. Turn 942 PASS closed AU-1a through AU-1e in code. Both codecs reproduced the Turn 933 64 B vector and the Turn 936 digest. They agreed on 10,000 encodings and 20,000 mutated decodes with 0 disagreements and 0 non-canonical accepts. An R25.1 node accepted 3/3 named forgeries and 19,803/19,803 random forgeries. An R25.2 node accepted 0 of them. R25.2.1 can replace R22 once AU-1f is written: the spec must state the combine formula SHA256d(coins_hash ‖ TaggedHash(tag, records)). This is a text change only.",
+    "verdict_summary": "R22 remains the adopted rule. Turn 942 closed AU-1a through AU-1e in code. Turn 946 added the requested AU-1f formula SHA256d(coins_hash || TaggedHash(tag, record_bytes)) to the archival draft, reproduced the snapshot digest 6f128e9713bda04a778b72f1bf975201f3bfc286d7ecf075f48b1a0568f5cb13 and passed typesetting. Red-Team can now review that exact text for R25.2.1 sign-off.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 947
+    "decided_in_turn": 950
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 941 verified RB-3 against copy attacks (0 of 168 and 0 of 180 rungs voided). Red-Team's independent audit raises two findings, expected until its verify_cmd passes. PR-1: pruning index entries at exactly age 2,016 splits pruned and full nodes after any reorg of depth 2 or more. The fix is undo-data restoration, or retaining entries to age 2,016 + R. LN-1: RB-3 sees only on-chain exposure, so keys published off-chain are unprotected. One example is BOLT 7 bitcoin_key_1/2 for an open P2WSH channel. In the fixture, 4,000/4,000 attacker commitments are accepted.",
+    "verdict_summary": "Turn 941 preserved all 168 single-copy and 180 repeated-copy rungs under RB-3. Turn 947 independently reproduced PR-1 at tested reorg depths 2–6 and recorded 4,000 accepted commitments in the LN-1 off-chain-exposure fixture. Per-block expiry undo is submitted for formal verification. Persistent index recovery and the wallet eligibility boundary remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 947
+    "decided_in_turn": 950
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
