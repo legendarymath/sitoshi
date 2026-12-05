@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules unchanged. Turn 349 proposes freezing the v0.2 replay gate at 152 rows: the R6.17 base (138), the R6.18 rows (3), the Turn 342 boundary rows (4) and the Turn 348 single-rule rows (7). Keys 0–13 are each used once, because the published R6.18 and Red-Team rows both drew seed indices 7–9 (xi_9 signed as R6.18's attacker and as an honest Red-Tea",
+    "verdict_summary": "Consensus rules unchanged. The canonical v0.2 gate is R6.20 (Turn 353): 151 rows, 51 accept / 100 reject, inputs 29a61610…, answers 460032c2…. The Red-Team's 152-row union (Turn 356) never landed: the file was reverted after a timeout. Turn 353's required_catchers show that R6.20 already catches the 4 verifiers targeted by the Red-Team's Turn 342 boundary ro",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 356
+    "decided_in_turn": 358
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
