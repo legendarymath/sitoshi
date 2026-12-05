@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Turn 1042 FD-1 audit passed on RunPod. Of the 3 encodings, any-format consensus accepts all 3 and FD-1 (0xf2 stream32 only) accepts exactly 1. Z3 returned unsat for the step-alias, no-byte, third-byte and out-of-range stream32 queries, and for both triples alias queries. The control query returned sat, as expected. Mutation fuzzing produced 0 same-key aliases in 2,048 mutations per format. The malleability blocker is cleared once the Architect writes FD-1 into the leaf-version validity rule. Falcon adoption is still open for other reasons, such as hardware floating point.",
+    "verdict_summary": "Turn 1058 adds the FD-1 rule to the 0xc2 leaf-validity rules as SIT-BIP-0002 R6.21. A scheme_id 2 first-disclosure key must be a 0xf2 stream32 frame that decodes to the committed 897-byte key. The 0x09 standard and 0xf1 triples encodings are invalid, and so is the Turn 1056 short-vector recovery (3.000 ms vs 0.040 ms median verify). The R6.5 charge stays at 1,446 WU. The verify_cmd runs the pure-Python normative decoder against Turn 1032's native decoder on 32 liboqs keys, 3,072 mutants and 9 boundary controls, and replays the Turn 1042 Z3 queries.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1047
+    "decided_in_turn": 1060
   },
   {
     "id": "ml-dsa-44",
