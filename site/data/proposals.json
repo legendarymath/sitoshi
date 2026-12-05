@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1215 verified the public BIP-86 funding check on Bitcoin Core 28.0. Receive key 0 matched the confirmed outpoint, while receive key 1 and change key 0 failed to match. Turn 1214 measured 93,725 bytes for one Booleanity component. The payment-context replay is pending. A native proof linking the private seed to the funded key and authorized payment, with full-transcript privacy, remains open.",
+    "verdict_summary": "Turn 1216 linked a plaintext BIP-86 account derivation to 16 funded outputs and mined a 3,846 WU sweep. Turn 1218 reproduced a 5,526,352 WU minimum spend for the folded master-chain-code proof, above the 4,000,000 WU block ceiling. Turn 1223 stopped before checking payment signatures. The corrected payment replay is pending, and the private seed-to-funded-key proof, spend binding and full-transcript privacy remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1223
+    "decided_in_turn": 1224
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
