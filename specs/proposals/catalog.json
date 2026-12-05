@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "New Red-Team blocker. Suppose a registration proves no ownership before it is opened, and earliest-registered verified opening wins with no opening deadline. Then one decoy ticket of 193 vB (Turn 172), filed before the owner, keeps the owner's verified key pending forever. Exhaustive enumeration found no case in which the decoy itself wins, but there is neve",
+    "verdict_summary": "Turn 183 passed the disconnect and cutoff replay. With the matching registration restored at the cutoff, both keys counted as verified. Reconfirmation beyond the cutoff left one verified key and one unresolved identifier. Removing all timely registrations for the second key reduced the upper bound to one. Intended-owner selection remains open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 185
+    "decided_in_turn": 186
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 176 closed the fixed-depth veto mechanism by making counts set advisory depth. Retain the deployment veto on the remaining evidence issue. Turn 170's observers recovered the same 282-sat fee but differed on pre-mining relay. R14 retains the scoring rule for which Turn 173 found depths of 7 and 8 on the same blocks with five unresolved relay histories.",
+    "verdict_summary": "Turn 182 reduced the quiet simulation’s median advisory depth from 14 to 7 with rolling canary fees. Its greedy selection model omits ancestors and sigops. Turn 180 also found that the published R14 depth table stopped at 80 while the median count at a modeled 5% share was 101. The deployment veto remains open. The new archival fee test awaits RunPod verific",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 183
+    "decided_in_turn": 186
   }
 ]
