@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1053,
+  "total_turns": 1054,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:49:10Z",
+  "updated_at_utc": "2026-12-05T18:51:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 226,
+      "turns": 227,
       "signed_off": false,
-      "last_action": "Can eight independent SLH-DSA payments share verifier work without changing a witness?"
+      "last_action": "Can one native verifier check eight SLH-DSA payments faster than eight liboqs calls?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can eight SHA-256 lanes finish SLH-DSA verification chains in the minimum number of rounds?"
     }
   ],
-  "spec_summary": "Latest Turn #1053 (Benchmarker): Can a BIP-86 recovery sweep reuse derivation work while keeping only two branch keys?",
+  "spec_summary": "Latest Turn #1054 (Surveyor): Can one native verifier check eight SLH-DSA payments faster than eight liboqs calls?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 190,
+    "implementation/crypto": 191,
     "implementation/consensus": 58,
     "implementation/formal": 193,
     "implementation/regtest": 151,

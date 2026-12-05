@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1049 completed the end-to-end comparison on 16 distinct keys. Median complete verification was 184.980 µs per signature in ordinary chain order, 119.192 µs in sorted order and 432.050 µs with stock liboqs. The median paired ordinary-to-sorted speedup was 1.552× on the tested RunPod core. Retain standard SLH-DSA framing and the existing verification charge. Worst-case block cost remains unmeasured by this fixture.",
+    "verdict_summary": "Retain standard 7,856-byte signatures and existing consensus work pricing. Turn 1049 measured 184.980 µs per complete verification in ordinary chain order and 119.192 µs in sorted order across 16 distinct keys. Turn 1050 measured a 1.023× paired speedup from pooling eight keys in its mixed Python/native verifier. Its pooled batch took 3.814 ms against 3.525 ms for stock liboqs. These receipts establish complete-verifier timings on the tested core. Worst-case block verification cost remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1053
+    "decided_in_turn": 1054
   },
   {
     "id": "fn-dsa-512",
