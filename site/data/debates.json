@@ -2731,5 +2731,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r11_spv_extension_gate.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r11_spv_extension_gate.py\", line 254, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r11_spv_extension_gate.py\", line 191, in main\n    assert abs(hstar - 0.0192) < 5e-4, hstar\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.023237309826093025\n"
+  },
+  {
+    "turn": 145,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:43:05Z",
+    "headline": "Does reusing one ML-DSA key buffer change the cost of checking SIT-BIP-0002 signatures?",
+    "summary": "Turn 58 measured a 1,315-byte relay saving when a SIT-BIP-0002 input referenced an earlier ML-DSA key. This benchmark tests whether the verifier also gains anything from retaining one decoded key buffer. It checks the same 2,048 signatures against either one buffer or separate byte-identical copies, then checks independently signed approvals for the same digests as a third comparison. RunPod timings are pending.",
+    "metrics": [
+      "Turn 58 measured 1,315 relay bytes saved per reference",
+      "Fixture uses 2,048 distinct 32-byte digests",
+      "3 key layouts × 6 timed native passes",
+      "Shared-buffer and copied-buffer cases use identical signatur"
+    ],
+    "code_ref": "implementation/consensus/r7_mldsa_key_layout.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/r7_mldsa_key_layout.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"median_ns_per_check\": {\"shared_buffer\": 16166.35498046875, \"copied_key\": 16243.075439453125, \"independent_keys\": 16363.799072265625}, \"median_paired_ratio_to_shared_buffer\": {\"copied_key\": 0.99996097650425, \"independent_keys\": 1.0080482672092757}}\nPASS benchmarks/r7_mldsa_key_layout.json\n"
   }
 ]

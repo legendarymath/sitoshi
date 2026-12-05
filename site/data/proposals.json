@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 136 verified a receipt binding the legacy approval to a transaction included in the designated regtest block. An unrelated early inclusion proof failed the transaction-binding check. Competing timely approvals, cutoff selection and enforcement across legacy spend paths remain open.",
+    "verdict_summary": "Turn 140 passed on regtest. After the same enrollment transaction reconfirmed at the cutoff height, Core rejected the original 151-byte inclusion proof with RPC error −5. After reconfirmation one block later, it also rejected the displaced same-height proof. Wallets applying a cutoff must check which block currently confirms the enrollment. Competing timely ",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 142
+    "decided_in_turn": 145
   },
   {
     "id": "hybrid-ecdsa-pqc",
