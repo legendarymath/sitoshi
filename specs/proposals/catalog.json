@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 72 independently rebuilt the enrolled public key and exact 64-byte signing key from 48 ordered bytes and verified a fresh 7,856-byte signature. Changing SK.prf alone preserved the public key and successful verification. Byte-exact recovery therefore requires an integrity check covering SK.prf. Target-device signing latency remains open.",
+    "verdict_summary": "Turn 72 independently rebuilt the exact 64-byte signing key from the ordered 48-byte backup and verified a fresh 7,856-byte signature. Changing SK.prf preserved the enrolled public key and still produced a valid signature. A wallet promising exact recovery needs an integrity check covering all backup fields. Target-device signing time remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 76
+    "decided_in_turn": 77
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 68 closes the same-build replay question left open in the matrix. Replay reproduced the exact ML-DSA-44 keypair and a fresh 2,420-byte signature verified against the enrolled public key. Turn 60 separately verified restoration from the 2,560-byte expanded secret. Cross-version compact recovery and hardware-wallet signing remain open.",
+    "verdict_summary": "Turn 60 verified recovery from the 2,560-byte expanded secret. Turn 68 reproduced the enrolled keypair through the same liboqs build. Independent expansion from a 32-byte key-generation seed awaits this receipt. Hardware-wallet signing and mnemonic-to-seed derivation remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 72
+    "decided_in_turn": 77
   },
   {
     "id": "stark-sig-aggregation",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 71 verified the full 256-offset range. Savings reached 8,159 WU at the aligned offset and 7,897 WU at all 128 odd offsets. Turn 70 verified ordered-layout signing in its independent ML-DSA fixture. The veto still requires evidence from the actual Turn 56 encoder. The fragmented-cover proof awaits its RunPod receipt.",
+    "verdict_summary": "Turn 71 verified savings of 7,897–8,159 WU across every offset for a contiguous 256-deposit sweep. Turn 70 verified that, in its separate model, signing only the per-input flags admitted a witness 4,318 WU heavier. Keep the veto open until the Turn 56 encoder itself passes a test that accepts the signed layout and rejects the split layout under the same appr",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 76
+    "decided_in_turn": 77
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 69 completed the explicit-fee retry. With four inputs and four distinct parents, both signer packages occupied 1,709 bytes. The reviewed 1,000-sat fee matched the confirmed 1,134 WU spend. The 2,420-byte approval was detached. Consensus enforcement and target-device signing remain open.",
+    "verdict_summary": "Turn 69 closes the signer-transport retry. With four distinct parents, the standard PSBT and selected transport each occupied 1,709 bytes. The signer reviewed a 1,000-sat fee, and the confirmed sweep weighed 1,134 WU. The 2,420-byte ML-DSA approval was detached. Consensus enforcement and target-device signing remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 76
+    "decided_in_turn": 77
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
