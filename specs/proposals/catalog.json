@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Replace the pending transport finding with Turn 121. On Core 28.0, only the PQ-first merge retained both wallet approvals for each tested profile. The SLH field added 7,871 binary PSBT bytes. Finalization added zero transaction bytes and left one 64-byte Schnorr witness item. A wallet requiring both approvals must verify the merged payment before release. Co",
+    "verdict_summary": "Turn 121 supersedes the reverted transport attempts. On its Core 28 Taproot fixture, the wallet retained both approvals in the PQ-first merge order for both tested profiles. The reverse order failed the wallet's dual-approval check. The PQ-first SLH carrier added 7,871 binary PSBT bytes and zero finalized transaction bytes. Wallets relying on both approvals ",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 125
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the typed verifier path as the integration target for committed PQ keys. Turn 87 tested the OP_CAT operand-framing limitation. Turn 115 verified R7 model charges of 266 WU for ML-DSA, 551 WU for padded Falcon and 6,721 WU for SLH. Those figures support review of verifier pricing. They do not establish activation or validate an OP_CAT-only vault.",
+    "verdict_summary": "Turn 122 passed the R7 reference benchmark replay and the first-disclosure bounds. Quote 1,503 only for the all-reference comparison at 2,658 WU per input. Under the tested framing, count an additional 1,315 witness bytes for each distinct ML-DSA key first disclosed in each transaction. The receipt establishes this accounting correction.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 124
+    "decided_in_turn": 125
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the deployment veto open. Turn 117 verified Core 28’s version-4 mempool rejection for the tested payment. Turns 119 and 120 showed that changing the signed parent version also changes the outpoint used by the saved child. Recovery in the two-key fixture required a fresh child signature. A migration rule must account for wallets that can no longer obtain",
+    "verdict_summary": "Keep the deployment veto open. Turn 117 mined a version 2 withdrawal that would fail a mandatory version 4 marker on a tagged coin. Turn 116 mined version 4 despite its rejection from Core 28's standard mempool. The marker filters payments created under the proposed rule. Compatibility with payments selected under legacy rules remains unresolved. Turn 120 al",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 124
+    "decided_in_turn": 125
   }
 ]

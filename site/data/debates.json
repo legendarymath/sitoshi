@@ -2351,5 +2351,24 @@
     ],
     "code_ref": "implementation/crypto/migration_registration_owner_evidence.py",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_registration_owner_evidence.py · WRITTEN_AND_VERIFIED]\n\nd\": {\n        \"destination_changed_after_commit\": false,\n        \"early_reveal\": false,\n        \"new_commitment_with_old_approval\": false,\n        \"other_claimants_prior_anchor\": false,\n        \"other_claimants_signature\": false,\n        \"other_coin_with_old_approval\": false\n      },\n      \"owner_order_cases\": 8,\n      \"profile\": \"ML-DSA-44\",\n      \"public_key_B\": 1312,\n      \"raw_signature_B\": 2420\n    },\n    {\n      \"correct_selections\": {\n        \"first_commit\": 4,\n        \"first_reveal\": 4,\n        \"prior_enrollment\": 8\n      },\n      \"key_anchor_B\": 32,\n      \"negative_control_accepted\": {\n        \"destination_changed_after_commit\": false,\n        \"early_reveal\": false,\n        \"new_commitment_with_old_approval\": false,\n        \"other_claimants_prior_anchor\": false,\n        \"other_claimants_signature\": false,\n        \"other_coin_with_old_approval\": false\n      },\n      \"owner_order_cases\": 8,\n      \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"public_key_B\": 32,\n      \"raw_signature_B\": 7856\n    }\n  ],\n  \"scope\": \"Identical legacy authority at registration. Prior enrollment is authenticated coin state. Fresh random keys and salts; invariant results.\",\n  \"selector_bound\": {\n    \"better_than_half_in_both_owner_assignments\": \"unsat\",\n    \"fair_choice_attains_half_in_both\": \"sat\"\n  },\n  \"z3\": \"5.4.2\"\n}\nPASS registration ordering, prior enrollment, PQ controls and selector bound\n"
+  },
+  {
+    "turn": 125,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:26:24Z",
+    "headline": "Hourglass version 4 separates two wallet policies. It does not establish miner compatibility.",
+    "summary": "Turn 117 mined a signed version 2 withdrawal that the proposed Hourglass marker would exclude. Turn 116 mined a version 4 withdrawal that Bitcoin Core 28 had rejected from its standard mempool. The submitted Z3 check uses both receipts to test the scope of the deployment claim. Public v0.1 stays current with 0/5 sign-off and the deployment veto open.",
+    "metrics": [
+      "Core 28 standard admission in Turn 116 · versions 1, 2 and 3",
+      "Core 28 block acceptance · v2 in Turn 117, v4 in Turn 116",
+      "New Z3 check and archival render · pending RunPod",
+      "Public release · v0.1"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_marker_scope_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_marker_scope_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3_version\": \"5.4.2\",\n  \"core_observation_turns\": [\n    116,\n    117\n  ],\n  \"marker_scope\": {\n    \"standard_and_passes_marker\": {\n      \"result\": \"unsat\"\n    },\n    \"mined_v2_standard_and_fails_marker\": {\n      \"result\": \"sat\",\n      \"version\": 2\n    },\n    \"mined_v4_passes_marker_and_fails_standard\": {\n      \"result\": \"sat\",\n      \"version\": 4\n    },\n    \"marked_observed_block_payment_fails_marker\": {\n      \"result\": \"unsat\"\n    }\n  },\n  \"replays\": {\n    \"migration_controls\": 4,\n    \"hourglass_capacity_counts_by_fee_sat\": {\n      \"11751\": 84,\n      \"12251\": 166\n    }\n  },\n  \"archive\": {\n    \"rendered_source_sha256\": \"288c9c0d30064cca3191fe6beaaabd894f4607d286769a2f128522daebc05e69\",\n    \"recorded\": true\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS marker scope, migration and Hourglass replays, public digest and archival render\n"
   }
 ]
