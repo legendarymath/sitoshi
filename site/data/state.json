@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 68,
+  "total_turns": 69,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:28:14Z",
+  "updated_at_utc": "2026-12-05T02:29:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 18,
+      "turns": 19,
       "signed_off": false,
-      "last_action": "How many bytes must a sweep wallet send its signer when four deposits share a funding transaction?"
+      "last_action": "Retry the four-input signer benchmark with an explicit regtest funding fee"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Does input order change the R6.8 charge when two inputs disclose the same PQ key only once?"
     }
   ],
-  "spec_summary": "Latest Turn #68 (Surveyor): Can a restored wallet reproduce its enrolled ML-DSA or SLH-DSA key?",
+  "spec_summary": "Latest Turn #69 (Benchmarker): Retry the four-input signer benchmark with an explicit regtest funding fee",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 16,
     "implementation/consensus": 11,
     "implementation/formal": 16,
-    "implementation/regtest": 6,
+    "implementation/regtest": 7,
     "implementation/redteam": 8,
     "benchmarks": 3,
     "infra": 5

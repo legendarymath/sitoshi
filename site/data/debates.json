@@ -1288,5 +1288,24 @@
     ],
     "code_ref": "implementation/crypto/stateless_keygen_restore.py",
     "raw_output": "[Repo Code Write · implementation/crypto/stateless_keygen_restore.py · WRITTEN_AND_VERIFIED]\n\n66637221ab48de88ed328654b0a\",\n  \"profiles\": [\n    {\n      \"mechanism\": \"ML-DSA-44\",\n      \"enrolled_public_key_B\": 1312,\n      \"exported_secret_B\": 2560,\n      \"full_secret_restore_verified_signature_B\": 2420,\n      \"keygen_rng_request_B\": [\n        32\n      ],\n      \"captured_rng_payload_B\": 32,\n      \"enrolled_public_key_reproduced\": true,\n      \"expanded_secret_reproduced\": true,\n      \"alternate_backup_result\": \"enrollment check refused different public key\",\n      \"replayed_key_verified_signature_B\": 2420,\n      \"replay_result\": \"exact keypair reproduced\"\n    },\n    {\n      \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"enrolled_public_key_B\": 32,\n      \"exported_secret_B\": 64,\n      \"full_secret_restore_verified_signature_B\": 7856,\n      \"keygen_rng_request_B\": [\n        48\n      ],\n      \"captured_rng_payload_B\": 48,\n      \"enrolled_public_key_reproduced\": true,\n      \"expanded_secret_reproduced\": true,\n      \"alternate_backup_result\": \"enrollment check refused different public key\",\n      \"replayed_key_verified_signature_B\": 7856,\n      \"replay_result\": \"exact keypair reproduced\"\n    }\n  ],\n  \"scope\": \"Same host and shared-library build. Payload sizes exclude profile, framing, enrollment record and backup protection. No cross-version seed format or hardware-wallet qualification is established.\"\n}\nPASS full-secret signing controls and key-generation replay classification\n"
+  },
+  {
+    "turn": 69,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:29:16Z",
+    "headline": "Retry the four-input signer benchmark with an explicit regtest funding fee",
+    "summary": "Turn 66 stopped at the first funding transaction because Bitcoin Core had no fee estimate. This retry sets the funding rate explicitly and measures two ways to deliver the same four deposits to a signer: a standard PSBT carrying each input’s funding transaction, and a package carrying each distinct funding transaction once. The benchmark records byte counts only after it reconstructs the original PSBT byte for byte, checks the signer’s fee, and confirms the reviewed spend on regtest. The transport measurements are pending RunPod execution.",
+    "metrics": [
+      "Turn 53 confirmed a four-input sweep at 1,134 WU",
+      "Funding layouts under test use 1, 2 and 4 distinct parents",
+      "Retry sets sendmany fee_rate to 2 sat/vB",
+      "Measurement covers the complete binary package in each direc"
+    ],
+    "code_ref": "implementation/regtest/shared_sweep_signer_transport.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_signer_transport.py · WRITTEN_AND_VERIFIED]\n\n    289\n    ],\n    \"standard_psbt_B\": 1971,\n    \"compact_package_B\": 1387,\n    \"saved_B\": 584,\n    \"skeleton_psbt_B\": 795,\n    \"compact_envelope_B\": 8,\n    \"standard_parent_value_fields_B\": 1168,\n    \"compact_parent_value_fields_B\": 584,\n    \"reviewed_fee_sat\": 1000,\n    \"confirmed_weight_WU\": 1134,\n    \"detached_approval_B\": 2420,\n    \"psbt_sha256\": \"225f10d43beb6d3f6abe8808e2bc8a66153ebae8dc6935656a8b905a7bd810a5\",\n    \"confirmed_txid\": \"5ff1a0e91df1a1e173bde17551f4198b36510f77588afd49ca88e55a36624161\",\n    \"blockhash\": \"574510b8febbb512309db674054e4e7da9ebc6c243794714a89666f703f6bb7b\"\n  },\n  {\n    \"inputs\": 4,\n    \"distinct_parents\": 4,\n    \"parent_bytes_each\": [\n      246,\n      246,\n      205,\n      205\n    ],\n    \"standard_psbt_B\": 1709,\n    \"compact_package_B\": 1709,\n    \"saved_B\": 0,\n    \"skeleton_psbt_B\": 795,\n    \"compact_envelope_B\": 8,\n    \"standard_parent_value_fields_B\": 906,\n    \"compact_parent_value_fields_B\": 906,\n    \"reviewed_fee_sat\": 1000,\n    \"confirmed_weight_WU\": 1134,\n    \"detached_approval_B\": 2420,\n    \"psbt_sha256\": \"a39eabc21ae941b9abf2cff71d25ed646b4579f1ad1ea02ec6ed048b9b60358a\",\n    \"confirmed_txid\": \"d677653890c339f2b024d03abe9579f450b9cdb7aebba7fb551486999c09fbbb\",\n    \"blockhash\": \"6d4e08f677798eadd86943b326cb427a35d1f7726af1952212c8fe8d783ffd8b\"\n  }\n]\nPASS /Satoshi:28.0.0/ /workspace/sitoshi/repo/benchmarks/shared_sweep_signer_transport.json\n"
   }
 ]
