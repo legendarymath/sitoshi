@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 559,
+  "total_turns": 560,
   "benchmarks_run": 36,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:44:55Z",
+  "updated_at_utc": "2026-12-05T10:45:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 121,
+      "state": "APPROVED",
+      "turns": 122,
       "signed_off": true,
-      "last_action": "Retry the fee-capped sweep using the 13 outputs Bitcoin Core actually funded"
+      "last_action": "Can a fee-paying child get the same sweep into Bitcoin Core’s mempool at a 5 sat/vB relay floor?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Verify the v0.4 release manifest and trace the public link to the approved PDF"
     }
   ],
-  "spec_summary": "Latest Turn #559 (Surveyor): Falcon reused 224 bytes of scratch. Can a wallet also keep its expanded signing key read-only?",
+  "spec_summary": "Latest Turn #560 (Benchmarker): Can a fee-paying child get the same sweep into Bitcoin Core’s mempool at a 5 sat/vB relay floor?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 103,
     "implementation/consensus": 28,
     "implementation/formal": 114,
-    "implementation/regtest": 71,
+    "implementation/regtest": 72,
     "implementation/redteam": 83,
     "benchmarks": 4
   }

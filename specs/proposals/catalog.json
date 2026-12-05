@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4, frozen, stays ADOPTED for v0.4 (Turn 534: 0 sat leaked over 708 runs; Turn 538: all 5 seeded signer bugs caught). For v0.5, Turn 554 drafts R5.5 in specs/drafts/sit_bip_0102_r55_raise_screen.py. R5.5-f is Red-Team's Turn 550 RAISE text, unchanged. R5.5-g is display-only: each screen shows k = floor((C - fee) / ceil(r*vsize/1000)) further replacements at 1,000 and 1,500 sat/kvB, the ceiling that would pay for one more, and the highest feerate the ceiling covers.",
+    "verdict_summary": "R5.4 remains adopted for v0.4. Turn 550 verified the proposed v0.5 RAISE workflow against 12 fixed scenarios and 400 randomized schedules. Turn 556 separately tested child-pays-for-parent mining with standard Taproot spends. At a 5 sat/vB mining floor, Core 28 omitted the 4,000-sat package and mined the 5,730-sat package with the original 2,400-sat parent intact. The extra 3,330 sat came from wallet change. Signer approval of that child remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 557
+    "decided_in_turn": 560
   },
   {
     "id": "sit-bip-0002-tx-key-references",
