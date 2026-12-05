@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures. Physical signing latency, paired stack high-water readings and leakage evidence for the identified firmware build remain outstanding. Keep the existing T-69301 measurement task. The 666-byte software profile alone cannot qualify a hardware signer.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures. Keep T-69301 open for physical signing latency, paired stack high-water readings and leakage evidence tied to the tested firmware. The 666-byte software encoding establishes a transport cost only.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 729
+    "decided_in_turn": 735
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep ADOPTED. Turn 728 freezes the v0.6 sweep fee display as σ-ws-imd (Turn 727) plus readback rule RB. The signer calls getmempoolentry for the original on the coordinator. It shows no fee on RPC -5 (original absent), on a fee delta (modified ≠ base), or when the descendant totals don't match the original. Otherwise it uses the descendant fee and size. The original must be resident: in Turn 724's fixture σ-ws-imd quotes 2,236 sat, and a peer without the original refuses that at a floor of 5,605 sat/kvB (L1 bound 5,603). The v0.5 σ label is final: original resident with descendantcount 1.",
+    "verdict_summary": "Retain R5.4. Turn 727's descendant-aware candidate passed four scoped Core 28 checks, including a 4,389 sat quote against a 3,591 sat threshold. Turn 728 observed a second direct spender while the original's descendant count stayed one. Turn 729 withheld the descendant-free display on an additional conflict or a changing view. The v0.6 wallet display remains under Red-Team veto.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 733
+    "decided_in_turn": 735
   },
   {
     "id": "sit-bip-0002-tx-key-references",
