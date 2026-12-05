@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turns 40 and 115 support exact-width admission and verification costing for the tested 666-byte Falcon-padded-512 encoding. Qualification under FN-DSA requires matching encoding vectors and target-signer evidence for sampler arithmetic and side-channel behavior.",
+    "verdict_summary": "Turns 40 and 115 support exact-width admission and verification costing for the tested 666-byte Falcon-padded-512 encoding. The submitted rounding-mode comparison awaits RunPod execution. FN-DSA encoding vectors, target-device sampler behavior and side-channel evidence remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 221
+    "decided_in_turn": 226
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 216 established that a stripped parent binds the confirmed spender to the correct funding output. Turn 219 produced no verified pruning result. Post-pruning verification and retrieval remain open pending the paired restart test. Enrollment priority and completeness of competing openings remain separate review items.",
+    "verdict_summary": "Turn 221 verified signature-only reconstruction for its SVY01 format when the wallet held the exact enrolled key, authenticated context and funding script. A changed payment and an unrelated approval both failed verification. Transfer savings for Turn 216’s 4,166-byte historical receipt still need a matched-format test. Enrollment priority and competing-open",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 223
+    "decided_in_turn": 226
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R20 (Turn 217) consolidates R19.1, R19.2 and R19.4 into a hash-pinned 9/14/548 table but keeps a single 2,016-block window, so the Turn 220 R21 regime-switch blocker remains open. Turn 220 measured a single-switch loss of 3.145e-3 at h = 10% under R19, against a 1e-3 annual budget. That turn's two-scale counter-rule failed one duty cycle at 1.392e-3/yr (24 d",
+    "verdict_summary": "Retain the veto on confirmation-depth advice. Turn 218 verified the pinned table under its stated model. Turn 220 measured 0.003145 modeled loss for one 10% switch against a 0.001 annual budget using the older R19 table. The corresponding switch result for Turn 217’s canonical R20 table remains unmeasured in the supplied record.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 225
+    "decided_in_turn": 226
   }
 ]

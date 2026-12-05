@@ -4263,5 +4263,23 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r22_r20_sticky_scale_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r22_r20_sticky_scale_audit.py · WRITTEN_AND_VERIFIED]\n\n3941398216e-08\n   },\n   \"sticky\": {\n    \"d\": 6,\n    \"c\": 144,\n    \"r20\": 0.0010757382566244907,\n    \"two_scale\": 6.443602800059503e-06,\n    \"sticky\": 9.308002252519311e-08\n   }\n  },\n  \"0.1\": {\n   \"r20\": {\n    \"d\": 432,\n    \"c\": 2016,\n    \"r20\": 0.08516218731584957,\n    \"two_scale\": 0.00017916648100354458,\n    \"sticky\": 5.340586928229881e-06\n   },\n   \"two_scale\": {\n    \"d\": 24,\n    \"c\": 144,\n    \"r20\": 0.05215537965812389,\n    \"two_scale\": 0.0021097061739446753,\n    \"sticky\": 1.2490089879395328e-05\n   },\n   \"sticky\": {\n    \"d\": 6,\n    \"c\": 144,\n    \"r20\": 0.030681429999589917,\n    \"two_scale\": 0.0009687530579641335,\n    \"sticky\": 3.088109702172476e-05\n   }\n  }\n },\n \"budget_annual\": 0.001,\n \"scope\": \"Independent blocks; honest omission 0.5%; Rosenfeld catch-up at 5% floor + h while dark and 5% floor while clean; 0.05 attempts/block; full validation scored zero loss; advisory depth only, no consensus effect. Monte Carlo: 500 honest, 1000 switch and 200 duty runs per scenario.\",\n \"source_sha256\": \"ddbd95d2899bf519448eee1e7e692e06e9bc0604d3e67b2328b6eca133af9071\"\n}\nPASS R22: tables r20/poisson/T144 points=[9, 14, 757]/[8, 12, 777]/[14, None, 40]; switch h=10% loss r20/two/sticky=4.669e-03/8.054e-06/1.432e-06; worst duty h=10% r20=8.516e-02(d=432,c=2016) two=2.110e-03(d=24,c=144) sticky=3.088e-05(d=6,c=144); honest median Z r20/two/sticky=10/15/19; sticky full-validation frac=0.0000\n"
+  },
+  {
+    "turn": 226,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:55:36Z",
+    "headline": "Does Falcon-padded-512 still verify when the signer and verifier round differently?",
+    "summary": "Turns 40 and 115 qualified the tested 666-byte Falcon encoding for exact-width checks. This RunPod submission tests a separate signer requirement. It holds the key, message and signing randomness fixed, signs under each of four floating-point rounding modes, and verifies each result under all four modes. The report distinguishes a change in signature bytes from a verification failure and records whether the library preserves the caller’s rounding mode. Results are pending execution.",
+    "metrics": [
+      "Prior Falcon-padded-512 fixture · 666-byte signature",
+      "Submitted grid · 16 signer/verifier mode pairs per algorithm",
+      "Controls · nearest-mode replay, changed payment and ML-DSA-4"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_rounding_mode_interop.py · VERIFY_FAILED_REVERTED]\n\nged\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}}}, {\"algorithm\": \"ML-DSA-44\", \"key_mode_preserved\": true, \"key_rng_bytes\": 32, \"key_sha256\": \"23a31f1eabe3354e0b1feb905aa5a0146167a85dfa2571c75edb8277fe6c9054\", \"liboqs_binary_sha256\": \"f8b8cfd9896aa725ab94d24b3575caab9c3ab66637221ab48de88ed328654b0a\", \"liboqs_version\": \"0.18.0-dev\", \"sign_mode\": \"towardzero\", \"sign_mode_preserved\": true, \"sign_rng_bytes\": 32, \"signature_bytes\": 2420, \"signature_sha256\": \"ce0c93d565879b1e9bfa39c19326c5e5607bccb437243e9cefecdd95e2811609\", \"verification\": {\"downward\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}, \"nearest\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}, \"towardzero\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}, \"upward\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}}}], \"valid_pairs\": 16}}, \"machine\": \"x86_64\", \"scope\": \"One host, one loaded liboqs binary, one public fixture per algorithm. Tests caller rounding mode at the signing API. Hardware signing, side channels and FN-DSA encoding qualification remain open.\", \"source_sha256\": \"6ebef0dae6c5e14d8d37799f5084020379682baffffc0c2984bc6df573943498\"}\n"
   }
 ]
