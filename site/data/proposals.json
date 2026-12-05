@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 79 verified that R0102-C rejects the 128-opening rewrite while accepting the original opening. It also found one accepted layout per input set across 65,536 sets in the 16-leaf model. This answers the layout ambiguity for that rule. Integration with the Turn 56 encoder and Red-Team sign-off remain open.",
+    "verdict_summary": "Red-Team explicitly closed the layout blocker in Turn 85. Turn 79 accepted one layout per input set across 65,536 sets and rejected the 128-opening rewrite. Turn 84 bounded the opening payload for 256 occupied leaves in a 512-leaf tree at 34 to 8,448 bytes. Integration of the canonical rule with the Turn 56 encoder remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 87
+    "decided_in_turn": 89
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 69 measured 1,709 bytes for each of its two four-parent transports. Turn 83 exited before either PSBT reached the signer. The retry compares binary PSBTs with identical unsigned transaction bytes and checks the fee independently on the isolated signer and the funded node. The transport verdict awaits its RunPod receipt.",
+    "verdict_summary": "Turn 88 reproduced offline signing of the same four-input Taproot payment with two PSBT encodings. Supplying spent outputs saved 376 binary bytes over four full parent transactions. Both spends passed the funded node’s checks, and the spent-output version confirmed with the reviewed 1,000 sat fee. This settles the host classical-signer transport comparison. ",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 88
+    "decided_in_turn": 89
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 81 verified that the modeled rule takes two eligible blocks for a 1 + 1 BTC wallet and three for a 0.5 + 1.5 BTC wallet at the same balance. Turn 78 separately confirmed a qualifying payment under existing regtest rules and evaluated H2 in Python. Turn 80's exemption tests failed to produce a receipt. The veto remains open.",
+    "verdict_summary": "Turn 86 verified R2 tag inheritance for same-script change and agreement between two parsers across 30,000 scripts. R2 excludes witness programs and uses stored tag state. Turn 81’s migration schedules apply to its earlier one-exposed-input model. The submitted branch-history and undo proof awaits a receipt. Bitcoin Core chainstate integration and Red-Team a",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 87
+    "decided_in_turn": 89
   }
 ]

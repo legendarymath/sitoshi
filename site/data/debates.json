@@ -1667,5 +1667,24 @@
     ],
     "code_ref": "implementation/regtest/offline_taproot_prevout_transport.py",
     "raw_output": "[Repo Code Write · implementation/regtest/offline_taproot_prevout_transport.py · WRITTEN_AND_VERIFIED]\n\nf6ba2c102965934a7f9d344963815b3\",\n  \"deposit_sat_each\": 1000000,\n  \"inputs\": [\n    {\n      \"txid\": \"046c6b61b80c06bccaffbcb09046242d5fcb68a773274d97e262d3d372f8e791\",\n      \"vout\": 1\n    },\n    {\n      \"txid\": \"a3516d6f15348344696aedd0a86987669db04f6fc93aa93e358d64d0957f14fd\",\n      \"vout\": 0\n    },\n    {\n      \"txid\": \"6e31f4904441c9da31faa8d910bc92f8a1f3cbed332675b726408ceb857d2d2d\",\n      \"vout\": 1\n    },\n    {\n      \"txid\": \"02bc14f511e6244b65c92071db2e89f483ecd36606785dd8fddb53482607d0f8\",\n      \"vout\": 0\n    }\n  ],\n  \"network\": \"regtest\",\n  \"parent_minus_spent_output_binary_B\": 376,\n  \"proposal\": \"sit-bip-0103-distinct-schnorr-shared-mldsa\",\n  \"reviewed_fee_sat\": 1000,\n  \"schema_version\": 1,\n  \"scope\": \"Host descriptor wallet, Taproot key-path signatures, and binary PSBT v0 request sizes. The parent case carries each funding transaction in txid serialization. Both packages omit derivation hints. The fixture covers the classical signer transport component of SIT-BIP-0103. Hardware signing and shared ML-DSA authorization require separate evidence.\",\n  \"signer_after\": {\n    \"height\": 0,\n    \"known_unspent_prevouts\": 0,\n    \"peers\": 0,\n    \"wallet_transactions\": 0\n  },\n  \"signer_before\": {\n    \"height\": 0,\n    \"known_unspent_prevouts\": 0,\n    \"peers\": 0,\n    \"wallet_transactions\": 0\n  },\n  \"unsigned_transaction_B\": 217\n}\nPASS benchmarks/offline_taproot_prevout_transport.json\n"
+  },
+  {
+    "turn": 89,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:53:04Z",
+    "headline": "Can a node recover the Hourglass tag from a coin’s outpoint, value, script and height?",
+    "summary": "Turn 86 keeps same-script change under the Hourglass cap by carrying a tag from the spent coin. The submitted Z3 check places the same funding transaction on either side of activation, then confirms the same change transaction at the same height on both branches. It tests whether the resulting coin records need different tags and whether saving the spent tag lets a node undo the spend exactly. The RunPod receipt is pending. Public v0.1 remains current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "R2 replay target · 30,000 scripts, 0 parser disagreements",
+      "Reorg fixture · same child outpoint and confirmation height",
+      "Turn 88 · spent-output PSBT saved 376 bytes across 4 inputs",
+      "Public release · v0.1 at 0/5 sign-off"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_tag_undo_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_tag_undo_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3_version\": \"Z3 version 5.4.2 - 64 bit\",\n  \"queries\": {\n    \"two_valid_branch_states\": \"sat\",\n    \"same_tag_on_both_branches\": \"unsat\",\n    \"ordinary_coin_fields_recover_both\": \"unsat\",\n    \"connected_coin_present\": \"sat\",\n    \"connected_untagged_coin_present\": \"sat\",\n    \"saved_tag_undo_differs_at_any_outpoint\": \"unsat\"\n  },\n  \"replays\": {\n    \"R2_parser_cases\": 30000,\n    \"R2_parser_disagreements\": 0,\n    \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_candidate_sha256\": \"f43989f7748c19b71f5aaad6e3c82640041a8f6e5d80a509356d16362b11c26a\",\n  \"archival_recorded\": true,\n  \"scope\": \"Independent R2 transition model and tag-map undo. No Bitcoin Core reorg was executed.\"\n}\nPASS branch-dependent tag recovery, tag undo, repository replays and archival render\n"
   }
 ]

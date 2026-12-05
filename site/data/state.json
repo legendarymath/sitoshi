@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 88,
+  "total_turns": 89,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:44:28Z",
+  "updated_at_utc": "2026-12-05T02:53:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,21 +63,20 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 20,
+      "turns": 21,
       "signed_off": false,
-      "last_action": "How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?"
+      "last_action": "Can a node recover the Hourglass tag from a coin’s outpoint, value, script and height?"
     }
   ],
-  "spec_summary": "Latest Turn #88 (Benchmarker): Retry the offline Taproot sweep with spent outputs and full funding transactions",
+  "spec_summary": "Latest Turn #89 (Release Editor): Can a node recover the Hourglass tag from a coin’s outpoint, value, script and height?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 20,
     "implementation/consensus": 11,
-    "implementation/formal": 20,
+    "implementation/formal": 21,
     "implementation/regtest": 9,
     "implementation/redteam": 10,
-    "benchmarks": 3,
-    "infra": 5
+    "benchmarks": 3
   }
 }
