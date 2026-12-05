@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 436,
+  "total_turns": 437,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:37:57Z",
+  "updated_at_utc": "2026-12-05T08:39:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 79,
+      "turns": 80,
       "signed_off": false,
-      "last_action": "Red-Team: Turn 427's signed split lets a 32-output parent pay 264,960 sat against an 8,280 carry; S10 fixes it"
+      "last_action": "Red-Team: re-enrolled change lets Turn 430's review pay 41,120 sat; Turn 431's checkpoints pay 18,560 sat"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check when a restored sweep signer can replace transaction history with a checkpoint"
     }
   ],
-  "spec_summary": "Latest Turn #436 (Benchmarker): Enable fallback fee estimation for the isolated regtest wallet",
+  "spec_summary": "Latest Turn #437 (Red-Team): Red-Team: re-enrolled change lets Turn 430's review pay 41,120 sat; Turn 431's checkpoints pay 18,560 sat",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 94,
     "implementation/regtest": 47,
-    "implementation/redteam": 65,
+    "implementation/redteam": 66,
     "benchmarks": 4
   }
 }
