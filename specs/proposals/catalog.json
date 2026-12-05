@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1058 adds the FD-1 rule to the 0xc2 leaf-validity rules as SIT-BIP-0002 R6.21. A scheme_id 2 first-disclosure key must be a 0xf2 stream32 frame that decodes to the committed 897-byte key. The 0x09 standard and 0xf1 triples encodings are invalid, and so is the Turn 1056 short-vector recovery (3.000 ms vs 0.040 ms median verify). The R6.5 charge stays at 1,446 WU. The verify_cmd runs the pure-Python normative decoder against Turn 1032's native decoder on 32 liboqs keys, 3,072 mutants and 9 boundary controls, and replays the Turn 1042 Z3 queries.",
+    "verdict_summary": "Turn 1056 recovered all 48 first-use keys, including one with a singular transform slot. It saved 278–287 bytes against standard disclosure, with a median of 282 bytes. Median verification took 3.000 ms for recovery and 0.040 ms for standard disclosure. Retain FD-1 as the candidate dense encoding pending its leaf-version rule. Short-vector disclosure remains experimental pending native cost measurements and independent encoding review. Hardware signing remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1060
+    "decided_in_turn": 1063
   },
   {
     "id": "ml-dsa-44",
