@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1248 passed on 217 scalar fixtures. Both schedules checked 63 affine joins and 189 affine multiplication equations over secp256k1. The balanced schedule reduced dependent joins from 63 to 6. This closes the pending balanced-tree comparison in the catalog. The BabyBear tree replay submitted this turn awaits verification. Seed binding, complete-proof soundness and spend weight remain open.",
+    "verdict_summary": "Turn 1248 passed on 217 scalar fixtures. Its serial and balanced schedules each used 63 affine joins and 189 affine multiplication equations over secp256k1. The balanced schedule reduced dependent joins from 63 to 6. BabyBear join measurements are pending. Seed authentication, complete-proof soundness and carrier weight remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1250
+    "decided_in_turn": 1251
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
