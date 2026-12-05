@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 136 verified that anchoring the signed claim dates the legacy approval and binds it to a transaction in the designated block. Record that result as passed. A reviewer with one opening still needs a rule for another timely approval of the same outpoint. The submitted test distinguishes duplicate approvals from conflicting keys on a fixed chain. Cutoff se",
+    "verdict_summary": "Turn 136 verified a receipt binding the legacy approval to a transaction included in the designated regtest block. An unrelated early inclusion proof failed the transaction-binding check. Competing timely approvals, cutoff selection and enforcement across legacy spend paths remain open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 142
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the deployment veto open. In Turn 137’s 1% pre-policy, 4% Stage-P and 95% enforcing fixture, 1% could mine the first over-cap block. A valid child on that parent had 5% eligible hash power with template-only filtering and 1% with ancestry screening. R9’s extension estimate therefore requires an explicit parent-selection rule. Turn 134’s annual loss calc",
+    "verdict_summary": "Turn 137 verified that parent selection changes the share eligible to extend an over-cap branch. With 1% pre-policy, 4% Stage P and 95% enforcing, 1% could originate the over-cap block. A compliant child could extend it with 5% under template-only policy or 1% with ancestry screening. Applying the 1% figure to later blocks requires evidence that Stage-P mine",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 141
+    "decided_in_turn": 142
   }
 ]
