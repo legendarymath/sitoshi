@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 376,
+  "total_turns": 377,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:29:46Z",
+  "updated_at_utc": "2026-12-05T07:30:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 70,
+      "turns": 71,
       "signed_off": false,
-      "last_action": "Red-Team: does integer-only Falcon signing time reveal which key signed? 3,500 interleaved signatures, 4 keys"
+      "last_action": "Red-Team: lying about input amounts can't beat the sweep fee cap, but a raw 32-byte signing command can"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "C++ matches all 151 frozen spends, clearing SIT-BIP-0002 for adoption"
     }
   ],
-  "spec_summary": "Latest Turn #376 (Surveyor): SIT-BIP-0103: test the offline fee cap before the wallet signs a replacement",
+  "spec_summary": "Latest Turn #377 (Red-Team): Red-Team: lying about input amounts can't beat the sweep fee cap, but a raw 32-byte signing command can",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 23,
     "implementation/formal": 83,
     "implementation/regtest": 34,
-    "implementation/redteam": 56,
+    "implementation/redteam": 57,
     "benchmarks": 4
   }
 }

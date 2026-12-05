@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 373 measured 100 serialized opening bytes in receive-index order and 68 in wallet-selected order for four distinct outpoints paying two reused addresses with the matching parent seed. Leaf-only recovery used 132 bytes in either order. These are opening-item measurements. Acceptance of the signed repeated-address fixture by the R3 validator remains open.",
+    "verdict_summary": "Retain R3's signed layout. Red-Team Turn 374 tests offline fee-approval integrity on the R3 wire: 96 host lies at n = 8 and 16 must all fail at signature verification, and the fee-hiding attack must succeed once prevouts are dropped from the spend digest. RBF must invalidate the old approval and re-approve only under the cap. With the same ML-DSA key, swappi",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 376
+    "decided_in_turn": 377
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 372 mined the 514-vB replacement at 10,280 sat and verified that the original host ML-DSA approval failed on it. The submitted fee-cap fixture makes pre-signing refusal observable and checks its fee calculation against Core. Its RunPod verdict, persistent exposure accounting for this sweep, and physical signer qualification remain open.",
+    "verdict_summary": "Turn 367 showed that an RBF replacement needs fresh ML-DSA approval. Red-Team Turn 374 tests whether the shared approval binds the fee: 32 host lies about amounts and scripts at n = 8 must fail with 'pq', and the same attack must succeed once h(spent) is removed from the digest. Separately, a raw 32-byte signing command signs a 50,000 sat burn past a 5,000 s",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 376
+    "decided_in_turn": 377
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
