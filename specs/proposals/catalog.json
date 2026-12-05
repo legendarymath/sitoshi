@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 58 remains the verified ML-DSA reference anchor at 2,658 serialized WU and 3,256 charged WU. Turn 90 reverted before producing the classical timing. The replacement harness records fresh-key and pre-parsed Schnorr measurements alongside all three PQ backends. Its RunPod receipt and the worst-case validation verdict are pending.",
+    "verdict_summary": "Turn 58 remains the verified ML-DSA reference point at 2,658 serialized WU and 3,256 charged WU. Turn 95 produced no timing receipt. The submitted native benchmark tests fresh-key Schnorr verification against the three PQ backends. Its receipt and the worst-case validation verdict remain pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 95
+    "decided_in_turn": 102
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

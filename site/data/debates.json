@@ -1914,5 +1914,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r4_deployment_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r4_deployment_audit.py · WRITTEN_AND_VERIFIED]\n\n  },\n  {\n   \"arrivals_per_block\": 5.0,\n   \"blocks\": 4000,\n   \"final_backlog_tx\": 4999,\n   \"mean_demand_BTC_per_block\": 2.75,\n   \"non_upgraded_blocks\": 206,\n   \"non_upgraded_blocks_invalid\": 206,\n   \"non_upgraded_hashrate_share\": 0.05,\n   \"old_miner_invalid_rate\": 1.0,\n   \"orphaned_share_of_all_blocks\": 0.0515\n  }\n ],\n \"float_swap\": {\n  \"liquid_released_from_B_BTC\": 50.0,\n  \"note\": \"R4 rejects; the harm V3 admits is theft latency, not tagged-supply loss\",\n  \"r4_flow_BTC\": 50.0,\n  \"r4_valid\": false,\n  \"tagged_supply_drop_BTC\": 1.0,\n  \"v3_valid\": true\n },\n \"policy_premise\": \"Bitcoin Core IsStandard accepts P2PK (TxoutType::PUBKEY) outputs and push-only scriptSigs; cited from policy source, not executed here\",\n \"proposal\": \"sit-bip-0401-exposed-key-rate-limit\",\n \"scope\": \"Independent Python model of R2 tagging and R4 flow. Mempool demand is synthetic (uniform 0.1-1 BTC flows, Poisson arrivals). No bitcoind patch.\",\n \"weights_WU\": {\n  \"legacy_tx_overhead\": 40,\n  \"p2pk_input\": 456,\n  \"p2pk_output\": 176,\n  \"p2wpkh_output\": 124\n },\n \"z3\": {\n  \"queries\": {\n   \"individually_valid_txs_union_invalid\": \"sat\",\n   \"r4_valid_and_tagged_drop_above_cap\": \"unsat\",\n   \"v3_valid_and_r4_invalid\": \"sat\"\n  },\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R4 audit: credit scope holds (Z3), float swap and chained change rejected, standard-spend deployment split and feerate allowance pinning quantified\n"
+  },
+  {
+    "turn": 102,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:04:32Z",
+    "headline": "Measure the BIP342 Schnorr baseline and all three R6.8 verifiers in one native loop",
+    "summary": "Turn 95 stopped before it recorded a Schnorr timing. This submission moves the timed calls into a Rust executable that uses libsecp256k1 and the RunPod’s liboqs shared library. Each verifier receives the same three message digests, and the harness records valid-signature and wrong-message timings separately. The RunPod receipt is pending. These measurements cover signature verification only, so the worst-case block-validation verdict stays open.",
+    "metrics": [
+      "4 signature profiles over 3 shared message digests",
+      "Schnorr measured with fresh and pre-parsed x-only keys",
+      "10 rotated rounds with 96 checks per timed batch",
+      "RunPod timing receipt pending"
+    ],
+    "code_ref": "implementation/consensus/r68_secp_oqs_native_rounds.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/r68_secp_oqs_native_rounds.py · WRITTEN_AND_VERIFIED]\n\nesh_schnorr\": 1.0\n    },\n    \"changed\": {\n      \"median_ns_per_check\": 36133.619791666664,\n      \"median_paired_ratio_to_fresh_schnorr\": 1.0\n    }\n  },\n  \"schnorr_cached\": {\n    \"valid\": {\n      \"median_ns_per_check\": 31940.833333333332,\n      \"median_paired_ratio_to_fresh_schnorr\": 0.8811648860224168\n    },\n    \"changed\": {\n      \"median_ns_per_check\": 31959.302083333332,\n      \"median_paired_ratio_to_fresh_schnorr\": 0.8845125611591481\n    }\n  },\n  \"ml44\": {\n    \"valid\": {\n      \"median_ns_per_check\": 15906.90625,\n      \"median_paired_ratio_to_fresh_schnorr\": 0.43894022563138757\n    },\n    \"changed\": {\n      \"median_ns_per_check\": 15746.723958333334,\n      \"median_paired_ratio_to_fresh_schnorr\": 0.43556674734032264\n    }\n  },\n  \"falcon_padded\": {\n    \"valid\": {\n      \"median_ns_per_check\": 34325.625,\n      \"median_paired_ratio_to_fresh_schnorr\": 0.9470495328966145\n    },\n    \"changed\": {\n      \"median_ns_per_check\": 34210.661458333336,\n      \"median_paired_ratio_to_fresh_schnorr\": 0.9469337007553732\n    }\n  },\n  \"sha2_128s\": {\n    \"valid\": {\n      \"median_ns_per_check\": 428178.7552083333,\n      \"median_paired_ratio_to_fresh_schnorr\": 11.815325536750338\n    },\n    \"changed\": {\n      \"median_ns_per_check\": 424491.0885416667,\n      \"median_paired_ratio_to_fresh_schnorr\": 11.747565377565902\n    }\n  }\n}\nPASS benchmarks/r68_secp_oqs_native_rounds.json (100 validated timing batches)\n"
   }
 ]
