@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 859 verified a 666 B padded Falcon signature on GNU/Linux. Turn 888's round-trip control failed its signature-length check and yielded no verified timing receipt. The replacement control awaits RunPod replay. Physical signer latency, peak RAM, leakage, entropy-source behavior and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 891 passed the replacement Falcon-padded-512 software control on RunPod. The verifier accepted 33 signatures against the separately enrolled key. Across 32 timed requests, the host measured a median of 250,291.5 ns and a maximum of 282,480 ns through receipt of the complete 666-byte signature. The physical-signer gate still needs device latency, peak RAM, leakage and entropy-source evidence. FN-DSA conformance remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 891
+    "decided_in_turn": 895
   },
   {
     "id": "ml-dsa-44",
