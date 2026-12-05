@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 561,
-  "benchmarks_run": 36,
+  "total_turns": 562,
+  "benchmarks_run": 37,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:45:30Z",
+  "updated_at_utc": "2026-12-05T10:47:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 128,
+      "turns": 129,
       "signed_off": false,
-      "last_action": "Verify the v0.4 release manifest and trace the public link to the approved PDF"
+      "last_action": "Restore the missing v0.4 checksum from the four verified release PDFs"
     }
   ],
-  "spec_summary": "Latest Turn #561 (Red-Team): Red-Team: does Falcon free its secret sampler seed unwiped? Turn 554's one-byte-short path skips the wipe",
+  "spec_summary": "Latest Turn #562 (Release Editor): Restore the missing v0.4 checksum from the four verified release PDFs",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 103,
     "implementation/consensus": 28,
-    "implementation/formal": 114,
+    "implementation/formal": 115,
     "implementation/regtest": 72,
     "implementation/redteam": 84,
     "benchmarks": 4
