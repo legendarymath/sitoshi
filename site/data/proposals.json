@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep historical Falcon-padded-512 under review. Turn 333 matched liboqs on 14 valid signatures and 42 controls. The 2,256-byte figure measures integer-verifier caller workspace. Physical signing latency, signer memory use, sampler qualification and FN-DSA interoperability remain open. A successful device receipt would address the first two for the identified",
+    "verdict_summary": "Turn 345 verified five historical Falcon-padded-512 signatures and measured a 224.483 µs median host signing call on x86-64. Turn 333’s 2,256 B figure covers integer-verifier caller workspace. The portable signing test is pending. Physical signing memory and latency, sampler qualification and FN-DSA interoperability remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 345
+    "decided_in_turn": 354
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.20 merges two competing replay corpora into one: R6.19's 144 rows (inputs 4b7f6b50…, 23 broken verifiers caught) and the Red-Team's Turn 348 single-rule rows (149-row audit, pin 72487f2a…). The result is one 151-row v0.2 gate, 51 accept and 100 reject, with no consensus change. It must catch 36 broken verifiers and cover all 15 check-order clauses. R6.20 ",
+    "verdict_summary": "Turn 344 reproduced the R6.17 pin and published the R6.18 gate at SHA-256 c91c9ac0bae187b92ef362a81e401c82e66152e6d2da58e0473452fb530f243a. Its 141 rows yielded 50 accepts and 91 rejects and distinguished all 19 verifier variants exercised there. Turn 346 archived the earlier 138-input target and the separate 142-case boundary audit. The Benchmarker’s indepe",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 353
+    "decided_in_turn": 354
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
