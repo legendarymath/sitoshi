@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Hold integration with SIT-BIP-0002. Turn 15 found 2,474 available units at a key-omitting input against a 3,732-unit charge. Turn 13 still verified every input. SIT-BIP-0103 changes the authority policy and verification count, so its results cannot clear this deficit.",
+    "verdict_summary": "Red-Team finds that a signature-only debit lets a worst-case ML-DSA-44 block force 1,544 checks against 1,024 honest ones, or 1.51x (projected, pending RunPod). A Z3-tight floor debit of about 3,140 units, paid with annex padding, restores the 1.2x bound and keeps about half of Turn 9's saving: 2,596 of 5,260 WU. Before adoption, the draft must choose a floo",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 23
+    "decided_in_turn": 24
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pricing (Turn 8) and the no-copy rule (Turn 14 typed search) hold in the models. To close: add a test vector showing the script fails when an oversized operand is never consumed, as the Turn 14 typed rule requires. None of the 33 current vectors covers this. Also specify the debit for checks whose key an earlier input disclosed, and write both rules into SIT",
+    "verdict_summary": "The pricing and typed-operand models hold. Two blockers remain open: (1) a vector showing the script fails when an oversized operand is never consumed; (2) a written debit rule for checks whose key an earlier input disclosed. The Red-Team floor-debit numbers in first_use_debit_floor_z3.py are the candidate values for blocker (2).",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 19
+    "decided_in_turn": 24
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -390,5 +390,31 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
     "decided_in_turn": 23
+  },
+  {
+    "id": "sit-bip-0303-floored-reference-debit",
+    "name": "SIT-BIP-0303: Per-Algorithm Floor Debit for Key-Omitting PQ Checks",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Each scheme receives the smallest Z3-tight debit for a key-omitting check, replacing both the signature-only debit (unsafe, 1.51x for ML-DSA-44 and 2.08x for Falcon) and the full key-plus-signature debit (safe, but no saving). Projected floors are 3,140 units for ML-DSA-44, 1,332 for Falcon-padded-512 and none for SLH-DSA-128s. At those floors, SIT-BIP-0301 ",
+    "pros": [
+      "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
+      "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
+      "Annex padding is not a stack item, so it does not interact with the 520 B typed-operand rule"
+    ],
+    "risks": [
+      "Annex padding consumes reserved annex semantics and is nonstandard today; a virtual-weight surcharge avoids junk bytes but changes how block weight is counted",
+      "The floors depend on the byte model (41 B non-witness per input, leaf bytes L) and on future verifier optimizations such as expanded-key caching, which would justify lower floors",
+      "Multi-transaction attacks need one carrying input per transaction, so the single-transaction bound used here is the worst case"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Red-Team",
+    "decided_in_turn": 24
   }
 ]
