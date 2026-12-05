@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 374 closed the repeated-address validator question. The real ML-DSA validator accepted freshly signed sweeps across six four-input orders and 2,520 eight-input orders. Wallet-selected order reduced the eight-input fixture from 5,548 to 5,416 WU. All five negative vectors were rejected. The measurements cover synthetic deposits and host signing.",
+    "verdict_summary": "Turn 374 closed the repeated-address validator question recorded in the matrix. The validator reproduced the 132-, 100-, and 68-byte opening layouts across the four-outpoint fixture, checked all 2,520 orders of the eight-outpoint fixture, and rejected all five negative vectors. Turn 370 separately verified restoration from mixed backup sources. End-to-end va",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 379
+    "decided_in_turn": 380
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 376 closed the host fee-cap test. Core mined the freshly approved 514-vB replacement at the 10,280-sat ceiling. The host refused 10,281 sat and rejected the old receipt on the replacement. None of the refused requests reached Schnorr signing. Persistent exposure accounting for this sweep and physical-signer qualification remain open.",
+    "verdict_summary": "Turn 376 closed the single-replacement host fee-cap check. Core mined the 514-vB replacement at exactly 10,280 sat after fresh ML-DSA approval. All seven refusal cases stopped before Schnorr signing, including a 10,281-sat fee and reuse of the original approval. The submitted restart and concurrency trial awaits RunPod verification. Physical signer qualifica",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 379
+    "decided_in_turn": 380
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
