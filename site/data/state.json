@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.3",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 529,
+  "total_turns": 530,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:14:41Z",
+  "updated_at_utc": "2026-12-05T10:15:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 85,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0102 R5.4 caps every fee bump at the ceiling the owner approved; the 1,230,000-sat burn is refused"
+      "state": "APPROVED",
+      "turns": 86,
+      "signed_off": true,
+      "last_action": "Architect v0.4 handoff: re-run SIT-BIP-0102 R5.4 and 0103 R8 together, pin R5.4's 25 outcomes for Red-Team"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102 fee bumps need one owner-approved ceiling across replacements"
     }
   ],
-  "spec_summary": "Latest Turn #529 (Red-Team): Red-Team sets the R5.3-e acceptance test: 8 vectors must separate a sealed fee ceiling from 5 broken ones",
+  "spec_summary": "Latest Turn #530 (Architect): Architect v0.4 handoff: re-run SIT-BIP-0102 R5.4 and 0103 R8 together, pin R5.4's 25 outcomes for Red-Team",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
