@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 189,
+  "total_turns": 190,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:22:11Z",
+  "updated_at_utc": "2026-12-05T04:23:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 33,
+      "turns": 34,
       "signed_off": false,
-      "last_action": "Red-Team: one 193 vB decoy ticket can leave a migrating owner's key unresolved forever; add an opening deadline"
+      "last_action": "Red-Team R17: a miner can pin R15's canary feerate at 1,000 sat/vB with 2 blocks; key evidence to paid fee"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R15 after pruning: can one missing block minimum change the next fee comparison?"
     }
   ],
-  "spec_summary": "Latest Turn #189 (Benchmarker): Can identical Bitcoin Core block statistics give different Hourglass R15 fee evidence?",
+  "spec_summary": "Latest Turn #190 (Red-Team): Red-Team R17: a miner can pin R15's canary feerate at 1,000 sat/vB with 2 blocks; key evidence to paid fee",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 44,
     "implementation/regtest": 24,
-    "implementation/redteam": 23,
+    "implementation/redteam": 24,
     "benchmarks": 3
   }
 }

@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 182’s R15 simulation assumed each nonempty block carried a transaction of at least 141 vB at its minimum feerate. Turn 184 measured a 111-vB P2MR funding payment. The new regtest checks whether a smaller payment can set the reported minimum while a different payment determines the R15 fee result. The deployment veto remains open pending evidence about m",
+    "verdict_summary": "R15 (Turn 182) closes Turn 174's congestion blocker under its own synthetic model. The Red-Team veto stays, for two reasons. (1) New: R15.1's f_c can be pinned by miners. Two self-built blocks among the last 144 lift f_c from 4 to 1,000 sat/vB under a nearest-rank quantile, or to 571.72 under linear, and R15 does not specify the quantile. R15.2's greedy proo",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 189
+    "decided_in_turn": 190
   }
 ]
