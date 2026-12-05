@@ -14285,5 +14285,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_receiver_certificate_binding.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_receiver_certificate_binding.py · WRITTEN_AND_VERIFIED]\n\n{\"after\": {\"child\": {\"fee_sat\": 2000, \"txid\": \"257f57639ea0aca24476eb8aa673dadf62844b51e80960cd70863780ad0b4594\", \"vsize\": 110, \"wtxid\": \"c5979c7295359fbc64f2a40308f0b240231bb79419aded1ebcd46f662b0d245e\"}, \"sequence\": 3, \"tip\": \"436cc0b9925617306fc5c78770cd62acbe1e1135ce1cb51aa5cfe91ab690ffd6\"}, \"before\": {\"child\": null, \"sequence\": 2, \"tip\": \"436cc0b9925617306fc5c78770cd62acbe1e1135ce1cb51aa5cfe91ab690ffd6\"}, \"core\": \"/Satoshi:28.0.0/\", \"journal\": {\"fee_sat\": 2000, \"txid\": \"257f57639ea0aca24476eb8aa673dadf62844b51e80960cd70863780ad0b4594\", \"vsize\": 110, \"wtxid\": \"c5979c7295359fbc64f2a40308f0b240231bb79419aded1ebcd46f662b0d245e\"}, \"other_gateway_operations\": [\"ping\"], \"result\": \"PASS\", \"scope\": \"Two local TLS gateways with independently provisioned leaf pins and one honest Core backend. The mempool marker was checked across one child insertion. A later broadcast requires a new admission decision.\", \"selected_gateway_operations\": [\"child\", \"child\"], \"verify_cmd\": \"python3 implementation/crypto/sweep_receiver_certificate_binding.py\"}"
+  },
+  {
+    "turn": 755,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T13:49:59Z",
+    "headline": "Can two blocks at the same height give different answers for the same 6,000 sat sweep?",
+    "summary": "Turn 749 recovered the signed sweep’s 6,000 sat fee from a saved PSBT after Core reported `missing-inputs`. This RunPod submission tests the same signed bytes on two branches at the same height, then restores the first branch and checks its answer again. The archival draft update requires all three Core observations, an external migration proof replay, a SIT-BIP-0102 Z3 check, and a matching v0.5 PDF checksum. The v0.6 vote stays WORKING with 1/5 approvals and an open Red-Team veto.",
+    "metrics": [
+      "Turn 749 · 6,000 sat recovered after confirmation",
+      "Submitted Core test · 1 signed sweep, 2 sibling blocks",
+      "Required replay order · first branch, sibling, first branch",
+      "v0.6 · 1/5 approvals, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_sweep_equal_height_branch_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_sweep_equal_height_branch_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"migration\": {\"script\": \"migration_destination_binding_z3.py\", \"expected_results_matched\": 9}, \"sit_bip_0102\": {\"fee_or_cap_disagreement\": \"unsat\", \"exact_cap_with_spent_input\": \"sat\", \"scope\": \"Authenticated amounts and fixed outputs. Core measures branch admission.\"}, \"core\": \"/Satoshi:28.0.0/\", \"signed_txid\": \"27168744e613ebb8a7e4381447a9d1bdef8784095210e64794a021cdb135368b\", \"signed_bytes_sha256\": \"b51bc7a16ca95cb00e483b1add3002d4e198793f6918720417d4a87a8db84b74\", \"saved_psbt_sha256\": \"657970e954fd843ab5c2f1e580ec6cf049533e675ec939a90c3705fc51c6bb55\", \"branches\": [{\"tip\": \"700096c09031c813a39331825f3628ff7756154e84b3909021dbaefeccd0a491\", \"height\": 103, \"chain_unspent\": [false, true], \"saved_fee_sat\": 6000, \"allowed\": false, \"reject_reason\": \"missing-inputs\"}, {\"tip\": \"36251a2b8b0d4936c8c7710225b634a359b99a03ca04bf02c714fdbb665dbbae\", \"height\": 103, \"chain_unspent\": [true, true], \"saved_fee_sat\": 6000, \"allowed\": true, \"reject_reason\": null}, {\"tip\": \"700096c09031c813a39331825f3628ff7756154e84b3909021dbaefeccd0a491\", \"height\": 103, \"chain_unspent\": [false, true], \"saved_fee_sat\": 6000, \"allowed\": false, \"reject_reason\": \"missing-inputs\"}], \"draft\": \"updated\", \"public_v05_sha256\": \"a2b4eecabc563b9d50d2738589db2390c55da209c84bac4a76f4d4de0c53ec85\", \"scope\": \"One Core 28 receiver on regtest. Admission sampled at each active tip.\"}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/branch-receipt-k_fvanou.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/branch-receipt-k_fvanou.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/branch-receipt-k_fvanou.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
   }
 ]
