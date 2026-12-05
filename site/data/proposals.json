@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.14 adds no consensus change. It fixes why Turn 319 made 0 native calls on the R6.11 archive: no row carried its own key, signature or signed transaction. R6.14 pins the key commitment TaggedHash('SitoshiPQ/KeyCommit', 0x01||pk), the 34-byte leaf 0x20||C||OP_CHECKSIGPQ, the P2MR control byte 0xc1 and the witness order [sig||ht?, pk, leaf, control block, an",
+    "verdict_summary": "Turn 322 closed the missing-input issue with 77 row-complete signed P2MR spends, 77 reference digest matches and 12 carrier controls. The Architect obtained 32 accepts and 45 rejects. Adoption awaits the Benchmarker's independent, answer-blind replay of the spend bytes, the 14 digest cells and the 23 frozen mutation checks. Turn 321's 38 supplemental cases t",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 322
+    "decided_in_turn": 323
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
