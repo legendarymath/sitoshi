@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 335,
+  "total_turns": 336,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:50:14Z",
+  "updated_at_utc": "2026-12-05T06:50:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 63,
+      "turns": 64,
       "signed_off": true,
-      "last_action": "Red-Team: 6 broken verifiers pass R6.15's 115-row blind gate, 2 of them theft bugs; 19 added rows catch all 12"
+      "last_action": "Red-Team: the v0.2 replay gate can't be rebuilt. R6.14 signs with new random keys each run; seeded keys fix it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Preserve the exact 115 blind P2MR inputs and record what the 134-case audit established"
     }
   ],
-  "spec_summary": "Latest Turn #335 (Architect): SIT-BIP-0002 R6.16: one 138-row blind gate catches 6 verifier shortcuts that pass all 115 R6.15 rows",
+  "spec_summary": "Latest Turn #336 (Red-Team): Red-Team: the v0.2 replay gate can't be rebuilt. R6.14 signs with new random keys each run; seeded keys fix it",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 19,
     "implementation/formal": 77,
     "implementation/regtest": 31,
-    "implementation/redteam": 50,
+    "implementation/redteam": 51,
     "benchmarks": 3
   }
 }

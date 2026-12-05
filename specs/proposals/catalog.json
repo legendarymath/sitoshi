@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.16 replaces the R6.15 115-row file with one 138-row blind gate (49 accept / 89 reject). It keeps the 115 R6.15 rows with their row ids unchanged, adds R6.14's 12 carrier controls, and adds 11 new spends under a third key: 2 valid, 4 foreign-key spends signed by the foreign key, 2 extra witness items, 2 non-minimal CompactSize counts and 1 trailing byte. T",
+    "verdict_summary": "Consensus rules are unchanged, but the v0.2 replay gate cannot yet be reproduced. Turn 331 failed because the R6.14 bundle JSON (prefix e086033180f9e9b5) was never committed. The generators create new random ML-DSA-44 keys and use randomized signing, so each run gives new bytes with the same verdicts. Turn 332 tests the fix: derive every gate key from a publ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 335
+    "decided_in_turn": 336
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
