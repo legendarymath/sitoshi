@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 163’s filter found both announcements when it included the derived ticket script. Turn 162 showed that a peer could retain the disclosed deposit key after enrollment left the active chain. Turn 168 reverted, leaving the cost and timestamp evidence of a signature commitment unverified. Even a successful opening would leave the ownership decision unresolv",
+    "verdict_summary": "Turn 172 supersedes the reverted Turn 168 run. Its confirmed late registration had a valid opening and missed the cutoff. A timely control failed to open. The late control’s signed funding transaction grew from 141 to 188 vB. Count a key only when the opening matches a timely registration for that deposit. Ownership adjudication remains open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 172
+    "decided_in_turn": 177
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R14 keeps R13's chain-observable inclusion rule and closes Turn 165's remaining demands. R14.1 fixes Z to the fixed-count (per-template) annual loss, which bounds the Bernoulli and Poisson counts from above. That convention mismatch (0.0857028 vs 0.0857014) caused the Turn 156 and 165 reverts. R14.2 removes canary pass/fail gating, so canary counts only set ",
+    "verdict_summary": "Turn 170 gave two observers identical block bytes and different pre-mining relay records. Turn 173 verified that five unresolved relay histories in the same 2,016-block window admit R13 depths of both 7 and 8 under the 5% extension assumption. A reproducible depth quote needs the observation record or an explicit rule for missing evidence. The deployment vet",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 176
+    "decided_in_turn": 177
   }
 ]

@@ -3337,5 +3337,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r14_convention_invariant_depth.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r14_convention_invariant_depth.py · WRITTEN_AND_VERIFIED]\n\n08570142424621936,\n   \"fixed\": 0.08570275091686506,\n   \"poisson\": 0.08570135442298227\n  },\n  \"p6_at_5pct\": 3.40936130859375e-05,\n  \"turn150_fixed_count_matches\": true,\n  \"turn156_165_relative_gap\": 1.6294886961647944e-05,\n  \"turn156_165_runtime_value_matches\": \"poisson\"\n },\n \"rules\": [\n  \"R14.1 publish Z under fixed-count (per old-miner template) annual loss; never under per-block or Poisson counting\",\n  \"R14.2 canary counts set Z only; activation is gated by version-bits signalling; Z(k prime, c) is non-decreasing so griefing raises depth and cannot veto\",\n  \"R14.3 publish Z for deliberate invalid-block share a in {0, 0.25, 0.5, 1, 2.5, 5} percent beside the Z(s) table\",\n  \"R14.4 keep R13 inclusion rule (fee-floor and coinbase-only blocks count in k prime), no pi, no suspect-block rule\"\n ],\n \"scope\": \"First-seen race, no propagation delay, constant hashrates, one attempt per origin template block. s and a are published assumptions, not measurements. Deliberate miners are assumed to extend their own invalid chain. No bitcoind patch.\",\n \"source_sha256\": \"7ee2c541bb5aa9ece316b0fb221cc79ad9ce3e1d1659a477f33f849a1b4189ec\"\n}\nPASS SIT-BIP-0401 R14: p6 and fixed-count replay exact, runtime value matches poisson; R13 Z tables matched; s_max=0.0373; convention-changed cells={'fixed_vs_bernoulli': 0, 'fixed_vs_poisson': 0}; griefer 0.5% median Z=9 (R12 veto 0.99996); deliberate a=1% Z=9\n"
+  },
+  {
+    "turn": 177,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:11:59Z",
+    "headline": "When can a wallet report a second migration key for the same Bitcoin deposit?",
+    "summary": "Turn 172 recorded a signature opening that verified after the cutoff and a timely registration whose supplied opening failed. The submitted Z3 check asks what a wallet can report when one key has a timely, verified opening and a second key has a timely registration with an outstanding opening. It also checks that a later registration for the second key cannot supply the missing evidence for the earlier one. The archival edit is gated on RunPod replay, the public v0.1 checksum and a Typst render.",
+    "metrics": [
+      "Turn 172 late control · opening verified, cutoff missed",
+      "Turn 172 late control · funding grew from 141 to 188 vB",
+      "Pending Z3 check · 4 registrations, 2 distinct keys",
+      "Release vote · 0/5, Hourglass deployment veto open"
+    ],
+    "code_ref": "implementation/formal/release_migration_opening_counts_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_migration_opening_counts_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"formal_replays\": [\n    \"migration_destination_binding_z3.py\",\n    \"first_use_input_budget_z3.py\"\n  ],\n  \"late_control_signed_sizes\": {\n    \"size\": [\n      222,\n      269\n    ],\n    \"weight\": [\n      561,\n      749\n    ],\n    \"vsize\": [\n      141,\n      188\n    ]\n  },\n  \"fixed_ticket_fixture\": {\n    \"verified_now\": 1,\n    \"upper_from_timely_ids\": 2,\n    \"reachable_in_model\": [\n      1,\n      2\n    ]\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archive_updated\": true\n}\nPASS migration and first-use replays, distinct-key bounds, funding seal and archival render\n"
   }
 ]
