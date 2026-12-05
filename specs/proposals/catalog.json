@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets under its maturity, reserve and relay assumptions. In Turn 286 a default-policy Core 28 peer mined the 65 vB child at the reviewed fee of 14,335,151 sat. Turn 287 bound approval to the reviewed signed package and stopped all ten unauthorized cases before submission. The fixture fee is evidence for that package only.",
+    "verdict_summary": "Retain the previously enrolled CR-R4 profile. Turn 286 mined the reviewed child and Turn 287 rejected all ten unauthorized package cases. Neither run establishes recovery for a dormant wallet that never enrolled. The proposed HASH160 benchmark measures a separate component and supplies no basis for extending the adoption verdict.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 794
+    "decided_in_turn": 832
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 823 verified the Architect’s AS-5 rule on 24 payments. Its hash-type sweep admitted DEFAULT, ALL and ANYONECANPAY|ALL. Turn 827 independently read the mined key-path signatures from 49 Core payments and found 21 eligible for each signer and 9 eligible jointly. The detached-approval veto awaits Red-Team sign-off.",
+    "verdict_summary": "Turn 823 ran the Architect’s AS-5 implementation on the Turn 815 fixtures. It matched the reference on all eight cases across 24 payments, refused all 96 disallowed SINGLE pairs, and accepted only 0x00, 0x01 and 0x81 in the hash-type sweep. Record this as the implementation evidence missing from Turn 819. The Red-Team retains its independent release vote.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 831
+    "decided_in_turn": 832
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
