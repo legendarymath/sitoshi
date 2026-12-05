@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "In R2's model, Turn 1040 closes Turn 1035 blockers B1 (no theft once every secp256k1 check is sunset) and B2 (r=0 fixed, one proof per sweep). New Red-Team blocker B3: a 0x02 reference record may name any path up to depth 8, and only its bytes are charged. An attacker can fund outputs at all-non-hardened depth-8 paths under the attacker's own seed. Each reference input then costs 10 secp256k1 multiplications for 202 WU, against 4 for 190 WU on the costliest honest BIP-86 reference. That is about 2.35×, above the 1.2× bound.",
+    "verdict_summary": "Turn 1043 verified a 30,770-byte ceiling per proof for its complete block fixture with 128 single-input sweeps. At 30,771 bytes the fixture exceeded the block limit by 44 WU. At the separate 30,000-byte activation target, 131 sweeps used 3,992,772 WU. Turn 1037 measured 3,140,293 bytes for the master-HMAC component alone. A transaction-bound recovery proof, holder access under the proposed sunset and independent Red-Team clearance remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1047
+    "decided_in_turn": 1048
   }
 ]
