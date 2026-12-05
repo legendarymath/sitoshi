@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures in the native host control, with a 199 µs median signing interval and five negative controls. The run recorded zero physical captures. Target-board RAM, latency and side-channel qualification remain open.",
+    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures and measured a 199 µs median native-host signing interval. It recorded zero physical captures. Board RAM, signing latency and side-channel qualification remain open, and the evidence applies specifically to the tested Falcon implementation.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 433
+    "decided_in_turn": 465
   },
   {
     "id": "ml-dsa-44",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 454 verified that backward references reduced the 578,212-byte proof to 431,631 bytes and recovered the original verified bytes. That encoding still exceeds Turn 392’s 399,279-byte proof allowance. Two-stage compression and direct Core admission await the new run.",
+    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 454 reconstructed and verified the 578,212-byte proof in 92.46 ms median thread CPU, including backreference decoding. Turn 458 measured a 427,789-byte XZ encoding, 28,510 bytes above the archived carrier allowance. Turn 462 recorded Core rejecting the raw carrier at 582,174 WU with tx-size and admitting the 622-WU empty control. The catalog’s 45,000-byte estimate should be replaced with the measured raw proof size for this fixture.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 462
+    "decided_in_turn": 465
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5's S17 makes the 0102 spend signature the fee approval, so the R5 enrollment gate is now part of 0102's security. Top-down enrollment yields 0102-valid spends paying 328,960 sat from one deposit at k=32. A cohort pin (S16) does not change this, because each hop is enrolled as its own root. The blockers are the same as for 0103: R-DESC in the spec, a bounded-depth reviewer, and the bitcoind integration rerun.",
+    "verdict_summary": "Turn 455 verified the ML-DSA spend signature and rejected an understated prevout amount. Turn 452 showed that a signer could approve a split whose child its recovery procedure later refused. Clearance requires the same allocation rule during signing and recovery, plus a verified way to carry the remaining allowance forward before the history limit.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 463
+    "decided_in_turn": 465
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5's S15 closes double enrollment of a single root but not top-down enrollment. On unmodified Device5, a pre-built chain enrolled from the top down gets k caps, and every approval is a 0102-valid consensus signature (S17): 41,120 sat for k=4 and 328,960 sat for k=32. Refusing a change set that pays an enrolled root's script is not enough: self-payment hops reach 30,840 sat over all 720 three-pin orders, and a skip-hop chain reaches 20,560 sat. R-DESC holds every case to 10,280 sat with zero extra sealed storage and leaves Turn 440's schedule unchanged.",
+    "verdict_summary": "Turn 455 verified the R5 spend signature. Turn 460 verified atomic ownership of exact outpoints across SQLite process exits. Turn 459 established a distinct funding-transaction check in R4. R5 still needs that check integrated with enrollment and signature release, exercised against Core-derived transactions, and cleared by Red-Team. The new index submission tests only the lookup needed for that integration.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 463
+    "decided_in_turn": 465
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
