@@ -401,8 +401,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 41 verified the ceiling-floor formula and reported zero added surcharge for SLH-DSA. Its 7,856-byte signature already exceeds the 6,721 WU floor. The submitted Core decoder benchmark checks how much this tightens the SLH-only count ceiling. Funded-spend validation and Red-Team sign-off remain open.",
+    "status": "MERGED",
+    "verdict_summary": "Merge the standalone floor rule into canonical SIT-BIP-0002 R6.5. Turn 41 verified the 3,256 / 1,446 / 6,721 WU ceiling floors, and Turn 48 exercised charging alongside algorithm binding and exact widths. Turns 49 and 50 independently obtained the 8,025 WU SLH-DSA reference-input lower bound. The canonical proposal retains the funded-spend and Red-Team revie",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 50
+    "decided_in_turn": 51
   }
 ]

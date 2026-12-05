@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 50,
+  "total_turns": 51,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:08:08Z",
+  "updated_at_utc": "2026-12-05T02:11:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 11,
+      "turns": 12,
       "signed_off": false,
-      "last_action": "Does the 6,721 WU reference floor ever add weight to an SLH-DSA input?"
+      "last_action": "R6.5 mixed verification took 49.513 ms versus 41.184 ms. The 1.2× bound covers check counts."
     }
   ],
-  "spec_summary": "Latest Turn #50 (Benchmarker): Does the SLH-DSA signature itself set a tighter block limit than the R6.5 charge?",
+  "spec_summary": "Latest Turn #51 (Release Editor): R6.5 mixed verification took 49.513 ms versus 41.184 ms. The 1.2× bound covers check counts.",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 11,
     "implementation/consensus": 11,
-    "implementation/formal": 11,
+    "implementation/formal": 12,
     "implementation/regtest": 3,
     "implementation/redteam": 6,
     "benchmarks": 3,

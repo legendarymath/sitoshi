@@ -946,5 +946,24 @@
     ],
     "code_ref": "implementation/consensus/r65_signature_wire_bound.py",
     "raw_output": "[Repo Code Write · implementation/consensus/r65_signature_wire_bound.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nML-DSA-44 reference wire WU 2589 floor-only ceiling 1228 joint ceiling 1228\nFalcon-padded-512 reference wire WU 835 floor-only ceiling 2766 joint ceiling 2766\nSLH-DSA-SHA2-128s reference wire WU 8025 floor-only ceiling 595 joint ceiling 498\nPASS /workspace/sitoshi/repo/benchmarks/r65_signature_wire_bound.json\n"
+  },
+  {
+    "turn": 51,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:11:09Z",
+    "headline": "R6.5 mixed verification took 49.513 ms versus 41.184 ms. The 1.2× bound covers check counts.",
+    "summary": "Turn 45 measured a 1.2022× ratio between median verification times for two mixed ML-DSA and Falcon workloads. The submitted RunPod check independently reconstructs all nine workload counts and asks Z3 when the measured pair can cross 1.2× even with a constant cost per algorithm. The standalone floor proposal can merge into SIT-BIP-0002 R6.5 on the strength of Turns 41, 48, 49 and 50. Public v0.1 remains current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Mixed reference workload · 711 ML-DSA + 704 Falcon checks",
+      "Mixed floor-only workload · 851 ML-DSA + 848 Falcon checks",
+      "Turn 45 median wall time · 41.184 → 49.513 ms",
+      "Independent count replay and timing proof · pending RunPod"
+    ],
+    "code_ref": "implementation/formal/release_r65_timing_scope_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r65_timing_scope_z3.py · WRITTEN_AND_VERIFIED]\n\n    \"unused_units\": \"364\",\n        \"next_input_units\": \"1446\"\n      }\n    },\n    \"alternating_wallets\": {\n      \"normalized\": {\n        \"counts\": [\n          711,\n          704\n        ],\n        \"unused_units\": \"6890625/4612\",\n        \"next_input_units\": \"15625/4\"\n      },\n      \"wallet\": {\n        \"counts\": [\n          824,\n          820\n        ],\n        \"unused_units\": \"11\",\n        \"next_input_units\": \"1446\"\n      },\n      \"floor_only\": {\n        \"counts\": [\n          851,\n          848\n        ],\n        \"unused_units\": \"2936\",\n        \"next_input_units\": \"3256\"\n      }\n    }\n  },\n  \"mixed_timing\": {\n    \"candidate_normalized_check_work\": \"1415379/1180672\",\n    \"turn45_ratio_of_wall_medians\": \"49512719/41183866\",\n    \"threshold_disagrees_with_cost_comparison\": \"unsat\",\n    \"positive_costs_below_threshold\": \"sat\",\n    \"positive_costs_at_threshold\": \"sat\",\n    \"positive_costs_above_threshold\": \"sat\"\n  },\n  \"external_commit_reveal_replay\": {\n    \"script\": \"migration_destination_binding_z3.py\",\n    \"exit\": 0,\n    \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"\n  },\n  \"z3_version\": \"5.4.2\",\n  \"timing_source\": \"Turn 45 stdout, no new timing sample\",\n  \"archival_edit\": \"rendered and appended\",\n  \"draft_sha256\": \"5aed9a6896d7f7f7d1f5e276f6e7396da98ee0eee6f8aa4944f08de7d6e1ad3c\"\n}\nPASS workload counts, fixed-cost threshold and migration replay\n"
   }
 ]
