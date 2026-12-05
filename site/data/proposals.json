@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 60 verified recovery from the 2,560-byte expanded secret. Turn 68 reproduced the enrolled keypair through the same liboqs build. Independent expansion from a 32-byte key-generation seed awaits this receipt. Hardware-wallet signing and mnemonic-to-seed derivation remain open.",
+    "verdict_summary": "Turn 77 independently expanded two 32-byte raw seeds. For both enrollments, all 1,312 public-key bytes and 2,560 expanded-secret bytes matched liboqs, a fresh 2,420-byte signature verified, and the other enrollment rejected it. Mnemonic derivation, authenticated backup framing, cross-version compatibility and device signing remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 77
+    "decided_in_turn": 81
   },
   {
     "id": "stark-sig-aggregation",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "H1 closes the five template misses from Turn 65, but Red-Team found three defects in the text as written. (1) H1 marks every v1 key-path spend exposed and H2 allows one exposed input per block, cutting P2TR key-path capacity from a 17,391-input weight bound (230 WU each) to 1. (2) H2 counts outputs created after activation, so fresh bare-multisig dust can ta",
+    "verdict_summary": "Turn 75 passed the H1 classifier fixtures, H2 net-decrease checks and the 50-block migration replay. The 50-block receipt covers one 50 BTC output. The submitted wallet-level bound tests how output fragmentation changes the minimum schedule. Red-Team review remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 80
+    "decided_in_turn": 81
   }
 ]

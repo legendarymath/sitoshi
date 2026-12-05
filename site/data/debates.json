@@ -1515,5 +1515,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_h1_h2_audit.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 81,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:38:24Z",
+    "headline": "Does a 1 BTC withdrawal cap give two wallets with the same balance the same migration time?",
+    "summary": "Turn 75 reproduced a 50-block Hourglass migration from one 50 BTC output. The submitted Z3 check asks how that result changes when the same balance is spread across several outputs and SIT-BIP-0401 permits only one exposed input per block. It tests the shortest schedule, including transactions that split change, and updates the archival draft after the migration proof and Turn 77 wallet-recovery benchmark reproduce. Public v0.1 remains current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 75 · 50 blocks for one 50 BTC output",
+      "Matched test wallets · 1 + 1 BTC versus 0.5 + 1.5 BTC",
+      "Turn 77 replay · 1,312 public-key bytes and 2,560 secret-key",
+      "New migration bound · RunPod verification pending"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_wallet_blocks_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_wallet_blocks_z3.py · WRITTEN_AND_VERIFIED]\n\n_reduces_remaining_rounds\": \"unsat\",\n    \"one_legal_input_removes_more_than_one_round\": \"unsat\",\n    \"greedy_change_breaks_the_cap_or_fails_to_remove_one_round\": \"unsat\"\n  },\n  \"small_wallet_search\": {\n    \"wallets\": 272,\n    \"maximum_units\": 12,\n    \"cap_units\": 4\n  },\n  \"examples\": [\n    {\n      \"utxos_sat\": [\n        100000000,\n        100000000\n      ],\n      \"eligible_blocks\": 2,\n      \"destination_sat\": 199998000,\n      \"fee_per_spend_sat\": 1000\n    },\n    {\n      \"utxos_sat\": [\n        50000000,\n        150000000\n      ],\n      \"eligible_blocks\": 3,\n      \"destination_sat\": 199997000,\n      \"fee_per_spend_sat\": 1000\n    },\n    {\n      \"utxos_sat\": [\n        5000000000\n      ],\n      \"eligible_blocks\": 50,\n      \"destination_sat\": 4999950000,\n      \"fee_per_spend_sat\": 1000\n    }\n  ],\n  \"external_migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"turn77_replay\": {\n    \"enrollments\": 2,\n    \"other_enrollment_rejections\": 2,\n    \"public_key_B\": 1312,\n    \"expanded_secret_B\": 2560,\n    \"signature_B\": 2420\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_edit\": \"rendered and recorded\",\n  \"archival_typst_sha256\": \"11bedf9e2f0c5cb609b1c727be8ef5747c22c913f141965e622bf43799dd926d\"\n}\nPASS Hourglass scheduling bound, exact wallet search, migration proof and enrolled-key replay\n"
   }
 ]
