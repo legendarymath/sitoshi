@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 390 matched all 49 frozen spend verdicts. Turn 399 independently checked all 81 distinct signature inputs observed across 297 provider calls. Both implementations accepted 19 inputs, rejected 62 and rejected all 19 changed-message controls. Integrated signer review and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 399 independently replayed 81 distinct ML-DSA verification inputs from the frozen R5 gate and checked 19 changed-message controls. Turn 400 keeps the shared signer ledger under review because an older flash image can reopen an issued reservation. Adoption still requires the 0102 signer to enforce authenticated, rollback-resistant reservations across bot",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 403
+    "decided_in_turn": 405
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 395 recovered two exact ML-DSA receipts and the full 10,280-sat reservation in its single-writer flash model, with zero provider calls on reopen. The split-wallet PSBT submission awaits RunPod verification. Physical persistence and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 401 passed all 22 signer cases under an assumed durable ledger. Turn 402 recovered both 16-input alternatives with 7,092 B when the host supplied unsigned transactions. At 32 inputs that encoding needed 9,140 B, exceeding the 8,192 B slot. External storage for the signed receipts is pending replay. The submitted design requires an atomic protected updat",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 403
+    "decided_in_turn": 405
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

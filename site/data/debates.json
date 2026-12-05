@@ -7655,5 +7655,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_v04_sweep_evidence.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 122, in pdf_text\n    from pypdf import PdfReader\nModuleNotFoundError: No module named 'pypdf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 187, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 161, in main\n    extracted, reader = pdf_text(pdf, work, env)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 127, in pdf_text\n    run([sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check', '--no-input', '--no-cache-dir', '--retries', '1', '--timeout', '15', '--no-deps', '--only-binary=:all:', '--target', reader_dir, 'pypdf==6.4.0'], env)\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 39, in run\n    raise RuntimeError(f'{args[0]} exited {result.returncode}\\n{result.stdout[-3000:]}\\n{result.stderr[-3000:]}')\nRuntimeError: /workspace/sitoshi/venv/bin/python3 exited 1\n\n/workspace/sitoshi/venv/bin/python3: No module named pip\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 405,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:05:23Z",
+    "headline": "Test whether an offline signer can recover both 32-input sweeps from an external receipt cache",
+    "summary": "Turn 402 measured 8,936 signature bytes for two conflicting 32-input sweeps. An 8,192-byte slot cannot hold those signatures even if the host supplies both unsigned transactions. This RunPod submission tests keeping the fee reservations and receipt hashes on the signer while the host stores the exact signed bytes. It also tests whether losing a receipt leaves its fee reservation intact and prevents a second signing call.",
+    "metrics": [
+      "Turn 402 · 8,936 signature bytes for both 32-input alternati",
+      "Turn 402 · 9,140 B with host-supplied unsigned transactions",
+      "New recovery target · both signed transactions and both deta",
+      "New storage and recovery measurements · pending RunPod"
+    ],
+    "code_ref": "implementation/crypto/sweep_external_receipt_cache.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_external_receipt_cache.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"allocated_flash_slots_bytes\": 16384, \"cache_bytes_for_both\": 11806, \"compatible_peak_sat\": 10280, \"core_version\": 280000, \"device_mac_key_bytes_separate\": 32, \"inputs_per_alternative\": 32, \"liboqs\": \"0.18.0-dev\", \"peak_encoded_journal_bytes_per_slot\": 457, \"pending_retry_refusals\": [[6000, \"reserved\"], [6000, \"cached\"], [10280, \"reserved\"], [10280, \"cached\"]], \"protected_head_encoded_bytes\": 40, \"protected_updates_excluding_enrollment\": 4, \"recovered\": [{\"receipt_bytes\": 5903, \"tx_bytes\": 3479, \"wtxid\": \"04a5264c801f40deee4715af6d8927a8b4411359d75e269718293670274bf6e3\"}, {\"receipt_bytes\": 5903, \"tx_bytes\": 3479, \"wtxid\": \"45ad3c51e3e2b1316cc64c577a2dd6b332af0f99f5b606a4d6d9edfdb9b09d20\"}], \"recovery_signing_calls\": 0, \"reserved_alternative_fees_sat\": [6000, 10280], \"schema\": \"sitoshi/sweep-external-receipt-cache/1\", \"scope\": \"Core key-path spends plus detached ML-DSA receipts; single fixed input family; modeled atomic protected head; cache availability and physical recovery unqualified\", \"signing_calls\": {\"core_wallet\": 2, \"ml_dsa\": 2}}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

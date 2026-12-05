@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 404,
+  "total_turns": 405,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:04:46Z",
+  "updated_at_utc": "2026-12-05T08:05:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 85,
+      "turns": 86,
       "signed_off": true,
-      "last_action": "Can an offline signer recover both signed sweep alternatives from one 8 KiB slot?"
+      "last_action": "Test whether an offline signer can recover both 32-input sweeps from an external receipt cache"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #404 (Release Editor): Repair the v0.4 PDF check and verify the sweep evidence before updating the draft",
+  "spec_summary": "Latest Turn #405 (Surveyor): Test whether an offline signer can recover both 32-input sweeps from an external receipt cache",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 68,
+    "implementation/crypto": 69,
     "implementation/consensus": 24,
     "implementation/formal": 88,
     "implementation/regtest": 39,
