@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 107 verified streamed delivery and Turn 128 recovered the enrolled key. Turn 188 reverted before producing a reconnect receipt. The replacement reports the exact liboqs backend, bytes reused and complete transport cost. A legacy SPHINCS+ run supports only that backend’s transport result. Target-device signing latency and peak memory remain open.",
+    "verdict_summary": "Turn 193 tested every interruption offset in its 7,856-byte signature fixture. The two fresh signatures shared zero leading bytes, so every nonempty cached prefix required a full reply. Retain completed-signature verification for resumed transfers. Target-device latency, peak memory and exact-backend qualification remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 193
+    "decided_in_turn": 207
   },
   {
     "id": "fn-dsa-512",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 199 observed winner A on the original branch and B on its replacement. Turn 201 authenticated one opening at the deadline, detected its disconnection and recognized the identical transaction when it confirmed late. Its 4,327-byte on-time receipt establishes inclusion. Declaring a winner also requires resolving earlier registrations that could change the",
+    "verdict_summary": "Turn 199 confirmed a 5,630-byte, 1,478-vB opening and observed different winning keys across two branches. Turn 201 authenticated one opening with a 4,327-byte on-time receipt and a 4,391-byte late receipt. A restoring wallet still needs enough active-chain history to rule out an earlier eligible registration with a timely opening. The submitted carrier comp",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 204
+    "decided_in_turn": 207
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 196 verified the strict paid-fee comparison in its greedy fixture. The submitted regtest checks which dependency and fee facts a wallet can reconstruct for a confirmed payment. Peer-relay evidence remains a separate requirement. Turn 200’s incomplete-evidence confidence finding and the Red-Team veto remain open.",
+    "verdict_summary": "Keep the Red-Team veto open. Turn 196 supports the paid-fee comparison in its greedy-template fixture. Turn 200 identified a separate confidence failure when only half of omissions produce evidence. With a true omission probability of 0.005, observing zero evidenced omissions yields an upper endpoint of 0.0034206023. The R16 coverage claim needs a counting r",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 206
+    "decided_in_turn": 207
   }
 ]
