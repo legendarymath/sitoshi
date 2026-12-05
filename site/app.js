@@ -334,26 +334,100 @@ function renderZ3(data) {
   }).join("");
 }
 
-function renderReleases(rels) {
-  const col = document.getElementById("releasesCol");
-  col.innerHTML = rels.map(r => `
-    <div class="release-card">
-      <div class="release-meta">
-        <span><strong>${esc(r.version)}</strong> &middot; ${esc(r.date_utc)}</span>
-        <span class="badge ${stateBadgeClass(r.status)}">${esc(r.status.replace(/_/g, " "))}</span>
+let archiveShowAll = false;
+let lastRenderedReleases = [];
+
+function resolvePdfHref(r) {
+  if (!r.pdf_url) return "";
+  return r.pdf_url.startsWith("http") ? r.pdf_url : LIVE_RAW_PDFS + r.pdf_url.split("/").pop();
+}
+
+function renderArchiveRow(r) {
+  const pdfHref = resolvePdfHref(r);
+  return `
+    <details class="archive-item">
+      <summary class="archive-summary">
+        <span class="archive-ver">${esc(r.version)}</span>
+        <span class="archive-date">${esc(r.date_utc)}</span>
+        <span class="archive-title">${esc(r.title)}</span>
+        ${pdfHref
+          ? `<a class="archive-pdf-btn" href="${esc(pdfHref)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">PDF &darr;</a>`
+          : ""}
+      </summary>
+      <div class="archive-body">
+        <p class="archive-desc">${esc(r.summary)}</p>
+        <div class="archive-meta">${esc(r.consensus)}</div>
+        ${(r.highlights || []).length ? `<ul class="archive-list">${(r.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+        <div class="sha-line" style="margin-bottom:8px">SHA-256: ${esc(r.sha256)}</div>
+        <div class="hero-actions">
+          ${pdfHref ? `<a class="btn btn-primary" style="padding:6px 12px;font-size:11.5px" href="${esc(pdfHref)}" target="_blank" rel="noopener">Download ${esc(r.version)} PDF &darr;</a>` : ""}
+          ${r.source_url ? `<a class="btn btn-secondary" style="padding:6px 12px;font-size:11.5px" href="${esc(r.source_url)}" target="_blank" rel="noopener">Typst Source &rarr;</a>` : ""}
+        </div>
       </div>
-      <h4>${esc(r.title)}</h4>
-      <p style="margin:0 0 8px;color:var(--ink-secondary);font-size:14px">${esc(r.summary)}</p>
-      <div style="font-family:var(--mono);font-size:11.5px;color:var(--ink-muted);margin-bottom:6px">${esc(r.consensus)}</div>
-      <ul>${(r.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-      <div class="sha-line">SHA-256: ${esc(r.sha256)}</div>
+    </details>
+  `;
+}
+
+function renderReleases(rels) {
+  lastRenderedReleases = Array.isArray(rels) ? rels : [];
+  const col = document.getElementById("releasesCol");
+  if (!lastRenderedReleases.length) {
+    col.innerHTML = `<div class="muted">No published releases yet.</div>`;
+    return;
+  }
+
+  const latest = lastRenderedReleases[0];
+  const archived = lastRenderedReleases.slice(1);
+  const latestPdf = resolvePdfHref(latest);
+
+  const featuredHtml = `
+    <div class="release-card release-featured">
+      <div class="release-meta">
+        <span><strong>${esc(latest.version)}</strong> &middot; ${esc(latest.date_utc)} &middot; LATEST RATIFIED SPEC</span>
+        <span class="badge ${stateBadgeClass(latest.status)}">${esc(latest.status.replace(/_/g, " "))}</span>
+      </div>
+      <h4>${esc(latest.title)}</h4>
+      <p style="margin:0 0 8px;color:var(--ink-secondary);font-size:14px">${esc(latest.summary)}</p>
+      <div style="font-family:var(--mono);font-size:11.5px;color:var(--ink-muted);margin-bottom:6px">${esc(latest.consensus)}</div>
+      <ul>${(latest.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+      <div class="sha-line">SHA-256: ${esc(latest.sha256)}</div>
       <div class="hero-actions">
-        ${r.pdf_url
-          ? `<a class="btn btn-primary" href="${esc(r.pdf_url.startsWith("http") ? r.pdf_url : LIVE_RAW_PDFS + r.pdf_url.split("/").pop())}" target="_blank" rel="noopener">Download Public PDF &darr;</a>`
-          : `<a class="btn btn-primary" href="${esc(r.source_url)}" target="_blank" rel="noopener">Read Typst Spec Source &rarr;</a>`}
+        ${latestPdf
+          ? `<a class="btn btn-primary" href="${esc(latestPdf)}" target="_blank" rel="noopener">Download ${esc(latest.version)} PDF &darr;</a>`
+          : ""}
+        ${latest.source_url
+          ? `<a class="btn btn-secondary" href="${esc(latest.source_url)}" target="_blank" rel="noopener">Read Typst Source &rarr;</a>`
+          : ""}
       </div>
     </div>
-  `).join("");
+  `;
+
+  let archiveHtml = "";
+  if (archived.length) {
+    const visibleArchived = archiveShowAll ? archived : archived.slice(0, 4);
+    const hiddenCount = archived.length - visibleArchived.length;
+    archiveHtml = `
+      <div class="release-archive">
+        <div class="archive-head">
+          <span>PREVIOUS RELEASES ARCHIVE (${archived.length})</span>
+          <span class="archive-hint">Click any version to inspect highlights &amp; SHA-256</span>
+        </div>
+        ${visibleArchived.map(renderArchiveRow).join("")}
+        ${archived.length > 4
+          ? `<button class="archive-toggle-btn" id="archiveToggleBtn" type="button">${archiveShowAll ? "Show fewer archived releases &uarr;" : `Show all ${archived.length} archived releases (+${hiddenCount} older) &darr;`}</button>`
+          : ""}
+      </div>
+    `;
+  }
+
+  col.innerHTML = featuredHtml + archiveHtml;
+  const toggleBtn = document.getElementById("archiveToggleBtn");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      archiveShowAll = !archiveShowAll;
+      renderReleases(lastRenderedReleases);
+    });
+  }
 }
 
 const ROUTE_SECTIONS = {
