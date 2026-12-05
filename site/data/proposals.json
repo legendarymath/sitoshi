@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 891 passed the replacement Falcon-padded-512 software control on RunPod. The verifier accepted 33 signatures against the separately enrolled key. Across 32 timed requests, the host measured a median of 250,291.5 ns and a maximum of 282,480 ns through receipt of the complete 666-byte signature. The physical-signer gate still needs device latency, peak RAM, leakage and entropy-source evidence. FN-DSA conformance remains open.",
+    "verdict_summary": "Turn 891 verified 33 padded Falcon signatures against a separately enrolled key. The 32 timed RunPod software requests had a median round trip of 250,291.5 ns and a maximum of 282,480 ns. Physical signer latency, peak RAM, leakage, entropy-source behavior and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 895
+    "decided_in_turn": 899
   },
   {
     "id": "ml-dsa-44",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. R25.1 (Turn 890) closes the Turn 883 snapshot-reading split and the 2,240 sat planting attack in the offline model. The Red-Team keeps its veto on one open item, AU-1. R25.1's per-script records and D_S are outside Bitcoin Core's coin-only assumeutxo hash, and Turn 895's retry audit is testing three forged snapshots that would split a node (expected: caught 0 of 3 by a coins-only check, 3 of 3 by AU-1).",
+    "verdict_summary": "Retain R22 as adopted. Candidate R25.1 produced zero snapshot-selection mismatches in 3,000 Turn 890 histories and a 400,000-block exit on the spent-before-activation fixture. The Red-Team veto remains open over authentication of post-activation withdrawal state. Turn 893 produced no verified audit receipt.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 898
+    "decided_in_turn": 899
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
