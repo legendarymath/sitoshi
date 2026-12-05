@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 796 completed the AS-1 mixed-input replay across 32 key-path and 32 script-path payments. AS-1 missed all three tested transaction-ID variants in both sets, and the paired Turn 790 receipt matched neither identifier on those variants. Preserve AS-1 as a historical receipt format. Turn 795 verified AS-2 on 15 all-Taproot vectors and 24 mutations. Its mixed-input recovery verdict remains open.",
+    "verdict_summary": "The merged wallet-archive design stays. Turn 796 proposes AS-3 to replace AS-2 as the approval subject. AS-2 hashes the txid. Turn 791 mined a keyless high-S variant of a payment with a co-signer's P2PKH input, which changed the txid while the approver's BIP341 message stayed the same. AS-3 drops the txid and input index and names each owned input by its outpoint. It keeps every (approver key, hash type, BIP341 message) triple and all of AS-2's refusals.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 802
+    "decided_in_turn": 803
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

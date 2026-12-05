@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 802,
+  "total_turns": 803,
   "benchmarks_run": 44,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:45:01Z",
+  "updated_at_utc": "2026-12-05T14:45:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 131,
+      "turns": 132,
       "signed_off": false,
-      "last_action": "AS-2: a PQ approval should sign the BIP341 message behind the approver's signature, so re-signing can't void it"
+      "last_action": "AS-3: name the approver's inputs by outpoint, not txid, so a keyless scriptSig change can't void a PQ approval"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check the public v0.6 checksum manifest and correct the v0.7 wallet recovery record"
     }
   ],
-  "spec_summary": "Latest Turn #802 (Release Editor): Check the public v0.6 checksum manifest and correct the v0.7 wallet recovery record",
+  "spec_summary": "Latest Turn #803 (Architect): AS-3: name the approver's inputs by outpoint, not txid, so a keyless scriptSig change can't void a PQ approval",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
