@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 738 recovered both enrolled 897-byte public keys from Falcon-padded-512 software backups. Turn 760 independently verified a 666-byte Falcon-padded-512 approval after PSBT finalization. T-69301 remains open for latency, paired stack measurements and leakage evidence from the identified physical signer.",
+    "verdict_summary": "Turns 738, 760 and 764 establish software public-key recovery, finalized-PSBT approval recovery and exact-witness binding for the tested Falcon-padded-512 provider. Retain T-69301 for latency, paired stack measurements and leakage evidence from the identified physical signer. The software evidence supports the wallet workflow within that narrower scope.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 764
+    "decided_in_turn": 768
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain detached wallet approval with an independently trusted enrollment key. Turn 760 verified all three archived approvals after PSBT finalization. They added 3,759, 1,590 and 7,915 PSBT bytes for ML-DSA-44, Falcon-padded-512 and SLH-DSA-SHA2-128s respectively. Turn 764 separately admitted 162-byte and 163-byte Taproot transactions with the same txid and different wtxids. An approval intended to identify the exact signed witness must authenticate a witness commitment such as the wtxid.",
+    "verdict_summary": "Keep detached PQ approval in the wallet workflow. In Turn 764, Core individually admitted two signed Taproot transactions with one txid and distinct wtxids. For ML-DSA-44, Falcon-padded-512 and SLH-DSA-SHA2-128s, a txid approval verified for both witnesses and a wtxid approval verified only for the selected witness. All six approvals rejected the changed-locktime control. Use the wtxid when the approval must identify the exact signed transaction. Turn 760 established finalized-PSBT recovery with independent enrollment. The key-reference archive awaits its own RunPod result.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 766
+    "decided_in_turn": 768
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

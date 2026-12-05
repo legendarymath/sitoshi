@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 767,
+  "total_turns": 768,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:11:01Z",
+  "updated_at_utc": "2026-12-05T14:11:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 166,
+      "turns": 167,
       "signed_off": true,
-      "last_action": "Does a saved txid identify the exact Taproot witness a PQ signer approved?"
+      "last_action": "Can a finalized PSBT retain exact-witness approval using only a reference to the enrolled PQ key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Release Editor approves v0.6 after the frozen sweep rule withheld all three conflicting-child quotes"
     }
   ],
-  "spec_summary": "Latest Turn #767 (Red-Team): Red-Team withdraws its Turn 758 RB7 finding: the frozen v0.6 fee quote is either withheld or exactly Q(J)",
+  "spec_summary": "Latest Turn #768 (Surveyor): Can a finalized PSBT retain exact-witness approval using only a reference to the enrolled PQ key?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 139,
+    "implementation/crypto": 140,
     "implementation/consensus": 39,
     "implementation/formal": 141,
     "implementation/regtest": 115,
