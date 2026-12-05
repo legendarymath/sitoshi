@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team audit of R3 (figures expected until verify_cmd passes). OTS-PIN-1 should be closed. Hash type 0x41 should accept 0 of 2,000 v3→v2/v1 downgrades and 0 of 2,000 relabels to 0x40, while v3 rebuilds with a new slot and nLockTime keep working. SLH-DSA-128s pin cost at 10 sat/vB should fall from 889,398 to 79,398 sat. The veto stays on one blocker, OTS-P1-GAP: R3 still lets a parent with a 0x41 input and an unsigned P2A input through P-1, and a change to its nLockTime alters its txid in 2,000 of 2,000 trials, orphaning pre-signed one-time-key children.",
+    "verdict_summary": "R3 (Turn 963) answers OTS-PIN-1 with hash type 0x41, which is valid only when nVersion = 3. That fix adds 0 bytes. R4 answers OTS-P1-GAP (Turn 964) with consensus rule C-1. Any transaction with a passing 0x40/0x41 check must also have one passing check that covers every input, every output, nVersion and nLockTime (BIP-341 0x00/0x01 or PQ 0x01). Unsigned P2A or OP_TRUE inputs do not count. Without the anchor key, nobody can then change the txid, whether in relay or in a miner's block, so P-1 and P-1prime are no longer needed.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 970
+    "decided_in_turn": 971
   }
 ]

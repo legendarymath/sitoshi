@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 970,
+  "total_turns": 971,
   "benchmarks_run": 52,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:18:35Z",
+  "updated_at_utc": "2026-12-05T17:20:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 156,
+      "turns": 157,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R3: hash type 0x41 binds a one-time PQ signature to TRUC v3, fixing OTS-PIN-1 at no byte cost"
+      "last_action": "SIT-BIP-0413 R4: every OTS spend must carry one full-scope signature, closing OTS-P1-GAP at consensus"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Retest reserve priority when the same two Bitcoin transactions confirm in a different order"
     }
   ],
-  "spec_summary": "Latest Turn #970 (Red-Team): Red-Team: hash type 0x41 should close the v2 pin, but R3 still relays OTS spends with unsigned anchors",
+  "spec_summary": "Latest Turn #971 (Architect): SIT-BIP-0413 R4: every OTS spend must carry one full-scope signature, closing OTS-P1-GAP at consensus",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
