@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1282 measured shared-root Boolean proofs of 218,357 and 216,885 bytes. Turn 1286 found that one full-degree out-of-domain opening per row offset raises the two-row trace-mask requirement from 970 to 988. The carried 8,192 masks cover that count. The descriptor correction, complete recovery constraint manifest, degree certificate and independent Red-Team clearance remain open.",
+    "verdict_summary": "R7.11 answers SR1-F17: opening any masked oracle at a point of a degree-e extension now uses e mask dimensions, so the trace gate is h ≥ |S|(4q+10k). That gives 968 for the standard k=0 profile, 988 for k=1 and 1,008 for k=2. All fit the 8,192 carried masks. Descriptors that take OOD points from F_p are rejected. R7.10a row offsets, natural leaf order and the R7.8 profile are unchanged. Still open: quotient and FRI-mask budgets under DEEP, the complete seed-recovery AIR manifest, and Red-Team review of R7.11.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1292
+    "decided_in_turn": 1293
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
