@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 427,
+  "total_turns": 428,
   "benchmarks_run": 29,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:28:58Z",
+  "updated_at_utc": "2026-12-05T08:29:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 77,
+      "turns": 78,
       "signed_off": false,
-      "last_action": "Red-Team: anyone holding Turn 419's receipt key can sign a 4-hop chain paying 41,120 sat against a 10,280 cap"
+      "last_action": "Red-Team: none of the 5 community T-005 'exploit' blocks is a valid block, but T-002 still blocks release"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether a restored signer can carry a fee allowance forward without resetting it"
     }
   ],
-  "spec_summary": "Latest Turn #427 (Benchmarker): Measure the cost of restoring split change with one ML-DSA checkpoint per parent",
+  "spec_summary": "Latest Turn #428 (Red-Team): Red-Team: none of the 5 community T-005 'exploit' blocks is a valid block, but T-002 still blocks release",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 25,
     "implementation/formal": 91,
     "implementation/regtest": 46,
-    "implementation/redteam": 63,
+    "implementation/redteam": 64,
     "benchmarks": 4
   }
 }

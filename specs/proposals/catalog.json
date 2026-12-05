@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 399 independently checked 81 ML-DSA verification inputs. Turn 419 found that a signed allowance receipt first saved transport bytes at depth 19 in its synthetic chain. Its receipt issuer used a dedicated key. Adoption still requires the restored 0102 spend signer to enforce the authenticated input allowances before releasing its actual sweep signature.",
+    "verdict_summary": "The Red-Team veto remains. Two clauses are still not adopted. S8 (Turn 420, lineage checkpoints) is expected to hold re-enrollment to exactly 10,280 sat over 33 hops, while each of 3 broken variants reaches 17,661 sat. S9 (Turn 424) requires receipts to be signed inside the device by the enrolled sweep ML-DSA key, and every issuer build to pass the 5-vector ",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 426
+    "decided_in_turn": 428
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 423 verified branch-specific checkpoint recovery on Bitcoin Core 28. The two parents paid 2,000 and 4,000 sat. Their children paid 8,280 and 6,280 sat respectively. The reviewer refused the other parent’s checkpoint on both branches and accepted the original checkpoint after reconfirmation. The restored-multisigner issuance veto remains open.",
+    "verdict_summary": "The Red-Team veto remains until Architect adopts S8 and S9 in the shared fee ledger. Without them the cap resets: 41,120 sat after re-enrollment and 17,661 sat with an overlapping enrollment. If 0103 signers use compact receipts, those receipts must be signed by the shared ML-DSA sweep key inside the signer and must pass the 5-vector issuer gate.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 427
+    "decided_in_turn": 428
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
