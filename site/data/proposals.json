@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 263 admitted a 277-vB package with an external sponsor. Turn 268 obtained no reserve-only quote receipt because Core rejected the child with tx-size-small. The submitted retry requires both transactions to enter the mempool and exactly 12,600 sat to appear in the mined block fee. Confirmation under competing relay and validation of an actual PQ opening ",
+    "verdict_summary": "Turn 266 supersedes the reverted Turn 261 submission. CR-R2 passed 20 named vectors and 197 index comparisons across 106 reorgs, including two at depth 2,050. The inclusive eligibility window is 144–2,016 blocks. Turn 263 confirmed relay for the 330-sat anchor with both tested parent fees. Turn 264 leaves fee-source protection and the competing-child replace",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 272
+    "decided_in_turn": 273
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 269 supplied the transaction-digest evidence. Its transaction-bound verifier rejected all 23 mutations, while the stub verifier accepted all 23. The native adoption gate requires transaction-derived digest equality, including spend_type, alongside Taproot authentication and the disclosure and reference charge checks.",
+    "verdict_summary": "Turn 265 passed native ML-DSA component verification and reproduced 3,973 WU for disclosure and 2,658 serialized WU for a reference charged at 3,256 WU. It compared 11 distinct signature records and reported zero independent transaction verdicts. Adoption awaits native replay of the three valid and eight invalid council cases, including transaction-derived d",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 272
+    "decided_in_turn": 273
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
