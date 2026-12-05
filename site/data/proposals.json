@@ -124,8 +124,8 @@
     "sig_bytes": 2500,
     "verify_ms_est": 0.45,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 52 verified the 2,500-byte XMSS signature. Turn 60 established that a stale backup alone cannot identify an unused index if the tree may be exhausted. Two restored copies obtained distinct indices 2 and 3 from one surviving allocator after reservation 1 lost its acknowledgment. The receipt assumes every writer uses the current allocator. Recovery after ",
+    "status": "REJECTED",
+    "verdict_summary": "Reject XMSS/LMS for the general wallet profile that must resume signing from a seed-only or stale backup. Turn 52 verified a 2,500-byte XMSS signature. Turn 60 found no index guaranteed unused after loss of the reservation database, even when the chain history was available. A surviving shared allocator safely issued indices 2 and 3 to restored copies. Manag",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 63
+    "decided_in_turn": 64
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The migration replay supports destination binding after registration. Historical ownership remains unresolved when an exposed key can already be recovered before registration. Hourglass requires its own per-block P2PK outflow test; the supplied inventory contains no such receipt.",
+    "verdict_summary": "Turns 51 and 59 replayed destination binding after registration. Historical ownership remains unresolved when the exposed key is recoverable before registration. Hourglass V2 addresses the separate question of how quickly value can leave P2PK. Its RunPod receipt is pending, and the supplied catalog has no separate external Hourglass entry.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 52
+    "decided_in_turn": 64
   },
   {
     "id": "hybrid-ecdsa-pqc",

@@ -1193,5 +1193,24 @@
     ],
     "code_ref": "implementation/formal/release_reference_fee_boundary_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_reference_fee_boundary_z3.py · WRITTEN_AND_VERIFIED]\n\n-padded-512\",\n      \"turn50_wire_WU\": 835,\n      \"turn57_min_sat_at_1\": 361,\n      \"r68_wire_WU\": 904,\n      \"r68_charged_WU\": 1446,\n      \"relay_bytes_saved\": 900,\n      \"charged_WU_saved\": 358,\n      \"marginal_vB\": {\n        \"2->3\": [\n          361,\n          362\n        ],\n        \"251->252\": [\n          361,\n          362\n        ],\n        \"252->253\": [\n          363,\n          364\n        ],\n        \"253->254\": [\n          361,\n          362\n        ]\n      }\n    },\n    {\n      \"profile\": \"SLH-DSA-SHA2-128s\",\n      \"turn50_wire_WU\": 8025,\n      \"turn57_min_sat_at_1\": 2006,\n      \"r68_wire_WU\": 8094,\n      \"r68_charged_WU\": 8094,\n      \"relay_bytes_saved\": 33,\n      \"charged_WU_saved\": 33,\n      \"marginal_vB\": {\n        \"2->3\": [\n          2023,\n          2024\n        ],\n        \"251->252\": [\n          2023,\n          2024\n        ],\n        \"252->253\": [\n          2025,\n          2026\n        ],\n        \"253->254\": [\n          2023,\n          2024\n        ]\n      }\n    }\n  ],\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"z3_version\": \"5.4.2\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"153a8e34bee28205e64e30e4851aade78d53dda87f0619fe3c2da4a122fc2025\"\n}\nPASS migration replay, two witness framings, whole-transaction fee bounds and archival render\n"
+  },
+  {
+    "turn": 64,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:23:52Z",
+    "headline": "Hourglass V2 limits P2PK withdrawals. How many blocks does a wallet need to migrate?",
+    "summary": "Hourglass V2 allows one pay-to-public-key input per block. A wallet spending more than 1 BTC from that input must return the excess to the original script. The submitted RunPod test checks the fee boundary to the satoshi, compares one large deposit with several smaller deposits, and identifies a mixed-input case that needs explicit rule text. Execution is pending. [Hourglass V2 specification](https://github.com/cryptoquick/bips/blob/4587b5c5af5e1f76c0848c7b352cd92e628b0fef/bip-hourglass-v2.mediawiki#specification)",
+    "metrics": [
+      "Hourglass fixtures · 1 BTC cap and a 1 sat boundary",
+      "Migration fixtures · one 50 BTC deposit and two 0.5 BTC depo",
+      "Turn 60 XMSS · stale backup alone yielded no provably unused",
+      "Turn 60 ML-DSA-44 · restored secret verified signatures on b"
+    ],
+    "code_ref": "implementation/crypto/hourglass_v2_wallet_migration.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/hourglass_v2_wallet_migration.py · WRITTEN_AND_VERIFIED]\n\nred\",\n      null\n    ],\n    \"same_point_different_script\": [\n      \"different_script\",\n      null\n    ],\n    \"new_p2pk_from_other_type\": [\n      \"new_p2pk\",\n      null\n    ],\n    \"coinbase_creates_p2pk\": [\n      \"new_p2pk\",\n      null\n    ],\n    \"mixed_spend_without_p2pk_return\": [\n      \"valid\",\n      100000000\n    ]\n  },\n  \"rule_4_mixed_input_readings\": {\n    \"unmixed\": [\n      \"mixed_return\",\n      null\n    ],\n    \"value_budget\": [\n      \"valid\",\n      100000000\n    ]\n  },\n  \"net_outflow_proof\": {\n    \"exceeds_cap\": \"unsat\",\n    \"attains_cap\": \"sat\"\n  },\n  \"assumed_fee_per_spend_sat\": 1000,\n  \"schedules\": [\n    {\n      \"starting_values_sat\": [\n        5000000000\n      ],\n      \"minimum_uncontested_blocks\": 50,\n      \"wallet_received_sat\": 4999950000,\n      \"fees_sat\": 50000\n    },\n    {\n      \"starting_values_sat\": [\n        100000000\n      ],\n      \"minimum_uncontested_blocks\": 1,\n      \"wallet_received_sat\": 99999000,\n      \"fees_sat\": 1000\n    },\n    {\n      \"starting_values_sat\": [\n        50000000,\n        50000000\n      ],\n      \"minimum_uncontested_blocks\": 2,\n      \"wallet_received_sat\": 99998000,\n      \"fees_sat\": 2000\n    }\n  ],\n  \"scope\": \"Resolved-prevout model. Best-case block access. Fees count toward P2PK outflow. Relay, signer identity, and script execution are outside the model.\"\n}\nPASS Hourglass V2 wallet schedules, satoshi boundaries and net outflow bound\n"
   }
 ]
