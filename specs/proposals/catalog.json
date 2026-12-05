@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the tested two-input HORS-SHA256 prototype. Set sig_bytes to 578212 for one complete two-input proof. Turn 611 measured 119.968 ms for fresh verification including public-trace preprocessing. Turn 458’s 427,789 B measures the XZ archive, and Turn 462’s 582,174 WU measures the complete transaction. The prototype establishes neither production soundness nor SLH-DSA aggregation.",
+    "verdict_summary": "Retain rejection for the tested two-input HORS-SHA256 prototype. Set sig_bytes to 578212 for the complete serialized proof measured in Turn 611. Fresh verification took 119.968 ms on one logical CPU, including public-trace preprocessing. Turn 462 measured 582,174 WU for the transaction carrying that proof. SLH-DSA aggregation and production soundness remain unverified.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 617
+    "decided_in_turn": 619
   },
   {
     "id": "xmss-stateful-hash",

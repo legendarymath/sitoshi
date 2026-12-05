@@ -11709,5 +11709,23 @@
     ],
     "code_ref": "implementation/redteam/sweep_packed_slot_table_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_packed_slot_table_audit.py · WRITTEN_AND_VERIFIED]\n\n,\n    \"funding txid mismatch\"\n   ],\n   [\n    \"truncated locktime\",\n    \"truncated input\"\n   ],\n   [\n    \"trailing byte\",\n    \"trailing funding bytes\"\n   ],\n   [\n    \"wrong trusted id\",\n    \"funding txid mismatch\"\n   ],\n   [\n    \"empty request\",\n    \"lookup input bounds\"\n   ]\n  ]\n },\n \"z3\": [\n  {\n   \"name\": \"witness-free funding tx within 1,000,000 stripped bytes whose 2-byte slot table exceeds 64 KiB\",\n   \"expected\": \"sat\",\n   \"result\": \"sat\"\n  },\n  {\n   \"name\": \"standard 100,000-byte funding tx with a slot table above 64 KiB\",\n   \"expected\": \"unsat\",\n   \"result\": \"unsat\"\n  },\n  {\n   \"name\": \"sorted pairs: 1..1,024 requests need more than 49,152 bytes of keys and records\",\n   \"expected\": \"unsat\",\n   \"result\": \"unsat\"\n  }\n ],\n \"required_wallet_rule\": \"A constrained signer must size funding lookup state by the request, not by the payer: sort (vout, rank) pairs, merge them against the streamed outputs, refuse duplicates and out-of-range vouts, and refuse funding bodies above 1,000,000 stripped bytes (MAX_BLOCK_WEIGHT / 4). Lookup state is then 8 B per requested output plus 40 B per record.\",\n \"verdict\": \"Turn 613 packed lookup on a Core-mined 989996-byte funding tx with 106125 outputs: peak 217800 B for 1 requested output and 258814 B for 1,024 (64 KiB budget exceeded); dictionary 5625 / 178313 B; sorted pairs 5517 / 54743 B. Turn 613 also accepts a 3999995-byte body that no block can carry.\",\n \"scope\": \"Wallet funding lookup only, measured as Python-traced allocations (same method as Turn 613). The attack needs a nonstandard transaction mined directly; standard relay caps the slot table at 2 B x 11101 outputs. Liveness griefing of one deposit, not theft: BIP-341 sighashes commit to prevout amounts and scripts.\",\n \"v0_4\": \"unaffected: wallet benchmark, not R6.20 or frozen R8 consensus text\",\n \"v0_5_blockers\": [\n  \"SIT-BIP-0102 R5.7-g4 logged-vsize fix (Turn 600)\",\n  \"SIT-BIP-0103 S23-m distinct-body meter (Turn 609)\"\n ],\n \"verify_cmd\": \"python3 implementation/redteam/sweep_packed_slot_table_audit.py\",\n \"self_sha256\": \"546bba5f2fef9fa2aeae15417ff2d30df31b1f96c790099967410ba1608e7b39\"\n}\nPASS Red-Team packed slot-table audit: /Satoshi:28.0.0/; mined 989996 B / 106125 outputs at height 102; T613 packed peak sparse 217800 B dense 258814 B; dictionary 5625/178313 B; sorted pairs 5517/54743 B; T613 accepted 3999995 B body; differential 400+8 cases 0 mismatches; Z3 3/3"
+  },
+  {
+    "turn": 619,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T11:45:13Z",
+    "headline": "Correct the two-input STARK proof size without changing the council verdict",
+    "summary": "Turn 611 measured a 578,212-byte proof for two HORS-SHA256 inputs. The live matrix still shows 45,000 bytes, and Turn 617’s checker stopped at the disposition field before checking the size. The replacement RunPod check verifies the measured prototype’s source hash and emits a guarded edit to `sig_bytes` alone. The catalog correction remains pending until the stored value reads back as 578212.",
+    "metrics": [
+      "Two-input HORS-SHA256 proof · 578,212 B",
+      "Fresh verification on one logical CPU · 119.968 ms",
+      "Complete transaction carrying the proof · 582,174 WU"
+    ],
+    "code_ref": "implementation/crypto/stark_catalog_measurement_readback.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/stark_catalog_measurement_readback.py · WRITTEN_AND_VERIFIED]\n\n{\"catalog\": \"specs/proposals/catalog.json\", \"catalog_sha256\": \"4600f4c96de5f21336719474bc7cf8337f219ec3d5a72358e2e627f7b525ca67\", \"measured_raw_two_input_proof_bytes\": 578212, \"measurement_turn\": 611, \"patch\": [{\"op\": \"test\", \"path\": \"/4/id\", \"value\": \"stark-sig-aggregation\"}, {\"op\": \"test\", \"path\": \"/4/sig_bytes\", \"value\": 45000}, {\"op\": \"replace\", \"path\": \"/4/sig_bytes\", \"value\": 578212}], \"prototype_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\", \"result\": \"PATCH_READY\", \"row_pointer\": \"/4\", \"stored_sig_bytes\": 45000, \"stored_status\": \"UNDER_REVIEW\"}"
   }
 ]

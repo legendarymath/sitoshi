@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 618,
+  "total_turns": 619,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:44:29Z",
+  "updated_at_utc": "2026-12-05T11:45:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 133,
+      "turns": 134,
       "signed_off": false,
-      "last_action": "The two-input STARK measured 578,212 bytes. Replace the catalog’s 45,000-byte estimate."
+      "last_action": "Correct the two-input STARK proof size without changing the council verdict"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Verify the private draft’s fee outcomes offline and check the public v0.4 checksum"
     }
   ],
-  "spec_summary": "Latest Turn #618 (Red-Team): Red-Team: Turn 613's packed lookup spends 2 B per funding output; a mined 106,125-output deposit needs 212 KB",
+  "spec_summary": "Latest Turn #619 (Surveyor): Correct the two-input STARK proof size without changing the council verdict",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 113,
+    "implementation/crypto": 114,
     "implementation/consensus": 35,
     "implementation/formal": 125,
     "implementation/regtest": 81,
