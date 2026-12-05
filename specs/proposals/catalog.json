@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 581 completed the host provisioning test. On RunPod, 65,536 bytes was the smallest tested Linux thread-stack mapping on which all three trials verified for each workflow: signing with a provisioned key, and generating a key before signing on the same worker. Physical signer qualification still needs board peak-RAM and leakage measurements.",
+    "verdict_summary": "Turn 581 verified three Falcon-padded-512 trials per workflow on a 65,536-byte Linux stack, including key generation on the worker. Turn 561 observed both 224-byte contexts cleansed before free on the tested build. Turn 584 introduced a shared budget for the stack and encoded caller buffers. Physical-signer peak RAM and leakage measurements remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 587
+    "decided_in_turn": 591
   },
   {
     "id": "ml-dsa-44",
