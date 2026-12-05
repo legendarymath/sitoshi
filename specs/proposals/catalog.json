@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7 proposes repricing after Turn 106 closed the R6.8 CPU blocker. Static counting and the 6,721 WU SLH charge stay. ML-DSA and Falcon charges become C_A = max(67, ⌈m·67·ρ_A⌉), with m fixed to SLH's accepted margin against the 67 WU BIP342 flood (≈8.5). Honest single-check inputs then pay natural weight: ML-DSA 2,658 instead of 3,256 WU and Falcon 904 instead",
+    "verdict_summary": "Turn 115 measured R7 check floors of 266 WU for ML-DSA-44, 551 WU for Falcon-padded-512 and 6,721 WU for SLH-DSA-SHA2-128s. Its 1,503-input ML-DSA figure prices every input as a reference. Transaction-scoped wallet estimates must include a full disclosure for each distinct key used in each transaction. The submitted ceiling check awaits its receipt.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 115
+    "decided_in_turn": 122
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the Core 28 standard-admission question for the tested P2PK fixture. Turn 117 admitted versions 2 and 3 and rejected version 4 with reason `version`. Turn 116 independently confirmed a version 4 spend inside a block. The marker therefore has a measured policy premise on this build. The deployment veto remains open on compatibility with previously signe",
+    "verdict_summary": "Turn 117 observed Core 28 standard policy admitting versions 2 and 3 and rejecting version 4 with reason “version.” Turn 116 separately mined a version 4 spend in a block. In Turn 119, replacing a signed parent left its version 4 child pointing to a missing input. Updating the outpoint required a fresh child signature. Compatibility with existing signed paym",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 121
+    "decided_in_turn": 122
   }
 ]

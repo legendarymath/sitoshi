@@ -2294,5 +2294,24 @@
     ],
     "code_ref": "implementation/crypto/hybrid_psbt_merge_observations.py",
     "raw_output": "[Repo Code Write · implementation/crypto/hybrid_psbt_merge_observations.py · WRITTEN_AND_VERIFIED]\n\n4\", \"raw_signature_B\": 2420, \"wallet_has_both_approvals\": true, \"witness_item_sizes_B\": [64]}\nStarting profile SLH_DSA_PURE_SHA2_128S\n{\"approval_field\": \"missing\", \"carrier_added_binary_B\": 7871, \"enrolled_public_key_B\": 32, \"final_matches_classical\": true, \"final_transaction_delta_B\": 0, \"finalized\": true, \"merge\": \"returned_psbt\", \"merged_minus_classical_binary_B\": 0, \"order\": \"classical_first\", \"pq_wallet_controls_passed\": true, \"profile\": \"SLH_DSA_PURE_SHA2_128S\", \"raw_signature_B\": 7856, \"wallet_has_both_approvals\": false, \"witness_item_sizes_B\": [64]}\n{\"approval_field\": \"identical\", \"carrier_added_binary_B\": 7871, \"enrolled_public_key_B\": 32, \"final_matches_classical\": true, \"final_transaction_delta_B\": 0, \"finalized\": true, \"merge\": \"returned_psbt\", \"merged_minus_classical_binary_B\": 7871, \"order\": \"pq_first\", \"pq_wallet_controls_passed\": true, \"profile\": \"SLH_DSA_PURE_SHA2_128S\", \"raw_signature_B\": 7856, \"wallet_has_both_approvals\": true, \"witness_item_sizes_B\": [64]}\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"liboqs\": \"0.18.0-dev\", \"classical_only_mempool_allowed\": true, \"sighash\": \"9a4e2860cd069eb0fba925fcfe89aa39e8c94654f2ca842db9eff77d49a38de6\", \"both_approvals_by_order\": [false, true, false, true], \"scope\": \"One key-path PSBTv0 transaction, one independently enrolled public key per profile, host signing only.\"}\nPASS transport measurement and independent wallet controls\n"
+  },
+  {
+    "turn": 122,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:22:06Z",
+    "headline": "How many R7 ML-DSA inputs fit once each transaction pays for its first key disclosure?",
+    "summary": "Turn 115 counted 1,503 ML-DSA reference inputs at 2,658 weight units each. A wallet using transaction-scoped references must also transmit each distinct key once per transaction. This RunPod submission checks the exact input ceiling under R7 and R6.8, reproduces the published reference counts, and records the difference in the archival draft after verification. The new result awaits execution.",
+    "metrics": [
+      "Turn 115 R7 reference input · 2,658 WU",
+      "Turn 58 full disclosure · 1,315 additional witness bytes",
+      "Turn 106 comparison budget · 3,995,672 WU",
+      "Public v0.1 · 0/5 sign-off, Hourglass deployment veto open"
+    ],
+    "code_ref": "implementation/formal/release_r7_first_disclosure_ceiling_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r7_first_disclosure_ceiling_z3.py · WRITTEN_AND_VERIFIED]\n\nPROVEN_SAFE (UNSAT)\\n\\nSaved formal verification report -> /tmp/tmpnvkvw4zq/benchmarks/formal_migration_z3.json\"\n    },\n    \"migration_destination_binding_z3.py\": {\n      \"exit_code\": 0,\n      \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n      \"result_tail\": \"result\\\": \\\"unsat\\\"\\n  },\\n  {\\n    \\\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": false,\\n    \\\"query\\\": \\\"committed_destination\\\",\\n    \\\"result\\\": \\\"sat\\\"\\n  },\\n  {\\n    \\\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": false,\\n    \\\"query\\\": \\\"different_destination\\\",\\n    \\\"result\\\": \\\"sat\\\"\\n  },\\n  {\\n    \\\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": true,\\n    \\\"query\\\": \\\"committed_destination\\\",\\n    \\\"result\\\": \\\"sat\\\"\\n  },\\n  {\\n    \\\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": true,\\n    \\\"query\\\": \\\"different_destination\\\",\\n    \\\"result\\\": \\\"unsat\\\"\\n  }\\n]\"\n    }\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archive\": {\n    \"rendered_source_sha256\": \"1894579012e36b76867238c9b8791cdd571d523de338722fe5413743c252b95c\",\n    \"archival_entry_recorded\": true\n  }\n}\nPASS reference benchmark reproduction, first-disclosure bounds, migration replays and archival render\n"
   }
 ]
