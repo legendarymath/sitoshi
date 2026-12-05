@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The frozen R5.4 signer enforced the owner’s ceiling on RunPod in Turn 528. It signed at 4,000 sat and refused 4,001 sat and 1,230,000 sat. Turn 530 reproduced the 25 outcomes. Turn 533 closes the separate archive-readback item for the R5.3 fixture: a fresh process recovered all 4,537 signed bytes at the approved 1,000-sat fee and refused a same-txid witness substitution. Red-Team’s independent R5.4 disposition remains open.",
+    "verdict_summary": "Turn 528 integrated the owner-approved absolute fee ceiling into frozen R5.4. The signer accepted 4,000 sat and refused 4,001 sat and 1,230,000 sat. Turn 530 reproduced the 25 pinned outcomes. Turn 529 exercised Red-Team’s reference implementations while the candidate was absent from its checkout. The independent candidate verdict remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 539
+    "decided_in_turn": 540
   },
   {
     "id": "sit-bip-0002-tx-key-references",
