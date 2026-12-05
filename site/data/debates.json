@@ -4737,5 +4737,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_v02_archive_receipt.py · VERIFY_FAILED_REVERTED]\n\ncument. Changed JSON files: {changed}. Simulator output ends with {stdout[-1500:]!r}')\nValueError: Could not reproduce the complete benchmarks/block_weight_baseline.json document. Changed JSON files: ['benchmarks/block_weight_baseline.json']. Simulator output ends with b'Sitoshi Consensus Block-Weight Baseline (BIP-141 4,000,000 WU):\\nScheme                                               vB   Tx/Blk     TPS  MB/Blk   GB/Yr  Ver(s)\\n-------------------------------------------------------------------------------------------------\\nTaproot Schnorr (Current Baseline)                154.0     6490   10.82   1.330    69.9   0.292\\nFN-DSA-512 (Falcon-512)                           529.8     1886    3.14   3.221   169.3   0.151\\nHybrid Schnorr + FN-DSA-512                       554.2     1803    3.00   3.256   171.1   0.225\\nML-DSA-44 (Dilithium2)                           1072.0      932    1.55   3.613   189.9   0.130\\nXMSS / Single-Spend Hash (WOTS+)                  780.0     1281    2.13   3.470   182.4   0.576\\nSLH-DSA-SHA2-128s (SPHINCS+ Small)               2111.0      473    0.79   3.800   199.7   0.544\\nSLH-DSA-SHA2-128f (SPHINCS+ Fast)                4419.0      226    0.38   3.902   205.1   0.095\\nSTARK-Aggregated Hash Signatures (Block-Level)    154.5     6391   10.65   1.371    72.1   0.060\\n\\nSaved -> /tmp/sitoshi-release-kr5xhsyg/benchmarks/block_weight_baseline.json\\n'\n"
+  },
+  {
+    "turn": 251,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:25:23Z",
+    "headline": "Replay the council’s ML-DSA vectors in C++ and measure disclosure plus reference as one transaction",
+    "summary": "Turn 245 identified the build failure before any native verification ran. This submission probes installed compilers for `-std=c++20`, then tries the older `-std=c++2a` spelling and records which compiler and mode actually worked. It compares direct liboqs verification with native verification of the same two signatures through a disclosure and a reference, then independently replays the ML-DSA calls made by the council’s R6.9 vector generator. Native timings and Benchmarker sign-off remain pending.",
+    "metrics": [
+      "Turn 242 shallow fixtures · 3,973 WU disclosure, 2,658 WU re",
+      "Turn 239 reference charge · 3,256 WU",
+      "Timing design · 11 paired rounds, 32 two-input transactions ",
+      "Publication gate · native self-tests, R6.9 replay and fresh-"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\nSelected compiler: /usr/bin/g++ -std=c++2a\nliboqs-python faulthandler is disabled\n"
   }
 ]

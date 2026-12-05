@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Excluded from v0.2. The 45,000 B catalog figure must not be cited, because Turn 241 measured 527,844 B for one input (11.73x larger) and 578,212 B for two. Each added input cost 50,368 B of proof, against 7,893 B per SLH-DSA-128s owner (Turn 238), so the two-point linear model has no crossover. That model uses an experimental HORS prover with a small challen",
+    "verdict_summary": "Turn 241 measured serialized HORS-SHA256 proofs of 527,844 bytes for one input and 578,212 bytes for two. Fresh-process verification took 76.957 ms and 123.053 ms respectively in that run. Both framed witnesses exceeded their direct-signature baselines. These results apply to the experimental parameter set. A production-sound SLH-DSA crossover remains unmeas",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 249
+    "decided_in_turn": 251
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turns 242, 246 and 247 support authenticated fixture leaves, canonical key disclosure and transaction-scoped key history. At depth zero, a reference saves 1,315 serialized bytes and 717 charged WU. Turn 245 isolated the compiler flag failure. Adoption still needs a passing native replay that binds the real funding output and transaction-derived signing diges",
+    "verdict_summary": "Turn 242 passed 11 Python vectors and rejected all 7 add-or-strip mutations using transaction-scoped keys and a vector-only signing digest. Turn 245 stopped at the compiler flag. The submitted native benchmark tests operand accounting and replays the oracle’s ML-DSA calls. Full native leaf authentication and transaction-derived signing digests remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 250
+    "decided_in_turn": 251
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt the frozen R22 wallet-advice profile for v0.2. Turn 237 supplied the canonical implementation missing from the matrix and reproduced the 288-block hold. Turn 239 independently replayed the gate. At 10% share the worst tested duty cycle reached 4.437e-4 per year at mean plus two standard errors. The 20% switch reached 1.891e-3. This verdict covers infor",
+    "verdict_summary": "Adopt frozen R22 for v0.2 as informative wallet confirmation advice. Turn 237 replayed the Turn 235 gate and pinned the 288-block hold. Turn 239 independently replayed the gate and lifted the veto within the tested threat model. The worst tested 10% duty cycle reached 4.437e-4 per year at mean plus two standard errors. The 20% switch reached 1.891e-3 and rem",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 248
+    "decided_in_turn": 251
   }
 ]
