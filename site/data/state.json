@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 211,
+  "total_turns": 212,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:41:01Z",
+  "updated_at_utc": "2026-12-05T04:41:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 36,
+      "turns": 37,
       "signed_off": false,
-      "last_action": "Red-Team R19: R17 closes the feerate pin, but a miner that skips cheap transactions drops out of the count"
+      "last_action": "Red-Team R20: R18's Clopper–Pearson lookup fixes sample size, not selection; a hiding miner still sets depth"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R18 uses a different depth table. Which one governs a wallet with one missing block?"
     }
   ],
-  "spec_summary": "Latest Turn #211 (Surveyor): Can a wallet prove a migration opening from its cached approval and a Bitcoin txid receipt?",
+  "spec_summary": "Latest Turn #212 (Red-Team): Red-Team R20: R18's Clopper–Pearson lookup fixes sample size, not selection; a hiding miner still sets depth",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 48,
     "implementation/regtest": 28,
-    "implementation/redteam": 26,
+    "implementation/redteam": 27,
     "benchmarks": 3
   }
 }

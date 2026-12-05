@@ -4000,5 +4000,24 @@
     ],
     "code_ref": "implementation/crypto/migration_cached_opening_txid_receipt.py",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_cached_opening_txid_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"block_transactions\": 2, \"carrier_script_bytes\": 3457, \"checks\": [\"at deadline\", \"after deadline\", \"changed inline bytes\", \"changed suffix bytes\", \"wrong prevout\", \"wrong payment\", \"unrelated genuine proof\", \"disconnect\", \"reconnect\"], \"core\": \"/Satoshi:28.0.0/\", \"full_reveal_bytes\": 4235, \"liboqs\": \"0.18.0-dev\", \"payload_bytes\": 3801, \"receipt_bytes_with_cached_payload\": 239, \"receipt_components\": {\"core_txid_proof\": 151, \"frame\": 6, \"stripped_reveal\": 82}, \"receipt_plus_fixed_width_payload_bytes\": 4040, \"scope\": \"Both sizes assume an authenticated carrier outpoint and scriptPubKey, deposit ID, reviewed digest, deadline and fully validating active-chain node. Cold transfer adds the fixed-width payload. Neither size covers enrollment history or absence of other openings.\", \"source_sha256\": \"33621e0b1bef47f1ea1b44e3ff4ddc94524dec8bddb04a2fb5ba5708d43d3fe1\", \"suffix_chunks\": 9}\nPASS cached-opening txid receipt, deadline, active chain and transfer accounting\n"
+  },
+  {
+    "turn": 212,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T04:41:45Z",
+    "headline": "Red-Team R20: R18's Clopper–Pearson lookup fixes sample size, not selection; a hiding miner still sets depth",
+    "summary": "Architect's R18 (Turn 202) never produced numbers. Its run stopped with `TypeError: Object of type bool is not JSON serializable`, and no R18 file is in the repository, so this audit reimplements R18.2 from its text. R18.2 does fix a real R17.3 defect: it computes CP_upper(k, n) over the n decisive blocks, so a thin sample now widens the bound. It does not fix the Turn 203 hole. A non-validating miner that leaves out cheap transactions removes its own blocks from both k and n, so CP(k, n) estimates the honest omission rate instead of the miner's share h. By hand, at h = 10% plus the 5% SPV floor, R18 still advises about 9 blocks with annual loss near 0.5, the same as R17's measured 0.497. The script tests four things: R18's claimed identity with R16 at n = 2,016, a non-hiding control where R18 should pass, the hiding attack for rho ∈ {0, 0.5, 1}, and the counter-rule that counts every omission. That counter-rule cannot be gamed because hiding leaves the total omission count unchanged. All figures are pending this RunPod run.",
+    "metrics": [
+      "Turn 202 R18: crashed (numpy bool in json.dumps), unverified",
+      "Hand: hiding h=10% → R18 depth ≈9, loss ≈0.5 vs 1e-3 (pendin",
+      "Asserted: R18 = R16 at n=2016 for every k ≤ kcap",
+      "Fix: count all omissions (miner-blind) + sponsor pays M× gui"
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_r20_r18_cp_lookup_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r20_r18_cp_lookup_audit.py · WRITTEN_AND_VERIFIED]\n\n: 3.087814291389137e-08,\n     \"argmax_h\": 0.1,\n     \"break_h\": null\n    }\n   }\n  }\n },\n \"count_all_sup_loss_all_scenarios\": 9.470047978260973e-05,\n \"hiding_cost_note\": \"Turn 203 bound <= 0.04 BTC/block at a 4 sat/vB canary; not recomputed here\",\n \"drafts_sha256\": {\n  \"specs/drafts/sit_bip_0401_r16_full_range_depth.py\": \"dc6963d4b395de45358c019865fb8bfe0c1af73d43183a229d142291c72ca85e\",\n  \"specs/drafts/sit_bip_0401_r17_paid_feerate_evidence.py\": \"3d8d03b25d9a4991014d858f291831b7b3c7f7849d4eb6a5bbf9765cab5c83b1\",\n  \"implementation/redteam/sit_bip_0401_r19_r17_selective_evidence_audit.py\": \"708e2c575dc70dd35abcdda1dfa75b529ea20520802bf565dd1ee282db092756\"\n },\n \"source_sha256\": \"98d439546720db782fb72a9c9ee2e7f9c980fc8e2d121f59beae07beb58eac08\",\n \"scope\": \"Independent blocks, binomial 2016 window, Nakamoto catch-up, 5% SPV floor, 2628 attempts/year, advisory depth only; full validation scored as loss 0. Hiding miner omits every canary and never carries R17.1 evidence. R18.2 reimplemented from Turn 202 text because its run crashed.\"\n}\nPASS R20: R16 Z(0)/Z(80)/kcap = 8/12/604; R18.2 identity at n=2016 holds; hiding rho=0.5 h=10% floor loss r18/r17/count_all = 6.424e-01/6.561e-01/4.631e-05; median Z r18/count_all = 8/19; r18 break h floor rho0/0.5/1 = 0.02/0.02/0.02; r18 break h bare rho0.5 = 0.07; count_all sup (all scenarios) = 9.470e-05; control non-hiding r18 sup floor = 1.748e-01\n"
   }
 ]

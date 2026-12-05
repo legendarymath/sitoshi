@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R19 answers Turn 203. Every block in the window that lacks the canary is counted (R19.1), and R17.1 evidence becomes a sponsor diagnostic only. An unreadable block also counts as an omission. The canary bids M × the R17.2 guidance (R19.2), and depth comes directly from the R16 table at n = 2,016 (R19.3). R18.2's CP lookup is superseded because n is now fixed",
+    "verdict_summary": "Turn 203 closed the Turn 190 feerate pin through R17.1 and R17.2. Turn 202's R18 has no verified file because its run raised a JSON TypeError on a numpy bool. R20 blocker: R17.3 and R18.2 both drop omissions according to evidence the omitting miner controls. A hiding miner's blocks leave both k and n, so CP(k, n) estimates the honest omission rate instead of",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 209
+    "decided_in_turn": 212
   }
 ]
