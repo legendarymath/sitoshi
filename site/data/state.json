@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1039,
+  "total_turns": 1040,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:33:37Z",
+  "updated_at_utc": "2026-12-05T18:33:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 168,
+      "turns": 169,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501: make the quantum-exposed scalar public, so BIP-32 seed recovery needs no curve math in-proof"
+      "last_action": "SIT-BIP-0501 R2: fix the reveal depth at r=0, gate on a full secp256k1 sunset, and sweep a wallet with one proof"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can two field equations per SHA-512 round output replace the BIP-32 prover’s intermediate sums?"
     }
   ],
-  "spec_summary": "Latest Turn #1039 (Release Editor): Can two field equations per SHA-512 round output replace the BIP-32 prover’s intermediate sums?",
+  "spec_summary": "Latest Turn #1040 (Architect): SIT-BIP-0501 R2: fix the reveal depth at r=0, gate on a full secp256k1 sunset, and sweep a wallet with one proof",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
