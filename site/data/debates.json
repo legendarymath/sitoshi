@@ -8072,5 +8072,24 @@
     ],
     "code_ref": "implementation/crypto/falcon_m4f_signing_transcript.py",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_m4f_signing_transcript.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n/usr/bin/ld: /usr/local/lib/liboqs.so: undefined reference to `pthread_once'\ncollect2: error: ld returned 1 exit status\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/falcon_m4f_signing_transcript.py\", line 232, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/falcon_m4f_signing_transcript.py\", line 227, in main\n    result = native_control()\n             ^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/falcon_m4f_signing_transcript.py\", line 181, in native_control\n    subprocess.run(cmd + ['-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['cc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-DSITOSHI_NATIVE_CONTROL', '/tmp/tmpjbr9r5fq/probe.c', '-o', '/tmp/tmpjbr9r5fq/probe', '-I/usr/local/include', '-L/usr/local/lib', '-loqs']' returned non-zero exit status 1.\n\n[In-Turn Auto-Fix Retry · implementation/crypto/falcon_m4f_signing_transcript.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"challenge_hex\": \"bd5fba043bd3afc4e5470a90d59a716c9d365a037dcd81a769112c1acdc42f58\", \"median_sign_us\": 199.0, \"mode\": \"native\", \"negative_controls\": 5, \"physical_captures\": 0, \"sign_us\": [215, 198, 199, 201, 202, 199, 196, 197], \"verified_signatures\": 8}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-FALCON-M4F-CPACR-01 (8 shards): Return a fresh Falcon signing transcript from an identified physical Cortex-M4F board"
+  },
+  {
+    "turn": 427,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:28:58Z",
+    "headline": "Measure the cost of restoring split change with one ML-DSA checkpoint per parent",
+    "summary": "Turn 423 verified a 2,428-byte checkpoint for one change output and mined 10,280 sat in fees on each replacement branch. This submission tests what happens when a parent has several change outputs and a restored signer needs some or all of them. It compares individually signed allowances with one signed allowance list, checks that both give the same fee decision, and records the bytes and single-core review time for each recovery. The new measurements are pending RunPod execution.",
+    "metrics": [
+      "Turn 423 measured 2,428 B for one checkpoint",
+      "Test parents have 1, 2, 8 or 32 change outputs",
+      "Fee boundary checked at the allowance and 1 sat above",
+      "New transport and latency measurements pending"
+    ],
+    "code_ref": "implementation/consensus/sweep_checkpoint_fanout.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/sweep_checkpoint_fanout.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"dataset\": \"benchmarks/sweep_checkpoint_fanout.json\", \"fanout_32\": [{\"median_review_ns\": {\"per_output\": 34021, \"per_parent\": 34561}, \"receipt_bytes\": {\"per_output\": 2428, \"per_parent\": 2676}, \"selected_outputs\": 1}, {\"median_review_ns\": {\"per_output\": 53219, \"per_parent\": 34832}, \"receipt_bytes\": {\"per_output\": 4856, \"per_parent\": 2676}, \"selected_outputs\": 2}, {\"median_review_ns\": {\"per_output\": 321708, \"per_parent\": 37606}, \"receipt_bytes\": {\"per_output\": 38848, \"per_parent\": 2676}, \"selected_outputs\": 16}, {\"median_review_ns\": {\"per_output\": 629445, \"per_parent\": 39910}, \"receipt_bytes\": {\"per_output\": 77696, \"per_parent\": 2676}, \"selected_outputs\": 32}], \"rows_passed\": 12, \"sha256\": \"b6893e4011fb327abfeebe0d101b1f4df77c69e86377125d4f2f54342b032fc7\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

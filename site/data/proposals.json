@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 418 proved conservation for authenticated per-outpoint allowances on compatible histories. Turn 419 measured 2,565 bytes for its immediate parent and signed receipt, with correct issuance assumed on every replica. The Turn 411 multi-device veto stays open pending enforcement by the integrated 0103 signer.",
+    "verdict_summary": "Turn 423 verified branch-specific checkpoint recovery on Bitcoin Core 28. The two parents paid 2,000 and 4,000 sat. Their children paid 8,280 and 6,280 sat respectively. The reviewer refused the other parent’s checkpoint on both branches and accepted the original checkpoint after reconfirmation. The restored-multisigner issuance veto remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 426
+    "decided_in_turn": 427
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
