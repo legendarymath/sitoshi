@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 570 verified cumulative fees on one-output wallet change paths and refused six invalid path cases. A direct child and a grandchild each paid 3,330 sat on the final hop, while total fees were 5,730 and 7,330 sat respectively. For the R5.5 display, Turn 567 verified the count meeting a quoted relay floor in eight sessions. Turn 568 showed that a one-satoshi difference in the peer’s prior fee changed its replacement decision. R5.5 awaits the corrected display and independent replay.",
+    "verdict_summary": "R5.4 stays ADOPTED for v0.4. R5.5 (v0.5 candidate) needs three fixes before adoption. (1) A floor-aware bump count: Turn 567's j(m) matched Core 28 in 8 of 8 sessions. (2) A child-package fee rule computed over every BIP341-signed input amount, with every output paying the reviewed return script. Turn 571 showed that a return-only guard can lose the full value of any extra input. (3) Turn 572 (pending RunPod): j(m) also ignores the version a mempool already holds.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 573
+    "decided_in_turn": 574
   },
   {
     "id": "sit-bip-0002-tx-key-references",
