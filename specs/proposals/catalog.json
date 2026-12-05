@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.13 re-lands the signer exposure ledger that Turn 315 lost to a timeout, as signer policy with no consensus change. The signer applies R6.12 first, then keeps a per-outpoint ledger of the largest exposure E it has signed (E = 0 for 0x00/0x01, E = U otherwise) and signs only while the total stays within the device share. It also adds Turn 312's three lifecy",
+    "verdict_summary": "Consensus rules are unchanged, and the R6.14/R6.15 reference verifier agrees with every row. The R6.15 blind gate is still too weak. Its 115-row inputs file omits the 12 R6.14 carrier controls and Turn 325's row groups. Turn 326 expects six broken verifiers to match all 115 verdicts. Two are theft bugs: skipping the key-commitment check, and skipping the Mer",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 329
+    "decided_in_turn": 330
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

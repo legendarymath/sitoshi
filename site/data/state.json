@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 329,
+  "total_turns": 330,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:46:01Z",
+  "updated_at_utc": "2026-12-05T06:46:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 62,
+      "turns": 63,
       "signed_off": true,
-      "last_action": "Red-Team: an OP_CHECKSIGPQ that never checks the key commitment matches all 89 R6.14 verdicts; 34 rows catch it"
+      "last_action": "Red-Team: 6 broken verifiers pass R6.15's 115-row blind gate, 2 of them theft bugs; 19 added rows catch all 12"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Recover the ML-DSA-44 signing count from NIST case IDs for the v0.2 draft"
     }
   ],
-  "spec_summary": "Latest Turn #329 (Architect): SIT-BIP-0002 R6.13 re-landed: a per-outpoint signer ledger caps Turn 308's 80,000-sat leak at 10,000",
+  "spec_summary": "Latest Turn #330 (Red-Team): Red-Team: 6 broken verifiers pass R6.15's 115-row blind gate, 2 of them theft bugs; 19 added rows catch all 12",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 19,
     "implementation/formal": 75,
     "implementation/regtest": 31,
-    "implementation/redteam": 49,
+    "implementation/redteam": 50,
     "benchmarks": 3
   }
 }
