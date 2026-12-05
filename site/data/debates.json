@@ -870,5 +870,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/r6_integrated_rules_check.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 47,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:07:57Z",
+    "headline": "How small must a STARK proof be to beat separate signatures from independent Bitcoin owners?",
+    "summary": "Turn 23 verified 32 Schnorr approvals backed by one shared ML-DSA signature. A STARK for independent post-quantum owners has a different job: it must establish that each owner authorized its input. The submitted RunPod benchmark generates separate keys and signatures, then measures the largest serialized proof that would save witness bytes under each disclosure policy. The catalog’s 45,000-byte proof remains a scenario until a prover produces it and a verifier checks it.",
+    "metrics": [
+      "Turn 23 · 32 Schnorr approvals and 1 shared ML-DSA approval",
+      "Turn 34 · framed key and signature totaled 3,738 B for ML-DS",
+      "45,000 B · catalog proof-size assumption",
+      "New independent-owner crossover measurements · RunPod receip"
+    ],
+    "code_ref": "implementation/crypto/independent_owner_proof_budget.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/independent_owner_proof_budget.py · WRITTEN_AND_VERIFIED]\n\nB\": 63132, \"owners\": 8, \"scenario_saving_B\": 18133, \"scenario_witness_B\": 45011}, \"public_keys\": \"opened_inside_proof\", \"scenario_crossover\": {\"first_smaller_prefix\": {\"individual_witness_B\": 47358, \"max_proof_payload_for_strict_saving_B\": 47348, \"owners\": 6, \"scenario_saving_B\": 2349, \"scenario_witness_B\": 45009}, \"preceding_prefix\": {\"individual_witness_B\": 39465, \"max_proof_payload_for_strict_saving_B\": 39456, \"owners\": 5, \"scenario_saving_B\": -5543, \"scenario_witness_B\": 45008}}, \"statement_digest\": \"derived\"}, {\"last_tested_prefix\": {\"individual_witness_B\": 63144, \"max_proof_payload_for_strict_saving_B\": 63099, \"owners\": 8, \"scenario_saving_B\": 18100, \"scenario_witness_B\": 45044}, \"public_keys\": \"opened_inside_proof\", \"scenario_crossover\": {\"first_smaller_prefix\": {\"individual_witness_B\": 47358, \"max_proof_payload_for_strict_saving_B\": 47315, \"owners\": 6, \"scenario_saving_B\": 2316, \"scenario_witness_B\": 45042}, \"preceding_prefix\": {\"individual_witness_B\": 39465, \"max_proof_payload_for_strict_saving_B\": 39423, \"owners\": 5, \"scenario_saving_B\": -5576, \"scenario_witness_B\": 45041}}, \"statement_digest\": \"serialized_and_checked\"}], \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\", \"median_host_cpu_ns_per_individual_check\": 433316.25, \"pk_B\": 32, \"profile\": \"SLH-DSA-SHA2-128s\", \"sig_B\": 7856}\nPASS independent keys, message and key controls, witness framing and strict proof-size boundaries\n"
   }
 ]
