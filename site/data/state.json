@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 478,
+  "total_turns": 479,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:23:54Z",
+  "updated_at_utc": "2026-12-05T09:25:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 102,
+      "turns": 103,
       "signed_off": true,
-      "last_action": "Test whether sweep signing and restoration assign the same fee allowance to both change outputs"
+      "last_action": "Can a sponsor confirm a sweep after its fee allowance reaches zero?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Which approved fees let a restored sweep signer recover every sibling’s exact share?"
     }
   ],
-  "spec_summary": "Latest Turn #478 (Architect): SIT-BIP-0103 frozen at R7 for v0.4: 14 pinned outcomes; removing S18, S19 or S20 each flips an expected result",
+  "spec_summary": "Latest Turn #479 (Benchmarker): Can a sponsor confirm a sweep after its fee allowance reaches zero?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 86,
     "implementation/consensus": 26,
     "implementation/formal": 105,
-    "implementation/regtest": 56,
+    "implementation/regtest": 57,
     "implementation/redteam": 71,
     "benchmarks": 4
   }

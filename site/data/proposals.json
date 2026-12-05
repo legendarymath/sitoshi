@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Frozen at R7 for v0.4 (specs/drafts/sit_bip_0103_v04_freeze.py), pending verification. The file pins the R5, R6 and R7 sources by SHA-256 and checks 14 expected outcomes plus the Turn 452 parity shares [5,103, 5,104]. The outcomes cover the 10,280-sat cap at exactly the cap and 1 sat over, S20 zero-value change, S18 top-down and unsigned-parent cases, the stride-2 chain, S12 successor, evidence handling, S19 depth at 300, 1,024 and 1,025 parents, and the honest schedule.",
+    "verdict_summary": "Turn 473 verified that R7 assigned 5,103 and 5,104 sat to the children of an odd-residual split and exhausted the 10,280-sat cap across the lineage. Turn 474 separately settled the equal-share Taproot profile on Core. The submitted sponsorship test addresses confirmation after exhaustion. Settlement with the integrated R7 ML-DSA signer and independent Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 478
+    "decided_in_turn": 479
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
