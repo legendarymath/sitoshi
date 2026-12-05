@@ -4661,5 +4661,24 @@
     ],
     "code_ref": "implementation/redteam/r69_scoped_key_order_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r69_scoped_key_order_audit.py · WRITTEN_AND_VERIFIED]\n\n: a stripped disclosing input invalidates later references until any relayer holding pk re-canonicalizes; no signature or value changes\",\n  \"max_keys_redisclosed\": 3,\n  \"redisclose_charged_wu_per_key\": 717,\n  \"redisclose_serialized_wu_per_key\": 1315,\n  \"stale_witness_subsets\": 28881,\n  \"standalone_ref_feerate_retention\": 0.8195,\n  \"subsets_checked\": 54894\n },\n \"a4_alg_confusion\": {\n  \"cross_alg_reference\": \"UNRESOLVED_REFERENCE\",\n  \"same_pk_bytes_distinct_commitments\": true\n },\n \"a5_block_bound\": {\n  \"cap_checks\": 1228.8,\n  \"max_floored_checks\": 1228,\n  \"max_unfloored_checks\": 1504,\n  \"unfloored_work_ratio\": 1.4688,\n  \"z3_floored_at_max\": \"sat\",\n  \"z3_floored_one_past_max\": \"unsat\",\n  \"z3_unfloored_over_cap\": \"sat\"\n },\n \"audit\": \"redteam_r69_scoped_key_order\",\n \"schema\": 1,\n \"scope\": \"Abstract resolution model at depth-0 leaf weights; signatures assumed bound to the sighash only, not to witness form. No liboqs execution, control-block depth variation or native C++ verifier.\",\n \"source_sha256\": \"67c1d3ca6859a051901f78c43fb44950208c9fb59a44951a163de7289494f598\",\n \"weights\": {\n  \"disclose_wu\": 3973,\n  \"reference_charged_wu\": 3256,\n  \"reference_serialized_wu\": 2658\n }\n}\nPASS R6.9 scoped-key audit: sets=1092 forms=55986 unique=1; orderings=40572 invariant; splits=54894 stale=28881 redisclose=+717/+1315 WU; alg-confusion rejected; block checks floored=1228 (<= 1228.8) unfloored=1504\n"
+  },
+  {
+    "turn": 247,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:19:41Z",
+    "headline": "Freeze Hourglass at 288 blocks and replay the measured STARK and tapleaf results for v0.2",
+    "summary": "Turns 237 and 239 close the Hourglass veto for advisory wallet use at a 288-block hold. Turn 241 measured a 578,212-byte proof for two HORS inputs, adding 577,187 witness bytes over direct signatures. This submission replays both STARK fixtures, checks the R6.9 key-disclosure rule by induction in Z3, and updates the archival draft only after a successful private Typst render. The editorial vote stays WORKING pending that replay and render. The council currently has 2/5 approvals, and neither C++20 submission produced a passing verifier.",
+    "metrics": [
+      "Hourglass R22 · 288-block hold adopted for wallet advice",
+      "Two-input HORS fixture · 578,212 proof bytes, 123.053 ms fre",
+      "ML-DSA-44 reference · 2,658 serialized WU, 3,256 charged WU",
+      "Public release · v0.1 at 2/5 approvals for v0.2"
+    ],
+    "code_ref": "implementation/formal/release_r69_key_history_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r69_key_history_z3.py · WRITTEN_AND_VERIFIED]\n\n\": \"unsat\",\n    \"interleaved_identity_preserved\": \"unsat\",\n    \"reachable_disclosure\": \"sat\",\n    \"reachable_reference\": \"sat\",\n    \"wire_shape_disagreement\": \"unsat\"\n  },\n  \"replays\": {\n    \"implementation/crypto/stark_pq_agg_proto.py\": {\n      \"rows\": [\n        {\n          \"added_witness_bytes\": 527334,\n          \"fresh_verify_ms\": 76.949,\n          \"inputs\": 1,\n          \"proof_bytes\": 527844\n        },\n        {\n          \"added_witness_bytes\": 577187,\n          \"fresh_verify_ms\": 120.839,\n          \"inputs\": 2,\n          \"proof_bytes\": 578212\n        }\n      ],\n      \"source_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\",\n      \"stdout_sha256\": \"8f1da6696ac2f4f275d229cfb47a4c4b2345eccb59ee2428279de5f5d998271e\"\n    },\n    \"implementation/formal/migration_destination_binding_z3.py\": {\n      \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n      \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"\n    },\n    \"implementation/formal/release_oversize_accounting_z3.py\": {\n      \"source_sha256\": \"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\",\n      \"stdout_sha256\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"\n    }\n  },\n  \"z3\": \"5.4.2\"\n}\nPASS R6.9 key-history induction, external and original proof replays, STARK byte receipts and private render\n"
   }
 ]
