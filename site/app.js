@@ -18,7 +18,8 @@ let fleetTier = "all";
 let fleetSearch = "";
 let fleetSort = "reputation";
 let fleetPage = 1;
-const FLEET_PAGE_SIZE = 25;
+let fleetPageSize = parseInt(localStorage.getItem("sitoshi-fleet-page-size") || "10", 10);
+if (![10, 25, 50].includes(fleetPageSize)) fleetPageSize = 10;
 let fleetSearchTimer = null;
 
 function esc(s) {
@@ -415,11 +416,17 @@ function renderFleetPagination(data) {
   const total = data?.total || 0;
   const page = data?.page || 1;
   const totalPages = data?.total_pages || 1;
-  const limit = data?.limit || FLEET_PAGE_SIZE;
+  const limit = data?.limit || fleetPageSize;
   const startIdx = total ? (page - 1) * limit + 1 : 0;
   const endIdx = Math.min(total, page * limit);
   const html = total > 0 ? `
     <div>SHOWING ${startIdx}&ndash;${endIdx} OF ${total.toLocaleString()} EXTERNAL WORKERS</div>
+    <div class="per-page-group">
+      <span>PER PAGE:</span>
+      ${[10, 25, 50].map(n => `
+        <button class="page-btn ${fleetPageSize === n ? "active" : ""}" data-fleet-per-page="${n}" type="button">${n}</button>
+      `).join("")}
+    </div>
     <div class="page-controls">
       <button class="page-btn" data-fleet-nav="prev" type="button" ${page <= 1 ? "disabled" : ""}>&larr; PREV</button>
       <span>PAGE ${page} / ${totalPages}</span>
@@ -430,6 +437,14 @@ function renderFleetPagination(data) {
     const el = document.getElementById(id);
     if (!el) return;
     el.innerHTML = html;
+    el.querySelectorAll("[data-fleet-per-page]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fleetPageSize = parseInt(btn.getAttribute("data-fleet-per-page"), 10);
+        localStorage.setItem("sitoshi-fleet-page-size", String(fleetPageSize));
+        fleetPage = 1;
+        refreshFleetDirectory().catch(() => {});
+      });
+    });
     el.querySelectorAll("[data-fleet-nav]").forEach(btn => {
       btn.addEventListener("click", () => {
         const dir = btn.getAttribute("data-fleet-nav");
@@ -555,7 +570,7 @@ async function refreshFleetDirectory() {
     tier: fleetTier,
     sort: fleetSort,
     page: String(fleetPage),
-    limit: String(FLEET_PAGE_SIZE),
+    limit: String(fleetPageSize),
   });
   if (fleetSearch.trim()) qs.set("search", fleetSearch.trim());
   const data = await fetchV2Json(`/v2/agents?${qs.toString()}`);
