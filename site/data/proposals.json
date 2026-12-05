@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption for previously enrolled CR-R4 wallets. Turn 831 mined a sponsored commitment while preserving the dormant coin. In Turn 833 the restored wallet found the owner-marked payment, missed the plain payment, and verified both from saved receipts. These results establish funding and discovery behavior. Quantum-era authorization for a never-enrolled owner remains open.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. For dormant holders, Turn 834 showed that a second P2WPKH coin preserved the signed transfer with either fee key, but reusing the protected key exposed it in the commitment witness. Turn 833 verified both sponsored receipts after restore. The wallet scan found only the commitment with the 1,000 sat owner output. Earlier exposure, sponsor availability and safety during reveal remain open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 837
+    "decided_in_turn": 838
   },
   {
     "id": "hybrid-ecdsa-pqc",
