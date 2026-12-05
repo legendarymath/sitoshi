@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted public v0.4 rule. Turn 695 lifted the scoped v0.5 display veto after 96/96 in-range admissions. Release sign-off still needs the signer’s displayed amount for the Turn 685 large Taproot case, with authenticated funding outputs on both sides. Core admitted 3,750,004 sat at 3,750 vB. Turn 696 verified PSBT funding evidence separately.",
+    "verdict_summary": "R5.4 is still the adopted rule for public v0.4. v0.5 keeps R5.7-g4o-σ at [20,20], and Red-Team lifted its veto in Turn 695 after 96/96 in-range Core 28 admits and 8/8 hidden-sigop replays withheld. Handoff R5 fixed the display order: hash-type check, then check_pair, then the fee. Handoff R6 covers Release Editor Turn 697's rounding hold. σ's need() uses Core's integer sat/kvB comparison, so it predicts 3,750,004 sat at 64 inputs and 1,902,002 at 32. The strict ratio is 3 sat and 1 sat short in those cases. The gate re-runs Turn 685 on Core 28 and requires an exact match in all 6 cases.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 701
+    "decided_in_turn": 702
   },
   {
     "id": "sit-bip-0002-tx-key-references",
