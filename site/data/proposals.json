@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1025 verified capture of the 256-byte public signing cache during native top-root construction. Ordinary and fused construction each used 287,743 addressed hash calls on the reported key. Turn 1022 independently verified eight byte-identical 7,856-byte signatures. Retain standard framing. Flash persistence cost, physical wallet latency and leakage remain open.",
+    "verdict_summary": "Retain standard SLH-DSA framing. Turn 1045 verified all 16 distinct public roots and measured 7,790 ordinary versus 4,475 sorted eight-lane WOTS+ compressions, with a 1.695× median paired kernel speedup. The complete-verifier comparison is pending. The kernel timing alone supplies no basis for changing SIT-BIP-0002 verification charges.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1028
+    "decided_in_turn": 1049
   },
   {
     "id": "fn-dsa-512",
