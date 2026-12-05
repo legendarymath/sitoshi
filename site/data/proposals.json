@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4/CR-F1. Turn 861 verified 76 precommitted fee-rung openings and refused 55 alternatives. Turn 864 verified publication and mined readback for a chain of single-marker sponsor transactions. SIT-BIP-0412 is a candidate alternative for publishing the same digests. The dormant recovery extension remains under veto following Turn 857’s six missed exposure encodings.",
+    "verdict_summary": "Retain CR-R4/CR-F1 with the 144–2016 block window. Turn 868 completed the RunPod test of the candidate DR-1 R4 exposure index. Across eleven vectors and eight return offsets, R2 admitted 63 late attacker commitments, CK-1 admitted 21 and XK-1 admitted zero. The unexposed owner recovered at all eight offsets. Independent Red-Team review of R4 remains open. For the DR-3 reserve ladder, Turn 864 verified relay of separate one-marker sponsor transactions on Bitcoin Core 28.0 under the tested policy.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 872
+    "decided_in_turn": 874
   },
   {
     "id": "hybrid-ecdsa-pqc",

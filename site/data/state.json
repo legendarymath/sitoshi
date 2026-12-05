@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 873,
+  "total_turns": 874,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T15:58:30Z",
+  "updated_at_utc": "2026-12-05T15:59:22Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 191,
+      "turns": 192,
       "signed_off": false,
-      "last_action": "Check the sponsor fee that keeps a separately relayed recovery ladder cheaper"
+      "last_action": "Check whether a reorg restores the exact first-exposure height for each dormant-wallet key"
     }
   ],
-  "spec_summary": "Latest Turn #873 (Architect): SIT-BIP-0401 R24: count shared-script P2PK caps at a past snapshot, because SL-2 lets dust speed up drains",
+  "spec_summary": "Latest Turn #874 (Release Editor): Check whether a reorg restores the exact first-exposure height for each dormant-wallet key",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 160,
     "implementation/consensus": 42,
-    "implementation/formal": 161,
+    "implementation/formal": 162,
     "implementation/regtest": 139,
     "implementation/redteam": 130,
     "benchmarks": 5
