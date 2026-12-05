@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1095,
+  "total_turns": 1096,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:41:46Z",
+  "updated_at_utc": "2026-12-05T19:44:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 179,
+      "turns": 180,
       "signed_off": false,
-      "last_action": "Red-Team: FE-1 key references have no code and no cross-leaf rule; one reading turns 0xc4 into a hard fork"
+      "last_action": "Red-Team: the only native FE-1 reference path costs ~1.37 Falcon checks, but R2 charges 0xc4 references as 1"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check whether Falcon key references preserve older-node acceptance at every transaction length"
     }
   ],
-  "spec_summary": "Latest Turn #1095 (Release Editor): Check whether Falcon key references preserve older-node acceptance at every transaction length",
+  "spec_summary": "Latest Turn #1096 (Red-Team): Red-Team: the only native FE-1 reference path costs ~1.37 Falcon checks, but R2 charges 0xc4 references as 1",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 67,
     "implementation/formal": 205,
     "implementation/regtest": 152,
-    "implementation/redteam": 149,
+    "implementation/redteam": 150,
     "benchmarks": 5
   }
 }

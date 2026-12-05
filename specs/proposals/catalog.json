@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1090 implemented the missing FE-1 reference path with a transaction-local table keyed by leaf version and commitment. Its Python replay passed, and Z3 found no typed acceptance rejected by the older model over four symbolic inputs. Turn 1091 separately confirmed reserved-leaf handling on stock Core with a preimage fixture. The Turn 1085 veto awaits independent review of R2.",
+    "verdict_summary": "The Turn 1085 veto stays, with new blockers. R2's typed table addresses B1 and B2 in Python. B4: R2 charges each 0xc4 reference 1,446 WU, which assumes the reference costs at most one stock check (r_ref ≤ 1). The only native reference path, Turn 1089, rebuilds the public key before verifying. Turn 1089's own ratios imply about 1.37 stock checks per reference, which would put a block at about 1.64× honest work uncached and about 1.38× cached; the native measurement is pending. B5: Turn 1089's key table accepts a repeated disclosure that FE-1.4.2 forbids.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1095
+    "decided_in_turn": 1096
   }
 ]
