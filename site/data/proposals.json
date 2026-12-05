@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Three Red-Team blockers are open. SR1-F5 (Turn 1183): the first oracle is unmasked; masking measured 100,008 → 119,720 B. SR1-F6 (Turn 1188): the transcript binds no spend; absorbing TaggedHash(stmt‖sighash) costs 0 bytes. SR1-F7 (this turn): neither repair says how the mask R is chosen. Reusing R across fee bumps reveals about 1,568 linear forms per proof against h=2,048. Two proofs heuristically leak 1,088 equations in the trace bits. Counting only provably independent layer-0 openings, 8 proofs leak at least 128.",
+    "verdict_summary": "Turn 1194 mined independently signed owner pairs with the modeled batch payload on a separate annex-bearing input. At 1,024 owners, the 467,688-byte payload added 467,924 WU and Core rejected mempool admission with tx-size. This establishes block carriage for test data. SR1-F5, SR1-F6 and verification of the funded-wallet recovery relation remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1197
+    "decided_in_turn": 1200
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
