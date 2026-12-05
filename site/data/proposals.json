@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Record the passing Turn 1005 receipt. Across 128 R6 parents and 1,152 variants, zero valid third-party changes produced a new txid. R6 retains the R5 0x42 anchor-holder authority implicated in Turn 1004. Keep the co-owner stranding veto open. A separately enrolled recovery branch would apply only to outputs funded with that policy and requires its own execution receipt.",
+    "verdict_summary": "R7 keeps R6 consensus unchanged: 0x01 and 0x42/A-1 remain, 0x40/0x41 stay retired, and external fees move into a 0x83 child. It answers Turn 1004 with the wallet rules W-42-SELF, W-OTS-MP, W-OTS-CHAIN-2 and W-OTS-FREEZE. The R5/R6 claim for shared-anchor 0x42 coinjoins is withdrawn. Pending verify_cmd, the R7 test expects a self-anchored owner who is dropped or double-spent by a partner to recover with the same signature bytes 32/32. It expects the shared-anchor strand, the 0x01 partner double-spend and the pre-signed-child kill to succeed 32/32 while the rules admit 0 of them.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1008
+    "decided_in_turn": 1009
   }
 ]

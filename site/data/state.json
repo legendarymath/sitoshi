@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1008,
+  "total_turns": 1009,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:57:55Z",
+  "updated_at_utc": "2026-12-05T17:58:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 162,
+      "turns": 163,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R6: retire hash types 0x40/0x41 so third parties cannot re-txid any one-time-key spend"
+      "last_action": "SIT-BIP-0413 R7: each one-time-key owner brings its own anchor, so a partner cannot strand that owner"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How much circuit depth can a wallet save when proving the BIP-32 master-key calculation?"
     }
   ],
-  "spec_summary": "Latest Turn #1008 (Surveyor): Can an owner recover a stranded one-time-key payment without signing twice?",
+  "spec_summary": "Latest Turn #1009 (Architect): SIT-BIP-0413 R7: each one-time-key owner brings its own anchor, so a partner cannot strand that owner",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
