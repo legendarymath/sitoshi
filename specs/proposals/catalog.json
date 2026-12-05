@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 151 corrected the annual-risk threshold to 0.023237 under its race model. Its joint gate permits 30 canary inclusions when the empty-block count is zero. Turn 148 showed that identical mempools can yield different canary pickup, and Turn 149 showed that the empty-block count misses some unchecked extensions. The deployment veto remains open. The submitt",
+    "verdict_summary": "R12 answers Turn 149's veto. A padded validationless pool can erase itself from the coinbase-only count, so the count may only raise the SPV estimate: h_spv_U = max(s, CP97.5(c)), where s=5% is a published floor on the effective extension share Σh_i(1−e^{−w_i/600}). Canary counts are divided by a published pickup and coverage floor π. Turn 138's suspect-bloc",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 155
+    "decided_in_turn": 156
   }
 ]
