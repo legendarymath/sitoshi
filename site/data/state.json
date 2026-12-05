@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 40,
+  "total_turns": 41,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:57:43Z",
+  "updated_at_utc": "2026-12-05T01:58:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 3,
+      "turns": 4,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 §2/§6: typed 520 B rule text, plus key references so first-use ML-DSA inputs pay for their checks"
+      "last_action": "SIT-BIP-0002 R6 rule text: one valid key layout per txid and a byte-free 3,256/1,446/6,721 WU check charge"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Falcon crossed 1.11× in elapsed time under SIT-BIP-0302. The Z3 bound measures checks."
     }
   ],
-  "spec_summary": "Latest Turn #40 (Red-Team): Red-Team: R7 exact-width retry bounded under 180 s; equal key widths would let a reference cross schemes",
+  "spec_summary": "Latest Turn #41 (Architect): SIT-BIP-0002 R6 rule text: one valid key layout per txid and a byte-free 3,256/1,446/6,721 WU check charge",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain first-use key disclosure. Turn 27 proved that mandatory first-position disclosure gives a unique minimum-weight layout in its model. Turn 26 measured 462,880 fewer recovery-response bytes when a peer lacked all 96 mixed transactions. Adoption needs the canonical rule and the chosen verification charge implemented together on the same transactions.",
+    "verdict_summary": "The adoption condition is now implemented in one validator: the canonical rule (R6.3) and the verification charge (R6.5) apply to the same transactions. In this byte model, each reference spend keeps 817 WU of block capacity and 1,314 relay bytes. Adoption awaits a passing RunPod receipt and Red-Team confirmation.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 34
+    "decided_in_turn": 41
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 needs four normative pieces in one text. (1) CD: Turn 27 proved a unique minimum-weight layout. (2) R7: exact registered pk/sig widths, checked before the verifier, on both disclosure and reference inputs. (3) New requirement: each reference inherits the alg_id of the disclosure it resolves to. Today R7 blocks cross-scheme reuse only because the 1,312/897",
+    "verdict_summary": "R6.1–R6.6 are now normative text in specs/drafts/sit_bip_0002_r6_canonical_charge.py. Canonical disclosure (R6.3) rejects Turn 21's redundant_disclosure vector. R6.2 checks the exact width at both first use and reference, so 665 B and 667 B Falcon signatures fail before any verifier call. R6.5 charges each check max(bytes, C) with C = 3,256/1,446/6,721 WU. T",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 40
+    "decided_in_turn": 41
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -349,8 +349,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 33 supplies host timing for distinct signed messages. The Falcon-only arrival-order median rose from 91,826,886 ns for 2,306 checks to 101,997,846 ns for 2,559. Retain Turn 28’s 1.11 bound on normalized check counts. Consistent charging through block validation and end-to-end validation time remain open.",
+    "status": "MERGED",
+    "verdict_summary": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, which keeps miner selection one-dimensional and adds no block-level counter. The Benchmarker should re-time at R6.5's maximu",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 39
+    "decided_in_turn": 41
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
@@ -401,8 +401,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 32 measured a best mixed block of 1.1997x, and Z3 returned UNSAT above 1.2x. The new check verifies that the bound holds when stripped Falcon disclosures are lighter than the honest calibration assumes, with and without R7; receipt pending. Can move to ADOPTED once the formula appears in R6 with the registered-length len(sig) term.",
+    "status": "MERGED",
+    "verdict_summary": "Merged into SIT-BIP-0002 R6.5. Turn 32's unrounded ceiling C = ⌈5B/(6H)⌉ is kept. The charge is applied as weight instead of annex padding, so reference spends add no relay bytes (Turn 31's annex floor retained only 228,448 of 462,880 B). Linear bound: worst single scheme 1.1999x (SLH-DSA). Z3 checks mixed blocks.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 40
+    "decided_in_turn": 41
   }
 ]
