@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 128 recovered the enrolled 32-byte SHA2-128s key. Turn 107 emitted the 7,856-byte signature in 491 writes. This establishes a streaming output interface. A hardware-wallet verdict still needs the signer's peak working memory and end-to-end latency on the target device.",
+    "verdict_summary": "Turn 107 demonstrated 491 writes for a 7,856-byte signature and Turn 128 recovered the enrolled key. The submitted reconnect test measures when a receiver can reuse a partial signature after signing again. Its RunPod result is pending. Target-device signing latency and peak working memory remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 188
   },
   {
     "id": "fn-dsa-512",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for wallets promising recovery from a seed or stale backup alone. Turn 60 showed that a restored signer lacking reservation state could not identify a guaranteed-unused index. XMSS/WOTS+ and LMS wallet profiles need durable coordination of one-time signing state across devices and restores.",
+    "verdict_summary": "Retain rejection for seed-only or stale-backup recovery. Turn 60 could not identify a guaranteed-unused one-time signing index after reservation state was lost. A device can retransmit a saved signature, but a reconnect record provides no evidence that another index is safe to allocate.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 188
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 183 passed the disconnect and cutoff replay. With the matching registration restored at the cutoff, both keys counted as verified. Reconfirmation beyond the cutoff left one verified key and one unresolved identifier. Removing all timely registrations for the second key reduced the upper bound to one. Intended-owner selection remains open.",
+    "verdict_summary": "Turn 183 passed the pending disconnect and retry check. A matching registration restored at cutoff made both keys count. Reconfirmation beyond cutoff left one verified key and one unresolved timely identifier. Removing every timely registration for the second key reduced the upper bound to one. Recompute counts from the active chain and retain valid openings",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 186
+    "decided_in_turn": 188
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the hybrid as a wallet approval rule within the merged design. Turn 121 found that only the PQ-first PSBT merge preserved both approvals in its Core 28 fixture. The SLH approval added 7,871 PSBT bytes. Finalization left a single 64-byte Schnorr signature on chain, so the releasing wallet must verify the PQ approval itself.",
+    "verdict_summary": "Retain the wallet approval rule. Turn 121's PQ-first merge preserved both approvals, added 7,871 PSBT bytes for SLH, and finalized to one 64-byte Schnorr signature. A wallet recovering a partial PQ approval must verify the completed approval against the reviewed payment before releasing it.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 188
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
