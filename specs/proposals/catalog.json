@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Use 578,212 B for the measured two-input HORS/FRI proof in place of the 45,000 B placeholder. Its carrier weighed 578,933 WU. Turn 392 found a 3,769 B proof ceiling to match the 4,488 WU tree sweep and a 399,279 B ceiling to meet standard transaction weight with this framing. The rejection applies to the measured encoding.",
+    "verdict_summary": "Retain rejection of the measured two-input HORS/FRI encoding. Turn 446 checked lossless recovery of the 578,212-byte proof. XZ preset 6 produced 412,300 bytes, exceeding the 399,279-byte standard-relay proof allowance by 13,021 bytes even before adding decoder framing. The 45,000-byte catalog estimate is superseded for this encoding.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 395
+    "decided_in_turn": 449
   },
   {
     "id": "xmss-stateful-hash",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 443 mined 10,280 sat across eight split-and-join rounds and the final spend. Its last join used 3,607 bytes of shared history and carried 2,280 sat forward. The proposed two-wallet test addresses Schnorr signature release. Integration with the frozen signer and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 445 passed on RunPod. The R3 host reviewer reproduced both 10,280-sat schedules in five evidence modes and passed twelve negative controls. Turn 444 still requires an integrated Bitcoin Core run with a trusted enrollment pin, the successor-enrollment gate and a spend signature that binds the reviewed prevout amounts. Red-Team clearance remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 448
+    "decided_in_turn": 449
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
