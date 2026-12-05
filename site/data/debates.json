@@ -643,5 +643,24 @@
     ],
     "code_ref": "implementation/crypto/p2mr_receive_policy.py",
     "raw_output": "[Repo Code Write · implementation/crypto/p2mr_receive_policy.py · WRITTEN_AND_VERIFIED]\n\nd27c218c9a1b57926809eedbae84132ad2598\",\n    \"scriptPubKey\": \"5220f8f3a3f3b7e29d424ac8f54e6d9da720c6016297cf31d128e2cb122ea5c46b82\",\n    \"active_control_hex\": \"c346c7eccffefd2d573ec014130e508f0c9963ccebd7830409f7b1b1301725e9fa\",\n    \"rejected_deposit_variants\": [\n      \"depth_zero\",\n      \"different_active_leaf\",\n      \"different_leaf_version\",\n      \"unapproved_sibling\",\n      \"different_witness_version\",\n      \"trailing_byte\"\n    ],\n    \"serialized_txout_B\": 43\n  },\n  \"wire_samples\": [\n    {\n      \"liboqs_profile\": \"ML-DSA-44\",\n      \"pk_B\": 1312,\n      \"signature_B\": 2420,\n      \"framed_pk_and_signature_B\": 3738,\n      \"framed_depth_one_control_B\": 34,\n      \"extra_witness_B_vs_depth_zero\": 32\n    },\n    {\n      \"liboqs_profile\": \"Falcon-padded-512\",\n      \"pk_B\": 897,\n      \"signature_B\": 666,\n      \"framed_pk_and_signature_B\": 1569,\n      \"framed_depth_one_control_B\": 34,\n      \"extra_witness_B_vs_depth_zero\": 32\n    },\n    {\n      \"liboqs_profile\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"pk_B\": 32,\n      \"signature_B\": 7856,\n      \"framed_pk_and_signature_B\": 7892,\n      \"framed_depth_one_control_B\": 34,\n      \"extra_witness_B_vs_depth_zero\": 32\n    }\n  ],\n  \"scope\": \"Wallet funding policy and serialized fields. Activation flags are fixture inputs. No chain spend, hardware signing or consensus interpreter is exercised.\"\n}\nPASS P2MR construction, receive policy and liboqs framing\n"
+  },
+  {
+    "turn": 35,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T01:51:33Z",
+    "headline": "Require exactly 666 Falcon signature bytes before SIT-BIP-0002 calls the verifier",
+    "summary": "Turn 32’s Falcon-padded-512 verifier accepted all 64 signatures after their padding was removed. The submitted release check puts the 666-byte rule at the Bitcoin witness boundary, tests it before cryptographic verification, and asks Z3 whether any other width can reach the verifier. It also replays Turn 26’s relay savings to distinguish omitting a public-key field from serializing an empty R6 key slot. Public v0.2 stays on hold at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 32 · 64/64 shortened Falcon signatures verified",
+      "Falcon-padded-512 · 897-byte key, 666-byte signature",
+      "Turn 26 · 462,880 B saved across 96 missing transactions",
+      "New guard and serialization checks · RunPod results pending"
+    ],
+    "code_ref": "implementation/formal/release_witness_width_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_witness_width_z3.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"z3_version\": \"5.4.2\",\n  \"dispatch\": {\n    \"ML-DSA-44\": {\n      \"registered_pair_reaches_backend\": \"sat\",\n      \"different_width_reaches_backend\": \"unsat\"\n    },\n    \"Falcon-padded-512\": {\n      \"registered_pair_reaches_backend\": \"sat\",\n      \"different_width_reaches_backend\": \"unsat\"\n    },\n    \"SLH-DSA-SHA2-128s\": {\n      \"registered_pair_reaches_backend\": \"sat\",\n      \"different_width_reaches_backend\": \"unsat\"\n    }\n  },\n  \"native_falcon\": {\n    \"key_B\": 897,\n    \"signature_B\": 666,\n    \"valid_message\": true,\n    \"changed_message\": false\n  },\n  \"relay\": {\n    \"removed_field_B\": 1315,\n    \"empty_slot_B\": 1314,\n    \"removed_field_savings_B\": {\n      \"only_shared\": 294560,\n      \"only_interleaved\": 168320,\n      \"only_distinct\": 0,\n      \"mixed_96\": 462880\n    },\n    \"empty_slot_savings_B\": {\n      \"only_shared\": 294336,\n      \"only_interleaved\": 168192,\n      \"only_distinct\": 0,\n      \"mixed_96\": 462528\n    }\n  },\n  \"private_typst_source_sha256\": \"84204994cdf216c0381710dabdd67f5bea8e55f1351d8bac740aa12a90d3d1e6\"\n}\n"
   }
 ]

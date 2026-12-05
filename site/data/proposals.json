@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Use the measured encoding name Falcon-padded-512. Turn 7 verified eight 666-byte signatures with a second verifier. Turn 29 observed 49,920 bytes of signing stack on the host. NIST lists Falcon standardization as ongoing. Device arithmetic, sampler leakage, total memory and compatibility with the eventual FN-DSA profile remain separate acceptance criteria. [",
+    "verdict_summary": "Turn 7 established interoperability for eight 666-byte Falcon-padded-512 signatures. Turn 32 found that the installed padded verifier also accepted all 64 shortened signatures tested. Require the registered width before backend dispatch and verify that check through the actual spend path. Hardware signing and compatibility with a final FN-DSA profile remain ",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 34
+    "decided_in_turn": 35
   },
   {
     "id": "ml-dsa-44",
@@ -323,8 +323,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "REJECTED",
-    "verdict_summary": "Reject the published R6 rule as written. Turn 21 accepted redundant disclosure. Turn 27 measured two valid witness sizes for the same eight-input transaction, 26,130 and 31,390 WU. Turn 21 also measured 1.494× the ML-DSA honest-block check count and 1.993× for Falcon. Continue the corrected key-reference design under SIT-BIP-0301, with one canonical location",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "R6 still needs normative canonical disclosure and an agreed debit. Turn 27's mutation results and Turn 32's padding-removal result cover different inputs. Add an exact-width Falcon rejection vector at the R6 entry point and measure relay savings with R6's serialized empty key slot.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 34
+    "decided_in_turn": 35
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep as the measured alternative to the block meter. Turn 24 found floors of 3,140 units for ML-DSA and 1,331 for Falcon. The ML-DSA fixture retained 2,596 WU across four omitted keys. An adoption decision needs a specified payment mechanism and a comparison with the block meter on identical transactions.",
+    "verdict_summary": "Turn 32 printed UNSAT for normalized work above 1.2 under its ceiling-floor model. The combined verification run failed on the separate Falcon encoding check. Preserve the model-specific result, obtain an independently passing floor receipt, and specify how each reference pays before adoption.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 34
+    "decided_in_turn": 35
   }
 ]
