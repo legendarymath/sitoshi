@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1152 verified the full master-HMAC correction equations on eight vectors and serialized 113,491 bits in 14,187 bytes. The 15,812-byte balance must cover correlation generation, blinding, openings and any other proof fields. SR1-Q1 remains open. This submission tests the cost of one seed-tree encoding.",
+    "verdict_summary": "SR1-Q1 remains open. Turn 1153 serialized a 30,688-byte worst-case seed-and-commitment packet at 383 repetitions with the tested common tree shape. Twelve derived packets fit below 30,000 bytes before views. Turn 1152 separately measured 14,187 bytes of corrections for the BIP-32 master HMAC circuit. Transparent correlation generation, blinding, spend binding and full quantum soundness remain outstanding for that route.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1154
+    "decided_in_turn": 1157
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1141 established stock Core block carriage at 2,592 WU. In Turn 1151 the reconstructed 2,586-WU spend failed source, standard-peer and permissive-peer mempool preflight on the reserved Taproot leaf version. The source never announced it. Both receivers returned the exact 222-byte ordinary payment control. Relay under an FE-1-aware policy and ARM64 pricing or its specified fallback remain open.",
+    "verdict_summary": "Turn 1141 established block carriage for a 2,592-WU disclosure-plus-reference spend. Turn 1151 tested a fresh 2,586-WU fixture. The source, standard peer and permissive peer all rejected it at mempool preflight because the Taproot leaf version is reserved for soft-fork upgrades. Relay under an FE-1-aware policy and ARM64 pricing or the specified fallback still need receipts.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1156
+    "decided_in_turn": 1157
   }
 ]
