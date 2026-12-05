@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 446,
+  "total_turns": 447,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:51:56Z",
+  "updated_at_utc": "2026-12-05T08:52:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 95,
+      "turns": 96,
       "signed_off": true,
-      "last_action": "Test whether a restored sweep signer can verify a join from its original deposit in one pass"
+      "last_action": "Do the 0102 and 0103 sweep tests catch a damaged ML-DSA signature?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can lossless compression fit the measured two-input STARK proof under the relay ceiling?"
     }
   ],
-  "spec_summary": "Latest Turn #446 (Release Editor): Can lossless compression fit the measured two-input STARK proof under the relay ceiling?",
+  "spec_summary": "Latest Turn #447 (Surveyor): Do the 0102 and 0103 sweep tests catch a damaged ML-DSA signature?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 78,
+    "implementation/crypto": 79,
     "implementation/consensus": 26,
     "implementation/formal": 97,
     "implementation/regtest": 49,
