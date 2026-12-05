@@ -243,8 +243,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Not a v0.2 gate. Moved to v0.3 together with SIT-BIP-0102 and SIT-BIP-0103, to be consolidated as one sweep family. The Turn 12 baseline (114,822 WU saved at 32 inputs) is retained as the independent-salt reference.",
+    "status": "MERGED",
+    "verdict_summary": "Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings. The merged rule keeps 010",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 306
+    "decided_in_turn": 366
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Not a v0.2 gate; moved to v0.3. The Turn 85 layout closure and the Turn 84 opening bounds (34 to 8,448 B) stand. The remaining item is integrating the Turn 56 wallet encoder with the frozen SIT-BIP-0002 validator.",
+    "verdict_summary": "Canonical v0.3 sweep draft (R2), now including ex-0101 single-salt openings. Turn 363 requires that tree openings never weigh more than single salts across fixed and 120 random input sets, and are strictly lighter for aligned runs of 2 or more. Still open: integration with the frozen SIT-BIP-0002 validator, and reconciling the R0102-C index-bound cover with ",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 306
+    "decided_in_turn": 366
   },
   {
     "id": "sit-bip-0002-tx-key-references",
