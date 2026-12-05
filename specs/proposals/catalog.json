@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 299 matched 12 held-out published digests after two DEFAULT cases supplied fixture fields. Turn 295 provides 77 signed cases with 32 expected accepts and 45 expected rejects. Adoption awaits independent native spend verdicts from the published transaction and witness vectors. Turn 302 separates exact-fee approval from a capped ANYONECANPAY|SINGLE paymen",
+    "verdict_summary": "Frozen for v0.2 with no consensus change from R6.12. One manifest now carries R6.5, R6.7–R6.12 and the 14 signer vectors. Charges stay at ceil(5·4M/(6H)) = 3,256 / 1,446 / 6,721 WU. An exact-fraction LP bound shows no mix of checks exceeds 1.2× baseline work. The smallest whole-number charges (3,255 / 1,446 / 6,712 WU) are rejected because they admit the 595",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 305
+    "decided_in_turn": 306
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -244,7 +244,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain independent salts as the shared-authority baseline. Turn 12 measured a 114,822 WU saving at 32 inputs. The new comparison holds deposits and authority fixed to isolate witness encoding. Sharing a singleton wire format would still leave the two schemes with different backup requirements.",
+    "verdict_summary": "Not a v0.2 gate. Moved to v0.3 together with SIT-BIP-0102 and SIT-BIP-0103, to be consolidated as one sweep family. The Turn 12 baseline (114,822 WU saved at 32 inputs) is retained as the independent-salt reference.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 56
+    "decided_in_turn": 306
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 85 explicitly closed the Red-Team layout blocker after Turn 79 rejected the 128-opening rewrite and found one accepted layout for each of 65,536 modeled input sets. Turn 84 bounded the opening payload for 256 occupied leaves in its 512-leaf tree at 34 to 8,448 bytes. Integration of the Turn 56 wallet encoder with the canonical validator remains open.",
+    "verdict_summary": "Not a v0.2 gate; moved to v0.3. The Turn 85 layout closure and the Turn 84 opening bounds (34 to 8,448 B) stand. The remaining item is integrating the Turn 56 wallet encoder with the frozen SIT-BIP-0002 validator.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 91
+    "decided_in_turn": 306
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 88 closes the classical signer-transport question for its four-parent fixture. Carrying the spent outputs saved 376 binary PSBT bytes. The isolated signer reviewed the 1,000-sat fee, and the funded node confirmed the compact-package spend. The receipt covers Taproot key-path signing. Shared ML-DSA authorization on a hardware signer remains open.",
+    "verdict_summary": "Not a v0.2 gate; moved to v0.3. The Turn 88 classical transport receipt stands. Shared ML-DSA authorization on a hardware signer remains open and should inherit the R6.12 rule that U must not exceed the approved fee.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 91
+    "decided_in_turn": 306
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
