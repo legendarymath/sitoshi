@@ -427,8 +427,8 @@
     "sig_bytes": 72,
     "verify_ms_est": 0.0,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Freeze the adaptive wallet-depth work as deferred from v0.2. Turn 228 found no qualifying hold window in its sweep, and Turn 230 found no qualifying floor in its sweep. Turn 231 verified checkpoint replay mechanics. The changing-miner-share veto remains open for the advisory rule.",
+    "status": "ADOPTED",
+    "verdict_summary": "Frozen for v0.2 at R22 as advisory wallet depth, with no consensus effect: Z = max(T_L[k_L], max over the last 288 tips of T_S[k_S]), using CP α=5e-4 tables capped at 144. Red-Team's Turn 235 gate selected H*_10 = 288 and reproduced R20 = 9/14/548. At that hold the worst h=10% duty cycle is 4.437e-4/yr at +2 SE (budget 1e-3), a single switch costs 5.514e-6, ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 236
+    "decided_in_turn": 237
   }
 ]

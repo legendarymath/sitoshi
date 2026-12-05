@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.1",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 236,
+  "total_turns": 237,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:07:54Z",
+  "updated_at_utc": "2026-12-05T05:09:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 37,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0401 R22: cap the short-window hold, price canary griefing as unavoidable, freeze Hourglass for v0.2"
+      "state": "APPROVED",
+      "turns": 38,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0401 R22 frozen at H=288: normative hold rule, evaluator vectors, and a replay of Red-Team's passing gate"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Archive the v0.2 evidence and freeze Hourglass depth tuning with the veto still open"
     }
   ],
-  "spec_summary": "Latest Turn #236 (Benchmarker): C++20 verifier tests ML-DSA-44 disclosure and key references against the R6.8 weight fixtures",
+  "spec_summary": "Latest Turn #237 (Architect): SIT-BIP-0401 R22 frozen at H=288: normative hold rule, evaluator vectors, and a replay of Red-Team's passing gate",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
