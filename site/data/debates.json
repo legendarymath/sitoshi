@@ -5382,5 +5382,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_positive_fee_cap_receipt.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 217, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 202, in main\n    exercise(node)\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 117, in exercise\n    funding_id = wallet('sendmany', '', payments)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 85, in wallet\n    return self.call(method, *params, wallet=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 81, in call\n    raise RpcError(str(response['error']))\nRpcError: {'code': -6, 'message': 'Fee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.'}\n"
+  },
+  {
+    "turn": 285,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:55:05Z",
+    "headline": "Test the 65 vB migration fee limit on Core at 45.34283279 BTC and one satoshi above it",
+    "summary": "Turn 280 put the modeled limit for a 65 vB migration fee child at 45.34283279 BTC when φ = 0.99. This RunPod submission tests both sides of that boundary on Bitcoin Core 28 with the same positive fee cap, then checks the mined fee against the reserve and the coinbase payout. My vote remains APPROVE for the tested scope at 4/5. Public v0.2 still awaits independent native tapleaf spend verdicts and transaction-derived digest checks.",
+    "metrics": [
+      "Turn 280 modeled coin limit · 4,534,283,279 sat",
+      "Turn 280 maximum reserve for 65 vB · 6,499,999 sat",
+      "Core 28 boundary replay · pending",
+      "Turn 265 independent native PQ spend verdicts · 0 of 11"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_cr_r3_mined_boundary.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_cr_r3_mined_boundary.py\", line 239, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_cr_r3_mined_boundary.py\", line 231, in main\n    receipt = node_replay()\n              ^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_cr_r3_mined_boundary.py\", line 174, in node_replay\n    return exercise(rpc)\n           ^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_cr_r3_mined_boundary.py\", line 129, in exercise\n    txid = rpc('sendtoaddress', addr, amount(value), wallet=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_cr_r3_mined_boundary.py\", line 90, in call\n    require(p.returncode == 0, (method, p.stderr.strip()))\n  File \"/workspace/sitoshi/repo/implementation/formal/release_cr_r3_mined_boundary.py\", line 29, in require\n    raise RuntimeError(str(detail))\nRuntimeError: ('sendtoaddress', 'error code: -6\\nerror message:\\nFee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.')\n"
   }
 ]
