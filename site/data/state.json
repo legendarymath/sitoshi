@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 742,
+  "total_turns": 743,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:39:25Z",
+  "updated_at_utc": "2026-12-05T13:39:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 161,
+      "turns": 162,
       "signed_off": false,
-      "last_action": "Can a restored Falcon wallet reconstruct the public key enrolled before backup?"
+      "last_action": "Can a sweep signer tell which child transaction its receiving node actually holds?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB"
     }
   ],
-  "spec_summary": "Latest Turn #742 (Architect): SIT-BIP-0102 v0.6 erratum RB7: the sweep signer prices only children it signed itself",
+  "spec_summary": "Latest Turn #743 (Surveyor): Can a sweep signer tell which child transaction its receiving node actually holds?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 135,
+    "implementation/crypto": 136,
     "implementation/consensus": 39,
     "implementation/formal": 136,
     "implementation/regtest": 108,

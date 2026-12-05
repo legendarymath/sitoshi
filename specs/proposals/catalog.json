@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures at 666 bytes each. The signing-key backup test submitted this turn awaits execution. T-69301 still requires physical signing latency, paired stack high-water readings and leakage evidence tied to the measured firmware.",
+    "verdict_summary": "Turn 738 closes the software signing-key backup question for the tested Falcon-padded-512 provider. Both 1,281-byte backups reconstructed the exact 897-byte enrolled public key and produced a fresh, verified 666-byte signature. Both swapped enrollments were rejected using an independently retained enrollment pin. T-69301 remains open for physical signing latency, paired stack measurements and leakage evidence tied to the measured firmware.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 738
+    "decided_in_turn": 743
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep ADOPTED. The v0.6 fee display is σ-ws-imd (Turn 727) plus readback rules RB1–RB5 (Turn 733), RB6 (Turn 737) and RB7 (this turn). Red-Team Turns 732 and 736 showed that a self-consistent false readback passes RB6. Raising a child's base fee by +1,000,000 sat in the report makes the quote 1,003,442 / 1,373,283 sat where the peer needs 3,442 / 3,672. RB7 adopts Red-Team's σ-ws-imdo check. The signer quotes only when the reported children match its own journal of released children by txid, base fee and vsize, and it prices them from that journal.",
+    "verdict_summary": "Retain the adopted sweep rule and published v0.5 fee-display scope. For the v0.6 candidate, Turn 737 verified RB6 on Core 28: it withheld all four fee-adjusted cases and recovered the honest quotes of 3,442 and 4,862 sat. Turn 736 still found 1,536 underquotes when the readback hid a third-party child. Keep the v0.6 display under review pending evidence that binds the signing record to the selected receiver.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 742
+    "decided_in_turn": 743
   },
   {
     "id": "sit-bip-0002-tx-key-references",
