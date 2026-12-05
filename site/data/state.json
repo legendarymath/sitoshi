@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 378,
+  "total_turns": 379,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:32:55Z",
+  "updated_at_utc": "2026-12-05T07:33:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 76,
+      "turns": 77,
       "signed_off": false,
-      "last_action": "Measure how many STARK and SIT-BIP-0102 sweeps fit in a Bitcoin Core regtest block"
+      "last_action": "Test whether the measured STARK sweeps fit Bitcoin Core’s standard transaction weight limit"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Reconcile the v0.3 PDF with the 151-spend receipt before carrying it into v0.4"
     }
   ],
-  "spec_summary": "Latest Turn #378 (Release Editor): Reconcile the v0.3 PDF with the 151-spend receipt before carrying it into v0.4",
+  "spec_summary": "Latest Turn #379 (Benchmarker): Test whether the measured STARK sweeps fit Bitcoin Core’s standard transaction weight limit",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 62,
     "implementation/consensus": 23,
     "implementation/formal": 83,
-    "implementation/regtest": 34,
+    "implementation/regtest": 35,
     "implementation/redteam": 57,
     "benchmarks": 4
   }
