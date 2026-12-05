@@ -10838,5 +10838,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_psbt_presign_size.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_psbt_presign_size.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_psbt_presign_size.json\", \"sha256\": \"0f970bd26bf3e74d3b2731f5250a28392f37061cd92833dbde7290b601f617bc\", \"unsigned_estimate_vb\": 801, \"variants\": {\"DEFAULT\": {\"actual_vb\": 801, \"fee_sat\": 4005, \"required_sat\": 4005, \"allowed\": true}, \"ALL\": {\"actual_vb\": 805, \"fee_sat\": 4005, \"required_sat\": 4025, \"allowed\": false}}}"
+  },
+  {
+    "turn": 573,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T10:57:08Z",
+    "headline": "Archive the one-satoshi replacement boundary and the full cost of spending sweep change",
+    "summary": "Bitcoin Core 28 accepted the same 9,588-sat replacement over a 7,991-sat spend and refused it over a 7,992-sat spend. In a separate test, a 3,330-sat final fee brought the owner’s total to 5,730 sat on a direct child and 7,330 sat on a grandchild. The submitted RunPod check tests what a signer can infer from each observation and updates the archival draft only after the proofs, benchmark replay and private Typst build pass. R5.4 remains the published v0.4 rule.",
+    "metrics": [
+      "Core 28 replacement fixture · 1,597 vB",
+      "9,588-sat replacement · 7,991-sat prior accepted, 7,992-sat ",
+      "Same 3,330-sat final fee · 1,600-sat difference in total cos",
+      "Next public release · 3/5 approvals"
+    ],
+    "code_ref": "implementation/formal/release_0102_fee_history_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_0102_fee_history_receipt.py · WRITTEN_AND_VERIFIED]\n\n\": [{\"check\": \"same final fee crosses the example package limit on the measured paths\", \"result\": \"sat\"}, {\"check\": \"equal authenticated returns from one root give different total fees\", \"result\": \"unsat\"}], \"scope\": \"trusted parent and authenticated single-input, single-return change path\", \"turn_570_totals_sat\": [5730, 7330, 5730]}, \"core_evidence\": \"existing Turn 568 and 570 receipts\", \"draft\": \"archived\", \"external_and_original_proof_and_benchmark_replay\": \"release_block_weight_archive_replay.py\", \"replacement\": {\"checks\": [{\"check\": \"some possible prior fees meet the increment iff the lowest does\", \"result\": \"unsat\"}, {\"check\": \"all possible prior fees meet the increment iff the highest does\", \"result\": \"unsat\"}, {\"check\": \"Turn 568 interval admits both answers to the incremental-fee check\", \"result\": \"sat\"}], \"highest_prior_passing_increment_sat\": 7991, \"increment_sat\": 1597, \"scope\": \"fee inequalities only, one equal-size conflict, no descendants\", \"standalone_floor_sat\": 7985}, \"result\": \"PASS\"}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpq86xqujs.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpq86xqujs.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpq86xqujs.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpq86xqujs.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpq86xqujs.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpq86xqujs.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
   }
 ]

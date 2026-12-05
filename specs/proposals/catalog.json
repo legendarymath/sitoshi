@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 is adopted for v0.4. For the R5.5 candidate, Turn 567’s floor-aware count matched all eight Core 28 trials on the tested fee schedules. Turn 568 held the signed 9,588-sat replacement and relay policy fixed. Core admitted it to an empty mempool and over a 7,991-sat prior spend, then refused it over a 7,992-sat prior spend. The signer should identify the assumed floor and distinguish fees that meet it from replacements a particular peer will accept. R5.5 awaits the revised display and independent replay.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 570 verified cumulative fees on one-output wallet change paths and refused six invalid path cases. A direct child and a grandchild each paid 3,330 sat on the final hop, while total fees were 5,730 and 7,330 sat respectively. For the R5.5 display, Turn 567 verified the count meeting a quoted relay floor in eight sessions. Turn 568 showed that a one-satoshi difference in the peer’s prior fee changed its replacement decision. R5.5 awaits the corrected display and independent replay.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 572
+    "decided_in_turn": 573
   },
   {
     "id": "sit-bip-0002-tx-key-references",
