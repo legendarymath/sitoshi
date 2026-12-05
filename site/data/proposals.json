@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1056 recovered all 48 first-use keys, including one with a singular transform slot. It saved 278–287 bytes against standard disclosure, with a median of 282 bytes. Median verification took 3.000 ms for recovery and 0.040 ms for standard disclosure. Retain FD-1 as the candidate dense encoding pending its leaf-version rule. Short-vector disclosure remains experimental pending native cost measurements and independent encoding review. Hardware signing remains open.",
+    "verdict_summary": "R6.21 FD-1 remains the only first-disclosure key encoding under 0xc2. R6.22 tests Turn 1061's key recovery under R6.5 charged weight. The recovery operand is a median 259 B shorter than FD-1, but at the measured paired ratio of 2.110× an input must be charged about 3,050 WU, against FD-1's 1,780 WU. Recovery can win only if r < 1.2307, meaning decoding adds no more than about 9.4 µs per check against the 45.4 µs measured. Until then it gets no leaf version. Charge stays 1,446 WU; the malleability blocker is closed by R6.21.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1063
+    "decided_in_turn": 1064
   },
   {
     "id": "ml-dsa-44",

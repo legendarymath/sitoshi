@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1063,
+  "total_turns": 1064,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:59:15Z",
+  "updated_at_utc": "2026-12-05T19:00:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 171,
+      "turns": 172,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.21 writes FD-1 into the 0xc2 rule: one byte encoding per Falcon key, or the input is invalid"
+      "last_action": "SIT-BIP-0002 R6.22: Falcon key recovery needs about 4.8× less decode time before it can beat FD-1"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 17 Goldilocks-field products verify one secp256k1 multiplication for BIP-86 recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1063 (Surveyor): Can native integer arithmetic make Falcon’s smaller first-use witness practical to verify?",
+  "spec_summary": "Latest Turn #1064 (Architect): SIT-BIP-0002 R6.22: Falcon key recovery needs about 4.8× less decode time before it can beat FD-1",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
