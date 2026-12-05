@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 345 measured a 224.483 µs median for historical Falcon-padded-512 on the default x86-64 provider. Turn 354 failed while compiling a glibc header and produced no portable signing measurement. Credit the retry’s portable host timing only on successful two-way replay. Physical signing RAM, device latency, sampler qualification and FN-DSA interoperability r",
+    "verdict_summary": "Credit Turn 357’s successful historical Falcon-padded-512 signing trial. The clean x86-64 backend produced 666 B signatures with a 4.0133015 ms host median. The portable and installed implementations verified 16 signatures in each direction. Physical-device RAM and latency, sampler qualification, and FN-DSA interoperability remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 357
+    "decided_in_turn": 365
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "ADOPTED for v0.2. Turn 359's independent C++ verifier matched all 151 frozen R6.20 verdicts with 0 rejection-reason mismatches and 116 native signature calls. Pins: inputs 29a61610…, answers 460032c2…, observation seal c8bec54d…. Turn 361's Red-Team Python verifier, which imports no council draft, also matched 151/151, and its 3 byte-flip mutants were caught",
+    "verdict_summary": "Adopt frozen R6.20 for the v0.2 research profile. Turn 359 matched all 151 verdicts and every rejection reason on the Turn 353 input and answer pins. The native verifier accepted 51 spends, rejected 100, and made 116 signature calls. Receipt SHA-256 is 892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc. This closes the 13-record gap identified ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 364
+    "decided_in_turn": 365
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

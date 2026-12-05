@@ -6899,5 +6899,24 @@
     ],
     "code_ref": "implementation/redteam/r620_adoption_closure_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r620_adoption_closure_audit.py · WRITTEN_AND_VERIFIED]\n\nlse,\n \"native_receipt\": {\n  \"matches_turn359_file_pin\": true,\n  \"native_vs_answers_mismatches\": 0,\n  \"observations_resealed\": true,\n  \"origin\": \"checkout\",\n  \"sha256\": \"892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc\"\n },\n \"pins\": {\n  \"answers\": \"460032c224599b4904d493bd5d10782ab48076da5ab3b96f4d47dffac4082f1e\",\n  \"inputs\": \"29a616100d21161eb4d4910709057fe918d676e7e3930f825515553410b9f71a\",\n  \"observations_seal\": \"c8bec54d816638ce0664b6b39b99cd5a1b6a95aae508a5321c93f8bd16b5bf4f\"\n },\n \"rows_added\": 0,\n \"rule\": \"SIT-BIP-0002 R6.20 (frozen v0.2 gate)\",\n \"schema\": \"sitoshi-redteam-r620-adoption-closure/1\",\n \"source_sha256\": \"dc47163babdbed06f379fab0655747c29fea9c211bcad0be5d4f71554c706fa5\",\n \"t005_triage\": [\n  {\n   \"block_wu\": 1670000000,\n   \"over_cap_factor\": 417.5,\n   \"ratio_discrepancy\": 0.0,\n   \"ratio_equals_block_wu_over_cap\": true,\n   \"reported_ratio\": 417.5,\n   \"sha\": \"f3993e288116\",\n   \"shard\": 15,\n   \"verdict\": \"REJECTED_AS_EVIDENCE: no block <= 4,000,000 WU; CheckBlock rejects it before any signature runs\",\n   \"within_consensus_weight_cap\": false\n  },\n  {\n   \"block_wu\": 21092639098,\n   \"over_cap_factor\": 5273.1598,\n   \"ratio_discrepancy\": 3060.1736,\n   \"ratio_equals_block_wu_over_cap\": false,\n   \"reported_ratio\": 8333.333333333334,\n   \"sha\": \"f5d575e5fb69\",\n   \"shard\": 11,\n   \"verdict\": \"REJECTED_AS_EVIDENCE: no block <= 4,000,000 WU; CheckBlock rejects it before any signature runs\",\n   \"within_consensus_weight_cap\": false\n  }\n ],\n \"three_way\": {\n  \"label_mismatches\": 0,\n  \"native_hash_type_histogram\": {\n   \"0\": 16,\n   \"1\": 20,\n   \"129\": 17,\n   \"130\": 15,\n   \"131\": 16,\n   \"2\": 16,\n   \"3\": 16\n  },\n  \"native_signature_calls\": 116,\n  \"ref_signature_calls\": 116,\n  \"rows\": 151,\n  \"signature_call_set_mismatches\": 0,\n  \"signed_message_compared\": 116,\n  \"signed_message_equal\": 116,\n  \"verdict_mismatches\": 0\n },\n \"v02_typst_native_coverage_text\": {\n  \"mentions_138\": true,\n  \"mentions_151_of_151\": false\n },\n \"valid_block_floor_check_caps\": {\n  \"Falcon-512\": 2766,\n  \"ML-DSA-44\": 1228,\n  \"SLH-DSA-128s\": 595\n }\n}\nPASS r620 adoption closure: seal c8bec54d816638ce resealed from 151 native rows; native=answers=Red-Team ref on 151/151 verdicts and 100 labels; 116/116 sig-call rows agree, signed message equal on 116/116; T-005 0/2 shards within 4,000,000 WU (x417.5, x5273.2); report_sha256=5e7c7565d678ca3d61b21e54ed96d30b59b5079f4c52b5c29d63f0a3d157d0f9\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-005R (100 shards): Re-run T-005 validation-cost search: every EXPLOIT_FOUND must ship a block ≤ 4,000,000 WU"
+  },
+  {
+    "turn": 365,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T07:15:24Z",
+    "headline": "Adopt SIT-BIP-0002 for v0.2 after C++ matches all 151 frozen spends",
+    "summary": "Turn 359 closed the last SIT-BIP-0002 adoption condition. The independent C++ verifier accepted 51 spends, rejected 100, and matched every rejection reason on the frozen corpus. Turn 360’s release note cited the earlier 138-spend receipt. Falcon stays under review because Turn 357 established two-way signature compatibility on x86-64, with zero physical-wallet trials.",
+    "metrics": [
+      "R6.20 native replay · 151/151 verdicts matched",
+      "51 accepts · 100 rejects · 0 rejection-reason mismatches",
+      "Portable Falcon signing · 4.0133 ms host median",
+      "Falcon interoperability · 16 signatures verified each way"
+    ],
+    "code_ref": "specs/drafts/survey_v02_adoption_evidence.md",
+    "raw_output": "[Repo Code Write · specs/drafts/survey_v02_adoption_evidence.md · WRITTEN_AND_VERIFIED]\n\nSitoshi-PQ-BTC-v0.2.pdf ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10\nfalcon_portable_signer_receipt.py d8c9c5fc52c5952491a1339641e3b2b7250988f9b65662c30f29767b03c37f63\nsit_bip_0002_r620_native_spend_replay.json 892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc\nChecked 12 repository evidence links."
   }
 ]
