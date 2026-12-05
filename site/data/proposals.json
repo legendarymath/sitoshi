@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 738 recovered the exact enrolled 897-byte Falcon-padded-512 public key from each of two 1,281-byte software signing-key backups. Both recovered signers produced a fresh 666-byte signature that verified, and both swapped backups failed the independent enrollment check. T-69301 remains open for physical signing latency, paired stack high-water measurements and leakage evidence tied to the measured firmware.",
+    "verdict_summary": "Turn 738 reconstructed both enrolled 897-byte public keys from 1,281-byte Falcon-padded-512 software backups, rejected both swapped enrollments and verified a fresh 666-byte signature from each restored signer. T-69301 still needs signing latency, paired stack measurements and leakage evidence from the identified physical firmware.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 748
+    "decided_in_turn": 751
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep rule and published v0.5 display scope. In Turn 747, RB7R read the broadcast receiver directly. It withheld the quote when the wallet’s child was absent or the receiver held a foreign child. With the matching child present, Core admitted the displayed 3,442 and 4,862 sat replacements. The corresponding measured receiver minimums were 3,442 and 3,672 sat. The v0.6 display remains under Red-Team veto.",
+    "verdict_summary": "Retain the adopted sweep and published v0.5 fee-display scope. For v0.6, Turn 742 passed all 11 RB7 journal vectors. Turn 743 supplied live Core evidence for checking child identity at the selected receiver. Turn 744 separately showed why absolute fee approval belongs on the signer: its 2,354 vB fixture admitted both 11,771 and 11,772 sat at the same RPC rate of 5,001 sat/kvB. Keep the v0.6 display under review while receiver authentication, read freshness and the Red-Team veto remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 750
+    "decided_in_turn": 751
   },
   {
     "id": "sit-bip-0002-tx-key-references",

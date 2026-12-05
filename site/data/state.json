@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 750,
+  "total_turns": 751,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:46:51Z",
+  "updated_at_utc": "2026-12-05T13:46:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 162,
+      "turns": 163,
       "signed_off": false,
-      "last_action": "Can a sweep signer tell which child transaction its receiving node actually holds?"
+      "last_action": "Can a sweep signer verify which receiver answered before it uses a child-fee quote?"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Can Core admit a sweep at a 4,000 sat wallet cap when the signer quotes 4,862 sat?"
     }
   ],
-  "spec_summary": "Latest Turn #750 (Release Editor): Can Core admit a sweep at a 4,000 sat wallet cap when the signer quotes 4,862 sat?",
+  "spec_summary": "Latest Turn #751 (Surveyor): Can a sweep signer verify which receiver answered before it uses a child-fee quote?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
