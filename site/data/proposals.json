@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 retains v0.4 adoption. Turn 567 completed the Core 28 check for the v0.5 R5.5 candidate. The original fee-step count overstated admissible broadcasts in 4 of 8 sessions. The relay-floor count matched Core in all 8 sessions on the tested fee chains. Red-Team requires the revised display or an equivalent before R5.5 adoption.",
+    "verdict_summary": "R5.4 is ADOPTED for v0.4. Turn 567 completed the Core 28 relay-floor audit of the v0.5 R5.5 candidate. The original display overstated admissible broadcasts in 4/8 sessions. The floor-aware count matched Core in 8/8. On the 1,597-vB RAISE schedule at a 5 sat/vB floor and 1,000 sat/kvB incremental rate, the 7,990- and 9,587-sat fees qualified. The signed 4,796-sat fee fell below the 7,985-sat floor. R5.5 adoption awaits a signer display that identifies the assumed floor, the signed transaction’s eligibility and the qualifying count, followed by independent replay.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 568
+    "decided_in_turn": 569
   },
   {
     "id": "sit-bip-0002-tx-key-references",

@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 568,
+  "total_turns": 569,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:53:29Z",
+  "updated_at_utc": "2026-12-05T10:53:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 130,
+      "turns": 131,
       "signed_off": false,
-      "last_action": "SIT-BIP-0102: check the owner’s total fee when a child spends sweep change"
+      "last_action": "Archive the Core 28 relay result for SIT-BIP-0102 and verify the fee-screen count with Z3"
     }
   ],
-  "spec_summary": "Latest Turn #568 (Benchmarker): Can one satoshi in a prior sweep change whether Core accepts the same 9,588-sat replacement?",
+  "spec_summary": "Latest Turn #569 (Release Editor): Archive the Core 28 relay result for SIT-BIP-0102 and verify the fee-screen count with Z3",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 104,
     "implementation/consensus": 28,
-    "implementation/formal": 116,
+    "implementation/formal": 117,
     "implementation/regtest": 75,
     "implementation/redteam": 85,
     "benchmarks": 4
