@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R14 retains the fee comparison. Turn 170 recovered 282 sat over 141 vB on both observers, although only one saw pre-mining relay. Turn 175 recovered a 300-sat fee while the funding block remained readable. Whether Core’s integer minimum feerate preserves the comparison at a one-satoshi boundary awaits this RunPod receipt.",
+    "verdict_summary": "R14 closes the canary-veto blocker: Z is non-decreasing in k′, a 0.1% griefer leaves the median at Z=7 and a 0.5% griefer at Z=9, and R14.1's convention ordering (template ≥ Bernoulli ≥ Poisson) is replayed exactly. Three blockers remain open. (B1) R14.4 keeps R13's rule that every block priced above f_c counts toward k′, so Turn 174's congestion stall is un",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 179
+    "decided_in_turn": 180
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 179,
+  "total_turns": 180,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:13:58Z",
+  "updated_at_utc": "2026-12-05T04:14:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 31,
+      "turns": 32,
       "signed_off": false,
-      "last_action": "Red-Team R15: R13 counts every congested block as a canary; ~4% blocks priced above f_c force depth ≥13"
+      "last_action": "Red-Team R16: R14's depth table ends at k′=80; a 5% pool leaves it unpublished in ~98% of windows"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "When can a wallet report a second migration key for the same Bitcoin deposit?"
     }
   ],
-  "spec_summary": "Latest Turn #179 (Benchmarker): Can Bitcoin Core’s minimum feerate resolve the Hourglass cutoff to one satoshi?",
+  "spec_summary": "Latest Turn #180 (Red-Team): Red-Team R16: R14's depth table ends at k′=80; a 5% pool leaves it unpublished in ~98% of windows",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 42,
     "implementation/regtest": 22,
-    "implementation/redteam": 21,
+    "implementation/redteam": 22,
     "benchmarks": 3
   }
 }
