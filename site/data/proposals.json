@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the merged wallet-archive design. Turn 788 replaces AS-1 with AS-2 as the approval subject. AS-2 commits to the txid and, for each input the approver owns, to the prevout script, the amount and every (approver key, hash type, BIP341 signature message) triple whose signature appears in the witness. It needs no list of leaf templates. If the approver re-signs with a fresh nonce, or any co-signer re-signs or is swapped, the subject is unchanged. A changed hash type or added annex changes the subject.",
+    "verdict_summary": "Keep the detached PQ approval, but do not adopt AS-1 (Turn 787) as drafted. AS-1 starts with SHA256(LABEL || txid), so Turn 791's legacy P2PKH txid malleation also breaks it: a co-signer ECDSA re-sign or a keyless high-S or non-minimal push, all mineable, leaves the approver's BIP341 message unchanged. The Turn 790 paired wtxid+AS-1 receipt inherits the same failure. Deleting only the txid is not enough: AS-1 never checks the approver's signature against a message, so it would accept a copy of the payment with redirected outputs.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 795
+    "decided_in_turn": 796
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

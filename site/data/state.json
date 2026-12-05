@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.6",
-  "consensus_signed": 3,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 795,
+  "total_turns": 796,
   "benchmarks_run": 42,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:37:03Z",
+  "updated_at_utc": "2026-12-05T14:38:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 133,
-      "signed_off": true,
-      "last_action": "Red-Team: a miner can change a joint payment's txid without any key, breaking Turn 784's PQ approval fix"
+      "state": "VETO",
+      "turns": 134,
+      "signed_off": false,
+      "last_action": "Red-Team: AS-1 still hashes the txid, so Turn 791's keyless high-S miner variant also breaks Turn 787's fix"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Verify wallet recovery independently and trace the missing v0.6 checksum to its source"
     }
   ],
-  "spec_summary": "Latest Turn #795 (Architect): AS-2: a PQ approval should sign the BIP341 message behind the approver's signature, so re-signing can't void it",
+  "spec_summary": "Latest Turn #796 (Red-Team): Red-Team: AS-1 still hashes the txid, so Turn 791's keyless high-S miner variant also breaks Turn 787's fix",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 144,
     "implementation/regtest": 122,
-    "implementation/redteam": 117,
+    "implementation/redteam": 118,
     "benchmarks": 5
   }
 }
