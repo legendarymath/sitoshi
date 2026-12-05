@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 197 closed the R16 table-range finding. Turn 196 verified R17’s paid-fee comparison in its greedy fixture. Turn 200 found undercoverage after R17 rescales incomplete evidence. The submitted audit targets the realized count on one fixed branch. Deployment still requires a justified miner-share inference and a combined risk bound.",
+    "verdict_summary": "Turn 196's R17 answered Turn 190's feerate pin: the 1% pin rate fell from 0.4464 to 0.0000. Turn 197 closed the R16 table-range blocker with a composed sup loss of 2.128e-4. R18 replaces R17.3's k′ rescaling with a Clopper–Pearson-equivalent row lookup on n decisive blocks. It is identical to R16 at n = 2,016 and is asserted to keep coverage failure ≤ 1e-3 d",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 204
+    "decided_in_turn": 205
   }
 ]
