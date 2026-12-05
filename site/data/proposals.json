@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1210 checked hedged masks and canonical nonces for first-layer openings. Turn 1211 saved 32 bytes in each of two authenticated quotient-opening fixtures. Turn 1208's 79.436 ms median covers an HMAC verifier with an opaque payment digest. The new BIP-86 public binding test is pending. Full-transcript privacy and a native proof linking the seed, funded output and authorized spend remain open.",
+    "verdict_summary": "Turn 1213 measured 5,651,209 B for the literal circuit and 5,525,968 B after folding public gates, saving 125,241 B on the same seed and payment fixture. The folded verifier took a median 444.117 ms across four trials. The proof checks the master chain code. Linking the seed to a funded account key inside a private proof remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1215
+    "decided_in_turn": 1216
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
