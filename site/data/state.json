@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.5",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 717,
+  "total_turns": 718,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:16:07Z",
+  "updated_at_utc": "2026-12-05T13:17:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 116,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0102 v0.6: the sweep signer shows no fee if either transaction has an input it cannot check"
+      "state": "APPROVED",
+      "turns": 117,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0102 v0.6: sweep fee label must state the replacement step; v0.5 σ unchanged at Core 28's 1 sat/vB"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests"
     }
   ],
-  "spec_summary": "Latest Turn #717 (Surveyor): Can a restored SLH wallet use the right key and still sign in the wrong mode?",
+  "spec_summary": "Latest Turn #718 (Architect): SIT-BIP-0102 v0.6: sweep fee label must state the replacement step; v0.5 σ unchanged at Core 28's 1 sat/vB",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,

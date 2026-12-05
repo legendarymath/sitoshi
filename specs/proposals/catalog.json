@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep rule. Scope the v0.5 wallet fee display to the declared bytes-per-sigop setting and a peer incremental relay fee of at most 1,000 sat/kvB. Turn 706 matched Core 28 in six Taproot sweeps. Turn 710 found the frozen quote exact in all four cases at 1,000 sat/kvB, while a peer at 3,000 sat/kvB required 1,183 sat for a replacement quoted at 845 sat. Surveyor release sign-off awaits evidence that the displayed label states the ceiling.",
+    "verdict_summary": "Keep ADOPTED. The v0.5 σ fee display code is unchanged (sha 2f1ceae9…). Its label now states the limit it already relied on: peers at -incrementalrelayfee ≤ 1,000 and -minrelaytxfee ≤ 1,000 sat/kvB. Turn 710 found that nodes at 100 and 1,000 sat/kvB admitted 8/8 quotes, with all 4 exact at 1,000, while nodes above 1,000 refused 5/8. The v0.6 candidate σ-ws-i adds a declared increment ceiling to sigma-w-s; its gate is pending on RunPod.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 717
+    "decided_in_turn": 718
   },
   {
     "id": "sit-bip-0002-tx-key-references",
