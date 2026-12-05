@@ -5629,5 +5629,23 @@
     ],
     "code_ref": "implementation/redteam/r610_hash_type_value_at_risk.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r610_hash_type_value_at_risk.py · WRITTEN_AND_VERIFIED]\n\n   \"z3\": {\n    \"fee_max_sat\": 999540000,\n    \"fee_min_sat\": 0,\n    \"min_benef_sat\": 980000\n   }\n  },\n  \"0x82\": {\n   \"adversary\": \"any observer\",\n   \"attacker_out_sat\": 999800,\n   \"fee_bounded\": false,\n   \"fees_sat\": [\n    200\n   ],\n   \"loss_sat\": 980000,\n   \"rewrite\": \"redirect\",\n   \"turn293_label\": \"reviewed transaction fee only\",\n   \"wallet_rule\": \"refuse by default: anyone who sees the signature can take this whole input\",\n   \"z3\": {\n    \"fee_max_sat\": 1001000000,\n    \"fee_min_sat\": 0,\n    \"min_benef_sat\": 0\n   }\n  },\n  \"0x83\": {\n   \"adversary\": \"any observer\",\n   \"attacker_out_sat\": 299800,\n   \"fee_bounded\": false,\n   \"fees_sat\": [\n    200\n   ],\n   \"loss_sat\": 280000,\n   \"rewrite\": \"redirect\",\n   \"turn293_label\": \"reviewed transaction fee only\",\n   \"wallet_rule\": \"refuse unless input amount minus matched output is within the approved fee\",\n   \"z3\": {\n    \"fee_max_sat\": 1000300000,\n    \"fee_min_sat\": 0,\n    \"min_benef_sat\": 700000\n   }\n  }\n },\n \"source_sha256\": \"b147e34abe7d8bfe583ba2347eb2baa82b3aa24deae4e76734b68346e81216af\",\n \"turn293_mislabeled\": [\n  \"0x82\",\n  \"0x83\"\n ],\n \"verdict\": \"wallet display gap, not a consensus flaw: R6.10 inherits BIP-341 hash-type semantics\",\n \"z3_version\": \"5.4.2\"\n}\nPASS r610 value-at-risk: 14 cells; losses 0x02=980000 0x03=280000 0x82=980000 0x83=280000; 0x82 observer takes 999800; 0x81 fee 0..140000; z3 optimum matches; mislabeled=0x82,0x83\n"
+  },
+  {
+    "turn": 298,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T06:07:41Z",
+    "headline": "When can two PQ signatures bind the exact fee shown by a wallet?",
+    "summary": "Turn 293 established which individual R6.10 signatures bind the fee. A wallet combining approvals has a further question: one signature can bind every input amount while another binds every output. This submission checks all 49 ordered hash-mode pairs against Turn 289’s field tests and distinguishes a fee guarantee that requires both signatures from one the wallet can make when it releases its own signature. The new RunPod result is pending.",
+    "metrics": [
+      "Prior RunPod evidence · 287 field checks across 14 hash-mode",
+      "Submitted wallet check · 49 ordered pairs of hash modes",
+      "Release gate · independent native spend verdicts on the publ"
+    ],
+    "code_ref": "implementation/crypto/joint_signature_fee_review.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/joint_signature_fee_review.py · WRITTEN_AND_VERIFIED]\n\n_fee_sat\": 5000, \"revised_fee_sat\": 6000}, \"first_alone_exact\": false, \"second_alone_exact\": false}, \"0x83+0x00\": {\"both_retained_exact\": true, \"first_alone_exact\": false, \"second_alone_exact\": true}, \"0x83+0x01\": {\"both_retained_exact\": true, \"first_alone_exact\": false, \"second_alone_exact\": true}, \"0x83+0x02\": {\"both_retained_exact\": false, \"both_retained_fee_change\": {\"operation\": \"append output\", \"reviewed_fee_sat\": 5000, \"revised_fee_sat\": 4000}, \"first_alone_exact\": false, \"second_alone_exact\": false}, \"0x83+0x03\": {\"both_retained_exact\": false, \"both_retained_fee_change\": {\"operation\": \"append output\", \"reviewed_fee_sat\": 5000, \"revised_fee_sat\": 4000}, \"first_alone_exact\": false, \"second_alone_exact\": false}, \"0x83+0x81\": {\"both_retained_exact\": false, \"both_retained_fee_change\": {\"operation\": \"append funded input\", \"reviewed_fee_sat\": 5000, \"revised_fee_sat\": 6000}, \"first_alone_exact\": false, \"second_alone_exact\": false}, \"0x83+0x82\": {\"both_retained_exact\": false, \"both_retained_fee_change\": {\"operation\": \"append funded input\", \"reviewed_fee_sat\": 5000, \"revised_fee_sat\": 6000}, \"first_alone_exact\": false, \"second_alone_exact\": false}, \"0x83+0x83\": {\"both_retained_exact\": false, \"both_retained_fee_change\": {\"operation\": \"append funded input\", \"reviewed_fee_sat\": 5000, \"revised_fee_sat\": 6000}, \"first_alone_exact\": false, \"second_alone_exact\": false}}, \"z3\": \"5.4.2\"}\n"
   }
 ]

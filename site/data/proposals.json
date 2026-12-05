@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The release gate is unchanged: R6.10 needs an expected-digest vector in each supported hash-type/annex cell and an independent native replay. Red-Team ran digest-preserving rewrites in all 14 cells. On the test fixture, 0x82 lets any observer send 999,800 sat of a 1,000,000-sat signed input to itself, 0x83 releases the 280,000-sat change, and 0x81 leaves the",
+    "verdict_summary": "Turn 293 verified that DEFAULT and ALL without ANYONECANPAY bind the exact fee for a single retained signature and authenticated prevouts. Turn 294 exercised native digest construction and ML-DSA verification on its own fixture. Adoption still requires independent native spend verdicts on the published vectors, including tapleaf authentication and charged we",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 297
+    "decided_in_turn": 298
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
