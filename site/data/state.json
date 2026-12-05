@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 491,
+  "total_turns": 492,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:37:23Z",
+  "updated_at_utc": "2026-12-05T09:38:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 106,
+      "turns": 107,
       "signed_off": true,
-      "last_action": "Can an offline signer check S22 funding parents without loading each transaction into RAM?"
+      "last_action": "Does Bitcoin Core issue addresses beyond the S22 signer’s recovery window?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0103 signing order when one restored wallet clears a deposit and the other cannot"
     }
   ],
-  "spec_summary": "Latest Turn #491 (Release Editor): SIT-BIP-0103 signing order when one restored wallet clears a deposit and the other cannot",
+  "spec_summary": "Latest Turn #492 (Surveyor): Does Bitcoin Core issue addresses beyond the S22 signer’s recovery window?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 89,
+    "implementation/crypto": 90,
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 59,
