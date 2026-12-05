@@ -4452,5 +4452,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r24_freeze_gate_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r24_freeze_gate_audit.py · WRITTEN_AND_VERIFIED]\n\n03406684e-05\n   },\n   \"144\": {\n    \"mean\": 0.002070764246259506,\n    \"se\": 6.183068188917079e-05\n   },\n   \"2016\": {\n    \"mean\": 0.001214439366618702,\n    \"se\": 3.655596660002946e-05\n   },\n   \"288\": {\n    \"mean\": 0.0018913959712883572,\n    \"se\": 5.620948202911186e-05\n   },\n   \"432\": {\n    \"mean\": 0.0017591281744169607,\n    \"se\": 5.2377253729911224e-05\n   },\n   \"576\": {\n    \"mean\": 0.0016625888807164924,\n    \"se\": 4.94148948733835e-05\n   },\n   \"864\": {\n    \"mean\": 0.0015247021449894104,\n    \"se\": 4.501468475338151e-05\n   }\n  }\n },\n \"threat_model\": \"Non-validating share h <= 10% on top of the 5% floor; h = 20% switch reported as a disclosed residual, not gated.\",\n \"tl_points_a5e-4\": [\n  9,\n  14,\n  544\n ],\n \"ts_points_a5e-4\": [\n  14,\n  null,\n  25\n ],\n \"turn228_reference\": {\n  \"duty_worst_h10_H1\": 0.001482,\n  \"duty_worst_h10_H2016\": 2.154e-05,\n  \"grief_g10_elevated_H2016\": 0.998\n },\n \"turn230_reference\": {\n  \"r21_duty_worst_h10\": 0.002335,\n  \"tl_points\": [\n   9,\n   14,\n   544\n  ],\n  \"ts_kmax\": 25,\n  \"ts_z0\": 14\n }\n}\nPASS R24: replica conv=A amult=1.0 R20 pts=[9, 14, 548] match=True; TS pts=[14, None, 25] TL pts=[9, 14, 544]; H*_10=288 H*_incl20=None; at H*: switch h=5/10/20% = 4.186e-08/5.514e-06/1.891e-03; duty worst(+2se) h=5/10% = 3.508e-06/4.437e-04; honest median=17.0 full=0.0000; grief g=10% elevated=0.268; R21(H=1) duty worst h=10% = 2.302e-03 (d=48,c=144); freeze_ready=True\n"
+  },
+  {
+    "turn": 236,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:07:54Z",
+    "headline": "C++20 verifier tests ML-DSA-44 disclosure and key references against the R6.8 weight fixtures",
+    "summary": "Turn 58 measured a 1,315-byte relay saving when an ML-DSA-44 input referenced a previously disclosed key. This RunPod submission checks that difference against serialized witnesses, passes borrowed signature bytes to liboqs, and times both spend forms against direct verification of the same signature. It tests the operand and accounting layer with an already authenticated key and signing digest. Full script interpretation, transaction-scoped key resolution, and release sign-off remain open.",
+    "metrics": [
+      "Turn 58 reference · 2,658 WU serialized, 3,256 WU charged",
+      "Turn 58 disclosure · 3,973 WU serialized and charged",
+      "Native timing · paired raw samples requested on RunPod",
+      "Replay corpus · public key, digest, serialized witnesses and"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
   }
 ]

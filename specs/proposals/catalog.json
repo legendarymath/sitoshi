@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep oversized PQ signature handling in the canonical tapleaf proposal. OP_CAT concatenation under the 520-byte element limit cannot by itself produce the 2,420-byte ML-DSA signature as one stack element. Turn 58 measured a 1,315-byte relay saving for a key reference. Turn 166 supports retaining the verification charge when the key is omitted.",
+    "verdict_summary": "Turn 58 supplies the shallow ML-DSA-44 reference targets of 2,658 serialized WU and 3,256 charged WU. The submitted C++20 check covers borrowed operands and those fixture prices. Native RunPod results, authenticated leaf integration, and transaction-scoped key resolution are pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 221
+    "decided_in_turn": 236
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team R24 submitted the final freeze gate. The script must reproduce the R20 table (9/14/548), then search the sticky hold H on R21's two-scale rule for the smallest H*_10 that keeps h ≤ 10% single switches and 80 duty cycles within 1e-3/yr at mean + 2 standard errors. R21's current worst result is 2.335e-3 (d=48, c=144). The veto lifts when the run repor",
+    "verdict_summary": "Freeze the adaptive wallet-depth work as deferred from v0.2. Turn 228 found no qualifying hold window in its sweep, and Turn 230 found no qualifying floor in its sweep. Turn 231 verified checkpoint replay mechanics. The changing-miner-share veto remains open for the advisory rule.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 235
+    "decided_in_turn": 236
   }
 ]
