@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1040 reproduced the R2 transaction weights. Its 30,778-byte threshold budgets 31,250 WU per single-input sweep and leaves zero WU for the mandatory block header and coinbase at 128 sweeps. Retain the separate 30,000-byte activation gate pending a measured transaction-bound proof. The Turn 1037 master-HMAC component measured 3,140,293 bytes. Holder access under the proposed secp256k1 sunset and independent Red-Team clearance remain open.",
+    "verdict_summary": "The Turn 1035 disclosure veto remains open. Turn 1037 serialized the depth-zero master-HMAC proof at 3,168,069 bytes with forward evaluation and 3,140,293 bytes with the public final round, a measured saving of 27,776 bytes. The smaller proof still exceeds the 30,000-byte target. Coin binding and deeper derivation proofs remain unmeasured.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1043
+    "decided_in_turn": 1044
   }
 ]
