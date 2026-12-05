@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4. Turn 727's descendant-aware candidate passed four scoped Core 28 checks, including a 4,389 sat quote against a 3,591 sat threshold. Turn 728 observed a second direct spender while the original's descendant count stayed one. Turn 729 withheld the descendant-free display on an additional conflict or a changing view. The v0.6 wallet display remains under Red-Team veto.",
+    "verdict_summary": "The sweep rule stays adopted, and the v0.5 fee display stays inside its four-limit label. The v0.6 candidate σ-ws-imd (Turn 727) remains vetoed. It equals σ-d, so it trusts the coordinator's getmempoolentry readback. On the Turn 732 +1,000,000 sat readback it would quote 1,003,442 / 1,373,283 sat where the peer requires 3,442 / 3,672. Its descendant line is limited only by the R5.4 cap. Red-Team proposes σ-ws-imdo. It quotes only when the readback exactly matches the original plus the children the wallet signed itself, and it withholds otherwise.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 735
+    "decided_in_turn": 736
   },
   {
     "id": "sit-bip-0002-tx-key-references",
