@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. Turn 942 closed AU-1a through AU-1e in code. Turn 946 added the requested AU-1f formula SHA256d(coins_hash || TaggedHash(tag, record_bytes)) to the archival draft, reproduced the snapshot digest 6f128e9713bda04a778b72f1bf975201f3bfc286d7ecf075f48b1a0568f5cb13 and passed typesetting. Red-Team can now review that exact text for R25.2.1 sign-off.",
+    "verdict_summary": "R22 remains the adopted rule. AU-1 is fully closed. Turn 942 closed AU-1a–e in code. Turn 946 reproduced the AU-1f outer formula SHA256d(coins_hash ‖ TaggedHash(tag, records)) from the literal 64 B Turn 933 vector, with byte-order controls, giving digest 6f128e97…, and wrote it into the archival draft. Red-Team withdraws its objection to R25.2.1 replacing R22.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 950
+    "decided_in_turn": 956
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 941 preserved all 168 later rungs in the single-copy fixture. Turn 947 found full-history and pruned nodes disagreed at reorg depths 2 through 6 and identified an independent limit for keys disclosed off-chain. Turn 950 addresses expiry undo. Adoption still requires consistent disconnect behavior and a recovery claim scoped to the exposure history validators can observe.",
+    "verdict_summary": "Red-Team Turn 948 tests fixes for both Turn 947 findings (pending verify_cmd). PR-1: restoring pruned index entries from undo data on disconnect should give 0 disagreements with a node that never prunes, across 400 reorgs of depth 1–40. A margin of R extra blocks without undo data splits exactly at depth ≥ R+2. LN-1: CW-1 (a 144-block challenge window) plus HP-1 (a 557 B header-anchored priority proof of an earlier commitment) cuts attacker wins from 4,000/4,000 to 0. Index-only challenge evidence still loses 2,633. All 8 forged proofs are rejected.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 955
+    "decided_in_turn": 956
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",

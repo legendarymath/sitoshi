@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 955,
+  "total_turns": 956,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T16:59:11Z",
+  "updated_at_utc": "2026-12-05T16:59:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 163,
+      "turns": 164,
       "signed_off": false,
-      "last_action": "Red-Team audits SIT-BIP-0412 RB-3: pruning at 2,016 blocks can split nodes, and off-chain-exposed keys go unseen"
+      "last_action": "Red-Team tests two SIT-BIP-0412 fixes: undo data ends the prune split, header proofs guard off-chain keys"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Taproot signatures survive paired moves. Test when SIT-BIP-0413 lets the payment move separately"
     }
   ],
-  "spec_summary": "Latest Turn #955 (Surveyor): When does MAYO-2 save witness bytes after Bitcoin carries its public key?",
+  "spec_summary": "Latest Turn #956 (Red-Team): Red-Team tests two SIT-BIP-0412 fixes: undo data ends the prune split, header proofs guard off-chain keys",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 45,
     "implementation/formal": 170,
     "implementation/regtest": 144,
-    "implementation/redteam": 133,
+    "implementation/redteam": 134,
     "benchmarks": 5
   }
 }
