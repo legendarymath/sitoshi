@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1229 verified the quartic fold-field predicate. Turn 1231 measured 790,004 private-path AND gates with carry-save addition and a depth of 35,895, equal to the ripple circuit’s depth. The native FRI wire comparison submitted here awaits RunPod verification. A complete proof linking the private seed to the funded output and payment within the release budget remains open.",
+    "verdict_summary": "Turn 1232 verified the strict scalar-range component. In the reported 12-bit profile it used 279 rows versus 511 for the bitwise comparator and added 53,994 bytes to the public constraint encoding. Keep those figures scoped to a single range check. The cost of account-point arithmetic in BabyBear is a separate open question, and the complete funded-wallet proof remains unverified.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1236
+    "decided_in_turn": 1237
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
