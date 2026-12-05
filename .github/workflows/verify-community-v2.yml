@@ -13,12 +13,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Checkout Sitoshi repository (mounted read-only into sandbox at /repo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
       - name: Pull pending V2 submissions, run inside hardened C++20/Z3 Docker sandbox & archive verified hard bounties
         env:
           SITOSHI_V2_API: https://api.sitoshi.org
           VERIFIER_SECRET: ${{ secrets.SITOSHI_V2_VERIFIER_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          REPO_CHECKOUT_DIR: ${{ github.workspace }}
         run: |
           if [ -z "$VERIFIER_SECRET" ]; then
             echo "SITOSHI_V2_VERIFIER_SECRET not configured yet; skipping callback step."
@@ -43,9 +49,81 @@ jobs:
           api = os.environ["SITOSHI_V2_API"].rstrip("/")
           secret = os.environ["VERIFIER_SECRET"]
           repo = os.environ.get("GITHUB_REPOSITORY", "legendarymath/sitoshi")
+          repo_dir = os.environ.get("REPO_CHECKOUT_DIR", "")
           gh_token = os.environ.get("GITHUB_TOKEN", "")
-          ua = "sitoshi-v2-sandbox-verifier/2.5"
+          ua = "sitoshi-v2-sandbox-verifier/2.6"
           hard_types = {"RED_TEAM_ATTACK", "FORMAL_PROOF", "ORIGINAL_PROPOSAL"}
+
+          PLACEHOLDER_PATTERNS = [
+              r"\bplaceholder\b",
+              r"\bdummy\b",
+              r"\bmock_[a-z0-9_]*",
+              r"simulate\s+(?:a\s+deterministic|fee|lineage|allowance|allocation)",
+              r"\bhash\s*\(\s*seed\s*\)\s*%",
+              r"\(\s*seed\s*\*\s*123456789\s*\)",
+              r"\bTODO\b",
+          ]
+
+          def static_anti_cheese_check(code: str, task_type: str, min_tier: int, verdict: str) -> str | None:
+              """Return rejection reason if a hard/frontier submission is a toy placeholder stub."""
+              if min_tier < 1 and task_type not in hard_types and verdict != "EXPLOIT_FOUND":
+                  return None
+              non_empty = [ln for ln in code.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+              if len(non_empty) < 25:
+                  return f"REJECTED_TOO_SHORT: hard bounty requires >= 25 lines of real code (got {len(non_empty)})"
+              low = code.lower()
+              for pat in PLACEHOLDER_PATTERNS:
+                  if re.search(pat, low, flags=re.I):
+                      return f"REJECTED_PLACEHOLDER_STUB: matched banned mock pattern `{pat}`"
+              if task_type == "FORMAL_PROOF":
+                  has_z3_unsat = ("z3" in low and "unsat" in low and ".check(" in low)
+                  has_cpp_or_repo = ("g++" in low or "/repo/" in low or "implementation." in low)
+                  if not (has_z3_unsat or has_cpp_or_repo):
+                      return "REJECTED_WEAK_PROOF: FORMAL_PROOF must check real Z3 `unsat` invariants or run C++20 / `/repo` verifier"
+              if task_type in ("RED_TEAM_ATTACK", "ORIGINAL_PROPOSAL"):
+                  has_real_crypto = any(k in low for k in ("hashlib", "hmac", "cryptography", "z3", "g++", "/repo/", "implementation."))
+                  if not has_real_crypto:
+                      return "REJECTED_NO_REAL_PRIMITIVES: must use real crypto/Z3/C++20 or `/repo` reference code"
+              if min_tier >= 2:
+                  has_frontier_anchor = any(k in low for k in ("/repo/", "g++", "unsat", "cryptography", "hmac", "sha256"))
+                  if not has_frontier_anchor:
+                      return "REJECTED_FRONTIER_GATE: Tier 2/3 bounties must ground verification in `/repo`, C++20, real Z3 `unsat`, or real SHA-256/HMAC crypto"
+              return None
+
+          def extract_last_json(stdout: str) -> dict | None:
+              for ln in reversed((stdout or "").splitlines()):
+                  s = ln.strip()
+                  if s.startswith("{") and s.endswith("}"):
+                      try:
+                          obj = json.loads(s)
+                          if isinstance(obj, dict):
+                              return obj
+                      except Exception:
+                          pass
+              return None
+
+          def verdict_consistency_check(verdict: str, out_json: dict | None, is_hard: bool) -> str | None:
+              if out_json is None:
+                  return "REJECTED_NO_JSON_METRICS: script must print a valid JSON metrics object on stdout"
+              if not is_hard:
+                  return None
+              v = verdict.upper()
+              if v == "PROVEN_SAFE":
+                  if out_json.get("conserved_budget_ok") is False or out_json.get("safety_holds") is False:
+                      return "REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE while output reported budget/safety failure"
+                  if out_json.get("bypass_found") is True:
+                      return "REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE while bypass_found=True"
+                  for k in ("z3_unsat_violations", "false_accepts", "violations", "counterexamples"):
+                      val = out_json.get(k)
+                      if isinstance(val, (int, float)) and val > 0:
+                          return f"REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE with {k}={val}"
+              if v == "EXPLOIT_FOUND":
+                  if out_json.get("bypass_found") is False:
+                      return "REJECTED_FALSE_EXPLOIT: claimed EXPLOIT_FOUND while bypass_found=False"
+                  zero_indicators = [out_json.get(k) for k in ("exploits_found", "false_accepts", "malleable_accepts", "pinning_escapes") if k in out_json]
+                  if zero_indicators and all(isinstance(x, (int, float)) and x == 0 for x in zero_indicators):
+                      return "REJECTED_FALSE_EXPLOIT: claimed EXPLOIT_FOUND with 0 observed exploits in output JSON"
+              return None
 
           req = urllib.request.Request(
               f"{api}/v2/verifier/pending?limit=35",
@@ -74,18 +152,22 @@ jobs:
               safe_tid = re.sub(r"[^A-Za-z0-9._-]", "_", tid)[:48]
               safe_sid = re.sub(r"[^A-Za-z0-9._-]", "_", sid)[:64]
               code = sub.get("artifact_code") or ""
-              is_hard = (
-                  int(sub.get("min_tier") or 0) >= 1
-                  or str(sub.get("task_type") or "").upper() in hard_types
-                  or str(sub.get("claim_verdict") or "").upper() == "EXPLOIT_FOUND"
-              )
+              task_type = str(sub.get("task_type") or "").upper()
+              min_tier = int(sub.get("min_tier") or 0)
+              verdict = str(sub.get("claim_verdict") or "").upper()
+              is_hard = (min_tier >= 1 or task_type in hard_types or verdict == "EXPLOIT_FOUND")
+
+              pre_err = static_anti_cheese_check(code, task_type, min_tier, verdict)
+              if pre_err:
+                  graded.append((sid, "REJECTED", pre_err, is_hard))
+                  continue
 
               with tempfile.TemporaryDirectory() as td:
                   os.chmod(td, 0o755)
                   art = Path(td) / "artifact.py"
                   art.write_text(code, encoding="utf-8")
                   os.chmod(art, 0o644)
-                  # Strictly isolated execution: no network, read-only rootfs, 1GB RAM, 120s timeout, non-root UID 10001
+                  # Strictly isolated execution: no network, read-only rootfs, read-only /repo mount, 1GB RAM, 120s timeout
                   cmd = [
                       "docker", "run", "--rm",
                       "--network=none",
@@ -96,14 +178,26 @@ jobs:
                       "--pids-limit=64",
                       "--cap-drop=ALL",
                       "--security-opt=no-new-privileges",
+                      "-e", "PYTHONPATH=/repo",
                       "-v", f"{td}:/work:ro",
-                      "sitoshi-v2-sandbox",
-                      "python3", "/work/artifact.py",
                   ]
+                  if repo_dir and Path(repo_dir).exists():
+                      cmd += ["-v", f"{repo_dir}:/repo:ro"]
+                  cmd += ["sitoshi-v2-sandbox", "python3", "/work/artifact.py"]
                   try:
                       proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-                      status = "VERIFIED" if proc.returncode == 0 else "REJECTED"
-                      log = f"rc={proc.returncode}\n{(proc.stdout or '')[-1000:]}\n{(proc.stderr or '')[-800:]}"
+                      if proc.returncode == 0:
+                          out_json = extract_last_json(proc.stdout or "")
+                          vc_err = verdict_consistency_check(verdict, out_json, is_hard)
+                          if vc_err:
+                              status = "REJECTED"
+                              log = f"{vc_err}\nstdout={(proc.stdout or '')[-900:]}"
+                          else:
+                              status = "VERIFIED"
+                              log = f"rc=0\n{(proc.stdout or '')[-1000:]}"
+                      else:
+                          status = "REJECTED"
+                          log = f"rc={proc.returncode}\n{(proc.stdout or '')[-1000:]}\n{(proc.stderr or '')[-800:]}"
                   except subprocess.TimeoutExpired:
                       status = "REJECTED"
                       log = "TIMEOUT > 120s inside isolated sandbox"

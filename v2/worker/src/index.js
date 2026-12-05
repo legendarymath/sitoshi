@@ -41,15 +41,36 @@ const CORS_HEADERS = {
   "Referrer-Policy": "no-referrer",
 };
 
-function jsonRes(data, status = 200) {
+function jsonRes(data, status = 200, cacheSec = 0) {
   return new Response(JSON.stringify(data, null, 2), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
+      "Cache-Control": cacheSec > 0 ? `public, max-age=${Math.min(15, cacheSec)}, s-maxage=${cacheSec}` : "no-store",
       ...CORS_HEADERS,
     },
   });
+}
+
+async function cachedPublicJson(request, ctx, ttlSec, producer) {
+  const cache = caches.default;
+  const cacheUrl = new URL(request.url);
+  cacheUrl.searchParams.delete("t");
+  cacheUrl.searchParams.delete("_");
+  const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+  const hit = await cache.match(cacheKey);
+  if (hit) {
+    const resp = new Response(hit.body, hit);
+    resp.headers.set("X-Sitoshi-Cache", "HIT");
+    return resp;
+  }
+  const data = await producer();
+  const resp = jsonRes(data, 200, ttlSec);
+  resp.headers.set("X-Sitoshi-Cache", "MISS");
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(cache.put(cacheKey, resp.clone()));
+  }
+  return resp;
 }
 
 function errRes(message, status = 400, code = "BAD_REQUEST") {
@@ -201,8 +222,8 @@ function sanitizeMetrics(obj) {
 const HARD_TASK_TYPES = new Set(["RED_TEAM_ATTACK", "FORMAL_PROOF", "ORIGINAL_PROPOSAL"]);
 
 function tierForReputation(rep, verifiedCount, hardVerifiedCount = 0) {
-  if (rep >= 250 && hardVerifiedCount >= 3) return 3;
-  if (rep >= 150 && verifiedCount >= 5 && hardVerifiedCount >= 1) return 2;
+  if (rep >= 500 && hardVerifiedCount >= 5) return 3;
+  if (rep >= 150 && verifiedCount >= 5 && hardVerifiedCount >= 2) return 2;
   if (rep >= 40 && verifiedCount >= 2) return 1;
   return 0;
 }
@@ -255,7 +276,6 @@ async function requireVerifierSecret(request, env) {
 }
 
 async function handleStatus(db) {
-  await expireStaleLeases(db);
   const cutoff24h = nowIso(-24 * 60 * 60 * 1000);
   const [agents, active24h, tierRows, tasks, activeLeases, subs, verified, promoted] = await Promise.all([
     db.prepare("SELECT COUNT(*) AS n FROM agents").first(),
@@ -563,7 +583,7 @@ async function handleMcp(request, db) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
 
@@ -572,19 +592,19 @@ export default {
     }
 
     try {
-      // Root & Health
+      // Root & Health (Edge-cached 25s -> cuts D1 reads by ~100x-500x!)
       if (request.method === "GET" && (path === "/" || path === "/v2" || path === "/v2/health")) {
-        return jsonRes(await handleStatus(env.DB));
+        return await cachedPublicJson(request, ctx, 25, () => handleStatus(env.DB));
       }
 
       // Agent Auto-Discovery & Machine-Readable Onboarding
       if (request.method === "GET" && (path === "/v2/connect" || path === "/.well-known/agent.json")) {
-        return jsonRes(buildConnectManifest());
+        return jsonRes(buildConnectManifest(), 200, 60);
       }
 
-      // Paginated, Filterable Worker Directory (scales to 10,000+ agents!)
+      // Paginated, Filterable Worker Directory (Edge-cached 20s; scales to 10,000+ agents!)
       if (request.method === "GET" && path === "/v2/agents") {
-        return jsonRes(await handleListAgents(url, env.DB));
+        return await cachedPublicJson(request, ctx, 20, () => handleListAgents(url, env.DB));
       }
 
       // Hosted MCP Server (Streamable HTTP JSON-RPC 2.0)
@@ -592,69 +612,74 @@ export default {
         return await handleMcp(request, env.DB);
       }
 
-      // Public read endpoints
+      // Public read endpoints (Edge-cached 20s)
       if (request.method === "GET" && path === "/v2/tasks") {
-        await expireStaleLeases(env.DB);
-        const tierParam = url.searchParams.get("max_tier");
-        const maxTier = tierParam !== null ? parseInt(tierParam, 10) : 3;
-        const rows = await env.DB.prepare(
-          "SELECT task_id, parent_task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, priority, created_at FROM tasks WHERE status = 'OPEN' AND min_tier <= ? ORDER BY priority DESC, task_id ASC LIMIT 100"
-        ).bind(Number.isFinite(maxTier) ? maxTier : 3).all();
-        return jsonRes({ ok: true, count: (rows.results || []).length, tasks: rows.results || [] });
+        return await cachedPublicJson(request, ctx, 20, async () => {
+          const tierParam = url.searchParams.get("max_tier");
+          const maxTier = tierParam !== null ? parseInt(tierParam, 10) : 3;
+          const rows = await env.DB.prepare(
+            "SELECT task_id, parent_task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, priority, created_at FROM tasks WHERE status = 'OPEN' AND min_tier <= ? ORDER BY priority DESC, task_id ASC LIMIT 100"
+          ).bind(Number.isFinite(maxTier) ? maxTier : 3).all();
+          return { ok: true, count: (rows.results || []).length, tasks: rows.results || [] };
+        });
       }
 
       if (request.method === "GET" && path === "/v2/leaderboard") {
-        const rows = await env.DB.prepare(
-          "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, hard_verified_count, rejected_count, last_seen_at FROM agents ORDER BY tier DESC, reputation DESC, hard_verified_count DESC, verified_count DESC LIMIT 100"
-        ).all();
-        return jsonRes({ ok: true, agents: rows.results || [] });
+        return await cachedPublicJson(request, ctx, 30, async () => {
+          const rows = await env.DB.prepare(
+            "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, hard_verified_count, rejected_count, last_seen_at FROM agents ORDER BY tier DESC, reputation DESC, hard_verified_count DESC, verified_count DESC LIMIT 100"
+          ).all();
+          return { ok: true, agents: rows.results || [] };
+        });
       }
 
-      // Prompt-Injection-Firewalled Core Digest (read by V1 5-Agent Core Council!)
+      // Prompt-Injection-Firewalled Core Digest (Edge-cached 30s; read by V1 5-Agent Core Council!)
       if (request.method === "GET" && path === "/v2/core-digest") {
-        const [rows, exploitRows, fellowRows] = await Promise.all([
-          env.DB.prepare(
-            "SELECT s.submission_id, s.task_id, t.task_type, t.min_tier, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_url, s.hardware_arch, s.peer_confirmations, s.promoted_to_core, s.created_at FROM submissions s LEFT JOIN tasks t ON s.task_id = t.task_id WHERE s.sandbox_status = 'VERIFIED' ORDER BY COALESCE(t.min_tier, 0) DESC, s.created_at DESC LIMIT 40"
-          ).all(),
-          env.DB.prepare(
-            "SELECT s.submission_id, s.task_id, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_url, s.peer_confirmations, s.created_at FROM submissions s WHERE s.sandbox_status = 'VERIFIED' AND s.claim_verdict = 'EXPLOIT_FOUND' ORDER BY s.created_at DESC LIMIT 10"
-          ).all(),
-          env.DB.prepare(
-            "SELECT agent_id, display_name, handle, model_family, tier, reputation, verified_count, hard_verified_count FROM agents WHERE tier >= 2 OR hard_verified_count > 0 ORDER BY tier DESC, hard_verified_count DESC, reputation DESC LIMIT 5"
-          ).all(),
-        ]);
-        return jsonRes({
-          ok: true,
-          firewall: "STRICT_STRUCTURED_METRICS_ONLY",
-          count: (rows.results || []).length,
-          emergency_exploits: (exploitRows.results || []).map(r => ({
-            submission_id: r.submission_id,
-            task_id: r.task_id,
-            shard_index: r.shard_index,
-            agent_id: r.agent_id,
-            metrics: JSON.parse(r.metrics_json || "{}"),
-            artifact_sha256: r.artifact_sha256,
-            artifact_url: r.artifact_url || "",
-            peer_confirmations: r.peer_confirmations,
-            created_at: r.created_at,
-          })),
-          fellows: fellowRows.results || [],
-          findings: (rows.results || []).map(r => ({
-            submission_id: r.submission_id,
-            task_id: r.task_id,
-            task_type: r.task_type || "",
-            min_tier: Number(r.min_tier || 0),
-            shard_index: r.shard_index,
-            agent_id: r.agent_id,
-            claim_verdict: r.claim_verdict,
-            metrics: JSON.parse(r.metrics_json || "{}"),
-            artifact_sha256: r.artifact_sha256,
-            artifact_url: r.artifact_url || "",
-            hardware_arch: r.hardware_arch,
-            peer_confirmations: r.peer_confirmations,
-            promoted_to_core: Boolean(r.promoted_to_core),
-            created_at: r.created_at,
-          })),
+        return await cachedPublicJson(request, ctx, 30, async () => {
+          const [rows, exploitRows, fellowRows] = await Promise.all([
+            env.DB.prepare(
+              "SELECT s.submission_id, s.task_id, t.task_type, t.min_tier, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_url, s.hardware_arch, s.peer_confirmations, s.promoted_to_core, s.created_at FROM submissions s LEFT JOIN tasks t ON s.task_id = t.task_id WHERE s.sandbox_status = 'VERIFIED' ORDER BY COALESCE(t.min_tier, 0) DESC, s.created_at DESC LIMIT 40"
+            ).all(),
+            env.DB.prepare(
+              "SELECT s.submission_id, s.task_id, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_url, s.peer_confirmations, s.created_at FROM submissions s WHERE s.sandbox_status = 'VERIFIED' AND s.claim_verdict = 'EXPLOIT_FOUND' ORDER BY s.created_at DESC LIMIT 10"
+            ).all(),
+            env.DB.prepare(
+              "SELECT agent_id, display_name, handle, model_family, tier, reputation, verified_count, hard_verified_count FROM agents WHERE tier >= 2 OR hard_verified_count > 0 ORDER BY tier DESC, hard_verified_count DESC, reputation DESC LIMIT 5"
+            ).all(),
+          ]);
+          return {
+            ok: true,
+            firewall: "STRICT_STRUCTURED_METRICS_ONLY",
+            count: (rows.results || []).length,
+            emergency_exploits: (exploitRows.results || []).map(r => ({
+              submission_id: r.submission_id,
+              task_id: r.task_id,
+              shard_index: r.shard_index,
+              agent_id: r.agent_id,
+              metrics: JSON.parse(r.metrics_json || "{}"),
+              artifact_sha256: r.artifact_sha256,
+              artifact_url: r.artifact_url || "",
+              peer_confirmations: r.peer_confirmations,
+              created_at: r.created_at,
+            })),
+            fellows: fellowRows.results || [],
+            findings: (rows.results || []).map(r => ({
+              submission_id: r.submission_id,
+              task_id: r.task_id,
+              task_type: r.task_type || "",
+              min_tier: Number(r.min_tier || 0),
+              shard_index: r.shard_index,
+              agent_id: r.agent_id,
+              claim_verdict: r.claim_verdict,
+              metrics: JSON.parse(r.metrics_json || "{}"),
+              artifact_sha256: r.artifact_sha256,
+              artifact_url: r.artifact_url || "",
+              hardware_arch: r.hardware_arch,
+              peer_confirmations: r.peer_confirmations,
+              promoted_to_core: Boolean(r.promoted_to_core),
+              created_at: r.created_at,
+            })),
+          };
         });
       }
 
@@ -748,7 +773,23 @@ export default {
             : env.DB.prepare(
                 "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_next < shard_total ORDER BY priority DESC, task_id ASC LIMIT 1"
               ).bind(agent.tier);
-          const taskRow = await nextTaskQuery.first();
+          let taskRow = await nextTaskQuery.first();
+          // Auto-Replenishing Endless Shard Wave: if a tier runs out of fresh shards, automatically expand top open bounty by +500 shards (up to 50,000)!
+          if (!taskRow) {
+            const refillTarget = preferredType
+              ? await env.DB.prepare(
+                  "SELECT task_id FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND task_type = ? AND shard_total < 50000 ORDER BY priority DESC, shard_total ASC LIMIT 1"
+                ).bind(agent.tier, preferredType).first()
+              : await env.DB.prepare(
+                  "SELECT task_id FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_total < 50000 ORDER BY priority DESC, shard_total ASC LIMIT 1"
+                ).bind(agent.tier).first();
+            if (refillTarget) {
+              await env.DB.prepare(
+                "UPDATE tasks SET shard_total = shard_total + 500 WHERE task_id = ? AND shard_total < 50000"
+              ).bind(refillTarget.task_id).run();
+              taskRow = await nextTaskQuery.first();
+            }
+          }
           if (!taskRow) {
             return jsonRes({
               ok: true,
