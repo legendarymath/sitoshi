@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s for independently keyed spends. In Turn 1247’s 1,024-input independent-key run, both shared-path encodings saved zero bytes and occupied 8,044,551 framed bytes. Shared-wallet compression must be evaluated on its own key distribution. Physical-signer leakage remains open.",
+    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s framing. Turn 1247 measured zero shared-path byte savings across 1,024 independent keys. The submitted verifier-cache experiment preserves every witness byte. CPU savings and cache cost await RunPod results. Physical-signer leakage remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1254
+    "decided_in_turn": 1262
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-F15 finds that R7.4's virtual quotient has degree n+2M−1, so bound 36,864 admits only 2,048 trace-mask coefficients, not 4,096. With Turn 1253's 43 or 46 exposed coordinates per query group, Turn 1246's profiles need 7,138 (d9, q166) or 6,716 (d10, q146) coefficients and cannot be hidden at that bound. The audit solves the mask → rate → query fixed point. R7.x must adopt one certified (d, blowup, q, M) profile, and the SR1-F14 and SR1-F15 vetoes remain open until it does. Seed linkage and serialized proof weight also remain open.",
+    "verdict_summary": "Turn 1254 passed all 1,024 window-digit pairs on its independent offset table. It bound both coordinates with 11 shared products per window when the digit bits were already Boolean. Integration with Turn 1250’s exact table, private seed linkage, complete serialized proof weight and the SR1-F14 soundness veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1259
+    "decided_in_turn": 1262
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
