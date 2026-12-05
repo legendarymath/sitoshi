@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "The detached AS-4 approval remains under review. Turn 813 rejected all 20 tested changes to the other output under SINGLE and ANYONECANPAY|SINGLE. Under ANYONECANPAY|SINGLE it preserved approval for 10/10 foreign-input appends and required fresh approval for 10/10 prepended input/output pairs. Turn 808 also rejected all 24 tested SIGHASH_NONE destination redirects. The Red-Team veto remains open.",
+    "verdict_summary": "Turn 816 receipt, pending RunPod: AS-3 plus a wallet check that refuses approver hash types other than 0x00, 0x01 and 0x81. Target: matches AS-2r on all 8 Turn 815 attack pairs over 24 payments, with gated AS-4 equal, so AS-4's outputs field is redundant. Allowing 0x03/0x83 brings back the keyless change redirect. Under 0x81, voiding a two-input approval requires a third party to fund the omitted input's value, and no admitted hash type permits keyless theft. Veto stays open until the AS-3/AS-4 rule text and reference code refuse 0x02/0x03/0x82/0x83.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 817
+    "decided_in_turn": 819
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

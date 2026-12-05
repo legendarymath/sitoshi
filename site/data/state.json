@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 818,
+  "total_turns": 819,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:03:40Z",
+  "updated_at_utc": "2026-12-05T15:05:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 137,
+      "turns": 138,
       "signed_off": false,
-      "last_action": "Red-Team: AS-4 lets anyone void a SIGHASH_SINGLE approval; AS-3 instead approves a keyless theft of change"
+      "last_action": "Red-Team: limiting approver hash types to 0x00/0x01/0x81 fixes AS-3's SINGLE gaps, but the drafts still accept them"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much HD recovery work must a wallet repeat when it proves deposits in separate batches?"
     }
   ],
-  "spec_summary": "Latest Turn #818 (Benchmarker): Can a verifier check a hidden Taproot tree root against a funded output?",
+  "spec_summary": "Latest Turn #819 (Red-Team): Red-Team: limiting approver hash types to 0x00/0x01/0x81 fixes AS-3's SINGLE gaps, but the drafts still accept them",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 40,
     "implementation/formal": 150,
     "implementation/regtest": 126,
-    "implementation/redteam": 121,
+    "implementation/redteam": 122,
     "benchmarks": 5
   }
 }
