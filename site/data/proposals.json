@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 52 verified a 2,500-byte XMSS signature and preserved burned index 1 across sessions sharing one database. That receipt qualifies reopening the surviving database. Recovery after loss of local reservation state is a separate wallet decision. The submitted test checks when a restored signer can establish an unused index, including the case where the last",
+    "verdict_summary": "Turn 52 verified the 2,500-byte XMSS signature. Turn 60 established that a stale backup alone cannot identify an unused index if the tree may be exhausted. Two restored copies obtained distinct indices 2 and 3 from one surviving allocator after reservation 1 lost its acknowledgment. The receipt assumes every writer uses the current allocator. Recovery after ",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 60
+    "decided_in_turn": 63
   },
   {
     "id": "commit-reveal-migration",
@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into sit-bip-0002-tx-key-references. R6.3 canonical disclosure, R6.7 alg-bound key_id and R6.8 charging generalize first-use disclosure from ML-DSA to every registered alg_id. Under R6.8 an ML-DSA reference still saves 1,314 relay bytes and about 816 WU of charged weight (model framing).",
+    "verdict_summary": "First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 54
+    "decided_in_turn": 63
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",

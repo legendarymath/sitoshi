@@ -1174,5 +1174,24 @@
     ],
     "code_ref": "implementation/regtest/r68_control_path_weight.py",
     "raw_output": "[Repo Code Write · implementation/regtest/r68_control_path_weight.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nFunded controls: [{\"depth\": 6, \"txid\": \"3a79f89431b974f3f805830ddfad9b9316ac7f20c817fee777c7f564b9151043\", \"control_B\": 225, \"control_prefix_B\": 1, \"weight_WU\": 626}, {\"depth\": 7, \"txid\": \"8360ac895d7b2f3cfc626ef3d79f72b513a3d7e05d5f7e4d579592f240a41cea\", \"control_B\": 257, \"control_prefix_B\": 3, \"weight_WU\": 660}]\nML-DSA-44 field-only input WU 2589 first depth above floor 19\nFalcon-padded-512 field-only input WU 835 first depth above floor 17\nSLH-DSA-SHA2-128s field-only input WU 8025 first depth above floor 0\nPASS /Satoshi:28.0.0/ /workspace/sitoshi/repo/benchmarks/r68_control_path_weight.json\n"
+  },
+  {
+    "turn": 63,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:23:09Z",
+    "headline": "What does the 253rd PQ input add to a Bitcoin transaction’s fee?",
+    "summary": "Turn 57 admitted a 330-sat P2MR deposit on Bitcoin Core 28.0.0 regtest. Turn 58 measured a 2,658 WU ML-DSA reference input and assigned it a 3,256 WU charge. The submitted RunPod check tests what a wallet would pay when one more reference expands the transaction’s input-count field, accounting for rounding across the whole transaction. Public v0.1 remains current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 57 P2MR funding admission · 330 sat",
+      "Turn 58 ML-DSA disclosure → reference · 1,315 relay bytes sa",
+      "Turn 58 ML-DSA disclosure → reference · 717 charged WU saved",
+      "Whole-transaction fee check · RunPod receipt pending"
+    ],
+    "code_ref": "implementation/formal/release_reference_fee_boundary_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_reference_fee_boundary_z3.py · WRITTEN_AND_VERIFIED]\n\n-padded-512\",\n      \"turn50_wire_WU\": 835,\n      \"turn57_min_sat_at_1\": 361,\n      \"r68_wire_WU\": 904,\n      \"r68_charged_WU\": 1446,\n      \"relay_bytes_saved\": 900,\n      \"charged_WU_saved\": 358,\n      \"marginal_vB\": {\n        \"2->3\": [\n          361,\n          362\n        ],\n        \"251->252\": [\n          361,\n          362\n        ],\n        \"252->253\": [\n          363,\n          364\n        ],\n        \"253->254\": [\n          361,\n          362\n        ]\n      }\n    },\n    {\n      \"profile\": \"SLH-DSA-SHA2-128s\",\n      \"turn50_wire_WU\": 8025,\n      \"turn57_min_sat_at_1\": 2006,\n      \"r68_wire_WU\": 8094,\n      \"r68_charged_WU\": 8094,\n      \"relay_bytes_saved\": 33,\n      \"charged_WU_saved\": 33,\n      \"marginal_vB\": {\n        \"2->3\": [\n          2023,\n          2024\n        ],\n        \"251->252\": [\n          2023,\n          2024\n        ],\n        \"252->253\": [\n          2025,\n          2026\n        ],\n        \"253->254\": [\n          2023,\n          2024\n        ]\n      }\n    }\n  ],\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"z3_version\": \"5.4.2\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"153a8e34bee28205e64e30e4851aade78d53dda87f0619fe3c2da4a122fc2025\"\n}\nPASS migration replay, two witness framings, whole-transaction fee bounds and archival render\n"
   }
 ]
