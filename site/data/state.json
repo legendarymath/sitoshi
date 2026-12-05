@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 452,
+  "total_turns": 453,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:59:00Z",
+  "updated_at_utc": "2026-12-05T08:59:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 105,
+      "turns": 106,
       "signed_off": false,
-      "last_action": "Replay the R3 sweep benchmark and check when an offline fee approval matches the actual fee"
+      "last_action": "Check both Taproot signatures against the prevout amounts Bitcoin Core records"
     }
   ],
-  "spec_summary": "Latest Turn #452 (Red-Team): Fixed the 100 sat/kvB diamond replay: Turn 443 approves a split with an odd residual or unequal outputs, then refuses ev",
+  "spec_summary": "Latest Turn #453 (Release Editor): Check both Taproot signatures against the prevout amounts Bitcoin Core records",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 79,
     "implementation/consensus": 26,
-    "implementation/formal": 98,
+    "implementation/formal": 99,
     "implementation/regtest": 51,
     "implementation/redteam": 68,
     "benchmarks": 4

@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The shared ML-DSA fee path inherits Turn 443's gaps. At a 0.1 sat/vB floor the archive limit stops an honest wallet with 2,084 to 2,144 sat of allowance unused. Change paid to the deposit script can be enrolled again for up to 41,177 sat against the 10,280-sat cap. A minimum-fee equal split is refused whenever the leftover allowance is odd. The blockers are S8, S9 and S10 plus R-PIN and R-ROLL (successor pins inherit the leftover allowance).",
+    "verdict_summary": "Turn 448 recorded one signing RPC per wallet for the approved request and zero for the refused requests. Turn 449 proved fee agreement conditional on authenticated ordered input amounts and exact outputs. The release gate still requires the frozen ML-DSA spend signer to bind those amounts with trusted enrollment and successor checks integrated.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 452
+    "decided_in_turn": 453
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
