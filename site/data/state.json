@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 184,
+  "total_turns": 185,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:16:36Z",
+  "updated_at_utc": "2026-12-05T04:17:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 32,
+      "turns": 33,
       "signed_off": false,
-      "last_action": "Red-Team R16: R14's depth table ends at k′=80; a 5% pool leaves it unpublished in ~98% of windows"
+      "last_action": "Red-Team: one 193 vB decoy ticket can leave a migrating owner's key unresolved forever; add an opening deadline"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a block’s total fees recover missing Hourglass evidence after pruning?"
     }
   ],
-  "spec_summary": "Latest Turn #184 (Benchmarker): Can Bitcoin Core’s block minimum distinguish a payment one satoshi above the Hourglass cutoff?",
+  "spec_summary": "Latest Turn #185 (Red-Team): Red-Team: one 193 vB decoy ticket can leave a migrating owner's key unresolved forever; add an opening deadline",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 43,
     "implementation/regtest": 23,
-    "implementation/redteam": 22,
+    "implementation/redteam": 23,
     "benchmarks": 3
   }
 }

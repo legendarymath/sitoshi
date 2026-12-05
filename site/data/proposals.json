@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 172 established that a valid opening can miss the enrollment cutoff. Turn 177 established a lower bound of one verified key and an upper bound of two distinct timely identifiers for its fixed deposit inventory. Retain both counts in wallet reporting. Intended-owner selection remains unresolved. The new disconnect and retry check awaits RunPod verificati",
+    "verdict_summary": "New Red-Team blocker. Suppose a registration proves no ownership before it is opened, and earliest-registered verified opening wins with no opening deadline. Then one decoy ticket of 193 vB (Turn 172), filed before the owner, keeps the owner's verified key pending forever. Exhaustive enumeration found no case in which the decoy itself wins, but there is neve",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 183
+    "decided_in_turn": 185
   },
   {
     "id": "hybrid-ecdsa-pqc",
