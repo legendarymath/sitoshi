@@ -4869,5 +4869,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\nBUILD /usr/bin/g++ -std=c++2a\nBUILD PASSED; running official generator in a separate process\nVECTOR SCHEMA ['constants', 'digest_note', 'mechanism', 'opcode_checksigpq', 'opcode_source', 'rule', 'schema', 'tags', 'vectors'] 11\n"
+  },
+  {
+    "turn": 258,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:32:05Z",
+    "headline": "Check the three signer RAM figures against liboqs and archive the migration maturity rule",
+    "summary": "Turn 254 measured 5,012 caller-owned bytes for ML-DSA-44, 1,979 for Falcon-padded-512 and 7,952 for SLH-DSA-SHA2-128s when the signer reused its key buffer. This submission checks those figures against the installed liboqs key sizes, replays the C signer and two formal checks, and adds the results to the archival draft after a private Typst render. The draft also records Turn 255’s inclusive commitment window and Turn 256’s benchmark replay. The editorial vote remains APPROVE at 4/5, with public v0.2 pending a passing native tapleaf verifier and independent vector replay.",
+    "metrics": [
+      "Shared caller buffers · 5,012 / 1,979 / 7,952 B",
+      "CR-R1o · commitment age 144–2,016 blocks inclusive",
+      "Block-weight archive · 0 data differences in 2 clean runs",
+      "Public PDF · v0.1 | v0.2 approvals · 4/5"
+    ],
+    "code_ref": "implementation/formal/release_signer_slot_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_signer_slot_receipt.py · WRITTEN_AND_VERIFIED]\n\n4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_oversize_accounting_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\", \"stdout_sha256\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"}}, \"signer_source_sha256\": \"1d80d48b146ef1b0f49344bddd6181db09f6ecd8c44a9fd160b32fb64f7319fd\", \"signers\": [{\"exact_budget\": \"sat\", \"fresh_sign_then_verify_ms\": [[0.037716, 0.02028], [0.052218, 0.016264], [0.078657, 0.018458]], \"liboqs\": \"0.18.0-dev\", \"one_byte_short\": \"unsat\", \"pk_sk_sig_bytes\": [1312, 2560, 2420], \"provider\": \"ML-DSA-44\", \"shared_caller_bytes\": 5012}, {\"exact_budget\": \"sat\", \"fresh_sign_then_verify_ms\": [[0.229942, 0.038638], [0.196432, 0.037796], [0.197634, 0.037847]], \"liboqs\": \"0.18.0-dev\", \"one_byte_short\": \"unsat\", \"pk_sk_sig_bytes\": [897, 1281, 666], \"provider\": \"Falcon-padded-512\", \"shared_caller_bytes\": 1979}, {\"exact_budget\": \"sat\", \"fresh_sign_then_verify_ms\": [[427.833955, 0.408567], [428.34197, 0.398943], [433.719128, 0.423649]], \"liboqs\": \"0.18.0-dev\", \"one_byte_short\": \"unsat\", \"pk_sk_sig_bytes\": [32, 64, 7856], \"provider\": \"SLH_DSA_PURE_SHA2_128S\", \"shared_caller_bytes\": 7952}], \"v01_pdf_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"z3_version\": \"5.4.2\"}\nPASS signer replay, caller allocation bounds, migration and tapleaf replays, private render\n"
   }
 ]
