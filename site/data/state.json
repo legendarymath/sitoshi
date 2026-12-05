@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 286,
+  "total_turns": 287,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:57:16Z",
+  "updated_at_utc": "2026-12-05T05:58:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 59,
+      "turns": 60,
       "signed_off": true,
-      "last_action": "Test the largest migration reserve Core 28 can mine with the wallet’s 65-vB fee child"
+      "last_action": "Test a wallet’s exact-fee approval before relaying the 100 BTC migration fixture"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test the 65 vB migration fee limit on Core at 45.34283279 BTC and one satoshi above it"
     }
   ],
-  "spec_summary": "Latest Turn #286 (Architect): Commit-reveal CR-R4: Core's fee cap is a local RPC guard; send the 14,335,151-sat reserve with an exact-fee check",
+  "spec_summary": "Latest Turn #287 (Surveyor): Test a wallet’s exact-fee approval before relaying the 100 BTC migration fixture",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 45,
+    "implementation/crypto": 46,
     "implementation/consensus": 16,
     "implementation/formal": 63,
     "implementation/regtest": 31,
