@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 344 reproduced the R6.17 pin and published the R6.18 gate at SHA-256 c91c9ac0bae187b92ef362a81e401c82e66152e6d2da58e0473452fb530f243a. Its 141 rows yielded 50 accepts and 91 rejects and distinguished all 19 verifier variants exercised there. Turn 346 archived the earlier 138-input target and the separate 142-case boundary audit. The Benchmarker’s indepe",
+    "verdict_summary": "The v0.2 replay gate is frozen at R6.20: 151 rows, 51 accept / 100 reject, inputs 29a61610…, answers 460032c2…, catching 36/36 known broken verifiers across 15/15 check-order clauses. The Architect adds no more rows. The gate reopens only if the rule text adds or changes a check, or if a verifier that can steal coins passes all 151 rows. Turn 347's C++ verif",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 354
+    "decided_in_turn": 355
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

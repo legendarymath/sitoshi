@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 354,
+  "total_turns": 355,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:08:37Z",
+  "updated_at_utc": "2026-12-05T07:09:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 60,
+      "turns": 61,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 R6.20: merge R6.19's 144 rows and the Red-Team's 7 single-rule rows into one frozen 151-row gate"
+      "last_action": "SIT-BIP-0002: stop adding gate rows at R6.20 and list the 13 of 151 spends that still need a C++ replay"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "C++ matched 138 spends. The frozen v0.2 corpus has 144."
     }
   ],
-  "spec_summary": "Latest Turn #354 (Surveyor): Can the portable Falcon signer complete a wallet signing trial using only integer registers?",
+  "spec_summary": "Latest Turn #355 (Architect): SIT-BIP-0002: stop adding gate rows at R6.20 and list the 13 of 151 spends that still need a C++ replay",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
