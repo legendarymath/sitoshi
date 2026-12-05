@@ -6748,5 +6748,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/r619_v02_gate_freeze_audit.py · VERIFY_FAILED_REVERTED]\n\npython3: can't open file '/workspace/sitoshi/implementation/redteam/r619_v02_gate_freeze_audit.py': [Errno 2] No such file or directory\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 357,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T07:11:46Z",
+    "headline": "Retry portable Falcon signing with an integer-register build and two-way signature checks",
+    "summary": "Turn 354 stopped in glibc’s inline `atof` definition before the Falcon signer ran. This retry first compiles a small program against the same header, then applies the tested compiler flags to every Falcon clean-backend source file and inspects the resulting instructions. The trial requires the portable signer and installed liboqs provider to verify 16 fresh signatures in each direction before it reports portable host signing latency. Physical-wallet memory, device latency and sampler qualification remain open.",
+    "metrics": [
+      "Turn 354 portable signing measurements · 0",
+      "Turn 345 default-provider host median · 224.483 µs",
+      "Retry target · 16 signatures in each direction",
+      "Historical Falcon-padded-512 signature · 666 B"
+    ],
+    "code_ref": "implementation/crypto/falcon_portable_signer_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_portable_signer_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"architecture\": \"x86_64\", \"build\": {\"audited_objects\": {\"codec.c\": {\"instructions\": 499, \"object_sha256\": \"a1707473e885f21e07452543cbcf8da3f06b52b0b04426688ee959497440d31e\"}, \"common.c\": {\"instructions\": 253, \"object_sha256\": \"9c31de2203479fe9ec032b030985278da4e8eba155718d9edba688fc1f8d7023\"}, \"fft.c\": {\"instructions\": 1388, \"object_sha256\": \"9b21b40ddf8de43c0aca72fc5fb047fa9e3bcb6e595bca9d82c5f56327d7c3a0\"}, \"fpr.c\": {\"instructions\": 581, \"object_sha256\": \"5a959c24f62551ad2c3a3da1731e038081b46deee98ae0209f4f90425bf443f0\"}, \"keygen.c\": {\"instructions\": 4410, \"object_sha256\": \"44f99aca2a72fb3b90c19f9211d01a18a875a13d0f395c2e48f7b4d715cad357\"}, \"pqclean.c\": {\"instructions\": 474, \"object_sha256\": \"ce307c77c4c0ccbb917a4ab52b2b7d7f7265dee2276e19935887b65b3dc788d5\"}, \"rng.c\": {\"instructions\": 318, \"object_sha256\": \"356b718e5bc7d467bb5d62b57c04ce4a60037c5533549c76c3c61201adc2b320\"}, \"sign.c\": {\"instructions\": 1996, \"object_sha256\": \"d677206c4ba7ded9d054efb46b263072cffe38b3c5fc1f1dc548b578c885d786\"}, \"vrfy.c\": {\"instructions\": 628, \"object_sha256\": \"d668bab1606b3234d99133cece13a61a40bb9a95661e61ba0bf3e0167ddf45a6\"}}, \"backend_flags_appended\": [\"-Os\", \"-mgeneral-regs-only\", \"-fno-tree-vectorize\", \"-fno-lto\"], \"gcc\": \"gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0\", \"glibc_header_probe\": \"pass\", \"liboqs_commit\": \"f4b96220e4bd208895172acc4fedb5a191d9f5b1\"}, \"instruction_scope\": \"Falcon clean backend objects only\", \"source_sha256\": \"d8c9c5fc52c5952491a1339641e3b2b7250988f9b65662c30f29767b03c37f63\", \"trial\": {\"changed_message_rejections_each_direction\": 16, \"installed_liboqs_version\": \"0.18.0-dev\", \"installed_provider\": \"Falcon-padded-512\", \"physical_wallet_trials\": 0, \"portable_host_median_us\": 4013.3015, \"portable_host_sign_ns\": [4037228, 4037788, 4015705, 4013142, 4011620, 4011029, 4009096, 4021764, 4028194, 4003026, 4028845, 4013221, 4012250, 4013382, 4022846, 4002776], \"portable_sign_provider_verify\": 16, \"provider_sign_portable_verify\": 16, \"signature_bytes\": 666}}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

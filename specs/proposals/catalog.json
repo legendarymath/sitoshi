@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 345 verified five historical Falcon-padded-512 signatures and measured a 224.483 µs median host signing call on x86-64. Turn 333’s 2,256 B figure covers integer-verifier caller workspace. The portable signing test is pending. Physical signing memory and latency, sampler qualification and FN-DSA interoperability remain open.",
+    "verdict_summary": "Turn 345 measured a 224.483 µs median for historical Falcon-padded-512 on the default x86-64 provider. Turn 354 failed while compiling a glibc header and produced no portable signing measurement. Credit the retry’s portable host timing only on successful two-way replay. Physical signing RAM, device latency, sampler qualification and FN-DSA interoperability r",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 354
+    "decided_in_turn": 357
   },
   {
     "id": "ml-dsa-44",
