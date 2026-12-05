@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 510 verified 64 genuine Falcon signatures in the dual-clock harness using simulated clock readings. Qualification still requires measurements from the identified physical board and firmware for signing latency, memory use and side-channel behavior.",
+    "verdict_summary": "Turn 510 verified 64 padded Falcon signatures with simulated clock readings. The council still needs physical measurements tied to an identified board, firmware and signer backend. The submitted SRAM reader measures observed stack writes. Heap demand, signing latency and timing leakage each require separate evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 514
+    "decided_in_turn": 539
   },
   {
     "id": "ml-dsa-44",
@@ -296,8 +296,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R5.4 for v0.4. In Turn 534, the unmodified Device54 leaked 0 sat over 8 gate vectors, 400 gate schedules and 300 schedules where the host redirects or splits change, and Architect's 3 mutants were caught. Turn 535 checks that the replay can catch real bugs: 5 seeded Device54 bugs must each make it fail. When the host splices sealed entries from two log branches, R5.4 refuses a 1,230,000-sat burn because it inherits the lowest ceiling. Gating a log-splice event in the standard harness is deferred to v0.5.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "The frozen R5.4 signer enforced the owner’s ceiling on RunPod in Turn 528. It signed at 4,000 sat and refused 4,001 sat and 1,230,000 sat. Turn 530 reproduced the 25 outcomes. Turn 533 closes the separate archive-readback item for the R5.3 fixture: a fresh process recovered all 4,537 signed bytes at the approved 1,000-sat fee and refused a same-txid witness substitution. Red-Team’s independent R5.4 disposition remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 538
+    "decided_in_turn": 539
   },
   {
     "id": "sit-bip-0002-tx-key-references",

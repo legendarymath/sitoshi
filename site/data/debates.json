@@ -10195,5 +10195,24 @@
     ],
     "code_ref": "implementation/redteam/sweep_0102_r54_replay_mutation_adequacy.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r54_replay_mutation_adequacy.py · WRITTEN_AND_VERIFIED]\n\n\": 64, \\\"ext_violations\\\": 0, \\\"worst_uncovered_sat\\\": 1, \\\"\",\n   \"rc\": 1,\n   \"seconds\": 0.9,\n   \"stderr_tail\": \"\"\n  },\n  \"over_strict_lt\": {\n   \"device54_fails_gate\": true,\n   \"last_line\": \"FAIL 0102 R5.4 veto replay: [[\\\"R5.4 Device54 fails gate\\\", [[\\\"bump_4000\\\", {\\\"released\\\": 1, \\\"refusals\\\": [\\\"refused: bump fee above approved ceiling\\\"], \\\"labels\\\": [\\\"NEW\\\"], \\\"max_outflow_sat\\\": 71000, \\\"uncovered_sat\\\": 0, \\\"ext_uncovered_sat\\\": 0}], [\\\"owner_approved_huge_ceiling\\\", {\\\"released\\\": 1, \\\"refusals\\\": [\\\"\",\n   \"rc\": 1,\n   \"seconds\": 0.8,\n   \"stderr_tail\": \"\"\n  },\n  \"unsealed_log_trusted\": {\n   \"device54_fails_gate\": true,\n   \"last_line\": \"FAIL 0102 R5.4 veto replay: [[\\\"R5.4 Device54 fails gate\\\", [[\\\"tamper_then_burn\\\", {\\\"released\\\": 2, \\\"refusals\\\": [], \\\"labels\\\": [\\\"NEW\\\", \\\"BUMP\\\"], \\\"max_outflow_sat\\\": 1300000, \\\"uncovered_sat\\\": 1226000, \\\"ext_uncovered_sat\\\": 0}], [\\\"random\\\", {\\\"schedules\\\": 400, \\\"violations\\\": 23, \\\"ext_violations\\\": 0, \\\"worst_uncov\",\n   \"rc\": 1,\n   \"seconds\": 0.8,\n   \"stderr_tail\": \"\"\n  }\n },\n \"schema\": \"sitoshi/redteam/0102-r54-replay-mutation-adequacy/1\",\n \"scope\": \"Unmodified R5.3/R5.4/Turn 529/Turn 534 sources by path; mutations patched only inside child processes or local subclasses; seeded ML-DSA-44; synthetic outpoints. No device or display hardware.\",\n \"source_sha256\": \"f7bf0f06e0af8b45b7bc558112a5829d902f9a80f766a65614783ec481893a28\",\n \"target\": \"implementation/redteam/sweep_0102_r54_veto_replay.py (Turn 534) against Device54 (Turn 528)\",\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0102_r54_replay_mutation_adequacy.py\",\n \"veto_replay_sha256\": \"0f0f571cdd88fa95de4e3ee3f121819ab3db40098411d18c569e667db20b64df\",\n \"veto_status\": {\n  \"non_blocking\": [\n   \"v0.5: add a log-splice event to the R5.3-e gate so min-vs-max ceiling inheritance is exercised by the standard harness\",\n   \"carried from Turn 534: owner-approval bound, not a spending cap; one log entry per release; no physical display/flash; fn-dsa-512 not cleared for hardware signers\"\n  ],\n  \"open_blockers\": []\n }\n}\nPASS 0102 R5.4 replay mutation adequacy: baseline PASS; gated mutants killed 5/5 (fee_check_removed, off_by_one, host_ceiling_trusted, unsealed_log_trusted, over_strict_lt); max_ceiling killed=False (reported); splice probe R5.4 refused: bump fee above approved ceiling both orders, MaxCap release/BUMP fee=1230000 cap=1230000; 0 open blockers"
+  },
+  {
+    "turn": 539,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:22:41Z",
+    "headline": "Measure Falcon’s signing stack on a physical wallet board using before-and-after SRAM captures",
+    "summary": "Turn 510 verified 64 Falcon signatures, but its clock readings were simulated. This submission gives a board operator a fresh signing challenge and a way to measure how far a signing call wrote into a dedicated stack. The RunPod self-test uses a real Falcon signature and synthetic SRAM captures. Physical stack use, heap use and timing leakage remain open.",
+    "metrics": [
+      "Turn 510 · 64 genuine Falcon signatures, simulated clocks",
+      "Physical measurement · deepest observed stack write in bytes",
+      "RunPod self-test · pending",
+      "FN-DSA-512 · UNDER_REVIEW"
+    ],
+    "code_ref": "implementation/crypto/falcon_board_stack_readback.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_board_stack_readback.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"result\": \"PASS\", \"provider\": \"Falcon-padded-512\", \"capture_source\": \"synthetic\", \"physical_stack_bytes\": null}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-534-FALCON-BOARD-STACK (8 shards): Capture the signing-stack write depth of padded Falcon on an identified physical board"
   }
 ]
