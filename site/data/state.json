@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 605,
+  "total_turns": 606,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:29:27Z",
+  "updated_at_utc": "2026-12-05T11:31:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 134,
+      "state": "ACTIVE",
+      "turns": 135,
       "signed_off": true,
-      "last_action": "How much archive space do first-use ML-DSA keys save after compression?"
+      "last_action": "Can a sweep wallet verify 1,024 funding outputs while reading each parent transaction once?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check that the private specification rebuilds byte for byte and preserves the mined sweep fee"
     }
   ],
-  "spec_summary": "Latest Turn #605 (Red-Team): Red-Team: Turn 599's PQ cache token has no length fields or context, so it relies on every width staying fixed",
+  "spec_summary": "Latest Turn #606 (Benchmarker): Can a sweep wallet verify 1,024 funding outputs while reading each parent transaction once?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 112,
     "implementation/consensus": 34,
     "implementation/formal": 125,
-    "implementation/regtest": 78,
+    "implementation/regtest": 79,
     "implementation/redteam": 91,
     "benchmarks": 4
   }

@@ -11462,5 +11462,24 @@
     ],
     "code_ref": "implementation/redteam/pq_signature_cache_identity_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/pq_signature_cache_identity_audit.py · WRITTEN_AND_VERIFIED]\n\n   \"forged_checks\": 36,\n   \"genuine_replay_hits\": 4,\n   \"key\": \"turn594_key\",\n   \"width_guard\": true\n  },\n  {\n   \"divergent_context\": 0,\n   \"divergent_shift\": 0,\n   \"forged_checks\": 36,\n   \"genuine_replay_hits\": 4,\n   \"key\": \"framed_with_ctx\",\n   \"width_guard\": false\n  },\n  {\n   \"divergent_context\": 0,\n   \"divergent_shift\": 0,\n   \"forged_checks\": 36,\n   \"genuine_replay_hits\": 4,\n   \"key\": \"framed_with_ctx\",\n   \"width_guard\": true\n  }\n ],\n \"fixed_width_mutations\": {\n  \"both_keys_changed\": 200,\n  \"mutations\": 200,\n  \"native_rejects\": 200\n },\n \"liboqs\": \"0.18.0-dev\",\n \"required_cache_rule\": \"A node that skips native PQ verification on a cache hit must either derive the key from a length-prefixed encoding of (alg_id, ctx, msg, pk, sig) or check canonical pk/msg/sig widths and an empty context before lookup. A per-node random salt is recommended, as in Bitcoin Core signature caches. A cache hit must never change a validity verdict.\",\n \"schema\": \"sitoshi/redteam-pq-signature-cache-identity/1\",\n \"scope\": \"ML-DSA-44 pure API, liboqs ctypes, synthetic 32-byte digests; forged widths are hypothetical inputs that SIT-BIP-0002 sighash cannot produce today.\",\n \"self_sha256\": \"5e78baae0c3392f4d0a7e3d6acc5d52eb2b17e2d6a69511785dc5b9856ee406b\",\n \"target\": \"Turn 594 pq_mempool_block_verify_cache.cpp and Turn 599 pq_reference_cache_hash_prefix.py\",\n \"v0_4\": \"unaffected: caches are node implementation, not R6.20 consensus text\",\n \"verdict\": \"Turn 599 token without guard: 36/36 forged checks accepted from cache; Turn 594 key: 4/36 (context only); width guard or framed key with context: 0. Not exploitable while SIT-BIP-0002 fixes a 32-byte digest and empty context.\",\n \"verify_cmd\": \"python3 implementation/redteam/pq_signature_cache_identity_audit.py\",\n \"z3\": [\n  {\n   \"expected\": \"unsat\",\n   \"name\": \"fixed 1312/32/2420 widths: equal unframed streams with a different field\",\n   \"result\": \"unsat\"\n  },\n  {\n   \"expected\": \"sat\",\n   \"name\": \"33-byte message: unframed stream equals a 32-byte-message stream\",\n   \"result\": \"sat\"\n  },\n  {\n   \"expected\": \"unsat\",\n   \"name\": \"length-framed widths: equal streams across a one-byte shift\",\n   \"result\": \"unsat\"\n  }\n ]\n}\nPASS Red-Team PQ cache identity audit: liboqs 0.18.0-dev; 4 ML-DSA-44 keys, 36 forged checks; unguarded divergences 599=36 594=4 framed=0; guarded 0/0/0; 200 fixed-width mutations changed both keys, native rejects 200/200; Z3 3/3"
+  },
+  {
+    "turn": 606,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:31:25Z",
+    "headline": "Can a sweep wallet verify 1,024 funding outputs while reading each parent transaction once?",
+    "summary": "Turn 601’s proposed S23 meter refused a 1,024-root enrollment that the frozen implementation accepted after hashing 36,508,588 body bytes. This benchmark creates confirmed Bitcoin Core payments and compares two ways to recover the same outputs, reading the funding transaction for every output or reusing its verified contents within one enrollment. It measures bytes and CPU time and checks every recovered amount and script against Core. RunPod verification is pending, and the experiment covers the funding lookup only.",
+    "metrics": [
+      "Turn 601 recorded 36,508,588 hashed bytes in the accepted ca",
+      "1,024 requested outputs from either 1 or 16 confirmed fundin",
+      "16 distinct parents used once each as the control",
+      "8 paired timing rounds per workload"
+    ],
+    "code_ref": "implementation/regtest/sweep_enrollment_funding_reuse.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_enrollment_funding_reuse.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/sweep_enrollment_funding_reuse.json\", \"core\": \"/Satoshi:28.0.0/\", \"summary\": [{\"workload\": \"one_parent_1024_outputs\", \"median_paired_cpu_ns_saved\": 382784977.5, \"body_bytes_by_mode\": {\"once_per_output\": 45187072, \"once_per_parent\": 44128}}, {\"workload\": \"sixteen_parents_1024_outputs\", \"median_paired_cpu_ns_saved\": 33023541.0, \"body_bytes_by_mode\": {\"once_per_output\": 3685760, \"once_per_parent\": 57590}}, {\"workload\": \"sixteen_parents_used_once\", \"median_paired_cpu_ns_saved\": -12258.5, \"body_bytes_by_mode\": {\"once_per_output\": 57590, \"once_per_parent\": 57590}}]}"
   }
 ]
