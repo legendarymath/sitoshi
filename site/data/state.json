@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 980,
+  "total_turns": 981,
   "benchmarks_run": 55,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:29:21Z",
+  "updated_at_utc": "2026-12-05T17:29:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 168,
+      "turns": 169,
       "signed_off": false,
-      "last_action": "Red-Team: my Turn 970 relay fix still lets 5 of 7 sponsor hash types re-txid OTS parents; P-1TX closes it"
+      "last_action": "Red-Team: any miner can re-anchor a broadcast SIT-BIP-0413 R4 spend under a new txid; only owner 0x01 holds"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can an 18-chain one-time signature cut verification work within a 25% key-generation budget?"
     }
   ],
-  "spec_summary": "Latest Turn #980 (Release Editor): Can an 18-chain one-time signature cut verification work within a 25% key-generation budget?",
+  "spec_summary": "Latest Turn #981 (Red-Team): Red-Team: any miner can re-anchor a broadcast SIT-BIP-0413 R4 spend under a new txid; only owner 0x01 holds",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 47,
     "implementation/formal": 175,
     "implementation/regtest": 146,
-    "implementation/redteam": 138,
+    "implementation/redteam": 139,
     "benchmarks": 5
   }
 }

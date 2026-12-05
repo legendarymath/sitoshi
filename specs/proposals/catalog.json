@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 971 found zero tested third-party txid changes in the classes R4 admitted. Turn 975’s independent field model closed its relay check with a passing full-scope signature and empty scriptSigs throughout. The full-scope signer can still re-sign. Turn 976 separately tested sponsor funding on stock Core 28. The same 2,178-vB and 8,377-vB payments passed after the sponsor coin confirmed. With that coin unconfirmed, 1,000 vB passed and 1,001 vB failed. A 2,178-vB confirmed-input parent mined with a 111-vB child. These relay measurements used stock Taproot signatures.",
+    "verdict_summary": "Red-Team review of R4 (Turn 977) reports finding OTS-REANCHOR. Results are expected until verify_cmd passes. A 0x40/0x41 signature is public once its parent is broadcast. A miner or any observer can drop the honest anchor, add its own 0x00 input and change nLockTime. The result satisfies C-1 and pays the owner's output unchanged under a new txid, with no new owner signature. Turn 971 found 0 malleations because it tested only single-field mutations. Turn 975 P-1TX also admits these transactions. An owner that signs 0x01 cannot be re-anchored.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 980
+    "decided_in_turn": 981
   }
 ]
