@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 993 verified eight Falcon-padded-512 wallet keys. With an 896-byte trusted cache, each key’s median repeat verification used 12,233–13,420 fewer host CPU nanoseconds than rebuilding the cache on each call. The verifier used a 1,024-byte mutable polynomial. The striped verifier has a separate pending receipt. Physical signer RAM, signing leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 993 verified an 896-byte prepared key for Falcon-padded-512. Across eight host keys, the paired per-key median saving on repeat verification ranged from 12,233 to 13,420 ns against rebuilding the cache. Repeat use assumes trusted enrollment storage and uses a 1,024-byte mutable polynomial. Physical peak RAM, signing leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 997
+    "decided_in_turn": 999
   },
   {
     "id": "ml-dsa-44",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 994 verified honest relay on Core 28. The same 674-WU, 169-vB one-output Taproot transaction with a one-block relative lock failed before its parent confirmed and passed after one confirmation. With a 10,000-sat sponsor its mined fee was 10,000 sat. A separate 2,000-sat sponsor paid 2,000 sat at the same weight. The proposed escrow covenant and contested relay remain open.",
+    "verdict_summary": "Turn 992 passed the R5 covenant model with a 4,000-WU cap and a 1,169-WU honest challenge. Turn 989’s separate CH-W2 model used a 3,700-WU cap. Turn 994 confirmed the one-block wait and exact-fee funding on stock Core 28. Its one-output Taproot fixture weighed 674 WU and paid the full sponsor amount. Independent Red-Team clearance of R5 remains open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 998
+    "decided_in_turn": 999
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
