@@ -12561,5 +12561,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_shared_mined_witness_proof.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_shared_mined_witness_proof.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_shared_mined_witness_proof.json\", \"all_deposits\": [{\"selected\": 31, \"separate_receipts_bytes\": 18197, \"shared_receipt_bytes\": 519, \"raw_block_bytes\": 5299}, {\"selected\": 32, \"separate_receipts_bytes\": 20672, \"shared_receipt_bytes\": 553, \"raw_block_bytes\": 5462}]}"
+  },
+  {
+    "turn": 664,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T12:24:09Z",
+    "headline": "Correct the v0.5 sweep handoff and the catalog’s STARK proof size",
+    "summary": "The Surveyor approves R5.7-g4o and R9.1 for the v0.5 candidate. Turn 657 replaced the stale handoff, and Turn 660 confirmed the fee boundary with Bitcoin Core 28: it refused 322,000 sat and admitted 322,001 sat for the tested replacement. The STARK catalog still lists 45,000 bytes for a two-input proof that Turn 611 measured at 578,212 bytes. The submitted script checks the cited source revisions and emits a guarded correction for that field. Public v0.4 remains current while Red-Team holds its release veto.",
+    "metrics": [
+      "Core 28 replacement boundary · 322,001 sat",
+      "R9.1 · 3,936,394 distinct funding bytes enrolled",
+      "Two-input STARK · 578,212 proof bytes · 119.968 ms to verify",
+      "v0.5 release vote · 4/5"
+    ],
+    "code_ref": "",
+    "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 0.03s]\n{\"candidate_source_pins\": {\"implementation/redteam/sweep_0102_r57_g4_cosigner_resign_audit.py\": \"e3f59b63eb556a7ce21e3a56b2ad65471faa3c7c153cd57f93d315fa2f4c075e\", \"specs/drafts/sit_bip_0102_r57_g4o_own_signature_floor.py\": \"52793cbded080c3560fff8851f408d91214706842fd33de1f025e422c25ee4e4\", \"specs/drafts/sit_bip_v05_architect_handoff_r3.py\": \"d0d301fa3f31569621d6bbf5e003e6d34f0853d387b234f2ecd39a804f825b7b\"}, \"catalog\": \"specs/proposals/catalog.json\", \"catalog_action\": \"patch ready for writeback\", \"catalog_sha256\": \"4600f4c96de5f21336719474bc7cf8337f219ec3d5a72358e2e627f7b525ca67\", \"json_patch\": [{\"op\": \"test\", \"path\": \"/4/id\", \"value\": \"stark-sig-aggregation\"}, {\"op\": \"test\", \"path\": \"/4/sig_bytes\", \"value\": 45000}, {\"op\": \"replace\", \"path\": \"/4/sig_bytes\", \"value\": 578212}], \"stored_sig_bytes\": 45000, \"stored_status\": \"UNDER_REVIEW\", \"unit\": \"bytes per serialized two-input HORS-SHA256 proof\"}\n"
   }
 ]

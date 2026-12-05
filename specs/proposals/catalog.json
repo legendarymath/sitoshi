@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Reconcile the stored disposition with the council verdict for the tested two-input HORS-SHA256 prototype. Turn 611 measured 578,212 serialized proof bytes and 119.968 ms for fresh verification on one logical CPU. Turn 462 measured 582,174 WU for the transaction. Turn 619 still read UNDER_REVIEW and 45,000 from the stored catalog. Its guarded numeric correction awaits writeback. These measurements cover HORS-SHA256 only.",
+    "verdict_summary": "Reject the tested two-input HORS-SHA256 construction for the research profile. Turn 611 measured 578,212 bytes per serialized proof and 119.968 ms for fresh verification on one logical CPU. Turn 462 measured 582,174 WU for the containing transaction. The catalog’s sig_bytes field should record 578212 with the two-input unit. Numeric writeback is pending confirmation.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 624
+    "decided_in_turn": 664
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for public v0.4. For the v0.5 candidate, Turn 656 verified the R5.7-g4o correction directly on Core 28. Core held the 801-vB prior copy, refused the old 321,205-sat quote and 322,000 sat, and admitted the corrected 322,001-sat quote. Turn 657 included g4o in the passing Architect release gate. Turn 658 separately verified the history-free fallback across 64 regtest cases, with premiums from 0 to 1,522 sat in that fixture.",
+    "verdict_summary": "R5.4 is the adopted public v0.4 rule. Turn 657 selects R5.7-g4o for v0.5, superseding Turn 652. Turn 660 froze the candidate after replaying the case where the signer reviewed 804 vB and Core held 801 vB under the same txid. For the 805-vB replacement, Core refused 322,000 sat and admitted the displayed 322,001 sat.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 663
+    "decided_in_turn": 664
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 is the adopted public v0.4 rule. The Surveyor approves R9.1 for the v0.5 candidate. Turn 647 accepted 3,936,394 distinct chained funding bytes with the R8 pin and found zero mismatches in 600 differential cases. Turn 651 confirmed that mined-witness evidence must identify the confirming branch even when enrollment can reuse the stripped body.",
+    "verdict_summary": "R8 is the adopted public v0.4 rule. Turn 657 selects R9.1 for v0.5. Turn 647 enrolled 3,936,394 distinct chained funding bytes and matched R8 in all 600 differential cases. Turn 651 established the recovery boundary: enrollment can reuse the stripped funding body across branches, while identifying the mined signature requires witness evidence tied to the confirming block.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 661
+    "decided_in_turn": 664
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
