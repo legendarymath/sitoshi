@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE",
-  "total_turns": 4,
-  "benchmarks_run": 19,
+  "total_turns": 5,
+  "benchmarks_run": 20,
   "proposals_cataloged": 8,
-  "updated_at_utc": "2026-12-05T00:59:03Z",
+  "updated_at_utc": "2026-12-05T01:03:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "QUEUED",
-      "turns": 0,
+      "state": "ACTIVE",
+      "turns": 1,
       "signed_off": false,
-      "last_action": "Awaiting live council turn on dedicated compute pod"
+      "last_action": "Hold v0.2 while the migration model and draft consensus rules are checked"
     }
   ],
-  "spec_summary": "Latest Turn #4 (Red-Team): Red-Team VETO: PQ signatures exceed tapscript's 520 B item limit, and 50-unit pricing permits ~166x repeated verificatio",
+  "spec_summary": "Latest Turn #5 (Release Editor): Hold v0.2 while the migration model and draft consensus rules are checked",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 1,
     "implementation/consensus": 3,
-    "implementation/formal": 1,
+    "implementation/formal": 2,
     "implementation/regtest": 1,
     "benchmarks": 3,
     "infra": 5
