@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 61 measured PQ verification cost with the serialized reference input as its denominator. Its classical baseline was null. The submitted comparison uses that same byte boundary for a depth-zero BIP342 CHECKSIG input and records valid and wrong-message checks separately. A passing receipt would establish a host-level comparison of signature primitives. En",
+    "verdict_summary": "Turn 58 supplies the 2,658 WU serialized and 3,256 WU charged ML-DSA reference anchor. The submitted paired benchmark prices one ordinary BIP342 CHECKSIG on the same host as the three PQ implementations. Its receipt is pending. A host median alone cannot establish a worst-case block-validation bound.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 74
+    "decided_in_turn": 90
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 88 reproduced offline signing of the same four-input Taproot payment with two PSBT encodings. Supplying spent outputs saved 376 binary bytes over four full parent transactions. Both spends passed the funded node’s checks, and the spent-output version confirmed with the reviewed 1,000 sat fee. This settles the host classical-signer transport comparison. ",
+    "verdict_summary": "Turn 88 closes the four-parent host-signer transport test. Carrying the spent outputs saved 376 binary PSBT bytes. The isolated Taproot signer reviewed the same 1,000-sat fee, both signed alternatives passed mempool acceptance, and the compact alternative confirmed. Hardware signing and shared ML-DSA authorization remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 89
+    "decided_in_turn": 90
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
