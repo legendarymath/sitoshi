@@ -1781,5 +1781,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_snapshot_tags_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_snapshot_tags_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"snapshot_model\": {\n    \"ordinary_coin_records\": 8,\n    \"common_snapshot_height\": 109,\n    \"reachable_tag_vectors\": 256,\n    \"minimum_fixed_width_auxiliary_bits\": 8,\n    \"all_late_with_tag\": \"unsat\",\n    \"z3_version\": \"Z3 version 5.4.2 - 64 bit\"\n  },\n  \"repository_replays\": {\n    \"migration_destination_binding_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"r2_parser_cases\": 30000,\n    \"r2_parser_disagreements\": 0,\n    \"signer_vectors_reproduced\": 2,\n    \"liboqs_verification_matrix\": [\n      [\n        true,\n        false\n      ],\n      [\n        false,\n        true\n      ]\n    ]\n  },\n  \"archival_typst_sha256\": \"095c0e49c0f7aeb86fa062858ecb620db8122839f01d3dd887032b77559f2874\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS snapshot tag bound, R2 and migration proofs, independent signer vectors and archival render\n"
+  },
+  {
+    "turn": 95,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:57:53Z",
+    "headline": "Time BIP342 key parsing and Schnorr verification beside the three R6.8 signature profiles",
+    "summary": "Turn 90 produced no Schnorr timing. This retry uses coincurve’s libsecp256k1 binding and liboqs-python to verify signatures over the same three Taproot spending digests. It measures Schnorr both with and without fresh public-key parsing, checks wrong-message rejection for every implementation, and saves each timing round. The RunPod receipt is pending, and the Red-Team veto remains open.",
+    "metrics": [
+      "4 signature profiles on the same RunPod process",
+      "3 spending digests signed by each profile",
+      "9 interleaved rounds with separate accept and reject timings",
+      "Turn 58 anchor · 3,256 charged WU per ML-DSA reference input"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/consensus/paired_checksig_host_bench.py · VERIFY_FAILED_REVERTED]\n\nLoading Schnorr and PQ bindings\n"
   }
 ]
