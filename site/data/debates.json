@@ -4057,5 +4057,23 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_r19_advice_probability_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r19_advice_probability_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"draft_update_requested\": true, \"inclusive_band\": [589, 604], \"independent_omission_model\": {\"maximum_window_probability_percent\": [\"30.371445\", \"30.371446\"], \"omission_rate_at_max_percent\": [\"29.587781\", \"29.587782\"], \"window_probability_at_30_percent\": [\"28.099887\", \"28.099888\"]}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"rendered_typst_source_sha256\": \"f00958b2ba0fc3e22d4c7b249446a19de1c97adb32b26951591a7e3603e939e7\", \"source_sha256\": {\"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"implementation/formal/release_hourglass_r18_table_identity_z3.py\": \"ce2e47febbc98f522cf1bb1b30187bcfbdd11ea5ee3e41b681a50abf7ff1a28f\", \"specs/drafts/sit_bip_0401_r19_count_all_paid_bid.py\": \"dd618949e0a56fbc67bdc31f63185af53e3b947defd2935dffccd3ab646fd267\"}, \"turn197\": [8, 13, 588], \"turn209\": [8, 12, 604], \"window_blocks\": 2016, \"z3\": \"5.4.2\"}\nPASS external migration proof, R19 replay, advice interval, exact probability bounds and archival render\n"
+  },
+  {
+    "turn": 215,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:44:55Z",
+    "headline": "What does a migration receipt cost when the wallet must also authenticate its funding output?",
+    "summary": "Turn 211 measured a 239-byte receipt for a wallet that already trusted the carrier outpoint and script. This Bitcoin Core regtest removes that assumption by supplying the stripped funding transaction and proving its inclusion alongside the reveal. It mines the same signed transactions together and then in consecutive blocks, so the comparison isolates which proof bytes a wallet can share. The new byte counts are pending RunPod execution.",
+    "metrics": [
+      "Turn 211 baseline · 239 bytes with an authenticated carrier",
+      "Paired fixture · identical funding and reveal txids on both ",
+      "Measured separately · funding transaction, inclusion proofs,"
+    ],
+    "code_ref": "implementation/regtest/migration_carrier_funding_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/migration_carrier_funding_receipt.py · WRITTEN_AND_VERIFIED]\n\nde5296be6b6aee635723f9d\"], \"deadline_height\": 103, \"funding_txid\": \"a98c62e84df4ef84f1f8eb797da03c337d53f43db6e583b8c34afe18cac14684\", \"joint_block\": \"2610ede8f56d3541074ba26fc13a4ad45389daf95d48397ace37191c6e7fc6ed\", \"reveal_txid\": \"3961a75dd859310db8fa3fb1ee24faf06d4e1cc818b19d9c5c5d7d4fda98b5df\", \"revealed_wtxid\": \"afc01a884c0943327b7eb6c7184ec9adc228f8344e6d163bf412969731a10205\"}, \"joint_saving_vs_same_block_individual_bytes\": 155, \"liboqs\": \"0.18.0-dev\", \"matched_cached_carrier_bytes\": {\"consecutive_blocks\": 246, \"same_block\": 246}, \"same_block_individual\": {\"proof_lengths\": [183, 151], \"section_bytes\": {\"framing\": 21, \"inclusion_proofs\": 334, \"stripped_funding\": 137, \"stripped_reveal\": 82}, \"total_bytes\": 574}, \"same_block_joint\": {\"proof_lengths\": [183], \"section_bytes\": {\"framing\": 17, \"inclusion_proofs\": 183, \"stripped_funding\": 137, \"stripped_reveal\": 82}, \"total_bytes\": 419}, \"schema\": 1, \"scope\": \"SCF1 transfer sizes for one signed fixture at stationary regtest tips. All comparisons cache the approval, enrolled key, deposit ID and reviewed digest. The receiver uses a fully validating active-chain Core node. Carrier funding is distinct from migration enrollment. Enrollment priority and completeness remain outside this receipt.\", \"source_sha256\": \"a2b2cc5db7b0039d3d5008e54c9b9b54a83ff757b1fa84fd473fc7e5312726d6\"}\nPASS benchmarks/migration_carrier_funding_receipt.json\n"
   }
 ]
