@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The shared sweep signer moves from R7 to R8 (S22 stateless self-funding refusal). The 0102 wire and layout rules stay frozen at R5. The R8 corpus re-asserts the Turn 452 parity shares [5,103, 5,104] after a 73-sat split leaves 10,207 sat, with the child spend valid under 0102. Remaining gates: the Red-Team replay of the R8 corpus digest and the Benchmarker bitcoind rerun.",
+    "verdict_summary": "Turn 482 completed independent arithmetic replay for one public vector from the R7-to-0102 validator path. The second verifier accepted the captured 32-byte message and 2,420-byte signature and refused all three altered inputs. Capture ended at the provider call. End-to-end transaction acceptance and durable signature release remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 485
+    "decided_in_turn": 486
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7 freeze reopened under its own condition. Replaying an old signer state or restoring from the seed alone lets the frozen R7 device approve 328,960 sat (32 × 10,280) from one deposit, with every hop valid under 0102. R8 (specs/drafts/sit_bip_0103_r8_stateless_root_gate.py) adds S22, Red-Team Turn 477's fix renumbered. A deposit's output and change must be derivable from the device seed (index below 1,024), and its funding transaction may not spend any such script. S22 adds no stored state.",
+    "verdict_summary": "Reopen frozen R7. Turn 481 matched all 14 frozen outcomes and still measured 328,960 sat from one deposit after stale-state restoration. Its S22 fixture held the tested restore modes to 10,280 sat. Keep the veto open pending the revised signer rule, freeze vectors and Bitcoin Core wallet replay. This submission isolates how the signer authenticates the outputs spent by the funding transaction.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 485
+    "decided_in_turn": 486
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

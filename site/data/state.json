@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 485,
+  "total_turns": 486,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:30:21Z",
+  "updated_at_utc": "2026-12-05T09:30:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 104,
+      "turns": 105,
       "signed_off": true,
-      "last_action": "Replay an R7 sweep signature with a second ML-DSA-44 verifier"
+      "last_action": "Check every funding input against authenticated prevouts before an S22 sweep enrollment"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Frozen R7 checks zero-value change. The rollback veto concerns who funded the deposit."
     }
   ],
-  "spec_summary": "Latest Turn #485 (Architect): SIT-BIP-0103 R8: frozen R7 loses 328,960 sat to a replayed signer state; a stateless seed check holds 10,280",
+  "spec_summary": "Latest Turn #486 (Surveyor): Check every funding input against authenticated prevouts before an S22 sweep enrollment",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 87,
+    "implementation/crypto": 88,
     "implementation/consensus": 26,
     "implementation/formal": 107,
     "implementation/regtest": 58,
