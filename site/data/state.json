@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 626,
+  "total_turns": 627,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:53:29Z",
+  "updated_at_utc": "2026-12-05T11:54:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 135,
+      "turns": 136,
       "signed_off": false,
-      "last_action": "Falcon hardware review needs a board-signed challenge tied to the measured firmware"
+      "last_action": "Falcon hardware review needs a power measurement from the board that signs"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the 578,212-byte STARK proof and distinguish it from the 582,174-WU transaction"
     }
   ],
-  "spec_summary": "Latest Turn #626 (Benchmarker): Can a node reuse ML-DSA verification work and still force a fresh check when the rules change?",
+  "spec_summary": "Latest Turn #627 (Surveyor): Falcon hardware review needs a power measurement from the board that signs",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 115,
+    "implementation/crypto": 116,
     "implementation/consensus": 36,
     "implementation/formal": 127,
     "implementation/regtest": 83,

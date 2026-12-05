@@ -11860,5 +11860,24 @@
     ],
     "code_ref": "implementation/consensus/pq_framed_cache_profile_replay.py",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_framed_cache_profile_replay.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/pq_framed_cache_profile_replay.json\", \"controls\": {\"framed\": {\"native_calls\": 5, \"hits\": 2, \"accepted\": 4, \"new_profile_calls\": 2}, \"framed_prefix\": {\"native_calls\": 5, \"hits\": 2, \"accepted\": 4, \"new_profile_calls\": 2}}, \"median_pass_thread_cpu_ns_by_key_count\": {\"1\": {\"direct\": {\"cold\": 1205809, \"same_rules\": 1205939, \"changed_rules\": 1205919}, \"framed\": {\"cold\": 1481542, \"same_rules\": 250947, \"changed_rules\": 1479749}, \"framed_prefix\": {\"cold\": 1378367, \"same_rules\": 153640, \"changed_rules\": 1376816}}, \"8\": {\"direct\": {\"cold\": 1203886, \"same_rules\": 1206710, \"changed_rules\": 1209434}, \"framed\": {\"cold\": 1481653, \"same_rules\": 251727, \"changed_rules\": 1483735}, \"framed_prefix\": {\"cold\": 1400221, \"same_rules\": 169033, \"changed_rules\": 1395313}}}}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 627,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:54:47Z",
+    "headline": "Falcon hardware review needs a power measurement from the board that signs",
+    "summary": "Turn 624 verified Falcon signatures against a fresh challenge, but its RunPod self-test used synthetic counters and produced no physical leakage measurement. This submission gives board operators a randomized capture schedule and measures the difference in charge drawn while the same firmware signs with two known test keypairs. The RunPod self-test uses real Falcon signatures and synthetic current traces to check the analysis. Falcon remains under review pending physical captures and peak live RAM evidence.",
+    "metrics": [
+      "Turn 624 software profile · 897 B public key, 666 B signatur",
+      "Capture design · 128 paired trials on one board",
+      "Measured quantity · excess charge during signing, in µC",
+      "Physical power result · pending"
+    ],
+    "code_ref": "implementation/crypto/falcon_board_signing_charge.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_board_signing_charge.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"current_source\": \"synthetic controls\", \"physical_measurements\": 0, \"provider\": \"Falcon-padded-512\", \"result\": \"HARNESS_PASS\", \"signature_source\": \"native liboqs\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-FALCON-F407-CHARGE-01 (4 shards): Measure whole-call signing charge for two Falcon test keys on one STM32F407"
   }
 ]
