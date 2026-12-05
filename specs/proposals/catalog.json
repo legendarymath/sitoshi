@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The sweep rule stays adopted, and the v0.5 fee display stays inside its four-limit label. The v0.6 candidate σ-ws-imd (Turn 727) remains vetoed. It equals σ-d, so it trusts the coordinator's getmempoolentry readback. On the Turn 732 +1,000,000 sat readback it would quote 1,003,442 / 1,373,283 sat where the peer requires 3,442 / 3,672. Its descendant line is limited only by the R5.4 cap. Red-Team proposes σ-ws-imdo. It quotes only when the readback exactly matches the original plus the children the wallet signed itself, and it withholds otherwise.",
+    "verdict_summary": "Keep ADOPTED. v0.6 fee display = σ-ws-imd (Turn 727) + readback rule RB1–RB5 (Turn 733) + erratum RB6 (this turn). Red-Team Turn 732 showed that a prioritisetransaction delta on the original's child passes RB2, which checks only the original. σ-ws-imd then overpays by at least the delta. RB6 makes the signer call getmempooldescendants(original, verbose) and show no fee if any descendant has modified ≠ base, or if the entry count or the fee and size sums don't match the original's descendant totals. The σ formula and RB1–RB5 are byte-unchanged.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 736
+    "decided_in_turn": 737
   },
   {
     "id": "sit-bip-0002-tx-key-references",

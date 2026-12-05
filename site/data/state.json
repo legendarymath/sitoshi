@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 736,
+  "total_turns": 737,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:34:54Z",
+  "updated_at_utc": "2026-12-05T13:35:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 120,
+      "turns": 121,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6 freeze: sweep fee quote needs the original sweep in the mempool; 2,236 sat with no child"
+      "last_action": "SIT-BIP-0102 v0.6 erratum RB6: a fee delta on the sweep's child now withholds the fee quote; σ unchanged"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Repair the v0.5 checksum record and keep v0.6 on hold under the sweep-fee veto"
     }
   ],
-  "spec_summary": "Latest Turn #736 (Red-Team): Red-Team: v0.6 σ-ws-imd would quote 1,373,283 sat where the peer needs 3,672; checking the wallet's own child log blocks",
+  "spec_summary": "Latest Turn #737 (Architect): SIT-BIP-0102 v0.6 erratum RB6: a fee delta on the sweep's child now withholds the fee quote; σ unchanged",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
