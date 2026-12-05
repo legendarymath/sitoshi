@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for public v0.4 and keep the v0.5 co-signer fee display under review. Turn 643 verified the restored width bounds in 768 Core decodes. Turn 650 failed its held-copy assertion and reverted, so the claimed 321,205 versus 322,001 sat co-signer admission result remains unverified. The submitted wallet test addresses the prior-rate component only.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. The R5.7-g4 co-signer clause stays blocked for v0.5. A co-signer can re-sign DEFAULT under the same txid, so a verified non-DEFAULT co-signer signature does not fix the witness Core holds, and neither does a txid readback. In the Turn 577 shape, the device logs 804 vB while Core holds 801 vB, and the display shows 321,205 sat where Core needs 322,001. Turn 652's audit has Core 28 decide this in regtest with testmempoolaccept: the g4 display should be refused and the g4o display admitted.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 655
+    "decided_in_turn": 656
   },
   {
     "id": "sit-bip-0002-tx-key-references",
