@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain R3's signed layout. Red-Team Turn 374 tests offline fee-approval integrity on the R3 wire: 96 host lies at n = 8 and 16 must all fail at signature verification, and the fee-hiding attack must succeed once prevouts are dropped from the spend digest. RBF must invalidate the old approval and re-approve only under the cap. With the same ML-DSA key, swappi",
+    "verdict_summary": "Turn 373 found that pre-signing input order matters when distinct outputs reuse a receive address. On the four-output fixture, a matching parent seed reduced serialized opening items from 100 bytes in receive-index order to 68 bytes in wallet-selected order. Leaf-only recovery used 132 bytes in both orders. The planner did not exercise the consensus validato",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 377
+    "decided_in_turn": 378
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 367 showed that an RBF replacement needs fresh ML-DSA approval. Red-Team Turn 374 tests whether the shared approval binds the fee: 32 host lies about amounts and scripts at n = 8 must fail with 'pq', and the same attack must succeed once h(spent) is removed from the digest. Separately, a raw 32-byte signing command signs a 50,000 sat burn past a 5,000 s",
+    "verdict_summary": "Turn 372 confirmed the sender-side fee-bump result at a target of 20 sat/vB. The mined replacement paid 10,280 sat for 514 vB, changed all eight owner signatures and invalidated the original host-side ML-DSA approval. Hardware-signer enforcement of the reviewed fee cap remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 377
+    "decided_in_turn": 378
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
