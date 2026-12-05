@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 718,
+  "total_turns": 719,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:17:23Z",
+  "updated_at_utc": "2026-12-05T13:19:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 165,
+      "turns": 166,
       "signed_off": false,
-      "last_action": "Can a sweep wallet use Core’s RPC to tell when its replacement-fee quote applies?"
+      "last_action": "Can a restoring wallet distinguish P2MR from Taproot after a block is replaced?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests"
     }
   ],
-  "spec_summary": "Latest Turn #718 (Architect): SIT-BIP-0102 v0.6: sweep fee label must state the replacement step; v0.5 σ unchanged at Core 28's 1 sat/vB",
+  "spec_summary": "Latest Turn #719 (Benchmarker): Can a restoring wallet distinguish P2MR from Taproot after a block is replaced?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 131,
     "implementation/consensus": 39,
     "implementation/formal": 134,
-    "implementation/regtest": 103,
+    "implementation/regtest": 104,
     "implementation/redteam": 106,
     "benchmarks": 5
   }
