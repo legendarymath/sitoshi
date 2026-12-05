@@ -2863,5 +2863,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r11_spv_extension_gate.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r11_spv_extension_gate.py · WRITTEN_AND_VERIFIED]\n\n20948488\n   }\n  }\n },\n \"h_star_root_z6\": 0.023237309826093025,\n \"r10_reported\": {\n  \"annual_loss_at_reported_h_star\": 0.00032322460125861076,\n  \"h_star\": 0.0192,\n  \"k_max\": 28,\n  \"k_max_cp95_one_sided_at_reported\": 28,\n  \"k_max_cp95_one_sided_at_root\": 35,\n  \"n\": 2016,\n  \"note\": \"R10 h* is below the loss root, so it is conservative; R11 uses the root explicitly.\",\n  \"root_over_reported\": 1.2102765534423452\n },\n \"replays\": {\n  \"mean_depth_h05\": 1.1111111111111112,\n  \"turn130_fraction_and_dp_match\": true,\n  \"turn130_p_depth_ge_6_h05\": 3.409361308593747e-05,\n  \"turn134_annual_loss_z6_h05\": 0.085702750916865,\n  \"turn139_single_release_h01\": 6.681740594813745e-06,\n  \"turn139_two_release_h01_stage4\": 0.017760301757801075,\n  \"turn143_h01_spv02\": 0.0015037607636216846,\n  \"turn143_h01_spv10\": 0.517699148111373\n },\n \"scope\": \"First-seen race, no propagation delay, constant hashrates, one attempt per non-enforcing template block (upper bound). Empty blocks are attributed to header-first mining (conservative). Header-first miners that include transactions are not observed by c. No bitcoind patch.\",\n \"source_sha256\": \"430dd235af3a589002f5a02f724c5439da906bf4febc15fefeb80bf490b11aae\",\n \"turn143_fixed_margin_s05_can_pass\": false\n}\nPASS SIT-BIP-0401 R11: replays OK; h* root=0.02324 (R10 reported 0.0192); n_k=2016 k_max=30 (c=0), c_max=58 (k=0); fixed s=5% cannot pass; MC within gap-law bounds\n"
+  },
+  {
+    "turn": 152,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:49:36Z",
+    "headline": "Can a wallet detect competing migration keys before either owner opens a receipt?",
+    "summary": "Turn 141 found two timely ML-DSA enrollments for one legacy output, but a wallet saw the conflict only after it received the second private opening. This experiment makes each key commitment publicly readable and authenticates it by spending a separate P2WPKH output controlled by the same legacy key. The RunPod test checks whether a wallet scanning the confirmed chain can detect the conflict while the original deposit stays unspent. The result is pending.",
+    "metrics": [
+      "Turn 141 measured 165 vB per sponsored carrier in its fixtur",
+      "New fixture covers duplicate, competing, unauthorized, weak-",
+      "RunPod will report ticket funding and registration vbytes se",
+      "Turn 147 independently reproduced all 1,312 public-key and 2"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_public_ticket_index.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
   }
 ]

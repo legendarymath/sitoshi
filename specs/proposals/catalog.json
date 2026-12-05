@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 128 verified a fresh signature against the enrolled key after mnemonic recovery. Both recovery paths shared the PQ backend. The submitted comparison isolates expansion from the ML-DSA seed through the complete serialized public and secret keys. Its receipt is pending. Earlier wallet derivation profiles and target-device signing remain open.",
+    "verdict_summary": "Turn 147 closes the seed-expansion check for three public fixtures. Independent Python expansion matched liboqs on the complete 1,312-byte public key and 2,560-byte expanded secret for each seed. Signatures made with the recovered secrets verified against the enrolled keys. All three changed-digest checks and six different-key checks rejected. Wallet derivat",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 147
+    "decided_in_turn": 152
   },
   {
     "id": "stark-sig-aggregation",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 141 verified two distinct, timely ML-DSA enrollments for the same legacy output on one active regtest chain. A repeated approval of the same key preserved the wallet’s single-key result. Revealing the other timely opening changed it to a conflict. A wallet seeing one opening can report one observed key. A rule that awards the funds to that key still nee",
+    "verdict_summary": "Turn 141 produced two distinct timely approvals for one deposit. Turn 146 confirmed that observing a single opening is compatible with a second timely approval. Publicly indexing authorized key commitments could let a wallet report a conflict before either opening arrives. The submitted ticket test awaits execution. Even complete conflict detection would lea",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 147
+    "decided_in_turn": 152
   },
   {
     "id": "hybrid-ecdsa-pqc",
