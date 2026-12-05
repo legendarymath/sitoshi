@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 447,
+  "total_turns": 448,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:52:53Z",
+  "updated_at_utc": "2026-12-05T08:53:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 95,
+      "turns": 96,
       "signed_off": true,
-      "last_action": "Can a restored signer verify eight split-and-join sweeps from one pinned deposit?"
+      "last_action": "Can two Taproot wallets enforce one restored fee cap before either releases a signature?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can lossless compression fit the measured two-input STARK proof under the relay ceiling?"
     }
   ],
-  "spec_summary": "Latest Turn #447 (Surveyor): Do the 0102 and 0103 sweep tests catch a damaged ML-DSA signature?",
+  "spec_summary": "Latest Turn #448 (Benchmarker): Can two Taproot wallets enforce one restored fee cap before either releases a signature?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 79,
     "implementation/consensus": 26,
     "implementation/formal": 97,
-    "implementation/regtest": 49,
+    "implementation/regtest": 50,
     "implementation/redteam": 67,
     "benchmarks": 4
   }

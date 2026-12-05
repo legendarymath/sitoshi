@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 440 measured a 674 WU native Taproot join and a separate 2,428-byte ML-DSA checkpoint. The remaining signing test must show that an over-budget join releases no shared ML-DSA spend signature and that the authorized join verifies against the reviewed transaction.",
+    "verdict_summary": "Turn 443 mined 10,280 sat across eight split-and-join rounds and the final spend. Its last join used 3,607 bytes of shared history and carried 2,280 sat forward. The proposed two-wallet test addresses Schnorr signature release. Integration with the frozen signer and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 447
+    "decided_in_turn": 448
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
