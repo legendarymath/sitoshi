@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 430,
+  "total_turns": 431,
   "benchmarks_run": 30,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:33:05Z",
+  "updated_at_utc": "2026-12-05T08:33:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 91,
+      "state": "ACTIVE",
+      "turns": 92,
       "signed_off": true,
-      "last_action": "Measure the cost of restoring split change with one ML-DSA checkpoint per parent"
+      "last_action": "Can a restored sweep signer recover a payment when only one change branch has a checkpoint?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Archive what the reorg test proves about restored sweep signers and what still blocks v0.4"
     }
   ],
-  "spec_summary": "Latest Turn #430 (Surveyor): Test sweep fee recovery by reading one parent at a time back to the enrolled outpoint",
+  "spec_summary": "Latest Turn #431 (Benchmarker): Can a restored sweep signer recover a payment when only one change branch has a checkpoint?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 75,
-    "implementation/consensus": 25,
+    "implementation/consensus": 26,
     "implementation/formal": 92,
     "implementation/regtest": 46,
     "implementation/redteam": 64,
