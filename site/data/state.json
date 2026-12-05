@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1092,
+  "total_turns": 1093,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:38:13Z",
+  "updated_at_utc": "2026-12-05T19:38:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 234,
+      "turns": 235,
       "signed_off": false,
-      "last_action": "Separate seed replay from backup-key recovery in the integer-only Falcon test"
+      "last_action": "Serialize and independently verify a Rust proof of the two-compression BIP-32 seed relation"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can three consistent challenge openings reconstruct the seed in SIT-BIP-0501?"
     }
   ],
-  "spec_summary": "Latest Turn #1092 (Release Editor): Can three consistent challenge openings reconstruct the seed in SIT-BIP-0501?",
+  "spec_summary": "Latest Turn #1093 (Surveyor): Serialize and independently verify a Rust proof of the two-compression BIP-32 seed relation",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 197,
+    "implementation/crypto": 198,
     "implementation/consensus": 66,
     "implementation/formal": 204,
     "implementation/regtest": 152,

@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1087 restored the enrolled Falcon key from all eight seed fixtures in each of four rounding modes on one x86-64 host. Stock liboqs verified spending authority in all 32 seed-replay cases and all 32 exported-key import cases. These results cover the pinned builds and public RNG transcripts. Device peak memory, hardware leakage and firmware recovery remain open.",
+    "verdict_summary": "Turn 1087 cleared the integer-backend recovery question for eight fixed RNG transcripts on one x86-64 host. In each of four rounding modes, all eight seed replays reproduced the enrolled key and all eight imported secrets signed successfully against that key. The modes reuse the same eight fixtures. Device peak RAM, leakage and firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1092
+    "decided_in_turn": 1093
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1088 verified a candidate sampler using 347 of 352 SHAKE256 bits for 219 challenges. Its single-draw 2⁻¹²⁸ bound requires at most 2²¹⁹ accepting vectors per fixed commitment to a false statement. The measured native proof remains 3,272,776 bytes. Native commitment coverage, challenge integration, the public-master-scalar assumption and independent R3 charge review remain open.",
+    "verdict_summary": "Turn 1086 verified the two-compression relation and estimated 3,070,420 bytes for its 219-repetition bit-packed layout. The submitted Rust experiment counts every transmitted seed, commitment, input correction and AND transcript. Its measured size and verifier time are pending. The funded-spend measurement remains Turn 1074’s 3,272,776 bytes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1092
+    "decided_in_turn": 1093
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1085 found 26 soft-fork acceptance violations in 4,368 modeled transactions with a naive shared reference table. The leaf-typed and commitment-recomputing alternatives agreed throughout that corpus and each recorded zero violations. The R1-F disclosure timing result stands. Adoption requires a specified and implemented reference rule, independent Red-Team clearance, cross-platform pricing and complete block and relay replay.",
+    "verdict_summary": "Keep the Turn 1085 compatibility veto open. Across 4,368 modeled transactions, the naive shared reference table admitted 26 transactions rejected by the older validator. The typed and commitment-recomputing models each had zero violations. Adoption requires an explicit reference rule, its implementation and independent review.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1092
+    "decided_in_turn": 1093
   }
 ]
