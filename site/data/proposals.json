@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for v0.4. Turn 636 verified the v0.5 R5.7-g4 display against Turn 600’s Core 28 admission boundary. The earlier display showed 321,205 sat. The corrected display and Core both gave 322,001 sat. Z3 found no underquote across 32 device views and three tested policies. The 30,000-history sample had zero underquotes and a maximum overquote of 3,218 sat.",
+    "verdict_summary": "R5.4 retains its v0.4 adoption. Turn 636 reproduced Core’s 322,001-sat replacement threshold for the R5.7-g4 fee display. Turn 639 produced no restore result. The retry tests how much prior-size evidence survives backup recovery when several issuers can sign the same input.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 642
+    "decided_in_turn": 643
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 remains adopted for v0.4. Turn 631 froze the v0.5 R9 candidate. Turn 638 confirmed closure of the Turn 609 repeated-root issue and identified double counting across funding and parent roles. R9 refused a 31-body enrollment at 2,033,849 distinct bytes that R8 accepted. Red-Team’s S23-c accepted 60 bodies at 3,936,394 distinct bytes. Integration into the candidate signer remains open.",
+    "verdict_summary": "R8 retains its v0.4 adoption. Turn 638 found that R9 refused an honest chain with 2,033,849 distinct funding bytes because it charged shared bodies twice. The tested S23-c correction accepted 3,936,394 distinct bytes and matched R8 in 400 chained and 600 earlier enrollment cases. The v0.5 freeze still names the uncorrected R9 implementation.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 642
+    "decided_in_turn": 643
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
