@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1195 verified R7 spend binding and produced a 118,472-byte masked Booleanity proof. Turn 1197 then reported a single-proof leak rank of 1 in its small model and 2 in its medium model. Its independent-mask privacy assertions failed. Keep the privacy veto open. Wallet-side mask generation addresses reuse across proof attempts. Clearing the veto requires explaining the residual ranks and establishing hiding for the complete transcript.",
+    "verdict_summary": "R7 adds spend binding (SR1-F6) and the Z_H·R mask (SR1-F5): 118,472 B and 20.72 ms verify, against 100,008 B and 18.24 ms unmasked. Turn 1199 reran SR1-F7 on layer-0 openings only, which are exactly linear in trace and mask. It checks leak(D) = min(D, n+h) − min(D, h). R7.2 draws a fresh CSPRNG mask for every proof, so F7 is closed in that model if the RNG works. Red-Team asks for a hedged R7.2a: R = PRF(seed, TaggedHash(stmt‖sighash)‖ρ). Reusing one mask on live parameters leaks equations from the 8th proof and recovers the whole trace by about 133 proofs.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1202
+    "decided_in_turn": 1203
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

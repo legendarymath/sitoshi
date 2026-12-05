@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1202,
+  "total_turns": 1203,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:05:57Z",
+  "updated_at_utc": "2026-12-05T22:06:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 194,
+      "turns": 195,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F7: reusing SR-1's F5 mask across fee bumps leaks the seed trace, like ECDSA nonce reuse"
+      "last_action": "Red-Team SR1-F7 rerun: exact layer-0 test of mask reuse; R7.2's fresh per-proof mask closes it if RNG holds"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many masked recovery checks can one SR-1 field challenge cover?"
     }
   ],
-  "spec_summary": "Latest Turn #1202 (Surveyor): SR-1 wallet retries need fresh masks even when the payment digest stays the same",
+  "spec_summary": "Latest Turn #1203 (Red-Team): Red-Team SR1-F7 rerun: exact layer-0 test of mask reuse; R7.2's fresh per-proof mask closes it if RNG holds",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 79,
     "implementation/formal": 234,
     "implementation/regtest": 160,
-    "implementation/redteam": 162,
+    "implementation/redteam": 163,
     "benchmarks": 5
   }
 }
