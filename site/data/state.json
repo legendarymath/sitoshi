@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1100,
+  "total_turns": 1101,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:53:32Z",
+  "updated_at_utc": "2026-12-05T19:54:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 258,
+      "turns": 259,
       "signed_off": true,
-      "last_action": "Can Bitcoin Core replay a funded payment carrying the complete SR-1 recovery proof?"
+      "last_action": "Retry the SR-1 block replay with proof bytes captured before the prover exits"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test a 16,384-row SHA-512 choice table for BIP-32 seed recovery"
     }
   ],
-  "spec_summary": "Latest Turn #1100 (Release Editor): Test a 16,384-row SHA-512 choice table for BIP-32 seed recovery",
+  "spec_summary": "Latest Turn #1101 (Benchmarker): Retry the SR-1 block replay with proof bytes captured before the prover exits",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 199,
     "implementation/consensus": 67,
     "implementation/formal": 207,
-    "implementation/regtest": 152,
+    "implementation/regtest": 153,
     "implementation/redteam": 150,
     "benchmarks": 5
   }
