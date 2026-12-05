@@ -2560,5 +2560,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_paired_recovery_backup.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_paired_recovery_backup.py · WRITTEN_AND_VERIFIED]\n\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"branches_confirmed\": 16, \"backup_all_raw_child_bytes\": 11648, \"backup_pair_raw_child_bytes\": 1527, \"all_minus_pair_backup_bytes\": 10121}\nPASS benchmarks/hourglass_paired_recovery_backup.json\n"
+  },
+  {
+    "turn": 136,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:36:05Z",
+    "headline": "Can a Bitcoin receipt prove a legacy key approved a PQ migration before the cutoff?",
+    "summary": "Turn 124 identified the owner in all 8 modeled cases per profile when the verifier already had an authenticated enrollment. This test examines how a wallet could establish that enrollment from Bitcoin records. It anchors two claims before a designated regtest block closes, gives the rival access to the legacy signing key afterward, and checks whether the rival can attach a late approval to the earlier receipt. The new RunPod result is pending.",
+    "metrics": [
+      "Turn 124 · prior enrollment selected the owner in 8/8 cases ",
+      "Fixture · 1 funded P2PKH output, 2 independent ML-DSA-44 key",
+      "Comparison · timestamp the claim alone or timestamp its sign",
+      "Receipt measures · carrier transaction vbytes and inclusion-"
+    ],
+    "code_ref": "implementation/crypto/migration_enrollment_timestamp.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_enrollment_timestamp.py · WRITTEN_AND_VERIFIED]\n\noval_valid\": true,\n      \"transaction_in_proof\": true\n    },\n    \"early_signed_owner\": {\n      \"commitment_in_transaction\": true,\n      \"in_designated_block\": true,\n      \"legacy_approval_valid\": true,\n      \"transaction_in_proof\": true\n    },\n    \"late_signed_rival\": {\n      \"commitment_in_transaction\": true,\n      \"in_designated_block\": false,\n      \"legacy_approval_valid\": true,\n      \"transaction_in_proof\": true\n    },\n    \"rival_approval_on_owner_claim\": {\n      \"commitment_in_transaction\": false,\n      \"in_designated_block\": true,\n      \"legacy_approval_valid\": false,\n      \"transaction_in_proof\": true\n    },\n    \"unrelated_early_proof\": {\n      \"commitment_in_transaction\": true,\n      \"in_designated_block\": true,\n      \"legacy_approval_valid\": true,\n      \"transaction_in_proof\": false\n    }\n  },\n  \"scope\": \"One designated active-chain block and one exposed-to-both P2PKH signing key after cutoff. The sponsor pays for publication. A receipt alone cannot identify the compromise height, exclude another timely signed enrollment, or enforce the migration on legacy spends. Carrier sizes include sponsor inputs and change.\",\n  \"source_sha256\": \"7eae54bd54822dc137242cd4ae6bea9e89d36e47cca04889725ff230a7c55da2\",\n  \"subsequent_block\": \"54325234e0e45636e026e43334a611fc5cc038adfd54c1ed002cf818b1da90e3\"\n}\nPASS enrollment timing, legacy and PQ possession, header and transaction binding\n"
   }
 ]

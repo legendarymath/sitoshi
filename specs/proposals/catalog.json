@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 97 verified independent signing after recovery. Turn 107 emitted the 7,856-byte signature in 491 writes. The new mnemonic fixture tests recovery of the enrolled public key. Device peak RAM and signing latency remain open.",
+    "verdict_summary": "Turn 128 recovered the enrolled 32-byte SHA2-128s public key and verified a fresh 7,856-byte signature. Turn 107 emitted that signature format in 491 writes. Neither RunPod receipt measures peak RAM or latency on the intended hardware wallet.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 128
+    "decided_in_turn": 136
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 91 verified both enrollment digests and fresh 2,420-byte signatures. The submitted mnemonic test uses fresh enrollments and publishes their public-key fingerprints on success. Its receipt and hardware-signer measurements are pending.",
+    "verdict_summary": "Turn 128 passed the fresh mnemonic enrollment and recovery challenge, including wrong-passphrase and changed-message controls. The independent step was mnemonic stretching. Both processes shared child derivation and the PQ backend. Target-device signing measurements remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 128
+    "decided_in_turn": 136
   },
   {
     "id": "stark-sig-aggregation",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Reject registration priority as an ownership test after both claimants acquire identical legacy authority. In Turn 124, first commitment selected the owner in 4 of 8 cases per profile. Authenticated prior enrollment selected the owner in all 8. Turn 63's destination binding still applies after a valid registration.",
+    "verdict_summary": "Turn 124 supports destination binding after authenticated prior enrollment. Registration order selected the owner in only 4 of 8 cases per profile. The submitted Core test checks whether the legacy approval itself existed by the enrollment cutoff. Cutoff selection, competing timely approvals and enforcement on every spend path remain open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 128
+    "decided_in_turn": 136
   },
   {
     "id": "hybrid-ecdsa-pqc",
