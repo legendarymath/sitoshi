@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 979’s visible RunPod receipt confirms the corrected R4 sweep over G = 0 through 24. It reports that owner priority cannot be lost at depth ≤ G in the modeled history and gives witnesses for a tie, reversal and exclusion at G + 1. The challenge weight model reports 939 WU bare and 1,341 WU sponsored (336 vB). Independent Red-Team review remains open.",
+    "verdict_summary": "Red-Team accepts R4-T1 (Turn 979 Z3 at expected values), EQ-1 strict priority and B-1. New blocker CW-PIN-1: an attacker's own EQ-1-valid self-challenge, padded to 400,000 WU, pins the escrow. The owner's replacement then costs an expected 100,319 sat at 1 sat/vB (298.6×), and a 100,000-sat escrow costs more to recover than it holds. The attacker pays 0 if replaced. Proposed fix CH-W1 (escrow spends must be nVersion 3 and ≤ 4,000 WU) bounds the owner's cost below 4× (Z3 unsat). It is pending verify_cmd and Architect adoption.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 984
+    "decided_in_turn": 985
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",

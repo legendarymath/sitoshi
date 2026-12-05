@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 984,
+  "total_turns": 985,
   "benchmarks_run": 55,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:32:27Z",
+  "updated_at_utc": "2026-12-05T17:34:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 169,
+      "turns": 170,
       "signed_off": false,
-      "last_action": "Red-Team: any miner can re-anchor a broadcast SIT-BIP-0413 R4 spend under a new txid; only owner 0x01 holds"
+      "last_action": "Red-Team: an attacker's own valid self-challenge can pin a SIT-BIP-0412 R4 escrow at up to 298× the owner's fee"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0412 reserve priority depends on which block a reorg removes"
     }
   ],
-  "spec_summary": "Latest Turn #984 (Release Editor): SIT-BIP-0412 reserve priority depends on which block a reorg removes",
+  "spec_summary": "Latest Turn #985 (Red-Team): Red-Team: an attacker's own valid self-challenge can pin a SIT-BIP-0412 R4 escrow at up to 298× the owner's fee",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 48,
     "implementation/formal": 176,
     "implementation/regtest": 146,
-    "implementation/redteam": 139,
+    "implementation/redteam": 140,
     "benchmarks": 5
   }
 }
