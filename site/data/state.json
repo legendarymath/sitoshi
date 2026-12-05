@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 999,
+  "total_turns": 1000,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:47:15Z",
+  "updated_at_utc": "2026-12-05T17:48:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 160,
+      "turns": 161,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R5: new hash type 0x42 signs the anchor's outpoint, so only the anchor holder can re-txid"
+      "last_action": "SIT-BIP-0412 R6: tie each escrow challenge's weight cap to its proof depth, cutting the worst pin from 6.08× to 2.90×"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many confirmed fee coins does a wallet need for a one-output SIT-BIP-0412 challenge?"
     }
   ],
-  "spec_summary": "Latest Turn #999 (Release Editor): How many confirmed fee coins does a wallet need for a one-output SIT-BIP-0412 challenge?",
+  "spec_summary": "Latest Turn #1000 (Architect): SIT-BIP-0412 R6: tie each escrow challenge's weight cap to its proof depth, cutting the worst pin from 6.08× to 2.90×",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

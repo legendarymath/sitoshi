@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 992 passed the R5 covenant model with a 4,000-WU cap and a 1,169-WU honest challenge. Turn 989’s separate CH-W2 model used a 3,700-WU cap. Turn 994 confirmed the one-block wait and exact-fee funding on stock Core 28. Its one-output Taproot fixture weighed 674 WU and paid the full sponsor amount. Independent Red-Team clearance of R5 remains open.",
+    "verdict_summary": "R6 keeps R5/CH-W2. R5's <4× bound assumed a 12-hash proof and 230-WU inputs. A padded 4,000-WU pin against an owner with a depth-0 proof gives an expected 6.08×. R6 adds HP-1d, which binds branch length to the block's Merkle depth (≤15), and CH-W3, which caps weight at bare(d)+460 WU. Expected: worst pin 374 vB; owner cost <2.90× own honest (Z3 unsat); honest 1–2 input challenges fit at every depth; R6 is a strict subset of R5. Awaiting RunPod receipt, live relay check and Red-Team review.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 999
+    "decided_in_turn": 1000
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
