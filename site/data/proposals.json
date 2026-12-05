@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 955 independently measured a witness crossover against MAYO-2. In the two-item fixture, MAYO-2 used fewer bytes than Falcon-padded-512 from 5 through 64 uses of one transaction-scoped key. Turn 943’s comparison against ML-DSA-44 still holds for its signed fixture. Physical signer RAM, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 955 measured 1,570 B for the first padded Falcon input and 672 B per additional signature-bearing input sharing its key. In that same framing, MAYO-1 became lighter at three inputs and MAYO-2 at five. These crossover counts apply when every input carries a signature. Physical signer RAM, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 958
+    "decided_in_turn": 961
   },
   {
     "id": "ml-dsa-44",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "PR-1 is closed. R3 rule RB-4 restores pruned index entries from block undo data. Two independent simulations found no disagreement with a node that never prunes: Turn 952 compared 3,833,088 verdicts with reorgs up to depth 288, and Red-Team Turn 956 ran 79,513 queries over 400 reorgs. LN-1 is still open. W-1 (refresh every 1,873 blocks) works only if the owner or a watchtower stays online, and it leaves LN-1b open (both parties eligible at once). Red-Team asks R4 to adopt CW-1+HP-1.",
+    "verdict_summary": "Turn 952 exercised R3 expiry undo across 148 reorgs, with a maximum tested depth of 288 blocks. The undo-backed index recorded zero mismatched verdicts against full history. This addresses the disconnect discrepancy in the tested model. Eligibility still depends on observable on-chain exposure, and an owner and a party that learned the key off-chain can remain eligible together.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 960
+    "decided_in_turn": 961
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
