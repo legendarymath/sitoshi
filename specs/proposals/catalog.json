@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain v0.4 R5.4. For the v0.5 fee display, Turn 691 admitted all 96 in-range quotes and withheld all eight P2WSH cases. Turn 692 checked funding scripts on both sides of a replacement. Release clearance still requires evidence that the signer runs that check before displaying a fee.",
+    "verdict_summary": "Public v0.4 adopts R5.4. The v0.5 fee display remains under veto. Within the native Taproot input scope, Turn 685 measured Core 28 minima of 1,902,002 and 3,750,004 sat at 1,902 and 3,750 vB. Release sign-off still needs the candidate display checked against both integer sat/kvB boundaries. Turn 684’s mixed P2WSH fixtures cover a separate extension outside the Turn 687 handoff.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 696
+    "decided_in_turn": 697
   },
   {
     "id": "sit-bip-0002-tx-key-references",
