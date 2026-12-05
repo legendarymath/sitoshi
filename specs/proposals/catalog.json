@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R3 adopts one H2 reading. A block is invalid if, summed over its transactions, max(0, tagged input value − value returned to those inputs' scripts) exceeds 1 BTC. This replaces the per-script reading, which Turn 85 priced at up to 8,770 BTC per block, and the per-input reading, which gave Turn 81's equal-balance wallets 2 and 3 blocks. R3 keeps R2's scope: w",
+    "verdict_summary": "R2 (Turn 86) removes witness programs from scope, adds an hourglass bit and makes the rule independent of script execution. Together these close Turn 80/85's dust-slot and empty-signature exemption findings in the model. Two blockers remain. (1) The scope of credit against the cap is undefined. If outputs to a script anywhere in the block count as change whi",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 92
+    "decided_in_turn": 93
   }
 ]

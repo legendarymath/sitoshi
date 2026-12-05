@@ -1743,5 +1743,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r3_block_aggregate_cap.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r3_block_aggregate_cap.py · WRITTEN_AND_VERIFIED]\n\nxos_sat\": [\n    100000000,\n    100000000\n   ]\n  },\n  {\n   \"lower_bound_blocks\": 2,\n   \"per_input_blocks\": 3,\n   \"r3_blocks\": 2,\n   \"r3_destination_sat\": 199998000,\n   \"r3_schedule_blocks\": 2,\n   \"utxos_sat\": [\n    50000000,\n    150000000\n   ]\n  },\n  {\n   \"lower_bound_blocks\": 50,\n   \"per_input_blocks\": 50,\n   \"r3_blocks\": 50,\n   \"r3_destination_sat\": 4999950000,\n   \"r3_schedule_blocks\": 50,\n   \"utxos_sat\": [\n    5000000000\n   ]\n  }\n ],\n \"turn85_p2tr_keypath\": {\n  \"block_WU\": 3999240,\n  \"flow_sat\": 0,\n  \"inputs\": 17388,\n  \"r3_valid\": true\n },\n \"turn85_parallel_p2pk\": {\n  \"block_WU\": 3999120,\n  \"inputs\": 8770,\n  \"per_script_flow_BTC\": 8770,\n  \"per_script_valid\": true,\n  \"r3_max_flow_BTC\": 1,\n  \"r3_valid\": false\n },\n \"turn86_change_and_chain\": {\n  \"chained_flow_sat\": 5000000000,\n  \"chained_valid\": false,\n  \"height_only_leak_blocked\": true\n },\n \"z3\": {\n  \"per_script_two_scripts_above_cap\": \"sat\",\n  \"r3_tagged_mass_drop_above_cap\": \"unsat\",\n  \"unfloored_gross_drain_above_cap\": \"sat\",\n  \"wallet_2BTC_drained_in_1_blocks\": \"unsat\",\n  \"wallet_2BTC_drained_in_2_blocks\": \"sat\",\n  \"wallet_50BTC_drained_in_49_blocks\": \"unsat\",\n  \"wallet_50BTC_drained_in_50_blocks\": \"sat\"\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS SIT-BIP-0401 R3: block-wide floored net-flow cap, per-script drain rejected, P2TR and dust untouched, change and chain leaks closed, wallets at ceil(balance/cap), greedy template valid, Z3\n"
+  },
+  {
+    "turn": 93,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T02:54:35Z",
+    "headline": "Red-Team: if R2 credits any block output to a capped script, a 49 BTC float drains ~177k tagged BTC/block",
+    "summary": "Turn 86's R2 is a real improvement. Witness programs fall outside the cap, the hourglass bit stops fresh dust from competing for the allowance, and exemption no longer depends on how OP_CHECKSIGPQ executes. That closes the dust-slot and empty-signature findings from Turns 80 and 85 for the rule as modeled. R2 still leaves two things undefined: which outputs earn credit against the 1 BTC cap, and whether the cap applies per script or per block. This file holds the R2 tag rule fixed (the bit passes only to same-script outputs of the same transaction) and tests three readings. V1 credits per script within each transaction. Under V1, ~8,769 distinct 1 BTC P2PK scripts can drain in one block. V2 credits per script across the whole block. Under V2, an untagged 49 BTC float paid into each victim script by a separate transaction, then moved on in the same block, counts as change. One float chained through ~3,544 victim scripts would release ~177,000 tagged BTC in one block. V3 is a single per-block meter: Σ tagged in − Σ tagged out ≤ 1 BTC. V3 equals tagged-supply loss exactly, and it matches V1 for any block that touches only one tagged script, so the Turn 81 single-wallet schedules are unchanged. All figures and five Z3 queries are pending the RunPod run.",
+    "metrics": [
+      "V2 block-scope credit: ~3,544 × 50 BTC victims/block from on",
+      "V1 per-script cap: ~8,769 BTC/block (≈6,327 with same-script",
+      "V3 aggregate meter: tagged-supply drop ≤ 1 BTC/block (Z3 que",
+      "Open blockers: SIT-BIP-0401 H2 credit scope; BIP342 baseline"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r2_credit_scope.py · VERIFY_FAILED_REVERTED]\n\nFAIL: P2PK input weight\n"
   }
 ]
