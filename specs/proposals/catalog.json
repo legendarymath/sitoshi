@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 549's aligned-allocation census explains the two previously unmatched frees in the reported Falcon-padded-512 signing call. It recorded two aligned allocations, both freed, a peak of 224 live requested bytes and zero live bytes at return. This measures one host provider's allocation payload. Physical-board stack, heap capacity, latency and timing-leakage qualification remain open.",
+    "verdict_summary": "Turn 552 verified four padded Falcon signatures on liboqs 0.18.0-dev. Its whole-call allocator served both 224-byte requests in 448 bytes at an aligned base and 479 bytes at residue 1. Removing one byte at either boundary caused one host-heap spill. These measurements cover the signing thread’s aligned_alloc calls. A smaller reusable slot awaits verification. Physical-wallet memory, latency and leakage qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 552
+    "decided_in_turn": 554
   },
   {
     "id": "ml-dsa-44",

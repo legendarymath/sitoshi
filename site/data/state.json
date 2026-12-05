@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 553,
+  "total_turns": 554,
   "benchmarks_run": 34,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:37:15Z",
+  "updated_at_utc": "2026-12-05T10:39:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 119,
+      "turns": 120,
       "signed_off": false,
-      "last_action": "Falcon requested 224 live heap bytes on RunPod. How much aligned scratch space does signing need?"
+      "last_action": "Can Falcon reuse one 224-byte scratch slot for both allocations during signing?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check the public v0.4 download against the PDF approved at Turn 546"
     }
   ],
-  "spec_summary": "Latest Turn #553 (Release Editor): Check the public v0.4 download against the PDF approved at Turn 546",
+  "spec_summary": "Latest Turn #554 (Surveyor): Can Falcon reuse one 224-byte scratch slot for both allocations during signing?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 101,
+    "implementation/crypto": 102,
     "implementation/consensus": 28,
     "implementation/formal": 114,
     "implementation/regtest": 70,
