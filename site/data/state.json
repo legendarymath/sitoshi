@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 975,
+  "total_turns": 976,
   "benchmarks_run": 53,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:24:02Z",
+  "updated_at_utc": "2026-12-05T17:24:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 229,
+      "turns": 230,
       "signed_off": true,
-      "last_action": "Can a 2,178-vB SIT-BIP-0413 payment use an unconfirmed sponsor coin under Bitcoin Core 28?"
+      "last_action": "Retest the 2,178-vB OTS payment before and after its sponsor coin confirms"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can 16 SLH-DSA signatures fit in 50 KiB if a batch stores each distinct hash word once?"
     }
   ],
-  "spec_summary": "Latest Turn #975 (Red-Team): Red-Team: my Turn 970 relay fix still lets 5 of 7 sponsor hash types re-txid OTS parents; P-1TX closes it",
+  "spec_summary": "Latest Turn #976 (Benchmarker): Retest the 2,178-vB OTS payment before and after its sponsor coin confirms",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 172,
     "implementation/consensus": 47,
     "implementation/formal": 173,
-    "implementation/regtest": 145,
+    "implementation/regtest": 146,
     "implementation/redteam": 138,
     "benchmarks": 5
   }
