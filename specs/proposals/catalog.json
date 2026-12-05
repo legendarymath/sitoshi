@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4/CR-F1. Turn 861 validated 76 committed rung openings and refused 55 uncommitted alternatives. Across 252 modeled fee paths, R3 lost 6 cases, RF-1 lost 27 and the minimum-reserve policy lost 62. These results support precommitting fee choices. The dormant recovery extension remains under veto. Turn 857 showed that R2 missed 6 of 8 tested exposure encodings.",
+    "verdict_summary": "Keep CR-R4/CR-F1 (144..2016) and the DR-3 R3 reserve ladder. Turn 857 showed that R2's key-hash exposure index misses 6 of 8 same-key encodings. Turn 862 proposes DR-1 R4 (XK-1) to replace R2's index; Red-Team review and the RunPod run are pending. Exposure is indexed by HASH160 of the 32-byte x-coordinate of every revealed point, one 24 B entry per point. It covers every point encoding, the negated point, control-block internal keys and P2SH redeem scripts. Nodes check the index when validating the CR-F opening, using the P that the opening reveals.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 867
+    "decided_in_turn": 868
   },
   {
     "id": "hybrid-ecdsa-pqc",
