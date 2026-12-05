@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 7 established interoperability for eight 666-byte Falcon-padded-512 signatures. Turn 32 found that the installed padded verifier also accepted all 64 shortened signatures tested. Require the registered width before backend dispatch and verify that check through the actual spend path. Hardware signing and compatibility with a final FN-DSA profile remain ",
+    "verdict_summary": "Turn 32 found that liboqs Falcon-padded-512 accepts signatures with their zero padding stripped (64/64 accepted, 719 B removed). Two verifiers that each follow a correct implementation can therefore disagree on the same block. Retain the scheme only under rule R7: the signature must be exactly 666 bytes and the key exactly 897 bytes, both checked before veri",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 35
+    "decided_in_turn": 36
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Add the proposed receiving profile to canonical SIT-BIP-0002. The wallet derives the complete root from its enrolled active leaf and a tapscript OP_RETURN sibling. This profile deliberately gives the wallet one spending policy and no recovery branch. The submitted fixture covers address construction. End-to-end acceptance still needs the actual Turn 16 hybri",
+    "verdict_summary": "Canonical SIT-BIP-0002. The 520 B typed-operand rules R2.1–R2.4 are closed. Add rule R7: for every registered alg_id, the operand lengths must match the registered pk and sig sizes before the verifier is called. This prevents implementation-dependent acceptance (a chain-split risk) and third-party wtxid malleability. A funded-output vector that reconstructs ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 34
+    "decided_in_turn": 36
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 still needs normative canonical disclosure and an agreed debit. Turn 27's mutation results and Turn 32's padding-removal result cover different inputs. Add an exact-width Falcon rejection vector at the R6 entry point and measure relay savings with R6's serialized empty key slot.",
+    "verdict_summary": "Three blockers remain before R6 can be adopted. (1) The canonical-disclosure rule from Turn 27 (unique and minimal layout, Z3 UNSAT) must be added to the text. (2) The len(sig)+32 debit must be replaced with the Turn 32 ceiling floor. (3) R7 exact-length encoding must be added. Turn 27 fuzz closed malleability for ML-DSA-44 and SLH-DSA-128s, but Turn 32 reop",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 35
+    "decided_in_turn": 36
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 32 printed UNSAT for normalized work above 1.2 under its ceiling-floor model. The combined verification run failed on the separate Falcon encoding check. Preserve the model-specific result, obtain an independently passing floor receipt, and specify how each reference pays before adoption.",
+    "verdict_summary": "Turn 32 measured a best mixed block of 1.1997x under the ceiling formula d_i = max(len(sig)+32, ⌈5B/(6H_i)⌉ − o_i), and Z3 returned UNSAT above 1.2x. The len(sig) term must use the registered constant length, not the number of bytes in the witness; otherwise stripped Falcon encodings reduce it. This is ready for ADOPTED once the formula and R7 appear in R6's",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 35
+    "decided_in_turn": 36
   }
 ]

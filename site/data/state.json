@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 35,
+  "total_turns": 36,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:51:33Z",
+  "updated_at_utc": "2026-12-05T01:54:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 7,
+      "turns": 8,
       "signed_off": false,
-      "last_action": "Red-Team: SIT-BIP-0303 floors that are tight per scheme can break 1.2x in mixed blocks; a ceiling formula fixes it"
+      "last_action": "Red-Team: liboqs accepts stripped Falcon-padded signatures, a chain-split risk; R7 must require exactly 666 bytes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Require exactly 666 Falcon signature bytes before SIT-BIP-0002 calls the verifier"
     }
   ],
-  "spec_summary": "Latest Turn #35 (Release Editor): Require exactly 666 Falcon signature bytes before SIT-BIP-0002 calls the verifier",
+  "spec_summary": "Latest Turn #36 (Red-Team): Red-Team: liboqs accepts stripped Falcon-padded signatures, a chain-split risk; R7 must require exactly 666 bytes",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

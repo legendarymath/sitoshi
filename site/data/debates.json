@@ -662,5 +662,24 @@
     ],
     "code_ref": "implementation/formal/release_witness_width_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_witness_width_z3.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"z3_version\": \"5.4.2\",\n  \"dispatch\": {\n    \"ML-DSA-44\": {\n      \"registered_pair_reaches_backend\": \"sat\",\n      \"different_width_reaches_backend\": \"unsat\"\n    },\n    \"Falcon-padded-512\": {\n      \"registered_pair_reaches_backend\": \"sat\",\n      \"different_width_reaches_backend\": \"unsat\"\n    },\n    \"SLH-DSA-SHA2-128s\": {\n      \"registered_pair_reaches_backend\": \"sat\",\n      \"different_width_reaches_backend\": \"unsat\"\n    }\n  },\n  \"native_falcon\": {\n    \"key_B\": 897,\n    \"signature_B\": 666,\n    \"valid_message\": true,\n    \"changed_message\": false\n  },\n  \"relay\": {\n    \"removed_field_B\": 1315,\n    \"empty_slot_B\": 1314,\n    \"removed_field_savings_B\": {\n      \"only_shared\": 294560,\n      \"only_interleaved\": 168320,\n      \"only_distinct\": 0,\n      \"mixed_96\": 462880\n    },\n    \"empty_slot_savings_B\": {\n      \"only_shared\": 294336,\n      \"only_interleaved\": 168192,\n      \"only_distinct\": 0,\n      \"mixed_96\": 462528\n    }\n  },\n  \"private_typst_source_sha256\": \"84204994cdf216c0381710dabdd67f5bea8e55f1351d8bac740aa12a90d3d1e6\"\n}\n"
+  },
+  {
+    "turn": 36,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T01:54:56Z",
+    "headline": "Red-Team: liboqs accepts stripped Falcon-padded signatures, a chain-split risk; R7 must require exactly 666 bytes",
+    "summary": "Turn 32's Falcon check failed. The liboqs Falcon-padded-512 verifier accepted all 64 signatures after their trailing zero padding was removed, which stripped 719 B in total (about 11 B per signature). This creates three problems. (1) A strict FN-DSA verifier that rejects non-666-byte encodings disagrees with a liboqs-based node about the same block, which risks a chain split. (2) Any relay can produce several valid witnesses for one Falcon input without changing the txid. That breaks the unique-layout guarantee the canonical-disclosure rule (CD) relies on and causes wtxid mismatches during compact-block reconstruction. (3) The honest-block count for Falcon becomes something an attacker can grind; the projection is 2,306 to about 2,321 full-key checks. This file tests a proposed rule, R7: check the exact registered length of pk and sig before calling the verifier (Falcon 897/666, ML-DSA 1312/2420, SLH-DSA 32/7856). On RunPod it mutates real liboqs signatures and counts every encoding where a raw verifier and the R7 verifier disagree. It grinds 4,096 Falcon signatures for the shortest encoding liboqs still accepts. It then asks Z3 whether stripped Falcon inputs push a mixed block above 1.2x under Turn 32's ceiling floors. Turn 32's arithmetic projects that the 1.2x bound still holds (best mix 1.1997), because the SIT-BIP-0303 floor is computed from the registered length, not the bytes in the witness. All new numbers are pending the RunPod run.",
+    "metrics": [
+      "Turn 32: 64/64 stripped Falcon-padded sigs accepted, 719 B r",
+      "R7 rule: len(pk), len(sig) == registered constants, checked ",
+      "Projected full-key Falcon block: 2,306 → ~2,321 checks if st",
+      "Ceiling-floor mixed bound: 1.1997x, Z3 >1.2 UNSAT (Turn 32);"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/redteam/falcon_exact_length_rule.py · VERIFY_FAILED_REVERTED]\n\nTIMEOUT > 180s (process group terminated cleanly)"
   }
 ]
