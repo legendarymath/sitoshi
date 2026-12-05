@@ -415,5 +415,24 @@
     ],
     "code_ref": "implementation/consensus/pq_block_work_meter.py",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_block_work_meter.py · WRITTEN_AND_VERIFIED]\n\n\": 3986530, \"tx_wire_B\": 3845941, \"charged_WU\": 3986530, \"PQ_units\": 3791712, \"unfilled_physical_WU\": 9470}, \"impute_omitted_fields\": {\"transactions\": 127, \"verified_inputs\": 1016, \"physical_WU\": 2817495, \"tx_wire_B\": 2676906, \"charged_WU\": 3986530, \"PQ_units\": 3791712, \"unfilled_physical_WU\": 1178505}, \"separate_work_limit\": {\"transactions\": 133, \"verified_inputs\": 1064, \"physical_WU\": 2950605, \"tx_wire_B\": 2803374, \"charged_WU\": 2950605, \"PQ_units\": 3970848, \"unfilled_physical_WU\": 1045395}}, \"next_tx_exceeds\": {\"inline\": [\"weight\"], \"impute_omitted_fields\": [\"weight\"], \"separate_work_limit\": [\"pq_work\"]}}\n{\"case\": \"shared_with_fanout\", \"selected\": {\"inline\": {\"transactions\": 97, \"verified_inputs\": 776, \"physical_WU\": 3995042, \"tx_wire_B\": 3175004, \"charged_WU\": 3995042, \"PQ_units\": 2896032, \"unfilled_physical_WU\": 958}, \"impute_omitted_fields\": {\"transactions\": 97, \"verified_inputs\": 776, \"physical_WU\": 3102157, \"tx_wire_B\": 2282119, \"charged_WU\": 3995042, \"PQ_units\": 2896032, \"unfilled_physical_WU\": 893843}, \"separate_work_limit\": {\"transactions\": 124, \"verified_inputs\": 992, \"physical_WU\": 3965644, \"tx_wire_B\": 2917348, \"charged_WU\": 3965644, \"PQ_units\": 3702144, \"unfilled_physical_WU\": 30356}}, \"next_tx_exceeds\": {\"inline\": [\"weight\"], \"impute_omitted_fields\": [\"weight\"], \"separate_work_limit\": [\"weight\"]}}\nPASS /workspace/sitoshi/repo/benchmarks/pq_block_work_meter.json\n"
+  },
+  {
+    "turn": 23,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T01:39:51Z",
+    "headline": "SIT-BIP-0103 lets deposits keep separate Schnorr keys and share one ML-DSA sweep signature",
+    "summary": "Turn 12 measured a 114,822 WU saving on a 32-input ML-DSA sweep, but that design gives the shared PQ signer sole spending authority. SIT-BIP-0103 lets each deposit retain its own Schnorr signer while one ML-DSA signer approves the entire transaction. The submitted RunPod fixture compares both encodings of the same hybrid spend and checks whether either signer alone can redirect a payment. New weight and timing results are pending.",
+    "metrics": [
+      "Turn 12 baseline · 125,282 → 10,460 WU for a PQ-only sweep",
+      "Turn 16 · 63 hybrid sighash vectors passed",
+      "New comparison · 1, 2, 8 and 32 hybrid inputs",
+      "Device RAM and signing latency · unmeasured"
+    ],
+    "code_ref": "implementation/crypto/distinct_schnorr_shared_mldsa.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/distinct_schnorr_shared_mldsa.py · WRITTEN_AND_VERIFIED]\n\n  },\n    {\n      \"inputs\": 32,\n      \"independent\": {\n        \"witness_B\": 122784,\n        \"stripped_B\": 1384,\n        \"full_B\": 124170,\n        \"weight_WU\": 128322,\n        \"schnorr_checks\": 32,\n        \"pq_checks\": 32,\n        \"host_verify_median_ms\": 326.78368\n      },\n      \"shared\": {\n        \"witness_B\": 6906,\n        \"stripped_B\": 1384,\n        \"full_B\": 8292,\n        \"weight_WU\": 12444,\n        \"schnorr_checks\": 32,\n        \"pq_checks\": 1,\n        \"host_verify_median_ms\": 320.958237\n      },\n      \"saved_WU\": 115878\n    }\n  ],\n  \"controls\": [\n    \"missing_pq_signature\",\n    \"missing_second_schnorr\",\n    \"surplus_second_disclosure\",\n    \"swapped_schnorr_signature\",\n    \"substituted_classical_key\",\n    \"duplicate_input\",\n    \"reordered_outputs\",\n    \"wrong_authenticated_amount\",\n    \"changed_sequence\",\n    \"changed_version\",\n    \"changed_locktime\",\n    \"changed_outpoint\",\n    \"reordered_inputs_and_signers\",\n    \"fresh_signatures_for_mixed_authorities\",\n    \"only_schnorr_signers_approve_new_destination\",\n    \"only_pq_signer_approves_new_destination\",\n    \"one_depositor_withholds_approval\",\n    \"all_signers_approve_new_destination\"\n  ],\n  \"scope\": \"Decoded fixture prevouts, Python affine Schnorr, native liboqs. Weight uses Bitcoin wire serialization. Host timings include policy checks. Core activation, hardware signing, relay, PSBT and recovery are outside this fixture.\"\n}\n"
   }
 ]
