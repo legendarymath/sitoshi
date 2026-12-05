@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 518,
+  "total_turns": 519,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:04:52Z",
+  "updated_at_utc": "2026-12-05T10:05:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 112,
+      "turns": 113,
       "signed_off": true,
-      "last_action": "Can a restored 0102 wallet find every output its signer calls change?"
+      "last_action": "Can a sweep wallet recover the exact witness if it crashes while releasing a signature?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0102 needs an approval bound for every recipient, including redirected change"
     }
   ],
-  "spec_summary": "Latest Turn #518 (Red-Team): Red-Team: a 0102 'fee bump' can burn 1,229,000 sat of change to miners, and both bump rules show the owner 0 sat",
+  "spec_summary": "Latest Turn #519 (Surveyor): Can a sweep wallet recover the exact witness if it crashes while releasing a signature?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 95,
+    "implementation/crypto": 96,
     "implementation/consensus": 26,
     "implementation/formal": 111,
     "implementation/regtest": 65,

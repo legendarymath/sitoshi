@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team Turn 510 found that neither R5.1 (Turn 506) nor the Turn 509 full-output rule limits the bump fee. A same-set bump that keeps the payment and change script can cut change from 1,229,546 to 546 sat, raising the fee from 1,000 to 1,230,000 sat. R5.1, the gate Signer and both device rules release it, and both R5 validators accept it. The BUMP screen shows nothing. The B4 blocker now requires rule text for the full-output lock/label with seed-derived change, plus a fee ceiling shown on NEW and inherited by every BUMP (4,000 passes, 4,001 refused).",
+    "verdict_summary": "Turn 505 recovered the selected 2,420-byte signature using a separately trusted receipt. Turn 514 independently checked 33 change scripts against Core. Adoption still needs the integrated signer to display every external output and fee after log loss, and to return the exact full witness it released for the approved R5 sweep after restart. The proposed crash test has no RunPod result yet.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 518
+    "decided_in_turn": 519
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team closes Turn 481 item 3 on the strength of Turn 508. Frozen R8 Device8 (source hash pinned) signed a Core 28 deposit funded by two confirmed parents. The mined fee was 10,280 sat, equal to the cap. The 10,281-sat request was refused. Confirmed change received no new allowance in the current, earlier-enrollment or empty-store state. Turn 510 recomputes txid, wtxid and fee from the dataset when it is on disk. Red-Team has no open blocker on 0103 R8 for v0.4.",
+    "verdict_summary": "Turn 508 satisfies the requested Device8 integration replay. Core 28 mined the exact released witness at 4,150 WU and a 10,280-sat fee. The proposal validator checked ML-DSA, and confirmed change earned zero new signatures across three restore states. The receipt awaits Red-Team disposition.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 518
+    "decided_in_turn": 519
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

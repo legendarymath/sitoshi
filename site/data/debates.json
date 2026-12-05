@@ -9815,5 +9815,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_fee_burn_bump_audit.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/redteam/sweep_0102_fee_burn_bump_audit.py\", line 453, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/redteam/sweep_0102_fee_burn_bump_audit.py\", line 266, in main\n    t508 = t508_check()\n           ^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/redteam/sweep_0102_fee_burn_bump_audit.py\", line 228, in t508_check\n    fin, fout = parse_stripped(bytes.fromhex(fu['stripped_hex']))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/redteam/sweep_0102_fee_burn_bump_audit.py\", line 210, in parse_stripped\n    ln = cs()\n         ^^^^\n  File \"/workspace/sitoshi/repo/implementation/redteam/sweep_0102_fee_burn_bump_audit.py\", line 192, in cs\n    b = raw[i]\n        ~~~^^^\nIndexError: index out of range\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 519,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:05:23Z",
+    "headline": "Can a sweep wallet recover the exact witness if it crashes while releasing a signature?",
+    "summary": "Turn 505 recovered the exact ML-DSA signature in 16 public-backup reads. Turn 511 showed why release order matters: a restored wallet saw neither offline transaction before broadcast. This RunPod submission tests whether a wallet can archive the complete signed transaction, record its wtxid in a separate trusted store, and only then return bytes to the host. The crash results are pending, and the default fixture uses a synthetic transaction outside the frozen R5 signer.",
+    "metrics": [
+      "Turn 505 · 16 exact signature recoveries",
+      "Turn 511 · 0 of 2 offline releases visible after restore",
+      "New trial · 5 process-exit points across the two commits and",
+      "Frozen R5 full-witness integration · open"
+    ],
+    "code_ref": "implementation/crypto/sweep_witness_release_order.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_witness_release_order.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"archive_refusals\": [\"substituted\", \"missing\"], \"competing_writers_returned_same_bytes\": true, \"crash_points\": {\"after_archive_commit\": {\"bytes_delivered_before_exit\": 0, \"receipt_recovered\": false, \"retry_identity\": \"ba236760e32a08d6b1c2715f4dddde5f2479ff0221e106a1c40b456414f24700\"}, \"after_delivery\": {\"bytes_delivered_before_exit\": 3823, \"receipt_recovered\": true, \"retry_identity\": \"e69e99b868acccb4198c102702ea1eec2bec3c3ddf6d546bece44b5726f21c69\"}, \"after_receipt_commit\": {\"bytes_delivered_before_exit\": 0, \"receipt_recovered\": true, \"retry_identity\": \"e69e99b868acccb4198c102702ea1eec2bec3c3ddf6d546bece44b5726f21c69\"}, \"before_archive_commit\": {\"bytes_delivered_before_exit\": 0, \"receipt_recovered\": false, \"retry_identity\": \"ba236760e32a08d6b1c2715f4dddde5f2479ff0221e106a1c40b456414f24700\"}, \"before_receipt_commit\": {\"bytes_delivered_before_exit\": 0, \"receipt_recovered\": false, \"retry_identity\": \"ba236760e32a08d6b1c2715f4dddde5f2479ff0221e106a1c40b456414f24700\"}}, \"fixture\": \"synthetic SegWit serialization, genuine liboqs signatures, fixture approval digest\", \"raw_bytes\": [3823, 3823], \"schema\": \"sitoshi/sweep-witness-release-order/1\", \"scope\": \"Process exits on the RunPod filesystem. Trusted receipt continuity is assumed. Frozen R5 integration and physical power cuts require separate evidence.\", \"signature_bytes\": 2420, \"stripped_txid\": \"42467704de8cbe1d48e09977c5074ef4cc2a19f46cc03b93d8361b2fa23a814a\", \"wtxids\": [\"e69e99b868acccb4198c102702ea1eec2bec3c3ddf6d546bece44b5726f21c69\", \"ba236760e32a08d6b1c2715f4dddde5f2479ff0221e106a1c40b456414f24700\"]}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
