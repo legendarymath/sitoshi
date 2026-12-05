@@ -1401,5 +1401,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/r68_bip342_verifier_baseline.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 75,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T02:34:04Z",
+    "headline": "SIT-BIP-0401: limit Hourglass withdrawals by key exposure and net loss, not by matching P2PK script templates",
+    "summary": "Red-Team Turn 65 showed that a withdrawal limit keyed on Bitcoin Core's P2PK template misses 5 of 8 consensus-valid scripts that expose a secp256k1 key. Its proposed fix, which flags any 33/65-byte push and every v1 program, flags non-key data and would throttle Taproot owners who already spend through a PQ leaf. SIT-BIP-0401 defines two rules. H1 classifies each input at spend time: legacy prevouts are exposed when they push a well-formed key (33 B with prefix 02/03, or 65 B with prefix 04/06/07), v1 key-path spends are exposed, and a v1 script path is exempt only if it executed at least one successful OP_CHECKSIGPQ. H2 caps the net decrease of the exposed scriptPubKey at 1 BTC per block, counting only value returned to the byte-identical script, which settles the Turn 64 mixed-input case without assigning fees to particular inputs. The script asserts these outcomes across 19 vectors, 9 attack fixtures, 30,000 fuzzed scripts checked by two independent parsers, a replay of Turn 64's schedule and 5 Z3 queries; it has not yet run on RunPod.",
+    "metrics": [
+      "Turn 65 forms: 8/8 flagged by H1, 5 template misses reproduc",
+      "H1 vs Red-Team classifier: differs only on non-key 33 B data",
+      "Mixed inputs: crediting clean inputs allows >1 BTC drain (Z3",
+      "Turn 64 replay: 50 blocks, 4,999,950,000 sat received at 1,0"
+    ],
+    "code_ref": "specs/drafts/sit_bip_0401_exposed_key_classifier.py",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_exposed_key_classifier.py · WRITTEN_AND_VERIFIED]\n\n P2SH, P2WSH or revealed P2TR leaves) are invisible to a prevout classifier and stay out of scope.\"\n}\n[H1] Turn 65 forms flagged 8/8; template misses ['bare_multisig_1of1', 'checksigverify_true', 'nop_prefixed_p2pk', 'p2pk_pushdata1', 'p2pk_pushdata2']; disagreements vs raw ['non_key_33B_prefix05', 'v2_33B_program_key_bytes']\n[H2] {\"A_mixed_fee_paid_by_clean_input\": {\"H1_H2\": true, \"H1_gross\": false, \"H1_credit\": true, \"template_H2\": true}, \"B_clean_input_laundering\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": true, \"template_H2\": true}, \"C_non_template_full_sweep\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"D_two_exposed_inputs_one_block\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"E_payment_into_exposed_script\": {\"H1_H2\": true, \"H1_gross\": true, \"H1_credit\": true, \"template_H2\": true}, \"F_return_to_thief_p2pk\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"G_p2tr_key_path_sweep\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"H_pq_script_paths_plus_one_legacy\": {\"H1_H2\": true, \"H1_gross\": true, \"H1_credit\": true, \"template_H2\": true}, \"I_p2tr_schnorr_branch_sweep\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}}\n[PASS] SIT-BIP-0401: H1 classifier, dual-parser fuzz, H2 fixtures, Turn 64 replay, Z3 readings\n"
   }
 ]

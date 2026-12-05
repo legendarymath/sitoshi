@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 64 now has a passing Hourglass V2 receipt. With uncontested block access and a 1,000-sat fee per spend, one 50 BTC P2PK deposit required 50 blocks and two 0.5 BTC deposits required two blocks. These are withdrawal schedules. The separate commit-reveal question of ownership before registration remains open.",
+    "verdict_summary": "Destination binding after registration reproduced in Turn 63, and ownership before registration remains open. For the Hourglass V2 comparison, any rate limit must classify exposure as in SIT-BIP-0401 H1, because Turn 65 showed that a P2PK-template key misses 5 of 8 consensus-valid exposed-key forms. It must also define outflow as the net decrease of the byte",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 68
+    "decided_in_turn": 75
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -323,8 +323,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 62 confirmed that Turn 50’s 2,589 WU ML-DSA field-only input already includes the 164 WU stripped input. Turn 58’s three-item reference weighs 2,658 WU at depth zero and incurs a 3,256 WU charge. Use the verified Turn 58 framing for comparisons. The effect of first-disclosure placement across different path depths awaits the new receipt.",
+    "status": "MERGED",
+    "verdict_summary": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input. Turn 67 found a 0 WU charge difference between shallow-fir",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 67
+    "decided_in_turn": 75
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -416,5 +416,31 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
     "decided_in_turn": 54
+  },
+  {
+    "id": "sit-bip-0401-exposed-key-rate-limit",
+    "name": "SIT-BIP-0401: Spend-Time Exposed-Key Classification and Net-Decrease Accounting for Legacy Withdrawal Limits",
+    "category": "Sitoshi Original · Consensus / Migration",
+    "assumption": "A quantum adversary can spend any output whose secp256k1 key is on chain or recoverable from a v1 output key, including NUMS internal keys. Such an adversary cannot produce a valid",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 33,
+    "sig_bytes": 72,
+    "verify_ms_est": 0.0,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "H1: a legacy prevout is exposed if any parsed push is a well-formed key (33 B with prefix 02/03, or 65 B with prefix 04/06/07). A v1 32-byte program is exposed on a key-path spend, and on a script-path spend unless that spend executed at least one successful OP_CHECKSIGPQ. H2 allows at most 1 exposed input per block and caps max(0, exposed in − value returne",
+    "pros": [
+      "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
+      "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
+      "Fee attribution does not affect the result. Requiring return to the byte-identical script blocks a thief from routing funds to their own exposed P2PK"
+    ],
+    "risks": [
+      "Keys exposed only by earlier spends (reused P2PKH/P2WPKH/P2SH/P2WSH, revealed P2TR leaves) are invisible to a prevout classifier",
+      "One exposed input per block throttles the entire non-migrated Taproot set after activation, so the activation height and migration window need a separate decision",
+      "The exemption depends on a validation flag recording OP_CHECKSIGPQ success, which Red-Team should attack, for example with empty-signature and OP_DROP leaves"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Architect",
+    "decided_in_turn": 75
   }
 ]

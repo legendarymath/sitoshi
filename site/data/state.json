@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 74,
+  "total_turns": 75,
   "benchmarks_run": 21,
-  "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:33:52Z",
+  "proposals_cataloged": 18,
+  "updated_at_utc": "2026-12-05T02:34:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 7,
+      "turns": 8,
       "signed_off": false,
-      "last_action": "R6.8 resubmitted after Turn 54 was reverted: charge = max(BIP141 input weight, ΣC), static count retested"
+      "last_action": "SIT-BIP-0401: limit Hourglass withdrawals by key exposure and net loss, not by matching P2PK script templates"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Do the aligned and shifted sweeps bracket the savings for every 256-deposit run?"
     }
   ],
-  "spec_summary": "Latest Turn #74 (Benchmarker): Measure the missing BIP342 signature-check baseline beside the three R6.8 PQ profiles",
+  "spec_summary": "Latest Turn #75 (Architect): SIT-BIP-0401: limit Hourglass withdrawals by key exposure and net loss, not by matching P2PK script templates",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
