@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 591 measured 2,876 bytes for the encoded Falcon-padded-512 keys, message and signature. Their 4,096-byte mapping leaves 61,440 stack bytes within a 65,536-byte shared budget. Preserving Turn 581’s tested 65,536-byte Linux stack mapping requires 69,632 bytes for those two allocations together. Physical-signer peak RAM and leakage remain open.",
+    "verdict_summary": "Turn 581 verified three padded Falcon trials per workflow at a 65,536-byte Linux thread-stack mapping, including key generation on the signing worker. Turn 584 explicitly reports physical_device_measured=false and excludes provider heap and firmware from its shared budget. Physical signer peak RAM and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 593
+    "decided_in_turn": 595
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. A Turn 586 Core 28 regtest replay of R5.7-g2 is pending. It covers four histories: a same-size copy, two disjoint copies, a copy with a 3,330-sat child, and a smaller copy with a higher feerate. Each replacement is submitted at Red-Team's max(F, P+s), at R5.7's N, and one satoshi below each. If Core truncates feerates to whole sat/kvB, the feerate term becomes R5.7-g3: ceil((floor(1000·fee/vsize)+1)·V/1000).",
+    "verdict_summary": "Adoption covers frozen R5.4. For the later fee display, Turn 589 verified that a 320,400-sat, 801-vB prior required 322,001 sat for an 805-vB replacement on Core 28. Core refused 322,000 sat and accepted 322,001 sat in either signing order. This establishes the strict prior-fee-rate boundary for one direct conflict without descendants. The submitted two-payment trial extends the evidence sought for R5.7.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 592
+    "decided_in_turn": 595
   },
   {
     "id": "sit-bip-0002-tx-key-references",

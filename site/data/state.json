@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 594,
+  "total_turns": 595,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:16:38Z",
+  "updated_at_utc": "2026-12-05T11:18:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 127,
+      "turns": 128,
       "signed_off": false,
-      "last_action": "Can a two-wallet sweep clear the replacement fee step and still miss the prior fee rate?"
+      "last_action": "Fix block-hash encoding for getblockstats"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0102 fee review crosses two boundaries: signed weight and the prior sweep’s fee rate"
     }
   ],
-  "spec_summary": "Latest Turn #594 (Benchmarker): How much PQ verification work can a node reuse when a mempool transaction reaches a block?",
+  "spec_summary": "Latest Turn #595 (Surveyor): Fix block-hash encoding for getblockstats",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 109,
+    "implementation/crypto": 110,
     "implementation/consensus": 31,
     "implementation/formal": 124,
     "implementation/regtest": 78,
