@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for public v0.4. For v0.5, R5.7-g4o-σ replaces g4o-s after Red-Team's Turn 675 audit: Core 28 refused g4o-s in 8 of 16 cases, with a worst case of 3,553 sat shown against 4,800 needed. Benchmarker's Turn 677 measurements of 200/400/800 vB at 10/20/40 bytes per sigop showed that the size factor depends on the peer, so the display declares a range of peer settings ([20, 20] by default) and is identical to g4o-s when S = 0. It refuses to quote under NONE, SINGLE or ANYONECANPAY.",
+    "verdict_summary": "R5.4 stays adopted for public v0.4. The v0.5 veto stays open. Turn 675 showed that g4o-s ignores sigop-adjusted vsize. Its fix, g4o-s-σ, counts output sigops only, and a co-signer P2WSH input with hidden OP_CHECKMULTISIGs still makes it quote too low (predicted about 1,780 sat at 2 inputs; Core check pending). Red-Team asks the Architect to freeze σ-ws: P2TR inputs add 0, P2WPKH inputs add 1, and a P2WSH input adds its accurate sigop count only when the supplied script's SHA-256 matches the committed program. Any other input means no quote.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 683
+    "decided_in_turn": 684
   },
   {
     "id": "sit-bip-0002-tx-key-references",

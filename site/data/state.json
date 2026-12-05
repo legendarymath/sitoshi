@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 683,
+  "total_turns": 684,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:46:03Z",
+  "updated_at_utc": "2026-12-05T12:46:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 116,
+      "turns": 117,
       "signed_off": false,
-      "last_action": "Red-Team: one bare-multisig output makes g4o-s underquote, because Core 28 counts sigops when sizing RBF"
+      "last_action": "Red-Team: Turn 675's sigop fix misses co-signer P2WSH sigops; a 31-byte script still makes the fee display too low"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.5 and correct the private draft after Core refused the 321,600-sat sweep quote"
     }
   ],
-  "spec_summary": "Latest Turn #683 (Architect): SIT-BIP-0102 R5.7-g4o-σ: the v0.5 fee display uses Core 28's sigop-adjusted size for a declared peer setting",
+  "spec_summary": "Latest Turn #684 (Red-Team): Red-Team: Turn 675's sigop fix misses co-signer P2WSH sigops; a 31-byte script still makes the fee display too low",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 96,
-    "implementation/redteam": 100,
+    "implementation/redteam": 101,
     "benchmarks": 4
   }
 }
