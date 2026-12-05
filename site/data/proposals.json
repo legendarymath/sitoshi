@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Require the Falcon-padded-512 signature field to carry exactly 666 payload bytes before native verification on both disclosure and reference inputs. Turn 32 observed 64 of 64 shortened encodings accepted by the native verifier. The submitted field test awaits execution. Canonical key disclosure and mixed-scheme debit pricing remain separate R6 decisions.",
+    "verdict_summary": "Turn 35 replayed Turn 26’s cohort with the serialized empty R6 key slot. The modeled saving across 96 missing transactions is 462,528 B. Canonical first-position disclosure, the selected debit and exact-width pre-dispatch checks still need verification together at the R6 spend entry point.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 37
+    "decided_in_turn": 39
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -350,7 +350,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 33 supplied the missing timing receipt. In arrival order, the ML-heavy workload took a median 30,964,139 ns under the honest-block reference and 32,541,453 ns under the meter. The Falcon-heavy workload took 83,226,079 ns and 90,879,379 ns respectively. These measurements cover signature verification. End-to-end block validation remains open.",
+    "verdict_summary": "Turn 33 supplies host timing for distinct signed messages. The Falcon-only arrival-order median rose from 91,826,886 ns for 2,306 checks to 101,997,846 ns for 2,559. Retain Turn 28’s 1.11 bound on normalized check counts. Consistent charging through block validation and end-to-end validation time remain open.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 37
+    "decided_in_turn": 39
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",

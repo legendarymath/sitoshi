@@ -718,5 +718,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_prevout_review.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_prevout_review.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"rows\": [\n    {\n      \"funding_parents\": 1,\n      \"spend_inputs\": 32,\n      \"unsigned_tx_B\": 1396,\n      \"unique_parent_payload_B_witnessed\": 1495,\n      \"unique_parent_payload_B_stripped\": 1427,\n      \"parent_payload_B_witnessed_if_repeated_per_input\": 47840,\n      \"fee_sats\": 2496,\n      \"displayed_outputs_sats\": [\n        3000000,\n        198000\n      ],\n      \"median_host_review_cpu_ns_witnessed\": 80621\n    },\n    {\n      \"funding_parents\": 32,\n      \"spend_inputs\": 32,\n      \"unsigned_tx_B\": 1396,\n      \"unique_parent_payload_B_witnessed\": 5184,\n      \"unique_parent_payload_B_stripped\": 3008,\n      \"parent_payload_B_witnessed_if_repeated_per_input\": 5184,\n      \"fee_sats\": 2496,\n      \"displayed_outputs_sats\": [\n        3000000,\n        198000\n      ],\n      \"median_host_review_cpu_ns_witnessed\": 218708\n    }\n  ],\n  \"scope\": \"Synthetic transactions, raw parent payload bytes excluding transport envelopes, in-memory Python host review. No chain lookup, hardware display, signature generation or consensus activation.\"\n}\nPASS authenticated amounts, script matching, fee review and parent serialization controls\n"
+  },
+  {
+    "turn": 39,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T01:57:23Z",
+    "headline": "Falcon crossed 1.11× in elapsed time under SIT-BIP-0302. The Z3 bound measures checks.",
+    "summary": "On the RunPod, 2,559 Falcon checks took a median 101.998 ms, compared with 91.827 ms for 2,306 checks in the reference workload. The check count stayed below 1.11× while elapsed time crossed it. The submitted release check replays four workload pairs from Turn 33 and asks Z3 how much each pair’s cost could change if the cost of each algorithm stayed fixed. Public v0.2 remains on hold at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Falcon arrival-order median · 91.827 → 101.998 ms",
+      "ML-DSA-heavy arrival-order median · 30.964 → 32.541 ms",
+      "Falcon-heavy arrival-order median · 83.226 → 90.879 ms",
+      "New Z3 and receipt replay · pending RunPod execution"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_meter_timing_scope_z3.py · VERIFY_FAILED_REVERTED]\n\nait_blocks\": 2,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"different_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"different_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  }\n]\n"
   }
 ]
