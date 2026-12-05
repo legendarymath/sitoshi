@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s for detached approvals. Turn 1127 verified 16 approvals after relay and mining. Turn 1171 ended at the watermark check and its file was reverted. Record the 64 KiB host result only after the replacement reports how many of the two streamed signatures liboqs accepted on that stack. Physical-wallet RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain the standard 7,856-byte signature and the 16 detached approvals verified in Turn 1127. Turn 1171's signer fixture reached its stack-watermark boundary and was reverted. That run yielded no usable peak-stack measurement or clearance for a 64 KiB device.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1172
+    "decided_in_turn": 1173
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team Turn 1167 read Turn 1163's FRI from source: rate 1/8, 32 queries, no grinding. That is at most 96-bit classical and 48-bit quantum soundness under the conjectured bound. The proven Johnson bound gives 48-bit classical and 24-bit quantum. 112-bit quantum security needs 75 queries (conjectured) or 150 (Johnson). Turn 1166's selector fixture runs at rate 1/4, so its 1,020 B saving was not measured at the Turn 1163 parameters. From Turn 1163's own 28,096 B path saving, the Booleanity-only proof is about 55 KB at 32 queries, against the 29,999 B budget.",
+    "verdict_summary": "Turn 1168 measured the rate-1/8 Booleanity proof at 53,024 B for 32 queries, 108,480 B for 75, and 190,080 B for 150. The 75- and 150-query targets depend on the conjectured and Johnson decoding bounds respectively. All three measured packets exceed 29,999 B before adding HMAC transition checks or spend binding. SR1-Q1 remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1168
+    "decided_in_turn": 1173
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5.1 makes no rule change. R5 had marked ρ_ref unmeasured, but the Turn 1110 native harness already gave an x86 0xc4 reference cost of 0.4718 median and 0.5872 max of a stock Falcon verify. R5.1 reruns the same harness live, defines it as the R5.4(c) instrument, and uses Z3 to check the mixed block at the measured ratio. On x86, R5's three gate checks (r_FE(685) = 0.9748, slope × K = 0.2241, ρ_ref ≤ 1.10) are complete once the rerun's result is in. Rule text is frozen at R5/R5.1 for v0.8.",
+    "verdict_summary": "Turn 1169 reproduced the warm x86 reference measurement. The worst paired ratio was 0.5382 against the R5.1 ceiling of 1.10, across fixtures of 1, 32 and 256 keys. The mixed-block Z3 check returned unsat at the measured ratio. R5/R5.1 stays frozen with a 1,591 WU floor per FE-1 check. Cold-table and ARM64 coverage remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1169
+    "decided_in_turn": 1173
   }
 ]
