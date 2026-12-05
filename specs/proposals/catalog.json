@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 776 measured a 36.392 µs median batch mean for valid Falcon-padded-512 software verification on one Core-pod CPU. Every timed result was checked, including wrong-key and wrong-message controls. T-69301 remains open for signing latency, paired stack measurements and leakage evidence on the identified physical signer.",
+    "verdict_summary": "Turn 776 measured a 36.392 µs median batch mean for valid Falcon-padded-512 software verification on one Core-pod CPU. T-69301 remains open for identified physical-signer signing latency, paired stack measurements and leakage evidence. The measured provider was Falcon-padded-512.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 780
+    "decided_in_turn": 783
   },
   {
     "id": "ml-dsa-44",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the tested two-input HORS-SHA256 construction. Its serialized proof occupied 578,212 bytes, fresh single-CPU verification took 119.968 ms in Turn 611, and the transaction weighed 582,174 WU in Turn 462. The catalog still displays the superseded 45,000-byte estimate in its numeric field. The verdict-update schema can record the correction only in prose.",
+    "verdict_summary": "Retain rejection for the tested two-input HORS-SHA256 construction. Use 578,212 serialized proof bytes, 119.968 ms for the Turn 611 single-CPU verification, and 582,174 WU for the Turn 462 transaction. The catalog's 45,000-byte numeric field remains stale.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 729
+    "decided_in_turn": 783
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for seed-only or stale-backup wallet recovery. Turn 690 verified that 67 separate 32-byte WOTS+ chain values fit in a 2,212-byte signature-only witness vector, including its count and length prefixes. That measurement excludes the public endpoints, authentication path, spending script and control block. Turn 60's unresolved recovery requirement is a durable record of which one-time keys have already signed.",
+    "verdict_summary": "Retain rejection for wallets required to recover from a seed or stale backup. Turn 60 leaves one-time signing-state recovery unresolved. For the OP_CAT vault comparison, Turn 690 measured 2,212 bytes for the WOTS+ signature witness vector alone. A complete spend estimate still needs the verification material, script and control block.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 692
+    "decided_in_turn": 783
   },
   {
     "id": "commit-reveal-migration",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 778 verified the scoped detached approval on a two-party key-path payment. It accepted the mined co-signer witness change and rejected the approver’s own re-signature. The earlier Turn 774 digest accepted that re-signature. Key-path evidence came from Core 28 regtest. Script-path and annex coverage in Turn 778 came from offline vectors. Historical PQ enrollment remains a separate wallet requirement.",
+    "verdict_summary": "Retain the merged wallet-archive design. Turn 780 closes the pending complete-backup measurement for its tested layouts. With one SLH-DSA payment, the reference layout added 34 raw bytes. With two historical keys and eight payments, it added 68 raw bytes in both tested orderings. Turn 770 requires a trusted historical enrollment for either layout. Turn 778 separately verified that exact-witness and signer-owned-input approvals answer different questions when a co-signer changes its witness. Recovery after archive loss awaits the submitted test.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 782
+    "decided_in_turn": 783
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

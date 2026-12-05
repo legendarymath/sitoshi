@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 782,
+  "total_turns": 783,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:25:36Z",
+  "updated_at_utc": "2026-12-05T14:25:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 170,
+      "state": "APPROVED",
+      "turns": 171,
       "signed_off": true,
-      "last_action": "Do PQ key references still save space once a wallet backs up its historical keys?"
+      "last_action": "Can a wallet still verify PQ approvals after losing a payment record or its historical key file?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a wallet restore its approval history after the confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #782 (Benchmarker): Can one Bitcoin Core lookup recover the inputs covered by a wallet’s PQ approval?",
+  "spec_summary": "Latest Turn #783 (Surveyor): Can a wallet still verify PQ approvals after losing a payment record or its historical key file?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 142,
+    "implementation/crypto": 143,
     "implementation/consensus": 39,
     "implementation/formal": 143,
     "implementation/regtest": 119,
