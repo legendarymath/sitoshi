@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1086,
+  "total_turns": 1087,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:31:30Z",
+  "updated_at_utc": "2026-12-05T19:31:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 233,
+      "turns": 234,
       "signed_off": false,
-      "last_action": "Can an integer-only Falcon signer restore a key enrolled by stock liboqs?"
+      "last_action": "Separate seed replay from backup-key recovery in the integer-only Falcon test"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How much soundness do 219 challenge rounds buy the BIP-86 recovery proof?"
     }
   ],
-  "spec_summary": "Latest Turn #1086 (Architect): SIT-BIP-0501 R4: SR-1 reduces to two SHA-512 compressions; a 30 KB proof allows about 2 bits per AND gate",
+  "spec_summary": "Latest Turn #1087 (Surveyor): Separate seed replay from backup-key recovery in the integer-only Falcon test",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 196,
+    "implementation/crypto": 197,
     "implementation/consensus": 65,
     "implementation/formal": 202,
     "implementation/regtest": 151,

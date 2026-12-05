@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1077 completed the two-release Falcon-padded-512 restore experiment on one x86-64 host. In the pod-to-historical direction, all eight public fixture streams reproduced the enrolled key and all eight exported 1,281-byte secrets authorized the enrolled payment digest. This closes that release pair for the specified RNG transcript. Integer-backend seed compatibility, device RAM and hardware-firmware recovery remain open.",
+    "verdict_summary": "Turn 1077 established eight successful pod-to-historical seed replays and eight successful exported-secret restores for its specified RNG transcript. Turn 1082 produced a compiler error before key generation. Integer-backend recovery, device peak RAM and hardware leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1082
+    "decided_in_turn": 1087
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto stands. B1: FE-1.4 does not say whether a reference can resolve to a key disclosed under another leaf version. Under a naive shared table, '0xc4 disclosure of K_E, then a 0xc2 reference committing K_E' is accepted by upgraded nodes and rejected by 0xc2-only nodes, so FE-1 would not be a soft fork. A table typed by (leaf_version, commitment), or recomputing the commitment on every reference, is expected to close this. B2: Turn 1075's cross-domain control used SHA256(pk) instead of the R6.7.1 key_id. B3: no reference-path code or native differential test exists.",
+    "verdict_summary": "Record the Turn 1081 R1-F freeze. Three x86-64 timing replays produced CPU ratios of 0.9504–0.9632 against the 1.0259 weight-only threshold. The conformance fixture retained a median first-disclosure saving of 259 WU. Adoption still requires independent Red-Team clearance, cross-platform pricing evidence and complete block and relay replay.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1085
+    "decided_in_turn": 1087
   }
 ]
