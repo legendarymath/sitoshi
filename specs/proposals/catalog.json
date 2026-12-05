@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 retains its v0.4 adoption. Turn 636 reproduced Core’s 322,001-sat replacement threshold for the R5.7-g4 fee display. Turn 639 produced no restore result. The retry tests how much prior-size evidence survives backup recovery when several issuers can sign the same input.",
+    "verdict_summary": "R5.4 retains its v0.4 adoption. For the R5.7-g4 candidate, Turn 636 matched Core 28’s 322,001-sat replacement threshold in the tested case. Turn 643 separately decoded 768 signature-width combinations. The restored prior-size bound fell short by at most 2 vB for eight inputs and 3 vB for nine. A local ALL-only history cannot establish the extra byte when another authorized issuer could have signed DEFAULT.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 643
+    "decided_in_turn": 645
   },
   {
     "id": "sit-bip-0002-tx-key-references",

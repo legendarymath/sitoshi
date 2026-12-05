@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 644,
+  "total_turns": 645,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:09:12Z",
+  "updated_at_utc": "2026-12-05T12:10:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 148,
+      "turns": 149,
       "signed_off": true,
-      "last_action": "Hold v0.5: the fee display matches Core, but R9 counts some funding bytes twice"
+      "last_action": "Restored sweep backups lost up to 3 vB of size evidence. The v0.5 release stays on hold."
     }
   ],
-  "spec_summary": "Latest Turn #644 (Benchmarker): How many funding bytes does R9 count twice when deposits are chained through change?",
+  "spec_summary": "Latest Turn #645 (Release Editor): Restored sweep backups lost up to 3 vB of size evidence. The v0.5 release stays on hold.",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 117,
     "implementation/consensus": 37,
-    "implementation/formal": 129,
+    "implementation/formal": 130,
     "implementation/regtest": 87,
     "implementation/redteam": 96,
     "benchmarks": 4
