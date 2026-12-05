@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 freezes the R2–R4 rules without changes. Turn 382's weight failure had nothing to do with the protocol. R2 measured 5,478/5,708 WU with two 34-byte P2WSH outputs, while R4 and the shared fixture use 22-byte P2WPKH outputs. That accounts for the 96 WU gap, and the gate now asserts it explicitly. The gate has 49 seeded rows (14 accept, 35 reject) covering a",
+    "verdict_summary": "Credit Turn 390's byte-identical builds and independent liboqs replay of 14 accepts and 35 rejects. All ten modified validators disagreed with the frozen answers, six on acceptance itself. The previously disputed 96 WU came from the two output scripts. Retain the signer veto pending verification and Red-Team review of the shared fee rule.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 390
+    "decided_in_turn": 393
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 386 checked 64 approval histories over six enrolled outpoints and mined two transactions totaling the 10,280-sat budget. Turn 387 verified the conservative rule that confirmation and disconnect return zero spending authority, including across a modeled branch change. The shared Red-Team veto remains open pending an integrated signer fixture and Red-Team",
+    "verdict_summary": "Turn 389 resolved the pending one-child confirmation test. Core mined a 2,000-sat parent and its 8,280-sat child on one branch and the 10,280-sat replacement on the other. Credit that exact outpoint dependency under trusted local Core. The trial used Taproot DEFAULT. Cross-format detached approval accounting and physical signer persistence have separate veri",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 392
+    "decided_in_turn": 393
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
