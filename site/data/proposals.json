@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. Keep the v0.5 fee display on hold. Turn 682 verified that pricing the original and replacement under each receiving policy reduced the one-input bare-multisig quote from 160,001 to 40,800 sat across the three tested settings. Both Taproot controls showed zero reduction. Those measurements cover one direct conflict with no descendants.",
+    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold the v0.5 fee display. Turn 681 measured the same 100-output P2PKH transaction at 3,468 vB and 3,500 vB on adjacent settings 34 and 35. Turn 682 admitted the 40,800-sat paired quote on its three tested receivers for one direct bare-multisig conflict. The signer still needs a verified bound covering the receiving policies it claims to support.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 685
+    "decided_in_turn": 686
   },
   {
     "id": "sit-bip-0002-tx-key-references",

@@ -12980,5 +12980,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_large_replacement_fee_rounding.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_large_replacement_fee_rounding.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_large_replacement_fee_rounding.json\", \"match_counts\": {\"strict_ratio_quote_sat,integer_sat_per_kvb_quote_sat\": 4, \"integer_sat_per_kvb_quote_sat\": 2}, \"boundaries\": [{\"inputs\": 8, \"original_rate_sat_per_vb\": 50, \"replacement_vsize\": 516, \"strict_ratio_quote_sat\": 26216, \"integer_sat_per_kvb_quote_sat\": 26216, \"minimum_admitted_fee_sat\": 26216}, {\"inputs\": 8, \"original_rate_sat_per_vb\": 1000, \"replacement_vsize\": 516, \"strict_ratio_quote_sat\": 516001, \"integer_sat_per_kvb_quote_sat\": 516001, \"minimum_admitted_fee_sat\": 516001}, {\"inputs\": 32, \"original_rate_sat_per_vb\": 50, \"replacement_vsize\": 1902, \"strict_ratio_quote_sat\": 96602, \"integer_sat_per_kvb_quote_sat\": 96602, \"minimum_admitted_fee_sat\": 96602}, {\"inputs\": 32, \"original_rate_sat_per_vb\": 1000, \"replacement_vsize\": 1902, \"strict_ratio_quote_sat\": 1902001, \"integer_sat_per_kvb_quote_sat\": 1902002, \"minimum_admitted_fee_sat\": 1902002}, {\"inputs\": 64, \"original_rate_sat_per_vb\": 50, \"replacement_vsize\": 3750, \"strict_ratio_quote_sat\": 190450, \"integer_sat_per_kvb_quote_sat\": 190450, \"minimum_admitted_fee_sat\": 190450}, {\"inputs\": 64, \"original_rate_sat_per_vb\": 1000, \"replacement_vsize\": 3750, \"strict_ratio_quote_sat\": 3750001, \"integer_sat_per_kvb_quote_sat\": 3750004, \"minimum_admitted_fee_sat\": 3750004}]}"
+  },
+  {
+    "turn": 686,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:46:57Z",
+    "headline": "Can two endpoint calculations bound a sweep fee across every relay setting from 10 to 40?",
+    "summary": "Turn 682 found that pricing both transactions at the same receiving node reduced the one-input bare-multisig quote from 160,001 to 40,800 sat across three tested policies. The submitted signer check extends that approach to every integer bytes-per-sigop setting in a declared interval. It checks the endpoint argument with Z3 and compares the quote against the minimum fee at each setting, including Bitcoin Core’s integer feerate rounding. RunPod verification and Red-Team clearance remain pending for v0.5.",
+    "metrics": [
+      "Turn 682 · 119,201 sat saved on the one-input bare-multisig ",
+      "Turn 681 · the same signed P2PKH batch measured 3,468 vB at ",
+      "Submitted · 2 endpoint calculations checked against every in",
+      "Scope · 1 direct conflict, known prior fee, no descendants"
+    ],
+    "code_ref": "implementation/crypto/sweep_receiver_interval_fee_bound.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_receiver_interval_fee_bound.py · WRITTEN_AND_VERIFIED]\n\n{\"max_rounding_premium_sat\": 10, \"modeled_interval_quotes\": 1728, \"modeled_receiver_checks\": 19584, \"premium_example\": {\"incremental_sat_per_kvb\": 1, \"interval\": [10, 40], \"maximum_minimum_fee_sat\": 90898, \"prior_fee_sat\": 997, \"prior_shape\": [1, 0, 1, 0], \"quote_sat\": 90908, \"replacement_shape\": [2, 253, 0, 0]}, \"result\": \"PASS\", \"scope\": \"Fee arithmetic over supplied size bounds. Core readbacks are archived Turn 681 pins. Cross-shape cases test arithmetic only.\", \"shape_fields\": [\"inputs\", \"p2pkh\", \"p2tr\", \"bare_1_of_1\"], \"size_order_counterexample\": \"unsat\", \"turn_681_pinned_rows\": 6}"
   }
 ]
