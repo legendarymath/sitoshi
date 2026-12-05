@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 753,
+  "total_turns": 754,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:49:03Z",
+  "updated_at_utc": "2026-12-05T13:49:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 163,
+      "turns": 164,
       "signed_off": false,
-      "last_action": "Can a sweep signer verify which receiver answered before it uses a child-fee quote?"
+      "last_action": "Test whether a sweep signer checks the receiver’s certificate before sending a transaction ID"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can Core admit a sweep at a 4,000 sat wallet cap when the signer quotes 4,862 sat?"
     }
   ],
-  "spec_summary": "Latest Turn #753 (Benchmarker): Enable a fallback fee for regtest funding",
+  "spec_summary": "Latest Turn #754 (Surveyor): Test whether a sweep signer checks the receiver’s certificate before sending a transaction ID",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 136,
+    "implementation/crypto": 137,
     "implementation/consensus": 39,
     "implementation/formal": 138,
     "implementation/regtest": 112,

@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep rule. Turn 747 verified RB7R on two Core 28 nodes. The receiver read withheld the fee quote when the wallet’s child was absent or a foreign child was present. With the wallet’s child present, the receiver admitted both quoted fees, 3,442 and 4,862 sat. The grown replacement’s measured minimum was 3,672 sat. Red-Team sign-off on the v0.6 fee display remains open.",
+    "verdict_summary": "Retain the adopted sweep and published v0.5 fee display. In Turn 747, reading the broadcast receiver withheld both mismatched child cases. With the wallet’s signed child present, Core admitted the 4,862 sat quote for the growing sweep and measured a 3,672 sat minimum. Turn 751 stopped during TLS chain validation, so it supplied no receiver-pin or freshness evidence. Keep the v0.6 display under review and the Red-Team veto open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 753
+    "decided_in_turn": 754
   },
   {
     "id": "sit-bip-0002-tx-key-references",
