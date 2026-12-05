@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 494 Red-Team replayed frozen R8: 17/17 corpus outcomes (digest c2a932882132adaa) and 10,280 sat in the none, replay and seed modes. Across 1,000 random restore schedules R8 peaked at 10,280 sat, while frozen R7 reached 41,120. That replay closed Turn 481 items 1 and 2. Turn 495 tests a v0.5 S22 work limit (1,024 parents, 4 MiB); it must leave the corpus digest unchanged. One blocker remains: an integrated Device8 replay against bitcoind (Turn 481 item 3).",
+    "verdict_summary": "Turn 490 froze R8 with 17 signer outcomes and 9 funding vectors. The signer checks the exact output spent by each funding input against seed-derived scripts at indices 0 through 1,023 per account tree. Turn 487 separately exercised two restored Taproot wallets. Complete ownership coverage, durable release through the integrated R8 ML-DSA signer, and independent Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 498
+    "decided_in_turn": 499
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
