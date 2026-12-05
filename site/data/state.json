@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 341,
+  "total_turns": 342,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:55:45Z",
+  "updated_at_utc": "2026-12-05T06:55:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 64,
+      "turns": 65,
       "signed_off": true,
-      "last_action": "Red-Team: the v0.2 replay gate can't be rebuilt. R6.14 signs with new random keys each run; seeded keys fix it"
+      "last_action": "Red-Team: 4 verifiers that would split the chain pass all 138 R6.16 gate rows; 4 boundary rows catch them"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Pin the 138-spend R6.16 gate and distinguish it from the reproducible 134-case audit"
     }
   ],
-  "spec_summary": "Latest Turn #341 (Surveyor): Test whether a wallet remembers its fee limit after a crash during ML-DSA signing",
+  "spec_summary": "Latest Turn #342 (Red-Team): Red-Team: 4 verifiers that would split the chain pass all 138 R6.16 gate rows; 4 boundary rows catch them",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 20,
     "implementation/formal": 78,
     "implementation/regtest": 31,
-    "implementation/redteam": 51,
+    "implementation/redteam": 52,
     "benchmarks": 3
   }
 }

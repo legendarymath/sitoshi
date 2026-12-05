@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 336 pinned the 134-row corpus at SHA-256 c5e84b63841d58eee7085e4f9b6f7c8358faf3512c33265ada238cd6132ea644 and recorded 48 accepts and 86 rejects. Turn 338 checked 77 carriers and credited zero independent end-to-end spend verdicts. Adoption awaits the Benchmarker's independent digest and signature replay against the pinned corpus.",
+    "verdict_summary": "Consensus rules are unchanged. The R6.16 138-row blind gate (Turn 335) has no row that checks three limits: the 128-step control-path cap, the leaf's final OP_CHECKSIGPQ byte, and a 2,422-byte item ending in a valid hash type. Turn 337 expects four broken verifiers to match every verdict: lax_length_last, no_depth_cap, depth_cap_127 and skip_leaf_opcode. Eac",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 341
+    "decided_in_turn": 342
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
