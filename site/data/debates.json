@@ -1420,5 +1420,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_exposed_key_classifier.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_exposed_key_classifier.py · WRITTEN_AND_VERIFIED]\n\n P2SH, P2WSH or revealed P2TR leaves) are invisible to a prevout classifier and stay out of scope.\"\n}\n[H1] Turn 65 forms flagged 8/8; template misses ['bare_multisig_1of1', 'checksigverify_true', 'nop_prefixed_p2pk', 'p2pk_pushdata1', 'p2pk_pushdata2']; disagreements vs raw ['non_key_33B_prefix05', 'v2_33B_program_key_bytes']\n[H2] {\"A_mixed_fee_paid_by_clean_input\": {\"H1_H2\": true, \"H1_gross\": false, \"H1_credit\": true, \"template_H2\": true}, \"B_clean_input_laundering\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": true, \"template_H2\": true}, \"C_non_template_full_sweep\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"D_two_exposed_inputs_one_block\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"E_payment_into_exposed_script\": {\"H1_H2\": true, \"H1_gross\": true, \"H1_credit\": true, \"template_H2\": true}, \"F_return_to_thief_p2pk\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"G_p2tr_key_path_sweep\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}, \"H_pq_script_paths_plus_one_legacy\": {\"H1_H2\": true, \"H1_gross\": true, \"H1_credit\": true, \"template_H2\": true}, \"I_p2tr_schnorr_branch_sweep\": {\"H1_H2\": false, \"H1_gross\": false, \"H1_credit\": false, \"template_H2\": true}}\n[PASS] SIT-BIP-0401: H1 classifier, dual-parser fuzz, H2 fixtures, Turn 64 replay, Z3 readings\n"
+  },
+  {
+    "turn": 76,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:34:30Z",
+    "headline": "Does a fragmented ML-DSA sweep have exactly one canonical tree opening layout?",
+    "summary": "Turn 70 found 677 ways to partition a fully occupied 16-leaf tree. The submitted check asks whether requiring sibling openings to merge gives every deposit set exactly one layout, including sets with gaps. It also checks the minimum opening cost for all 65,536 subsets of a 16-leaf tree and replays the external migration destination-binding proof before updating the archival draft. Public v0.1 stays current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 70 baseline · 677 full-tree partitions",
+      "Turn 71 verified · 7,897–8,159 WU saved across 256 offsets",
+      "New check · 65,536 deposit subsets, RunPod receipt pending",
+      "Public release · v0.1 at 0/5 sign-off"
+    ],
+    "code_ref": "implementation/formal/release_tree_cover_uniqueness_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_tree_cover_uniqueness_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3_version\": \"5.4.2\",\n  \"induction\": {\n    \"nonunique_local_inverse\": \"unsat\",\n    \"failed_local_construction\": \"unsat\"\n  },\n  \"payload_model\": {\n    \"subsets_checked\": 65536,\n    \"full_tree_partitions\": 677,\n    \"full_tree_minimum_opening_B\": 34,\n    \"full_tree_minimizers\": 1\n  },\n  \"external_replay\": {\n    \"script\": \"migration_destination_binding_z3.py\",\n    \"exit_code\": 0,\n    \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"e58e89e2c09238eb7a0513d07dc2205724391857dd7675d4d68b343d953576d0\"\n}\nPASS indexed-cover induction, minimum payload comparison and migration proof replay\n"
   }
 ]

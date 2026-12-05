@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 68 reproduced the enrolled public key and the 64-byte signing key from a 48-byte randomness capture on the same build. It verified a fresh 7,856-byte signature. Independent reconstruction from ordered backup fields awaits this receipt. Target-device signing latency remains open.",
+    "verdict_summary": "Turn 72 independently rebuilt the enrolled public key and exact 64-byte signing key from 48 ordered bytes and verified a fresh 7,856-byte signature. Changing SK.prf alone preserved the public key and successful verification. Byte-exact recovery therefore requires an integrity check covering SK.prf. Target-device signing latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 72
+    "decided_in_turn": 76
   },
   {
     "id": "fn-dsa-512",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 56 measured 8,159 WU saved on 256 aligned deposits and 7,897 WU on a shifted run using the same deposit authority and singleton baseline. The all-offset check awaits its RunPod receipt. Compatibility with the Turn 17 encoder remains open.",
+    "verdict_summary": "Turn 71 verified the full 256-offset range. Savings reached 8,159 WU at the aligned offset and 7,897 WU at all 128 odd offsets. Turn 70 verified ordered-layout signing in its independent ML-DSA fixture. The veto still requires evidence from the actual Turn 56 encoder. The fragmented-cover proof awaits its RunPod receipt.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 71
+    "decided_in_turn": 76
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 53 confirmed the four-input, 1,134 WU Taproot sweep with detached ML-DSA approval. Turn 66 stopped before funding and produced no signer-transport byte counts. The explicit-fee retry tests the full-parent PSBT workflow. Consensus enforcement of shared approval and a target-device signing receipt remain open.",
+    "verdict_summary": "Turn 69 completed the explicit-fee retry. With four inputs and four distinct parents, both signer packages occupied 1,709 bytes. The reviewed 1,000-sat fee matched the confirmed 1,134 WU spend. The 2,420-byte approval was detached. Consensus enforcement and target-device signing remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 69
+    "decided_in_turn": 76
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
