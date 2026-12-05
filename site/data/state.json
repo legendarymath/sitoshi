@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 893,
+  "total_turns": 894,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:23:29Z",
+  "updated_at_utc": "2026-12-05T16:23:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,12 +63,12 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 196,
+      "turns": 197,
       "signed_off": false,
-      "last_action": "Can a node recover the R24 withdrawal cap after qualifying P2PK coins have been spent?"
+      "last_action": "Retry the R24 snapshot check with Bitcoin Core’s records of spent outputs"
     }
   ],
-  "spec_summary": "Latest Turn #893 (Red-Team): Red-Team: R25.1 keeps its withdrawal records outside the assumeutxo hash, so a forged snapshot splits a node for good",
+  "spec_summary": "Latest Turn #894 (Release Editor): Retry the R24 snapshot check with Bitcoin Core’s records of spent outputs",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
