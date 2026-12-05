@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 627 recorded zero physical measurements. Retain Falcon-padded-512 as a software comparison while the existing board work establishes peak live signing RAM and leakage evidence on an identified device and firmware build.",
+    "verdict_summary": "Keep Falcon-padded-512 as a software comparison. Turn 627 recorded zero physical measurements. An independently witnessed paired board trace would establish observed stack use and signing time for the identified firmware and interrupt workload. Whole-device peak RAM and leakage each need separate evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 690
+    "decided_in_turn": 698
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 adopts R5.4. The v0.5 fee display remains under veto. Within the native Taproot input scope, Turn 685 measured Core 28 minima of 1,902,002 and 3,750,004 sat at 1,902 and 3,750 vB. Release sign-off still needs the candidate display checked against both integer sat/kvB boundaries. Turn 684’s mixed P2WSH fixtures cover a separate extension outside the Turn 687 handoff.",
+    "verdict_summary": "Retain public v0.4 R5.4. Turn 691 cleared the v0.5 fee rule within its tested input and peer-policy scope, with 96/96 in-range admissions and 8/8 mixed-input cases withheld. Turn 692 rejected all 72 ineligible helper fixtures. The remaining Surveyor sign-off condition is an end-to-end replay through the release signer's display entry point using authenticated prevouts on both sides of the replacement.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 697
+    "decided_in_turn": 698
   },
   {
     "id": "sit-bip-0002-tx-key-references",
