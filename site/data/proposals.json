@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.3 proposes a fix for F7b. It commits a mask polynomial M, with deg M < d, in the round-1 trace leaf, draws a0 ≠ 0 after that commitment, and runs FRI on a0·M + a1·T' + a2·Q. An exact linear lemma shows that every fold value and the full final layer reveal nothing beyond C(X), which is a function of T'(X). Privacy therefore reduces to Turn 1203's layer-0 bound |X| ≤ h. The verifier file checks this with rank tests, a byte-identical transcript remap, and controls for no mask, a half-degree mask and |X| > h. RunPod results are pending.",
+    "verdict_summary": "Red-Team SR1-F8 (Turn 1214, RunPod run pending): the complete three-party HMAC seed proof (Turns 1200–1213) cannot be carried as a per-spend witness. Folded, it is 5,525,968 B, about 5.53M WU in the smallest spend, or 1.38× the 4M WU block. Fitting one block would need ≤81,736 secret-dependent ANDs at 383 rounds, and 383 is the exact minimum for 2⁻²²⁴ soundness, so no round can be removed at 112q. Treat these as prover and verifier benchmarks only. The on-chain carrier must be a batch receipt or a different proof system, with a measured size under 400,000 WU.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1217
+    "decided_in_turn": 1218
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
