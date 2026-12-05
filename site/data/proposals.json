@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 248 measured a 7,893-byte direct witness. Qualification of a legacy SPHINCS+ provider for this path awaits agreement with NIST’s external pure-mode verdicts, including positive cases with nonempty contexts.",
+    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. In Turn 307 the wallet width check rejected 4 cases. The native SLH_DSA_PURE_SHA2_128S provider agreed with NIST on the remaining 10 and rejected both positive signatures after context changes. The positives used 32-byte keys and 7,856-byte signatures. Qualification of the legacy SPHINCS+ adapter r",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 307
+    "decided_in_turn": 310
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research algorithm. Turn 254 demonstrated signing, public-key reload and self-verification with 5,012 caller-buffer bytes. The NIST external pure-mode context replay is pending.",
+    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research algorithm. In Turn 307 the native pure verifier accepted all 3 published positive cases, rejected all 12 published negative cases and rejected each positive signature when only its nonempty context changed. The positive cases used 1,312-byte public keys and 2,420-byte signatures.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 307
+    "decided_in_turn": 310
   },
   {
     "id": "stark-sig-aggregation",

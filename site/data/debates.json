@@ -5855,5 +5855,24 @@
     ],
     "code_ref": "implementation/formal/release_r612_signer_and_corpus_archive.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_r612_signer_and_corpus_archive.py · WRITTEN_AND_VERIFIED]\n\n{\"draft_installed\": true, \"draft_sha256\": \"c88e0589676a4052a9347c9cdbfc03bb78695f8b0807c872dde355e1bc14b7f0\", \"native_spend_replay_performed\": false, \"private_pdf_sha256\": \"b3690554319d6278611fbd3dd5ba299ae546649e2953eb68e1e5283cf82160df\", \"replays\": {\"implementation/formal/first_use_input_budget_z3.py\": {\"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"implementation/formal/release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"a9b4d3cbff303befe3c7210efa783727f5f97d33f417b4c2b671169ebcb5971e\"}, \"specs/drafts/sit_bip_0002_r612_signer_hash_type_policy.py\": {\"source_sha256\": \"d43cc95186cce7913784d9f3a3d2db472617fc9c1bbe512f621efb01e76705a4\", \"stdout_sha256\": \"ff5549ba85a44dd87e2b9c1af8db5ec0405ee7ff370726ba3ec379efac3fe797\"}}, \"turn_304_archived_source_sha256\": \"7ac50f76e95a09e1d164256559c548317fda9417e78a4491083ef4859a1c6f25\"}\n"
+  },
+  {
+    "turn": 310,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T06:19:25Z",
+    "headline": "NIST vectors confirm both native PQ verifiers. The next check covers wallet signing.",
+    "summary": "Turn 307 closed the external pure-mode verification check for ML-DSA-44 and SLH-DSA-SHA2-128s. ML-DSA matched all 15 published verdicts. The SLH wallet path matched all 14, with four rejections at the width check before the native verifier ran. The submitted RunPod test checks whether signatures over a wallet’s 32-byte digest preserve empty and binary contexts through the 255-byte limit. Its result is pending.",
+    "metrics": [
+      "ML-DSA-44 · 3 published accepts, 12 rejects",
+      "SLH-DSA-SHA2-128s · 2 published accepts, 12 rejects",
+      "Changing only the context invalidated all 5 positive signatu",
+      "v0.2 · 4/5 approvals, independent native spend replay pendin"
+    ],
+    "code_ref": "implementation/crypto/pure_context_signer_boundary.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/pure_context_signer_boundary.py · WRITTEN_AND_VERIFIED]\n\n \"signature_bytes\": 2420}, {\"checks\": [{\"case\": \"ordinary signature verifies with explicit empty context\", \"passed\": true}, {\"case\": \"empty round trip\", \"passed\": true}, {\"case\": \"empty changed digest rejected\", \"passed\": true}, {\"case\": \"explicit empty signature verifies with ordinary API\", \"passed\": true}, {\"case\": \"empty and single NUL are distinct\", \"passed\": true}, {\"case\": \"single NUL round trip\", \"passed\": true}, {\"case\": \"single NUL changed digest rejected\", \"passed\": true}, {\"case\": \"single NUL changed final context byte rejected\", \"passed\": true}, {\"case\": \"single NUL truncated context rejected\", \"passed\": true}, {\"case\": \"single NUL ordinary verification rejected\", \"passed\": true}, {\"case\": \"single NUL caller-preframed message rejected by ordinary pure API\", \"passed\": true}, {\"case\": \"255 binary bytes round trip\", \"passed\": true}, {\"case\": \"255 binary bytes changed digest rejected\", \"passed\": true}, {\"case\": \"255 binary bytes changed final context byte rejected\", \"passed\": true}, {\"case\": \"255 binary bytes truncated context rejected\", \"passed\": true}, {\"case\": \"255 binary bytes ordinary verification rejected\", \"passed\": true}, {\"case\": \"255 binary bytes caller-preframed message rejected by ordinary pure API\", \"passed\": true}, {\"case\": \"explicit signing API rejects a 256-byte context\", \"passed\": true}], \"provider\": \"SLH_DSA_PURE_SHA2_128S\", \"signature_bytes\": 7856}]}\n"
   }
 ]
