@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 654,
+  "total_turns": 655,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:16:28Z",
+  "updated_at_utc": "2026-12-05T12:18:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 140,
+      "turns": 141,
       "signed_off": false,
-      "last_action": "Which funding receipt survives when a replacement block confirms a different witness?"
+      "last_action": "Test a sweep fee quote that still holds after every co-signer loses its signature history"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID."
     }
   ],
-  "spec_summary": "Latest Turn #654 (Architect): SIT-BIP-0102 R5.7-g4o: count only the device's own signatures, so a co-signer's re-sign can't cut the fee quote",
+  "spec_summary": "Latest Turn #655 (Surveyor): Test a sweep fee quote that still holds after every co-signer loses its signature history",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 119,
+    "implementation/crypto": 120,
     "implementation/consensus": 37,
     "implementation/formal": 131,
     "implementation/regtest": 89,

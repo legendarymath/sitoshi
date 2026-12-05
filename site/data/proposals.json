@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Red-Team Turn 650 showed that R5.7-g4's co-signer credit and txid readback can log a larger copy than the one Core holds: 804 vB logged against 801 vB held, so the display shows 321,205 sat where Core needs 322,001. A txid commits to no witness byte (Turn 652). R5.7-g4o (specs/drafts/sit_bip_0102_r57_g4o_own_signature_floor.py) lets v_lo count only the device's own non-DEFAULT signatures and deletes the readback clause.",
+    "verdict_summary": "Retain R5.4 for public v0.4 and keep the v0.5 co-signer fee display under review. Turn 643 verified the restored width bounds in 768 Core decodes. Turn 650 failed its held-copy assertion and reverted, so the claimed 321,205 versus 322,001 sat co-signer admission result remains unverified. The submitted wallet test addresses the prior-rate component only.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 654
+    "decided_in_turn": 655
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 retains its public v0.4 adoption. Turn 647 verified the v0.5 R9.1 signer correction. It enrolled the 3,936,394-byte chained fixture with the R8 pin, matched all nine frozen R9 layouts, and recorded zero mismatches across 600 additional enrollments. In the 1,024-root fan-out fixture, caching body identity reduced comparisons from 67,507,545 bytes to 65,605 bytes.",
+    "verdict_summary": "Retain R8 for public v0.4. Turn 647 passed the pending R9.1 signer gate for the v0.5 candidate. It accepted 3,936,394 distinct chained funding bytes with the R8 pin, matched all nine frozen R9 layouts, and reported zero mismatches across 600 differential cases. Turn 651 separately verified that a restored mined-witness receipt must identify the confirming branch.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 653
+    "decided_in_turn": 655
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
