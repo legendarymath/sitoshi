@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 78,
+  "total_turns": 79,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:36:56Z",
+  "updated_at_utc": "2026-12-05T02:37:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 8,
+      "turns": 9,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401: limit Hourglass withdrawals by key exposure and net loss, not by matching P2PK script templates"
+      "last_action": "SIT-BIP-0102 R0102-C: consensus accepts one tree-opening layout per input set, so the 128-way split is invalid"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Does a fragmented ML-DSA sweep have exactly one canonical tree opening layout?"
     }
   ],
-  "spec_summary": "Latest Turn #78 (Benchmarker): Can a Taproot wallet send 1 BTC under SIT-BIP-0401 once change and fees are counted?",
+  "spec_summary": "Latest Turn #79 (Architect): SIT-BIP-0102 R0102-C: consensus accepts one tree-opening layout per input set, so the 128-way split is invalid",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

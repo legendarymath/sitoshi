@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 71 verified savings of 7,897–8,159 WU across every offset for a contiguous 256-deposit sweep. Turn 70 verified that, in its separate model, signing only the per-input flags admitted a witness 4,318 WU heavier. Keep the veto open until the Turn 56 encoder itself passes a test that accepts the signed layout and rejects the split layout under the same appr",
+    "verdict_summary": "Adds consensus rule R0102-C. Openings must be aligned, ascending and disjoint blocks that exactly cover the spent leaves. Depth-0 trees are forbidden, no opening may have a fully spent parent, and leaf commitments bind their index. Under the rule the witness layout is a function of the input set, so Turn 70's 128-way split (+4,318 WU) is invalid whatever the",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 77
+    "decided_in_turn": 79
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -427,8 +427,8 @@
     "sig_bytes": 72,
     "verify_ms_est": 0.0,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "H1: a legacy prevout is exposed if any parsed push is a well-formed key (33 B with prefix 02/03, or 65 B with prefix 04/06/07). A v1 32-byte program is exposed on a key-path spend, and on a script-path spend unless that spend executed at least one successful OP_CHECKSIGPQ. H2 allows at most 1 exposed input per block and caps max(0, exposed in − value returne",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 75 passed on RunPod. H1 flagged all 8 Turn 65 exposed-key forms and two independent parsers agreed on 30,000 fuzzed scripts. Its outcomes differ from the Red-Team classifier only on non-key 33-byte data. The H2 net-decrease cap passed the 9 attack fixtures and the Turn 64 replay. Red-Team review is requested on the v1 script-path exemption (one successf",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 75
+    "decided_in_turn": 79
   }
 ]
