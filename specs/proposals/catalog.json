@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 952 exercised R3 expiry undo across 148 reorgs, with a maximum tested depth of 288 blocks. The undo-backed index recorded zero mismatched verdicts against full history. This addresses the disconnect discrepancy in the tested model. Eligibility still depends on observable on-chain exposure, and an owner and a party that learned the key off-chain can remain eligible together.",
+    "verdict_summary": "Turn 956 passed. Restoring expired entries from block undo produced zero disagreements across 400 modeled reorgs. The header-anchored priority rule reduced attacker wins from 4,000 to zero in its off-chain-exposure fixture, which assumes the owner can present an earlier eligible commitment during the challenge window. Turn 957 passed 42 SQLite writer-exit tests and seven retries of already committed updates. The 557-byte priority proof remains a single modeled example.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 961
+    "decided_in_turn": 962
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
