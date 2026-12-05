@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 fixes SR-1 as two SHA-512 compressions over secret data. The HMAC midstates for \"Bitcoin seed\" are public, and the outer feed-forward is replaced by a public check that the final state equals H minus the outer midstate. The script must first reproduce Turn 1074's layout: 3,272,776 bytes from 219 repetitions of 1,840 word gates, or 116,240 bit-level ANDs. Only then does it count R4's constant-folded total. Under 30,000 bytes, any argument that sends at least one bit per AND gate per repetition fits only about 2 repetitions.",
+    "verdict_summary": "Turn 1083 verified that the conditional 2⁻¹²⁸ product bound requires 219 independent uniform trits or 220 independent bytes reduced modulo three. The Turn 1074 baseline remains 3,272,776 proof bytes. The native challenge mapping, accepting-vector bound for the spend relation, public-master-scalar assumption, and independent R3 charge review remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1086
+    "decided_in_turn": 1088
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
