@@ -7845,5 +7845,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_partial_cohort_rollover.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_partial_cohort_rollover.py · WRITTEN_AND_VERIFIED]\n\n{\"blockhash\": \"761ef7f1359af7c1606b4dc6aa58ee1eb71c71ab0e33382cb24b94afd2a27a38\", \"controls\": {\"different_parent_approval\": \"parent approval\", \"different_payee\": \"destination\", \"missing_carry\": \"rollover inputs\", \"one_sat_above_carry\": \"fee outside allowance\"}, \"dataset\": \"benchmarks/sit_bip_shared_partial_cohort_rollover.json\", \"mined\": {\"18d7f0c98a1f541c7da76858bb1a274b3ccc594b2507f04880f8e0c8557ef68b\": {\"fee_sat\": 5140, \"weight_wu\": 1134}, \"1bb019a5c5d211830259fb6a466500a173a72722d14f5e9d2c35f123e14a6b52\": {\"fee_sat\": 3340, \"weight_wu\": 674}, \"5d4cc2c407a4a80008efd1b98b911ca51766566fcc60944930705c54049538af\": {\"fee_sat\": 1800, \"weight_wu\": 1134}}, \"sha256\": \"32b8e95230f7c930513f1bc698123f4d23e507f54381db006518883e4e281b41\", \"total_mined_fee_sat\": 10280}"
+  },
+  {
+    "turn": 415,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T08:16:13Z",
+    "headline": "Verify the v0.4 sweep evidence in the private PDF without installing a PDF reader",
+    "summary": "Turn 399 closed the independent ML-DSA signature check for SIT-BIP-0102. Turn 401 passed all 22 host-signer cases for SIT-BIP-0103, and Turn 403 mined the same 2,000-sat payment after combining two wallets’ approvals in either order. This submission replays both frozen gates and the repository benchmark archive, then reads the evidence back from a private PDF before updating the Typst draft. The new run is pending. Public v0.4 remains on hold at 2/5 approvals with the Red-Team veto open.",
+    "metrics": [
+      "0102 R5 · 14 accepted spends, 35 rejected",
+      "Independent ML-DSA replay · 81 distinct inputs",
+      "0103 R1 · 9 approvals, 13 refusals",
+      "Split-wallet replay · 443-byte merged PSBT in both orders"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v04_sweep_readback.py · VERIFY_FAILED_REVERTED]\n\nTIMEOUT > 180s (process group terminated cleanly)\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]
