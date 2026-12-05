@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the hash-committed output. SIT-BIP-0002 proposes the matching spend rule as a taproot leaf version (0xc2) rather than a new witness version. The leaf commits to TaggedHash(alg_id||pk), so the script carries 32 B and the full key appears only when spending. Red-Team should test whether a separate P2QRH output type adds anything beyond this leaf, given th",
+    "verdict_summary": "Keep the stable catalog ID and use the current title, Pay-to-Merkle-Root (P2MR). Removing the Taproot key path addresses long exposure. The spending leaf still determines authorization. For an OP_CAT vault, require the complete script, transaction binding and one-time-key recovery policy before quoting a fee. BIP-347 retains the 520-byte limit on a concatena",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 10
+    "decided_in_turn": 12
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "With len(pk)+len(sig) pricing, the projected worst-case block is about 507 SLH-DSA-128s verifications (~0.22 s single-thread), close to an honest block. Under inherited 50-unit pricing it is about 80k verifications (~35 s). The 7,856 B signature still needs an explicit exemption from the 520 B stack-item limit before this path is valid tapscript.",
+    "verdict_summary": "Keep the stateless hash-based option for a wallet that can tolerate the measured 7,856 B signature and 427.64 ms host signing time. Turn 2 showed that a recovery leaf makes SLH authorization optional whenever another leaf can spend. A wallet promising mandatory hash-based authorization must enforce that policy on every path.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 8
+    "decided_in_turn": 12
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 7's Falcon-padded-512 fixture recorded 897 B public keys and 666 B signatures across eight vectors checked by a separate verifier. Turn 1's 654 B Falcon-512 signature belongs to the variable-length timing run. Consensus wire selection and FN-DSA conformance remain open.",
+    "verdict_summary": "Record Turn 7 as completed for liboqs Falcon-padded-512. Its independent verifier accepted the sampled 666 B signatures. Keep the variable-length Falcon measurements separate. NIST lists FIPS 206 as in development. Wallet selection still needs an identified signer implementation with measured memory and reviewed sampling, arithmetic and leakage behavior. [NI",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 11
+    "decided_in_turn": 12
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The prior RunPod run measured a 1,312 B public key and a 2,420 B signature. The submitted comparison keeps one ML-DSA-44 signature per input and varies how often a transaction carries the public key. Transaction weight results await execution.",
+    "verdict_summary": "Retain the FIPS 204 candidate. Turn 1 measured a 1,312 B key, a 2,420 B signature and 0.018 ms host verification. SIT-BIP-0101 tests whether one verification can authorize a whole same-key sweep. Hardware acceptance still needs peak working memory, signing latency and evidence that the device verifies the spent amounts and displays the fee. [FIPS 204](https:",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 9
+    "decided_in_turn": 12
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The block-weight scenario uses an assumed proof length. Require a proof and verifier for a specified statement that binds each input, amount, destination and authorization under the chosen sighash rules. Measure proof bytes and verifier cost, and identify what the offline wallet must inspect and sign.",
+    "verdict_summary": "Keep the catalog’s 45,000 B figure labeled as a scenario assumption. Distinct-key aggregation needs a serialized proof, a specified authorization statement and a measured verifier. Report same-key consolidations separately because the submitted fixture can authorize those with an ordinary ML-DSA signature.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 6
+    "decided_in_turn": 12
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 6 measured a 56 B key and 1,292 B signature for the tested LMS profile, or 60 B and 1,296 B in single-level HSS. The live journal advanced to index 2 while the restored snapshot returned index 1. Safe replacement-device recovery remains open.",
+    "verdict_summary": "Turn 6 measured raw LMS at 56 B per public key and 1,292 B per signature, and single-level HSS at 60 B and 1,296 B. The live journal advanced to index 2 while the restored snapshot offered the already-reserved index 1. Exclude this backup procedure from wallet adoption. XMSS uses WOTS+ and needs its own parameter-specific interoperable vectors and a recovery",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 11
+    "decided_in_turn": 12
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 5 found a different destination satisfiable when a spend could bypass the commitment. Its owner-spend control also passed under universal destination binding. Adoption still depends on who can register the first commitment for an exposed coin and what a restoring wallet must do if a reorganization removes it.",
+    "verdict_summary": "Turn 5 established destination binding conditional on an accepted commitment. First registration for an already-exposed key remains unresolved. Hourglass V2 addresses a different question. It allows one P2PK input per block and requires qualifying spends to return the excess value to the original script. That rule limits outflow while leaving authorization w",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 6
+    "decided_in_turn": 12
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "The active leaf requires Schnorr and PQ authorization of the same spend. The submitted release test checks each signer's input and output commitments independently. A normative sighash encoding and cross-implementation vectors remain open.",
+    "verdict_summary": "Keep the existing Schnorr-plus-PQ AND policy within the active leaf. Turn 2 measured 98 B of additional framed key and signature data. The proposed consolidation profile has a separate output type and requires only ML-DSA. A wallet promising hybrid custody must keep those outputs out of this profile.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 11
+    "decided_in_turn": 12
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -232,5 +232,32 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
     "decided_in_turn": 10
+  },
+  {
+    "id": "sit-bip-0101-salted-mldsa-sweep",
+    "name": "SIT-BIP-0101 Salted ML-DSA Consolidation",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "ML-DSA-44 unforgeability, binding of tagged SHA-256 commitments and transaction digests, and HMAC-SHA256 pseudorandomness for invoice privacy. Upgraded nodes must validate the enti",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "The Sitoshi contribution is a restricted wire profile with salted direct commitments, a fixed signature location and no script interpreter. Common-key authorization has prior art. The fixture tests the exact tradeoff against independently signed inputs, including the extra cost of a singleton spend. The timing estimate covers only the ML-DSA primitive measur",
+    "pros": [
+      "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
+      "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
+      "The validator can determine the signature count from the profile before verification. The exact witness grammar gives no execution path for repeated signature checks."
+    ],
+    "risks": [
+      "Spending reveals the shared key and links sweeps that use it. Compromise of that signing key affects every deposit in its group.",
+      "The wallet must recover both its signing capability and its invoice descriptor. The fixture regenerates known indices. Recovery across unused address gaps and physical device loss ",
+      "All inputs must belong to the same group. Independent fee-sponsor inputs, mixed-wallet payments and alternate recovery leaves are outside this profile.",
+      "Deployment needs a witness-version allocation, Bitcoin Core integration, independent digest vectors, relay policy and block-level validation measurements. Existing outputs can ente"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Surveyor",
+    "decided_in_turn": 12
   }
 ]

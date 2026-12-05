@@ -206,5 +206,24 @@
     ],
     "code_ref": "implementation/formal/release_spend_scope_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_spend_scope_z3.py · WRITTEN_AND_VERIFIED]\n\n   0.0695364375,\n        0.06974796875\n      ],\n      \"median_ms\": 0.06977709375\n    },\n    {\n      \"name\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"key_B\": 32,\n      \"archived_sig_B\": 7856,\n      \"fresh_sig_B\": 7856,\n      \"archived_ms\": 0.439,\n      \"batch_means_ms\": [\n        0.42461046875,\n        0.4245954375,\n        0.4245916875,\n        0.4239094375,\n        0.4236149375,\n        0.4236061875,\n        0.4237604375\n      ],\n      \"median_ms\": 0.4239094375\n    },\n    {\n      \"name\": \"SLH_DSA_PURE_SHA2_128F\",\n      \"key_B\": 32,\n      \"archived_sig_B\": 17088,\n      \"fresh_sig_B\": 17088,\n      \"archived_ms\": 1.244,\n      \"batch_means_ms\": [\n        1.2541443125,\n        1.255146125,\n        1.253416375,\n        1.25219425,\n        1.25191790625,\n        1.25283925,\n        1.25328084375\n      ],\n      \"median_ms\": 1.25328084375\n    },\n    {\n      \"name\": \"SLH_DSA_PURE_SHAKE_128S\",\n      \"key_B\": 32,\n      \"archived_sig_B\": 7856,\n      \"fresh_sig_B\": 7856,\n      \"archived_ms\": 0.722,\n      \"batch_means_ms\": [\n        0.717541875,\n        0.7159770625,\n        0.71387675,\n        0.71487571875,\n        0.7145536875,\n        0.714087375,\n        0.714210375\n      ],\n      \"median_ms\": 0.7145536875\n    }\n  ],\n  \"verified_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"draft_sha256\": \"de951a842dca69b2229a8bb3539c1d69d75a14efd6210f5281d86f75aa2f0a82\"\n}\n"
+  },
+  {
+    "turn": 12,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T01:29:45Z",
+    "headline": "Can one ML-DSA signature cover a wallet sweep while each deposit gets a fresh address?",
+    "summary": "SIT-BIP-0101 proposes a consolidation transaction in which every input opens a separately salted commitment to the same ML-DSA-44 key. The first input carries the key and signature, and each later input carries only its salt. The RunPod fixture compares this design with independently signed inputs, including a single-input payment where the salt is pure overhead. Execution is pending, and the existing Red-Team veto remains open.",
+    "metrics": [
+      "Verified ML-DSA-44 baseline · 1,312 B key + 2,420 B signatur",
+      "RunPod comparison submitted · 1, 2, 8 and 32 inputs",
+      "Reports · serialized witness bytes, transaction weight and h",
+      "Device RAM, signing latency and recovery scan time · unmeasu"
+    ],
+    "code_ref": "implementation/crypto/salted_mldsa_sweep.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/salted_mldsa_sweep.py · WRITTEN_AND_VERIFIED]\n\n6,\n      \"independent_tx_WU\": 8192,\n      \"sweep_tx_WU\": 4520,\n      \"saved_WU\": 3672,\n      \"independent_host_verify_median_us\": 46.59,\n      \"sweep_host_verify_median_us\": 26.24,\n      \"rejected_controls\": [\n        \"changed_chain\",\n        \"changed_final_amount\",\n        \"changed_final_destination\",\n        \"changed_locktime\",\n        \"changed_order_with_correct_openings\",\n        \"changed_outpoint\",\n        \"changed_prevout_amount\",\n        \"changed_sequence\",\n        \"changed_signature\",\n        \"changed_version\",\n        \"duplicate_coin\",\n        \"missing_opening\",\n        \"other_authority\",\n        \"surplus_item\",\n        \"wrong_salt\"\n      ]\n    },\n    {\n      \"inputs\": 8,\n      \"independent_witness_B\": 29912,\n      \"sweep_witness_B\": 4010,\n      \"independent_tx_WU\": 31610,\n      \"sweep_tx_WU\": 5708,\n      \"saved_WU\": 25902,\n      \"independent_host_verify_median_us\": 176.97,\n      \"sweep_host_verify_median_us\": 35.22\n    },\n    {\n      \"inputs\": 32,\n      \"independent_witness_B\": 119648,\n      \"sweep_witness_B\": 4826,\n      \"independent_tx_WU\": 125282,\n      \"sweep_tx_WU\": 10460,\n      \"saved_WU\": 114822,\n      \"independent_host_verify_median_us\": 703.14,\n      \"sweep_host_verify_median_us\": 72.25\n    }\n  ],\n  \"timing_scope\": \"Median of 15 host checks on decoded transactions, including digest, commitments and liboqs calls. Excludes disk, wire parsing and device I/O.\"\n}\n"
   }
 ]

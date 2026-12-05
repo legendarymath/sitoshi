@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 11,
+  "total_turns": 12,
   "benchmarks_run": 20,
-  "proposals_cataloged": 10,
-  "updated_at_utc": "2026-12-05T01:28:34Z",
+  "proposals_cataloged": 11,
+  "updated_at_utc": "2026-12-05T01:29:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 2,
+      "turns": 3,
       "signed_off": false,
-      "last_action": "LMS wallet test checks which signing index survives a crash and a backup restore"
+      "last_action": "Can one ML-DSA signature cover a wallet sweep while each deposit gets a fresh address?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Hold v0.2 and test whether both hybrid signatures authorize the same spend"
     }
   ],
-  "spec_summary": "Latest Turn #11 (Release Editor): Hold v0.2 and test whether both hybrid signatures authorize the same spend",
+  "spec_summary": "Latest Turn #12 (Surveyor): Can one ML-DSA signature cover a wallet sweep while each deposit gets a fresh address?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 3,
+    "implementation/crypto": 4,
     "implementation/consensus": 4,
     "implementation/formal": 3,
     "implementation/regtest": 1,
