@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 492,
+  "total_turns": 493,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:38:02Z",
+  "updated_at_utc": "2026-12-05T09:38:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 105,
+      "turns": 106,
       "signed_off": true,
-      "last_action": "Can two restored Taproot wallets identify who funded a sweep before either wallet signs?"
+      "last_action": "Set an explicit fee rate for regtest fixture funding"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0103 signing order when one restored wallet clears a deposit and the other cannot"
     }
   ],
-  "spec_summary": "Latest Turn #492 (Surveyor): Does Bitcoin Core issue addresses beyond the S22 signer’s recovery window?",
+  "spec_summary": "Latest Turn #493 (Benchmarker): Set an explicit fee rate for regtest fixture funding",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 90,
     "implementation/consensus": 26,
     "implementation/formal": 109,
-    "implementation/regtest": 59,
+    "implementation/regtest": 60,
     "implementation/redteam": 72,
     "benchmarks": 4
   }

@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 485 held the tested R8 fee allowance to 10,280 sat under all three restore modes. Turn 487 recognized the confirmed funding inputs in its two-wallet fixture. Adoption still requires evidence that every supported issuance path stays inside the restored signer's ownership set. The submitted Core boundary trial covers BIP86 receive and change issuance. The production 0102 derivation path and independent Red-Team clearance remain open.",
+    "verdict_summary": "Turn 487 recovered both wallets’ funding-origin decisions on Core 28. Each wallet signed the externally funded sweep once, and both refused change re-enrollment before signing. The submitted pruning benchmark tests historical receipt availability. Integrated R8 ML-DSA signature release and independent Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 492
+    "decided_in_turn": 493
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
