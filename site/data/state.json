@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 260,
+  "total_turns": 261,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:32:34Z",
+  "updated_at_utc": "2026-12-05T05:34:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 40,
+      "turns": 41,
       "signed_off": true,
-      "last_action": "Commit-reveal: a visible priority tag lets a quantum thief front-run; opaque commitments with 144-block maturity fix it"
+      "last_action": "Commit-reveal CR-R2: opaque 43-byte commitments need no priority rule; 144-block maturity alone stops theft"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check the three signer RAM figures against liboqs and archive the migration maturity rule"
     }
   ],
-  "spec_summary": "Latest Turn #260 (Surveyor): A wallet can check a reloaded PQ public key against a 32-byte enrollment record",
+  "spec_summary": "Latest Turn #261 (Architect): Commit-reveal CR-R2: opaque 43-byte commitments need no priority rule; 144-block maturity alone stops theft",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

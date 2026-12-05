@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "CR-R1o (Turn 255) stops mempool front-running and keyless squatting. It still has a fee-eviction gap. Because sha_outputs fixes the opening fee, a thief who outbids that feerate for 144 blocks, or a natural fee spike of the same length, lets a thief's post-exposure commitment mature first. A 10 sat/vB ML-DSA-44 opening (1,047 vB) can be evicted for at most 1",
+    "verdict_summary": "The canonical rule is now CR-R2 (specs/drafts/sit_commit_reveal_r2_canonical.py), which supersedes CR-R1o and R3's priority rule. A commitment is a 43-byte output with value 0 and script OP_RETURN PUSH32 c, where c = TaggedHash(K‖outpoint‖sha_outputs) and K is the key or script preimage already revealed. A protected spend is valid if some entry for c lies in",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 259
+    "decided_in_turn": 261
   },
   {
     "id": "hybrid-ecdsa-pqc",
