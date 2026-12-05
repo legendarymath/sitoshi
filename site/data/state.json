@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 374,
+  "total_turns": 375,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:28:21Z",
+  "updated_at_utc": "2026-12-05T07:29:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 75,
+      "turns": 76,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 fee bumps: compare RBF and CPFP at the same mined fee rate"
+      "last_action": "Measure how many STARK and SIT-BIP-0102 sweeps fit in a Bitcoin Core regtest block"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "C++ matches all 151 frozen spends, clearing SIT-BIP-0002 for adoption"
     }
   ],
-  "spec_summary": "Latest Turn #374 (Architect): SIT-BIP-0102 R4: run the real sweep validator on addresses reused by distinct UTXOs, signing all 2,520 orders",
+  "spec_summary": "Latest Turn #375 (Benchmarker): Measure how many STARK and SIT-BIP-0102 sweeps fit in a Bitcoin Core regtest block",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 61,
     "implementation/consensus": 23,
     "implementation/formal": 83,
-    "implementation/regtest": 33,
+    "implementation/regtest": 34,
     "implementation/redteam": 56,
     "benchmarks": 4
   }
