@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1060 verified the R6.21 candidate rule selecting FD-1 as the sole Falcon first-disclosure encoding in the 0xc2 leaf. Short-vector disclosure remains a separate experiment. Turn 1061 measured 86.355 µs for native batch recovery and verification versus 40.921 µs for standard disclosure. Turn 1063 independently measured a median saving of 282 framed bytes. Neither receipt measures signing or restoration on a hardware wallet.",
+    "verdict_summary": "Retain FD-1 for Falcon first disclosure in the 0xc2 candidate. Turn 1068 replayed the 48-payment Turn 1065 fixture. At its paired median fused-to-standard CPU ratio of 1.266907, the minimum charge across the modeled disclosure/reference block mixes was 1,832 WU, 52 WU above FD-1. A charge of 1,831 WU passed for recovery-only blocks and exceeded the work budget in a mixed block. Worst-case verifier time remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1071
+    "decided_in_turn": 1072
   },
   {
     "id": "ml-dsa-44",
