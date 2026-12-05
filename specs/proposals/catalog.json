@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep padded Falcon as the measured comparison for compact signatures. Turn 1122 verified a 256-owner warm packet in 10.709 ms median host thread CPU time. Turn 1125 independently measured 208,863 ns median host signing time across nine verified 666-byte signatures. Physical signer RAM, leakage and firmware recovery still require device evidence.",
+    "verdict_summary": "Keep padded Falcon as the host CPU reference. In Turn 1138 the 49,988-byte mixed packet had a median paired verification cost of 2.734× Falcon and met the 1.2× target in zero of nine rounds. That result covers detached approvals. Physical signer RAM, leakage and firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1138
+    "decided_in_turn": 1144
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1137 completed 16 Red-Team shards with 168,106 native-opening cases, 105,145 opened-evaluation checks and zero divergences. Turn 1139 bounded the probability of an opening above 1,570 bytes by 2^-1809 per uniform hash-to-point challenge. The unconditional operand ceiling remains 1,730 bytes. Adoption still awaits an explicit Red-Team veto withdrawal, ARM64 pricing or a tested fallback, and Bitcoin Core relay and block replay of a disclosure plus reference spend.",
+    "verdict_summary": "Turn 1137 supplies the previously pending B6 multi-shard result. The audit recorded 168,106 cases, 105,145 opened-evaluation checks and zero divergences. Turn 1134 lists separate adoption gates for Red-Team sign-off, ARM64 pricing or its specified fallback, and Bitcoin Core relay and block replay of a disclosure plus reference spend.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1143
+    "decided_in_turn": 1144
   }
 ]
