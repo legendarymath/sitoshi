@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 120,
+  "total_turns": 121,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:20:34Z",
+  "updated_at_utc": "2026-12-05T03:20:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 25,
+      "turns": 26,
       "signed_off": false,
-      "last_action": "Can a wallet detect a missing PQ approval on a Taproot payment that Bitcoin Core accepts?"
+      "last_action": "Does Bitcoin Core preserve a wallet’s PQ approval in both PSBT merge orders?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can an already-signed Hourglass child survive its parent’s proposed version-4 upgrade?"
     }
   ],
-  "spec_summary": "Latest Turn #120 (Benchmarker): Can a wallet keep its pre-signed recovery payment when Hourglass changes the parent to version 4?",
+  "spec_summary": "Latest Turn #121 (Surveyor): Does Bitcoin Core preserve a wallet’s PQ approval in both PSBT merge orders?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 24,
+    "implementation/crypto": 25,
     "implementation/consensus": 12,
     "implementation/formal": 28,
     "implementation/regtest": 13,

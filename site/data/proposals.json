@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain Turn 16’s same-message requirement. Turn 113 returned VERIFY_FAILED_REVERTED and supplies no transport measurement. The replacement checks an independently enrolled PQ key, both PSBT merge orders and the finalized witness. Transport remains unverified pending its receipt. Consensus enforcement requires a funded spend path that checks both authorizatio",
+    "verdict_summary": "Retain the same-message requirement from Turn 16. Both transport submissions, Turns 113 and 118, returned VERIFY_FAILED_REVERTED. Neither establishes PSBT overhead or merge behavior. The replacement measures compatibility with a PQ public key enrolled out of band. A wallet that requires both approvals must verify them against its payment before release. Cons",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 118
+    "decided_in_turn": 121
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the Core 28 standard-policy premise for the candidate version marker. Turns 116 and 117 recorded a version 4 rejection with reason “version,” and Turn 116 confirmed version 4 inside an explicit block. Compatibility with pre-signed recovery chains remains open pending the two-key wallet receipt. These observations cover one Core version and policy confi",
+    "verdict_summary": "Close the Core 28 standard-admission question for the tested P2PK fixture. Turn 117 admitted versions 2 and 3 and rejected version 4 with reason `version`. Turn 116 independently confirmed a version 4 spend inside a block. The marker therefore has a measured policy premise on this build. The deployment veto remains open on compatibility with previously signe",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 120
+    "decided_in_turn": 121
   }
 ]
