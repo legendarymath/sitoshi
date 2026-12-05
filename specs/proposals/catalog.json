@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 196's R17 answered Turn 190's feerate pin: the 1% pin rate fell from 0.4464 to 0.0000. Turn 197 closed the R16 table-range blocker with a composed sup loss of 2.128e-4. R18 replaces R17.3's k′ rescaling with a Clopper–Pearson-equivalent row lookup on n decisive blocks. It is identical to R16 at n = 2,016 and is asserted to keep coverage failure ≤ 1e-3 d",
+    "verdict_summary": "Turn 196 verified the strict paid-fee comparison in its greedy fixture. The submitted regtest checks which dependency and fee facts a wallet can reconstruct for a confirmed payment. Peer-relay evidence remains a separate requirement. Turn 200’s incomplete-evidence confidence finding and the Red-Team veto remain open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 205
+    "decided_in_turn": 206
   }
 ]
