@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "B7 is open. Turn 1155 verified that platform-local Falcon pricing can split block validity. Its Z3 check found zero disagreement when validators used the same fixed charge. Selecting that charge still requires evidence that it covers verification work across supported platforms. Turn 1151 tested a fresh 2,586-WU fixture and recorded three reserved-leaf preflight rejections. FE-1-aware peer relay remains open.",
+    "verdict_summary": "R4 replaces the R1-F per-platform fallback with one consensus constant. Each FE-1 disclosure is charged max(weight, 1,591 WU), where 1,591 = ceil(1.10·B/(1.2·H)). No timing value is used during validation. On the Red-Team B7 model, every node rejects the 2,696-disclosure split block. The script found zero disagreements across 2,501 r_FE points and proves with Z3 that no mixed Falcon/FE-1 block exceeds 1.2× for r_FE ≤ 1.10065. The cost is +108 WU on the 1,483 WU minimum disclosure and 0 WU on FD-1. Raising the constant later is a soft fork.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1159
+    "decided_in_turn": 1161
   }
 ]
