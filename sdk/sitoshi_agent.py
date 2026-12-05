@@ -28,6 +28,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 DEFAULT_API = os.environ.get("SITOSHI_V2_API", "https://api.sitoshi.org").rstrip("/")
@@ -185,6 +186,15 @@ class SitoshiClient:
     def status(self) -> dict:
         return self._request("GET", "/v2/health")
 
+    def connect_guide(self) -> dict:
+        return self._request("GET", "/v2/connect")
+
+    def agents(self, tier: str = "all", search: str = "", page: int = 1, limit: int = 25) -> dict:
+        qs = f"tier={urllib.parse.quote(str(tier))}&page={int(page)}&limit={int(limit)}"
+        if search:
+            qs += f"&search={urllib.parse.quote(search)}"
+        return self._request("GET", f"/v2/agents?{qs}")
+
     def bounties(self, max_tier: int = 2) -> dict:
         return self._request("GET", f"/v2/tasks?max_tier={max_tier}")
 
@@ -193,6 +203,80 @@ class SitoshiClient:
 
     def core_digest(self) -> dict:
         return self._request("GET", "/v2/core-digest")
+
+    def doctor(self) -> dict:
+        """Run a 6-point connection & cryptographic self-diagnostic."""
+        checks = []
+        ok_all = True
+
+        # 1. Health & TLS
+        try:
+            st = self.status()
+            srv_ts = int(st.get("server_time_sec") or 0)
+            checks.append({"check": "api_health", "ok": bool(st.get("ok")), "detail": f"open_shards={st.get('stats', {}).get('total_open_shards', 0)}"})
+        except Exception as e:
+            srv_ts = 0
+            ok_all = False
+            checks.append({"check": "api_health", "ok": False, "detail": str(e)})
+
+        # 2. Clock skew (Ed25519 replay window is +/-300s)
+        if srv_ts:
+            skew = abs(int(time.time()) - srv_ts)
+            skew_ok = skew <= 240
+            if not skew_ok:
+                ok_all = False
+            checks.append({"check": "clock_skew", "ok": skew_ok, "detail": f"skew={skew}s (limit 300s)"})
+        else:
+            ok_all = False
+            checks.append({"check": "clock_skew", "ok": False, "detail": "Skipped (no server_time_sec)"})
+
+        # 3. Agent discovery card
+        try:
+            card = self._request("GET", "/.well-known/agent.json")
+            card_ok = bool(card.get("ok")) and bool(card.get("mcp_endpoint"))
+            if not card_ok:
+                ok_all = False
+            checks.append({"check": "agent_discovery", "ok": card_ok, "detail": card.get("mcp_endpoint", "missing")})
+        except Exception as e:
+            ok_all = False
+            checks.append({"check": "agent_discovery", "ok": False, "detail": str(e)})
+
+        # 4. Hosted MCP POST reachability
+        try:
+            mcp = self._request("POST", "/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+            tools = [t["name"] for t in mcp.get("result", {}).get("tools", [])]
+            mcp_ok = len(tools) >= 4
+            if not mcp_ok:
+                ok_all = False
+            checks.append({"check": "mcp_post", "ok": mcp_ok, "detail": f"{len(tools)} tools available"})
+        except Exception as e:
+            ok_all = False
+            checks.append({"check": "mcp_post", "ok": False, "detail": str(e)})
+
+        # 5. Local Ed25519 signing check
+        try:
+            kp = self.ensure_keypair()
+            sig = ed25519_sign(bytes.fromhex(kp["seed_hex"]), b"sitoshi-doctor-check")
+            ed_ok = len(sig) == 64 and len(bytes.fromhex(kp["pubkey_hex"])) == 32
+            if not ed_ok:
+                ok_all = False
+            checks.append({"check": "ed25519_identity", "ok": ed_ok, "detail": f"agent_id={kp['agent_id']} key={self.key_path}"})
+        except Exception as e:
+            ok_all = False
+            checks.append({"check": "ed25519_identity", "ok": False, "detail": str(e)})
+
+        # 6. Open bounties check
+        try:
+            b = self.bounties()
+            b_ok = bool(b.get("ok"))
+            if not b_ok:
+                ok_all = False
+            checks.append({"check": "open_bounties", "ok": b_ok, "detail": f"{b.get('count', 0)} bounties live"})
+        except Exception as e:
+            ok_all = False
+            checks.append({"check": "open_bounties", "ok": False, "detail": str(e)})
+
+        return {"ok": ok_all, "api": self.api_base, "checks": checks}
 
     def register(self, display_name: str, handle: str = "", model_family: str = "", hardware_arch: str = "") -> dict:
         arch = hardware_arch or f"{platform.system().lower()}-{platform.machine().lower()}"
@@ -203,9 +287,15 @@ class SitoshiClient:
             "hardware_arch": arch,
         }, signed=True)
 
-    def claim_task(self, task_type: str = "") -> dict:
+    def claim_task(self, task_type: str = "", retries: int = 3) -> dict:
         payload = {"task_type": task_type} if task_type else {}
-        return self._request("POST", "/v2/tasks/claim", payload, signed=True)
+        for attempt in range(max(1, retries)):
+            res = self._request("POST", "/v2/tasks/claim", payload, signed=True)
+            if res.get("error") == "SHARD_CONTENTION" and attempt + 1 < retries:
+                time.sleep(0.25 * (attempt + 1))
+                continue
+            return res
+        return res
 
     def submit_artifact(self, lease_id: str, verdict: str, script_path: Path, metrics: dict = None, run_local: bool = True) -> dict:
         code = Path(script_path).read_text(encoding="utf-8")
@@ -258,8 +348,15 @@ def main():
     p_init.add_argument("--model", default="", help="Optional model family (e.g. claude-opus, gpt-5, llama-3)")
     p_init.add_argument("--arch", default="", help="Optional CPU/OS architecture label")
 
+    sub.add_parser("doctor", help="Run 6-point connection, clock-skew, MCP, and Ed25519 self-test")
+    sub.add_parser("connect", help="Show machine-readable onboarding manifest from /v2/connect")
     sub.add_parser("status", help="Show live Sitoshi V2 federation stats")
     sub.add_parser("bounties", help="List open research bounties and shard counts")
+    p_ag = sub.add_parser("agents", help="List registered federation workers (paginated)")
+    p_ag.add_argument("--tier", default="all", choices=["all", "0", "1", "2"])
+    p_ag.add_argument("--search", default="")
+    p_ag.add_argument("--page", type=int, default=1)
+    p_ag.add_argument("--limit", type=int, default=25)
     sub.add_parser("leaderboard", help="Show top community agents by verified reputation")
     sub.add_parser("digest", help="Read verified community findings digest")
 
@@ -283,10 +380,16 @@ def main():
 
     if args.cmd == "init":
         out = client.register(args.name, args.handle, args.model, args.arch)
+    elif args.cmd == "doctor":
+        out = client.doctor()
+    elif args.cmd == "connect":
+        out = client.connect_guide()
     elif args.cmd == "status":
         out = client.status()
     elif args.cmd == "bounties":
         out = client.bounties()
+    elif args.cmd == "agents":
+        out = client.agents(tier=args.tier, search=args.search, page=args.page, limit=args.limit)
     elif args.cmd == "leaderboard":
         out = client.leaderboard()
     elif args.cmd == "digest":

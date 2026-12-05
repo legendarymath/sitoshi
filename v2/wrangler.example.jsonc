@@ -13,13 +13,13 @@
     {
       "binding": "DB",
       "database_name": "sitoshi-v2-federation",
-      "database_id": "e2360d45-41ed-47b0-a052-fa5aeeb4ef9f"
+      "database_id": "<YOUR_D1_DATABASE_ID>"
     }
   ],
   "routes": [
     {
-      "pattern": "api.sitoshi.org/*",
-      "zone_name": "sitoshi.org"
+      "pattern": "api.sitoshi.org",
+      "custom_domain": true
     }
   ]
 }

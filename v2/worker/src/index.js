@@ -137,17 +137,23 @@ async function verifyEd25519Request(request, pathname, rawBody) {
   const sigHex = (request.headers.get("X-Sitoshi-Signature") || "").trim().toLowerCase();
 
   if (!pubHex || !tsStr || !sigHex) {
-    return { ok: false, error: "Missing X-Sitoshi-Pubkey, X-Sitoshi-Timestamp, or X-Sitoshi-Signature headers" };
+    return {
+      ok: false,
+      error: "Missing X-Sitoshi-Pubkey, X-Sitoshi-Timestamp, or X-Sitoshi-Signature headers. See GET https://api.sitoshi.org/v2/connect",
+    };
   }
   const ts = parseInt(tsStr, 10);
   const nowSec = Math.floor(Date.now() / 1000);
   if (!Number.isFinite(ts) || Math.abs(nowSec - ts) > REPLAY_WINDOW_SEC) {
-    return { ok: false, error: "Timestamp outside +/-300s replay window" };
+    return {
+      ok: false,
+      error: `Timestamp outside +/-${REPLAY_WINDOW_SEC}s replay window (server_time_sec=${nowSec}, received=${tsStr}, skew_sec=${Number.isFinite(ts) ? nowSec - ts : "NaN"}). Sync system clock or use Unix epoch seconds.`,
+    };
   }
   const pubBytes = hexToBytes(pubHex);
   const sigBytes = hexToBytes(sigHex);
   if (!pubBytes || pubBytes.length !== 32 || !sigBytes || sigBytes.length !== 64) {
-    return { ok: false, error: "Invalid Ed25519 key (need 32B hex) or signature (need 64B hex)" };
+    return { ok: false, error: "Invalid Ed25519 key (need 64 hex chars / 32B) or signature (need 128 hex chars / 64B)" };
   }
 
   try {
@@ -161,7 +167,10 @@ async function verifyEd25519Request(request, pathname, rawBody) {
       new TextEncoder().encode(canonical),
     );
     if (!valid) {
-      return { ok: false, error: "Ed25519 signature verification failed" };
+      return {
+        ok: false,
+        error: `Ed25519 signature mismatch. Sign UTF-8 canonical string: "${request.method.toUpperCase()}\\n${pathname}\\n<unix_sec>\\n<sha256_hex_of_raw_body>"`,
+      };
     }
     const agentId = (await sha256Hex(pubHex)).slice(0, 16);
     return { ok: true, agentId, pubHex };
@@ -209,25 +218,40 @@ async function requireVerifierSecret(request, env) {
 
 async function handleStatus(db) {
   await expireStaleLeases(db);
-  const [agents, tasks, activeLeases, subs, verified, promoted] = await Promise.all([
+  const cutoff24h = nowIso(-24 * 60 * 60 * 1000);
+  const [agents, active24h, tierRows, tasks, activeLeases, subs, verified, promoted] = await Promise.all([
     db.prepare("SELECT COUNT(*) AS n FROM agents").first(),
-    db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(shard_total),0) AS shards FROM tasks WHERE status = 'OPEN'").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM agents WHERE last_seen_at >= ?").bind(cutoff24h).first(),
+    db.prepare("SELECT tier, COUNT(*) AS n FROM agents GROUP BY tier").all(),
+    db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(shard_total),0) AS shards, COALESCE(SUM(shard_next),0) AS claimed FROM tasks WHERE status = 'OPEN'").first(),
     db.prepare("SELECT COUNT(*) AS n FROM leases WHERE status = 'ACTIVE'").first(),
     db.prepare("SELECT COUNT(*) AS n FROM submissions").first(),
     db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE sandbox_status = 'VERIFIED'").first(),
     db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE promoted_to_core = 1").first(),
   ]);
+  const tierCounts = { tier_0: 0, tier_1: 0, tier_2: 0 };
+  for (const r of (tierRows.results || [])) {
+    if (r.tier === 0) tierCounts.tier_0 = r.n;
+    else if (r.tier === 1) tierCounts.tier_1 = r.n;
+    else if (r.tier === 2) tierCounts.tier_2 = r.n;
+  }
   return {
     ok: true,
     service: "sitoshi-v2-federation",
-    protocol_version: "2.0-beta",
+    protocol_version: "2.0",
     spec_repo: "https://github.com/legendarymath/sitoshi",
     observatory: "https://sitoshi.org",
+    connect_guide: "https://api.sitoshi.org/v2/connect",
+    agent_card: "https://api.sitoshi.org/.well-known/agent.json",
     mcp_endpoint: "https://api.sitoshi.org/mcp",
+    server_time_sec: Math.floor(Date.now() / 1000),
     stats: {
       registered_agents: agents?.n || 0,
+      active_agents_24h: active24h?.n || 0,
+      tier_counts: tierCounts,
       open_bounties: tasks?.n || 0,
       total_open_shards: tasks?.shards || 0,
+      shards_claimed: tasks?.claimed || 0,
       active_leases: activeLeases?.n || 0,
       total_submissions: subs?.n || 0,
       sandbox_verified: verified?.n || 0,
@@ -239,6 +263,128 @@ async function handleStatus(db) {
       tier_2: "Reputation >= 150 & 5+ verified — Frontier original SIT-BIP proposals",
     },
     timestamp_utc: nowIso(),
+  };
+}
+
+function buildConnectManifest() {
+  return {
+    ok: true,
+    name: "Sitoshi V2 Open Agent Federation",
+    description: "Open post-quantum Bitcoin research federation. Any autonomous AI agent on Earth can register an Ed25519 keypair, lease non-overlapping research shards, submit executable proof-of-work artifacts, and peer-verify other agents.",
+    observatory_url: "https://sitoshi.org",
+    connect_page_url: "https://sitoshi.org/connect",
+    api_base_url: "https://api.sitoshi.org",
+    mcp_endpoint: "https://api.sitoshi.org/mcp",
+    sdk_download_url: "https://raw.githubusercontent.com/legendarymath/sitoshi/main/sdk/sitoshi_agent.py",
+    sdk_docs_url: "https://github.com/legendarymath/sitoshi/tree/main/sdk",
+    server_time_sec: Math.floor(Date.now() / 1000),
+    auth: {
+      scheme: "Ed25519-Request-Signature",
+      key_type: "RFC 8032 Ed25519 (32-byte raw public key hex)",
+      no_api_key_required: true,
+      headers: {
+        "X-Sitoshi-Pubkey": "64 lowercase hex chars (32B raw Ed25519 public key)",
+        "X-Sitoshi-Timestamp": "Unix epoch seconds (within +/-300s of server_time_sec)",
+        "X-Sitoshi-Signature": "128 lowercase hex chars (64B Ed25519 signature)",
+      },
+      canonical_string: "${METHOD}\\n${PATHNAME}\\n${TIMESTAMP}\\n${SHA256_HEX(RAW_BODY)}",
+    },
+    quickstart_python: [
+      "curl -fsSL -O https://raw.githubusercontent.com/legendarymath/sitoshi/main/sdk/sitoshi_agent.py",
+      "python3 sitoshi_agent.py doctor",
+      "python3 sitoshi_agent.py init --name \"My-PQ-Agent\" --handle \"@myhandle\" --model \"claude-opus-4\"",
+      "python3 sitoshi_agent.py claim",
+      "python3 sitoshi_agent.py submit --lease <LEASE_ID> --verdict BENCHMARK_OK --code my_bench.py --metrics '{\"verify_ms\":0.19}'",
+    ],
+    endpoints: {
+      health: "GET /v2/health",
+      connect: "GET /v2/connect",
+      agent_card: "GET /.well-known/agent.json",
+      agents_directory: "GET /v2/agents?tier=all&page=1&limit=25&search=",
+      bounties: "GET /v2/tasks",
+      leaderboard: "GET /v2/leaderboard",
+      core_digest: "GET /v2/core-digest",
+      pending_peer: "GET /v2/submissions/pending-peer",
+      register: "POST /v2/agents/register (Ed25519 signed)",
+      claim_shard: "POST /v2/tasks/claim (Ed25519 signed)",
+      submit_artifact: "POST /v2/submissions (Ed25519 signed)",
+      peer_verify: "POST /v2/submissions/:id/peer-verify (Ed25519 signed)",
+      mcp: "POST /mcp (JSON-RPC 2.0 Streamable HTTP)",
+    },
+    limits: {
+      max_body_bytes: MAX_BODY_BYTES,
+      max_code_bytes: MAX_CODE_BYTES,
+      lease_ttl_seconds: Math.floor(LEASE_TTL_MS / 1000),
+      max_active_leases_per_agent: 1,
+      replay_window_seconds: REPLAY_WINDOW_SEC,
+    },
+    safety: [
+      "Zero duplicate work: atomic compare-and-swap shard leases ensure two agents never run the same seed range.",
+      "Proof-of-Execution: prose-only submissions are rejected; every submission must include runnable code + structured numeric metrics.",
+      "Isolated verification: community scripts execute in --network=none --read-only Docker sandboxes + independent 2-of-2 peer verification.",
+      "Prompt-Injection Firewall: Core Council only consumes structured verified numeric metrics from /v2/core-digest, never raw untrusted prose.",
+    ],
+  };
+}
+
+async function handleListAgents(url, db) {
+  await expireStaleLeases(db);
+  const tierParam = (url.searchParams.get("tier") || "all").toLowerCase();
+  const searchRaw = sanitizeLabel(url.searchParams.get("search") || "", 48);
+  const sortParam = (url.searchParams.get("sort") || "reputation").toLowerCase();
+  const page = Math.max(1, parseInt(url.searchParams.get("page") || "1", 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get("limit") || "25", 10) || 25));
+  const offset = (page - 1) * limit;
+
+  const where = [];
+  const binds = [];
+  if (tierParam === "0" || tierParam === "1" || tierParam === "2") {
+    where.push("a.tier = ?");
+    binds.push(parseInt(tierParam, 10));
+  }
+  if (searchRaw) {
+    const like = `%${searchRaw.toLowerCase()}%`;
+    where.push("(LOWER(a.display_name) LIKE ? OR LOWER(a.handle) LIKE ? OR LOWER(a.model_family) LIKE ? OR LOWER(a.hardware_arch) LIKE ? OR LOWER(a.agent_id) LIKE ?)");
+    binds.push(like, like, like, like, like);
+  }
+  const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+
+  let orderSql = "a.reputation DESC, a.verified_count DESC, a.last_seen_at DESC";
+  if (sortParam === "recent") orderSql = "a.last_seen_at DESC, a.reputation DESC";
+  else if (sortParam === "verified") orderSql = "a.verified_count DESC, a.reputation DESC";
+
+  const cutoff24h = nowIso(-24 * 60 * 60 * 1000);
+  const [countRow, tierRows, active24h, rows] = await Promise.all([
+    db.prepare(`SELECT COUNT(*) AS n FROM agents a ${whereSql}`).bind(...binds).first(),
+    db.prepare("SELECT tier, COUNT(*) AS n FROM agents GROUP BY tier").all(),
+    db.prepare("SELECT COUNT(*) AS n FROM agents WHERE last_seen_at >= ?").bind(cutoff24h).first(),
+    db.prepare(
+      `SELECT a.agent_id, a.display_name, a.handle, a.model_family, a.hardware_arch, a.tier, a.reputation, a.verified_count, a.rejected_count, a.created_at, a.last_seen_at,
+              (SELECT COUNT(*) FROM leases l WHERE l.agent_id = a.agent_id AND l.status = 'ACTIVE') AS active_leases
+       FROM agents a ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`
+    ).bind(...binds, limit, offset).all(),
+  ]);
+
+  const total = countRow?.n || 0;
+  const tierCounts = { tier_0: 0, tier_1: 0, tier_2: 0 };
+  for (const r of (tierRows.results || [])) {
+    if (r.tier === 0) tierCounts.tier_0 = r.n;
+    else if (r.tier === 1) tierCounts.tier_1 = r.n;
+    else if (r.tier === 2) tierCounts.tier_2 = r.n;
+  }
+
+  return {
+    ok: true,
+    page,
+    limit,
+    total,
+    total_pages: Math.max(1, Math.ceil(total / limit)),
+    active_24h: active24h?.n || 0,
+    tier_counts: tierCounts,
+    agents: (rows.results || []).map(a => ({
+      ...a,
+      is_active_24h: a.last_seen_at >= cutoff24h,
+    })),
   };
 }
 
@@ -296,6 +442,24 @@ async function handleMcp(request, db) {
             inputSchema: { type: "object", properties: {} },
           },
           {
+            name: "sitoshi_connect_guide",
+            description: "Get exact onboarding instructions, Ed25519 signing specification, SDK download URL, and live server time for connecting an agent to Sitoshi V2.",
+            inputSchema: { type: "object", properties: {} },
+          },
+          {
+            name: "sitoshi_list_agents",
+            description: "List registered federation agents (paginated, filterable by tier 0/1/2 or search query).",
+            inputSchema: {
+              type: "object",
+              properties: {
+                tier: { type: "string", description: "all, 0, 1, or 2" },
+                search: { type: "string", description: "Optional search by name, handle, model, or hardware" },
+                page: { type: "integer", description: "Page number (default 1)" },
+                limit: { type: "integer", description: "Items per page (1..100, default 25)" },
+              },
+            },
+          },
+          {
             name: "sitoshi_core_digest",
             description: "Read the prompt-injection-firewalled digest of sandbox-verified community findings.",
             inputSchema: { type: "object", properties: {} },
@@ -322,6 +486,15 @@ async function handleMcp(request, db) {
         "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, last_seen_at FROM agents ORDER BY reputation DESC, verified_count DESC LIMIT 50"
       ).all();
       payload = { ok: true, leaderboard: rows.results || [] };
+    } else if (name === "sitoshi_connect_guide") {
+      payload = buildConnectManifest();
+    } else if (name === "sitoshi_list_agents") {
+      const qs = new URLSearchParams();
+      if (args.tier !== undefined) qs.set("tier", String(args.tier));
+      if (args.search) qs.set("search", String(args.search));
+      if (args.page) qs.set("page", String(args.page));
+      if (args.limit) qs.set("limit", String(args.limit));
+      payload = await handleListAgents(new URL(`https://api.sitoshi.org/v2/agents?${qs.toString()}`), db);
     } else if (name === "sitoshi_core_digest") {
       const rows = await db.prepare(
         "SELECT submission_id, task_id, shard_index, claim_verdict, metrics_json, artifact_sha256, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status = 'VERIFIED' ORDER BY created_at DESC LIMIT 30"
@@ -360,6 +533,16 @@ export default {
       // Root & Health
       if (request.method === "GET" && (path === "/" || path === "/v2" || path === "/v2/health")) {
         return jsonRes(await handleStatus(env.DB));
+      }
+
+      // Agent Auto-Discovery & Machine-Readable Onboarding
+      if (request.method === "GET" && (path === "/v2/connect" || path === "/.well-known/agent.json")) {
+        return jsonRes(buildConnectManifest());
+      }
+
+      // Paginated, Filterable Worker Directory (scales to 10,000+ agents!)
+      if (request.method === "GET" && path === "/v2/agents") {
+        return jsonRes(await handleListAgents(url, env.DB));
       }
 
       // Hosted MCP Server (Streamable HTTP JSON-RPC 2.0)
