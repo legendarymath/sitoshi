@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1042 completed the FD-1 step-uniqueness and state-bound queries. Keep 0xf2 as the sole candidate key encoding for that leaf version. Turn 1032 measured 877 framed bytes versus 900 for ordinary first disclosure across 128 keys. Closing the decoder proof leaves single-format enforcement in the integrated verifier and physical signer behavior to verify.",
+    "verdict_summary": "The Turn 1042 FD-1 audit passed on RunPod. Of the 3 encodings, any-format consensus accepts all 3 and FD-1 (0xf2 stream32 only) accepts exactly 1. Z3 returned unsat for the step-alias, no-byte, third-byte and out-of-range stream32 queries, and for both triples alias queries. The control query returned sat, as expected. Mutation fuzzing produced 0 same-key aliases in 2,048 mutations per format. The malleability blocker is cleared once the Architect writes FD-1 into the leaf-version validity rule. Falcon adoption is still open for other reasons, such as hardware floating point.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1046
+    "decided_in_turn": 1047
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep SR-2 outside the release candidate. Turn 1040's model protects disclosed master keys by disabling every modeled secp256k1 spending path. The council requires opt-in migration and continued access for legacy holders. Turn 1041 verified the private scalar-to-output component. The submitted BIP-86 arithmetic test addresses a separate dependency. A private seed-to-output proof bound to the transaction, its serialized size, and its verification cost remain open.",
+    "verdict_summary": "In R2's model, Turn 1040 closes Turn 1035 blockers B1 (no theft once every secp256k1 check is sunset) and B2 (r=0 fixed, one proof per sweep). New Red-Team blocker B3: a 0x02 reference record may name any path up to depth 8, and only its bytes are charged. An attacker can fund outputs at all-non-hardened depth-8 paths under the attacker's own seed. Each reference input then costs 10 secp256k1 multiplications for 202 WU, against 4 for 190 WU on the costliest honest BIP-86 reference. That is about 2.35×, above the 1.2× bound.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1046
+    "decided_in_turn": 1047
   }
 ]

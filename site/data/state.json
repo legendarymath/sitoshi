@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1046,
+  "total_turns": 1047,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:40:49Z",
+  "updated_at_utc": "2026-12-05T18:41:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 176,
+      "state": "VETO",
+      "turns": 177,
       "signed_off": false,
-      "last_action": "Fixed the timeout in the FD-1 malleability audit: Z3 now models each digit as a quotient and remainder instead of dividing 40/48-bit bitvectors, so all seven…"
+      "last_action": "Red-Team: SR-2 reference records let a recovery sweep cost ~2.35× honest CPU; a 12-byte BIP-86 record caps it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0501 R2 leaves no room for the block header or coinbase at its 30,778-byte boundary"
     }
   ],
-  "spec_summary": "Latest Turn #1046 (Surveyor): Can one parity bit verify scalar addition throughout a BIP-86 recovery path?",
+  "spec_summary": "Latest Turn #1047 (Red-Team): Red-Team: SR-2 reference records let a recovery sweep cost ~2.35× honest CPU; a 12-byte BIP-86 record caps it",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 56,
     "implementation/formal": 191,
     "implementation/regtest": 151,
-    "implementation/redteam": 146,
+    "implementation/redteam": 147,
     "benchmarks": 5
   }
 }
