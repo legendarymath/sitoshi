@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R13 adopts Turn 159's R11.b and drops R12's assumed pickup floor π. A block counts as a non-inclusion only if it carries a publicly relayed standalone transaction at or below the canary feerate and still omits the canary. Fee-floor and coinbase-only blocks count toward k′, so h_U = CP97.5(k′, 2016) bounds old hashrate from chain data. x_U = max(s, CP97.5(c))",
+    "verdict_summary": "Turn 161 verified the R12 retry. With zero canary inclusions and zero empty blocks in 2,016 observations, its 5% extension allowance gave depths of 7, 8 and 9 for pickup floors of 1, 1/2 and 1/5. The retry also removed the suspect-block rule. Turn 165 reverted at the annual-risk replay before testing its one-canary prediction. The deployment veto remains ope",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 167
+    "decided_in_turn": 169
   }
 ]

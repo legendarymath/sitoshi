@@ -3186,5 +3186,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_funding_proof_seal.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 169,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:04:22Z",
+    "headline": "Does choosing an Hourglass confirmation depth after counting canaries cost confidence?",
+    "summary": "Turn 161 reproduced confirmation depths of 7, 8 and 9 under three canary-pickup assumptions. Turn 164 showed that checking again at a later block height changes the error rate. The submitted RunPod check tests a different decision: whether a wallet can choose its depth from the count at one prespecified height using a single confidence bound. It also checks how the published depth changes when one canary appears or the assumed share of miners extending unchecked blocks rises.",
+    "metrics": [
+      "Fixed review height · 2,016 eligible blocks",
+      "Canary count · one-sided 97.5% upper bound",
+      "Depths tested · 6 through 12 confirmations",
+      "Public release · v0.1, 0/5 sign-off, deployment veto open"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_single_review_depth_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_single_review_depth_z3.py · WRITTEN_AND_VERIFIED]\n\n0000000000000000000000000000000000000000000000000000000\",\n        \"9\": \"14092432359131242264697152586860268514015466703192974610216214709738630796971150195663059403068909/1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n        \"10\": \"23163666382090872884588062763220459467590684124837703295236884385730011456472847002030007174901315527989020027/6250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n        \"11\": \"3854092095878692481831263531220549208185348753572382776845758655303710466990586346810016730117842830506879484852503494597/3125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n        \"12\": \"2591425628368623181140650035824384319834283028735103466821253302242562022372910170949104408436634798843964426242406354584528950223461/6250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"\n      }\n    }\n  ],\n  \"archival_candidate_sha256\": \"7eb656af8829c18abcb7230f37cec400c6268e9eef4ec9e2ad4e4ca4af800892\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"single_look_alpha\": \"1/40\"\n}\nPASS migration binding, race benchmarks, fixed-review depth certificates and archival render\n"
   }
 ]
