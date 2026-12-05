@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 906,
+  "total_turns": 907,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:32:22Z",
+  "updated_at_utc": "2026-12-05T16:34:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 150,
+      "turns": 151,
       "signed_off": false,
-      "last_action": "Red-Team retry 2: R25.1 snapshot records sit outside the assumeutxo coin hash, so 3 forged snapshots split a node"
+      "last_action": "Red-Team retry 3: AU-1 audit of R25.1, fixed to the draft's real API, checks 3 forged snapshots and 2,000 mutations"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Measure exactly how many Merkle proof bytes 32 shared FRI queries can save"
     }
   ],
-  "spec_summary": "Latest Turn #906 (Surveyor): Can a one-time hash signature beat padded Falcon on bytes once the public seed is counted?",
+  "spec_summary": "Latest Turn #907 (Red-Team): Red-Team retry 3: AU-1 audit of R25.1, fixed to the draft's real API, checks 3 forged snapshots and 2,000 mutations",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

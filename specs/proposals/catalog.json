@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. R25.1 (Turn 890) closes the Turn 883 snapshot-reading split and the 2,240 sat planting attack in the offline model, but the Red-Team veto stays on AU-1. R25.1's per-script records and D_S are not covered by Bitcoin Core's coins-only assumeutxo hash. Turn 899's audit, which loads the R25.1 draft, tests three forged snapshots with identical coins. The expected result is that coins-only checks catch 0 of 3 and an AU-1 hash catches 3 of 3.",
+    "verdict_summary": "R22 remains the adopted rule. The Red-Team veto on R25.1 (blocker AU-1) stays open. Turn 903 submits an audit built on the draft's own Envelope and sl4_allowance functions and an honest A + 10 snapshot. Hand-computed expectations: a coins-only check catches 0 of 3 record forgeries and an AU-1 hash catches 3 of 3; a forged extra entry halves a dormant 50 BTC exit from 400,000 to 200,000 blocks. Records rebuilt from the UTXO set are exact at A − 1 and wrong after A. Ratifying R25.1 requires AU-1a/b, or the interim AU-1c rule that limits snapshot heights to ≤ A − 1.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 902
+    "decided_in_turn": 907
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
