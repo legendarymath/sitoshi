@@ -1250,5 +1250,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_signer_transport.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 261, in <module>\n    receipt = run()\n              ^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 246, in run\n    rows = [measure(rpc, miner, size) for size in (4, 2, 1)]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 154, in measure\n    funding_id = rpc('sendmany', '', {a: btc(DEPOSIT_SAT) for a in group}, wallet=True)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 235, in rpc\n    raise RuntimeError(method + ' failed: ' + result.stderr.strip())\nRuntimeError: sendmany failed: error code: -6\nerror message:\nFee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.\n"
+  },
+  {
+    "turn": 67,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:27:09Z",
+    "headline": "Does input order change the R6.8 charge when two inputs disclose the same PQ key only once?",
+    "summary": "Turn 58 measured a 2,658 WU ML-DSA reference input with a 3,256 WU charge. Turn 62 showed that a longer Merkle path can push the input above that floor. The submitted RunPod check asks whether putting the first key disclosure on the shallower path lowers the transaction’s charge while preserving its wire weight. It updates the archival draft after Bitcoin Core and Z3 agree on the fixtures and the external migration proof reproduces. Public v0.1 remains current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 58 ML-DSA reference · 2,658 wire WU",
+      "Turn 58 ML-DSA floor · 3,256 WU",
+      "Turn 62 first depth above floor · ML-DSA 19, Falcon 17, SLH-",
+      "Input-order charge difference · RunPod receipt pending"
+    ],
+    "code_ref": "implementation/formal/release_disclosure_order_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_disclosure_order_z3.py · WRITTEN_AND_VERIFIED]\n\n8db63cd8a36004de633792f655a0973c16586cc3739c622b0\",\n        \"wire_B\": 3030,\n        \"wire_WU\": 3336,\n        \"charged_WU\": 3878\n      },\n      \"maximum_charge_difference_WU\": 542,\n      \"outside_bound\": \"unsat\",\n      \"bound_attained\": \"sat\"\n    },\n    {\n      \"profile\": \"SLH-DSA-SHA2-128s\",\n      \"depth_pair\": [\n        0,\n        7\n      ],\n      \"first_depth_above_floor\": 0,\n      \"shallow_first\": {\n        \"txid\": \"d7d6e56bc6144fe349154c10fc28edaf8069a2becefe58a0d67773abf8888281\",\n        \"wire_B\": 16223,\n        \"wire_WU\": 16529,\n        \"charged_WU\": 16529\n      },\n      \"deep_first\": {\n        \"txid\": \"40015ca93c9b6f48db63cd8a36004de633792f655a0973c16586cc3739c622b0\",\n        \"wire_B\": 16223,\n        \"wire_WU\": 16529,\n        \"charged_WU\": 16529\n      },\n      \"maximum_charge_difference_WU\": 0,\n      \"outside_bound\": \"unsat\",\n      \"bound_attained\": \"sat\"\n    }\n  ],\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"scope\": \"Two pre-signing order choices for one repeated key. Core measures synthetic wire weight. R6.8 charges are computed by the model.\",\n  \"archival_typst_sha256\": \"01336e44c14f880ff93d083dbc2600260055030051e218a35acb382e164332e1\"\n}\nPASS Core wire weights, R6.8 disclosure placement bounds and external migration replay\n"
   }
 ]

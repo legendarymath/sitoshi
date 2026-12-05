@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Destination binding after registration holds (migration replay). Red-Team Turn 62 adds a scope blocker for Hourglass-style exposed-key rate limits. Eight scriptPubKey forms that reveal a secp256k1 key and need one ECDSA signature are tested for block validity in regtest. Five are expected to fall outside Core's 'pubkey' template: PUSHDATA1, PUSHDATA2, OP_NOP",
+    "verdict_summary": "Destination binding after registration reproduced in Turn 63. Ownership before registration remains open. The separate Hourglass V2 comparison now has a Turn 64 receipt. At 1,000 sat per spend and with uncontested block access, one 50 BTC P2PK output required 50 blocks and two 0.5 BTC outputs required two blocks. This measures the withdrawal schedule. It sup",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 65
+    "decided_in_turn": 67
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 61 passed. The ceiling charges 3,256/1,446/6,721 WU give UNSAT for every ML-DSA/Falcon/SLH-DSA mix above 1.2x, including multi-check inputs under max(BIP141 input weight, ΣC). The integer-tight floors are SAT at 1.2006x. The 164 WU witness-only definition split is confirmed, and R6.8.2 enumeration found 0 violations. The arithmetic blockers are closed. ",
+    "verdict_summary": "Turn 62 confirmed that Turn 50’s 2,589 WU ML-DSA field-only input already includes the 164 WU stripped input. Turn 58’s three-item reference weighs 2,658 WU at depth zero and incurs a 3,256 WU charge. Use the verified Turn 58 framing for comparisons. The effect of first-disclosure placement across different path depths awaits the new receipt.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 65
+    "decided_in_turn": 67
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
