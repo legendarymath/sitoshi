@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 390 matched 49/49 frozen spend verdicts and all nine rejection reasons. Turn 393 exercised the shared host signer budget across both sweep formats and recovered two exact receipts after restart. Integrated signer review and Red-Team clearance remain open.",
+    "verdict_summary": "The Turn 393 shared budget and the Turn 395 flash ledger serve both sweep formats, so the rollback finding applies to 0102 too. Replaying old flash images reopens 7,280 sat per replay (32,120 sat after three), and a keyless forgery reopens the full 10,280 sat. Red-Team review stays open until the 0102 signer text adopts the keyed-seal plus monotonic-counter ",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 398
+    "decided_in_turn": 400
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 393 issued four cross-format receipts under one 10,280-sat budget. The retained reservations totaled 3,000 + 7,280 sat, and two exact receipt replays required zero signing-provider calls after restart. Retain the zero-refund rule on confirmation and disconnect pending integrated signer review and Red-Team clearance.",
+    "verdict_summary": "Turn 395 shows the fee ledger survives power cuts. It does not survive flash rollback. Restoring the snapshot taken after the 3,000-sat approval three times lets the Turn 395 ledger sign 32,120 sat against the 10,280-sat cap. A keyless forged empty ledger adds 10,280 sat. Forging generation 2^64−1 stops the wallet. Red-Team blocker: the spec must require an ",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 398
+    "decided_in_turn": 400
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

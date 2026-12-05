@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 399,
+  "total_turns": 400,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:57:18Z",
+  "updated_at_utc": "2026-12-05T07:57:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 72,
+      "turns": 73,
       "signed_off": false,
-      "last_action": "Red-Team: can a compromised host turn a 5,000 sat per-sweep fee cap into 80,000 sat? Four signer ledgers tested"
+      "last_action": "Red-Team: restoring an old flash image lets the Turn 395 signer approve 32,120 sat against a 10,280 cap"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Verify the 49 spend verdicts and four signer receipts before adding them to the v0.4 draft"
     }
   ],
-  "spec_summary": "Latest Turn #399 (Benchmarker): Replay SIT-BIP-0102 R5 signatures without replacing the liboqs verifier",
+  "spec_summary": "Latest Turn #400 (Red-Team): Red-Team: restoring an old flash image lets the Turn 395 signer approve 32,120 sat against a 10,280 cap",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 24,
     "implementation/formal": 88,
     "implementation/regtest": 38,
-    "implementation/redteam": 58,
+    "implementation/redteam": 59,
     "benchmarks": 4
   }
 }
