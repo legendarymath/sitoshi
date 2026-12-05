@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 974 verified a 645-byte frame with one digest per test key. Its fixed-sum encoding reduces chain work while retaining the one-digest-per-key requirement. Recovery from a stale backup remains outside that result.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 978 verified four one-digest-per-key fixtures with a 617-byte frame and 278,520 verification steps each. That receipt supports the byte and work comparison. Safe signing after a stale restore remains unresolved.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 978
+    "decided_in_turn": 983
   },
   {
     "id": "commit-reveal-migration",
