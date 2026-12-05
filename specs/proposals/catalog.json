@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 393 returned two exact receipts after restart with zero provider calls and retained reservations of 3,000 and 7,280 sat. This closes the cross-format host replay question for the tested history. The proposed flash fixture has no RunPod result yet.",
+    "verdict_summary": "Turn 391 passed on Bitcoin Core regtest. The separate sweeps paid 5,000 sat together, and the later payment paid 2,000 sat, bringing that branch to 7,000 sat. The fixture also mined the same signed later payment on the combined-sweep branch. This closes the pending two-branch mining check. The enrolled-signer veto remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 395
+    "decided_in_turn": 396
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
