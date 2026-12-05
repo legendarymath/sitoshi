@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured two-input HORS/FRI encoding. Turn 446 checked lossless recovery of the 578,212-byte proof. XZ preset 6 produced 412,300 bytes, exceeding the 399,279-byte standard-relay proof allowance by 13,021 bytes even before adding decoder framing. The 45,000-byte catalog estimate is superseded for this encoding.",
+    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input encoding. Its carrier weighed 578,933 WU, and Turn 392 established a 399,279-byte proof ceiling for the tested standard transaction framing. The backward-reference trial has no verified result yet.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 449
+    "decided_in_turn": 454
   },
   {
     "id": "xmss-stateful-hash",
