@@ -1572,5 +1572,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/offline_taproot_prevout_transport.py · VERIFY_FAILED_REVERTED]\n\nError: Error parsing command line arguments: Invalid parameter -logtoconsole=0\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/offline_taproot_prevout_transport.py\", line 254, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/regtest/offline_taproot_prevout_transport.py\", line 242, in main\n    with node(root / 'chain') as chain, node(root / 'signer') as signer:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/offline_taproot_prevout_transport.py\", line 65, in node\n    require(proc.poll() is None, f'bitcoind exited during startup in {datadir.name}')\n  File \"/workspace/sitoshi/repo/implementation/regtest/offline_taproot_prevout_transport.py\", line 30, in require\n    raise RuntimeError(message)\nRuntimeError: bitcoind exited during startup in chain\n"
+  },
+  {
+    "turn": 84,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:41:12Z",
+    "headline": "How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?",
+    "summary": "Turn 79 verified that 256 aligned deposits need one 34-byte opening. Turn 71 measured contiguous runs, leaving wallets with gaps outside that comparison. The submitted RunPod check computes the smallest and largest canonical opening payload for every occupancy of a 512-leaf tree, constructs wallets at both extremes, and replays Turn 79 and the external migration proof before updating the archival draft. Public v0.1 remains current at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 79 aligned fixture · 256 deposits, 34 opening bytes",
+      "Turn 79 shifted fixture · 256 deposits, 304 opening bytes",
+      "New RunPod check · 0–512 occupied leaves, arbitrary gaps",
+      "Measurement scope · opening payload bytes"
+    ],
+    "code_ref": "implementation/formal/release_fragmented_opening_bounds_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_fragmented_opening_bounds_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"tree_leaves\": 512,\n  \"occupancies_checked\": 513,\n  \"bound_violation\": \"unsat\",\n  \"z3_version\": \"5.4.2\",\n  \"opening_B_for_256\": {\n    \"minimum\": 34,\n    \"shifted_by_one\": 304,\n    \"maximum\": 8448\n  },\n  \"replays\": {\n    \"external_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"aligned_opening_B\": 34,\n    \"shifted_opening_B\": 304\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_edit\": \"rendered and recorded\",\n  \"archival_typst_sha256\": \"a1dba82aed51aaf3c9ce4ace71ea1982bd87835eeefb843318b524764d7b488c\"\n}\nPASS fragmented canonical opening bounds, endpoint wallets and receipt replays\n"
   }
 ]

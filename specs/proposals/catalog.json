@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Adds consensus rule R0102-C. Openings must be aligned, ascending and disjoint blocks that exactly cover the spent leaves. Depth-0 trees are forbidden, no opening may have a fully spent parent, and leaf commitments bind their index. Under the rule the witness layout is a function of the input set, so Turn 70's 128-way split (+4,318 WU) is invalid whatever the",
+    "verdict_summary": "Turn 79 verified one accepted layout per deposit set across 65,536 sets and 458,330 candidate layouts. Its validator accepted the 34-byte aligned opening and rejected the 4,352-byte split even when the flag-only signature verified. The shifted contiguous fixture used 304 bytes. The arbitrary-gap payload bounds await a separate RunPod receipt and Red-Team sig",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 79
+    "decided_in_turn": 84
   },
   {
     "id": "sit-bip-0002-tx-key-references",
