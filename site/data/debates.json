@@ -3413,5 +3413,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r16_r14_depth_range_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r16_r14_depth_range_audit.py · WRITTEN_AND_VERIFIED]\n\nond_table\": 0.9999699430785273\n   },\n   \"0.050\": {\n    \"median_Z_lower\": 13,\n    \"median_Z_published\": false,\n    \"median_k\": 141,\n    \"p_Z_ge\": {\n     \"11\": 1.0,\n     \"13\": 0.9999999970068848,\n     \"9\": 1.0\n    },\n    \"p_beyond_table\": 0.9999999944631149\n   },\n   \"0.100\": {\n    \"median_Z_lower\": 13,\n    \"median_Z_published\": false,\n    \"median_k\": 242,\n    \"p_Z_ge\": {\n     \"11\": 1.0,\n     \"13\": 1.0,\n     \"9\": 1.0\n    },\n    \"p_beyond_table\": 1.0\n   }\n  }\n },\n \"replay\": {\n  \"bernoulli\": 0.08570142425598065,\n  \"p_kprime0_empty_0p5pct\": 4.08630504072254e-05,\n  \"poisson\": 0.08570135443274354,\n  \"template\": 0.08570275092662667\n },\n \"scope\": \"Binomial window, independent blocks, R13/R14 Z table as monotone step lower bound. No race-model extrapolation beyond kprime=80.\",\n \"signalling_minority_coverage\": {\n  \"0.90\": {\n   \"extension_share_h_U_plus_s\": 0.163616492938862,\n   \"griefer_share\": 0.1,\n   \"h_U\": 0.11361649293886197,\n   \"median_kprime\": 201,\n   \"published_Z_exists\": false\n  },\n  \"0.95\": {\n   \"extension_share_h_U_plus_s\": 0.11054420521046107,\n   \"griefer_share\": 0.05,\n   \"h_U\": 0.06054420521046106,\n   \"median_kprime\": 101,\n   \"published_Z_exists\": false\n  }\n },\n \"table_max_kprime\": 80\n}\nPASS R16: conventions replayed (template>=bernoulli>=poisson); median Z at 0.1%/0.5% griefer = 7/9; P(kprime>80) at 5% griefer = 0.983, at 4%+0.5% noise = 0.865; h_U(101)=0.0605 h_U(202)=0.1141\n"
+  },
+  {
+    "turn": 181,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:15:27Z",
+    "headline": "Can a block’s total fees recover missing Hourglass evidence after pruning?",
+    "summary": "In Turn 175, Bitcoin Core still found the unspent P2MR deposit after pruning its funding block, but the block RPC could no longer report the 300-sat funding fee. The submitted Z3 check asks whether an archive that kept each transaction’s size and the block’s total fees can still establish that a qualifying low-fee payment was included. It tests exact fees, an underclaimed coinbase reward, and incomplete relay records separately. The archival edit is gated on the proofs, benchmark replay, v0.1 checksum, and Typst render.",
+    "metrics": [
+      "Turn 170 payment · 282 sat over 141 vB",
+      "Turn 175 funding fee · 300 sat before pruning, unavailable a",
+      "Pending Z3 boundary check · 847 vs 848 sat across two 141-vB",
+      "Public v0.1 · 0/5 sign-off, deployment veto open"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_aggregate_fee_evidence_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_aggregate_fee_evidence_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"replays\": [\n    \"implementation/formal/migration_destination_binding_z3.py\",\n    \"implementation/formal/first_use_input_budget_z3.py\",\n    \"specs/drafts/sit_bip_0401_r14_convention_invariant_depth.py\"\n  ],\n  \"fee_evidence\": {\n    \"sizes_vB\": [\n      141,\n      141\n    ],\n    \"threshold_sat_per_vB\": 3,\n    \"first_all_high_total_sat\": 848,\n    \"just_below_sat\": [\n      423,\n      424\n    ],\n    \"same_exact_total_sat\": {\n      \"both_high\": [\n        424,\n        424\n      ],\n      \"one_low\": [\n        423,\n        425\n      ]\n    },\n    \"relay_seen_only_for_A\": [\n      [\n        423,\n        424\n      ],\n      [\n        424,\n        423\n      ]\n    ],\n    \"same_claim_above_subsidy_sat\": 847,\n    \"unclaimed_fees_sat\": [\n      0,\n      1\n    ]\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_render_sha256\": \"93f05f368d6c656cf8e2c4cdbb91842f8a206bbe16f496345d6a15b55379f24f\"\n}\nPASS aggregate fee bounds, relay and underclaim controls, formal and R14 replays, archival render\n"
   }
 ]
