@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.4",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 546,
+  "total_turns": 547,
   "benchmarks_run": 33,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:29:55Z",
+  "updated_at_utc": "2026-12-05T10:30:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 117,
-      "signed_off": false,
-      "last_action": "Does grouping signatures by public key speed up post-quantum verification?"
+      "state": "APPROVED",
+      "turns": 118,
+      "signed_off": true,
+      "last_action": "Does reusing a liboqs verifier save CPU on post-quantum Bitcoin inputs?"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build"
     }
   ],
-  "spec_summary": "Latest Turn #546 (Release Editor): Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build",
+  "spec_summary": "Latest Turn #547 (Benchmarker): Does reusing a liboqs verifier save CPU on post-quantum Bitcoin inputs?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
