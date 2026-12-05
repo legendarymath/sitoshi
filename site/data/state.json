@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 252,
+  "total_turns": 253,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:25:46Z",
+  "updated_at_utc": "2026-12-05T05:28:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 45,
+      "turns": 46,
       "signed_off": true,
-      "last_action": "Red-Team: commit-reveal tags must sit in 43-byte outputs; witness-carried tags grow the index 5.2x"
+      "last_action": "Red-Team: commit-reveal R3 resists reorgs below reveal depth d; d=17 holds a 30% miner under 1e-6 theft"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Release Editor approves the tested v0.2 scope; the native verifier still blocks publication"
     }
   ],
-  "spec_summary": "Latest Turn #252 (Surveyor): Can a hardware wallet self-check a PQ signature using one RAM slot for both keys?",
+  "spec_summary": "Latest Turn #253 (Red-Team): Red-Team: commit-reveal R3 resists reorgs below reveal depth d; d=17 holds a 30% miner under 1e-6 theft",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 15,
     "implementation/formal": 57,
     "implementation/regtest": 31,
-    "implementation/redteam": 33,
+    "implementation/redteam": 34,
     "benchmarks": 3
   }
 }

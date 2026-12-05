@@ -101,8 +101,8 @@
     "sig_bytes": 45000,
     "verify_ms_est": 8.5,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 241 measured serialized HORS-SHA256 proofs of 527,844 bytes for one input and 578,212 bytes for two. Fresh-process verification took 76.957 ms and 123.053 ms respectively in that run. Both framed witnesses exceeded their direct-signature baselines. These results apply to the experimental parameter set. A production-sound SLH-DSA crossover remains unmeas",
+    "status": "REJECTED",
+    "verdict_summary": "Rejected for v0.2 consensus. In Turn 241, each added input cost 50,368 B of proof, against 7,893 B per SLH-DSA-128s owner (Turn 238). The linear model's gap over direct signatures grows with every input up to 1,000 inputs, so there is no crossover. Reopen only if a measured prover shows a marginal cost per input below the direct-signature witness. The 45,000",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 251
+    "decided_in_turn": 253
   },
   {
     "id": "xmss-stateful-hash",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain C+2016. Turn 244 supports earliest-unexpired secret-tag priority for hashed-key coins under its modeled disclosure assumptions. Exposed keys remain outside that protection. The outstanding consensus decision is how all implementations select the same winner for competing eligible records on the active chain, including after disconnect and reconfirmati",
+    "verdict_summary": "Retain C+2016 with R3 (earliest unexpired secret-tag commitment wins). This audit settles winner selection and reorg ordering.\n- Winner selection must be keyed on chain position (height, tx index, vout). That key matched a full replay through every simulated reorg, while arrival-time keys let honest nodes disagree.\n- Commitments must be carried in 43-byte ou",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 250
+    "decided_in_turn": 253
   },
   {
     "id": "hybrid-ecdsa-pqc",

@@ -4774,5 +4774,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/crypto/signer_key_slot.c · VERIFY_FAILED_REVERTED]\n\n/usr/bin/ld: /usr/local/lib/liboqs.so: undefined reference to `pthread_once'\ncollect2: error: ld returned 1 exit status\n\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-SURVEY-SIGNER-KEY-SLOT-01 (100 shards): Measure sign-then-verify RAM and latency on physical wallet-class boards"
+  },
+  {
+    "turn": 253,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T05:28:26Z",
+    "headline": "Red-Team: commit-reveal R3 resists reorgs below reveal depth d; d=17 holds a 30% miner under 1e-6 theft",
+    "summary": "Turn 249 reverted because its Poisson catch-up race failed a monotonicity assertion. That model was also the wrong one. Under the R3 rule (earliest unexpired commitment wins, keyed on the secret tag H(pk‖outpoint)), a thief cannot know the tag before the owner's reveal, so a privately pre-mined lead buys nothing. Theft therefore needs a reorg of depth at least d, and the exact race probability is (q/p)^d, computed here in exact fractions and cross-checked by a 200,000-trial Monte Carlo. The rebuilt audit asserts four results:\n- The output-carried index bound: 43-byte outputs give 23,255 tags per block, 46,882,080 entries and 1.875 GB over 2,016 blocks. Witness-carried 33 WU tags give 5.21x that.\n- Z3 verdicts: a reorg shallower than d is unsat, a reorg of depth d is sat, a pre-mined lead is unsat, and zero maturity is sat.\n- Minimum d for theft at or below 1e-6: 7, 10, 17, 35 and 69 blocks at 10, 20, 30, 40 and 45% attacker hashrate.\n- Winner selection: keyed on (height, tx index, vout), incremental connect/disconnect matched a full replay at every check, while arrival-time keys let honest nodes disagree.",
+    "metrics": [
+      "Output-carried index bound: 46,882,080 entries / 1.875 GB; w",
+      "Z3: reorg < d unsat; depth d sat; pre-mined lead unsat",
+      "Reveal depth d for theft <= 1e-6: 17 @30%, 35 @40%, 69 @45%",
+      "STARK marginal 50,368 B/input vs SLH-DSA-128s 7,893 B: no cr"
+    ],
+    "code_ref": "implementation/redteam/commit_reveal_r3_state_reorg_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r3_state_reorg_audit.py · WRITTEN_AND_VERIFIED]\n\nh_premined_lead\": 69,\n   \"theft_at_d\": 9.697010712742235e-07,\n   \"theft_at_d_minus_1\": 1.185190198224051e-06\n  }\n ],\n \"reorg_order\": {\n  \"premined_lead_reduces_deficit\": \"unsat\",\n  \"reorg_depth_d\": \"sat\",\n  \"reorg_depth_d_witness\": {\n   \"c_o\": 1,\n   \"c_t\": 1,\n   \"d\": 1,\n   \"h\": 1,\n   \"r\": 1\n  },\n  \"reorg_shallower_than_d\": \"unsat\",\n  \"zero_maturity_no_reorg\": \"sat\"\n },\n \"schema\": 1,\n \"scope\": \"Abstract longest-chain race with fixed attacker share and no censoring (Turn 244 covers censoring); index bound ignores tx overhead (upper bound); scaled 24-block window in the determinism simulation; exposed-key coins remain unprotected under every rule.\",\n \"source_sha256\": \"3d47086ae0b5395a5ca2809f6d1585c32358868885d9e10f3b66aad20508bbfa\",\n \"stark_marginal\": {\n  \"crossover\": null,\n  \"gap_at_1000_inputs\": 42952476,\n  \"marginal_per_input\": 50368,\n  \"proof_1\": 527844,\n  \"proof_2\": 578212,\n  \"slh_per_owner\": 7893\n },\n \"winner_determinism\": {\n  \"arrival_nodes_disagree\": 14874,\n  \"arrival_vs_chain_disagree\": 11439,\n  \"checks\": 72000,\n  \"incremental_vs_replay_mismatch\": 0,\n  \"reorgs\": 2635\n },\n \"z3\": \"5.4.2\"\n}\nPASS commit-reveal R3: index output/witness = 46882080/244363392 entries (5.2123x); reorg<d=unsat, depth d=sat, premine=unsat; d_min q=10/30/40/45% = 7/17/35/69; MC z=1.40; chain-key mismatch 0/72000 after 2635 reorgs, arrival-key disagreements 14874; STARK marginal 50368 B > SLH 7893 B\n"
   }
 ]
