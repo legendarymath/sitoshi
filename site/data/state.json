@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 440,
+  "total_turns": 441,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:41:42Z",
+  "updated_at_utc": "2026-12-05T08:47:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 102,
+      "turns": 103,
       "signed_off": false,
-      "last_action": "Replay the S10 fee split with compiler checks before archiving its portability result"
+      "last_action": "Reconcile the restored sweep join’s 1,600-sat balance and identify what Bitcoin Core verified"
     }
   ],
-  "spec_summary": "Latest Turn #440 (Benchmarker): Test whether a restored signer can join two sweep branches and carry the last satoshi forward",
+  "spec_summary": "Latest Turn #441 (Release Editor): Reconcile the restored sweep join’s 1,600-sat balance and identify what Bitcoin Core verified",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 77,
     "implementation/consensus": 26,
-    "implementation/formal": 95,
+    "implementation/formal": 96,
     "implementation/regtest": 48,
     "implementation/redteam": 66,
     "benchmarks": 4
