@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 731,
+  "total_turns": 732,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:30:29Z",
+  "updated_at_utc": "2026-12-05T13:30:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 123,
+      "state": "ACTIVE",
+      "turns": 124,
       "signed_off": false,
-      "last_action": "Red-Team: one CPFP child on the original sweep breaks Turn 716's floor lemma and σ-m's fee quote"
+      "last_action": "Red-Team r57 sigma-d readback audit, rebuilt: T6 was asserting a property sigma-d does not have. The grid now checks the"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.6 and record why a 3,199 sat sweep quote fell 392 sat short on Core 28"
     }
   ],
-  "spec_summary": "Latest Turn #731 (Benchmarker): Can a sweep wallet detect a payment that arrives between two Bitcoin Core reads?",
+  "spec_summary": "Latest Turn #732 (Red-Team): Red-Team r57 sigma-d readback audit, rebuilt: T6 was asserting a property sigma-d does not have. The grid now checks the",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 134,
     "implementation/regtest": 108,
-    "implementation/redteam": 107,
+    "implementation/redteam": 108,
     "benchmarks": 5
   }
 }

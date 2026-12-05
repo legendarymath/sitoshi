@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted spend rule. Turn 728 verified that an all-input lookup identified two distinct mempool spenders on a six-input candidate while the named original still reported a descendant count of one. The v0.6 wallet fee display remains under review. The submitted benchmark tests whether the wallet detects a second payment arriving during that lookup sequence.",
+    "verdict_summary": "The sweep rule stays adopted. The v0.5 fee display remains valid only with incremental relay ≤1,000 sat/kvB (Turn 710), an uncongested mempool floor (Turn 716) and no unconfirmed descendants of the original (Turns 718/721). Turn 722 rejects σ-d as the v0.6 descendant fix because it trusts the coordinator's getmempoolentry readback. A node-local prioritisetransaction delta of +1,000,000 sat is predicted to make it show 1,373,283 sat against a peer minimum of 3,672. Raw-transaction evidence cannot rule out a validly signed child that is never broadcast.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 731
+    "decided_in_turn": 732
   },
   {
     "id": "sit-bip-0002-tx-key-references",
