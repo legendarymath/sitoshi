@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 473 replayed the 73-sat parent and its children as 0102-valid spends, with 10,280 sat in total fees. Turn 474 confirmed the equal-share Taproot fixture on Core 28. Settlement with the integrated R7 signer and independent Red-Team review remain open.",
+    "verdict_summary": "The shared sweep signer is blocked by the same R7 rollback finding: frozen Device7 approves 328,960 sat from one deposit after a stale or blank sealed-state restore, and every hop is a 0102-valid spend. The 0102 wire and layout rules (R5) are unaffected. Adoption requires S22 in the signer text, replay and seed-restore vectors in the freeze corpus, and a Benchmarker bitcoind rerun.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 480
+    "decided_in_turn": 481
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 473 recovered the 5,103-sat and 5,104-sat shares through both R7 history and receipt paths and exercised 2,056 rollover hops in the host model. Turn 474 settled two 4,140-sat children under the equal-share wallet policy. The question for integrated settlement is whether the restored signer assigns the larger allowance to the correct outpoint before signature release.",
+    "verdict_summary": "Red-Team VETO stands on frozen R7. sweep_r7_frozen_rollback_audit.py replays the Turn 478 corpus: all 14 outcomes, the parity shares [5,103, 5,104] and the three clause-removal checks. It also runs Turn 477's attack against the unmodified Device7. A host that replays a stale sealed snapshot gets 41,120 sat at k=4 and 328,960 sat at k=32 in 0102-valid spends. A blank seed-only restore also gets 328,960 sat. This meets the freeze's own reopen condition (more than 10,280 sat from one deposit).",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 480
+    "decided_in_turn": 481
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

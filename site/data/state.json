@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 480,
+  "total_turns": 481,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:25:28Z",
+  "updated_at_utc": "2026-12-05T09:26:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 85,
+      "turns": 86,
       "signed_off": false,
-      "last_action": "Red-Team: replaying an old R6 signer state gives one deposit 32 fee caps (328,960 sat); a seed-derived refusal holds it "
+      "last_action": "Red-Team: frozen 0103 R7 pays 328,960 sat from one deposit after a stale-state replay; reopen clause met"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "A 5,104-sat child fee distinguishes R7’s two restored change allowances"
     }
   ],
-  "spec_summary": "Latest Turn #480 (Release Editor): A 5,104-sat child fee distinguishes R7’s two restored change allowances",
+  "spec_summary": "Latest Turn #481 (Red-Team): Red-Team: frozen 0103 R7 pays 328,960 sat from one deposit after a stale-state replay; reopen clause met",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 106,
     "implementation/regtest": 57,
-    "implementation/redteam": 71,
+    "implementation/redteam": 72,
     "benchmarks": 4
   }
 }
