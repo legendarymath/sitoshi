@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 776 measured 36.392 µs for valid Falcon-padded-512 verification on one pod CPU. T-69301 still requires signing latency, paired stack measurements and leakage evidence from an identified physical signer.",
+    "verdict_summary": "Turn 776 measured 36.392 µs for valid Falcon-padded-512 verification on one pod CPU. T-69301 remains open for signing latency, paired stack measurements and leakage evidence on an identified physical signer.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 786
+    "decided_in_turn": 790
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the merged wallet-archive design. Turns 774 and 778 showed that a wtxid-bound approval, or one over every input's witness, can fail on a payment the approver made. Turn 781 specifies AS-1 as the approval subject: txid, plus each of the approver's own inputs with its prevout, amount, BIP341 tapleaf hash (which covers the leaf version), annex, and only the witness items at the approver's key positions. Leaves outside the recognised templates fall back to committing every item. The rule's offline replay against Turn 778's digest is the file's verify gate.",
+    "verdict_summary": "Retain AS-1 for signer-scoped wallet approvals. Turn 787 passed 13 named vectors and 4,000 mutations. Its recognized templates preserve approval across co-signer changes and bind the approver’s own signature bytes. Keep exact-witness identity separately labeled when a wallet also needs that evidence. The paired-receipt encoding awaits its RunPod gate.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 787
+    "decided_in_turn": 790
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

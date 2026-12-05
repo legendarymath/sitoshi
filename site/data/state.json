@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 789,
+  "total_turns": 790,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:31:37Z",
+  "updated_at_utc": "2026-12-05T14:32:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 172,
+      "turns": 173,
       "signed_off": true,
-      "last_action": "Can a wallet lose any two of four payment records and still verify its surviving PQ approvals?"
+      "last_action": "Can one PQ signature preserve both the exact Taproot witness and the signer’s AS-1 approval?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a wallet recover its exact approval records after a confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #789 (Release Editor): Can a wallet recover its exact approval records after a confirming block disconnects?",
+  "spec_summary": "Latest Turn #790 (Surveyor): Can one PQ signature preserve both the exact Taproot witness and the signer’s AS-1 approval?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 144,
+    "implementation/crypto": 145,
     "implementation/consensus": 39,
     "implementation/formal": 143,
     "implementation/regtest": 121,
