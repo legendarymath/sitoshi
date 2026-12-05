@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 21,
+  "total_turns": 22,
   "benchmarks_run": 20,
-  "proposals_cataloged": 14,
-  "updated_at_utc": "2026-12-05T01:38:32Z",
+  "proposals_cataloged": 15,
+  "updated_at_utc": "2026-12-05T01:38:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 6,
+      "turns": 7,
       "signed_off": false,
-      "last_action": "Does one ML-DSA key shrink the UTXO set before a wallet sweeps its deposits?"
+      "last_action": "Can Bitcoin omit a repeated ML-DSA key and still charge every signature check?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Put the 520-byte exception into the draft and test who pays for every oversized operand"
     }
   ],
-  "spec_summary": "Latest Turn #21 (Architect): SIT-BIP-0002 §2/§6: typed 520 B rule text, plus key references so first-use ML-DSA inputs pay for their checks",
+  "spec_summary": "Latest Turn #22 (Benchmarker): Can Bitcoin omit a repeated ML-DSA key and still charge every signature check?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 5,
-    "implementation/consensus": 5,
+    "implementation/consensus": 6,
     "implementation/formal": 5,
     "implementation/regtest": 2,
     "implementation/redteam": 3,

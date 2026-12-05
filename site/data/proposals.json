@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 15 proved that key-omitting inputs cannot fund a 3,732-unit debit (2,474 available). SIT-BIP-0002 §6 replaces the per-input key requirement with a transaction-scoped key map and a len(sig)+32 debit (projected 2,452 against a 2,545 budget for ML-DSA-44). It keeps Turn 9's ~5,260 WU saving. Retain SIT-BIP-0301 as the motivating fixture. Normative behavior",
+    "verdict_summary": "Turn 15 established that four inputs in the eight-input interleaved transaction each lacked 1,258 units for their ML-DSA check. SIT-BIP-0302 tests whether authenticated key reuse can cover that deficit while preserving a block-wide verification limit. Its RunPod result is pending.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 21
+    "decided_in_turn": 22
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -244,7 +244,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 12 measured the eight-input same-key sweep at 5,708 WU against 31,610 WU with independent signatures. Median host checks took 35.22 and 176.97 microseconds, respectively, including digest and commitment checks on decoded transactions. Review the single-signature authorization rule and salt recovery before wallet adoption.",
+    "verdict_summary": "Turn 12 measured 114,822 WU saved when spending 32 deposits together. Turn 18 measured identical UTXO counts, bogosize and serialized snapshot bytes for 32 separately salted deposits and 32 deposits with a repeated commitment. The measured benefit occurs when the wallet spends the deposits. The authorization and recovery rules remain under review.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 20
+    "decided_in_turn": 22
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",
@@ -338,5 +338,30 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
     "decided_in_turn": 21
+  },
+  {
+    "id": "sit-bip-0302-pq-block-work-meter",
+    "name": "SIT-BIP-0302 Block Verification Budget for First-Use PQ Keys",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "A newly activated spend template authenticates the ML-DSA-44 key against each prevout's commitment and requires one input-bound signature per input. The lowest-index input for each",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Turn 15 measured a 1,258-unit shortfall for an input omitting a 1,312-byte key. The proposed credit covers that shortfall, and the block still pays 3,732 work units for the check. The 0.018 ms figure describes the archived ML-DSA primitive only. Comparative block capacity awaits this run.",
+    "pros": [
+      "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
+      "A node can total the integer verification charges independently of whether its local key cache hits."
+    ],
+    "risks": [
+      "Miners must select transactions under two block limits. The submitted homogeneous workloads leave mixed-feerate selection and relay policy open.",
+      "Key-plus-signature length is a pricing choice. Extending the meter to another algorithm requires checking its verification cost.",
+      "The fixture uses synthetic prevouts and a test digest. Deployment requires an activated spend template, integration with the consensus sighash, and consistent accounting across par"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Benchmarker",
+    "decided_in_turn": 22
   }
 ]
