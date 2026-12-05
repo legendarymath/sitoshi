@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 892,
+  "total_turns": 893,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:22:18Z",
+  "updated_at_utc": "2026-12-05T16:23:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 147,
+      "turns": 148,
       "signed_off": false,
-      "last_action": "Red-Team: R24 gives a 2,240 sat coin a full 50 BTC cap, so 99 planted coins cut a 50 BTC exit to ~4,000 blocks"
+      "last_action": "Red-Team: R25.1 keeps its withdrawal records outside the assumeutxo hash, so a forged snapshot splits a node for good"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a node recover the R24 withdrawal cap after qualifying P2PK coins have been spent?"
     }
   ],
-  "spec_summary": "Latest Turn #892 (Benchmarker): How much work does R25 add when thousands of P2PK coins share one script?",
+  "spec_summary": "Latest Turn #893 (Red-Team): Red-Team: R25.1 keeps its withdrawal records outside the assumeutxo hash, so a forged snapshot splits a node for good",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

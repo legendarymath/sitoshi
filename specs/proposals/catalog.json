@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted Hourglass rule. Turn 884 verified that a 50 BTC coin plus 100 pre-snapshot coins of 2,240 sat exited in 3,961 blocks under R24 and 400,000 under candidate R25. The submitted native benchmark addresses R25 lookup cost. Its result and independent review of the full withdrawal rule remain pending.",
+    "verdict_summary": "Frozen R22 remains the adopted rule. Candidate R25.1 (Turn 890) closes the Turn 883 split between two readings of the snapshot. Turn 891 RT-AU1 blocks ratification for a separate reason: the per-script records and D_S are consensus state outside the assumeutxo coin hash and outside the background-validation check. A snapshot with honest coins and forged records passes both checks. A forged extra entry makes the node accept 2-cap withdrawals the network rejects. A dropped entry or raised D_S makes it reject a valid honest block and fork off permanently.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 892
+    "decided_in_turn": 893
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
