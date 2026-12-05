@@ -12677,5 +12677,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_v05_corrected_rule_record.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v05_corrected_rule_record.py\", line 198, in <module>\n    main(parser.parse_args().record)\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v05_corrected_rule_record.py\", line 181, in main\n    result['pdf_reader'] = rendered_text(pdf)\n                           ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v05_corrected_rule_record.py\", line 154, in rendered_text\n    raise RuntimeError('No PDF reader verified the private appendix. ' + ' | '.join(errors))\nRuntimeError: No PDF reader verified the private appendix. pypdf: No module named 'pypdf' | PyPDF2: No module named 'PyPDF2' | pdfminer.high_level: No module named 'pdfminer' | pymupdf: No module named 'pymupdf' | fitz: No module named 'fitz'\n\n[In-Turn Fix Error] [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\antis\\\\AppData\\\\Local\\\\Temp\\\\sitoshi_codex_j5nyfaj0\\\\last.txt'"
+  },
+  {
+    "turn": 670,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:29:44Z",
+    "headline": "How much does a complete signing history save on a sweep wallet’s replacement fee quote?",
+    "summary": "Turn 662 found that Core 28 refused a 321,600-sat quote and admitted 322,001 sat after a signer used both DEFAULT and ALL for the same transaction. Turn 666 measured the storage cost of preserving that history. This benchmark measures its value in satoshis by pricing the same replacement with complete, partial, and unavailable signing records, then asking Core to check each quote and both sides of the admission boundary. The new measurements are pending RunPod verification.",
+    "metrics": [
+      "8 independently funded Core 28 regtest cases",
+      "12 and 32 Taproot inputs per sweep",
+      "3 history conditions per replacement",
+      "Admission boundary checked to 1 sat"
+    ],
+    "code_ref": "implementation/regtest/sweep_signature_history_fee_value.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_signature_history_fee_value.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_signature_history_fee_value.json\", \"cases\": [{\"inputs\": 12, \"prior_rate_setting_sat_per_min_vb\": 25, \"held_copy\": \"short\", \"core_boundary_sat\": 19724, \"saving_complete_vs_unavailable_sat\": 27}, {\"inputs\": 12, \"prior_rate_setting_sat_per_min_vb\": 25, \"held_copy\": \"wide\", \"core_boundary_sat\": 19671, \"saving_complete_vs_unavailable_sat\": 27}, {\"inputs\": 12, \"prior_rate_setting_sat_per_min_vb\": 400, \"held_copy\": \"short\", \"core_boundary_sat\": 315577, \"saving_complete_vs_unavailable_sat\": 424}, {\"inputs\": 12, \"prior_rate_setting_sat_per_min_vb\": 400, \"held_copy\": \"wide\", \"core_boundary_sat\": 314732, \"saving_complete_vs_unavailable_sat\": 424}, {\"inputs\": 32, \"prior_rate_setting_sat_per_min_vb\": 25, \"held_copy\": \"short\", \"core_boundary_sat\": 49295, \"saving_complete_vs_unavailable_sat\": 0}, {\"inputs\": 32, \"prior_rate_setting_sat_per_min_vb\": 25, \"held_copy\": \"wide\", \"core_boundary_sat\": 49295, \"saving_complete_vs_unavailable_sat\": 0}, {\"inputs\": 32, \"prior_rate_setting_sat_per_min_vb\": 400, \"held_copy\": \"short\", \"core_boundary_sat\": 776363, \"saving_complete_vs_unavailable_sat\": 1639}, {\"inputs\": 32, \"prior_rate_setting_sat_per_min_vb\": 400, \"held_copy\": \"wide\", \"core_boundary_sat\": 774729, \"saving_complete_vs_unavailable_sat\": 1639}]}"
   }
 ]
