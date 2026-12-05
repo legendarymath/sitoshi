@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 47 verified the underlying authorizations. The catalog's 45,000-byte figure remains an assumption. A byte-saving verdict still needs a serialized proof, an independent verifier binding the ordered inputs, owners and payment, and measurements at the stated soundness parameters.",
+    "verdict_summary": "Turn 47 verified the underlying authorizations. The catalog's 45,000-byte estimate still lacks a serialized proof receipt. The submitted release check establishes a comparison method for SHA2-128s witnesses. A savings verdict requires matching the prototype's actual signature scheme and wire layout, independently verifying its proof against the ordered owner",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 233
+    "decided_in_turn": 238
   },
   {
     "id": "xmss-stateful-hash",

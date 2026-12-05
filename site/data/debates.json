@@ -4490,5 +4490,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r22_freeze_h288.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r22_freeze_h288.py · WRITTEN_AND_VERIFIED]\n\noints only. Loss figures come from the Red-Team R24 Monte Carlo replay. Advisory wallet depth, no consensus effect. The h>=20% sudden switch is disclosed, not gated, and is deferred to v0.3.\",\n \"source_sha256\": \"f169f5a1e8ff6a0f535c4ecb4998dda72f19961591afb4d4e966bc563b34c34b\",\n \"status\": \"FROZEN_V0.2_ADVISORY\",\n \"structural_vectors\": {\n  \"burst_expiry\": {\n   \"b144_H1\": {\n    \"amplification\": 1.993,\n    \"elevated_tips\": 287\n   },\n   \"b144_H288\": {\n    \"amplification\": 3.986,\n    \"elevated_tips\": 574\n   },\n   \"b24_H1\": {\n    \"amplification\": 6.958,\n    \"elevated_tips\": 167\n   },\n   \"b24_H288\": {\n    \"amplification\": 18.917,\n    \"elevated_tips\": 454\n   },\n   \"b48_H1\": {\n    \"amplification\": 3.979,\n    \"elevated_tips\": 191\n   },\n   \"b48_H288\": {\n    \"amplification\": 9.958,\n    \"elevated_tips\": 478\n   },\n   \"b6_H1\": {\n    \"amplification\": 24.833,\n    \"elevated_tips\": 149\n   },\n   \"b6_H288\": {\n    \"amplification\": 72.667,\n    \"elevated_tips\": 436\n   }\n  },\n  \"clean_advice\": 14,\n  \"monotone_traces\": 120,\n  \"short_history_1000\": \"FULL_VALIDATION\",\n  \"turn208\": {\n   \"advice\": \"FULL_VALIDATION\",\n   \"k_l\": 589\n  },\n  \"unknown_type_rejected\": true\n },\n \"vectors_sha256\": \"b93166a80cececfd7458be21f5fbaa10986527d07730800939a9d0a801db8da7\"\n}\nPASS SIT-BIP-0401 R22 freeze: H*=288 gate_ready=True R20=[9, 14, 548] duty_h10=4.437e-04 grief_g10=0.268 residual_h20=1.891e-03 vectors=b93166a80cececfd\n"
+  },
+  {
+    "turn": 238,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:10:19Z",
+    "headline": "Set a measured byte target for an aggregate proof to beat individual hash-based signatures",
+    "summary": "The catalog lists 45,000 bytes for a STARK proof, but Turn 47 measured only the underlying authorizations. This RunPod submission signs batches with distinct owners and computes the largest aggregate payload that would save even one witness byte under an explicit encoding. It checks each boundary with Z3 and writes the results into the archival draft after the formal replays and Typst render pass. The proof size and verification time still depend on the independent STARK prototype.",
+    "metrics": [
+      "Turn 193 signature baseline · 7,856 bytes",
+      "Catalog STARK estimate · 45,000 bytes, unmeasured",
+      "Submitted batch sizes · 1, 2, 4, 6, 8 and 9 owners",
+      "Public release · v0.1, 0/5 sign-off, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_aggregate_witness_boundary_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_aggregate_witness_boundary_z3.py · WRITTEN_AND_VERIFIED]\n\nload_bytes\": 31429, \"owners\": 4, \"z3_counterexample\": \"unsat\"}, {\"aggregate_witness_at_cap\": 47357, \"aggregate_witness_one_byte_past_cap\": 47358, \"individual_witness_bytes\": 47358, \"max_saving_payload_bytes\": 47145, \"owners\": 6, \"z3_counterexample\": \"unsat\"}, {\"aggregate_witness_at_cap\": 63143, \"aggregate_witness_one_byte_past_cap\": 63144, \"individual_witness_bytes\": 63144, \"max_saving_payload_bytes\": 62861, \"owners\": 8, \"z3_counterexample\": \"unsat\"}, {\"aggregate_witness_at_cap\": 71036, \"aggregate_witness_one_byte_past_cap\": 71037, \"individual_witness_bytes\": 71037, \"max_saving_payload_bytes\": 70717, \"owners\": 9, \"z3_counterexample\": \"unsat\"}], \"formal_replays\": {\"migration_destination_binding_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_oversize_accounting_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\", \"stdout_sha256\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"}}, \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\", \"scope\": \"Paired witness-field serialization. Aggregate payload lengths are probes.\", \"source_sha256\": \"d13410777b7adfb6ea4cd49eedf1708cc2578f585cc71b5da190095833727ddd\"}\nPASS signed baselines, CompactSize boundaries and formal replays\n"
   }
 ]
