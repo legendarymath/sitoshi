@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 115,
+  "total_turns": 116,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:15:03Z",
+  "updated_at_utc": "2026-12-05T03:16:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 21,
+      "turns": 22,
       "signed_off": false,
-      "last_action": "Red-Team: two fixes for R5's open blockers, an nVersion=4 marker for tagged spends and multi-pass template selection"
+      "last_action": "Red-Team: R6 closes allowance pinning, but one direct submission to an old node bypasses its relay gate"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "What fee wins the Hourglass allowance when a miner must fit whole transactions?"
     }
   ],
-  "spec_summary": "Latest Turn #115 (Architect): SIT-BIP-0002 R7: one BIP342-anchored margin for all PQ checks; honest Falcon inputs drop 1,446→904 WU",
+  "spec_summary": "Latest Turn #116 (Red-Team): Red-Team: R6 closes allowance pinning, but one direct submission to an old node bypasses its relay gate",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 12,
     "implementation/formal": 27,
     "implementation/regtest": 11,
-    "implementation/redteam": 14,
+    "implementation/redteam": 15,
     "benchmarks": 3
   }
 }
