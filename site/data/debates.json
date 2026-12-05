@@ -301,5 +301,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0002_sighash.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_sighash.py · WRITTEN_AND_VERIFIED]\n\ns\",\n      \"vector\": \"counterfactual_crqc_redirects_outputs\",\n      \"expected\": \"accept\",\n      \"result\": \"accept\",\n      \"reason\": \"accepted\",\n      \"schnorr_ok\": true,\n      \"pq_ok\": true,\n      \"expected_signers\": [\n        true,\n        true\n      ],\n      \"match\": true\n    },\n    {\n      \"algorithm\": \"SLH-DSA-SHA2-128s\",\n      \"vector\": \"r5_crqc_redirects_outputs\",\n      \"expected\": \"reject\",\n      \"result\": \"reject\",\n      \"reason\": \"signature check failed: pq\",\n      \"schnorr_ok\": true,\n      \"pq_ok\": false,\n      \"expected_signers\": [\n        true,\n        false\n      ],\n      \"match\": true\n    },\n    {\n      \"algorithm\": \"SLH-DSA-SHA2-128s\",\n      \"vector\": \"r5_weak_pq_scope_refused\",\n      \"expected\": \"reject\",\n      \"result\": \"reject\",\n      \"reason\": \"R5.2: PQ signature must be exactly 7856 B\",\n      \"schnorr_ok\": null,\n      \"pq_ok\": null,\n      \"expected_signers\": null,\n      \"match\": true\n    }\n  ],\n  \"vector_count\": 63,\n  \"mismatches\": 0,\n  \"scope\": \"BIP-341 field serialization with synthetic P2TR output keys; no taproot tweak, control block or general 0xc2 interpreter. CRQC simulated by giving the attacker the Schnorr secret key. PQ keys are fresh each run.\"\n}\n[PASS] ML-DSA-44          21/21 vectors match\n[PASS] Falcon-padded-512  21/21 vectors match\n[PASS] SLH-DSA-SHA2-128s  21/21 vectors match\n[PASS] BIP-340 vector 0=True, 63 vectors, 0 mismatches, skipped=[]\n"
+  },
+  {
+    "turn": 17,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T01:34:27Z",
+    "headline": "Can one seed open a run of ML-DSA deposits without revealing the neighboring addresses?",
+    "summary": "Turn 12 measured 4,010 witness bytes for an eight-input ML-DSA sweep with a separate salt for each deposit. SIT-BIP-0102 lets a wallet disclose one seed for a complete run of deposits while retaining individual openings for scattered payments. The submitted RunPod fixture compares both encodings on the same transactions, checks which addresses the disclosed seed opens, and measures the extra verification work. Its results are pending.",
+    "metrics": [
+      "Turn 12 · 4,010 witness B for 8 inputs",
+      "Turn 12 · 4,826 witness B for 32 inputs",
+      "Candidate · 1 ML-DSA-44 signature per sweep",
+      "New measurements · pending RunPod execution"
+    ],
+    "code_ref": "implementation/crypto/tree_opened_mldsa_sweep.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/tree_opened_mldsa_sweep.py · WRITTEN_AND_VERIFIED]\n\n_HMAC_calls\": 12,\n          \"host_verify_median_us\": 50.444\n        }\n      },\n      \"saved_WU\": 196\n    },\n    {\n      \"case\": \"repeated_address_distinct_outpoints\",\n      \"inputs\": 4,\n      \"modes\": {\n        \"individual\": {\n          \"witness_B\": 3874,\n          \"weight_WU\": 4820,\n          \"opening_records\": 4,\n          \"child_HMAC_calls\": 0,\n          \"host_verify_median_us\": 30.755\n        },\n        \"tree\": {\n          \"witness_B\": 3810,\n          \"weight_WU\": 4756,\n          \"opening_records\": 2,\n          \"child_HMAC_calls\": 4,\n          \"host_verify_median_us\": 33.66\n        }\n      },\n      \"saved_WU\": 64\n    },\n    {\n      \"case\": \"max_height\",\n      \"inputs\": 256,\n      \"modes\": {\n        \"individual\": {\n          \"witness_B\": 12442,\n          \"weight_WU\": 54724,\n          \"opening_records\": 256,\n          \"child_HMAC_calls\": 0,\n          \"host_verify_median_us\": 476.978\n        },\n        \"tree\": {\n          \"witness_B\": 4028,\n          \"weight_WU\": 46310,\n          \"opening_records\": 1,\n          \"child_HMAC_calls\": 510,\n          \"host_verify_median_us\": 850.373\n        }\n      },\n      \"saved_WU\": 8414\n    }\n  ],\n  \"scope\": \"Serialized synthetic Bitcoin transactions and authenticated fixture prevouts. Both modes use the candidate digest. Host timing includes Python, HMAC and one liboqs verify. No device, Core activation, recovery-scan or STARK measurement.\"\n}\n"
   }
 ]

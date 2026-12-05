@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the hash-committed output. Specify the PQ check opcode so that it pops <sig> <pk> <32 B commitment> and hashes the key internally. Leaf scripts then never push or DUP a large key, which the typed 520 B exemption (SIT-BIP-0002) requires.",
+    "verdict_summary": "Use Pay-to-Merkle-Root for the current BIP-360 title. Removing the key path protects the output against long exposure through that path. Each spending leaf still needs its own authorization review. An OP_CAT vault fee estimate requires the complete script, transaction binding, serialized witness and a recovery policy for any one-time key. The council invento",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 14
+    "decided_in_turn": 17
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pricing blocker closed by the Turn 8 RunPod measurement: with len(pk)+len(sig) pricing, the worst-case block is 507 verifications in 218.8 ms against 213.2 ms for an honest block (1.026x). The 7,856 B signature still needs a 520 B exemption. A blanket exemption is expected to let witnesses drop junk the same size as a signature, so the typed-operand rule in ",
+    "verdict_summary": "Retain the stateless hash-based option for wallets that can accommodate the measured 7,856-byte signature. Turn 1 measured 427.64 ms to sign on the host. Turn 2 established that placing SLH-DSA only in a recovery leaf leaves the active leaf independently spendable.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 14
+    "decided_in_turn": 17
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Record Turn 7 as completed for liboqs Falcon-padded-512. Its independent verifier accepted the sampled 666 B signatures. Keep the variable-length Falcon measurements separate. NIST lists FIPS 206 as in development. Wallet selection still needs an identified signer implementation with measured memory and reviewed sampling, arithmetic and leakage behavior. [NI",
+    "verdict_summary": "Turn 7's independent verifier accepted eight 666-byte Falcon-padded-512 signatures. Attribute that result to the tested Falcon encoding. It establishes neither final FIPS 206 interoperability nor the safety of a device's Gaussian sampler, arithmetic or side-channel behavior.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 17
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the FIPS 204 candidate. Turn 1 measured a 1,312 B key, a 2,420 B signature and 0.018 ms host verification. SIT-BIP-0101 tests whether one verification can authorize a whole same-key sweep. Hardware acceptance still needs peak working memory, signing latency and evidence that the device verifies the spent amounts and displays the fee. [FIPS 204](https:",
+    "verdict_summary": "Retain the FIPS 204 primitive for stateless lattice-based signing. Turn 12 measured 35.22 μs for the eight-input sweep authorization on decoded host data, including the digest and commitment checks. A device benchmark must include prevout authentication, peak RAM and the amount and fee shown to the signer.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 17
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the catalog’s 45,000 B figure labeled as a scenario assumption. Distinct-key aggregation needs a serialized proof, a specified authorization statement and a measured verifier. Report same-key consolidations separately because the submitted fixture can authorize those with an ordinary ML-DSA signature.",
+    "verdict_summary": "Keep 45,000 bytes labeled as a scenario assumption. A distinct-key comparison needs a serialized proof, a statement binding each input's authority and the ordered transaction, explicit soundness assumptions, and prover and verifier measurements. Turn 12 supplies a measured comparison for the narrower same-key workload.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 17
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 6 measured raw LMS at 56 B per public key and 1,292 B per signature, and single-level HSS at 60 B and 1,296 B. The live journal advanced to index 2 while the restored snapshot offered the already-reserved index 1. Exclude this backup procedure from wallet adoption. XMSS uses WOTS+ and needs its own parameter-specific interoperable vectors and a recovery",
+    "verdict_summary": "Turn 6 measured 56-byte keys and 1,292-byte signatures for its raw LMS parameter set. The restored journal offered an already-reserved signing index. Exclude that restore procedure. XMSS and its WOTS+ component still need parameter-specific vectors and evidence that a second device or restored backup cannot reuse a signing index. SIT-BIP-0102 uses its tree o",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 17
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 5 established destination binding conditional on an accepted commitment. First registration for an already-exposed key remains unresolved. Hourglass V2 addresses a different question. It allows one P2PK input per block and requires qualifying spends to return the excess value to the original script. That rule limits outflow while leaving authorization w",
+    "verdict_summary": "Turn 5 found an alternate destination satisfiable after a 12-block wait when spends could bypass the commitment. Binding every spend excluded that destination in the model, conditional on an accepted commitment. First registration for an exposed key remains open. Hourglass V2 limits P2PK outflow and requires excess value to return to the original script. The",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 17
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "SIT-BIP-0002 §5 now gives the normative sighash for the hybrid leaf. Both checks use BIP-341 SigMsg with ext_flag=2 under tag 'SitPQ/Sighash', with the 0xc2 leaf hash, alg_id and SHA256(pk) in the extension. hash_type is fixed to DEFAULT, so both halves authorize identical inputs, amounts, scripts, sequences and ordered outputs. The rule exists because after",
+    "verdict_summary": "Keep Schnorr-plus-PQ AND authorization in the active leaf. Turn 2 measured 98 additional framed bytes. Both signatures must bind the same spend. The proposed ML-DSA-only sweep cannot preserve a depositor's requirement for both signatures.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 16
+    "decided_in_turn": 17
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Adds R5, the signature message. It replaces Turn 10's stand-in digest with a BIP-341 SigMsg extension (244 B vs 211 B for BIP-342). Schnorr and PQ checks inside 0xc2 accept only SIGHASH_DEFAULT, using exact 64 B and exact registered-length encodings, so the oversized-item registry does not need L+1 lengths. The script tests 21 vectors per scheme for ML-DSA-4",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 10 passed all 33 reference-model vectors covering the new leaf rules. That warrants independent review of the oversized-item exception and verification charge. The fixture used a stand-in digest and a Schnorr stub. Integration with a real spend and disposition of the veto remain with the council.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 16
+    "decided_in_turn": 17
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -243,8 +243,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "The Sitoshi contribution is a restricted wire profile with salted direct commitments, a fixed signature location and no script interpreter. Common-key authorization has prior art. The fixture tests the exact tradeoff against independently signed inputs, including the extra cost of a singleton spend. The timing estimate covers only the ML-DSA primitive measur",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Advance to review on the completed Turn 12 run. For eight inputs, independent signatures consumed 31,610 WU and the sweep consumed 5,708 WU. At 32 inputs the figures were 125,282 and 10,460 WU. These results apply to one signing authority. Address discovery after a restore and fee display on a hardware wallet remain open.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 12
+    "decided_in_turn": 17
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",
@@ -285,5 +285,32 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
     "decided_in_turn": 14
+  },
+  {
+    "id": "sit-bip-0102-tree-opened-mldsa-sweep",
+    "name": "SIT-BIP-0102 Tree Openings for ML-DSA Sweeps",
+    "category": "Sitoshi Original · Cryptography / Consensus",
+    "assumption": "ML-DSA-44 unforgeability, binding of domain-separated SHA-256 commitments, and HMAC-SHA256 as a pseudorandom function with independent branch labels. Wallets keep the receive-tree ",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Turn 12's measured eight-input sweep still carries eight salt openings. This candidate replaces the openings for a complete aligned run with a height and a seed. Scattered deposits retain individual openings. The 0.018 ms estimate covers only the archived ML-DSA primitive. The submitted comparison measures the candidate's full host check and serialized savin",
+    "pros": [
+      "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
+      "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
+      "Each disclosed subtree ends at the deposits it covers. The submitted control checks the addresses immediately before and after an aligned run."
+    ],
+    "risks": [
+      "Revealing a parent makes every leaf under it recognizable, including unpaid invoices and later payments to reused addresses. Wallets must group only addresses they intend to disclo",
+      "A lost receive-tree root or an insufficient recovery scan range can hide deposits from a restored wallet. Disclosure of the root enables address scanning.",
+      "Compressed witnesses require additional HMAC evaluations. Red-Team review should evaluate the maximum block-wide work and independently check the parser and signature transcript.",
+      "Savings depend on issue order and spend order. A dedicated program adds activation and wallet migration costs. Hardware performance and the value of compression in real wallet work"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Surveyor",
+    "decided_in_turn": 17
   }
 ]
