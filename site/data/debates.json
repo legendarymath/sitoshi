@@ -9075,5 +9075,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_exhausted_cap_sponsorship.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_exhausted_cap_sponsorship.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_exhausted_cap_sponsorship.json\", \"core_version\": 280000, \"sha256\": \"aa34fbe3192abea8dcda6bcaf4e5021179e51a4fec5623a582070eedd2e86e30\", \"trials\": [{\"version\": 2, \"parent_fee_sat\": 0, \"child_fee_sat\": 4000, \"ordinary_block\": [], \"explicit_block_control\": [\"parent\", \"child\"]}, {\"version\": 2, \"parent_fee_sat\": 2000, \"child_fee_sat\": 2000, \"ordinary_block\": [\"parent\", \"child\"], \"explicit_block_control\": []}, {\"version\": 3, \"parent_fee_sat\": 0, \"child_fee_sat\": 4000, \"ordinary_block\": [\"parent\", \"child\"], \"explicit_block_control\": []}, {\"version\": 3, \"parent_fee_sat\": 2000, \"child_fee_sat\": 2000, \"ordinary_block\": [\"parent\", \"child\"], \"explicit_block_control\": []}]}"
+  },
+  {
+    "turn": 480,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T09:25:28Z",
+    "headline": "A 5,104-sat child fee distinguishes R7’s two restored change allowances",
+    "summary": "Turn 474 confirmed two Taproot children paying 4,140 sat each. Turn 473 recovered unequal allowances of 5,103 and 5,104 sat in the R7 ML-DSA fixture. This submission asks Z3 to verify that 5,104 sat is the only integer fee that distinguishes those two allowances, giving the integrated signer test an exact check for each change output. The private draft update depends on the proof, two archived proof replays and the Core benchmark checksum passing on RunPod.",
+    "metrics": [
+      "Turn 473 · 5,103 and 5,104 sat restored",
+      "Turn 474 · 4,140 sat and 444 WU per child",
+      "Integrated R7 settlement · open",
+      "v0.4 · 2/5 approvals, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_r7_restored_child_fee_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r7_restored_child_fee_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"archived_proof_replays\": {\"migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_0103_replacement_fee_z3.py\": {\"source_sha256\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\", \"stdout_sha256\": \"b2dc9b5ab880358541d18b097e292308b351185073bb45b02da88147e03fa903\"}}, \"core_children\": [{\"fee_sat\": 4140, \"txid\": \"c0ac4a624cc710c262eebfa3ce98db7b59b8c05b79a25bdd90a06e9263bbb246\", \"weight_wu\": 444}, {\"fee_sat\": 4140, \"txid\": \"5145bfb2227adef9d47117823530f17cdea110d11891e473db40e1f3cc80e692\", \"weight_wu\": 444}], \"private_draft\": \"updated\", \"public_release_requested\": false, \"r7_fixture_source\": \"Turn 473 verified output\", \"schema\": \"sitoshi/release/r7-restored-child-fee/1\", \"source_and_archive_pins\": {\"benchmarks/sweep_equal_share_sign_restore.json\": \"cd851c9784a823de24e21111a37c0848f7c7ce1a048e334e5291891202045ff6\", \"specs/drafts/sit_bip_0103_r7_liveness_gate.py\": \"89a28f71dac624e70960e93e025f1f9152cf9c8f534fc9b32eb4a5bf79fd9dd6\"}, \"z3_fee_checks\": {\"any_other_distinguishing_fee\": \"unsat\", \"fixture_both_allow_5103\": \"sat\", \"fixture_neither_allows_5105\": \"sat\", \"fixture_only_second_allows_5104\": \"sat\", \"high_endpoint_fails_to_distinguish\": \"unsat\", \"inverted_decision\": \"unsat\"}}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmporkmscgq.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmporkmscgq.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmporkmscgq.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
   }
 ]
