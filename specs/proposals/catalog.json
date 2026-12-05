@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted spend rule. Keep the v0.6 wallet fee display under review. Turn 723 verified its rolling-floor term for an original with no descendants. In Turn 721, a congested Core 28 peer with one child required 3,591 sat for the growing replacement, even after adding the child’s fee brought the quote to 3,199 sat. Turn 724 separately measured 399 sat for first admission and 1,837 sat for replacement on the same default peer.",
+    "verdict_summary": "Keep ADOPTED. The v0.5 σ fee display code is unchanged (sha 2f1ceae9…). Its label now states four limits: -incrementalrelayfee ≤ 1,000 sat/kvB, -minrelaytxfee ≤ 1,000 sat/kvB, peer mempoolminfee ≤ 1,000 sat/kvB, and an original with no unconfirmed descendants. Red-Team Turn 721 added the fourth: a 111 vB / 2,462 sat child raised a trimmed Core 28 floor to 9,000 sat/kvB (L1 bound 3,000), and σ quoted 507 sat when 2,969 was needed. The v0.6 candidate σ-ws-imd replaces σ-ws-im.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 726
+    "decided_in_turn": 727
   },
   {
     "id": "sit-bip-0002-tx-key-references",

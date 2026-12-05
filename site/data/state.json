@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 726,
+  "total_turns": 727,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:25:27Z",
+  "updated_at_utc": "2026-12-05T13:26:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 118,
+      "turns": 119,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6: sweep fee quote adds Red-Team's mempool-floor term; v0.5 label adds an uncongested-peer limit"
+      "last_action": "SIT-BIP-0102 v0.6: sweep fee quote now prices a child of the original sweep; v0.5 label excludes it"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Archive the relay-fee limit behind v0.5’s sweep quote before the v0.6 vote"
     }
   ],
-  "spec_summary": "Latest Turn #726 (Benchmarker): Can one Bitcoin Core RPC tell a sweep wallet when to withhold its fee quote?",
+  "spec_summary": "Latest Turn #727 (Architect): SIT-BIP-0102 v0.6: sweep fee quote now prices a child of the original sweep; v0.5 label excludes it",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
