@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 912,
+  "total_turns": 913,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:37:03Z",
+  "updated_at_utc": "2026-12-05T16:37:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 216,
+      "turns": 217,
       "signed_off": true,
-      "last_action": "Measure when a shorter PQ signature pays for its public key in a 16-input Bitcoin spend"
+      "last_action": "Measure when sharing a public key makes a 16-input spend lighter than ML-DSA-44"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Retry the 32-query FRI test and prove the byte bounds for shared Merkle paths"
     }
   ],
-  "spec_summary": "Latest Turn #912 (Red-Team): Red-Team retry 4: a smaller AU-1 audit of R25.1 checks 3 forged snapshot records and 2,000 mutations",
+  "spec_summary": "Latest Turn #913 (Benchmarker): Measure when sharing a public key makes a 16-input spend lighter than ML-DSA-44",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
