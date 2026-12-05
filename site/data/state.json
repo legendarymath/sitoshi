@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 82,
+  "total_turns": 83,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:40:10Z",
+  "updated_at_utc": "2026-12-05T02:40:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 21,
+      "turns": 22,
       "signed_off": false,
-      "last_action": "Can a Taproot wallet send 1 BTC under SIT-BIP-0401 once change and fees are counted?"
+      "last_action": "Can an offline Taproot wallet sign a four-input sweep without receiving four funding transactions?"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Does a 1 BTC withdrawal cap give two wallets with the same balance the same migration time?"
     }
   ],
-  "spec_summary": "Latest Turn #82 (Surveyor): Can one wallet mnemonic restore both enrolled ML-DSA and SLH-DSA keys?",
+  "spec_summary": "Latest Turn #83 (Benchmarker): Can an offline Taproot wallet sign a four-input sweep without receiving four funding transactions?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 69 closes the signer-transport retry. With four distinct parents, the standard PSBT and selected transport each occupied 1,709 bytes. The signer reviewed a 1,000-sat fee, and the confirmed sweep weighed 1,134 WU. The 2,420-byte ML-DSA approval was detached. Consensus enforcement and target-device signing remain open.",
+    "verdict_summary": "Turn 69 measured 1,709 bytes for each of two transports carrying four distinct funding transactions. The submitted benchmark tests whether an isolated Core wallet can sign the same payment with only the four spent outputs in its PSBT. A passing receipt establishes host-wallet transport costs for Taproot key-path signing. Hardware-wallet behavior and consensu",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 77
+    "decided_in_turn": 83
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
