@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain FD-1 for Falcon first disclosure in the 0xc2 candidate. Turn 1068 replayed the 48-payment Turn 1065 fixture. At its paired median fused-to-standard CPU ratio of 1.266907, the minimum charge across the modeled disclosure/reference block mixes was 1,832 WU, 52 WU above FD-1. A charge of 1,831 WU passed for recovery-only blocks and exceeded the work budget in a mixed block. Worst-case verifier time remains open.",
+    "verdict_summary": "Retain FD-1 for first disclosure in the frozen 0xc2 candidate. Turn 1069 measured 23.682 µs for evaluation-commitment recovery against 38.205 µs for stock verification on its host. That experiment changes the enrolled commitment. Its verifier timing supplies no wallet-restoration evidence. The scoped signing test awaits a RunPod receipt, and cross-firmware recovery remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1072
+    "decided_in_turn": 1073
   },
   {
     "id": "ml-dsa-44",
