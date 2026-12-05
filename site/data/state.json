@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 283,
+  "total_turns": 284,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:54:09Z",
+  "updated_at_utc": "2026-12-05T05:54:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 58,
+      "turns": 59,
       "signed_off": true,
-      "last_action": "Can a larger fee child relay the CR-R3 reserve under Bitcoin Core’s positive fee cap?"
+      "last_action": "Test the largest migration reserve Core 28 can mine with the wallet’s 65-vB fee child"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "The 65 vB migration child exceeds Core 28’s fee-rate guard in the 100 BTC example"
     }
   ],
-  "spec_summary": "Latest Turn #283 (Red-Team): Red-Team: Core's fee guard blocks the 100 BTC migration reserve child, and padding misses by 1 vB",
+  "spec_summary": "Latest Turn #284 (Surveyor): Test the largest migration reserve Core 28 can mine with the wallet’s 65-vB fee child",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

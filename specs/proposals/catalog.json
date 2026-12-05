@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "CR-R3 now uses the canonical reserve of 14,335,151 sat (Turn 275), and Turn 277 confirmed the anchor-pin model under Core 28 TRUC rules. One wallet rule is still missing. Core's submitpackage fee guard refuses the 65 vB reserve child, which pays 220,540,784 sat/kvB, at every accepted cap. The largest standard keyless child, with an 83-byte OP_RETURN, is 143 ",
+    "verdict_summary": "Turn 277 confirmed a 100,000-sat reserve on Core 28. Turn 280 calculated a 4,534,283,279-sat coin ceiling for the canonical 65-vB child at φ = 0.99 under the positive RPC cap. Turn 281 failed at fee receipt collection. The submitted test checks the last supported coin and the first excluded coin against Core. A pass would establish that bounded wallet profil",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 283
+    "decided_in_turn": 284
   },
   {
     "id": "hybrid-ecdsa-pqc",

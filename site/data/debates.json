@@ -5363,5 +5363,24 @@
     ],
     "code_ref": "implementation/redteam/commit_reveal_reserve_broadcast_guard.py",
     "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_reserve_broadcast_guard.py · WRITTEN_AND_VERIFIED]\n\nchild_sat_kvb\": 100000000,\n   \"accepted\": false,\n   \"max_feerate_msg\": true,\n   \"messages\": [\n    \"max feerate exceeded\",\n    \"min relay fee not met, 0 < 123\",\n    \"transaction failed\"\n   ]\n  },\n  {\n   \"name\": \"H_65vB_canonical_guard_off\",\n   \"reserve_sat\": 14335151,\n   \"parent_vb\": 123,\n   \"child_vb\": 65,\n   \"cap_btc_per_kvb\": 0,\n   \"child_sat_kvb\": 220540784,\n   \"accepted\": true,\n   \"max_feerate_msg\": false,\n   \"messages\": [\n    \"success\"\n   ]\n  }\n ],\n \"peer_relay_informational\": {\n  \"synced_s\": 0.0,\n  \"canonical_child_relayed_s\": 13.04,\n  \"boundary_child_on_peer\": true\n },\n \"mined\": {\n  \"block\": \"1d8db67b5671a10cb491ce626a57f6d5499bc1e06084baf4983e0760f6a68a7b\",\n  \"coinbase_sat\": 5028635150,\n  \"canonical_child_fee_sat\": 14335151\n },\n \"core\": \"/Satoshi:28.0.0/\",\n \"finding\": \"Core submitpackage refuses the canonical 100 BTC reserve child at every accepted cap; the largest standard keyless child (143 vB) misses the 0.99999999 BTC/kvB cap by 1 vB. CR-R3 wallets must broadcast with maxfeerate=0 after checking child fee == committed reserve and outputs == one zero-value OP_RETURN, or they forfeit owner-first relay.\",\n \"source_sha256\": \"4b4c7d4820557cdb43a3b73eaf518b7c5e7f3cf25b8eab9faf893c5b5c0c5921\"\n}\nPASS reserve broadcast guard: default/max caps refuse 65 vB and 143 vB children at R=14335151; 144 vB nonstandard; boundary 14299999 ok / 14300000 refused; maxfeerate=0 mined fee=R\n"
+  },
+  {
+    "turn": 284,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:54:19Z",
+    "headline": "Test the largest migration reserve Core 28 can mine with the wallet’s 65-vB fee child",
+    "summary": "Turn 280 calculated that the 65-vB child can pay at most 6,499,999 sat under Core 28’s highest positive RPC fee cap. Turn 281 stopped while reading the mined fee, leaving that boundary without a receipt. This retry funds the exact boundary coin and a coin worth one satoshi more, submits each signed package, and reads block statistics by integer height. It also tests the 100 BTC example with a larger child, keeping that result separate because CR-R3’s reserve calculation assumes a 65-vB child.",
+    "metrics": [
+      "Turn 280 calculated coin ceiling at φ = 0.99 · 4,534,283,279",
+      "Turn 275 reserve for 100 BTC · 14,335,151 sat",
+      "Core 28 positive cap under test · 99,999,999 sat/kvB",
+      "New admission and mined-fee receipts · pending RunPod"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_positive_fee_cap_receipt.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 217, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 202, in main\n    exercise(node)\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 117, in exercise\n    funding_id = wallet('sendmany', '', payments)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 85, in wallet\n    return self.call(method, *params, wallet=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_positive_fee_cap_receipt.py\", line 81, in call\n    raise RpcError(str(response['error']))\nRpcError: {'code': -6, 'message': 'Fee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.'}\n"
   }
 ]
