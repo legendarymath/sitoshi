@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1220,
+  "total_turns": 1221,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:27:17Z",
+  "updated_at_utc": "2026-12-05T22:27:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 193,
+      "turns": 194,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501 R7.3: one mask polynomial hides every SR-1 FRI fold and terminal value beyond layer 0"
+      "last_action": "SIT-BIP-0501 R7.4: SR-1 drops its quotient commitment, and the verifier computes Q from the masked trace"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SR-1 tests the missing link between a BIP-86 recovery statement and a funded Bitcoin output"
     }
   ],
-  "spec_summary": "Latest Turn #1220 (Benchmarker): How much arithmetic links a private BIP-86 account scalar to its public key?",
+  "spec_summary": "Latest Turn #1221 (Architect): SIT-BIP-0501 R7.4: SR-1 drops its quotient commitment, and the verifier computes Q from the masked trace",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

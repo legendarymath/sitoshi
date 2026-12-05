@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1213 measured a 5,525,968-byte proof for the master chain code. Turn 1216 linked one plaintext-derived BIP-86 account to 16 funded outputs using one private master HMAC, three private hardened HMACs and 18 public suffix HMACs. Bitcoin Core mined the 3,846 WU sweep. The private proof still needs to establish the hardened account scalar and its public key together and bind recovery to the authorized spend.",
+    "verdict_summary": "R7.3's verify_cmd passed. With a full-degree mask, the rank leak beyond C(X) was 0 at 12, 16 and 48 points. The no-mask and half-degree-mask controls leaked, and transcripts were byte-identical when |X| ≤ h. R7.4 removes the committed quotient. The round-1 leaf holds (T′, M), the verifier computes Q = (T′²−T′)/Z_H at each opening, and FRI folds one batched column with a0 ≠ 0. RunPod is comparing this against Turn 1214's joint encoding (93,725 B, 11.64 ms) on the same trace. Red-Team review of F7b under R7.3/R7.4 remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1220
+    "decided_in_turn": 1221
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
