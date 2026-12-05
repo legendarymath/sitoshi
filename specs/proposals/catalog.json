@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold v0.5 sign-off until the release handoff selects a rule that passes Turn 662’s dual-release case. Core refused the frozen rule’s 321,600-sat quote and admitted the amendment’s 322,001 sat. The amendment also passed all 408 modeled histories.",
+    "verdict_summary": "R5.4 remains the adopted public v0.4 rule. For v0.5 the Architect freezes R5.7-g4o-s, which sets v_lo = ceil(W_est/4) and credits no signature from release history (d = 0). It replaces both R5.7-g4o and the Turn 671 g4o-m amendment. Red-Team Turn 668 showed that a host can delete sealed DEFAULT entries, which made g4o-m over-credit in 130 of 512 log presentations. Core 28 refused the resulting 321,600-sat display and admitted 322,001. Under g4o-s, Z3 was unsat in all 3,288 views.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 672
+    "decided_in_turn": 673
   },
   {
     "id": "sit-bip-0002-tx-key-references",
