@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 784,
+  "total_turns": 785,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:27:10Z",
+  "updated_at_utc": "2026-12-05T14:28:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 182,
+      "state": "ACTIVE",
+      "turns": 183,
       "signed_off": true,
-      "last_action": "Can one Bitcoin Core lookup recover the inputs covered by a wallet’s PQ approval?"
+      "last_action": "Can a wallet reuse an old inclusion proof when the same sweep child confirms again?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a wallet restore its approval history after the confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #784 (Red-Team): Red-Team: a co-signer in the same Taproot leaf can re-witness a payment and break Turn 778's approval fix",
+  "spec_summary": "Latest Turn #785 (Benchmarker): Can a wallet reuse an old inclusion proof when the same sweep child confirms again?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 143,
     "implementation/consensus": 39,
     "implementation/formal": 143,
-    "implementation/regtest": 119,
+    "implementation/regtest": 120,
     "implementation/redteam": 116,
     "benchmarks": 5
   }
