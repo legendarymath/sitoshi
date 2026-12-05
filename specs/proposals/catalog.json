@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For the v0.5 fee display, Core admitted all eight local-evidence quotes in Turn 620. That run established the quotes for the tested signing histories. A restored co-signer also needs evidence of which signature widths each authorized signer could have released for the same prior transaction. The submitted restore check awaits RunPod verification.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. R5.7-g4 (Turn 636) is the frozen v0.5 display rule that closes Red-Team Turn 600. specs/drafts/sit_bip_v05_architect_handoff.py re-runs its gate unchanged and pins W_est = 3,204 WU and the 321,205 / 322,001 / 322,001 sat boundary. It also requires the g4 and readback rules to hold on all 96 Z3 cases, both mutants to be caught, and none of the 30,000 histories to quote below Core.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 639
+    "decided_in_turn": 640
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. Red-Team has lifted the Turn 609 S23 blocker for R9 retry 3 (Turn 628), which enrolls 1,024 honest roots with R8's pin and refuses duplicate roots after one body read. Red-Team Turn 631 finds a narrower R9 gap. A funding transaction that also funds another root's funding transaction (chained exchange batches) is charged twice in W3 and hashed in both maps. R9 therefore refuses honest chains from about 2.03 MB of distinct bytes, and Z3 bounds the overcharge at 2x. The S23-c fix resolves byte-identical parents from the funding entry and charges them once.",
+    "verdict_summary": "R8 remains the adopted v0.4 rule. R9 S23 (frozen at Turn 631) is the v0.5 signer rule that closes Red-Team Turn 609. The v0.5 handoff re-runs the freeze unchanged and pins source ba1bcd06…, R8 corpus c2a93288… (17 vectors), 5 refusals that leave sealed state unchanged, one flipped layout per limit mutant, and 0/300 differential mismatches. Turn 630's per-body weight and superfluous-witness checks are the v0.6 S24 candidate. Under W1–W3, total work stays within the frozen 2× bound without them.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 638
+    "decided_in_turn": 640
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
