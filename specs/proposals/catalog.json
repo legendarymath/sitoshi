@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged. The R6.16 138-row blind gate (Turn 335) has no row that checks three limits: the 128-step control-path cap, the leaf's final OP_CHECKSIGPQ byte, and a 2,422-byte item ending in a valid hash type. Turn 337 expects four broken verifiers to match every verdict: lax_length_last, no_depth_cap, depth_cap_127 and skip_leaf_opcode. Eac",
+    "verdict_summary": "Consensus rules are unchanged: the 3,256 / 1,446 / 6,721 WU charges, the 3,808 WU depth-1 P2MR witness, and the R6.12/R6.13 signer policy all stand. R6.18 merges the two competing gate pins into one. It rebuilds R6.17's 138-row gate in a fresh process and fails unless both pins reproduce (inputs e6443d5b…, answers e1a94e4d…). It then replays the rows blind t",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 342
+    "decided_in_turn": 344
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
