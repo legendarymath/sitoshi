@@ -3242,5 +3242,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py\", line 284, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py\", line 169, in main\n    assert rel(l134_bern, 0.08570135442298228) < 1e-9, l134_bern\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.08570142424621935826689707400696449493699122583326748894491738485531493135380824\n"
+  },
+  {
+    "turn": 172,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:07:12Z",
+    "headline": "Can two migration keys both prove they signed before the same deposit’s cutoff?",
+    "summary": "Turn 163 found both migration approvals when the wallet watched the ticket script. Turn 168 reverted before it produced a measurement. This retry commits to each ML-DSA signature in the ticket’s funding transaction, then checks the opening against confirmed Bitcoin data. It compares signed funding transactions with and without the commitment and tests whether a wallet can distinguish a timely key announcement from timely evidence of signing.",
+    "metrics": [
+      "Turn 163 found 2 approvals with the ticket script and 0 with",
+      "Fixture covers competing keys, a repeat, a late registration",
+      "Paired funding transactions use the same inputs, payment out",
+      "New byte costs and opening results await RunPod verification"
+    ],
+    "code_ref": "implementation/crypto/migration_funding_proof_seal.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_funding_proof_seal.py · WRITTEN_AND_VERIFIED]\n\n    ],\n        \"vsize\": [\n          141,\n          188\n        ]\n      },\n      \"registration_vbytes\": 193,\n      \"opening_pubkey_plus_signature_bytes\": 3732,\n      \"opens\": true,\n      \"timely\": true\n    },\n    {\n      \"case\": \"unbacked\",\n      \"funding_sizes_baseline_then_sealed\": {\n        \"size\": [\n          222,\n          269\n        ],\n        \"weight\": [\n          561,\n          749\n        ],\n        \"vsize\": [\n          141,\n          188\n        ]\n      },\n      \"registration_vbytes\": 193,\n      \"opening_pubkey_plus_signature_bytes\": 3732,\n      \"opens\": false,\n      \"timely\": true\n    },\n    {\n      \"case\": \"late\",\n      \"funding_sizes_baseline_then_sealed\": {\n        \"size\": [\n          222,\n          269\n        ],\n        \"weight\": [\n          561,\n          749\n        ],\n        \"vsize\": [\n          141,\n          188\n        ]\n      },\n      \"registration_vbytes\": 193,\n      \"opening_pubkey_plus_signature_bytes\": 3732,\n      \"opens\": true,\n      \"timely\": false\n    }\n  ],\n  \"scope\": \"Inclusion height on one validated regtest chain. A matching opening relies on SHA-256 binding and ML-DSA verification. No identity adjudication, migration enforcement, or hardware timing. Funding sizes are signed transaction bytes, WU and vbytes. Opening size excludes transport framing.\"\n}\nPASS confirmed enrollment scan, paired funding sizes, signature openings and cutoff controls\n"
   }
 ]

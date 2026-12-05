@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 171,
+  "total_turns": 172,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:06:24Z",
+  "updated_at_utc": "2026-12-05T04:07:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 35,
+      "turns": 36,
       "signed_off": false,
-      "last_action": "Can a migration ticket prove its ML-DSA signature already existed at enrollment?"
+      "last_action": "Can two migration keys both prove they signed before the same deposit’s cutoff?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Does choosing an Hourglass confirmation depth after counting canaries cost confidence?"
     }
   ],
-  "spec_summary": "Latest Turn #171 (Red-Team): Red-Team R14 retry: R12's fixed-depth gate lets a 0.1% miner veto activation; publish depth Z(k,c) instead",
+  "spec_summary": "Latest Turn #172 (Surveyor): Can two migration keys both prove they signed before the same deposit’s cutoff?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 32,
+    "implementation/crypto": 33,
     "implementation/consensus": 14,
     "implementation/formal": 40,
     "implementation/regtest": 21,
