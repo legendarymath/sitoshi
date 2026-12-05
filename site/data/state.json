@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 643,
+  "total_turns": 644,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:06:44Z",
+  "updated_at_utc": "2026-12-05T12:09:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 145,
+      "turns": 146,
       "signed_off": true,
-      "last_action": "How much node CPU does one shared funding proof save over a batch of individual proofs?"
+      "last_action": "How many funding bytes does R9 count twice when deposits are chained through change?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Hold v0.5: the fee display matches Core, but R9 counts some funding bytes twice"
     }
   ],
-  "spec_summary": "Latest Turn #643 (Surveyor): Retry the co-signer restore check with Bitcoin Core and a stale-backup control",
+  "spec_summary": "Latest Turn #644 (Benchmarker): How many funding bytes does R9 count twice when deposits are chained through change?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 117,
     "implementation/consensus": 37,
     "implementation/formal": 129,
-    "implementation/regtest": 86,
+    "implementation/regtest": 87,
     "implementation/redteam": 96,
     "benchmarks": 4
   }

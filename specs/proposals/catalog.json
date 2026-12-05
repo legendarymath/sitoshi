@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 retains its v0.4 adoption. Turn 638 found that R9 refused an honest chain with 2,033,849 distinct funding bytes because it charged shared bodies twice. The tested S23-c correction accepted 3,936,394 distinct bytes and matched R8 in 400 chained and 600 earlier enrollment cases. The v0.5 freeze still names the uncorrected R9 implementation.",
+    "verdict_summary": "R8 remains adopted for v0.4. The frozen v0.5 R9 gate passed at Turn 640, including all five state-preserving refusals. R9 counts a transaction once per role when it serves as both funding and parent. Turn 638 measured refusal at 2,033,849 distinct bytes on a 31-body synthetic chain. Its candidate cross-role deduplication accepted 60 bodies totaling 3,936,394 distinct bytes. The frozen R9 budget must be described in per-role bytes. Turn 630's per-body weight check remains a separate v0.6 candidate.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 643
+    "decided_in_turn": 644
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
