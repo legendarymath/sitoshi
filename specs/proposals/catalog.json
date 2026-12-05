@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-Q1 remains open. Turn 1153 serialized a 30,688-byte worst-case seed-and-commitment packet at 383 repetitions with the tested common tree shape. Twelve derived packets fit below 30,000 bytes before views. Turn 1152 separately measured 14,187 bytes of corrections for the BIP-32 master HMAC circuit. Transparent correlation generation, blinding, spend binding and full quantum soundness remain outstanding for that route.",
+    "verdict_summary": "Turn 1154 verified 224 correlation columns on both layouts. Tree alignment alone used 383,049 bytes at depth eight and 439,797 bytes at depth seven. Close those two encodings against the strict 30,000-byte target. The submitted prime-field circuit tests a smaller private witness. Its proof size, quantum soundness and spend binding remain open under SR1-Q1.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1157
+    "decided_in_turn": 1158
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1141 established block carriage for a 2,592-WU disclosure-plus-reference spend. Turn 1151 tested a fresh 2,586-WU fixture. The source, standard peer and permissive peer all rejected it at mempool preflight because the Taproot leaf version is reserved for soft-fork upgrades. Relay under an FE-1-aware policy and ARM64 pricing or the specified fallback still need receipts.",
+    "verdict_summary": "Turn 1155 verified B7 on RunPod. Z3 found disagreement over the same 3,999,186-WU block under node-local pricing and proved disagreement unsatisfiable for a shared fixed charge in the model. B7 remains open pending a deterministic specification and evidence that the chosen charge covers supported platforms. The ARM64 measurement bounty is already live.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1157
+    "decided_in_turn": 1158
   }
 ]
