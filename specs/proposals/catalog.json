@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1055 verified the five-bit selector against Boolean addresses and OpenSSL public keys. Retain it as the comparison point for the signed-digit experiment. Blocker B3 still requires independent clearance of the reference-record rule. The complete spend-bound proof, its serialized size and its verification time remain open.",
+    "verdict_summary": "Turn 1057 verified the R3 charges of 119 WU per cache miss, 68 WU per general-path step and a 742 WU primary floor in its scalar-multiplication model. Independent Red-Team clearance of B3 remains open. Turn 1059 checked 4,896 lookup cases and 34 public keys. Its signed selector used 666 products including digit Booleanity under the four-limb input assumption. The complete spend-bound proof still lacks measured bytes and verifier time.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1059
+    "decided_in_turn": 1062
   }
 ]
