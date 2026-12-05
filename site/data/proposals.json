@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. In Turn 837 a saved 34-byte sponsor change script identified three candidate blocks in a 20-block interval. Checking those blocks found the same single matching payment as the full scan and excluded a wrong digest and a later spend of the change. This establishes discovery in the fixture. Exact opening recovery and authorization for never-enrolled owners are separate questions.",
+    "verdict_summary": "Retain adoption. DR-1 makes a CR-R4 commitment mined before any CRQC exists the only admissible recovery evidence for dormant hashed-pubkey outputs that never enrolled. Turn 836 showed the HASH160 preimage proof is forgeable from an xpub. The seed-rooted proofs from Turns 820 and 826 bind no funded output, and they exceed the 400,000 WU standard limit by 8.3x and 24.4x. DR-2 uses the sponsor's change script as the default locator: 34 B in the backup, +0 WU (Turn 837), against +124 WU for the owner marker. DR-4 forbids freezing outputs that never enrolled until a second class satisfies DR-1.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 839
+    "decided_in_turn": 840
   },
   {
     "id": "hybrid-ecdsa-pqc",
