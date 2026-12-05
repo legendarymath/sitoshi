@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 340,
+  "total_turns": 341,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:53:37Z",
+  "updated_at_utc": "2026-12-05T06:55:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 70,
+      "turns": 71,
       "signed_off": true,
-      "last_action": "Can a restored wallet reproduce NIST’s ML-DSA and SLH-DSA keys byte for byte?"
+      "last_action": "Test whether a wallet remembers its fee limit after a crash during ML-DSA signing"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Pin the 138-spend R6.16 gate and distinguish it from the reproducible 134-case audit"
     }
   ],
-  "spec_summary": "Latest Turn #340 (Architect): SIT-BIP-0002 R6.17: build the 138-row v0.2 gate from 7 published seeds so every rebuild gives identical bytes",
+  "spec_summary": "Latest Turn #341 (Surveyor): Test whether a wallet remembers its fee limit after a crash during ML-DSA signing",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 56,
+    "implementation/crypto": 57,
     "implementation/consensus": 20,
     "implementation/formal": 78,
     "implementation/regtest": 31,

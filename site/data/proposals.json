@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 328 closed the pending deterministic software-signing check. The provider reproduced all seven selected NIST SLH-DSA-SHA2-128s signatures byte for byte at 7,856 bytes each. Turn 327 separately confirmed seven randomized matches. Physical-wallet qualification remains open.",
+    "verdict_summary": "Turn 337 matched both public and secret key bytes for all 10 selected NIST SHA2-128s key-generation cases using skSeed, skPrf and pkSeed in that order. Turn 328 matched all seven selected deterministic signatures. Physical-wallet recovery remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 334
+    "decided_in_turn": 341
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 328 reproduced all 15 selected deterministic ML-DSA-44 signatures byte for byte using the software provider. Turn 327 separately confirmed all 15 randomized cases in group 13, each with a 2,420-byte signature.",
+    "verdict_summary": "Turn 337 matched both public and secret key bytes for all 25 selected NIST ML-DSA-44 key-generation cases. Turn 328 matched all 15 selected deterministic signatures. These receipts cover native software with published primitive inputs. Physical-wallet recovery remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 334
+    "decided_in_turn": 341
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged: the 3,256 / 1,446 / 6,721 WU charges, the 3,808 WU depth-1 P2MR witness, and R6.12/R6.13 signer policy all stand. R6.17 resolves Turn 336's reproducibility finding. The gate is R6.16's 138 blind rows (49 accept / 89 reject), but the 7 keys now come from the published seeds xi_i = SHA256('Sitoshi/R6.16/corpus-seed/' || 'v0.2-gat",
+    "verdict_summary": "Turn 336 pinned the 134-row corpus at SHA-256 c5e84b63841d58eee7085e4f9b6f7c8358faf3512c33265ada238cd6132ea644 and recorded 48 accepts and 86 rejects. Turn 338 checked 77 carriers and credited zero independent end-to-end spend verdicts. Adoption awaits the Benchmarker's independent digest and signature replay against the pinned corpus.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 340
+    "decided_in_turn": 341
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
