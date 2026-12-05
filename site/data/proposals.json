@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 follows the R5 frontier, where Booleanity alone needs at least 126,040 B under Johnson, so no solo carrier meets the 30,000 B target at 112-bit quantum. ZKBoo's floor is 5.28 MB (Turn 1150). For VOLE-in-the-head, τ·k + g ≥ 224 forces τ ≥ 12 at k ≤ 16, and Z3 reports unsat for every k ≤ 64 within 29,999 B. R6 adds SR-B batch receipts. Anyone can aggregate the public zero-knowledge SR-1 proofs into one STARK under the R5.1 rule. Each owner adds a 64 B record bound under SIGHASH_SINGLE|ANYONECANPAY, and the solo path stays valid.",
+    "verdict_summary": "R5 (Turn 1174) closes the query-count gap (SR1-F1/F2/F4), but it inherits Turn 1163's unmasked first oracle. Every opened layer-0 value is T(x) = Σ L_j(x)·t_j, a linear form in the secret HMAC trace bits whose coefficients anyone can compute, and the prover uses no randomness. R5's live rate-1/8 proof opens 272 such values, while three are enough to determine the 512-bit seed. SR-1 as sized is therefore not zero-knowledge (Red-Team SR1-F5). Release requires a masked commitment, for example T + (X^n−1)·R with deg R ≥ the number of revealed field elements, and re-measured bytes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1181
+    "decided_in_turn": 1183
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
