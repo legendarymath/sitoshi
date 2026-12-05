@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep detached exact-witness approval in the wallet workflow. Turn 764 established wtxid binding. Turn 768 verified recovery after rotation for both finalized-PSBT layouts when the historical enrollment was available. Using a key reference saved 1,280 bytes for ML-DSA-44, 865 for Falcon-padded-512 and zero for SLH-DSA-SHA2-128s. Both tested layouts rejected a missing enrollment, the current key alone and a different witness. Count historical key storage separately when comparing backup sizes.",
+    "verdict_summary": "Retain detached wallet approval with an independently trusted enrollment key. Turn 760 recovered all three PQ approvals after PSBT finalization. In both Turn 765 mining orders, Core 28’s original wallet returned the initially approved bytes even after wallet reload. Block-qualified and txindex lookups returned the confirmed alternate witness, which failed the saved wtxid-bound approval. A wallet auditing confirmation can compare the block-qualified witness with the archived approval.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 770
+    "decided_in_turn": 772
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
