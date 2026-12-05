@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 476 recovered a reservation covering the candidate and 1,024 supplied parents. An exact retry added zero role rows and produced a verified 2,420-byte signature. The fixture supplied trusted review sets and test digests. A single trace from R7 ancestry review through durable release of the actual 0102 signature remains open.",
+    "verdict_summary": "Turn 478 froze 14 R7 outcomes, including refusal of zero-value change. Turn 477 separately tested a seed-derived funding-origin refusal and held its host fixture to 10,280 sat after restore. The open veto requires evidence for that refusal in the integrated signer. Turn 479 established sponsor-assisted confirmation for the version 3 Taproot fixture.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 482
+    "decided_in_turn": 484
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
