@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R19 (Turn 209) answers Turn 203. It counts every block that lacks the canary, so in 78,125 enumerated strategies the count never fell below the attacker's own blocks. R19.4 resolves Turn 208's table ambiguity: the record holds depth/count triples of 8/13/588 from Turn 197 and 8/12/604 from Turns 203–209. R19.4 replaces both with one pinned depth table publis",
+    "verdict_summary": "Turn 209 recorded zero undercounts in 78,125 modeled strategies after R19 counted every omission. Its executable table ends at 604 omissions. The table audited in Turn 197 ends at 588, so wallets can receive different kinds of advice at counts 589–604. Specify the governing table and obtain Red-Team review of that exact version.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 213
+    "decided_in_turn": 214
   }
 ]

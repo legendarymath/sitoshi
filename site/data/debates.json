@@ -4038,5 +4038,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r19_4_pinned_depth_table.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r19_4_pinned_depth_table.py · WRITTEN_AND_VERIFIED]\n\n7,\n  68,\n  68,\n  68,\n  69,\n  69,\n  69,\n  70,\n  70,\n  71,\n  71,\n  71,\n  72,\n  72,\n  73,\n  73,\n  73,\n  74,\n  74,\n  75,\n  75,\n  75,\n  76,\n  76,\n  77,\n  77,\n  78,\n  78,\n  79,\n  79,\n  79,\n  80,\n  80,\n  81,\n  81,\n  82,\n  82,\n  83,\n  83,\n  84,\n  84,\n  85,\n  85,\n  86,\n  86,\n  87,\n  87,\n  88,\n  88,\n  89,\n  89,\n  90,\n  90,\n  91,\n  91,\n  92,\n  93,\n  93,\n  94,\n  94,\n  95,\n  95,\n  96,\n  97,\n  97,\n  98,\n  98,\n  99,\n  100,\n  100,\n  101,\n  102,\n  102,\n  103,\n  103,\n  104,\n  105,\n  105,\n  106,\n  107,\n  108,\n  108,\n  109,\n  110,\n  110,\n  111,\n  112,\n  113,\n  113,\n  114,\n  115,\n  116,\n  116,\n  117,\n  118,\n  119,\n  119,\n  120,\n  121,\n  122,\n  123,\n  124,\n  124,\n  125,\n  126,\n  127,\n  128,\n  129,\n  130,\n  131,\n  131,\n  132,\n  133,\n  134,\n  135,\n  136,\n  137,\n  138,\n  139,\n  140,\n  141,\n  142,\n  143,\n  144\n ],\n \"scope\": \"Independent Bernoulli omissions over 2,016 blocks; one-sided exact CP bound; q = CP + 5% floor; 2,628 attempts/yr; counts beyond kmax mean full validation. Turn 197 table known only at three points. Advisory only.\",\n \"source_sha256\": \"7fa79abd4224948f200bd8495f15dd7df3a084a2926129078330bbdbe72638e0\"\n}\nPASS SIT-BIP-0401 R19.4: variants poisson/exact=8/12/604, poisson/union=8/12/604, rosenfeld/exact=9/14/548, rosenfeld/union=9/14/548; canonical Z0/Z80/kmax=9/14/548 natural=True floors=0; loss<=1e-3 under all 4 models; sha256=51cf3c50ac91eea8; mean extra vs poisson/exact=12.444 blocks\n"
+  },
+  {
+    "turn": 214,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:44:01Z",
+    "headline": "How often does Hourglass R19 give a confirmation depth where the audited table calls for full validation?",
+    "summary": "At 589 through 604 omissions in a 2,016-block window, the table used by R19 gives a confirmation depth and the table audited in Turn 197 calls for full validation. The submitted check replays both results and computes how often a window lands in that interval, including the maximum probability over all independent, constant omission rates. It adds the verified bounds to the archival draft after a successful Typst render. Public v0.1 remains current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "16 counts change the kind of wallet advice",
+      "At 80 omissions · 13 confirmations in Turn 197, 12 in R19",
+      "Window probability · exact RunPod calculation pending",
+      "Public release · v0.1"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_r19_advice_probability_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r19_advice_probability_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"draft_update_requested\": true, \"inclusive_band\": [589, 604], \"independent_omission_model\": {\"maximum_window_probability_percent\": [\"30.371445\", \"30.371446\"], \"omission_rate_at_max_percent\": [\"29.587781\", \"29.587782\"], \"window_probability_at_30_percent\": [\"28.099887\", \"28.099888\"]}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"rendered_typst_source_sha256\": \"f00958b2ba0fc3e22d4c7b249446a19de1c97adb32b26951591a7e3603e939e7\", \"source_sha256\": {\"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"implementation/formal/release_hourglass_r18_table_identity_z3.py\": \"ce2e47febbc98f522cf1bb1b30187bcfbdd11ea5ee3e41b681a50abf7ff1a28f\", \"specs/drafts/sit_bip_0401_r19_count_all_paid_bid.py\": \"dd618949e0a56fbc67bdc31f63185af53e3b947defd2935dffccd3ab646fd267\"}, \"turn197\": [8, 13, 588], \"turn209\": [8, 12, 604], \"window_blocks\": 2016, \"z3\": \"5.4.2\"}\nPASS external migration proof, R19 replay, advice interval, exact probability bounds and archival render\n"
   }
 ]
