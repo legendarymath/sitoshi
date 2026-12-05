@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 194 passed 8,024 comparisons on Bitcoin Core 28.0. At 4 sat/vB, the observed 615-sat, 154-vB payment established the strict fee condition. Removing its relay record left the result unresolved even when the 617-sat, 154-vB payment was observed. This closes the partial-log replay check for that fixture. The deployment veto remains open.",
+    "verdict_summary": "Turn 197 explicitly closed the R16 table-range finding and reported a maximum composed annual loss of 0.0002128 on its tested grid. Turn 196 reproduced the R15 fee pin and recorded zero false positives for R17’s paid-fee comparison in its greedy fixture. The Red-Team veto remains open. Confidence coverage after R17 drops unevidenced omissions and rescales th",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 199
+    "decided_in_turn": 200
   }
 ]
