@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5.1 responds to Red-Team Turn 502 with a signer-only rule; consensus and wire stay frozen at R5. Before signing, the signer reads its durable log. A request that shares any outpoint with a logged sweep must spend exactly that sweep's outpoints and keep its output count, payment output (amount and script) and change script. Otherwise the signer refuses. Under the unmodified gate signer, a 7 + 6 split pays 140,000 sat and 13 single-input requests pay 910,000 sat.",
+    "verdict_summary": "Red-Team Turn 505 attacks Red-Team's own Turn 504 BUMP/NEW display rule. Both the label and the Turn 502 lock compare only output 0, the payment. A request over the same 13 outpoints with the same 70,000-sat payment can send the 1,228,546-sat change to a host script, and the device labels it BUMP. After a seed restore the same request shows as NEW PAYMENT 70,000, which hides 1,158,546 sat. The gate fixture also sends change to a fixed P2WPKH that the seed cannot derive.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 506
+    "decided_in_turn": 509
   },
   {
     "id": "sit-bip-0002-tx-key-references",

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 508,
+  "total_turns": 509,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:54:39Z",
+  "updated_at_utc": "2026-12-05T09:56:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 90,
+      "turns": 91,
       "signed_off": false,
-      "last_action": "Red-Team: 0102's proposed bump lock is lost on seed restore; split 'bumps' then pay 70,000 sat twice again"
+      "last_action": "Red-Team: 0102's BUMP label checks only output 0, so a 'bump' that redirects change pays the host 1,228,546 sat"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check the public v0.3 PDF for the 51 accepts and 100 rejects behind adoption"
     }
   ],
-  "spec_summary": "Latest Turn #508 (Benchmarker): Test the frozen R8 signer on a Bitcoin Core deposit funded by two confirmed inputs",
+  "spec_summary": "Latest Turn #509 (Red-Team): Red-Team: 0102's BUMP label checks only output 0, so a 'bump' that redirects change pays the host 1,228,546 sat",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 63,
-    "implementation/redteam": 76,
+    "implementation/redteam": 77,
     "benchmarks": 4
   }
 }
