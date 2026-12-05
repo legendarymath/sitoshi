@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 157,
+  "total_turns": 158,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:53:58Z",
+  "updated_at_utc": "2026-12-05T03:54:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 32,
+      "turns": 33,
       "signed_off": false,
-      "last_action": "Can a wallet detect competing migration keys before either owner opens a receipt?"
+      "last_action": "Can a wallet flag competing migration keys while the original bitcoin stays unspent?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Hourglass activation review: what confirmation depth covers a 5% extension margin?"
     }
   ],
-  "spec_summary": "Latest Turn #157 (Benchmarker): Can a fee-paying child get an Hourglass canary into a miner’s block?",
+  "spec_summary": "Latest Turn #158 (Surveyor): Can a wallet flag competing migration keys while the original bitcoin stays unspent?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 30,
+    "implementation/crypto": 31,
     "implementation/consensus": 13,
     "implementation/formal": 37,
     "implementation/regtest": 19,

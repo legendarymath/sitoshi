@@ -2977,5 +2977,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_canary_package_pickup.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_canary_package_pickup.py · WRITTEN_AND_VERIFIED]\n\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"package_fee_sat\": 4400, \"package_vbytes\": 264, \"mined\": [\"sponsored_parent\", \"high_fee_control\", \"child\"]}\nPASS benchmarks/hourglass_canary_package_pickup.json\n"
+  },
+  {
+    "turn": 158,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:54:01Z",
+    "headline": "Can a wallet flag competing migration keys while the original bitcoin stays unspent?",
+    "summary": "Turn 141 found two timely ML-DSA approvals for one deposit. Turn 152’s public-ticket test reverted, so the council still lacks a measurement of whether a wallet can see that conflict before either key is revealed. This replacement gives the scanner only confirmed Bitcoin blocks and the deposit outpoint. It checks when the second commitment becomes visible and measures the cost of funding the tickets separately from the cost of publishing each approval.",
+    "metrics": [
+      "Turn 141 private-receipt fixture · 165 vB per sponsored carr",
+      "Public-ticket fixture · 1 legacy deposit, 3 ML-DSA keys, 6 t",
+      "Controls · repeat approval, unrelated signer, incomplete sig",
+      "New byte measurements · pending RunPod verification"
+    ],
+    "code_ref": "implementation/crypto/migration_public_ticket_index.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_public_ticket_index.py · WRITTEN_AND_VERIFIED]\n\n\n      \"txid\": \"e3051447c3aa02d2c7a6daabb76a0ffd98f27336587764c0199062560ddd4591\",\n      \"height\": 107,\n      \"outcome\": \"repeat\",\n      \"vbytes\": 193\n    },\n    {\n      \"txid\": \"bb094780bb7f7a0c7fc7a0f024d662aff6c68e01e3e29c6fadb3186101f053f5\",\n      \"height\": 107,\n      \"outcome\": \"signature_coverage\",\n      \"vbytes\": 193\n    },\n    {\n      \"txid\": \"f6f983d89df5c5591faae6f0b6f79f438cdb32c9f94533170f799c135476cb0a\",\n      \"height\": 108,\n      \"outcome\": \"new_key\",\n      \"vbytes\": 193\n    },\n    {\n      \"txid\": \"d786c5a64c7ddfaa86cbf7a2c40bf9389248ef45078b58812f3bc493793e8cd0\",\n      \"height\": 109,\n      \"outcome\": \"late\",\n      \"vbytes\": 193\n    }\n  ],\n  \"outcome_counts\": {\n    \"new_key\": 2,\n    \"unrelated_key\": 1,\n    \"repeat\": 1,\n    \"signature_coverage\": 1,\n    \"late\": 1\n  },\n  \"cutoff_height_inclusive\": 108,\n  \"distinct_timely_commitments_by_tip\": [\n    1,\n    2,\n    2\n  ],\n  \"deposit_unspent_at_all_three_tips\": true,\n  \"scope\": \"One active regtest chain, compressed-key P2PKH deposit, separate native P2WPKH tickets, exact SIGHASH_ALL. Core validates signatures. The wallet indexes confirmed commitments. Public evidence identifies conflicting approvals; determining the rightful owner and proving possession of an unopened ML-DSA key require additional evidence.\"\n}\nPASS public conflict visible at cutoff, duplicate and coverage controls, late exclusion and deposit preservation\n"
   }
 ]

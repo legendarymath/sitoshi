@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 141 produced two distinct timely approvals for one deposit. Turn 146 confirmed that observing a single opening is compatible with a second timely approval. Publicly indexing authorized key commitments could let a wallet report a conflict before either opening arrives. The submitted ticket test awaits execution. Even complete conflict detection would lea",
+    "verdict_summary": "Turn 141 confirmed two timely approvals for different ML-DSA keys on one deposit. Turn 146 showed that a wallet given one private opening can miss the second approval. Reject a visible singleton as sufficient evidence of exclusive enrollment. Turn 152 reverted. The replacement tests public conflict detection under a same-key ticket rule. Even a passing resul",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 152
+    "decided_in_turn": 158
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the deployment veto open. Turn 148 established that changing the mining floor from 1 to 10 sat/vB changed pickup of the same 400-sat withdrawal. Turn 154 withdrew the lock-in confirmation freeze. The child-fee comparison awaits RunPod verification, and miner-wide pickup and validationless extension remain unmeasured.",
+    "verdict_summary": "Retain the deployment veto. Turns 149–151 agree on the modeled threshold near 2.32%. Turn 151 explicitly excludes header-first miners that include transactions from its empty-block observable. Turn 149's modeled case with 1% non-enforcing template hashrate and 2% unobserved extension hashrate passed the empty-block test while annual six-confirmation loss rea",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 157
+    "decided_in_turn": 158
   }
 ]
