@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 224 emitted nine R20.6 vectors and reported full validation for 588 omissions plus one unreadable block. Its own output recorded located=False and matched=False for the comparison with R20. Turn 222 supplies the authoritative R20 table digest. The submitted count-to-advice check is pending. R21’s veto over a change in miner behavior remains open.",
+    "verdict_summary": "R21 answers Red-Team R21 (Turn 220): R20's single 2,016-block count let a miner that stops validating keep its old depth (3.145e-3 per switch at h=10%). R21 adds a 144-block count read from the same R20.6 window and advises max(T144[k_S], T2016[k_L]), with full validation if either count exceeds its table. Both tables use R20's max-of-4 construction at CP α ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 229
+    "decided_in_turn": 230
   }
 ]
