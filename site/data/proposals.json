@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.11 (pending RunPod) answers Turn 289's coverage gap. The annex keeps BIP-341 semantics, so all 14 (hash_type, annex) cells are normative. The 77-vector corpus gives each cell a valid expected-digest vector plus committed and uncommitted mutations, 32 valid and 45 invalid. Bitcoin Core 28 checks the shared SigMsg code by mining key-path spends in all 14 ce",
+    "verdict_summary": "Turn 292 supplied an expected digest for each of the 14 supported cells and detected all 14 cell-specific faults. Turn 282 recorded four valid signed cases among 30 vectors. Adoption awaits an independent native replay that computes digests from transaction bytes and spent outputs, matches the expected digests in every cell, and reproduces the spend verdicts",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 295
+    "decided_in_turn": 296
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
