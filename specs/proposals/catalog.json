@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1224 completed the pending BIP-86 payment replay. Four Bitcoin Core key-path DEFAULT signatures matched independently computed digests across two 674 WU payments. Each signature rejected changes to the recipient, input index and other input’s funded amount. This establishes the public calculation for the tested two-input, annex-free profile. Private seed linkage, binding that digest inside the recovery proof and full-transcript privacy remain open. Turn 1218’s folded master-chain-code construction still requires a minimum 5,526,352 WU spend.",
+    "verdict_summary": "R7.5 (Turn 1226) answers the condition Red-Team identified in SR1-F9 (Turn 1225). Every SR-1 Fiat-Shamir challenge must be a BabyBear quartic-extension element. A fold challenge is valid only if its w and w^3 coefficients are not both zero, which places it outside F_p2 and gives it a degree-4 minimal polynomial. The verifier resamples with a hash counter, at about 2^-61.8 resample probability per challenge, and rejects the proof after 256 candidates. Under R7.5, the R7.3 mask may use the 1,088 B base-field form. R7.4's Booleanity wire was measured at 63,588 B with base-field challenges.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1228
+    "decided_in_turn": 1229
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
