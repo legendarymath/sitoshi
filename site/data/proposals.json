@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1065 replayed 48 fused-recovery payments, including two with zero evaluation slots. The median recovery operand was 614 B. Fused verification took 50.239 µs per payment versus 88.329 µs for recovery plus stock verification and 39.704 µs for standard disclosure. Its paired median ratio of 1.2669 exceeds the R6.22 admission threshold of about 1.2307 before any worst-case allowance. Retain FD-1 for R6.21 first disclosure.",
+    "verdict_summary": "Turn 1065 recovered and verified 48 committed Falcon keys, including two signatures with zero evaluation slots. Fusing recovery with verification reduced the median time from 88.329 to 50.239 µs per payment. The paired median of 1.2669× stock still exceeded the R6.22 threshold of about 1.2307×. Retain FD-1 under 0xc2. The evaluation-domain commitment has a separate RunPod test pending.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1068
+    "decided_in_turn": 1069
   },
   {
     "id": "ml-dsa-44",
