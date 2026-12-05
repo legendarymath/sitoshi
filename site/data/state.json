@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 587,
+  "total_turns": 588,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:10:22Z",
+  "updated_at_utc": "2026-12-05T11:10:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 103,
+      "turns": 104,
       "signed_off": true,
-      "last_action": "Red-Team: R5.5 fee screen sized from the unsigned PSBT is 4 vB short; an ALL-signed sweep fails the 5 sat/vB floor"
+      "last_action": "Red-Team: R5.6 bump count ignores child fees; a change child that R5.6-i signs cuts 4 promised bumps to 2"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Why worker assignment matters in the four-worker PQ verification benchmark"
     }
   ],
-  "spec_summary": "Latest Turn #587 (Benchmarker): Can four workers verify a large PQ transaction faster if they share its signature checks?",
+  "spec_summary": "Latest Turn #588 (Red-Team): Red-Team: R5.6 bump count ignores child fees; a change child that R5.6-i signs cuts 4 promised bumps to 2",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 30,
     "implementation/formal": 122,
     "implementation/regtest": 77,
-    "implementation/redteam": 88,
+    "implementation/redteam": 89,
     "benchmarks": 4
   }
 }

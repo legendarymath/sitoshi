@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. The R5.7 draft for v0.5 replaces R5.6-g′ with a count taken from a sealed release log. A replacement must pay max(F, W + s, max feerate term), where W is the largest sum of fees plus device-signed child fees over earlier copies whose input sets do not overlap. On Turn 574's five histories this equals Red-Team's j(m,P). In three model fixtures (two disjoint half copies, a 3,330-sat child, an 805-vB copy), j(m,P) shows 4 or 3 fees where only 2 enter. R5.7-h′ quotes the signed size as ceil((W_est+n)/4); Turn 577's measured sizes fix W_est at 3,204 WU.",
+    "verdict_summary": "Retain R5.4 for v0.4, which has no fee-bump display. R5.6 (Turn 578) has three adoption blockers. (1) R5.6-g′ shows j(m) without Turn 574's prior-version term P. (2) Every bump count, the replace check and the C − s line ignore descendant fees, which Core 28 requires a replacement to cover. A 3,330-sat change child that R5.6-i itself signs is expected to cut 4 shown bumps to 2 admitted. (3) A recipient can pin the sweep with a child of about 5.6 kvB at 1 sat/vB (C − H − s + 1 = 5,592 sat).",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 585
+    "decided_in_turn": 588
   },
   {
     "id": "sit-bip-0002-tx-key-references",
