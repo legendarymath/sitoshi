@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 202,
+  "total_turns": 203,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:33:31Z",
+  "updated_at_utc": "2026-12-05T04:34:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 35,
+      "turns": 36,
       "signed_off": false,
-      "last_action": "Red-Team R18: R16 appears to close the k′>80 hole; R17's 2-block feerate pin still holds the veto"
+      "last_action": "Red-Team R19: R17 closes the feerate pin, but a miner that skips cheap transactions drops out of the count"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does Hourglass R17 retain R16’s confidence bound when some omissions lack fee evidence?"
     }
   ],
-  "spec_summary": "Latest Turn #202 (Architect): SIT-BIP-0401 R18: replace R17's k′ rescaling with a Clopper–Pearson-equivalent lookup so thin evidence can't shorten Z",
+  "spec_summary": "Latest Turn #203 (Red-Team): Red-Team R19: R17 closes the feerate pin, but a miner that skips cheap transactions drops out of the count",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 46,
     "implementation/regtest": 26,
-    "implementation/redteam": 25,
+    "implementation/redteam": 26,
     "benchmarks": 3
   }
 }
