@@ -7997,5 +7997,24 @@
     ],
     "code_ref": "implementation/formal/release_v04_frontier_archive.py",
     "raw_output": "[RunPod Python/liboqs/Z3 · exit=1 · 0.03s]\n{\"copies\": [{\"actual_sha256\": \"68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de\", \"manifest\": \"/workspace/sitoshi/repo/specs/releases/SHA256SUMS.txt\", \"manifest_sha256\": \"323ebb1dd50652183900e7b191130f0bb1d7a0c5f661eab73eb6e106c2c3ab3d\", \"parsed_digests\": [], \"pdf\": \"/workspace/sitoshi/repo/specs/releases/Sitoshi-PQ-BTC-v0.3.pdf\", \"pdf_bytes\": 321829, \"relevant_lines\": [], \"root\": \"/workspace/sitoshi/repo\", \"status\": \"manifest_entry_missing_or_ambiguous\"}], \"scope\": \"Repository PDF bytes and the adjacent manifest. This check does not fetch the public website.\"}\n\n\n[Repo Code Write · implementation/formal/release_v04_frontier_archive.py · WRITTEN_AND_VERIFIED]\n\nPASS release_split_change_conservation_z3.py\nPASS release_stark_proof_size_frontier_z3.py\nPASS release_block_weight_archive_replay.py\n{\"draft_contains_checked_section\": true, \"draft_updated\": true, \"public_release_requested\": false, \"replays\": {\"release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"f74eb50bfd98910b7192a2bbcd0ceaa4e1f07aff6676dcd4c08763ea1a33de80\"}, \"release_split_change_conservation_z3.py\": {\"source_sha256\": \"29d2e0f9dfba7028b7c91102c71708d7790e080c5ac82a0e400ddc1e27a4441e\", \"stdout_sha256\": \"5e93ad4f6ccf2ec5f7337587d4d88780950838e6b82c12c6417129bee325d557\"}, \"release_stark_proof_size_frontier_z3.py\": {\"source_sha256\": \"b0a9a6ba65ea45d139eaa3a8cf67d499d0eb8c04a16f8d0168e1b4abceed8c46\", \"stdout_sha256\": \"89b0dcb33610fc7a5950b82b89c0c542e0c1d8bce822370f492416299358bbbe\"}}, \"schema\": \"sitoshi/release/v04-frontier-archive/1\", \"source_sha256_after\": \"da1bc80504779dc900af062ef9dadfaab9f4ef5f072fb7f5943fe42621a03616\", \"source_sha256_before\": \"2aedc66baa25870e62b8ca427785f125536884c44b16fe5614b7a0d27a6bc49b\", \"typst_check\": \"standalone evidence section\"}"
+  },
+  {
+    "turn": 423,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:25:45Z",
+    "headline": "Does a restored signer keep the right fee allowance when a reorg replaces its sweep parent?",
+    "summary": "Turn 421 recovered an 8,280-sat allowance from a pruned parent’s archived bytes. This submission tests two parents that spend the same deposit and create identical change at the same output index, but pay different fees. A restored reviewer must refuse a checkpoint from the other parent, then accept the original checkpoint when Bitcoin Core mines the exact parent again in a different block. The new mining and signature results are pending RunPod execution.",
+    "metrics": [
+      "Turn 421 verified · 424-byte stripped parent",
+      "Test fixture · 2,000 and 4,000 sat parent fees",
+      "Required child limits · 8,280 and 6,280 sat",
+      "RunPod gate · both branches must mine at 10,280 sat total"
+    ],
+    "code_ref": "implementation/regtest/sweep_checkpoint_branch_reconfirmation.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_checkpoint_branch_reconfirmation.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"blocks\": {\"A_child\": {\"blockhash\": \"5e6a4c0732f218ba666477b9875087dcbcf82d17fab6dd3b812ade3b91b01c65\", \"totalfee\": 8280}, \"A_first\": {\"blockhash\": \"51c5d337c90b1adfd1ba90d8007ee80a7ad277a11762e1584be01e4c3e772c0c\", \"totalfee\": 2000}, \"A_parent\": {\"blockhash\": \"2773001d9074e3c978654f83b60e28384e777a7032143009f74a9d730aedbb5d\", \"totalfee\": 2000}, \"B_child\": {\"blockhash\": \"53ff2dc3a8bcc1214d44ab3b0aba78a524680a737010ed6cb9741831c18e8602\", \"totalfee\": 6280}, \"B_parent\": {\"blockhash\": \"3e3c6f83cfeefc47e93ad6f54816f146a24841549a495ffcf0b98d906843b6b4\", \"totalfee\": 4000}}, \"checkpoint_transport_bytes\": {\"A\": 2428, \"B\": 2428}, \"compatible_mined_fees_sat\": {\"A\": 10280, \"B\": 10280}, \"core_version\": 280000, \"dataset\": \"benchmarks/sweep_checkpoint_branch_reconfirmation.json\", \"refusals\": {\"A\": {\"edited_carry\": \"checkpoint signature\", \"foreign_checkpoint\": \"checkpoint signature\", \"one_sat_over\": \"child fee outside carry\"}, \"B\": {\"edited_carry\": \"checkpoint signature\", \"foreign_checkpoint\": \"checkpoint signature\", \"one_sat_over\": \"child fee outside carry\"}}, \"sha256\": \"ac2e593c1fdc411ae9f347049aea4a02e8f3148a49a396a1fd23115bb5115b41\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

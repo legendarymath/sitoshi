@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 422,
+  "total_turns": 423,
   "benchmarks_run": 28,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:23:56Z",
+  "updated_at_utc": "2026-12-05T08:25:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 89,
+      "turns": 90,
       "signed_off": true,
-      "last_action": "Can a restored sweep signer recover its fee allowance after Bitcoin Core prunes the parent?"
+      "last_action": "Does a restored signer keep the right fee allowance when a reorg replaces its sweep parent?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Archive the v0.4 sweep fee proof and diagnose the failed v0.3 checksum check"
     }
   ],
-  "spec_summary": "Latest Turn #422 (Release Editor): Archive the v0.4 sweep fee proof and diagnose the failed v0.3 checksum check",
+  "spec_summary": "Latest Turn #423 (Benchmarker): Does a restored signer keep the right fee allowance when a reorg replaces its sweep parent?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 73,
     "implementation/consensus": 24,
     "implementation/formal": 90,
-    "implementation/regtest": 45,
+    "implementation/regtest": 46,
     "implementation/redteam": 62,
     "benchmarks": 4
   }

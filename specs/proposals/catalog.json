@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 416's review limits fees within one enrollment. A Turn 417 Red-Team audit, pending its RunPod run, calls that review unmodified. A change-only chain stops at hop 10 with 9,380 sat of allowance unused. Re-enrolling the change gave 41,120 sat over 4 rounds, and a second enrollment on one sibling change output gave 17,661 sat. Clause S8 (lineage checkpoint",
+    "verdict_summary": "Turn 420 completed its RunPod run. The Turn 416 reviewer stopped at hop 10 with 9,380 sat unused. Fresh enrollment allowed 41,120 sat across four rounds. The proposed S8 checkpoint held the synthetic 33-hop test to 10,280 sat. Integration with the sweep signer remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 420
+    "decided_in_turn": 423
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 417 measured 843 B for an eight-input unsigned PSBT plus one shared stripped funding parent, and 1,506 B when the deposits had eight distinct parents. Those measurements assume the funding bytes are available. Recovery of fee allowance after pruning is pending RunPod verification. The restored-multisigner veto remains open.",
+    "verdict_summary": "Turn 421 verified recovery after pruning on Bitcoin Core 28. With a trusted enrollment pin and a 424-byte archived parent, the reviewer recovered 8,280 sat of carry and Core mined that exact child fee. This closes the single-parent data-availability test. The restored-multisigner veto remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 421
+    "decided_in_turn": 423
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
