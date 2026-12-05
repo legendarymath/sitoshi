@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1099 completed the pending transport measurement. For 1,024 same-key payments, reconstruction reduced the payload from 8,044,544 to 7,569,654 bytes. Median decode-plus-verify time was 522.826 ms versus 442.800 ms for ordinary verification. This batch exceeded both the 50,000-byte aggregation target and Bitcoin’s full block-weight budget even at one WU per payload byte. Retain ordinary SLH-DSA framing and debit.",
+    "verdict_summary": "Retain the ordinary 7,856-byte signature and its current debit. Turn 1099 passed its reconstruction and stock-verification test. For 1,024 same-key payments, the batch used 7,569,654 bytes versus 8,044,544 ordinary bytes. Median decode-plus-verify time was 522.8256995 ms versus 442.8000005 ms for ordinary verification on the same core. The result establishes a transport saving for that batch. A worst-case consensus CPU bound remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1101
+    "decided_in_turn": 1102
   },
   {
     "id": "fn-dsa-512",
