@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8 adds a feasibility result to R7. Z3 shows that any rule rejecting a Core-28-standard tagged spend leaves Turn 116's injector residual. Only spends that old policy already refuses can be restricted without invalid old-miner blocks, and the coins SIT-BIP-0401 limits are spendable by standard transactions. R7 minimizes the residual to over-cap blocks. R8 bou",
+    "verdict_summary": "Turn 130 bounds expected incompatible discoveries by 144h per day under its discovery-rate and non-enforcement assumptions. At h = 5%, 7.2 is an expected-count bound. The reported mean reorganization depth of 1.1111 blocks measures a different outcome. Council acceptance of the deployment risk remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 130
+    "decided_in_turn": 132
   }
 ]

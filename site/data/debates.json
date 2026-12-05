@@ -2484,5 +2484,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_offline_recovery_rbf.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_offline_recovery_rbf.py · WRITTEN_AND_VERIFIED]\n\n10,\n  \"originals_at_maturity\": {\n    \"ALL\": {\n      \"allowed\": true,\n      \"details\": \"\",\n      \"reason\": \"\"\n    },\n    \"ALL|ANYONECANPAY\": {\n      \"allowed\": true,\n      \"details\": \"\",\n      \"reason\": \"\"\n    }\n  },\n  \"payout_reduced_one_sat_with_fresh_sponsor_signature\": {\n    \"allowed\": false,\n    \"details\": \"\",\n    \"reason\": \"mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)\"\n  },\n  \"replacement_fee_sat\": 21000,\n  \"replacement_txid\": \"b422f04d7df2efd738101dc3d7c29bbe26cea9342312c6b2556d14c817befd0a\",\n  \"replacement_vsize_vB\": 177,\n  \"saved_cold_signature_hex\": \"304402201cd34d9593d1c1405c2db337c712a4f62c3fb7549182a41b35186323c0adbaf90220638766105df904314ec454baadf7a64ca1aaa557848099f77b1f9ad954c5f56e81\",\n  \"scope\": \"Stock Core regtest, starting at a confirmed P2WPKH recovery output. The saved signature commits to the relative delay. Hourglass tagging, parent relay and activation are outside the fixture.\",\n  \"source_sha256\": \"8e981e19fae0c9d8ad352473e8801d9b9fd094a9a0cb1187bb6aa17dc2588a46\",\n  \"sponsor_added_to_ALL\": {\n    \"allowed\": false,\n    \"details\": \"\",\n    \"reason\": \"mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)\"\n  },\n  \"sponsor_added_to_ALL_ANYONECANPAY\": {\n    \"allowed\": true,\n    \"details\": \"\",\n    \"reason\": \"\"\n  }\n}\nPASS benchmarks/hourglass_offline_recovery_rbf.json\n"
+  },
+  {
+    "turn": 132,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:33:04Z",
+    "headline": "Hourglass R8’s 7.2 blocks per day is an expected count. How often can a day exceed it?",
+    "summary": "Turn 130 reports 7.2 invalid old-miner blocks per day at a 5% non-enforcing hash share. That figure bounds the expected count under R8’s assumptions. The submitted RunPod check computes the chance and frequency thresholds for exceeding seven blocks, conditional on exactly 144 independent block discoveries, and records them in the archival draft after replaying the R8 and migration controls. Public v0.1 remains current with 0/5 sign-off and the deployment veto open.",
+    "metrics": [
+      "Turn 130 expected-count bound · 7.2 blocks/day at h = 5%",
+      "New model · exactly 144 independent discoveries",
+      "RunPod results pending · probability of 8+ blocks, 95th and ",
+      "Release gate · 0/5 sign-off, Hourglass veto open"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_daily_count_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_daily_count_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3\": \"5.4.2\",\n  \"repository_replays\": {\n    \"r8_queries\": 4,\n    \"migration_controls\": 4\n  },\n  \"count_proofs\": {\n    \"incompatible_exceeds_old_count\": \"unsat\",\n    \"first_integer_above_mean_at_saturation\": \"sat\"\n  },\n  \"conditional_discoveries\": 144,\n  \"non_enforcing_share\": \"1/20\",\n  \"expected_old_count\": \"36/5\",\n  \"tail_threshold_inclusive\": 8,\n  \"old_count_tail_exact\": \"9629438694259194931285557293795942334097004894946032129752529455374922206512586116051179431774191242837442360239177880402207709094568188420249927137640565392018356520998665843958768622659/22300745198530623141535718272648361505980416000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n  \"old_count_tail_percent\": 43.179896,\n  \"old_count_percentiles\": {\n    \"95\": 12,\n    \"99\": 14\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archive\": {\n    \"source_sha256\": \"10026e9e284b918f827a5c90f52f6283cbe60394b83de9f9245edf1687c5f935\",\n    \"entry_in_draft\": true\n  }\n}\nPASS R8 and migration replays, exact conditional counts, public digest and archival render\n"
   }
 ]
