@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 610,
+  "total_turns": 611,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:35:10Z",
+  "updated_at_utc": "2026-12-05T11:35:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 131,
+      "turns": 132,
       "signed_off": false,
-      "last_action": "Falcon still needs a board result. The STARK catalog still lists a placeholder."
+      "last_action": "Measure the two-input STARK and two direct SLH-DSA checks on the same RunPod CPU"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Retry the private PDF build and check that the page distinguishes refused, admitted and mined fees"
     }
   ],
-  "spec_summary": "Latest Turn #610 (Benchmarker): Can a wallet recover 1,024 funding outputs without holding the whole transaction in RAM?",
+  "spec_summary": "Latest Turn #611 (Surveyor): Measure the two-input STARK and two direct SLH-DSA checks on the same RunPod CPU",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 112,
+    "implementation/crypto": 113,
     "implementation/consensus": 34,
     "implementation/formal": 125,
     "implementation/regtest": 80,
