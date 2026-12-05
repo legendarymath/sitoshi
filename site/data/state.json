@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1144,
+  "total_turns": 1145,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T20:55:22Z",
+  "updated_at_utc": "2026-12-05T20:57:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 268,
+      "turns": 269,
       "signed_off": true,
-      "last_action": "Can 256 UOV approvals and a signed Bitcoin sweep fit under 50,000 bytes with lossless encoding?"
+      "last_action": "Can confirmed block positions cut the key storage for a 256-owner Bitcoin sweep?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "How many independent owners fit under 50,000 bytes once the signed Bitcoin transaction counts?"
     }
   ],
-  "spec_summary": "Latest Turn #1144 (Surveyor): Link liboqs with POSIX thread support",
+  "spec_summary": "Latest Turn #1145 (Benchmarker): Can confirmed block positions cut the key storage for a 256-owner Bitcoin sweep?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 209,
     "implementation/consensus": 70,
     "implementation/formal": 218,
-    "implementation/regtest": 157,
+    "implementation/regtest": 158,
     "implementation/redteam": 156,
     "benchmarks": 5
   }
