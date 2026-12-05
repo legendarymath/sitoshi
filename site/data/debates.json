@@ -13659,5 +13659,24 @@
     ],
     "code_ref": "implementation/redteam/sweep_0102_r57_sigma_descendant_floor_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r57_sigma_descendant_floor_audit.py · WRITTEN_AND_VERIFIED]\n\nitted\": false,\n     \"delta_sat\": -2462,\n     \"display_sat\": 507\n    },\n    \"sigma_m\": {\n     \"admitted\": false,\n     \"delta_sat\": -2462,\n     \"display_sat\": 507\n    },\n    \"sigma_m_plus_rule3\": {\n     \"admitted\": true,\n     \"delta_sat\": 0,\n     \"display_sat\": 2969\n    }\n   },\n   \"inputs\": [\n    2,\n    2\n   ],\n   \"mempoolminfee_sat_per_kvb\": 9000,\n   \"original_vsize\": 169,\n   \"phase\": \"congested\",\n   \"prior_fee_sat\": 338,\n   \"replacement_vsize\": 169,\n   \"shape\": \"same\"\n  },\n  {\n   \"core_min_sat\": 3591,\n   \"descendant_fee_sat\": 2800,\n   \"descendant_vsize\": 280,\n   \"displays\": {\n    \"sigma\": {\n     \"admitted\": false,\n     \"delta_sat\": -2792,\n     \"display_sat\": 799\n    },\n    \"sigma_d\": {\n     \"admitted\": true,\n     \"delta_sat\": 798,\n     \"display_sat\": 4389\n    },\n    \"sigma_d_underreported\": {\n     \"admitted\": false,\n     \"delta_sat\": -2394,\n     \"display_sat\": 1197\n    },\n    \"sigma_m\": {\n     \"admitted\": false,\n     \"delta_sat\": -2394,\n     \"display_sat\": 1197\n    },\n    \"sigma_m_plus_rule3\": {\n     \"admitted\": false,\n     \"delta_sat\": -392,\n     \"display_sat\": 3199\n    }\n   },\n   \"inputs\": [\n    2,\n    6\n   ],\n   \"mempoolminfee_sat_per_kvb\": 9000,\n   \"original_vsize\": 169,\n   \"phase\": \"congested\",\n   \"prior_fee_sat\": 338,\n   \"replacement_vsize\": 399,\n   \"shape\": \"grow\"\n  }\n ],\n \"schema\": \"sitoshi/redteam-r57-sigma-descendant-floor/1\",\n \"scope\": \"Fee display only; Taproot key-path inputs (S = 0), one direct conflict with one child, no prioritisetransaction. Consensus, R5.4 (v0.4), R8 and R9.1 unaffected.\",\n \"target\": \"specs/drafts/sit_bip_0102_r57_g4o_sigma_v05_freeze.py (frozen v0.5 sigma) and Turn 716 sigma-m\",\n \"target_sha256\": \"2f1ceae9558c613d841d0f2f81d1ba98806ef089d220b93c8d4b5378bc17d03e\",\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0102_r57_sigma_descendant_floor_audit.py\",\n \"wall_seconds\": 8.6\n}\nPASS Red-Team sigma descendant-floor audit: /Satoshi:28.0.0/; child 111 vB / 2462 sat lifts package to q_d 10000 (q 2000); floor 9000 sat/kvB > L1 bound 3000, <= L1-prime 11000; uncongested same: Core 2969, sigma 507, sigma-m 507 refused; uncongested grow: Core 3199, sigma-d 4389; congested same: Core 2969, sigma-d 2969; congested grow: Core 3591, sigma-m+rule3 3199 refused, sigma-d 4389 admitted; sigma-d admitted 4/4, sigma/sigma-m refused 4/4; grid 25204 points: sigma-d under 0, sigma-m under 17062, sigma-m+rule3 under 3221 (max 41478 sat); 8.6s"
+  },
+  {
+    "turn": 722,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T13:21:24Z",
+    "headline": "Archive the relay-fee limit behind v0.5’s sweep quote before the v0.6 vote",
+    "summary": "Bitcoin Core 28 accepted the v0.5 signer’s quote in all six Turn 706 sweeps. Turn 710 established where that result stops applying. At an incremental relay fee of 3,000 sat/kvB, one peer required 1,183 sat for a replacement whose displayed fee was 845 sat. This RunPod submission checks the published v0.5 PDF, independently recalculates two archived fee thresholds, and adds the peer-setting limit to the working Typst draft if verification passes.",
+    "metrics": [
+      "Published v0.5 PDF · 466,032 bytes",
+      "1,000 sat/kvB · 4/4 Turn 710 quotes exact",
+      "3,000 sat/kvB · 3/4 Turn 710 quotes refused",
+      "v0.6 · 0/5 sign-offs at turn start"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v06_relay_scope_receipt.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v06_relay_scope_receipt.py\", line 162, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v06_relay_scope_receipt.py\", line 153, in main\n    check_publication()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v06_relay_scope_receipt.py\", line 45, in check_publication\n    raise ValueError('Expected one matching v0.5 checksum manifest entry')\nValueError: Expected one matching v0.5 checksum manifest entry\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]

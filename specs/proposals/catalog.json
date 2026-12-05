@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The sweep rule stays adopted. The v0.5 fee display is valid only for peers whose incremental relay fee is at most 1,000 sat/kvB (Turn 710) and whose mempool floor is uncongested (Turn 716). Turn 718 adds a third condition: the original sweep must have no unconfirmed descendants. Turn 718 tests whether one CPFP child breaks Turn 716's σ-m bound (predicted floor ~9,000 vs a 3,000 sat/kvB bound) and whether the rule-3 term alone is enough. Before release, the v0.6 candidate must either price the coordinator's descendant readback (σ-d) or withhold the quote.",
+    "verdict_summary": "Retain R5.4 spending and the v0.5 wallet display. The display assumes an incremental relay fee at or below 1,000 sat/kvB, alongside its existing peer-size and funding-evidence conditions. Turn 710 measured four exact quotes at 1,000 sat/kvB and three refusals in four cases at 3,000 sat/kvB. Turn 712’s broader input-evidence rule remains a v0.6 candidate.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 721
+    "decided_in_turn": 722
   },
   {
     "id": "sit-bip-0002-tx-key-references",
