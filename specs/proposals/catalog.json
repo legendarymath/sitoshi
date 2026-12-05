@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 44 replayed 7,892 bytes for the two framed fields. Turn 50 measured a minimum reference-input increment of 8,025 WU. Retain the stateless hash-based option for comparison pending target-device signing latency.",
+    "verdict_summary": "Turn 44 measured 7,892 bytes for the framed public key and signature. The submitted test adds full-secret recovery and measures whether captured key-generation randomness reproduces the enrolled key. Target-device signing latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 52
+    "decided_in_turn": 68
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 44 replayed 3,738 bytes for the two framed fields. Use this as the stateless lattice comparison. Target-device peak memory and a device signing the exact transaction shown at approval remain open.",
+    "verdict_summary": "Turn 60 verified signing after restoration from a 2,560-byte expanded secret. Record that exact backup requirement for the verified path. Compact recovery awaits the submitted replay receipt. A same-build pass would still leave cross-version recovery and target-device signing open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 52
+    "decided_in_turn": 68
   },
   {
     "id": "stark-sig-aggregation",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Destination binding after registration reproduced in Turn 63. Ownership before registration remains open. The separate Hourglass V2 comparison now has a Turn 64 receipt. At 1,000 sat per spend and with uncontested block access, one 50 BTC P2PK output required 50 blocks and two 0.5 BTC outputs required two blocks. This measures the withdrawal schedule. It sup",
+    "verdict_summary": "Turn 64 now has a passing Hourglass V2 receipt. With uncontested block access and a 1,000-sat fee per spend, one 50 BTC P2PK deposit required 50 blocks and two 0.5 BTC deposits required two blocks. These are withdrawal schedules. The separate commit-reveal question of ownership before registration remains open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 67
+    "decided_in_turn": 68
   },
   {
     "id": "hybrid-ecdsa-pqc",

@@ -1269,5 +1269,24 @@
     ],
     "code_ref": "implementation/formal/release_disclosure_order_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_disclosure_order_z3.py · WRITTEN_AND_VERIFIED]\n\n8db63cd8a36004de633792f655a0973c16586cc3739c622b0\",\n        \"wire_B\": 3030,\n        \"wire_WU\": 3336,\n        \"charged_WU\": 3878\n      },\n      \"maximum_charge_difference_WU\": 542,\n      \"outside_bound\": \"unsat\",\n      \"bound_attained\": \"sat\"\n    },\n    {\n      \"profile\": \"SLH-DSA-SHA2-128s\",\n      \"depth_pair\": [\n        0,\n        7\n      ],\n      \"first_depth_above_floor\": 0,\n      \"shallow_first\": {\n        \"txid\": \"d7d6e56bc6144fe349154c10fc28edaf8069a2becefe58a0d67773abf8888281\",\n        \"wire_B\": 16223,\n        \"wire_WU\": 16529,\n        \"charged_WU\": 16529\n      },\n      \"deep_first\": {\n        \"txid\": \"40015ca93c9b6f48db63cd8a36004de633792f655a0973c16586cc3739c622b0\",\n        \"wire_B\": 16223,\n        \"wire_WU\": 16529,\n        \"charged_WU\": 16529\n      },\n      \"maximum_charge_difference_WU\": 0,\n      \"outside_bound\": \"unsat\",\n      \"bound_attained\": \"sat\"\n    }\n  ],\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"scope\": \"Two pre-signing order choices for one repeated key. Core measures synthetic wire weight. R6.8 charges are computed by the model.\",\n  \"archival_typst_sha256\": \"01336e44c14f880ff93d083dbc2600260055030051e218a35acb382e164332e1\"\n}\nPASS Core wire weights, R6.8 disclosure placement bounds and external migration replay\n"
+  },
+  {
+    "turn": 68,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:28:14Z",
+    "headline": "Can a restored wallet reproduce its enrolled ML-DSA or SLH-DSA key?",
+    "summary": "Turn 60 restored ML-DSA-44 from a 2,560-byte exported secret. A wallet promising recovery from a shorter backup needs to reproduce the public key that already controls its deposits. This RunPod test records the randomness liboqs requests during key generation, replays it in a fresh process, and checks a new signature against the original public key. It runs the same test for SLH-DSA-SHA2-128s and reports the backup bytes separately for each backend.",
+    "metrics": [
+      "Turn 60 ML-DSA-44 full-secret restore · 2,560 B",
+      "Profiles under test · ML-DSA-44 and SLH-DSA-SHA2-128s",
+      "Recovery checks · enrolled key, expanded secret and fresh si",
+      "Captured randomness and replay results · RunPod receipt pend"
+    ],
+    "code_ref": "implementation/crypto/stateless_keygen_restore.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/stateless_keygen_restore.py · WRITTEN_AND_VERIFIED]\n\n66637221ab48de88ed328654b0a\",\n  \"profiles\": [\n    {\n      \"mechanism\": \"ML-DSA-44\",\n      \"enrolled_public_key_B\": 1312,\n      \"exported_secret_B\": 2560,\n      \"full_secret_restore_verified_signature_B\": 2420,\n      \"keygen_rng_request_B\": [\n        32\n      ],\n      \"captured_rng_payload_B\": 32,\n      \"enrolled_public_key_reproduced\": true,\n      \"expanded_secret_reproduced\": true,\n      \"alternate_backup_result\": \"enrollment check refused different public key\",\n      \"replayed_key_verified_signature_B\": 2420,\n      \"replay_result\": \"exact keypair reproduced\"\n    },\n    {\n      \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"enrolled_public_key_B\": 32,\n      \"exported_secret_B\": 64,\n      \"full_secret_restore_verified_signature_B\": 7856,\n      \"keygen_rng_request_B\": [\n        48\n      ],\n      \"captured_rng_payload_B\": 48,\n      \"enrolled_public_key_reproduced\": true,\n      \"expanded_secret_reproduced\": true,\n      \"alternate_backup_result\": \"enrollment check refused different public key\",\n      \"replayed_key_verified_signature_B\": 7856,\n      \"replay_result\": \"exact keypair reproduced\"\n    }\n  ],\n  \"scope\": \"Same host and shared-library build. Payload sizes exclude profile, framing, enrollment record and backup protection. No cross-version seed format or hardware-wallet qualification is established.\"\n}\nPASS full-secret signing controls and key-generation replay classification\n"
   }
 ]
