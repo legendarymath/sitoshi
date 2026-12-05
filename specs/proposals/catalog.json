@@ -146,8 +146,8 @@
     "sig_bytes": 64,
     "verify_ms_est": 0.05,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopt for the v0.2 research profile as CR-R2 consensus plus CR-R3 wallet rules. CR-R2 (Turn 266) passed 20 vectors with 0 index mismatches across 106 reorgs. Turn 270's CR-R3 file reverted. Turn 271 re-lands it with the corrected reserve R_min = ⌈2,060·V/(144·(1−φ)·997,940)⌉ + 65, which is 14,335,151 sat per 100 BTC at φ = 0.99 and matches Red-Team Turn 264.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 271 established the modeled 14,335,151-sat reserve at 100 BTC and 99% congestion. Turn 272 confirmed a 12,600-sat fee on a 200-vB classical package. The submitted wallet test checks RPC fee ceilings at the larger reserve. Adoption still requires a passing canonical CR-R3 draft and resolution of the separate relay-race gate.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 275
+    "decided_in_turn": 276
   },
   {
     "id": "hybrid-ecdsa-pqc",
