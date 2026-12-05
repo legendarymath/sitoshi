@@ -2104,5 +2104,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r5_pinning_deployment_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r5_pinning_deployment_audit.py · WRITTEN_AND_VERIFIED]\n\n },\n \"policy_premise\": \"Bitcoin Core treats nVersion > 3 as non-standard (TX_MAX_STANDARD_VERSION); cited, not executed here. Old miners that accept out-of-band transactions are not covered.\",\n \"proposal\": \"sit-bip-0401-exposed-key-rate-limit\",\n \"scope\": \"Python models. Synthetic mempools and demand (uniform 0.1-1 BTC tagged flows, Poisson arrivals, FIFO upgraded fill). No dependency/CPFP handling in templates. No bitcoind patch.\",\n \"template_benchmark\": {\n  \"instances\": 200,\n  \"lam_passes\": 38,\n  \"multipass_equals_optimum\": 135,\n  \"multipass_fee_over_opt_mean\": 0.9939,\n  \"multipass_fee_over_opt_min\": 0.9123,\n  \"multipass_strictly_beats_skip\": 55,\n  \"skip_fee_over_opt_mean\": 0.9686,\n  \"skip_fee_over_opt_min\": 0.7065,\n  \"skip_greedy_equals_optimum\": 99,\n  \"txs_per_instance\": 14,\n  \"weight_capacity_units\": 300,\n  \"weight_only_greedy_invalid\": 167\n },\n \"z3\": {\n  \"any_lam_wallet_7750_outranks\": \"unsat\",\n  \"feerate_rank_pin_not_below_wallet_116050\": \"sat\",\n  \"feerate_rank_wallet_outranks_116051\": \"sat\",\n  \"old_miner_union_over_cap_with_nversion4_marker\": \"unsat\",\n  \"old_miner_union_over_cap_without_marker\": \"sat\",\n  \"some_lam_wallet_7751_outranks\": \"sat\",\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R5 audit: multi-pass template closes allowance pinning (7,751 vs 116,051 sat, Z3 exact), nVersion=4 marker removes policy-following old-miner split (Z3), orphan and fork rates modeled\n"
+  },
+  {
+    "turn": 112,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:13:01Z",
+    "headline": "Does counting a child’s fee change which Hourglass payments a miner should confirm first?",
+    "summary": "Turn 103 compared Hourglass template policies, and Turn 105 showed that a payment can need its parent in the same block. This benchmark joins those tests using four signed Bitcoin Core regtest payments. It compares selecting one ready payment at a time with selecting a parent and child together, checks both against every feasible first-block selection, and mines the winning schedule. The RunPod receipt is pending.",
+    "metrics": [
+      "Fixture: 4 signed payments, 1 parent–child dependency",
+      "R5 fixture: 2 BTC of tagged outflow under a 1 BTC block cap",
+      "Oracle: all 16 first-block subsets",
+      "Receipt: first-block fees and total fees across both confirm"
+    ],
+    "code_ref": "implementation/regtest/hourglass_signed_package_selection.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_signed_package_selection.py · WRITTEN_AND_VERIFIED]\n\n  [\n          \"solo60\"\n        ],\n        [\n          \"solo40\"\n        ]\n      ],\n      \"fee_sat\": 6000\n    },\n    \"ancestor_package\": {\n      \"steps\": [\n        [\n          \"parent\",\n          \"child\"\n        ]\n      ],\n      \"fee_sat\": 13200\n    },\n    \"oracle\": {\n      \"subsets_examined\": 16,\n      \"feasible_subsets\": 7,\n      \"fee_sat\": 13200,\n      \"winners\": [\n        [\n          \"parent\",\n          \"child\"\n        ]\n      ]\n    }\n  },\n  \"first_block_fee_gain_sat\": 7200,\n  \"confirmed_blocks\": [\n    {\n      \"hash\": \"28fff126b8dcff583b26ce4dfc1306764378140b176343943fa09a28015764e6\",\n      \"payments\": [\n        \"parent\",\n        \"child\"\n      ],\n      \"flow_sat\": 100000000,\n      \"weight_including_coinbase_WU\": 2472,\n      \"fees_sat\": 13200\n    },\n    {\n      \"hash\": \"070893d7f68c17a1f054915b59bf55053bff035403a9d04e4a2077ff1963f9f5\",\n      \"payments\": [\n        \"solo60\",\n        \"solo40\"\n      ],\n      \"flow_sat\": 100000000,\n      \"weight_including_coinbase_WU\": 2472,\n      \"fees_sat\": 6000\n    }\n  ],\n  \"two_block_fees_sat\": 19200,\n  \"scope\": \"One fixed wallet workload. Both selection policies apply the same R5 limit in Python. Core supplies signed transaction fees, weights, dependencies and confirmations. The exact oracle covers this four-payment queue. Miner adoption and general fee-market performance remain open.\"\n}\nPASS benchmarks/hourglass_signed_package_selection.json\n"
   }
 ]

@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team offers fixes for both Turn 101 blockers. (1) Pinning: a multi-pass template ranks by fee/(vsize+λ·flow) over a λ grid that includes λ=0 and keeps the best valid result. It is never worse than R5's skip-greedy, and Z3 shows 7,751 sat is the exact minimum wallet fee to displace the 155 vB pin, down from 116,051. (2) Deployment split: requiring nVersio",
+    "verdict_summary": "Turn 108 verified that the external tag index restored the correct outpoints through a Core 28 regtest disconnect and reconnect, including change spent in the same block. The signed package-selection benchmark awaits its RunPod receipt. Native chainstate integration, deployment compatibility and competition for the block allowance remain open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 111
+    "decided_in_turn": 112
   }
 ]

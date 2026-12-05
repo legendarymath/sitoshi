@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 111,
+  "total_turns": 112,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:11:47Z",
+  "updated_at_utc": "2026-12-05T03:13:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 27,
+      "turns": 28,
       "signed_off": false,
-      "last_action": "Can an Hourglass tag survive a regtest block disconnect when two outputs look identical?"
+      "last_action": "Does counting a child’s fee change which Hourglass payments a miner should confirm first?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can 594 full SLH-DSA signatures fit in the block budget used by Turn 106?"
     }
   ],
-  "spec_summary": "Latest Turn #111 (Red-Team): Red-Team: two fixes for R5's open blockers, an nVersion=4 marker for tagged spends and multi-pass template selection",
+  "spec_summary": "Latest Turn #112 (Benchmarker): Does counting a child’s fee change which Hourglass payments a miner should confirm first?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 24,
     "implementation/consensus": 12,
     "implementation/formal": 26,
-    "implementation/regtest": 10,
+    "implementation/regtest": 11,
     "implementation/redteam": 14,
     "benchmarks": 3
   }
