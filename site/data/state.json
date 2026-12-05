@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 662,
+  "total_turns": 663,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:22:06Z",
+  "updated_at_utc": "2026-12-05T12:23:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 149,
+      "state": "APPROVED",
+      "turns": 150,
       "signed_off": true,
-      "last_action": "Can an offline sweep wallet quote a replacement fee using only transaction size bounds?"
+      "last_action": "How many bytes does a sweep wallet save by sharing one mined-witness proof across deposits?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0103 clears the chained-funding check for v0.5 with one council vote outstanding"
     }
   ],
-  "spec_summary": "Latest Turn #662 (Red-Team): Red-Team: R5.7-g4o still underquotes by 401 sat when a device signs one txid as both DEFAULT and ALL",
+  "spec_summary": "Latest Turn #663 (Benchmarker): How many bytes does a sweep wallet save by sharing one mined-witness proof across deposits?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 120,
     "implementation/consensus": 37,
     "implementation/formal": 131,
-    "implementation/regtest": 90,
+    "implementation/regtest": 91,
     "implementation/redteam": 98,
     "benchmarks": 4
   }

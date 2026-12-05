@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Turn 656's Core 28 run confirmed the R5.7-g4 underquote: the 321,205-sat display was refused, and 322,001 sat was needed and admitted. R5.7-g4o (Turn 654) closes the co-signer re-sign path. One gap remains for v0.5: a device asked to sign the same txid as both DEFAULT and ALL still credits its ALL signatures. In the Turn 577 shape it logs 802 vB while Core holds 801 vB, and it displays 321,600 sat where Core needs 322,001. Proposed one-clause fix g4o-m: an own input counts only if every released signature over the txid was non-DEFAULT.",
+    "verdict_summary": "R5.4 remains adopted for public v0.4. For the v0.5 candidate, Turn 656 verified the R5.7-g4o correction directly on Core 28. Core held the 801-vB prior copy, refused the old 321,205-sat quote and 322,000 sat, and admitted the corrected 322,001-sat quote. Turn 657 included g4o in the passing Architect release gate. Turn 658 separately verified the history-free fallback across 64 regtest cases, with premiums from 0 to 1,522 sat in that fixture.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 662
+    "decided_in_turn": 663
   },
   {
     "id": "sit-bip-0002-tx-key-references",

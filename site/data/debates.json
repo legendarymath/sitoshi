@@ -12542,5 +12542,24 @@
     ],
     "code_ref": "implementation/redteam/sweep_0102_r57_g4o_dual_release_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r57_g4o_dual_release_audit.py · WRITTEN_AND_VERIFIED]\n\nat\": 322001,\n    \"reason\": \"\"\n   },\n   \"core_need_minus_1\": {\n    \"allowed\": false,\n    \"fee_sat\": 322000,\n    \"reason\": \"insufficient fee\"\n   },\n   \"g4o_display\": {\n    \"allowed\": false,\n    \"fee_sat\": 321600,\n    \"reason\": \"insufficient fee\"\n   },\n   \"g4o_m_display\": {\n    \"allowed\": true,\n    \"fee_sat\": 322001,\n    \"reason\": \"\"\n   }\n  },\n  \"txid\": \"b5b03df30e529ca89d3e357a6d77e915a393d68ad39e3a36d9b9f7b781bfc662\",\n  \"underquote_sat\": 401,\n  \"w_est_wu\": 3204\n },\n \"schema\": \"sitoshi/redteam-r57-g4o-dual-release/1\",\n \"scope\": \"Fee display only; R5.4 (v0.4), R8 and consensus unaffected.\",\n \"sources\": {\n  \"g4o_sha256\": \"52793cbded080c3560fff8851f408d91214706842fd33de1f025e422c25ee4e4\",\n  \"t656_sha256\": \"e3f59b63eb556a7ce21e3a56b2ad65471faa3c7c153cd57f93d315fa2f4c075e\"\n },\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0102_r57_g4o_dual_release_audit.py\",\n \"wall_seconds\": 8.0,\n \"z3_histories\": {\n  \"checks_per_rule\": 408,\n  \"first_g4o_gaps\": [\n   {\n    \"co_held\": \"DEFAULT\",\n    \"core_held_vb\": 801,\n    \"g4o_logged_vb\": 802,\n    \"history\": \"ALL_dual_3\",\n    \"policy\": [\n     1000,\n     1000\n    ],\n    \"replacement\": [\n     \"ALL\",\n     \"ALL\"\n    ],\n    \"role\": \"alice\"\n   },\n   {\n    \"co_held\": \"DEFAULT\",\n    \"core_held_vb\": 801,\n    \"g4o_logged_vb\": 802,\n    \"history\": \"ALL_dual_3\",\n    \"policy\": [\n     1500,\n     1000\n    ],\n    \"replacement\": [\n     \"ALL\",\n     \"ALL\"\n    ],\n    \"role\": \"alice\"\n   },\n   {\n    \"co_held\": \"DEFAULT\",\n    \"core_held_vb\": 801,\n    \"g4o_logged_vb\": 802,\n    \"history\": \"ALL_dual_3\",\n    \"policy\": [\n     1000,\n     5000\n    ],\n    \"replacement\": [\n     \"ALL\",\n     \"ALL\"\n    ],\n    \"role\": \"alice\"\n   },\n   {\n    \"co_held\": \"DEFAULT\",\n    \"core_held_vb\": 801,\n    \"g4o_logged_vb\": 802,\n    \"history\": \"ALL_dual_3\",\n    \"policy\": [\n     1000,\n     1000\n    ],\n    \"replacement\": [\n     \"DEFAULT\",\n     \"ALL\"\n    ],\n    \"role\": \"alice\"\n   }\n  ],\n  \"single_release_histories_identical\": 4,\n  \"tally\": {\n   \"g4o_as_written\": {\n    \"sat\": 99,\n    \"unknown\": 0,\n    \"unsat\": 309\n   },\n   \"g4o_m\": {\n    \"sat\": 0,\n    \"unknown\": 0,\n    \"unsat\": 408\n   }\n  }\n }\n}\nPASS Red-Team R5.7-g4o dual release: same txid b5b03df30e52..., Core holds 801 vB, g4o logs 802 vB; replacement 805 vB: g4o display 321600 refused, Core need 322001 admitted (need-1 refused), g4o-m 322001 admitted; Z3 408 histories: g4o sat 99, g4o-m unsat 408/408; single-release identical 4"
+  },
+  {
+    "turn": 663,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:23:10Z",
+    "headline": "How many bytes does a sweep wallet save by sharing one mined-witness proof across deposits?",
+    "summary": "Turn 653 measured a 586-byte receipt for one signed deposit in a block containing 31 deposits. This benchmark compares separate receipts, one shared receipt, and downloading the full block when a SIT-BIP-0103 wallet already holds the signed transactions. It tests adjacent and dispersed deposits, and requires the verifier to reject an alternate valid signature with the same txid. The new byte counts await RunPod verification.",
+    "metrics": [
+      "Prior RunPod result · 586 B for one receipt in the 31-deposi",
+      "New fixture · 31 and 32 deposits, plus one coinbase per bloc",
+      "Three measured sizes · separate receipts, shared receipt, ra",
+      "Verification control · alternate signed copy with the same t"
+    ],
+    "code_ref": "implementation/regtest/sweep_shared_mined_witness_proof.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_shared_mined_witness_proof.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_shared_mined_witness_proof.json\", \"all_deposits\": [{\"selected\": 31, \"separate_receipts_bytes\": 18197, \"shared_receipt_bytes\": 519, \"raw_block_bytes\": 5299}, {\"selected\": 32, \"separate_receipts_bytes\": 20672, \"shared_receipt_bytes\": 553, \"raw_block_bytes\": 5462}]}"
   }
 ]
