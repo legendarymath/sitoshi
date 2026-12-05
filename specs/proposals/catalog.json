@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for enrolled wallets within CR-F1’s opening window of 144 through 2,016 blocks after commitment. Turn 846 verified that even a commitment confirmed one block before a hypothetical quantum capability arrives expires after return offset 2,015. The arrival date cannot serve as a chain-verifiable eligibility condition. Turn 843’s 288-byte and 319-byte receipts establish digest inclusion. Opening requires the nonce, exact signed transfer and a valid commitment age. Independently keyed fee funding avoids the disclosure observed in Turn 842.",
+    "verdict_summary": "Retain CR-R4/CR-F1 and its 144–2016 block opening window. Turn 850 verified the proposed DR-1 R2 first-exposure predicate in the model. With a distinct sponsor and an undisclosed key, the owner recovered at all 8 tested return offsets under the modeled opening-delay bound. Same-key fee funding failed the predicate at all 8 offsets. An off-chain xpub leak reduced modeled owner recovery to 1 of 8. The active-chain index replay is pending.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 853
+    "decided_in_turn": 854
   },
   {
     "id": "hybrid-ecdsa-pqc",
