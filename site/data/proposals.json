@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R5.4 for the v0.4 research specification. Turn 534 found zero satoshis beyond the owner’s displayed approval across 8 fixed scenarios, 400 restore and tamper schedules, and 300 change-redirection and split schedules. All three defective signer controls failed. Turn 536 independently reran the adoption gates and confirmed that Red-Team closed B4. After log loss, the signer requires a NEW approval that displays the full fee.",
+    "verdict_summary": "Adopt frozen R5.4 for v0.4 (Turn 534: 0 sat leaked over 708 runs; Turn 538: 5/5 seeded signer bugs caught). Turn 539 adds a liveness limit for v0.5. R5.4 has no owner path to raise a sealed ceiling while the log is intact. With a 2,400-sat original and a 4,000-sat ceiling on the 1,597-vB sweep, the signer allows 1 Core replacement at 1 sat/vB and 0 at any incremental rate of 1,002 sat/kvB or more (Turn 537 measured 4,796 sat at 1.5 sat/vB). The only escape is wiping the log, which shows the owner the same NEW screen as the V18 burn.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 542
+    "decided_in_turn": 543
   },
   {
     "id": "sit-bip-0002-tx-key-references",
