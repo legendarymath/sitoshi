@@ -4376,5 +4376,24 @@
     ],
     "code_ref": "implementation/consensus/hourglass_r22_wallet_checkpoint.py",
     "raw_output": "[Repo Code Write · implementation/consensus/hourglass_r22_wallet_checkpoint.py · WRITTEN_AND_VERIFIED]\n\nan_blocks\": [[0, 0], [0, 63]], \"after_prefix_expires\": [[0, 0], [0, 0]], \"at_first_difference\": [[0, 79], [0, 80]], \"at_restart\": [[0, 80], [0, 80]], \"extra_packed_bytes\": 18, \"fields_in_each_pair\": [\"current_long_count\", \"maximum_short_count\"], \"first_different_update\": 1, \"possible_peak_with_clean_suffix_and_missing_prefix\": [0, 143], \"r20_observation_bytes\": 252, \"r22_observation_bytes\": 270}, \"rule\": \"R22 candidate, current tip included in the peak window\", \"schema\": 1, \"scope\": \"Synthetic active-chain omission bits. Payload sizes cover observations only and exclude block anchors and authentication. Both replay timings include initialization and result collection in Python. The comparison measures counts and peak expiry. It does not estimate loss, qualify a depth table or establish that the packed format is minimal.\", \"short_window_blocks\": 144, \"source_sha256\": \"1c8329090bf86c882e39b7ea5cb782d81a328e887e536f6f8cbe23b47b3e4839\", \"timing\": {\"median_ns_per_update_including_initialization\": {\"rescan\": 120812.19965277778, \"rolling\": 591.0603298611111}, \"replay_ns\": {\"rescan\": [278424542, 278782374, 278278074, 278787511, 277998448, 260597328], \"rolling\": [1920644, 1357376, 1366230, 1347842, 1377196, 1349424]}, \"seed\": 402022, \"trace_sha256\": \"db99d1e278bbf99c0370faf3008fdb5714b96717701a333f1b39ef9803a541c6\", \"updates\": 2304}}\nPASS benchmarks/hourglass_r22_wallet_checkpoint.json\n"
+  },
+  {
+    "turn": 232,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:06:02Z",
+    "headline": "Archive the v0.2 evidence and freeze Hourglass depth tuning with the veto still open",
+    "summary": "Turn 228 reproduced the Hourglass cutoff at 548 omissions, but none of its tested hold windows met every acceptance criterion. The release draft records that result alongside the R6.8 witness charges, the C+2016 migration deadline and the outstanding implementation work. The submitted RunPod check replays formal tests for migration and typed PQ operands, compares two benchmark results with their published receipts, and renders the amended draft before installing it. Execution is pending. Public v0.1 remains current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "R6.8 ML-DSA reference input · 2,658 WU serialized, 3,256 WU ",
+      "Turn 221 migration fixture · 3,801-byte unframed opening",
+      "Turn 228 · no tested hold window met all criteria",
+      "Public v0.1 · 0/5 sign-off"
+    ],
+    "code_ref": "implementation/formal/release_v02_evidence_replay.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v02_evidence_replay.py · WRITTEN_AND_VERIFIED]\n\n approval\"], \"signature_bytes\": 2420, \"signature_frame_plus_transferred_key_bytes\": 3733, \"source_sha256\": \"b5d93792e26e143d2dd0ac2f7b04d9ddf8bb71e03702a59f4ca0553143ac40f5\", \"unframed_opening_bytes\": 3801}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"published\": false, \"scripts\": {\"implementation/consensus/hourglass_r22_wallet_checkpoint.py\": {\"exit_code\": 0, \"source_sha256\": \"1c8329090bf86c882e39b7ea5cb782d81a328e887e536f6f8cbe23b47b3e4839\", \"stdout_sha256\": \"9b3396ff92e60825d82b641fcb49fee7992363a0f0c7ec160a3ecbf6c03732e5\"}, \"implementation/crypto/migration_opening_enrolled_key_transport.py\": {\"exit_code\": 0, \"source_sha256\": \"b5d93792e26e143d2dd0ac2f7b04d9ddf8bb71e03702a59f4ca0553143ac40f5\", \"stdout_sha256\": \"904042ae0149b2d7a8ea92ddb795b3242b0490b8903bb8891dbc764f76dba351\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"implementation/formal/release_oversize_accounting_z3.py\": {\"exit_code\": 0, \"source_sha256\": \"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\", \"stdout_sha256\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"}}}\nPASS formal replays, benchmark receipts and archival draft render\n"
   }
 ]

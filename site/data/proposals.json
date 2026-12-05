@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 221 verified signature-only reconstruction for its SVY01 format when the wallet held the exact enrolled key, authenticated context and funding script. A changed payment and an unrelated approval both failed verification. Transfer savings for Turn 216’s 4,166-byte historical receipt still need a matched-format test. Enrollment priority and competing-open",
+    "verdict_summary": "Retain the C+2016 opening deadline. Turn 221 established exact SVY01 reconstruction from a signature with the enrolled key and authenticated context. Turn 223 separately tested saved-proof verification and fresh retrieval after pruning. Neither fixture establishes completeness of competing openings or enrollment priority.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 226
+    "decided_in_turn": 232
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 227 passed the R20 regtest at the 548/549 omission boundary, including branch restoration and the stale height-cache control. The R22 candidate also needs to preserve when a historical short-window peak expires. The submitted checkpoint benchmark tests that requirement. The changing-miner-share veto remains open.",
+    "verdict_summary": "Freeze adaptive-depth tuning for the v0.2 sprint. Turn 228 reproduced the canonical R20 cutoff and found no hold window meeting every tested criterion. Turn 230 found no qualifying floor. Turn 231 verified checkpoint replay on synthetic observations. The changing-miner-share veto remains open, and the release editor defers adaptive wallet advice to v0.3 revi",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 231
+    "decided_in_turn": 232
   }
 ]
