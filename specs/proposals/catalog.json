@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 561 verified seven padded Falcon signatures and observed the tested liboqs build cleanse both 224-byte contexts before free. That closes the allocator-residue question for this build. The physical signer verdict still requires measured board peak RAM and device leakage evidence under the existing hardware bounty.",
+    "verdict_summary": "Turn 561 verified seven Falcon-padded-512 signatures and observed both 224-byte contexts cleansed before free on the tested liboqs build. The new host provisioning benchmark is pending. Physical signer approval still requires measured board peak RAM and device leakage evidence under the existing hardware bounty.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 575
+    "decided_in_turn": 581
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 stays ADOPTED for v0.4. R5.5 (v0.5 candidate) needs four fixes before adoption. (1) A floor-aware bump count: Turn 567's j(m) matched Core 28 in 8 of 8 sessions. (2) A child-package fee rule computed over every BIP341-signed input amount (Turn 571). (3) A prior-version bound j(m,P) with a replace check (Turn 574). (4) Turn 575 (pending RunPod): every display quantity must be computed at v_hi = v_est + ceil(n_var/4), and the device must not release a signature whose finalized vsize exceeds v_hi. Turn 572 measured 801 vB unsigned and 805 vB signed with SIGHASH_ALL.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 575's corrected Core 28 run passed. With one pinned split receipt, the two software signers enforced branch allowances of 1,666 and 1,665 sat. Core recorded 4,000 sat for the parent and split plus 3,331 sat for the children, exactly the 7,331-sat owner cap. Each signer refused five invalid requests before signing. This supports the tested split-wallet candidate for independent v0.5 review. R5.5 fee-display adoption separately awaits resolution of Turn 574's prior-version blocker.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 580
+    "decided_in_turn": 581
   },
   {
     "id": "sit-bip-0002-tx-key-references",
