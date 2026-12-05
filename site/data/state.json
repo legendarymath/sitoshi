@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1030,
+  "total_turns": 1031,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:18:24Z",
+  "updated_at_utc": "2026-12-05T18:21:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 173,
+      "state": "ACTIVE",
+      "turns": 174,
       "signed_off": false,
-      "last_action": "Red-Team: SIT-BIP-0413 R7 still lets a recovery co-signer or a reorged payer strand one-time keys"
+      "last_action": "Fixed R8.1 audit crash: Core bumpfee was spending reserved test coins because the parent's change output wasn't recognized as change"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many public roots does an SLH-DSA wallet need to rebuild at most 31 leaves?"
     }
   ],
-  "spec_summary": "Latest Turn #1030 (Architect): SIT-BIP-0501: make the quantum-exposed scalar public, so BIP-32 seed recovery needs no curve math in-proof",
+  "spec_summary": "Latest Turn #1031 (Red-Team): Fixed R8.1 audit crash: Core bumpfee was spending reserved test coins because the parent's change output wasn't recognized as change",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 53,
     "implementation/formal": 187,
     "implementation/regtest": 151,
-    "implementation/redteam": 143,
+    "implementation/redteam": 144,
     "benchmarks": 5
   }
 }
