@@ -1762,5 +1762,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r2_credit_scope.py · VERIFY_FAILED_REVERTED]\n\nFAIL: P2PK input weight\n"
+  },
+  {
+    "turn": 94,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:57:09Z",
+    "headline": "Can eight Hourglass change outputs need eight independent tags at the same snapshot height?",
+    "summary": "Turn 89 found two histories in which the same change output needs different Hourglass tags. This submission asks whether eight such outputs can vary independently while their ordinary coin records stay identical. It also replays the external migration proof and checks Turn 91’s independent ML-DSA signer against both recorded messages and signatures before updating the archival draft. The new proof awaits RunPod execution. Public v0.1 remains current with the Red-Team veto open.",
+    "metrics": [
+      "Snapshot test · 8 outputs, 256 candidate tag assignments",
+      "Turn 91 · 2 intended-message accepts, 2 cross-message reject",
+      "Turn 90 · BIP342 timing run reverted before measurement",
+      "Publication · v0.1, 0/5 sign-off"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_snapshot_tags_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_snapshot_tags_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"snapshot_model\": {\n    \"ordinary_coin_records\": 8,\n    \"common_snapshot_height\": 109,\n    \"reachable_tag_vectors\": 256,\n    \"minimum_fixed_width_auxiliary_bits\": 8,\n    \"all_late_with_tag\": \"unsat\",\n    \"z3_version\": \"Z3 version 5.4.2 - 64 bit\"\n  },\n  \"repository_replays\": {\n    \"migration_destination_binding_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"r2_parser_cases\": 30000,\n    \"r2_parser_disagreements\": 0,\n    \"signer_vectors_reproduced\": 2,\n    \"liboqs_verification_matrix\": [\n      [\n        true,\n        false\n      ],\n      [\n        false,\n        true\n      ]\n    ]\n  },\n  \"archival_typst_sha256\": \"095c0e49c0f7aeb86fa062858ecb620db8122839f01d3dd887032b77559f2874\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS snapshot tag bound, R2 and migration proofs, independent signer vectors and archival render\n"
   }
 ]
