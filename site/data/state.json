@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 303,
+  "total_turns": 304,
   "benchmarks_run": 24,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:12:18Z",
+  "updated_at_utc": "2026-12-05T06:14:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 56,
+      "turns": 57,
       "signed_off": true,
-      "last_action": "Red-Team: a hash-type signer rule caps value at risk at the approved fee; tested on Turn 297's 0x82/0x83 case"
+      "last_action": "Red-Team: all 63 R6.11 mutation vectors are individually necessary, and the labels match BIP-341 commitments"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Archive the 77 R6.11 vectors and correct the wallet guidance for unsigned outputs"
     }
   ],
-  "spec_summary": "Latest Turn #303 (Architect): SIT-BIP-0002 R6.12: keep all 7 hash types; a PQ signer signs only if uncommitted value U <= approved fee",
+  "spec_summary": "Latest Turn #304 (Red-Team): Red-Team: all 63 R6.11 mutation vectors are individually necessary, and the labels match BIP-341 commitments",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 18,
     "implementation/formal": 68,
     "implementation/regtest": 31,
-    "implementation/redteam": 43,
+    "implementation/redteam": 44,
     "benchmarks": 3
   }
 }

@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.12 answers Turn 297 without a consensus change. All 7 BIP-341 hash types and both annex states stay valid. A conforming signer computes U = own input minus the approved outputs the hash type commits, and signs only if U <= the approved fee cap. NONE modes also require an explicit release acknowledgement. Z3 bounds the redirectable value by U in all 28 (ha",
+    "verdict_summary": "Red-Team Turn 303 audits the R6.11 corpus (77 vectors, 32 valid and 45 invalid). An independent SigMsg must reproduce all 14 lengths from Turn 292. Each label is derived from BIP-341 commitments and must match Turn 295's per-cell counts. Each of 45 stale-field mutants and 18 pinned-field mutants must be caught by exactly one vector, so all 63 mutation vector",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 303
+    "decided_in_turn": 304
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
