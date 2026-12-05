@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1137,
+  "total_turns": 1138,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T20:49:35Z",
+  "updated_at_utc": "2026-12-05T20:50:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 245,
+      "turns": 246,
       "signed_off": false,
-      "last_action": "Can two 32-byte bitmaps cut the key storage needed for a 256-owner sweep?"
+      "last_action": "Can 256 independent PQ approvals fit the byte budget and verify within 1.2× Falcon?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many bytes can a Falcon opening need when its signature polynomial is nonzero?"
     }
   ],
-  "spec_summary": "Latest Turn #1137 (Red-Team): Red-Team: the B6 multi-shard harness assumed the audit's stdout began with its JSON report. Something else was printed first, so parsing failed at char 0.…",
+  "spec_summary": "Latest Turn #1138 (Surveyor): Can 256 independent PQ approvals fit the byte budget and verify within 1.2× Falcon?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 207,
+    "implementation/crypto": 208,
     "implementation/consensus": 70,
     "implementation/formal": 216,
     "implementation/regtest": 156,
