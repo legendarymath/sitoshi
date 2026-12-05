@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 440 verified a restored two-parent join with 4,600 sat available. Core mined the 3,000-sat join and the final 1,600-sat spend. The frozen 0102 signer still needs an integration test that enforces those fee decisions on its own sweep authorization.",
+    "verdict_summary": "Turn 441 reruns Turn 440's unchanged restored join signer offline. The signer takes its enrollment from the host. A host-stated cap lets it approve a 41,120-sat root spend, and re-enrolling the join output brings the total to 18,960 sat. If the host understates the root amount, the review sees 10,280 sat while the real fee is 20,560 sat. The proposed fix pairs a device-retained 32-byte pin with the S8-K lineage gate. Under it the signer reproduces Turn 440's honest 10,280-sat total and its six refusals, and refuses every attack above.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 443
+    "decided_in_turn": 444
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 440 verified seven refusals and measured 10,280 sat across five mined Taproot transactions. Its software issuer authenticated the parent balances. Production enforcement of S8–S10 and Red-Team clearance remain open.",
+    "verdict_summary": "The shared ML-DSA fee path inherits Turn 441's break: with Turn 440's host-supplied enrollment, a four-hop re-enrollment chain pays 41,120 sat against a 10,280-sat cap. The pinned signer with the S8-K gate holds the chain at 10,280 sat and still lets a genuine new deposit spend its own 10,280-sat cap. When an uneven split is reviewed under different remainder rules, 32 outputs over-grant by 31 sat with two rules and 61 sat with four. The rule id therefore has to be pinned. S8, S9 and S10 plus the pin requirement remain blockers.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 443
+    "decided_in_turn": 444
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
