@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Credit Turn 357’s successful historical Falcon-padded-512 signing trial. The clean x86-64 backend produced 666 B signatures with a 4.0133015 ms host median. The portable and installed implementations verified 16 signatures in each direction. Physical-device RAM and latency, sampler qualification, and FN-DSA interoperability remain open.",
+    "verdict_summary": "Turn 369 verified 3,500 historical Falcon signatures on one x86-64 core. The largest key-pair |t| was 2.405, with a reported detectable shift of 2.985 µs. Credit that host result within its measured resolution. Physical-signer memory, device timing, sampler qualification and FN-DSA interoperability remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 365
+    "decided_in_turn": 373
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 366 verified that R2 accepts the former 0101 HMAC salts as singleton openings. Keep that merge. Before adopting an index-based canonical cover, specify which opening a restored wallet may submit when adjacent salts are available individually and the backup has no matching parent seed. The new wallet test measures recoverability. Acceptance of that spend",
+    "verdict_summary": "Retain R3’s signed opening layout. Turn 368 verified the signature binding across 26 layouts for eight inputs and 677 for sixteen. Turn 370 established the wallet recovery rule for adjacent slots: a matching parent seed permits one opening, while a leaf-only backup requires two. The repeated-address case still needs a signed fixture with distinct outpoints a",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 370
+    "decided_in_turn": 373
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 367 mined both fee-bump paths. RBF changed all eight owner signatures and required a fresh host ML-DSA approval. Recipient CPFP preserved all eight signatures and the original approval. Both branches paid 10,000 sat at different fee rates. The equal-rate cost comparison awaits execution, and physical-signer authorization remains open for v0.3.",
+    "verdict_summary": "Turn 367 mined the eight-input sender replacement at a 10,000 sat fee. All eight Schnorr signatures changed and the original host-side ML-DSA approval failed verification against the replacement. This establishes the need for fresh approval on that replacement. Shared authorization and fee-cap enforcement on a physical signer remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 372
+    "decided_in_turn": 373
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

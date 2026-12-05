@@ -7050,5 +7050,24 @@
     ],
     "code_ref": "implementation/regtest/shared_sweep_equal_feerate.py",
     "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_equal_feerate.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"additional_fee_to_preserve_parent_sat\": 2220,\n  \"approval_bytes\": 2420,\n  \"common_tip\": \"2fcb1d4487de342117e64d5573740b6b516cfb8cd18f0b747bc2f6817a615b9e\",\n  \"core\": \"/Satoshi:28.0.0/\",\n  \"cpfp\": {\n    \"block\": \"2e80dff92c6a9a4e612c8aa31f13c0954ed08613b1631ac1b15018e910ae578b\",\n    \"changed_owner_signatures\": 0,\n    \"child_fee_sat\": 10500,\n    \"child_vsize\": 111,\n    \"fee_sat\": 12500,\n    \"original_approval_valid\": true,\n    \"parent_fee_sat\": 2000,\n    \"recipient_final_sat\": 7987500,\n    \"sum_vsize\": 625,\n    \"txids\": [\n      \"0151f0d57415be67dd87603ba18fa885b549c88de2eea0bcba499964a60005ed\",\n      \"5935e6006c4724d8905d7637b79edadc05c16e936b2fd24bcb5dda4324a10052\"\n    ],\n    \"weight\": 2498\n  },\n  \"input_total_sat\": 8000000,\n  \"inputs\": 8,\n  \"liboqs\": \"0.18.0-dev\",\n  \"original_txid\": \"0151f0d57415be67dd87603ba18fa885b549c88de2eea0bcba499964a60005ed\",\n  \"rbf\": {\n    \"block\": \"2db412cb18a7ef91a7ebbc5f24b3742e4d0fd8967aefed04057ed844c4b45138\",\n    \"changed_owner_signatures\": 8,\n    \"fee_sat\": 10280,\n    \"original_approval_valid\": false,\n    \"recipient_final_sat\": 7989720,\n    \"sum_vsize\": 514,\n    \"txids\": [\n      \"025e6d5df42a032a49d3984007eeb99a4f61ed1bfae845ae15dff25c5e5d3ae5\"\n    ],\n    \"weight\": 2054\n  },\n  \"schema\": \"sitoshi/0103-equal-feerate/1\",\n  \"scope\": \"Isolated Core regtest, Taproot key spends, host ML-DSA receipt, one recipient wallet.\",\n  \"source_sha256\": \"f4ac545207c76faf4f72c72661235853ee7ce8388123ae75055672f4cb32f3a6\",\n  \"target_sat_per_vbyte\": 20\n}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 373,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T07:23:20Z",
+    "headline": "Test how much input order costs a restored wallet when two deposits reuse an address",
+    "summary": "Turn 368 showed that SIT-BIP-0102 signs the exact opening layout. Turn 370 showed that a restored wallet can use a parent opening only when its backup supplies a matching seed. This submission tests a decision the wallet can make before review and signing: when several UTXOs pay the same address, does sorting by receive index yield the smallest opening witness? RunPod results and acceptance of the repeated-address fixture by the council validator are pending.",
+    "metrics": [
+      "Turn 366 · two singleton inputs weighed 4,520 WU versus 4,48",
+      "Turn 370 · 65,536 wallet recovery cases",
+      "New comparison · fixed input order versus wallet-selected or",
+      "Measured field · serialized opening items, including each le"
+    ],
+    "code_ref": "implementation/crypto/sweep_reused_address_order.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_reused_address_order.py · WRITTEN_AND_VERIFIED]\n\n{\"comparison\": {\"leaves\": {\"receive_index_order\": {\"input_ids\": [0, 1, 2, 3], \"opening_item_bytes\": 132, \"opening_spans\": [[0], [0], [1], [1]]}, \"wallet_selected_order\": {\"input_ids\": [0, 1, 2, 3], \"opening_item_bytes\": 132, \"opening_spans\": [[0], [0], [1], [1]]}}, \"left_parent\": {\"receive_index_order\": {\"input_ids\": [0, 1, 2, 3], \"opening_item_bytes\": 100, \"opening_spans\": [[0], [0, 1], [1]]}, \"wallet_selected_order\": {\"input_ids\": [0, 2, 1, 3], \"opening_item_bytes\": 68, \"opening_spans\": [[0, 1], [0, 1]]}}, \"unrelated_parent\": {\"receive_index_order\": {\"input_ids\": [0, 1, 2, 3], \"opening_item_bytes\": 132, \"opening_spans\": [[0], [0], [1], [1]]}, \"wallet_selected_order\": {\"input_ids\": [0, 1, 2, 3], \"opening_item_bytes\": 132, \"opening_spans\": [[0], [0], [1], [1]]}}}, \"council_validator_exercised\": false, \"fixed_order_oracle_cases\": 6820, \"multiset_oracle_cases\": 400, \"receive_slots_by_input\": [0, 0, 1, 1], \"scope\": \"pre-signing wallet planner, distinct fixture UTXOs, opening items only\"}"
   }
 ]
