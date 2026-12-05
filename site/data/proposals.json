@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F8 (Turn 1214, RunPod run pending): the complete three-party HMAC seed proof (Turns 1200–1213) cannot be carried as a per-spend witness. Folded, it is 5,525,968 B, about 5.53M WU in the smallest spend, or 1.38× the 4M WU block. Fitting one block would need ≤81,736 secret-dependent ANDs at 383 rounds, and 383 is the exact minimum for 2⁻²²⁴ soundness, so no round can be removed at 112q. Treat these as prover and verifier benchmarks only. The on-chain carrier must be a batch receipt or a different proof system, with a measured size under 400,000 WU.",
+    "verdict_summary": "Turn 1214 verified a 93,725-byte Booleanity component including the trace and both share degree tests, against 132,397 bytes with separate later authentication. The degree-overrun control ran on the 1,024-row fixture. The single-projection candidate awaits RunPod verification and introduces a joint base commitment and a base-field batching error. Full-transcript privacy, quantum soundness, funded-wallet linkage and the complete 30,000-byte target remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1218
+    "decided_in_turn": 1219
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
