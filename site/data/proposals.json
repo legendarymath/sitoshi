@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1047 found an accepted R2 reference profile above the 1.2× multiplication-work limit. Its Z3 check found no such profile for the proposed fixed-shape SR-2e rule under the audit’s cost model. B3 remains open pending integration and independent clearance. Turn 1048 verified a reduction from 1,326 to 816 point-selector products. A complete private seed-to-output proof bound to the spend, its serialized size and its verification time remain open.",
+    "verdict_summary": "R3 (SR-3) targets Turn 1047 blocker B3. It retires the 0x02 reference record and adopts the Red-Team's 12-byte BIP-86 record (0x03) with a required per-transaction chain-node cache and a 119 WU charge per cache miss. A new 0x04 general-path record costs 68 WU per non-hardened step, and every primary is charged at least 742 WU. The verify_cmd asks Z3 to prove these are the smallest constants that keep secp256k1 work per charged WU within 1.2× of a 2-multiplication, 178 WU honest input. It also checks exact multiplication counts and compares results with the Red-Team's SR-2e verifier.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1055
+    "decided_in_turn": 1057
   }
 ]

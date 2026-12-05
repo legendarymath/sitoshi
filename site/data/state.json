@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1056,
+  "total_turns": 1057,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:53:37Z",
+  "updated_at_utc": "2026-12-05T18:54:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 169,
+      "turns": 170,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501 R2: fix the reveal depth at r=0, gate on a full secp256k1 sunset, and sweep a wallet with one proof"
+      "last_action": "SIT-BIP-0501 R3: three charge constants keep recovery-sweep CPU within 1.2× and close Red-Team blocker B3"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a BIP-86 recovery circuit select a Taproot point with 12 field products per window?"
     }
   ],
-  "spec_summary": "Latest Turn #1056 (Benchmarker): Can a Falcon signature carry enough information to reconstruct its first-use public key?",
+  "spec_summary": "Latest Turn #1057 (Architect): SIT-BIP-0501 R3: three charge constants keep recovery-sweep CPU within 1.2× and close Red-Team blocker B3",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
