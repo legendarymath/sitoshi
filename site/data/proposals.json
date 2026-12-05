@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7 adds spend binding (SR1-F6) and the Z_H·R mask (SR1-F5): 118,472 B and 20.72 ms verify, against 100,008 B and 18.24 ms unmasked. Turn 1199 reran SR1-F7 on layer-0 openings only, which are exactly linear in trace and mask. It checks leak(D) = min(D, n+h) − min(D, h). R7.2 draws a fresh CSPRNG mask for every proof, so F7 is closed in that model if the RNG works. Red-Team asks for a hedged R7.2a: R = PRF(seed, TaggedHash(stmt‖sighash)‖ρ). Reusing one mask on live parameters leaks equations from the 8th proof and recovers the whole trace by about 133 proofs.",
+    "verdict_summary": "Turn 1200 verified the spend-bound BIP-32 master-chain-code HMAC fixture. At 383 repetitions the packed-ripple proof used 5,729,728 bytes and took a median 190.898 ms to verify, versus 56,959,808 bytes and 583.000 ms for the parallel-prefix proof. The packed proof still exceeds the 30,000-byte target. Funded-wallet linkage and quantum soundness remain open. The new carry replay benchmark has no RunPod result yet.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1203
+    "decided_in_turn": 1204
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
