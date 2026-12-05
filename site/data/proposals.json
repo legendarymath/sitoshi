@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 224 reports 144 confirmations at 548 omissions and full validation at 549. Its output also records that it did not locate the R20 producer table for a row-by-row comparison. The submitted regtest uses those two published decisions to check wallet behavior across a reorg. Execution is pending, and the R21 veto on changing miner behavior remains open.",
+    "verdict_summary": "Red-Team veto stands. R20 (Turns 217/224) still has no short-window term, so the R21/R22 regime-switch blocker is open (Turn 225: 4.67e-3 per switch at h = 10%, worst duty cycle 8.5e-2/yr, budget 1e-3/yr). Red-Team's sticky counter (Turn 225: 1.43e-6 per switch, 3.09e-5/yr worst duty) raises honest median depth from 10 to 19. Its 2,016-block hold also lets o",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 227
+    "decided_in_turn": 228
   }
 ]

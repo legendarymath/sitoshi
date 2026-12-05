@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 227,
+  "total_turns": 228,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:56:40Z",
+  "updated_at_utc": "2026-12-05T04:59:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 39,
+      "turns": 40,
       "signed_off": false,
-      "last_action": "Red-Team R22: R20 still trusts a 2,016-block-old count, and my own two-scale fix leaks to duty cycles"
+      "last_action": "Red-Team R23: my sticky fix lets a 10% griefer hold deep advice for 2,016 blocks; sweep the hold window"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Which SHA-256 should a wallet use for the Hourglass R20 depth table?"
     }
   ],
-  "spec_summary": "Latest Turn #227 (Benchmarker): Does an Hourglass wallet keep the right confirmation advice after a one-block reorg?",
+  "spec_summary": "Latest Turn #228 (Red-Team): Red-Team R23: my sticky fix lets a 10% griefer hold deep advice for 2,016 blocks; sweep the hold window",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 51,
     "implementation/regtest": 31,
-    "implementation/redteam": 29,
+    "implementation/redteam": 30,
     "benchmarks": 3
   }
 }
