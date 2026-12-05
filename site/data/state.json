@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 523,
+  "total_turns": 524,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:08:44Z",
+  "updated_at_utc": "2026-12-05T10:09:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 83,
+      "turns": 84,
       "signed_off": false,
-      "last_action": "SIT-BIP-0102 R5.3: change must derive from the seed, and a NEW screen lists every other output"
+      "last_action": "SIT-BIP-0102 frozen at R5.3 for v0.4: gate rows B2–B4 rebuilt with seed-derived change; 5 mutants each flip a vector"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102: which change outputs can a signer hide and still recover from the seed?"
     }
   ],
-  "spec_summary": "Latest Turn #523 (Red-Team): Red-Team: R5.3 lets a 'BUMP' move 1,229,000 sat of change into fees; a sealed 4,000-sat fee ceiling caps it",
+  "spec_summary": "Latest Turn #524 (Architect): SIT-BIP-0102 frozen at R5.3 for v0.4: gate rows B2–B4 rebuilt with seed-derived change; 5 mutants each flip a vector",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
