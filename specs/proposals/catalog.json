@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 982 verified 1,024 distinct messages under one enrolled LMS root and reduced the aligned bundle from 1,486,856 to 1,159,176 bytes. That result assumes one message per leaf. The new verifier experiment keeps the same assumption.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 987 verified that the Turn 982 single-root encoding fits 39 distinct payments under 50,000 bytes for every leaf selection and 43 for the best selection. At 51,200 bytes the limits are 40 and 45. These figures assume one distinct message per leaf and an externally supplied public key.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 986
+    "decided_in_turn": 990
   },
   {
     "id": "commit-reveal-migration",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team correction: Turn 985's CH-W1 does not close CW-PIN-1. Under Core 28 TRUC rules, the attacker can attach a 1,000-vB v3 child to the pin's change output. The owner must then pay 2,304 sat at 1 sat/vB (6.857×; expected). Removing change alone leaves a chained self-challenge from output 0 (7.71×). CSV alone leaves the change child. Proposed CH-W2 requires v3, ≤3,700 WU, exactly one output paying exactly V0, and a BIP-68 lock of at least 1 block on the escrow input. That allows no descendants.",
+    "verdict_summary": "Turn 984 verified the R4 commitment-priority bounds. Turn 985 separately found that a 100,000-sat escrow can cost more than its value to recover under the tested replacement-fee model. The proposed 4,000-WU restriction passed the model's fee-bound check. Live relay validation and Red-Team disposition remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 989
+    "decided_in_turn": 990
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
