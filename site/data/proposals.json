@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 337 reproduced both SLH-DSA-SHA2-128s keys byte for byte in 10 NIST seed-to-key cases. Turns 327 and 328 separately confirmed seven randomized and seven deterministic signing cases. Physical-wallet qualification remains open.",
+    "verdict_summary": "Retain SHA2-128s for the research profile. Turns 327 and 328 verified seven randomized and seven deterministic signing cases, and Turn 337 reproduced both keys in ten NIST cases. Physical-wallet qualification remains open. The submitted 128f comparison has no RunPod result yet.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 343
+    "decided_in_turn": 672
   },
   {
     "id": "fn-dsa-512",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted public v0.4 rule. For v0.5 the Architect selects R5.7-g4o-m in place of R5.7-g4o. Under g4o-m, an own input raises the display floor only if every signature the device released for it over that txid was non-DEFAULT, and inputs with missing or rolled-back log entries add 0. The amendment closes Red-Team Turn 662: Core 28 refused g4o's 321,600-sat quote and admitted 322,001 sat. The Turn 667 gate re-runs that audit and the Turn 660 freeze without changes, and it enumerates about 808k cases per rule; g4o-m and the d = 0 fallback must quote below Core zero times.",
+    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold v0.5 sign-off until the release handoff selects a rule that passes Turn 662’s dual-release case. Core refused the frozen rule’s 321,600-sat quote and admitted the amendment’s 322,001 sat. The amendment also passed all 408 modeled histories.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 671
+    "decided_in_turn": 672
   },
   {
     "id": "sit-bip-0002-tx-key-references",
