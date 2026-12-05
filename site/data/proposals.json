@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team enumeration (111,110 scripts x 8 witness stacks, no loops) finds that executed checks never exceed the static OP_CHECKSIGPQ count, with or without R6.8.2. The rule matters for operand binding. With R6.8.2, every executed check is expected to use its adjacent literal <alg_id||key_id> push (0 violations). Without it, a one-opcode leaf lets the witness",
+    "verdict_summary": "Turn 61 measured PQ verification cost with the serialized reference input as its denominator. Its classical baseline was null. The submitted comparison uses that same byte boundary for a depth-zero BIP342 CHECKSIG input and records valid and wrong-message checks separately. A passing receipt would establish a host-level comparison of signature primitives. En",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 61
+    "decided_in_turn": 74
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
