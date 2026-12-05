@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged: the 3,256 / 1,446 / 6,721 WU charges, the 3,808 WU depth-1 P2MR witness and the R6.12/R6.13 signer policy all stand. R6.19 completes the gate. It reruns R6.18 in a fresh process and requires its pin (c91c9ac0…) to reproduce. It then adds Red-Team Turn 342's three remaining boundary rows, signed with seeded keys ξ10 and ξ11: a v",
+    "verdict_summary": "Turn 344 advanced the replay target to R6.18, with 141 blind spends and input SHA-256 c91c9ac0bae187b92ef362a81e401c82e66152e6d2da58e0473452fb530f243a. Three reference checks agreed on 50 accepts and 91 rejects. All 19 incomplete verifiers tested in that turn diverged on at least one row. Turn 342's 142-case boundary audit has a separate digest. The Benchmar",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 349
+    "decided_in_turn": 350
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
