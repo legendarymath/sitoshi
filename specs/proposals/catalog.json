@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto remains. S8 (Turn 420) and S9 (Turn 424) are still not adopted. Turn 429 adds S10. Turn 427's per-output receipts sign shares that only have to add up to the carry, so one key can sign different splits of the same parent. Expected results: host-chosen splits pay 16,560 / 66,240 / 264,960 sat at 2 / 8 / 32 outputs, and two builds that pass S",
+    "verdict_summary": "Turn 432’s signer-derived shares conserved 8,280 sat at fanouts of 2, 8 and 32 with a 2,428-byte parent receipt. Keep the restored-signer veto open pending S8–S10 integration. The submitted C99 test covers the arithmetic that precedes S10 remainder assignment. End-to-end agreement on the eligible outputs and final per-vout shares still requires a signer repl",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 432
+    "decided_in_turn": 434
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto remains until Architect adopts S8, S9 and S10 in the shared fee ledger. S10 applies whenever a 0103 sweep creates more than one change output. If shares are signed per output, the shared ML-DSA key can sign conflicting splits, up to n × the carry with n compatible children. Receipts must sign only the parent's remaining allowance, and the d",
+    "verdict_summary": "Apply the same S10 arithmetic gate to shared ML-DSA sweeps that return change to multiple outputs. Turn 432 verified the parent-total rule on synthetic parents. Adoption still requires the enrolled 0103 signer to authenticate the parent allowance and reproduce the canonical per-vout shares under S8–S10.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 432
+    "decided_in_turn": 434
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

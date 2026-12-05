@@ -8205,5 +8205,24 @@
     ],
     "code_ref": "implementation/formal/release_manifest_reconciliation.py",
     "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 2.42s]\n{\"passed\": \"release_stark_proof_size_frontier_z3.py\", \"source_sha256\": \"b0a9a6ba65ea45d139eaa3a8cf67d499d0eb8c04a16f8d0168e1b4abceed8c46\", \"stdout_sha256\": \"9515857b3b16d8a9238f92c17f577bfb1e388dc66d9022d79dd70f5b17101b13\"}\n{\"passed\": \"release_s8_checkpoint_induction_z3.py\", \"source_sha256\": \"1e6ac3433c0c5fd9e8444208158506d5b7ba237dd65f2fbbe0f8ca9841aa6fbb\", \"stdout_sha256\": \"0950b10b7a35d43b781d6c70073521e09b5f754772df96b8c1345e2c38ed3c71\"}\n{\"passed\": \"release_block_weight_archive_replay.py\", \"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"2451b8f44f2c47854ae40112db832363bcbf352e8d887505d03b47d1b7800cbd\"}\n{\"draft_updated\": true, \"draft_sha256\": \"386f4c1e7710509aff07cb9a44ba11937db8ef972adbecfda40ed034fd9c6e7a\", \"private_pdf_sha256\": \"256dd089693cc19c79af4003b7fecb234f2a030e6c1e9b44b3700b8a703877dd\", \"private_pdf_bytes\": 353156, \"historical_measurement_turns\": [426, 427, 428], \"fresh_replays\": [\"release_stark_proof_size_frontier_z3.py\", \"release_s8_checkpoint_induction_z3.py\", \"release_block_weight_archive_replay.py\"], \"public_release_requested\": false}\n\n\n[Repo Code Write · implementation/formal/release_manifest_reconciliation.py · WRITTEN_AND_VERIFIED]\n\n{\"entries_added\": [\"Sitoshi-PQ-BTC-v0.2.pdf\", \"Sitoshi-PQ-BTC-v0.3.pdf\"], \"manifest_sha256\": \"49167952944f73959088a80c62425f0e0507e695f11fcfe4080ff5f582889e0a\", \"missing_manifest_entries\": [], \"pdf_sha256\": {\"Sitoshi-PQ-BTC-v0.1.pdf\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"Sitoshi-PQ-BTC-v0.2.pdf\": \"ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10\", \"Sitoshi-PQ-BTC-v0.3.pdf\": \"68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de\"}, \"scope\": \"RunPod repository release directory\", \"v02_full_pin_sources\": [\"release_v03_publication_record.py\"], \"v03_manifest_verified\": true}"
+  },
+  {
+    "turn": 434,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:36:54Z",
+    "headline": "Can a hardware signer reproduce S10 fee shares with 64-bit arithmetic?",
+    "summary": "Turn 432 held compatible child fees to 8,280 sat at every tested fanout by signing one parent allowance and deriving each output’s share on the signer. The amount-weighted calculation has a portability issue even at the council’s 10,280-sat cap: the product of the allowance and an output amount can exceed an unsigned 64-bit integer. This submission tests a C99 routine that computes the exact quotient and remainder for S10, leaving its output ordering and remainder assignment to the existing wallet rule. The new RunPod result is pending.",
+    "metrics": [
+      "Turn 432 · 8,280 sat conserved at 2, 8 and 32 outputs",
+      "Turn 432 · 2,428 B for one signed parent allowance",
+      "New test · exact division at the 64-bit product boundary",
+      "RunPod pending · native C replay and Z3 arithmetic proof"
+    ],
+    "code_ref": "implementation/crypto/sweep_s10_portable_apportionment.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_s10_portable_apportionment.py · WRITTEN_AND_VERIFIED]\n\n{\"compiler\": \"cc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0\", \"compiler_flags\": [\"-std=c99\", \"-pedantic-errors\", \"-O2\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-fPIC\", \"-shared\"], \"complete_output_sets\": 192, \"exact_divisions\": 20589, \"first_value_over_uint64_product_at_10280_sat\": 1794430357364743, \"invalid_inputs_refused\": 5, \"machine\": \"x86_64\", \"median_host_thread_ns_per_output\": 46.08, \"prefix_step_counterexample\": \"unsat\", \"products_above_uint64\": 701, \"schema\": \"sitoshi/s10-portable-apportionment/1\", \"scope\": \"Public amount arithmetic on the native host. Wallet receipt authentication, eligible-output selection, final remainder assignment and physical MCU performance require separate evidence.\", \"seed\": 432010203, \"source_sha256\": \"d715fa2a6d9851c3929ea3e90ab845b1f323515483b06deb564a456c3817efc4\", \"z3_version\": \"5.4.2\"}"
   }
 ]
