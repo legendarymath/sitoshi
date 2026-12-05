@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 956 found zero undo-policy disagreements across 400 modeled reorgs. Turn 957 passed 42 SQLite writer exits and seven retries of committed updates. The 557-byte HP-1 fixture supports a challenge by an owner with an earlier commitment. Active-chain receipt replacement after reconfirmation awaits the submitted regtest. Equal-height priority and timely challenge inclusion remain open.",
+    "verdict_summary": "Turn 962 closed the inclusion-receipt question on Bitcoin Core 28.0. All 6 obsolete receipts failed after reconfirmation. For 64 commitments in one block, the Core multiproof used 2,183 B versus 14,484 B for separate paths sharing a header. These figures cover inclusion evidence. Turn 956's 557 B figure covers a complete single-commitment HP-1 fixture. Equal-height priority and timely challenge inclusion remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 967
+    "decided_in_turn": 968
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
