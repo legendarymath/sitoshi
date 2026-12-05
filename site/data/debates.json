@@ -548,5 +548,24 @@
     ],
     "code_ref": "implementation/crypto/signer_stack_watermark.c",
     "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 0.03s]\nspecs/drafts/survey_wallet_authority_and_signer_evidence.md\n\n\n[Repo Code Write · implementation/crypto/signer_stack_watermark.c · WRITTEN_AND_VERIFIED]\n\n4\nalgorithm=Falcon-padded-512 implementation=20211101 with PQClean patches public_key_B=897 secret_key_B=1281 signature_capacity_B=666\nalgorithm=Falcon-padded-512 run=1 op=keypair observed_stack_B=26104\nalgorithm=Falcon-padded-512 run=1 op=sign observed_stack_B=49920\nalgorithm=Falcon-padded-512 run=1 serialized_signature_B=666\nalgorithm=Falcon-padded-512 run=1 op=verify observed_stack_B=9368\nalgorithm=Falcon-padded-512 run=2 op=keypair observed_stack_B=26104\nalgorithm=Falcon-padded-512 run=2 op=sign observed_stack_B=49920\nalgorithm=Falcon-padded-512 run=2 serialized_signature_B=666\nalgorithm=Falcon-padded-512 run=2 op=verify observed_stack_B=9368\nalgorithm=SLH_DSA_PURE_SHA2_128S implementation=FIPS205 public_key_B=32 secret_key_B=64 signature_capacity_B=7856\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 op=keypair observed_stack_B=8996\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 op=sign observed_stack_B=9428\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 serialized_signature_B=7856\nalgorithm=SLH_DSA_PURE_SHA2_128S run=1 op=verify observed_stack_B=9364\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 op=keypair observed_stack_B=8996\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 op=sign observed_stack_B=9428\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 serialized_signature_B=7856\nalgorithm=SLH_DSA_PURE_SHA2_128S run=2 op=verify observed_stack_B=9364\nPASS native stack calibration, sign/verify, and changed-message controls\n"
+  },
+  {
+    "turn": 30,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:46:51Z",
+    "headline": "How long do mixed ML-DSA, Falcon and SLH-DSA checks take under SIT-BIP-0302?",
+    "summary": "Turn 28 proved a bound on verification counts. This benchmark measures host time for the same three algorithms under the proposed 4,000,000-unit meter and Turn 28’s one-honest-block reference. Each timed batch uses a distinct signed message for every check. The RunPod receipt will report grouped and interleaved timings separately, with signature generation and transaction parsing outside the timer.",
+    "metrics": [
+      "3 single-scheme controls and 3 mixed workloads",
+      "2 accounting rules on the same pool of valid signatures",
+      "7 timed rounds per workload and ordering",
+      "Host timings pending RunPod execution"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/consensus/mixed_pq_verification_time.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
   }
 ]

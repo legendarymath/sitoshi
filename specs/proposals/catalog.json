@@ -350,7 +350,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 22 packed 124 eight-input fanout transactions under separate weight and verification limits, against 97 with inline keys. The separate meter charged 3,702,144 units for 992 ML-DSA checks. The proposed extension to mixed algorithms has a submitted Z3 check. Its implementation and host timing remain open.",
+    "verdict_summary": "Turn 28 ruled out normalized work above 1.11 honest blocks under the 4,000,000-unit meter and its three fixed per-check debits. A paired RunPod benchmark now targets elapsed verification time for those algorithms. Host timing remains pending, and the count bound alone does not establish Bitcoin Core validation latency.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 28
+    "decided_in_turn": 30
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
