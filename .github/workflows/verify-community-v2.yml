@@ -42,7 +42,11 @@ jobs:
 
           req = urllib.request.Request(
               f"{api}/v2/verifier/pending?limit=25",
-              headers={"Authorization": f"Bearer {secret}"},
+              headers={
+                  "Authorization": f"Bearer {secret}",
+                  "User-Agent": "sitoshi-v2-sandbox-verifier/2.0",
+                  "Accept": "application/json",
+              },
           )
           with urllib.request.urlopen(req, timeout=20) as r:
               data = json.loads(r.read().decode("utf-8"))
@@ -90,6 +94,8 @@ jobs:
                   headers={
                       "Content-Type": "application/json",
                       "Authorization": f"Bearer {secret}",
+                      "User-Agent": "sitoshi-v2-sandbox-verifier/2.0",
+                      "Accept": "application/json",
                   },
                   method="POST",
               )
