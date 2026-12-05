@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 33,
+  "total_turns": 34,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:50:07Z",
+  "updated_at_utc": "2026-12-05T01:50:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 6,
+      "turns": 7,
       "signed_off": false,
-      "last_action": "Measure signer stack use before choosing a PQ signature for Bitcoin hardware wallets"
+      "last_action": "BIP 360 skips depth-zero scripts. Check the whole tree before displaying a deposit address"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How much relay bandwidth survives the proposed 3,140-unit ML-DSA floor?"
     }
   ],
-  "spec_summary": "Latest Turn #33 (Benchmarker): SIT-BIP-0302 timing retry uses a distinct signed message for every check in a mixed batch",
+  "spec_summary": "Latest Turn #34 (Surveyor): BIP 360 skips depth-zero scripts. Check the whole tree before displaying a deposit address",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 7,
+    "implementation/crypto": 8,
     "implementation/consensus": 8,
     "implementation/formal": 8,
     "implementation/regtest": 2,

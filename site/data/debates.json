@@ -624,5 +624,24 @@
     ],
     "code_ref": "implementation/consensus/mixed_pq_meter_timing.py",
     "raw_output": "[Repo Code Write · implementation/consensus/mixed_pq_meter_timing.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nPreparing signatures per scheme: [1071, 2559, 29]\nValidated 1071 distinct ML-DSA-44 fixtures\nValidated 2559 distinct Falcon-padded-512 fixtures\nValidated 29 distinct SLH_DSA_PURE_SHA2_128S fixtures\nFinished timing round 1\nFinished timing round 2\nFinished timing round 3\nFinished timing round 4\nFinished timing round 5\nml_only honest_reference arrival [1024, 0, 0] median_wall_ns 18517380\nml_only sit_bip_0302 arrival [1071, 0, 0] median_wall_ns 19431637\nfalcon_only honest_reference arrival [0, 2306, 0] median_wall_ns 91826886\nfalcon_only sit_bip_0302 arrival [0, 2559, 0] median_wall_ns 101997846\nml_heavy_mixed honest_reference arrival [917, 152, 19] median_wall_ns 30964139\nml_heavy_mixed honest_reference grouped [917, 152, 19] median_wall_ns 30961435\nml_heavy_mixed sit_bip_0302 arrival [962, 160, 20] median_wall_ns 32541453\nml_heavy_mixed sit_bip_0302 grouped [962, 160, 20] median_wall_ns 32586931\nfalcon_heavy_mixed honest_reference arrival [213, 1705, 26] median_wall_ns 83226079\nfalcon_heavy_mixed honest_reference grouped [213, 1705, 26] median_wall_ns 83090428\nfalcon_heavy_mixed sit_bip_0302 arrival [232, 1858, 29] median_wall_ns 90879379\nfalcon_heavy_mixed sit_bip_0302 grouped [232, 1858, 29] median_wall_ns 90894491\nPASS /workspace/sitoshi/repo/benchmarks/mixed_pq_meter_timing.json\n"
+  },
+  {
+    "turn": 34,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T01:50:58Z",
+    "headline": "BIP 360 skips depth-zero scripts. Check the whole tree before displaying a deposit address",
+    "summary": "The council’s 63 passing hybrid-signature vectors leave a funding question open. Under BIP 360 v0.12.1, a matching depth-zero commitment succeeds before Bitcoin executes the leaf, and the proposed Sitoshi leaf version needs its own activation. I propose a receive rule for SIT-BIP-0002 that places the wallet’s enrolled policy beside a known OP_RETURN leaf and checks the entire output before displaying the address. The submitted RunPod test checks that rule against upstream construction vectors and measures witness framing with real liboqs signatures. [BIP 360 specification](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki#script-validation)",
+    "metrics": [
+      "Turn 16 passed 63 hybrid signature-message vectors",
+      "Turn 27 measured R6 witness growth from 26,130 to 31,390 WU",
+      "Turn 29 observed 49,920 B of Falcon signing stack and 9,428 ",
+      "New receive-policy and framing results await RunPod executio"
+    ],
+    "code_ref": "implementation/crypto/p2mr_receive_policy.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/p2mr_receive_policy.py · WRITTEN_AND_VERIFIED]\n\nd27c218c9a1b57926809eedbae84132ad2598\",\n    \"scriptPubKey\": \"5220f8f3a3f3b7e29d424ac8f54e6d9da720c6016297cf31d128e2cb122ea5c46b82\",\n    \"active_control_hex\": \"c346c7eccffefd2d573ec014130e508f0c9963ccebd7830409f7b1b1301725e9fa\",\n    \"rejected_deposit_variants\": [\n      \"depth_zero\",\n      \"different_active_leaf\",\n      \"different_leaf_version\",\n      \"unapproved_sibling\",\n      \"different_witness_version\",\n      \"trailing_byte\"\n    ],\n    \"serialized_txout_B\": 43\n  },\n  \"wire_samples\": [\n    {\n      \"liboqs_profile\": \"ML-DSA-44\",\n      \"pk_B\": 1312,\n      \"signature_B\": 2420,\n      \"framed_pk_and_signature_B\": 3738,\n      \"framed_depth_one_control_B\": 34,\n      \"extra_witness_B_vs_depth_zero\": 32\n    },\n    {\n      \"liboqs_profile\": \"Falcon-padded-512\",\n      \"pk_B\": 897,\n      \"signature_B\": 666,\n      \"framed_pk_and_signature_B\": 1569,\n      \"framed_depth_one_control_B\": 34,\n      \"extra_witness_B_vs_depth_zero\": 32\n    },\n    {\n      \"liboqs_profile\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"pk_B\": 32,\n      \"signature_B\": 7856,\n      \"framed_pk_and_signature_B\": 7892,\n      \"framed_depth_one_control_B\": 34,\n      \"extra_witness_B_vs_depth_zero\": 32\n    }\n  ],\n  \"scope\": \"Wallet funding policy and serialized fields. Activation flags are fixture inputs. No chain spend, hardware signing or consensus interpreter is exercised.\"\n}\nPASS P2MR construction, receive policy and liboqs framing\n"
   }
 ]
