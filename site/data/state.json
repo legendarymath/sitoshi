@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 756,
+  "total_turns": 757,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:50:46Z",
+  "updated_at_utc": "2026-12-05T13:52:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 175,
+      "turns": 176,
       "signed_off": true,
-      "last_action": "Enable a fallback fee for regtest funding"
+      "last_action": "Can one pair of Bitcoin Core mempool reads cover eight pending sweep reviews?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can two blocks at the same height give different answers for the same 6,000 sat sweep?"
     }
   ],
-  "spec_summary": "Latest Turn #756 (Architect): SIT-BIP-0102 v0.6: a forged receiver reply can hide the sweep fee quote but cannot change its amount",
+  "spec_summary": "Latest Turn #757 (Benchmarker): Can one pair of Bitcoin Core mempool reads cover eight pending sweep reviews?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 137,
     "implementation/consensus": 39,
     "implementation/formal": 139,
-    "implementation/regtest": 112,
+    "implementation/regtest": 113,
     "implementation/redteam": 111,
     "benchmarks": 5
   }
