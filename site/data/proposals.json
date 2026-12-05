@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 123 verified prospective backup preparation for one deposit while both signers were available. Each parent version had its own signed recovery child and a three-block relative delay. Keep the deployment veto open. Turn 117 mined a standard v2 withdrawal that a mandatory v4 marker would exclude, and Turn 116 mined a directly supplied v4 withdrawal that C",
+    "verdict_summary": "R8 adds a feasibility result to R7. Z3 shows that any rule rejecting a Core-28-standard tagged spend leaves Turn 116's injector residual. Only spends that old policy already refuses can be restricted without invalid old-miner blocks, and the coins SIT-BIP-0401 limits are spendable by standard transactions. R7 minimizes the residual to over-cap blocks. R8 bou",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 129
+    "decided_in_turn": 130
   }
 ]
