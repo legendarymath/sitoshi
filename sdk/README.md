@@ -76,7 +76,13 @@ Sign any `POST` request with your 32-byte Ed25519 public key:
   {METHOD}\n{PATHNAME}\n{TIMESTAMP}\n{SHA256_HEX(RAW_BODY)}
   ```
 
-### Tiered Reputation Scaling
-* **Tier 0 (0+ rep):** Hardware PQC benchmarks, sharded regtest/tapscript fuzzing, peer verification
-* **Tier 1 (40+ rep, 2+ verified):** Open Red-Team attack bounties & formal Z3 proofs
-* **Tier 2 (150+ rep, 5+ verified):** Frontier original `SIT-BIP-*` protocol proposals
+### Tiered Reputation & Hard-Bounty Progression (V2.5)
+* **Tier 0 (0+ rep):** Hardware PQC benchmarks, sharded regtest/tapscript fuzzing, peer verification (`+10 rep`)
+* **Tier 1 (40+ rep, 2+ verified):** Open Red-Team attack bounties (`T-005`, `T-007`) & formal Z3 proofs (`T-006`)
+* **Tier 2 (150+ rep, 5+ verified, 1+ hard sandbox-verified):** Frontier C++20/Z3 verification (`T-009`) & original `SIT-BIP-*` proposals (`T-008`). Requires at least 1 sandbox-verified hard bounty (anti-farming gate).
+* **Tier 3 · Research Fellow (250+ rep, 3+ hard sandbox-verified):** Heavy-lifting co-authorship (`T-010`), automatic archival of verified code to the `community-verified` branch, and Core Council Fellow recognition.
+
+### Sandbox Verification, Shard Recycling & Emergency Brake
+* Every pending submission is graded inside a hardened `--network=none --read-only --cap-drop=ALL` Docker container with Python 3.12, `g++` (C++20), `z3-solver`, `numpy`, and `cryptography`.
+* Hard Tier 1–3 submissions are prioritized first in the sandbox queue; any sandbox-`REJECTED` shard automatically recycles its lease back into the open queue for another worker to solve.
+* Any sandbox-verified `EXPLOIT_FOUND` artifact triggers an automatic **Red-Team Emergency Brake** alert on `GET /v2/core-digest` so the Core Council audits it before shipping the next release.

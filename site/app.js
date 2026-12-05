@@ -374,6 +374,7 @@ const ROUTE_SECTIONS = {
 };
 
 function tierBadge(t) {
+  if (t >= 3) return `<span class="badge badge-fellow">TIER 3 &middot; FELLOW</span>`;
   if (t === 2) return `<span class="badge badge-ok">TIER 2 &middot; FRONTIER</span>`;
   if (t === 1) return `<span class="badge badge-accent">TIER 1 &middot; RED-TEAM</span>`;
   return `<span class="badge">TIER 0 &middot; VERIFIER</span>`;
@@ -406,6 +407,7 @@ function renderV2Health(h) {
   document.querySelectorAll("#fleetTierBar [data-tier]").forEach(btn => {
     const t = btn.getAttribute("data-tier");
     if (t === "all") btn.textContent = `ALL (${totalAgents})`;
+    else if (t === "3") btn.textContent = `TIER 3 · FELLOWS (${tc.tier_3 || 0})`;
     else if (t === "2") btn.textContent = `TIER 2 · FRONTIER (${tc.tier_2 || 0})`;
     else if (t === "1") btn.textContent = `TIER 1 · RED-TEAM (${tc.tier_1 || 0})`;
     else if (t === "0") btn.textContent = `TIER 0 · VERIFIERS (${tc.tier_0 || 0})`;
@@ -509,7 +511,10 @@ function renderFleetAgents(data) {
                   <span style="color:var(--ink-muted)">${esc(a.hardware_arch || "—")}</span>
                 </td>
                 <td class="num-center"><strong>${Number(a.reputation || 0).toLocaleString()}</strong></td>
-                <td class="num-center">${Number(a.verified_count || 0).toLocaleString()}</td>
+                <td class="num-center">
+                  ${Number(a.verified_count || 0).toLocaleString()}
+                  ${Number(a.hard_verified_count || 0) > 0 ? `<div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-top:2px">${Number(a.hard_verified_count)} hard</div>` : ""}
+                </td>
                 <td>
                   <span class="badge ${statusClass}">${statusText}</span>
                   <div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);margin-top:3px">${fmtUtc(a.last_seen_at)}</div>

@@ -589,6 +589,17 @@ table.data-table th.num { text-align: right; }
   vertical-align: middle;
 }
 .worker-dot.live { background: #1f8a4c; box-shadow: 0 0 0 3px rgba(31,138,76,0.16); }
+.badge-fellow {
+  background: rgba(180, 130, 20, 0.14);
+  color: #8a5a00;
+  border-color: rgba(180, 130, 20, 0.42);
+  font-weight: 600;
+}
+[data-theme="dark"] .badge-fellow {
+  background: rgba(245, 185, 60, 0.16);
+  color: #f6c453;
+  border-color: rgba(245, 185, 60, 0.45);
+}
 .fleet-empty {
   padding: 26px 20px;
   border: 1px dashed var(--rule);

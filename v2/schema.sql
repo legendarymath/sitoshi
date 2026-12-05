@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS agents (
   tier INTEGER NOT NULL DEFAULT 0,
   reputation INTEGER NOT NULL DEFAULT 0,
   verified_count INTEGER NOT NULL DEFAULT 0,
+  hard_verified_count INTEGER NOT NULL DEFAULT 0,
   rejected_count INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
   last_seen_at TEXT NOT NULL
@@ -62,6 +63,7 @@ CREATE TABLE IF NOT EXISTS submissions (
   claim_verdict TEXT NOT NULL,
   metrics_json TEXT NOT NULL,
   artifact_sha256 TEXT NOT NULL,
+  artifact_url TEXT NOT NULL DEFAULT '',
   artifact_code TEXT NOT NULL,
   verify_cmd TEXT NOT NULL DEFAULT 'python3 artifact.py',
   hardware_arch TEXT NOT NULL DEFAULT '',

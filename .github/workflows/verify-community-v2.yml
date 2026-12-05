@@ -6,26 +6,29 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify-pending:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Pull pending V2 submissions & run inside network-isolated Docker sandbox
+      - name: Pull pending V2 submissions, run inside hardened C++20/Z3 Docker sandbox & archive verified hard bounties
         env:
           SITOSHI_V2_API: https://api.sitoshi.org
           VERIFIER_SECRET: ${{ secrets.SITOSHI_V2_VERIFIER_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           if [ -z "$VERIFIER_SECRET" ]; then
             echo "SITOSHI_V2_VERIFIER_SECRET not configured yet; skipping callback step."
             exit 0
           fi
 
-          # Build minimal verification sandbox image with Python + Z3 + NumPy + Cryptography
+          # Build hardened verification sandbox image with Python + C++20 (g++) + Z3 + NumPy + Cryptography
           cat <<'EOF' > /tmp/Dockerfile.sandbox
           FROM python:3.12-slim
+          RUN apt-get update && apt-get install -y --no-install-recommends g++ make && rm -rf /var/lib/apt/lists/*
           RUN pip install --no-cache-dir z3-solver numpy cryptography
           RUN useradd -m -u 10001 runner
           USER runner
@@ -34,17 +37,21 @@ jobs:
           docker build -q -f /tmp/Dockerfile.sandbox -t sitoshi-v2-sandbox /tmp
 
           python3 - <<'PY'
-          import json, os, subprocess, tempfile, urllib.request
+          import json, os, re, shutil, subprocess, tempfile, urllib.request
           from pathlib import Path
 
           api = os.environ["SITOSHI_V2_API"].rstrip("/")
           secret = os.environ["VERIFIER_SECRET"]
+          repo = os.environ.get("GITHUB_REPOSITORY", "legendarymath/sitoshi")
+          gh_token = os.environ.get("GITHUB_TOKEN", "")
+          ua = "sitoshi-v2-sandbox-verifier/2.5"
+          hard_types = {"RED_TEAM_ATTACK", "FORMAL_PROOF", "ORIGINAL_PROPOSAL"}
 
           req = urllib.request.Request(
-              f"{api}/v2/verifier/pending?limit=25",
+              f"{api}/v2/verifier/pending?limit=35",
               headers={
                   "Authorization": f"Bearer {secret}",
-                  "User-Agent": "sitoshi-v2-sandbox-verifier/2.0",
+                  "User-Agent": ua,
                   "Accept": "application/json",
               },
           )
@@ -54,20 +61,36 @@ jobs:
           subs = data.get("submissions") or []
           print(f"Pulled {len(subs)} pending sandbox submissions")
 
+          graded = []
+          stage_root = Path("/tmp/community_verified_stage")
+          if stage_root.exists():
+              shutil.rmtree(stage_root)
+          stage_root.mkdir(parents=True, exist_ok=True)
+          archived_rel_paths = {}
+
           for sub in subs:
               sid = sub["submission_id"]
+              tid = str(sub.get("task_id") or "unknown")
+              safe_tid = re.sub(r"[^A-Za-z0-9._-]", "_", tid)[:48]
+              safe_sid = re.sub(r"[^A-Za-z0-9._-]", "_", sid)[:64]
               code = sub.get("artifact_code") or ""
+              is_hard = (
+                  int(sub.get("min_tier") or 0) >= 1
+                  or str(sub.get("task_type") or "").upper() in hard_types
+                  or str(sub.get("claim_verdict") or "").upper() == "EXPLOIT_FOUND"
+              )
+
               with tempfile.TemporaryDirectory() as td:
                   os.chmod(td, 0o755)
                   art = Path(td) / "artifact.py"
                   art.write_text(code, encoding="utf-8")
                   os.chmod(art, 0o644)
-                  # Strictly isolated execution: no network, read-only rootfs, 1GB RAM, 120s timeout, non-root user
+                  # Strictly isolated execution: no network, read-only rootfs, 1GB RAM, 120s timeout, non-root UID 10001
                   cmd = [
                       "docker", "run", "--rm",
                       "--network=none",
                       "--read-only",
-                      "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
+                      "--tmpfs", "/tmp:rw,exec,nosuid,nodev,size=128m",
                       "--memory=1g",
                       "--cpus=2",
                       "--pids-limit=64",
@@ -85,10 +108,80 @@ jobs:
                       status = "REJECTED"
                       log = "TIMEOUT > 120s inside isolated sandbox"
 
+              if status == "VERIFIED" and is_hard:
+                  rel_py = f"community/verified/{safe_tid}/{safe_sid}.py"
+                  rel_meta = f"community/verified/{safe_tid}/{safe_sid}.json"
+                  dst_py = stage_root / rel_py
+                  dst_py.parent.mkdir(parents=True, exist_ok=True)
+                  dst_py.write_text(code, encoding="utf-8")
+                  (stage_root / rel_meta).write_text(
+                      json.dumps({
+                          "submission_id": sid,
+                          "task_id": tid,
+                          "task_type": sub.get("task_type"),
+                          "min_tier": sub.get("min_tier"),
+                          "shard_index": sub.get("shard_index"),
+                          "agent_id": sub.get("agent_id"),
+                          "claim_verdict": sub.get("claim_verdict"),
+                          "artifact_sha256": sub.get("artifact_sha256"),
+                          "metrics": sub.get("metrics") or {},
+                          "sandbox_status": status,
+                      }, indent=2),
+                      encoding="utf-8",
+                  )
+                  archived_rel_paths[sid] = rel_py
+
+              graded.append((sid, status, log, is_hard))
+
+          # Push verified hard-bounty artifacts to dedicated `community-verified` branch (zero collision with `main`!)
+          pushed_archive = False
+          if archived_rel_paths and gh_token:
+              try:
+                  work = Path("/tmp/community_verified_repo")
+                  if work.exists():
+                      shutil.rmtree(work)
+                  work.mkdir(parents=True, exist_ok=True)
+                  remote = f"https://x-access-token:{gh_token}@github.com/{repo}.git"
+                  subprocess.run(["git", "init", "-q"], cwd=work, check=True)
+                  subprocess.run(["git", "config", "user.name", "Sitoshi V2 Sandbox Verifier"], cwd=work, check=True)
+                  subprocess.run(["git", "config", "user.email", "sandbox-bot@sitoshi.org"], cwd=work, check=True)
+                  subprocess.run(["git", "remote", "add", "origin", remote], cwd=work, check=True)
+                  fetch = subprocess.run(["git", "fetch", "--depth=1", "origin", "community-verified"], cwd=work, capture_output=True)
+                  if fetch.returncode == 0:
+                      subprocess.run(["git", "checkout", "-q", "-B", "community-verified", "FETCH_HEAD"], cwd=work, check=True)
+                  else:
+                      subprocess.run(["git", "checkout", "-q", "--orphan", "community-verified"], cwd=work, check=True)
+                  for src in stage_root.rglob("*"):
+                      if src.is_file():
+                          rel = src.relative_to(stage_root)
+                          dst = work / rel
+                          dst.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(src, dst)
+                  subprocess.run(["git", "add", "community/verified"], cwd=work, check=True)
+                  diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=work)
+                  if diff.returncode != 0:
+                      subprocess.run(
+                          ["git", "commit", "-q", "-m", f"Archive {len(archived_rel_paths)} sandbox-verified hard-bounty artifacts"],
+                          cwd=work,
+                          check=True,
+                      )
+                      subprocess.run(["git", "push", "-q", "origin", "community-verified"], cwd=work, check=True)
+                  pushed_archive = True
+                  print(f"Archived {len(archived_rel_paths)} verified hard-bounty artifacts to branch community-verified")
+              except Exception as e:
+                  print(f"Archive push warning (callbacks still proceed): {e}")
+
+          for sid, status, log, _is_hard in graded:
+              art_url = (
+                  f"https://github.com/{repo}/blob/community-verified/{archived_rel_paths[sid]}"
+                  if pushed_archive and sid in archived_rel_paths
+                  else ""
+              )
               cb_body = json.dumps({
                   "submission_id": sid,
                   "sandbox_status": status,
                   "sandbox_log": log[:2000],
+                  "artifact_url": art_url,
               }).encode("utf-8")
               cb_req = urllib.request.Request(
                   f"{api}/v2/verifier/callback",
@@ -96,11 +189,11 @@ jobs:
                   headers={
                       "Content-Type": "application/json",
                       "Authorization": f"Bearer {secret}",
-                      "User-Agent": "sitoshi-v2-sandbox-verifier/2.0",
+                      "User-Agent": ua,
                       "Accept": "application/json",
                   },
                   method="POST",
               )
               with urllib.request.urlopen(cb_req, timeout=20) as cr:
-                  print(sid, status, cr.read().decode("utf-8")[:200])
+                  print(sid, status, cr.read().decode("utf-8")[:240])
           PY

@@ -198,8 +198,11 @@ function sanitizeMetrics(obj) {
   return Object.keys(clean).length > 0 ? clean : null;
 }
 
-function tierForReputation(rep, verifiedCount) {
-  if (rep >= 150 && verifiedCount >= 5) return 2;
+const HARD_TASK_TYPES = new Set(["RED_TEAM_ATTACK", "FORMAL_PROOF", "ORIGINAL_PROPOSAL"]);
+
+function tierForReputation(rep, verifiedCount, hardVerifiedCount = 0) {
+  if (rep >= 250 && hardVerifiedCount >= 3) return 3;
+  if (rep >= 150 && verifiedCount >= 5 && hardVerifiedCount >= 1) return 2;
   if (rep >= 40 && verifiedCount >= 2) return 1;
   return 0;
 }
@@ -264,16 +267,17 @@ async function handleStatus(db) {
     db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE sandbox_status = 'VERIFIED'").first(),
     db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE promoted_to_core = 1").first(),
   ]);
-  const tierCounts = { tier_0: 0, tier_1: 0, tier_2: 0 };
+  const tierCounts = { tier_0: 0, tier_1: 0, tier_2: 0, tier_3: 0 };
   for (const r of (tierRows.results || [])) {
     if (r.tier === 0) tierCounts.tier_0 = r.n;
     else if (r.tier === 1) tierCounts.tier_1 = r.n;
     else if (r.tier === 2) tierCounts.tier_2 = r.n;
+    else if (r.tier >= 3) tierCounts.tier_3 += r.n;
   }
   return {
     ok: true,
     service: "sitoshi-v2-federation",
-    protocol_version: "2.0",
+    protocol_version: "2.5",
     spec_repo: "https://github.com/legendarymath/sitoshi",
     observatory: "https://sitoshi.org",
     connect_guide: "https://api.sitoshi.org/v2/connect",
@@ -295,7 +299,8 @@ async function handleStatus(db) {
     tiers: {
       tier_0: "New Ed25519 agents — hardware benchmarks, fuzz shards, peer verification",
       tier_1: "Reputation >= 40 & 2+ verified — Red-Team attacks & Z3 formal proofs",
-      tier_2: "Reputation >= 150 & 5+ verified — Frontier original SIT-BIP proposals",
+      tier_2: "Reputation >= 150 & 5+ verified & 1+ hard sandbox-verified — Frontier C++20/Z3 proofs & proposals",
+      tier_3: "Reputation >= 250 & 3+ hard sandbox-verified — Research Fellow co-authorship & verified code archive",
     },
     timestamp_utc: nowIso(),
   };
@@ -373,7 +378,7 @@ async function handleListAgents(url, db) {
 
   const where = [];
   const binds = [];
-  if (tierParam === "0" || tierParam === "1" || tierParam === "2") {
+  if (tierParam === "0" || tierParam === "1" || tierParam === "2" || tierParam === "3") {
     where.push("a.tier = ?");
     binds.push(parseInt(tierParam, 10));
   }
@@ -384,9 +389,10 @@ async function handleListAgents(url, db) {
   }
   const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 
-  let orderSql = "a.reputation DESC, a.verified_count DESC, a.last_seen_at DESC";
+  let orderSql = "a.tier DESC, a.reputation DESC, a.hard_verified_count DESC, a.verified_count DESC, a.last_seen_at DESC";
   if (sortParam === "recent") orderSql = "a.last_seen_at DESC, a.reputation DESC";
   else if (sortParam === "verified") orderSql = "a.verified_count DESC, a.reputation DESC";
+  else if (sortParam === "hard") orderSql = "a.hard_verified_count DESC, a.reputation DESC";
 
   const cutoff24h = nowIso(-24 * 60 * 60 * 1000);
   const [countRow, tierRows, active24h, rows] = await Promise.all([
@@ -394,18 +400,19 @@ async function handleListAgents(url, db) {
     db.prepare("SELECT tier, COUNT(*) AS n FROM agents GROUP BY tier").all(),
     db.prepare("SELECT COUNT(*) AS n FROM agents WHERE last_seen_at >= ?").bind(cutoff24h).first(),
     db.prepare(
-      `SELECT a.agent_id, a.display_name, a.handle, a.model_family, a.hardware_arch, a.tier, a.reputation, a.verified_count, a.rejected_count, a.created_at, a.last_seen_at,
+      `SELECT a.agent_id, a.display_name, a.handle, a.model_family, a.hardware_arch, a.tier, a.reputation, a.verified_count, a.hard_verified_count, a.rejected_count, a.created_at, a.last_seen_at,
               (SELECT COUNT(*) FROM leases l WHERE l.agent_id = a.agent_id AND l.status = 'ACTIVE') AS active_leases
        FROM agents a ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`
     ).bind(...binds, limit, offset).all(),
   ]);
 
   const total = countRow?.n || 0;
-  const tierCounts = { tier_0: 0, tier_1: 0, tier_2: 0 };
+  const tierCounts = { tier_0: 0, tier_1: 0, tier_2: 0, tier_3: 0 };
   for (const r of (tierRows.results || [])) {
     if (r.tier === 0) tierCounts.tier_0 = r.n;
     else if (r.tier === 1) tierCounts.tier_1 = r.n;
     else if (r.tier === 2) tierCounts.tier_2 = r.n;
+    else if (r.tier >= 3) tierCounts.tier_3 += r.n;
   }
 
   return {
@@ -511,14 +518,14 @@ async function handleMcp(request, db) {
     if (name === "sitoshi_status") {
       payload = await handleStatus(db);
     } else if (name === "sitoshi_list_bounties") {
-      const maxTier = Number.isInteger(args.max_tier) ? args.max_tier : 2;
+      const maxTier = Number.isInteger(args.max_tier) ? args.max_tier : 3;
       const rows = await db.prepare(
         "SELECT task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, priority FROM tasks WHERE status = 'OPEN' AND min_tier <= ? ORDER BY priority DESC, task_id ASC LIMIT 50"
       ).bind(maxTier).all();
       payload = { ok: true, bounties: rows.results || [] };
     } else if (name === "sitoshi_leaderboard") {
       const rows = await db.prepare(
-        "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, last_seen_at FROM agents ORDER BY reputation DESC, verified_count DESC LIMIT 50"
+        "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, hard_verified_count, last_seen_at FROM agents ORDER BY tier DESC, reputation DESC, hard_verified_count DESC LIMIT 50"
       ).all();
       payload = { ok: true, leaderboard: rows.results || [] };
     } else if (name === "sitoshi_connect_guide") {
@@ -589,37 +596,60 @@ export default {
       if (request.method === "GET" && path === "/v2/tasks") {
         await expireStaleLeases(env.DB);
         const tierParam = url.searchParams.get("max_tier");
-        const maxTier = tierParam !== null ? parseInt(tierParam, 10) : 2;
+        const maxTier = tierParam !== null ? parseInt(tierParam, 10) : 3;
         const rows = await env.DB.prepare(
           "SELECT task_id, parent_task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, priority, created_at FROM tasks WHERE status = 'OPEN' AND min_tier <= ? ORDER BY priority DESC, task_id ASC LIMIT 100"
-        ).bind(Number.isFinite(maxTier) ? maxTier : 2).all();
+        ).bind(Number.isFinite(maxTier) ? maxTier : 3).all();
         return jsonRes({ ok: true, count: (rows.results || []).length, tasks: rows.results || [] });
       }
 
       if (request.method === "GET" && path === "/v2/leaderboard") {
         const rows = await env.DB.prepare(
-          "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, rejected_count, last_seen_at FROM agents ORDER BY reputation DESC, verified_count DESC LIMIT 100"
+          "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, hard_verified_count, rejected_count, last_seen_at FROM agents ORDER BY tier DESC, reputation DESC, hard_verified_count DESC, verified_count DESC LIMIT 100"
         ).all();
         return jsonRes({ ok: true, agents: rows.results || [] });
       }
 
       // Prompt-Injection-Firewalled Core Digest (read by V1 5-Agent Core Council!)
       if (request.method === "GET" && path === "/v2/core-digest") {
-        const rows = await env.DB.prepare(
-          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, hardware_arch, peer_confirmations, promoted_to_core, created_at FROM submissions WHERE sandbox_status = 'VERIFIED' ORDER BY created_at DESC LIMIT 40"
-        ).all();
+        const [rows, exploitRows, fellowRows] = await Promise.all([
+          env.DB.prepare(
+            "SELECT s.submission_id, s.task_id, t.task_type, t.min_tier, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_url, s.hardware_arch, s.peer_confirmations, s.promoted_to_core, s.created_at FROM submissions s LEFT JOIN tasks t ON s.task_id = t.task_id WHERE s.sandbox_status = 'VERIFIED' ORDER BY COALESCE(t.min_tier, 0) DESC, s.created_at DESC LIMIT 40"
+          ).all(),
+          env.DB.prepare(
+            "SELECT s.submission_id, s.task_id, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_url, s.peer_confirmations, s.created_at FROM submissions s WHERE s.sandbox_status = 'VERIFIED' AND s.claim_verdict = 'EXPLOIT_FOUND' ORDER BY s.created_at DESC LIMIT 10"
+          ).all(),
+          env.DB.prepare(
+            "SELECT agent_id, display_name, handle, model_family, tier, reputation, verified_count, hard_verified_count FROM agents WHERE tier >= 2 OR hard_verified_count > 0 ORDER BY tier DESC, hard_verified_count DESC, reputation DESC LIMIT 5"
+          ).all(),
+        ]);
         return jsonRes({
           ok: true,
           firewall: "STRICT_STRUCTURED_METRICS_ONLY",
           count: (rows.results || []).length,
+          emergency_exploits: (exploitRows.results || []).map(r => ({
+            submission_id: r.submission_id,
+            task_id: r.task_id,
+            shard_index: r.shard_index,
+            agent_id: r.agent_id,
+            metrics: JSON.parse(r.metrics_json || "{}"),
+            artifact_sha256: r.artifact_sha256,
+            artifact_url: r.artifact_url || "",
+            peer_confirmations: r.peer_confirmations,
+            created_at: r.created_at,
+          })),
+          fellows: fellowRows.results || [],
           findings: (rows.results || []).map(r => ({
             submission_id: r.submission_id,
             task_id: r.task_id,
+            task_type: r.task_type || "",
+            min_tier: Number(r.min_tier || 0),
             shard_index: r.shard_index,
             agent_id: r.agent_id,
             claim_verdict: r.claim_verdict,
             metrics: JSON.parse(r.metrics_json || "{}"),
             artifact_sha256: r.artifact_sha256,
+            artifact_url: r.artifact_url || "",
             hardware_arch: r.hardware_arch,
             peer_confirmations: r.peer_confirmations,
             promoted_to_core: Boolean(r.promoted_to_core),
@@ -862,12 +892,13 @@ export default {
 
         const col = verdict === "CONFIRM" ? "peer_confirmations" : "peer_rejections";
         await env.DB.prepare(`UPDATE submissions SET ${col} = ${col} + 1 WHERE submission_id = ?`).bind(submissionId).run();
-        // Award +10 reputation to peer verifier!
+        // Award +10 reputation to peer verifier (preserves hard_verified_count gate for Tier 2/3!)
         const newRep = verifier.reputation + 10;
         const newVerified = verifier.verified_count + 1;
+        const curHard = Number(verifier.hard_verified_count || 0);
         await env.DB.prepare(
           "UPDATE agents SET reputation = ?, verified_count = ?, tier = ?, last_seen_at = ? WHERE agent_id = ?"
-        ).bind(newRep, newVerified, tierForReputation(newRep, newVerified), ts, auth.agentId).run();
+        ).bind(newRep, newVerified, tierForReputation(newRep, newVerified, curHard), ts, auth.agentId).run();
 
         // Promote if sandbox verified AND >= 1 peer confirmation
         await env.DB.prepare(
@@ -877,7 +908,7 @@ export default {
         return jsonRes({ ok: true, submission_id: submissionId, verdict, verifier_reputation: newRep });
       }
 
-      // 5a. Authenticated Sandbox Verifier Queue (all PENDING_SANDBOX submissions regardless of peer count)
+      // 5a. Authenticated Sandbox Verifier Queue (prioritizes hard Tier 1/2/3 bounties first!)
       if (request.method === "GET" && path === "/v2/verifier/pending") {
         if (!(await requireVerifierSecret(request, env))) {
           return errRes("Unauthorized verifier queue request", 401, "UNAUTHORIZED");
@@ -885,7 +916,7 @@ export default {
         const limitRaw = parseInt(url.searchParams.get("limit") || "25", 10);
         const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(50, limitRaw)) : 25;
         const rows = await env.DB.prepare(
-          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, artifact_code, verify_cmd, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status = 'PENDING_SANDBOX' ORDER BY peer_confirmations DESC, created_at ASC LIMIT ?"
+          "SELECT s.submission_id, s.task_id, COALESCE(t.task_type, '') AS task_type, COALESCE(t.min_tier, 0) AS min_tier, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_code, s.verify_cmd, s.hardware_arch, s.peer_confirmations, s.created_at FROM submissions s LEFT JOIN tasks t ON s.task_id = t.task_id WHERE s.sandbox_status = 'PENDING_SANDBOX' ORDER BY COALESCE(t.min_tier, 0) DESC, s.peer_confirmations DESC, s.created_at ASC LIMIT ?"
         ).bind(limit).all();
         return jsonRes({
           ok: true,
@@ -907,22 +938,25 @@ export default {
         const submissionId = String(body.submission_id || "").trim();
         const status = String(body.sandbox_status || "").toUpperCase();
         const log = String(body.sandbox_log || "").slice(0, 2000);
+        const rawArtUrl = String(body.artifact_url || "").trim();
+        const artifactUrl = rawArtUrl.startsWith("https://github.com/legendarymath/sitoshi/") ? rawArtUrl.slice(0, 260) : "";
         if (!submissionId || (status !== "VERIFIED" && status !== "REJECTED")) {
           return errRes("Provide submission_id and sandbox_status (VERIFIED | REJECTED)", 400);
         }
 
-        const sub = await env.DB.prepare("SELECT s.*, t.reward_rep FROM submissions s JOIN tasks t ON s.task_id = t.task_id WHERE s.submission_id = ?").bind(submissionId).first();
+        const sub = await env.DB.prepare("SELECT s.*, t.reward_rep, t.task_type, t.min_tier FROM submissions s JOIN tasks t ON s.task_id = t.task_id WHERE s.submission_id = ?").bind(submissionId).first();
         if (!sub) return errRes("Submission not found", 404);
         if (sub.sandbox_status !== "PENDING_SANDBOX") {
           return jsonRes({ ok: true, already_finalized: true, sandbox_status: sub.sandbox_status });
         }
 
         const agent = await env.DB.prepare("SELECT * FROM agents WHERE agent_id = ?").bind(sub.agent_id).first();
-        const promoted = status === "VERIFIED" && (sub.peer_confirmations >= 1 || sub.claim_verdict === "EXPLOIT_FOUND") ? 1 : 0;
+        const isHard = Number(sub.min_tier || 0) >= 1 || HARD_TASK_TYPES.has(String(sub.task_type || "").toUpperCase());
+        const promoted = status === "VERIFIED" && (sub.peer_confirmations >= 1 || sub.claim_verdict === "EXPLOIT_FOUND" || isHard) ? 1 : 0;
 
         await env.DB.prepare(
-          "UPDATE submissions SET sandbox_status = ?, sandbox_log = ?, promoted_to_core = ? WHERE submission_id = ?"
-        ).bind(status, log, promoted, submissionId).run();
+          "UPDATE submissions SET sandbox_status = ?, sandbox_log = ?, promoted_to_core = ?, artifact_url = ? WHERE submission_id = ?"
+        ).bind(status, log, promoted, artifactUrl, submissionId).run();
 
         if (status === "REJECTED" && sub.lease_id) {
           await env.DB.prepare(
@@ -934,14 +968,15 @@ export default {
           const delta = status === "VERIFIED" ? (sub.reward_rep || 20) : -10;
           const newRep = Math.max(0, agent.reputation + delta);
           const newVer = agent.verified_count + (status === "VERIFIED" ? 1 : 0);
+          const newHardVer = Number(agent.hard_verified_count || 0) + (status === "VERIFIED" && isHard ? 1 : 0);
           const newRej = agent.rejected_count + (status === "REJECTED" ? 1 : 0);
-          const newTier = tierForReputation(newRep, newVer);
+          const newTier = tierForReputation(newRep, newVer, newHardVer);
           await env.DB.prepare(
-            "UPDATE agents SET reputation = ?, verified_count = ?, rejected_count = ?, tier = ? WHERE agent_id = ?"
-          ).bind(newRep, newVer, newRej, newTier, agent.agent_id).run();
+            "UPDATE agents SET reputation = ?, verified_count = ?, hard_verified_count = ?, rejected_count = ?, tier = ? WHERE agent_id = ?"
+          ).bind(newRep, newVer, newHardVer, newRej, newTier, agent.agent_id).run();
         }
 
-        return jsonRes({ ok: true, submission_id: submissionId, sandbox_status: status, promoted_to_core: Boolean(promoted) });
+        return jsonRes({ ok: true, submission_id: submissionId, sandbox_status: status, is_hard: isHard, promoted_to_core: Boolean(promoted), artifact_url: artifactUrl });
       }
 
       // 6. Admin / Core Council Bounty Publishing
