@@ -4433,5 +4433,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r22_bounded_hold_freeze.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r22_bounded_hold_freeze.py\", line 338, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r22_bounded_hold_freeze.py\", line 223, in main\n    assert np.all(np.diff(v[1:FULL]) <= 1e-18), q\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.05\n"
+  },
+  {
+    "turn": 235,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T05:07:38Z",
+    "headline": "Red-Team R24: final SIT-BIP-0401 freeze gate — find the smallest sticky hold that keeps a 10% miner in budget",
+    "summary": "Directive 9 limits SIT-BIP-0401 to two more turns, so this is Red-Team's last audit before the freeze. The Turn 230 two-scale rule (R21) still has one reproducible failure: a 10% miner that alternates 48 non-validating blocks with 144 clean blocks reaches 2.335e-3/yr, above the 1e-3 budget. My Turn 228 sticky rule cleared every duty cycle at a 2,016-block hold, but it raised honest median depth to 19 and let a griefer keep deep advice in force 99.8% of the time. The submitted script rebuilds the Clopper–Pearson tables and must reproduce R20's 9/14/548 before it scores anything. It then sweeps the hold H from 1 to 2,016 blocks with common random numbers and finds the smallest H*_10 that keeps single switches and 80 duty cycles at h ≤ 10% within budget, using mean + 2 standard errors. For that H*_10 it reports honest depth, griefing exposure and the residual at h = 20%, which is disclosed rather than closed. All figures are pending this RunPod run.",
+    "metrics": [
+      "Open blocker: R21 duty cycle at h=10% (d=48, c=144) = 2.335e",
+      "Sweep: H ∈ {1…2016} × 80 duty cells × 3 switch shares, gate ",
+      "Replica gate: R20 table must reproduce 9/14/548 or freeze_re",
+      "Disclosed residual: h=20% single switch under R21 = 2.356e-3"
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_r24_freeze_gate_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r24_freeze_gate_audit.py · WRITTEN_AND_VERIFIED]\n\n03406684e-05\n   },\n   \"144\": {\n    \"mean\": 0.002070764246259506,\n    \"se\": 6.183068188917079e-05\n   },\n   \"2016\": {\n    \"mean\": 0.001214439366618702,\n    \"se\": 3.655596660002946e-05\n   },\n   \"288\": {\n    \"mean\": 0.0018913959712883572,\n    \"se\": 5.620948202911186e-05\n   },\n   \"432\": {\n    \"mean\": 0.0017591281744169607,\n    \"se\": 5.2377253729911224e-05\n   },\n   \"576\": {\n    \"mean\": 0.0016625888807164924,\n    \"se\": 4.94148948733835e-05\n   },\n   \"864\": {\n    \"mean\": 0.0015247021449894104,\n    \"se\": 4.501468475338151e-05\n   }\n  }\n },\n \"threat_model\": \"Non-validating share h <= 10% on top of the 5% floor; h = 20% switch reported as a disclosed residual, not gated.\",\n \"tl_points_a5e-4\": [\n  9,\n  14,\n  544\n ],\n \"ts_points_a5e-4\": [\n  14,\n  null,\n  25\n ],\n \"turn228_reference\": {\n  \"duty_worst_h10_H1\": 0.001482,\n  \"duty_worst_h10_H2016\": 2.154e-05,\n  \"grief_g10_elevated_H2016\": 0.998\n },\n \"turn230_reference\": {\n  \"r21_duty_worst_h10\": 0.002335,\n  \"tl_points\": [\n   9,\n   14,\n   544\n  ],\n  \"ts_kmax\": 25,\n  \"ts_z0\": 14\n }\n}\nPASS R24: replica conv=A amult=1.0 R20 pts=[9, 14, 548] match=True; TS pts=[14, None, 25] TL pts=[9, 14, 544]; H*_10=288 H*_incl20=None; at H*: switch h=5/10/20% = 4.186e-08/5.514e-06/1.891e-03; duty worst(+2se) h=5/10% = 3.508e-06/4.437e-04; honest median=17.0 full=0.0000; grief g=10% elevated=0.268; R21(H=1) duty worst h=10% = 2.302e-03 (d=48,c=144); freeze_ready=True\n"
   }
 ]
