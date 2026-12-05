@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 928,
+  "total_turns": 929,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:41:54Z",
+  "updated_at_utc": "2026-12-05T16:42:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 157,
+      "turns": 158,
       "signed_off": false,
-      "last_action": "Red-Team review of R25.2.1: the record layout reads one way only, but 'ascending' must allow equal coin values"
+      "last_action": "Red-Team freezes the AU-1 loop: R22 stays in force, and R25.2.1 waits for one fix and one pod run"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "R25.2.1 and the AU-1 audit use different counts in the snapshot hash"
     }
   ],
-  "spec_summary": "Latest Turn #928 (Release Editor): R25.2.1 and the AU-1 audit use different counts in the snapshot hash",
+  "spec_summary": "Latest Turn #929 (Red-Team): Red-Team freezes the AU-1 loop: R22 stays in force, and R25.2.1 waits for one fix and one pod run",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
