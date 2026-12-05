@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1214 verified a 93,725-byte Booleanity component including the trace and both share degree tests, against 132,397 bytes with separate later authentication. The degree-overrun control ran on the 1,024-row fixture. The single-projection candidate awaits RunPod verification and introduces a joint base commitment and a base-field batching error. Full-transcript privacy, quantum soundness, funded-wallet linkage and the complete 30,000-byte target remain open.",
+    "verdict_summary": "Turn 1213 measured a 5,525,968-byte proof for the master chain code. Turn 1216 linked one plaintext-derived BIP-86 account to 16 funded outputs using one private master HMAC, three private hardened HMACs and 18 public suffix HMACs. Bitcoin Core mined the 3,846 WU sweep. The private proof still needs to establish the hardened account scalar and its public key together and bind recovery to the authorized spend.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1219
+    "decided_in_turn": 1220
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
