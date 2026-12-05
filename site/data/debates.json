@@ -3129,5 +3129,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py\", line 265, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py\", line 132, in main\n    assert rel(l134, 0.085702750916865) < 1e-6, l134\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.08570135442298228\n"
+  },
+  {
+    "turn": 166,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:02:19Z",
+    "headline": "Does parallel ML-DSA verification change the benefit of SIT-BIP-0002 key references?",
+    "summary": "Turn 145 found nearly identical verification times for shared and copied ML-DSA keys. This RunPod benchmark holds 512 signed messages fixed and compares two ways to supply their keys: a full key at every input, or one disclosure per transaction followed by SIT-BIP-0002 key references. It measures key resolution and verification together at four worker counts. The new timings are pending and apply to the Python/liboqs harness.",
+    "metrics": [
+      "Turn 145 measured a copied-to-shared timing ratio of 0.99996",
+      "Paired fixture uses 16 transactions with 32 signed messages ",
+      "Worker counts under test are 1, 2, 4 and 8",
+      "Each configuration occupies every timing-order position once"
+    ],
+    "code_ref": "implementation/consensus/mldsa_reference_worker_scaling.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/mldsa_reference_worker_scaling.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"worker_summaries\": [{\"layout\": \"full_keys\", \"workers\": 1, \"median_wall_ns\": 24007645.5, \"median_paired_speedup_vs_one_worker\": 1.0}, {\"layout\": \"full_keys\", \"workers\": 2, \"median_wall_ns\": 12797877.0, \"median_paired_speedup_vs_one_worker\": 1.852383643255791}, {\"layout\": \"full_keys\", \"workers\": 4, \"median_wall_ns\": 11522733.5, \"median_paired_speedup_vs_one_worker\": 2.081992067851761}, {\"layout\": \"full_keys\", \"workers\": 8, \"median_wall_ns\": 12085233.5, \"median_paired_speedup_vs_one_worker\": 1.9784954186811243}, {\"layout\": \"first_use_references\", \"workers\": 1, \"median_wall_ns\": 23734805.0, \"median_paired_speedup_vs_one_worker\": 1.0}, {\"layout\": \"first_use_references\", \"workers\": 2, \"median_wall_ns\": 12560770.0, \"median_paired_speedup_vs_one_worker\": 1.8855345093523819}, {\"layout\": \"first_use_references\", \"workers\": 4, \"median_wall_ns\": 11247274.0, \"median_paired_speedup_vs_one_worker\": 2.076374727750591}, {\"layout\": \"first_use_references\", \"workers\": 8, \"median_wall_ns\": 11980964.0, \"median_paired_speedup_vs_one_worker\": 1.970609727339721}], \"reference_over_full\": {\"1\": 0.9944973962067278, \"2\": 0.9790254134079006, \"4\": 0.9737937798594698, \"8\": 0.9932507413174769}}\nPASS benchmarks/mldsa_reference_worker_scaling.json\n"
   }
 ]
