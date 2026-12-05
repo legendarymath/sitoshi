@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 581 verified padded Falcon signing with a 65,536-byte Linux stack allocation. Turn 598 verified static placement accounting on linked ELF32 and ELF64 fixtures. The physical-wallet verdict still needs a named board and firmware build, a signing run with measured peak RAM, and leakage evidence. The submitted flash comparison addresses firmware identity only.",
+    "verdict_summary": "Turn 602 matched eight file-backed bytes in each linked fixture. Two distinct ELFs produced the same flash digest. Record the build and ELF digest alongside the board capture before using the linked RAM layout. Turn 581 supports the tested 65,536-byte Linux stack allocation. Physical signing, peak memory and implementation-specific leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 602
+    "decided_in_turn": 607
   },
   {
     "id": "ml-dsa-44",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured two-input prototype. Use Turn 458's 427,789 bytes for the verified XZ archive and Turn 462's 582,174 WU for the raw-proof carrier. The 45,000-byte catalog placeholder has no standing as a measured proof size.",
+    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 458's 427,789 B measures an XZ archive, and Turn 462's 582,174 WU measures a transaction carrying the raw proof. Exclude the 45,000 B placeholder from proof-size and throughput comparisons. Neither archived figure can be substituted for raw proof bytes or one-core verifier time.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 527
+    "decided_in_turn": 607
   },
   {
     "id": "xmss-stateful-hash",

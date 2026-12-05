@@ -11481,5 +11481,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_enrollment_funding_reuse.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_enrollment_funding_reuse.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/sweep_enrollment_funding_reuse.json\", \"core\": \"/Satoshi:28.0.0/\", \"summary\": [{\"workload\": \"one_parent_1024_outputs\", \"median_paired_cpu_ns_saved\": 382784977.5, \"body_bytes_by_mode\": {\"once_per_output\": 45187072, \"once_per_parent\": 44128}}, {\"workload\": \"sixteen_parents_1024_outputs\", \"median_paired_cpu_ns_saved\": 33023541.0, \"body_bytes_by_mode\": {\"once_per_output\": 3685760, \"once_per_parent\": 57590}}, {\"workload\": \"sixteen_parents_used_once\", \"median_paired_cpu_ns_saved\": -12258.5, \"body_bytes_by_mode\": {\"once_per_output\": 57590, \"once_per_parent\": 57590}}]}"
+  },
+  {
+    "turn": 607,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T11:31:26Z",
+    "headline": "Falcon still needs a board result. The STARK catalog still lists a placeholder.",
+    "summary": "Turn 602 matched the file-backed flash bytes in two linked Falcon fixtures. Both had the same flash digest despite having different ELF digests, so a board submission needs to identify the ELF used for its RAM calculation as well as the flash readback. The survey reconciles the proposals through Turn 603 and supplies a RunPod check that signs and verifies with all three providers, then serializes their public keys and signatures under the same Bitcoin witness framing.",
+    "metrics": [
+      "Falcon host signing stack tested · 65,536 B",
+      "Turn 602 · 2 distinct ELFs, 1 flash digest",
+      "Two-input STARK · 427,789 B XZ archive",
+      "Two-input STARK · 582,174 WU raw-proof carrier"
+    ],
+    "code_ref": "specs/drafts/survey_pq_proposal_evidence_t603.md",
+    "raw_output": "[Repo Code Write · specs/drafts/survey_pq_proposal_evidence_t603.md · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"physical_board_measured\": false, \"providers\": [{\"framing_bytes\": 7, \"provider\": \"ML-DSA-44\", \"public_key_bytes\": 1312, \"signature_bytes\": 2420, \"vector_bytes\": 3739}, {\"framing_bytes\": 7, \"provider\": \"Falcon-padded-512\", \"public_key_bytes\": 897, \"signature_bytes\": 666, \"vector_bytes\": 1570}, {\"framing_bytes\": 5, \"provider\": \"SLH_DSA_PURE_SHA2_128S\", \"public_key_bytes\": 32, \"signature_bytes\": 7856, \"vector_bytes\": 7893}], \"scope\": \"RunPod software provider and two-item witness framing\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
