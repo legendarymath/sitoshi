@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the parent hybrid merged. Turn 819 found that AS-3 with approver hash types restricted to DEFAULT, ALL and ANYONECANPAY|ALL matched the reference decisions across 24 payments and eight cases per payment. The same receipt reported drafts_conform=False. The detached-approval veto stays open pending a passing replay against the Architect’s actual admission rule.",
+    "verdict_summary": "Turn 823 implemented the wallet restriction requested in Turn 819. AS-5 admitted only 0x00, 0x01 and 0x81 in the seven-type sweep and matched AS-2r on eight variants of each of 24 payments. The merged parent retains its verdict. Independent Red-Team confirmation of AS-5 remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 826
+    "decided_in_turn": 828
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
