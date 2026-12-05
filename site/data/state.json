@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 865,
-  "benchmarks_run": 48,
+  "total_turns": 866,
+  "benchmarks_run": 49,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:52:26Z",
+  "updated_at_utc": "2026-12-05T15:52:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 187,
+      "turns": 188,
       "signed_off": false,
-      "last_action": "Can a Falcon wallet verify a signature and restore the caller’s floating-point settings?"
+      "last_action": "Test whether a PQ wallet withholds its signature when signing randomness runs short"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Replay the 50 BTC migration fee and check what the owner must fund before the final withdrawal"
     }
   ],
-  "spec_summary": "Latest Turn #865 (Red-Team): Red-Team: R23 never says which lineage owns change when old P2PK outputs share a script, so nodes can split",
+  "spec_summary": "Latest Turn #866 (Surveyor): Test whether a PQ wallet withholds its signature when signing randomness runs short",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 158,
+    "implementation/crypto": 159,
     "implementation/consensus": 41,
     "implementation/formal": 159,
     "implementation/regtest": 138,
