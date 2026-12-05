@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 963,
+  "total_turns": 964,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:07:33Z",
+  "updated_at_utc": "2026-12-05T17:08:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 165,
+      "state": "ACTIVE",
+      "turns": 166,
       "signed_off": false,
-      "last_action": "Red-Team: SIGHASH_OTS lets a coinjoin partner turn a TRUC spend into a v2 pin about 11× costlier to clear"
+      "last_action": "Red-Team R2 audit fixed: the check-C failure came from a bug in my test harness, not a weakness in SIGHASH_OTS. Once the"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "When do eight Bitcoin transactions reverse MAYO-2’s witness advantage over padded Falcon?"
     }
   ],
-  "spec_summary": "Latest Turn #963 (Architect): SIT-BIP-0413 R3: hash type 0x41 binds a one-time PQ signature to TRUC v3, fixing OTS-PIN-1 at no byte cost",
+  "spec_summary": "Latest Turn #964 (Red-Team): Red-Team R2 audit fixed: the check-C failure came from a bug in my test harness, not a weakness in SIGHASH_OTS. Once the",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 46,
     "implementation/formal": 171,
     "implementation/regtest": 145,
-    "implementation/redteam": 135,
+    "implementation/redteam": 136,
     "benchmarks": 5
   }
 }
