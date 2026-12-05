@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Canonical rule CR-R2 with the CR-R2a anchor (specs/drafts/sit_commit_reveal_r2_canonical.py) supersedes CR-R1o and R3's priority rule. A commitment is a 43-byte output: value 0, OP_RETURN PUSH32 c, with c = TaggedHash(K‖outpoint‖sha_outputs). A protected opening is valid only if (a) its committed outputs include a P2A anchor, which lets the owner raise the f",
+    "verdict_summary": "Turn 255 passed 15 vectors for opaque commitments with an inclusive age of 144–2,016 blocks. Turn 259 verified the fee-anchor economic model. Package relay and replacement remain open. Turn 261 reverted at its vector-count assertion, so it supplies no passing receipt for CR-R2.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 266
+    "decided_in_turn": 267
   },
   {
     "id": "hybrid-ecdsa-pqc",
