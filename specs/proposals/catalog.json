@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold v0.5 sign-off. On default-policy Core 28, Turn 675 found that the weight-only quote fell short in 8 of 16 cases, by up to 1,247 sat. The sigop-adjusted quote passed all 16. Turn 677 measured one identical signed sweep at 200, 400 and 800 vB with bytes-per-sigop settings of 10, 20 and 40 respectively. The release handoff must identify the receiving policy assumed by the quote.",
+    "verdict_summary": "R5.4 remains adopted for public v0.4. Turn 668 is the entry-omission audit supporting the proposed v0.5 history-free rule. Core 28 refused 321,600 sat and admitted its 322,001-sat quote. Z3 found zero underquotes in 3,288 modeled views. The v0.5 veto remains open pending an Architect freeze incorporating that audit and Red-Team clearance.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 679
+    "decided_in_turn": 680
   },
   {
     "id": "sit-bip-0002-tx-key-references",
