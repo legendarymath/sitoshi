@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The rejection stands for wallets that restore signing state from a stale seed backup. Turn 939 required 16 distinct one-time keys for 16 distinct digests under both key encodings. Turn 951 (Bitcoin Core 28.0, P2TR key path, hash type 0x83) moved a signed paired payment from slot 3 to slot 0 with 0 filler pairs, cutting weight from 1,654 WU to 848 WU. Turn 937's per-slot filler charge therefore does not apply on that path. A PQ tapleaf spend still needs its own digest check, which SIT-BIP-0413 R2 provides.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 974 verified a 645-byte frame with one digest per test key. Its fixed-sum encoding reduces chain work while retaining the one-digest-per-key requirement. Recovery from a stale backup remains outside that result.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 959
+    "decided_in_turn": 978
   },
   {
     "id": "commit-reveal-migration",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 970 independently closed OTS-PIN-1 for hash type 0x41 and kept the unsigned-companion finding open in R3. Turn 971 tested the R4 full-scope anchor rule with BIP-340 and Lamport signatures. Four of seven transaction classes admitted a tested txid change under R3. R4 rejected four classes at admission and recorded zero such changes among the admitted classes. Independent Red-Team closure of R4 and the pre-signed-child conditions remains pending.",
+    "verdict_summary": "Turn 971's R4 verifier found a changeable transaction ID in four of seven R3 transaction classes. R4 rejected four classes and found zero changeable transaction IDs among the accepted fixtures. Keep OTS-P1-GAP open for independent review of the anchor rule. The counter-filtered signature experiment changes witness encoding and supplies no evidence about anchor coverage.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 977
+    "decided_in_turn": 978
   }
 ]
