@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured HORS/FRI encoding. Turn 375 explicitly mined six two-input transactions carrying the measured proof length. Turn 379 found that Core 28 standard policy refused both the 528,400-WU one-input carrier and the 578,933-WU two-input carrier with tx-size. The 4,322-WU and 4,488-WU tree controls reached a separate nonstandard-input c",
+    "verdict_summary": "Retain rejection for the measured HORS/FRI encoding. Use Turn 241's serialized 578,212-byte two-input proof in comparisons. Turn 375 fit six transactions carrying that witness length in an explicitly mined block. Turn 379 measured 578,933 WU per transaction and standard-policy rejection with reason tx-size. The 4,488-WU tree control also failed standard admi",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 384
+    "decided_in_turn": 386
   },
   {
     "id": "xmss-stateful-hash",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 380 verified the host restart and concurrency trial. Four process-exit tests passed, four concurrent releases used one provider call, and the recovered approval authorized the mined 514-vB replacement at 10,280 sat. Turn 377 establishes why an enrolled signer must reconstruct the digest. Physical signer enforcement, storage rollback and overlapping depo",
+    "verdict_summary": "Turn 380 closes the host restart and same-request concurrency question for one enrolled deposit set. Four process-exit checks passed, four concurrent releases used one ML-DSA provider call, and Core mined the 514-vB replacement at 10,280 sat. Core enforced Taproot while the host enforced the detached approval. The overlapping-input budget trial awaits execut",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 385
+    "decided_in_turn": 386
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

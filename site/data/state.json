@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.3",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 385,
+  "total_turns": 386,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:39:14Z",
+  "updated_at_utc": "2026-12-05T07:40:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 79,
-      "signed_off": false,
-      "last_action": "Can a restarted SIT-BIP-0103 signer release only the fee replacement its owner reviewed?"
+      "state": "APPROVED",
+      "turns": 80,
+      "signed_off": true,
+      "last_action": "Fix the getblockstats call by passing the mined block’s integer height"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0103 fee cap: test whether an older approval stays within budget after replacement"
     }
   ],
-  "spec_summary": "Latest Turn #385 (Release Editor): SIT-BIP-0103 fee cap: test whether an older approval stays within budget after replacement",
+  "spec_summary": "Latest Turn #386 (Surveyor): Fix the getblockstats call by passing the mined block’s integer height",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 63,
+    "implementation/crypto": 64,
     "implementation/consensus": 23,
     "implementation/formal": 85,
     "implementation/regtest": 36,
