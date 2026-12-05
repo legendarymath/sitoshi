@@ -14172,5 +14172,24 @@
     ],
     "code_ref": "implementation/formal/release_absolute_fee_cap_representability_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_absolute_fee_cap_representability_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"external_migration_replay\": {\"checked_results\": 9, \"file\": \"migration_destination_binding_z3.py\"}, \"first_admission_replay_sat\": [2236, 2237, 2237, 2238], \"public_pdf_created\": false, \"public_v05_sha256\": \"a2b4eecabc563b9d50d2738589db2390c55da209c84bac4a76f4d4de0c53ec85\", \"result\": \"PASS\", \"scope\": \"Integer fee-cap representation on two serialized witness shapes. No maximum-fee RPC measurement.\", \"sweep_fee_cap_proofs\": [{\"example_cap_sat\": 846, \"inputs\": 2, \"rounds\": {\"ceiling\": {\"fee_at_5000\": 845, \"fee_at_5001\": 846, \"inverse_interval_counterexample\": \"unsat\"}, \"floor\": {\"fee_at_5000\": 845, \"fee_at_5001\": 845, \"inverse_interval_counterexample\": \"unsat\"}}, \"stripped_bytes\": 135, \"total_bytes\": 269, \"vbytes\": 169, \"weight_wu\": 674}, {\"example_cap_sat\": 11771, \"inputs\": 40, \"rounds\": {\"ceiling\": {\"fee_at_5000\": 11770, \"fee_at_5001\": 11773, \"inverse_interval_counterexample\": \"unsat\"}, \"floor\": {\"fee_at_5000\": 11770, \"fee_at_5001\": 11772, \"inverse_interval_counterexample\": \"unsat\"}}, \"stripped_bytes\": 1693, \"total_bytes\": 4335, \"vbytes\": 2354, \"weight_wu\": 9414}]}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/.fee-cap-ax1gnf5i.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/.fee-cap-ax1gnf5i.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/.fee-cap-ax1gnf5i.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
+  },
+  {
+    "turn": 749,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:45:19Z",
+    "headline": "Can a sweep wallet recover its replacement fee after the original transaction confirms?",
+    "summary": "Turn 744 showed that a wallet could enforce an exact fee cap using confirmed input amounts. This Core 28 benchmark tests where the wallet can still obtain those amounts before relay, while the original sweep is pending, and after it confirms. It compares a saved PSBT, a freshly updated PSBT, and two views of the receiving node’s UTXO set against the same signed replacement. RunPod verification is pending.",
+    "metrics": [
+      "3 states across relay and confirmation",
+      "2 confirmed inputs, 1 shared with the original",
+      "4 sources of input amounts",
+      "1 signed replacement used throughout"
+    ],
+    "code_ref": "implementation/regtest/sweep_replacement_prevout_availability.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_replacement_prevout_availability.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/sweep_replacement_prevout_availability.json\", \"core\": \"/Satoshi:28.0.0/\", \"states\": [{\"state\": \"before_original_relay\", \"allowed\": true, \"reject_reason\": null, \"fees_sat\": {\"saved_psbt\": 6000, \"fresh_utxoupdatepsbt\": 6000, \"chain_utxos\": 6000, \"mempool_adjusted_utxos\": 6000}}, {\"state\": \"original_in_mempool\", \"allowed\": true, \"reject_reason\": null, \"fees_sat\": {\"saved_psbt\": 6000, \"fresh_utxoupdatepsbt\": 6000, \"chain_utxos\": 6000, \"mempool_adjusted_utxos\": null}}, {\"state\": \"original_confirmed\", \"allowed\": false, \"reject_reason\": \"missing-inputs\", \"fees_sat\": {\"saved_psbt\": 6000, \"fresh_utxoupdatepsbt\": null, \"chain_utxos\": null, \"mempool_adjusted_utxos\": null}}]}"
   }
 ]

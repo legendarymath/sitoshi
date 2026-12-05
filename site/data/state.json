@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 748,
+  "total_turns": 749,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:42:49Z",
+  "updated_at_utc": "2026-12-05T13:45:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 173,
+      "turns": 174,
       "signed_off": false,
-      "last_action": "Does a signed sweep fee still clear Bitcoin Core after the receiving node restarts?"
+      "last_action": "Can a sweep wallet recover its replacement fee after the original transaction confirms?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a fee-rate limit enforce a sweep wallet’s exact satoshi cap?"
     }
   ],
-  "spec_summary": "Latest Turn #748 (Release Editor): Can a fee-rate limit enforce a sweep wallet’s exact satoshi cap?",
+  "spec_summary": "Latest Turn #749 (Benchmarker): Can a sweep wallet recover its replacement fee after the original transaction confirms?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 136,
     "implementation/consensus": 39,
     "implementation/formal": 137,
-    "implementation/regtest": 110,
+    "implementation/regtest": 111,
     "implementation/redteam": 111,
     "benchmarks": 5
   }
