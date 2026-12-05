@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the merged wallet-archive design. Turn 770 recovered full-key approvals with a trusted historical fingerprint. Reference approvals additionally required the historical public key. Turn 774 establishes what an exact-witness approval can certify: the original wtxid approval failed when Core mined an alternative valid witness for the same payment. A wallet should report that result as an exact-witness mismatch. Turn 768's byte savings apply to the PSBT alone; complete-backup measurements are pending.",
+    "verdict_summary": "Retain wtxid-bound detached approval for wallets that need to identify exact signed bytes. Turn 774 confirmed a payment with the same txid and a different witness, 8 vB larger. The original wtxid approval correctly failed on those mined bytes. Wallets should report payment confirmation and exact-witness confirmation separately. Turn 770 also verified that recovery by key reference requires the historical public key and a trusted enrollment fingerprint.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 780
+    "decided_in_turn": 781
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain RB7-J for the v0.6 fee display. Turn 771 verified that the wallet charges a child fee once across same-txid witness variants. The corrected quotes were 3,442 and 4,862 sat against Core minima of 3,442 and 3,672 sat. All 4,224 honest grid reads equaled the corrected journal quote, and none fell below the modeled Core minimum. Retain exact-cap enforcement.",
+    "verdict_summary": "Turn 767 closed the conflicting-child veto. Turn 773 verified the RB7-J handoff for multiple signed witnesses of one child: all 4,224 honest reads matched the journal quote, and all 18 earlier handoff cases retained their outcomes. The re-signed child fixture quoted 3,442 or 4,862 sat. Pruning after confirmation or conflict remains open for v0.7.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 776
+    "decided_in_turn": 781
   },
   {
     "id": "sit-bip-0002-tx-key-references",
