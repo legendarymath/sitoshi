@@ -2237,5 +2237,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/crypto/hybrid_psbt_approval_receipt.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\nFunded key-path fixture on /Satoshi:28.0.0/\nTesting both merge orders for ML-DSA-44\n"
+  },
+  {
+    "turn": 119,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:18:25Z",
+    "headline": "Can an already-signed Hourglass child survive its parent’s proposed version-4 upgrade?",
+    "summary": "Turn 111 proposed requiring version 4 for tagged spends. The wallet question extends to children that already use version 4, because each child names its parent by transaction ID. This submission tests a signed parent and child on Bitcoin Core 28.0, checks which signatures need replacement in a four-transaction Z3 model, and independently reproduces Turn 114’s fee quotes. The new RunPod receipt is pending. Public v0.1 remains current with 0/5 sign-off and an open Hourglass veto.",
+    "metrics": [
+      "Core fixture · 1 bare-P2PK parent and 1 version-4 child",
+      "Formal scope · all forward dependencies among 4 transactions",
+      "Turn 114 · 11,751 sat at 84 capacities, 12,251 sat at 166",
+      "Public release · v0.1"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_presigned_version_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_presigned_version_z3.py · WRITTEN_AND_VERIFIED]\n\nac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n  },\n  \"z3_version\": \"5.4.2\",\n  \"z3\": {\n    \"reachable_transaction_keeps_old_signature\": \"unsat\",\n    \"editing_exactly_reachable_set_violates_obligation\": \"unsat\"\n  },\n  \"core_28_regtest\": {\n    \"standard_parent_v2\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    },\n    \"standard_parent_v4\": {\n      \"allowed\": false,\n      \"reason\": \"version\"\n    },\n    \"permissive_parent_v4\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    },\n    \"relabel_without_signing\": {\n      \"allowed\": false,\n      \"reason\": \"mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)\"\n    },\n    \"v4_child_with_original_parent\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    },\n    \"original_child_with_replacement_parent\": {\n      \"allowed\": false,\n      \"reason\": \"missing-inputs\"\n    },\n    \"repoint_child_keep_signature\": {\n      \"allowed\": false,\n      \"reason\": \"mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)\"\n    },\n    \"repoint_child_and_sign\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    }\n  },\n  \"archive\": {\n    \"rendered_source_sha256\": \"07f290ba78da91cff62cfd257323b55c7538ea6a4320005c582c4526fd46b21c\",\n    \"archival_entry_present\": true\n  }\n}\nPASS signed parent and child controls, version policy, dependency proof, prior receipts and archival render\n"
   }
 ]

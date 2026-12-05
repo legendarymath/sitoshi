@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 112 confirmed the parent and child together for 13,200 sat in first-block fees, a 7,200 sat gain over selecting ready payments individually. Both mined blocks used exactly 100,000,000 sat of modeled flow and collected 19,200 sat in total. This closes the signed four-payment fixture. The version 4 policy premise awaits its Core admission receipt, and nat",
+    "verdict_summary": "Turn 114 verified strict winning fees of 11,751 sat at 84 capacities and 12,251 sat at 166 with whole 250 vB fillers paying 500 sat. Turn 112 confirmed 13,200 sat in first-block fees for the parent-child package and 6,000 sat for the two standalone payments. These results establish fee outcomes for the specified queues. The version-4 wallet test awaits its R",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 117
+    "decided_in_turn": 119
   }
 ]
