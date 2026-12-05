@@ -2636,5 +2636,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r10_canary_gate.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r10_canary_gate.py · WRITTEN_AND_VERIFIED]\n\nlocks in the LOCKED_IN window containing an over-cap tagged spend number at most k_max; otherwise the deployment returns to STARTED. The count is deterministic from chain data.\",\n  \"R10.4\": \"Old-node depositors use the required-confirmation table; 6 confirmations suffice only for h_ne at or below h_star.\",\n  \"R10.5\": \"Uncovered residual: miners that filter canaries but accept private attack submissions, and validationless-window extension (h_spv). Absence of canaries makes R10.3 pass vacuously, so canary coverage must be published off-chain.\"\n },\n \"scope\": \"Exact race DP (float and Fraction), binomial Clopper-Pearson bounds. Canary fee and vbytes are illustrative assumptions. No bitcoind patch.\",\n \"source_sha256\": \"6485f8361b970cfde8d2afe539c9b482e340e99cacc0fefeb39e4951f42387fd\",\n \"turn134_replay\": {\n  \"annual_loss_z6_h05\": 0.085703,\n  \"annual_loss_z6_h10\": 0.991013,\n  \"days_between_3conf_losses_h05\": 11.808,\n  \"mean_depth_matches_1_over_1_minus_2h\": {\n   \"0.01\": 1.020408,\n   \"0.02\": 1.041667,\n   \"0.05\": 1.111111,\n   \"0.1\": 1.25\n  },\n  \"note\": \"Turn 134 run reverted (math domain error); predictions reproduced here.\",\n  \"p_depth_ge_6_h05\": 3.40936130859375e-05,\n  \"p_depth_ge_6_h05_exact_fraction_matches\": true\n }\n}\nPASS SIT-BIP-0401 R10: Turn 134 replayed (z6 h=5% loss 0.0857/yr); single release cuts loss 1.776e-02 -> 6.682e-06; gate h*=0.0192, k_max=28/2016, false pass 0.0446\n"
+  },
+  {
+    "turn": 140,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:39:07Z",
+    "headline": "Does a signed migration receipt still meet its cutoff after Bitcoin reconfirms it?",
+    "summary": "Turn 136 verified a signed migration enrollment against one designated regtest block. This benchmark keeps the legacy approval, ML-DSA-44 key and publication transaction fixed while Bitcoin Core reconfirms the transaction first at the cutoff height and then one block later. It compares a height-based deadline with a rule that names the original block hash. The new RunPod results are pending.",
+    "metrics": [
+      "Fixture · 1 P2PKH deposit and 1 ML-DSA-44 enrollment",
+      "Deadline rules · cutoff height and designated block hash",
+      "Reconfirmation controls · same height and one block late",
+      "Measured on execution · proof bytes, carrier vbytes and acce"
+    ],
+    "code_ref": "implementation/regtest/migration_receipt_reconfirmation.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/migration_receipt_reconfirmation.py · WRITTEN_AND_VERIFIED]\n\n5db\", \"by_designated_hash\": true, \"by_height\": true, \"core_error_code\": null, \"core_verified_txid\": true, \"proof_block\": \"0833f2ac340ac772617c3f9bd10b5f1f4ac4cf84b22c03b16cf4fb47b69925db\", \"proof_bytes\": 151, \"proof_height\": 103}, \"original_proof_after_late_reconfirmation\": {\"active\": false, \"best_tip\": \"0b50cd0d9cfa8b1b7519498f03b8b86f0decef09db390e0c00a0e5bfcf819da4\", \"by_designated_hash\": false, \"by_height\": false, \"core_error_code\": -5, \"core_verified_txid\": false, \"proof_block\": \"0833f2ac340ac772617c3f9bd10b5f1f4ac4cf84b22c03b16cf4fb47b69925db\", \"proof_bytes\": 151, \"proof_height\": 103}, \"original_proof_after_same_height_reconfirmation\": {\"active\": false, \"best_tip\": \"0b0022a3fa29b8371019882c92ef0f71eb5691b82b49891b0b98d0930a20f32a\", \"by_designated_hash\": false, \"by_height\": false, \"core_error_code\": -5, \"core_verified_txid\": false, \"proof_block\": \"0833f2ac340ac772617c3f9bd10b5f1f4ac4cf84b22c03b16cf4fb47b69925db\", \"proof_bytes\": 151, \"proof_height\": 103}, \"same_height_proof_after_late_reconfirmation\": {\"active\": false, \"best_tip\": \"0b50cd0d9cfa8b1b7519498f03b8b86f0decef09db390e0c00a0e5bfcf819da4\", \"by_designated_hash\": false, \"by_height\": false, \"core_error_code\": -5, \"core_verified_txid\": false, \"proof_block\": \"0b0022a3fa29b8371019882c92ef0f71eb5691b82b49891b0b98d0930a20f32a\", \"proof_bytes\": 151, \"proof_height\": 103}}}\nPASS benchmarks/migration_receipt_reconfirmation.json\n"
   }
 ]

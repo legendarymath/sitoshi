@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 124 supports destination binding after authenticated prior enrollment. Registration order selected the owner in only 4 of 8 cases per profile. The submitted Core test checks whether the legacy approval itself existed by the enrollment cutoff. Cutoff selection, competing timely approvals and enforcement on every spend path remain open.",
+    "verdict_summary": "Turn 136 verified a signed claim against a designated active-chain block. The submitted regtest checks whether the same publication qualifies after reconfirmation under two explicit deadline rules. Its receipt is pending. Competing timely approvals and enforcement on legacy spend paths remain open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 136
+    "decided_in_turn": 140
   },
   {
     "id": "hybrid-ecdsa-pqc",
