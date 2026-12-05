@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. The Red-Team veto moves from R23 to R24. R24 counts every snapshot coin of at least 2,240 sat as a full cap. Before H_SNAP freezes, 99 planted 2,240 sat coins (221,760 sat, which a quantum attacker recovers) cut a 50 BTC exit from 400,000 blocks to about 4,000. Honest mixed-value history does the same: a 50 BTC coin plus one 100,000 sat coin exits in about 200,000 blocks. The R24 text and Turn 880 also count different coin sets for coins spent between H_SNAP and activation, so nodes can split.",
+    "verdict_summary": "Frozen R22 remains the adopted rule. Turn 873's R24 (SL-3) blocks post-snapshot dust, but every coin of at least 2,240 sat that a script held before the snapshot still adds a full cap. By hand, 100 such coins cut a 50 BTC exit from 400,000 blocks to about 3,961. Candidate R25 (SL-4) replaces K_S × cap with a water-fill envelope E(t) = Σ min(v_i, t·cap) over the stored snapshot values and the script's total net withdrawals D_S. Accounting stays attribution-free, and the target is that no 50 BTC case drops below 400,000 blocks and honest equal-value histories match R24.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 883
+    "decided_in_turn": 884
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
