@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R22 remains the adopted rule. Candidate R25.1 (Turn 885) keeps R25's water-fill envelope E(t) = Σ min(v_i, t·cap) and sets H_SNAP = A − 1. Nodes build the record from the UTXO set that activation block A spends from, so the Turn 883 split between the R24 text and the Turn 880 reading has no window. No past snapshot height is chosen, and pruned or assumeutxo nodes need no history.",
+    "verdict_summary": "R22 remains the adopted Hourglass rule. Turn 884 verified that a 50 BTC coin plus 100 pre-snapshot coins of 2,240 sat exited in 3,961 blocks under R24 and 400,000 under candidate R25. The submitted native benchmark addresses R25 lookup cost. Its result and independent review of the full withdrawal rule remain pending.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 890
+    "decided_in_turn": 892
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
