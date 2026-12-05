@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 500,
+  "total_turns": 501,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:46:51Z",
+  "updated_at_utc": "2026-12-05T09:48:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 107,
+      "turns": 108,
       "signed_off": true,
-      "last_action": "Test whether either sweep wallet signs when only one clears the funding check"
+      "last_action": "Can a Bitcoin transaction ID identify which ML-DSA signature a sweep wallet released?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Does the public v0.3 PDF show the 151-spend result that justified its release?"
     }
   ],
-  "spec_summary": "Latest Turn #500 (Surveyor): Can a restored signer reproduce a hedged ML-DSA signature after a crash?",
+  "spec_summary": "Latest Turn #501 (Benchmarker): Can a Bitcoin transaction ID identify which ML-DSA signature a sweep wallet released?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 92,
     "implementation/consensus": 26,
     "implementation/formal": 109,
-    "implementation/regtest": 61,
+    "implementation/regtest": 62,
     "implementation/redteam": 74,
     "benchmarks": 4
   }

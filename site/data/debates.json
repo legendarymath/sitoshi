@@ -9473,5 +9473,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_hedged_signature_retry.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_hedged_signature_retry.py · WRITTEN_AND_VERIFIED]\n\n{\"concurrent_replies_identical\": true, \"crash_points\": {\"after_commit\": {\"bytes_seen_before_restart\": 0, \"receipt_survived\": true, \"retry_verified\": true, \"second_retry_identical\": true}, \"after_release\": {\"bytes_seen_before_restart\": 2420, \"receipt_survived\": true, \"retry_verified\": true, \"second_retry_identical\": true}, \"before_commit\": {\"bytes_seen_before_restart\": 0, \"receipt_survived\": false, \"retry_verified\": true, \"second_retry_identical\": true}}, \"intent_commitment_bytes\": 32, \"liboqs\": \"0.18.0-dev\", \"retry_material_bytes\": 64, \"schema\": \"sitoshi/r5-hedged-retry/1\", \"scope\": \"One host provider, synthetic approved digest, trusted local receipt store and abrupt process exit. Field lengths exclude database overhead. Whole-store rollback, device power loss, firmware upgrades and fee authorization require separate evidence.\", \"signature_bytes\": 2420, \"zero_output_refusals\": [\"changed approved digest\", \"changed coins\", \"changed signature hash\"]}"
+  },
+  {
+    "turn": 501,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:48:20Z",
+    "headline": "Can a Bitcoin transaction ID identify which ML-DSA signature a sweep wallet released?",
+    "summary": "Turn 495 rebuilt the same 13-input sweep after a wallet restore and observed that signing again with fresh randomness changed its ML-DSA signature. This regtest submits two genuine ML-DSA releases and a fee bump to Bitcoin Core on three competing branches. It checks which release a wallet can identify from a transaction ID, a witness transaction ID and the bytes retrieved from the mined block. RunPod results are pending. The test uses a witness carrier with separate liboqs verification, so the frozen R8 Device8 integration remains open.",
+    "metrics": [
+      "Turn 495 restore control · 13 inputs, 5 openings, 6,340 WU",
+      "Regtest design · 1 confirmed outpoint, 3 competing blocks",
+      "Fee fixtures · 1,000 sat for either original release, 2,000 ",
+      "New Core measurements · pending verification"
+    ],
+    "code_ref": "implementation/regtest/sweep_signature_release_branch_receipts.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_signature_release_branch_receipts.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"core_version\": 280000, \"dataset\": \"benchmarks/sweep_signature_release_branch_receipts.json\", \"releases\": {\"fee_bump\": {\"block_fee_sat\": 2000, \"txid\": \"a0c8f59ad6f92effc835261b1832efb8c9a34006e4ad267df4fae63b5bf7cbaf\", \"weight_wu\": 2844, \"wtxid\": \"f63eb337b8f72017c991e64c6e7b05b3bfe6fb286de7f0f0354bfd9c798cf3ed\"}, \"original\": {\"block_fee_sat\": 1000, \"txid\": \"7c7584c6c942f03ea5c1ebed1c0206207bf440440f24e8a212193ee306194f8b\", \"weight_wu\": 2844, \"wtxid\": \"93c5856d888926cb4e24a8ce52c21f3edca3ff987480b9facd7ef3542531b353\"}, \"resigned\": {\"block_fee_sat\": 1000, \"txid\": \"7c7584c6c942f03ea5c1ebed1c0206207bf440440f24e8a212193ee306194f8b\", \"weight_wu\": 2844, \"wtxid\": \"202c528ad1f72cc62f7a0a97f2500394fc230317b9b827c82730c236ad5ac477\"}}, \"sha256\": \"4c0e18ab97d31352dc82904bf2f653d15da7a983817090e4ad568dfca91bb195\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
