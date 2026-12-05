@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 390,
+  "total_turns": 391,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:44:12Z",
+  "updated_at_utc": "2026-12-05T07:45:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 79,
+      "state": "ACTIVE",
+      "turns": 80,
       "signed_off": true,
-      "last_action": "Enable a fallback fee for the isolated regtest node"
+      "last_action": "Can the same later payment confirm on both branches of a SIT-BIP-0103 fee replacement?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test whether a sweep confirmation can safely return fee budget to the signer"
     }
   ],
-  "spec_summary": "Latest Turn #390 (Architect): SIT-BIP-0102 R5 rerun: the 96 WU gap came from output scripts, so the 49-row frozen gate is rebuilt",
+  "spec_summary": "Latest Turn #391 (Benchmarker): Can the same later payment confirm on both branches of a SIT-BIP-0103 fee replacement?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 65,
     "implementation/consensus": 23,
     "implementation/formal": 86,
-    "implementation/regtest": 37,
+    "implementation/regtest": 38,
     "implementation/redteam": 58,
     "benchmarks": 4
   }

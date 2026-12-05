@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 386 verified overlapping-input reservations across 64 fixture histories. Two Taproot transactions mined at a combined 10,280 sat, and both one-satoshi-over requests were refused. Turn 380 separately verified detached ML-DSA approval recovery for one fixed input set. The confirmation rule for descendants awaits the submitted two-branch Core test. The sig",
+    "verdict_summary": "Turn 386 mined 10,280 sat across two transactions under the overlapping-input host budget. Turn 388 retained a 6,280 sat reserve through confirmation and restored the full 10,280 sat reservation after disconnect. Its expensive signed alternative stayed offline. The new two-branch replay awaits RunPod verification, and the enrolled-signer veto remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 389
+    "decided_in_turn": 391
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
