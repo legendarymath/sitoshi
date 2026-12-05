@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1259 corrected the trace-mask capacity at degree bound 36,864 to 2,048 coefficients. Turn 1261 serialized the degree-10, 16× Boolean-trace profile at 195,980 bytes, saving 21,624 bytes against its matched 8× profile. Keep the veto open. These wires omit the private HMAC-to-funded-output relation, and full-transcript privacy still needs verification.",
+    "verdict_summary": "Turn 1261 measured 195,980 serialized bytes for the 16× Boolean-trace proof. Turn 1263 reproduced matching trace and quotient openings at 7,744 fixed points for two valid traces. Seed authentication, complete-transcript privacy and soundness at the revised rate remain open. The new account-key table awaits RunPod certification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1266
+    "decided_in_turn": 1267
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
