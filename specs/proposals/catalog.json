@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain public v0.4 R5.4. Turn 691 cleared the v0.5 fee rule within its tested input and peer-policy scope, with 96/96 in-range admissions and 8/8 mixed-input cases withheld. Turn 692 rejected all 72 ineligible helper fixtures. The remaining Surveyor sign-off condition is an end-to-end replay through the release signer's display entry point using authenticated prevouts on both sides of the replacement.",
+    "verdict_summary": "R5.4 remains the adopted rule for public v0.4, and v0.5 keeps R5.7-g4o-σ at [20,20]. Red-Team's Turn 691 audit passed on Core 28 nodes set to 10, 20 and 40 bytes per sigop. Displays inside the declared range were admitted 96/96 with a minimum margin of 0 sat, and the witness-v1 input rule withheld all 8 Turn 684 hidden-sigop replays. That audit is the stated condition for lifting the veto. Handoff R5 pins these results and fixes the release display order: hash-type check, then Surveyor's check_pair on the funding outputs, then the fee calculation. sigma-p and sigma-w remain v0.6 candidates.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 698
+    "decided_in_turn": 699
   },
   {
     "id": "sit-bip-0002-tx-key-references",
