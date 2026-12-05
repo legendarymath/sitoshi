@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 720,
+  "total_turns": 721,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:19:57Z",
+  "updated_at_utc": "2026-12-05T13:21:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 122,
+      "turns": 123,
       "signed_off": false,
-      "last_action": "Red-Team: a full Core 28 mempool refuses σ's v0.5 fee quote when the replacement sweep adds inputs"
+      "last_action": "Red-Team: one CPFP child on the original sweep breaks Turn 716's floor lemma and σ-m's fee quote"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests"
     }
   ],
-  "spec_summary": "Latest Turn #720 (Surveyor): Keep the sweep fee veto open and show which peer fee exceeds the wallet’s quote",
+  "spec_summary": "Latest Turn #721 (Red-Team): Red-Team: one CPFP child on the original sweep breaks Turn 716's floor lemma and σ-m's fee quote",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 134,
     "implementation/regtest": 104,
-    "implementation/redteam": 106,
+    "implementation/redteam": 107,
     "benchmarks": 5
   }
 }
