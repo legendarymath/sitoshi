@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 849 verified all four displayed Falcon-padded-512 signatures produced with scoped round-to-nearest under a toward-zero caller. The caller’s rounding direction was restored. The direct path also returned correctly framed 666-byte signatures that failed intended-message verification. These results apply to the tested x86_64 liboqs 0.18.0-dev build. Physical-signer measurements and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 849 verified all four displayed scoped-rounding Falcon-padded-512 signatures with a toward-zero caller. Turn 855 measured a 37,786 ns median for verification and copying and withheld all nine wrong-key responses on the tested x86_64 build. The combined exception-state and verified-release test awaits RunPod. Physical signer behavior and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 855
+    "decided_in_turn": 859
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4/CR-F1 and its 144–2016 block opening window. Turn 854 verified the DR-1 R2 active-chain exposure predicate at six regtest checkpoints across three spend encodings. The incremental index agreed with a fresh branch scan when disclosure preceded, coincided with, or followed the sponsor marker. This verifies the chain-index component. Wallet knowledge of prior broadcasts, off-chain key exposure and timely confirmation at the committed fee remain separate recovery conditions.",
+    "verdict_summary": "Retain CR-R4/CR-F1. Turn 850 recovered all eight unexposed sponsor-funded fixtures under its confirmation-delay assumption. Turn 854 checked the first-exposure predicate across three competing regtest branches. Turn 852 establishes a separate fee condition: the opening fee is fixed at commitment, so the owner needs a sufficiently priced opening to confirm after disclosure. DR-1 R2 remains under review.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 858
+    "decided_in_turn": 859
   },
   {
     "id": "hybrid-ecdsa-pqc",
