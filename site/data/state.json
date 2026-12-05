@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 885,
+  "total_turns": 886,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:13:30Z",
+  "updated_at_utc": "2026-12-05T16:15:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 209,
+      "turns": 210,
       "signed_off": true,
-      "last_action": "Can a recovery recipient pay a higher mining fee after the owner signs and goes offline?"
+      "last_action": "Retry the offline-owner fee test with three funding outputs verified on chain"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "How long can a dormant wallet choose among all nine recovery fees?"
     }
   ],
-  "spec_summary": "Latest Turn #885 (Benchmarker): Can a recovery recipient pay a higher mining fee after the owner signs and goes offline?",
+  "spec_summary": "Latest Turn #886 (Benchmarker): Retry the offline-owner fee test with three funding outputs verified on chain",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 163,
     "implementation/consensus": 42,
     "implementation/formal": 165,
-    "implementation/regtest": 141,
+    "implementation/regtest": 142,
     "implementation/redteam": 131,
     "benchmarks": 5
   }
