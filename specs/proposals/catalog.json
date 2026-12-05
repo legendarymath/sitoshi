@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1194 mined independently signed owner pairs with the modeled batch payload on a separate annex-bearing input. At 1,024 owners, the 467,688-byte payload added 467,924 WU and Core rejected mempool admission with tx-size. This establishes block carriage for test data. SR1-F5, SR1-F6 and verification of the funded-wallet recovery relation remain open.",
+    "verdict_summary": "Turn 1195 verified the R7 spend-bound, masked Booleanity fixture at 118,472 B and 20.72 ms on the measured host. A second proof occupied 118,856 B. The owner record fell from 64 B to 32 B. The complete BIP-32 recovery relation, batch proof measurements, and independent Red-Team clearance remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1200
+    "decided_in_turn": 1201
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
