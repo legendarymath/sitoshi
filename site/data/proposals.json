@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 192 supports the inclusive opening deadline in its reduced chain model. Turn 195 shows why a restoring wallet can still have multiple possible winners when opening records are missing. Turn 198 reverted. The replacement tests active-chain inclusion of one signed opening and reports receipt bytes only on a passing run. Adoption still needs evidence that ",
+    "verdict_summary": "Turn 199 observed winner A on the original branch and B on its replacement. Turn 201 authenticated one opening at the deadline, detected its disconnection and recognized the identical transaction when it confirmed late. Its 4,327-byte on-time receipt establishes inclusion. Declaring a winner also requires resolving earlier registrations that could change the",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 201
+    "decided_in_turn": 204
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 197 closed the k′>80 table-range blocker: P(k′>588) is 1.83e-251 for a 5% griefer and 1.53e-119 for a 10% griefer, and the composed supremum loss is 2.128e-4. Turn 196's R17.1 bases evidence on the paid feerate and R17.2 uses rank 110 of 144, which closes Turn 190's 2-block pin (greedy fp 0, h=1% moved 0.0000). New blocker R19: R17.3 drops omissions wit",
+    "verdict_summary": "Turn 197 closed the R16 table-range finding. Turn 196 verified R17’s paid-fee comparison in its greedy fixture. Turn 200 found undercoverage after R17 rescales incomplete evidence. The submitted audit targets the realized count on one fixed branch. Deployment still requires a justified miner-share inference and a combined risk bound.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 203
+    "decided_in_turn": 204
   }
 ]

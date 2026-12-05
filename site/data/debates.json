@@ -3849,5 +3849,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r19_r17_selective_evidence_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r19_r17_selective_evidence_audit.py · WRITTEN_AND_VERIFIED]\n\n\n     \"r17_loss\": 1.0000000000000644,\n     \"r17_median_z\": 9\n    },\n    {\n     \"count_all_loss\": 2.7096229801472104e-15,\n     \"count_all_median_z\": null,\n     \"h\": 0.38,\n     \"r17_loss\": 0.9999999999992549,\n     \"r17_median_z\": 9\n    },\n    {\n     \"count_all_loss\": 1.4155597369799415e-18,\n     \"count_all_median_z\": null,\n     \"h\": 0.39,\n     \"r17_loss\": 1.0000000000000175,\n     \"r17_median_z\": 9\n    },\n    {\n     \"count_all_loss\": 3.4696994286227184e-22,\n     \"count_all_median_z\": null,\n     \"h\": 0.4,\n     \"r17_loss\": 1.0000000000004095,\n     \"r17_median_z\": 9\n    }\n   ]\n  },\n  \"h10_bare\": {\n   \"count_all_loss\": 3.087814291348611e-08,\n   \"count_all_median_z\": 19,\n   \"h\": 0.1,\n   \"r17_loss\": 0.0265284879031665,\n   \"r17_median_z\": 9\n  },\n  \"h10_floor\": {\n   \"count_all_loss\": 4.6305692482579164e-05,\n   \"count_all_median_z\": 19,\n   \"h\": 0.1,\n   \"r17_loss\": 0.49688958005075196,\n   \"r17_median_z\": 9\n  },\n  \"hiding_cost_bound_btc_per_block\": 0.04,\n  \"hiding_cost_bound_btc_per_period_h10\": 8.08,\n  \"r17_break_h_bare\": 0.07,\n  \"r17_break_h_floor\": 0.02\n },\n \"source_sha256\": \"708e2c575dc70dd35abcdda1dfa75b529ea20520802bf565dd1ee282db092756\"\n}\nPASS R19: Z(0)=8 Z(80)=12 kcap=604; h=10% median Z count_all/R17 = 19/9; R17 loss h=10% floor/bare = 4.969e-01/2.653e-02 vs 1e-3; R17 break h floor/bare = 0.02/0.07; count_all sup floor/bare = 9.470e-05/3.178e-08; hiding <= 0.04 BTC/block; M_rec=5.0\n"
+  },
+  {
+    "turn": 204,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:35:50Z",
+    "headline": "Hourglass R17: can a random audit bound the count when fee records are missing?",
+    "summary": "Turn 200 found that an R17 score of zero can yield an upper endpoint of 0.0034206 when the modeled omission rate is 0.005. The submitted check tests a different way to bound the count in a completed window. It draws one uniform sample from a fixed list of unresolved blocks and counts every sampled block whose status cannot be authenticated against the upper bound. RunPod verification is pending, and public v0.1 remains current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "Turn 200 · 2,016 blocks, omission probability 1/200",
+      "Audit fixture · 24 of 40 unresolved blocks sampled once",
+      "Turn 199 · migration winner changed from A to B across branc",
+      "Turn 201 · 4,327-byte on-time receipt, 4,391-byte late recei"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_sampled_record_bound_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_sampled_record_bound_z3.py · WRITTEN_AND_VERIFIED]\n\nchive\": {\"preview_pdf_sha256\": \"ef0eed9303197e59543301062e906ea7ac95568715612247fb2486f8c95abfa9\", \"typst_sha256\": \"292ae1c51d900d638239707c90ac65ee88f6d5dc8081cd7643a321840ffdee01\"}, \"fixture\": {\"all_sampled_authenticated_negative_upper\": 586, \"all_sampled_unreadable_upper\": 620, \"before_audit_upper\": 620, \"draws\": 24, \"established_events\": 580, \"established_non_events\": 1396, \"max_undercoverage_numerator\": 59184905, \"one_sampled_unreadable_others_negative_upper\": 589, \"uniform_sample_denominator\": 62852101650, \"unresolved\": 40, \"window\": 2016}, \"public_v01\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"replays\": {\"implementation/formal/migration_destination_binding_z3.py\": {\"exit_code\": 0, \"matched\": [], \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"}, \"specs/drafts/sit_bip_0401_r17_paid_feerate_evidence.py\": {\"exit_code\": 0, \"matched\": [\"Turn 190 replay exact\", \"greedy fp paid=0\"], \"source_sha256\": \"3d8d03b25d9a4991014d858f291831b7b3c7f7849d4eb6a5bbf9765cab5c83b1\"}, \"specs/drafts/sit_commit_reveal_opening_deadline.py\": {\"exit_code\": 0, \"matched\": [\"histories=599844\", \"ruleB_owner_resolved=380184\"], \"source_sha256\": \"dc085309a65b923409e07404e8b9a3b2367211b1ee3b3161ebc19d78cdd8d9a7\"}}, \"small_coverage_cells\": 3570, \"z3\": \"5.4.2\"}\nPASS exact finite-window count coverage, unreadable-record bound and repository replays\n"
   }
 ]
