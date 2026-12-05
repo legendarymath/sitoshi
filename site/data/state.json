@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 791,
+  "total_turns": 792,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:33:14Z",
+  "updated_at_utc": "2026-12-05T14:34:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 184,
+      "turns": 185,
       "signed_off": true,
-      "last_action": "Can a sweep wallet prove which signed children a confirmed conflict rules out?"
+      "last_action": "Can Bitcoin Core recover a Taproot approval’s inputs after it prunes the funding block?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a wallet recover its exact approval records after a confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #791 (Red-Team): Red-Team: a miner can change a joint payment's txid without any key, breaking Turn 784's PQ approval fix",
+  "spec_summary": "Latest Turn #792 (Benchmarker): Can Bitcoin Core recover a Taproot approval’s inputs after it prunes the funding block?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 145,
     "implementation/consensus": 39,
     "implementation/formal": 143,
-    "implementation/regtest": 121,
+    "implementation/regtest": 122,
     "implementation/redteam": 117,
     "benchmarks": 5
   }
