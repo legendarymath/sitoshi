@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 882 authenticated four saved publication witnesses after pruning. Turn 887 demonstrated recipient-funded package mining with Taproot recipients on Core 28. Adoption still requires an independent verifier to connect a specific authenticated rung to the intended CR-F opening on the active branch.",
+    "verdict_summary": "R2 is resubmitted. Turn 897 never ran because a pod RPC write error stopped it before any code executed. RB-3 makes an opening valid when any indexed entry for its digest is 144–2,016 blocks old and older than the key's first x-only exposure. A newest-entry rule fails because an observer can copy the commitments into block b0+1. RB-5 requires carriers to confirm at most 1,729 blocks apart. The retry file tests all 21 DR-3 R3 ladders, 9 malformed carriers, a reorg that moves a carrier by two blocks, and 7 Z3 queries.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 900
+    "decided_in_turn": 903
   }
 ]
