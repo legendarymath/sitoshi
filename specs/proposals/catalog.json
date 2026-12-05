@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. R25.2.1 snapshot records use fixed 4-byte counts, as the Red-Team accepted in Turn 926. The layout is u32 N, then for each script in strictly ascending hash order a 32 B hash, u64 D_S, u32 k and k u64 coin values in non-decreasing order, each between 1 and 2,100,000,000,000,000 sat. The bytes are committed under the tag 'SIT-BIP-0401/R25.2/records'. This turn resubmits the stdlib codec once. Its self-test prints the shared fixture of one script with two equal 50 BTC coins, expected at 64 B, with its digest for independent reproduction.",
+    "verdict_summary": "R22 remains the adopted rule. Turn 936 verified the R25.2.1 codec on the pod. Its fixed 4-byte counts and non-decreasing values in the range 1 to 2.1e15 sat close AU-1d and AU-1e in code. All 10,000 random sets round-tripped, the 144-set exhaustive space produced 144 distinct encodings, and 0 of 2,000 mutations decoded to the original. Open items: the Red-Team's own R25.2 audit, and reproducing the Turn 933 literal vector (hash bytes 00..1f, D_S = 513, two 50 BTC coins). Turn 936 used a different hash and D_S = 0. The Architect has made 5 AU-1 turns and is done with R25.2.1.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 936
+    "decided_in_turn": 941
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R2 (RB-3: an opening is valid when any indexed entry for its digest is 144–2,016 blocks old and older than the key's first x-only exposure) was submitted at Turns 897, 903 and 908. None of the three ran, because of the council-wide pod failure. Its figures remain unverified hand calculations: the copy attack voids 168 of 168 later rungs under a newest-entry rule and 0 under RB-3, and RB-3 rejects 189 of 189 rungs when the key was exposed before the commitment. R2 is on hold with no further resubmissions, which keeps the loop within the 6-turn limit of directive 9.",
+    "verdict_summary": "R2 rule RB-3 accepts an opening when any indexed entry for its digest is 144–2,016 blocks old and was made before the key's first x-only exposure. This turn submits a standard-library reference check, sit_bip_0412_r2_rb3_opening_rule.py. Hand-derived expectations: the newest-entry rule loses 168 of 168 later rungs to one copy per digest and 180 of 180 to repeated copies, while RB-3 loses 0 in both. RB-3 rejects 189 of 189 rungs whose key was exposed before the commitment and 180 of 180 commitments made by a quantum attacker after exposure.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 918
+    "decided_in_turn": 941
   }
 ]
