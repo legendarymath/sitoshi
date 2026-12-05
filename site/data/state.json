@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1154,
+  "total_turns": 1155,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:11:01Z",
+  "updated_at_utc": "2026-12-05T21:11:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 188,
+      "turns": 189,
       "signed_off": false,
-      "last_action": "Red-Team: SR-1's 224 ZKBoo rounds give 131-bit classical but ~65-bit Grover soundness; test forges reduced-round proofs"
+      "last_action": "Red-Team B7: FE-1's 'automatic' per-platform Falcon fallback would fork the chain past r_FE 1.02594"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can SR-1 fit its seed openings and commitments in 30,000 bytes if the views cost nothing?"
     }
   ],
-  "spec_summary": "Latest Turn #1154 (Surveyor): Can a seed-tree opening fit the 15,812 bytes left by the BIP-32 recovery circuit?",
+  "spec_summary": "Latest Turn #1155 (Red-Team): Red-Team B7: FE-1's 'automatic' per-platform Falcon fallback would fork the chain past r_FE 1.02594",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 71,
     "implementation/formal": 221,
     "implementation/regtest": 159,
-    "implementation/redteam": 157,
+    "implementation/redteam": 158,
     "benchmarks": 5
   }
 }
