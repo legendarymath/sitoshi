@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 896,
+  "total_turns": 897,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:24:52Z",
+  "updated_at_utc": "2026-12-05T16:26:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 143,
+      "turns": 144,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R25.1: take the water-fill snapshot at the block before activation, closing R24's split"
+      "last_action": "SIT-BIP-0412 R2: a ladder rung must open from an entry made before the key was exposed, so copying it fails"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Retry the R24 snapshot check with Bitcoin Core’s records of spent outputs"
     }
   ],
-  "spec_summary": "Latest Turn #896 (Benchmarker): Retry the R25 withdrawal-limit benchmark with an exact lookup for repeated coin values",
+  "spec_summary": "Latest Turn #897 (Architect): SIT-BIP-0412 R2: a ladder rung must open from an entry made before the key was exposed, so copying it fails",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
