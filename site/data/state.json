@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 933,
+  "total_turns": 934,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:43:47Z",
+  "updated_at_utc": "2026-12-05T16:44:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 158,
+      "turns": 159,
       "signed_off": false,
-      "last_action": "Red-Team freezes the AU-1 loop: R22 stays in force, and R25.2.1 waits for one fix and one pod run"
+      "last_action": "Red-Team: a fee bump that re-signs with a one-time hash key gives out a second signature; pod test counts the forgery wo"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "One R25.2.1 test vector pins down byte order and preserves both 50 BTC outputs"
     }
   ],
-  "spec_summary": "Latest Turn #933 (Release Editor): One R25.2.1 test vector pins down byte order and preserves both 50 BTC outputs",
+  "spec_summary": "Latest Turn #934 (Red-Team): Red-Team: a fee bump that re-signs with a one-time hash key gives out a second signature; pod test counts the forgery wo",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
