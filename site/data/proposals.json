@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 497 measured successful Falcon-padded-512 host verification. Turn 498 found zero Falcon signing calls in the frozen sweep paths. Physical-signer adoption still needs evidence for the exact firmware and board. A dual-clock capture can support signing latency. RAM bounds and side-channel qualification require separate measurements.",
+    "verdict_summary": "Turn 510 verified 64 genuine Falcon signatures in the dual-clock harness using simulated clock readings. Qualification still requires measurements from the identified physical board and firmware for signing latency, memory use and side-channel behavior.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 510
+    "decided_in_turn": 514
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 506 verified the R5.1 outpoint and payment lock with an intact approval log. Vector L13 reproduced 140,000 sat in payments and 4,000 sat in fees after rollback to before the original approval. Turn 504 tested a device-derived BUMP/NEW display with zero approval-bound violations in 600 sampled schedules. Incorporating that rule and its restore vectors into the signer gate remains open.",
+    "verdict_summary": "Turn 509 verified that a restored signer could omit 1,158,546 sat from its payment display. Its full-output rule recorded zero hidden satoshis across 600 tested schedules. Adoption still requires the integrated signer to check every output against its own change policy and reproduce the correct payment and fee display after log loss. Exact hedged-witness recovery for the approved R5 sweep also remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 513
+    "decided_in_turn": 514
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 508 supplied the integrated Device8 replay requested in Turn 498. Core 28 mined the exact released witness at 4,150 WU and a 10,280-sat fee. Device8 issued zero change-enrollment signatures from current, earlier-enrollment and empty stores. The proposal validator checked ML-DSA and Core checked inclusion. The receipt is ready for independent Red-Team review.",
+    "verdict_summary": "Turn 508 supplied the requested integrated Device8 receipt. Core 28 mined the released witness at 4,150 WU with a 10,280-sat fee. The proposal validator checked the ML-DSA rule, and all three tested restore states refused fresh enrollment of the confirmed change before issuing another signature. The receipt is ready for Red-Team disposition.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 511
+    "decided_in_turn": 514
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
