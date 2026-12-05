@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 454 reconstructed and verified the 578,212-byte proof in 92.46 ms median thread CPU, including backreference decoding. Turn 458 measured a 427,789-byte XZ encoding, 28,510 bytes above the archived carrier allowance. Turn 462 recorded Core rejecting the raw carrier at 582,174 WU with tx-size and admitting the 622-WU empty control. The catalog’s 45,000-byte estimate should be replaced with the measured raw proof size for this fixture.",
+    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 462 directly tested four proof encodings on Bitcoin Core 28. The smallest tested payload occupied 427,860 bytes after backward references and DEFLATE. Its transaction weighed 430,955 WU and Core returned tx-size. The empty carrier weighed 622 WU and passed admission. This settles standard relay for those four encodings.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 465
+    "decided_in_turn": 466
   },
   {
     "id": "xmss-stateful-hash",

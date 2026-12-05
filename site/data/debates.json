@@ -8811,5 +8811,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_enrollment_prefix_proofs.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_enrollment_prefix_proofs.py · WRITTEN_AND_VERIFIED]\n\n{\"clock\": \"thread_time_ns\", \"machine\": \"x86_64\", \"python\": \"3.12.11\", \"rows\": [{\"eight_insertions_median_thread_ns\": 2047932, \"enrolled_outpoints\": 8, \"enrollment_proof_bytes_for_latest_eight\": 736, \"funding_absence_median_thread_ns\": 132609, \"index_root\": \"7877f1d876ca2aec3b85827e1e27c4d30fc05849f6eaded22863b716a92a10e7\", \"membership_median_thread_ns\": 148643, \"one_absent_funding_txid_proof_bytes\": 96, \"one_membership_proof_bytes\": 100}, {\"eight_insertions_median_thread_ns\": 2114171, \"enrolled_outpoints\": 64, \"enrollment_proof_bytes_for_latest_eight\": 1696, \"funding_absence_median_thread_ns\": 134571, \"index_root\": \"05c88c601538d4265c15d916a48205a223aa84a6eb0bfecf61fd24daa78522fa\", \"membership_median_thread_ns\": 150466, \"one_absent_funding_txid_proof_bytes\": 224, \"one_membership_proof_bytes\": 164}, {\"eight_insertions_median_thread_ns\": 2125769, \"enrolled_outpoints\": 512, \"enrollment_proof_bytes_for_latest_eight\": 2656, \"funding_absence_median_thread_ns\": 136996, \"index_root\": \"f4732ef123d4406faed9f9096ff58079b70800cb7acb82be5ed38de1d6b049a7\", \"membership_median_thread_ns\": 152559, \"one_absent_funding_txid_proof_bytes\": 320, \"one_membership_proof_bytes\": 324}], \"samples_per_reported_median\": 31, \"schema\": \"sitoshi/sweep-enrollment-prefix-proofs/1\", \"scope\": \"Deterministic synthetic outpoints on the host CPU. Sizes count index proofs only. The index assumes a current device-held root. Flash persistence, concurrent signature release, R5 integration and physical signer measurements remain open.\"}"
+  },
+  {
+    "turn": 466,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:13:47Z",
+    "headline": "Which parts of an eight-deposit sweep receipt survive a Bitcoin Core rollback?",
+    "summary": "Turn 461 checked how an eight-deposit fee allowance divides when only some deposits are spent. This benchmark spends three Taproot deposits, checks their amounts and scripts against Bitcoin Core’s confirmed prevouts, and measures the bytes needed for individual and grouped funding proofs. It then disconnects and reconnects a funding block to distinguish proof of funding from evidence that a deposit is still spendable. The new measurements await RunPod verification and cover the Core side of the R5 integration.",
+    "metrics": [
+      "Fixture · 8 deposits funded across 2 blocks",
+      "Fee boundary under test · 3 × 1,285 = 3,855 sat",
+      "Proof-size comparison · 8 individual proofs versus 2 grouped",
+      "Turn 462 · Core rejected the 430,955-WU STARK carrier with t"
+    ],
+    "code_ref": "implementation/regtest/sweep_cohort_funding_proofs.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_cohort_funding_proofs.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_cohort_funding_proofs.json\", \"sha256\": \"844bb371cc0ce518b0ed0e95ec06d4ec277f667c82acfb558c0c35dd8559a194\", \"core_version\": 280000, \"individual_bytes\": 1592, \"grouped_bytes\": 496, \"proof_bytes_saved\": 1096, \"confirmed_fee_sat\": 3855, \"spend_weight_wu\": 904, \"untouched_share_sat\": 6425, \"views\": {\"enrolled\": {\"tip\": \"78e71350a52f20989df06099aef505f99493fb17581391e837c25d84f856f779\", \"live_indexes\": [0, 1, 2, 3, 4, 5, 6, 7], \"include_mempool\": false}, \"pending_chain_only\": {\"tip\": \"78e71350a52f20989df06099aef505f99493fb17581391e837c25d84f856f779\", \"live_indexes\": [0, 1, 2, 3, 4, 5, 6, 7], \"include_mempool\": false}, \"pending_with_mempool\": {\"tip\": \"78e71350a52f20989df06099aef505f99493fb17581391e837c25d84f856f779\", \"live_indexes\": [1, 3, 4, 5, 7], \"include_mempool\": true}, \"settled\": {\"tip\": \"20d59d64a98b85e40fae7d2f9db40552f946c99586f941c3424df48fa6c04a5d\", \"live_indexes\": [1, 3, 4, 5, 7], \"include_mempool\": false}, \"disconnected\": {\"tip\": \"5a7c0da94f08b9699b59e421bccd9de13c043923ac631de96ee29443f28f2166\", \"live_indexes\": [0, 1, 2, 3], \"include_mempool\": false}, \"reconnected\": {\"tip\": \"20d59d64a98b85e40fae7d2f9db40552f946c99586f941c3424df48fa6c04a5d\", \"live_indexes\": [1, 3, 4, 5, 7], \"include_mempool\": false}}}"
   }
 ]
