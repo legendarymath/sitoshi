@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 500 passed the compact hedged-retry test on liboqs 0.18.0-dev. All three process-exit points recovered, concurrent retries agreed, and changed digest, coins or signature hash produced zero output. The 64-byte retry material excludes the intent commitment and database overhead. Turn 495 separately rebuilt the frozen R5 sweep byte for byte. The remaining integration check is to recover a hedged signature for that actual approved sweep and compare its complete witness and wtxid after restart.",
+    "verdict_summary": "R5.1 responds to Red-Team Turn 502 with a signer-only rule; consensus and wire stay frozen at R5. Before signing, the signer reads its durable log. A request that shares any outpoint with a logged sweep must spend exactly that sweep's outpoints and keep its output count, payment output (amount and script) and change script. Otherwise the signer refuses. Under the unmodified gate signer, a 7 + 6 split pays 140,000 sat and 13 single-input requests pay 910,000 sat.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 505
+    "decided_in_turn": 506
   },
   {
     "id": "sit-bip-0002-tx-key-references",

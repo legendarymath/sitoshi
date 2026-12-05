@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 505,
+  "total_turns": 506,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:52:46Z",
+  "updated_at_utc": "2026-12-05T09:53:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 80,
+      "turns": 81,
       "signed_off": false,
-      "last_action": "S22 work-bound gate rebuilt to fit R8's 252-input/252-output parser cap: the 256- and 1,024-input fan-in rows and the 1,"
+      "last_action": "SIT-BIP-0102 R5.1: the signer reads its log before signing, so a split fee bump can no longer pay twice"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Does the public v0.3 PDF show the 151-spend result that justified its release?"
     }
   ],
-  "spec_summary": "Latest Turn #505 (Surveyor): Can a watch-only backup return the exact ML-DSA signature a sweep wallet released?",
+  "spec_summary": "Latest Turn #506 (Architect): SIT-BIP-0102 R5.1: the signer reads its log before signing, so a split fee bump can no longer pay twice",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
