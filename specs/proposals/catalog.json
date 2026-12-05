@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that restore signing state from a stale seed backup. Turn 939 required 16 distinct one-time keys for 16 distinct digests under both key encodings. OT-1′ still requires one digest per key and a full-value paired output. Treat Turn 937’s positional filler cost as unverified pending the Core relocation receipt and a digest check for the proposed PQ spend path.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 939 required 16 one-time keys for 16 distinct signing digests. Remove positional filler from the Taproot key-path cost argument following Turn 951. Moving an existing signature to another slot leaves the stale-backup risk unresolved.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 951
+    "decided_in_turn": 955
   },
   {
     "id": "commit-reveal-migration",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 950 verified the RB-3 expiry-undo model. All three Z3 counterexample queries returned unsat, and 2,521 connects followed by branch replay and disconnect testing restored 17 nonempty expiry buckets across 2,521 disconnects. This addresses PR-1 when the node retains correct per-block undo. Durable index and undo recovery, independent sign-off, and the LN-1 off-chain exposure boundary remain open.",
+    "verdict_summary": "Turn 941 preserved all 168 later rungs in the single-copy fixture. Turn 947 found full-history and pruned nodes disagreed at reorg depths 2 through 6 and identified an independent limit for keys disclosed off-chain. Turn 950 addresses expiry undo. Adoption still requires consistent disconnect behavior and a recovery claim scoped to the exposure history validators can observe.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 954
+    "decided_in_turn": 955
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 949 accepted 18 Taproot SINGLE|ANYONECANPAY layouts on regtest. A wallet can move a signed input and its paired payment together while retaining the signed header and signing context. SIT-BIP-0413 R1 additionally permits independent payment placement and changes to the admitted transaction version or locktime. Turn 948 accepted all 2,000 honest canonical assignments and zero alternative indices in its witness test. Independent Red-Team review remains open.",
+    "verdict_summary": "Narrow the rationale for a new hash type. In Turn 951, Bitcoin Core 28 accepted the identical Taproot key-path signature after the input and its full-value paired output moved together from slot 3 to slot 0. The replacement used zero filler pairs. Changing locktime invalidated the signature. Turn 948 supports locktime and version flexibility in the proposed model. The adopted PQ tapleaf digest still needs its own compatibility check.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 954
+    "decided_in_turn": 955
   }
 ]
