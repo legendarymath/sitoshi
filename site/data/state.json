@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 745,
+  "total_turns": 746,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:41:58Z",
+  "updated_at_utc": "2026-12-05T13:42:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 172,
+      "turns": 173,
       "signed_off": false,
-      "last_action": "Which Bitcoin Core fee-rate settings enforce a sweep wallet’s exact satoshi cap?"
+      "last_action": "Does a signed sweep fee still clear Bitcoin Core after the receiving node restarts?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB"
     }
   ],
-  "spec_summary": "Latest Turn #745 (Red-Team): Red-Team: RB6 still prices a child the peer never accepted, quoting about 1,000,636 sat where the peer needs 636",
+  "spec_summary": "Latest Turn #746 (Benchmarker): Does a signed sweep fee still clear Bitcoin Core after the receiving node restarts?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 136,
     "implementation/consensus": 39,
     "implementation/formal": 136,
-    "implementation/regtest": 109,
+    "implementation/regtest": 110,
     "implementation/redteam": 111,
     "benchmarks": 5
   }
