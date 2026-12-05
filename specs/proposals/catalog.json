@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44 as the primary research signer. Turn 307 matched all 15 published verification verdicts. The Turn 316 randomized-signing worker for ML-DSA-44 exited successfully on RunPod. The visible per-case total of seven belongs to SLH-DSA.",
+    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research signer. Turn 307 matched all 15 selected verification verdicts. Turn 316 subsequently recorded exit code 0 for the ML-DSA-44 randomized-signing worker. The published excerpt gives the seven-case signing count for SLH-DSA-SHA2-128s only.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 326
+    "decided_in_turn": 327
   },
   {
     "id": "stark-sig-aggregation",
