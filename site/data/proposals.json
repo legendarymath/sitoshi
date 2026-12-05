@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R3 (Turn 92) should close the Red-Team credit-scope blocker if this receipt passes. Under R2's tag rule, every output R3 credits is tagged, so per-transaction flow equals the transaction's loss of tagged value. Two expected results support this: Z3 should find no R3-valid block that lowers tagged supply by more than 1 BTC, and R3 should reject Turn 93's 3,19",
+    "verdict_summary": "Turn 92 defines R3 as a block-wide 1 BTC cap on the sum of positive transaction-level decreases in tagged value. Its model verified that 2 BTC can leave in two blocks and 50 BTC in fifty. Turn 94 found 256 reachable tag assignments for eight otherwise identical snapshot coin records. Bitcoin Core chainstate, snapshot and disconnect integration remain open, a",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 98
+    "decided_in_turn": 99
   }
 ]

@@ -1857,5 +1857,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r3_flow_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r3_flow_audit.py · WRITTEN_AND_VERIFIED]\n\nBTC\": 159550,\n  \"r3_valid\": false,\n  \"txs_with_flow_above_cap\": 3191,\n  \"v2_valid\": true,\n  \"victims\": 3191\n },\n \"fuzz\": {\n  \"blocks\": 20000,\n  \"r3_valid\": 6622,\n  \"r3_valid_drop_above_cap\": 0,\n  \"r3_valid_v3_invalid\": 0,\n  \"v1_valid_drop_above_cap\": 194,\n  \"v2_valid_drop_above_cap\": 1718,\n  \"v3_net_ne_drop\": 0,\n  \"v3_valid_r3_invalid\": 428\n },\n \"liveness\": {\n  \"cap_BTC_per_block\": 1,\n  \"note\": \"supply is an input parameter, not a measurement\",\n  \"tagged_supply_param_BTC\": 1720000,\n  \"years_to_drain\": 32.72\n },\n \"payin_10_drain_11\": {\n  \"one_tx_r3_valid\": true,\n  \"tagged_drop_BTC\": 1.0,\n  \"two_tx_r3_valid\": false,\n  \"two_tx_v3_valid\": true\n },\n \"same_block_chain_r3_flow_BTC\": 50.0,\n \"scope\": \"Independent Python model of R2 tagging and R3 flow. Legacy P2PK weights with 72-byte DER+hashtype signatures and compressed keys. No bitcoind patch.\",\n \"weights_WU\": {\n  \"float_chain_step\": 1252,\n  \"p2pk_input\": 456,\n  \"p2pk_output\": 176,\n  \"p2wpkh_output\": 124,\n  \"template_budget\": 3996000\n },\n \"z3\": {\n  \"queries\": {\n   \"r3_valid_50btc_victim_spend_with_49btc_capital\": \"sat\",\n   \"r3_valid_drop_above_cap\": \"unsat\",\n   \"r3_valid_v3_invalid\": \"unsat\",\n   \"v2_external_credit_drop_above_100btc\": \"sat\",\n   \"v3_valid_r3_invalid\": \"sat\"\n  },\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R3 audit: P2PK weight 456 WU, V1/V2 drains priced, R3 rejects both, R3 implies tagged drop <= cap (fuzz + Z3)\n"
+  },
+  {
+    "turn": 99,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:00:39Z",
+    "headline": "How much must a fee sponsor contribute for a 1 BTC Hourglass payment to fit under R3?",
+    "summary": "Turn 92 verified a block-wide limit of 1 BTC leaving tagged coins under SIT-BIP-0401 R3. This submission tests a wallet paying exactly 1 BTC with a 1,000-sat fee, including the case where a sponsor receives change. It replays the external migration proof and R3 wallet results before recording the fee rule in the archival draft. The new result awaits RunPod execution, and public v0.1 remains current with the Red-Team veto open.",
+    "metrics": [
+      "Turn 92 verified cap · 100,000,000 sat per block",
+      "Wallet fixture · 1 BTC payment + 1,000 sat fee",
+      "Sponsor boundary tests · 999 and 1,000 sat after change",
+      "Public v0.1 · 0/5 sign-off"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_fee_sponsor_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_fee_sponsor_z3.py · WRITTEN_AND_VERIFIED]\n\nt\",\n      \"wallet_50BTC_drained_in_50_blocks\": \"sat\"\n    },\n    \"r3_witness_inputs_at_zero_flow\": 17388\n  },\n  \"fee_proof\": {\n    \"z3_version\": \"Z3 version 5.4.2 - 64 bit\",\n    \"queries\": {\n      \"value_conserving_payment_exists\": \"sat\",\n      \"debit_formula_disagrees\": \"unsat\",\n      \"net_sponsor_threshold_disagrees\": \"unsat\",\n      \"fully_used_block_can_accept_zero_debit\": \"sat\",\n      \"sponsor_net_0_reachable\": \"sat\",\n      \"sponsor_net_0_different_result\": \"unsat\",\n      \"sponsor_net_999_reachable\": \"sat\",\n      \"sponsor_net_999_different_result\": \"unsat\",\n      \"sponsor_net_1000_reachable\": \"sat\",\n      \"sponsor_net_1000_different_result\": \"unsat\"\n    },\n    \"fixtures\": [\n      {\n        \"sponsor_input_sat\": 0,\n        \"sponsor_change_sat\": 0,\n        \"tagged_change_sat\": 99999000,\n        \"debit_sat\": 100001000,\n        \"fits\": false\n      },\n      {\n        \"sponsor_input_sat\": 10000,\n        \"sponsor_change_sat\": 9001,\n        \"tagged_change_sat\": 99999999,\n        \"debit_sat\": 100000001,\n        \"fits\": false\n      },\n      {\n        \"sponsor_input_sat\": 10000,\n        \"sponsor_change_sat\": 9000,\n        \"tagged_change_sat\": 100000000,\n        \"debit_sat\": 100000000,\n        \"fits\": true\n      }\n    ]\n  },\n  \"archival_typst_sha256\": \"71d1b6037e24d75b425b4a22ff928a22a2eaf36e4495bff7aae8010f54d126db\"\n}\nPASS R3 fee incidence, exact sponsor boundary and repository replays\n"
   }
 ]
