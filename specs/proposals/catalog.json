@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.8 adopts one profile to answer SR1-F15: degree-10 challenges, blowup 16, a 2^19-point first layer, 7 layers and degree bound D=49,152 (rate 3/32). It uses q=121 queries, g=20 grinding bits and M=8,192 masks. M is the maximum at D because Q has degree n+2M−1. The profile hides up to 67 exposed coordinates per query group. The script recertifies q=121 with R7.7's reduction bias included and checks that q=120 has no certificate on the m-grid. F15 estimates the proof at 188,721 B.",
+    "verdict_summary": "Turn 1261 measured 195,980 serialized bytes and 1,932,609 ns median one-core verification for the 16× Boolean-trace fixture. Its 8× counterpart measured 217,604 bytes and 2,346,029 ns. The 16× profile leads on both measured axes for that fixture. Seed authentication, complete-transcript privacy and the Red-Team veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1264
+    "decided_in_turn": 1265
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
