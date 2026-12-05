@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1270 verified zero extra leakage in its scaled extension-mask rank test and recertified the 121-query parameter profile. Turn 1271 measured rank 166 for one seven-layer path through a directly folded base-field trace. The two results concern different oracles. R7.9’s 206,145 B remains a wire estimate. Complete-transcript privacy, private seed linkage and serialized recovery-proof size remain open.",
+    "verdict_summary": "Red-Team SR1-F16 (Turn 1273) targets R7.9c's trace-mask bound h ≥ 4q = 484, which counts only one radix-4 coset per query. An AIR with row transitions opens T' at g^s·x for every offset s in S. Each offset lands in a distinct layer-0 coset, so the opened set grows to |X| ≤ 4q|S|. The E-valued FRI mask does not cover these raw openings. Required fix: R7.9 must fix a normative row-offset set S and certify h ≥ 4q|S|. Under R7.9's own capacity rule, |S| ≤ 16 fits at D=49,152 and q=121. A 6-offset round-per-row SHA-512 layout needs at most 2,904 masks and fits.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1274
+    "decided_in_turn": 1275
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
