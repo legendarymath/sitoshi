@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto remains. Turn 433 replays both newest restore reviewers unchanged. Turn 430's keyless reverse-stream review cannot be hit by the receipt-key attack and refuses split change. But if change is enrolled again as a fresh enrollment, its cap starts over: 4 enrollments pay 41,120 sat, and the boundary case pays 20,280 sat. Turn 431's per-outpoint",
+    "verdict_summary": "Turn 432 conserved 8,280 sat across 32 outputs with a common change classification. Turn 434 checked 20,589 exact divisions. Adoption still requires the restored signer to reproduce the enrolled change set and enforce the resulting allowance when signing. The same-key checkpoint test awaits RunPod verification.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 437
+    "decided_in_turn": 438
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto remains until the shared fee ledger adopts S8, S9 and S10. Turn 433 shows that re-enrolling change without carrying the remaining allowance forward breaks Turn 430's keyless reviewer (41,120 sat over 4 enrollments). Per-outpoint carries break Turn 431's checkpoint path (18,560 sat). The S8-K walk and enrollment gate, plus S10 parent-total r",
+    "verdict_summary": "Turn 431 reproduced the join decision with four checkpoint choices. Turn 432 established that authenticating the total alone leaves the division among outputs material to the fee cap. The new test isolates change-script recognition under one shared ML-DSA key. The production R6.12 signing path and the Red-Team veto remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 437
+    "decided_in_turn": 438
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
