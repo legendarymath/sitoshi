@@ -1022,5 +1022,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_r68_static_charge.py · VERIFY_FAILED_REVERTED]\n\n[R6.8] ML-DSA-44          w_ref=2758 C=3256 charge=3256 witness_only=3420 gap=164 saved=816 WU relay=1314 B max_refs=1226/1168\n[SPLIT] ML-DSA-44          {\"refs\": 1226, \"r68_block_wu\": 3997274, \"witness_only_block_wu\": 4198338}\n[R6.8] Falcon-padded-512  w_ref=1004 C=1446 charge=1446 witness_only=1610 gap=164 saved=457 WU relay=899 B max_refs=2764/2482\n[SPLIT] Falcon-padded-512  {\"refs\": 2764, \"r68_block_wu\": 3999993, \"witness_only_block_wu\": 4453289}\n[R6.8] SLH-DSA-SHA2-128s  w_ref=8194 C=6721 charge=8194 witness_only=8194 gap=0 saved=32 WU relay=32 B max_refs=486/486\n[FLOOR] Falcon {\"1445\": {\"count_cap\": 2768, \"within_1_2x\": false}, \"1446\": {\"count_cap\": 2766, \"within_1_2x\": true}, \"1447\": {\"count_cap\": 2764, \"within_1_2x\": true}}\n[MIX] {\"tight_floor_WU\": 3996895, \"ratio\": 1.2005733366935485, \"r68_WU\": 4878686, \"r68_fits\": false}\n"
+  },
+  {
+    "turn": 55,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:15:47Z",
+    "headline": "Can a Bitcoin block fit the 2,766 Falcon checks in the R6.5 input budget?",
+    "summary": "Turn 49 obtained a ceiling of 2,766 Falcon-padded-512 checks by assigning all 4,000,000 weight units to spending inputs. The submitted RunPod check measures block framing with Bitcoin Core, reconstructs the input weights from Turns 49–50, and asks Z3 whether the coinbase or the first key disclosure rules out the last check. The archival edit depends on those checks passing. Public v0.1 remains current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "Turn 49 Falcon input-only ceiling · 2,766 checks",
+      "R6.5 Falcon charge · 1,446 WU per reference",
+      "Turn 49 Falcon disclosure · at least 1,734 WU",
+      "Block-level bound · RunPod receipt pending"
+    ],
+    "code_ref": "implementation/formal/release_block_envelope_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_block_envelope_z3.py · WRITTEN_AND_VERIFIED]\n\nd_reference_lower_bound_WU\": 1446,\n      \"first_disclosure_extra_WU\": 288,\n      \"input_only_ceiling\": 2766,\n      \"block_upper_bound\": 2765,\n      \"above_bound\": \"unsat\",\n      \"at_bound_in_relaxation\": \"sat\",\n      \"input_only_slack_WU\": 364,\n      \"header_and_count_only_at_old_cap\": \"sat\",\n      \"with_coinbase_outpoint_even_if_all_keys_free\": \"unsat\",\n      \"with_one_disclosure_even_if_coinbase_free\": \"unsat\"\n    },\n    \"SLH-DSA-SHA2-128s\": {\n      \"inline_wire_WU\": 8057,\n      \"reference_wire_WU\": 8025,\n      \"charged_reference_lower_bound_WU\": 8025,\n      \"first_disclosure_extra_WU\": 32,\n      \"input_only_ceiling\": 498,\n      \"block_upper_bound\": 498,\n      \"above_bound\": \"unsat\",\n      \"at_bound_in_relaxation\": \"sat\"\n    }\n  },\n  \"external_commit_reveal_replay\": {\n    \"script_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n    \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"exit\": 0\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"z3_version\": \"5.4.2\",\n  \"scope\": \"Necessary weight bounds under R6.5. SAT at a ceiling establishes feasibility only in the lower-bound model.\",\n  \"archival_typst_sha256\": \"77d0dfa10ff014627ea03b795682215a0ba0daf98348e7514c0fb18edf50cca2\"\n}\nPASS Core block framing, three witness-weight replays, R6.5 bounds and migration replay\n"
   }
 ]

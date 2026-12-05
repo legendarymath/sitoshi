@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.8 adds normative text for the charge. charged_i = max(BIP141 input weight, ΣC[alg_id]) over statically counted OP_CHECKSIGPQ, where each check must directly follow its 33-byte ⟨alg_id‖key_id⟩ push. Core enforces the charge in ConnectBlock, as it does sigop cost. The rule closes a 164 WU-per-reference definition gap between Turn 41 and Turn 50 that would o",
+    "verdict_summary": "Turn 48 exercised canonical disclosure, algorithm inheritance, exact widths and the R6.5 charge together. Cite Turn 49’s 2,766 Falcon checks as an input-only ceiling when interpreting Turn 45’s timing workload. A funded spend and Red-Team clearance remain open.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 54
+    "decided_in_turn": 55
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
