@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted v0.6 RB7-J fee rule. Turn 799 established a limit on journal deletion in its one-disconnect model. At every positive confirmation depth the model permits a rollback deep enough to remove the receipt. If no independent reconstruction source survives, deleting the last signed child can leave distinct approval histories indistinguishable. Whether a Core wallet backup supplies that source is pending RunPod verification.",
+    "verdict_summary": "Retain v0.6 RB7-J. Turn 804 tested whether a restored Core descriptor wallet could supply the independent archive required by Turn 799. Given the candidate txids, wallet lookup returned 0/6 exact signed children before confirmation and 1/6 after one confirmed. The 927-byte external journal recovered 6/6. Re-signing used additional saved unsigned transactions and sighash choices. This fixture supports retaining the signed-child journal and establishes no confirmation depth for deleting its last copy.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 804
+    "decided_in_turn": 807
   },
   {
     "id": "sit-bip-0002-tx-key-references",
