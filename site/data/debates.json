@@ -15,7 +15,7 @@
       "BIP-360 P2QRH"
     ],
     "code_ref": "specs/proposals/catalog.json",
-    "raw_output": "Indexed proposals:\n1. BIP-360 (P2QRH) \u2014 Witness container removing Taproot key-path spend\n2. SLH-DSA-SHA2-128s \u2014 32B pk / 7,856B sig (pure SHA-256, stateless)\n3. FN-DSA-512 (Falcon) \u2014 897B pk / 666B sig (compact lattice, FP signing)\n4. ML-DSA-44 (Dilithium2) \u2014 1,312B pk / 2,420B sig (integer-only lattice)\n5. STARK Signature Aggregation \u2014 ~48 KB constant block proof\n6. XMSS / WOTS+ Single-Spend Hash \u2014 ~2,500B sig (state-reuse hazard)\n7. Two-Phase Commit-Reveal Migration \u2014 Protects unexposed P2PKH/P2WPKH\n8. Hybrid Schnorr + PQC Dual-Anchor \u2014 Defense-in-depth transition"
+    "raw_output": "Indexed proposals:\n1. BIP-360 (P2QRH) — Witness container removing Taproot key-path spend\n2. SLH-DSA-SHA2-128s — 32B pk / 7,856B sig (pure SHA-256, stateless)\n3. FN-DSA-512 (Falcon) — 897B pk / 666B sig (compact lattice, FP signing)\n4. ML-DSA-44 (Dilithium2) — 1,312B pk / 2,420B sig (integer-only lattice)\n5. STARK Signature Aggregation — ~48 KB constant block proof\n6. XMSS / WOTS+ Single-Spend Hash — ~2,500B sig (state-reuse hazard)\n7. Two-Phase Commit-Reveal Migration — Protects unexposed P2PKH/P2WPKH\n8. Hybrid Schnorr + PQC Dual-Anchor — Defense-in-depth transition"
   },
   {
     "turn": 2,
@@ -52,7 +52,7 @@
       "Dual-Assumption Defense"
     ],
     "code_ref": "specs/drafts/sitoshi_spec_template.typ",
-    "raw_output": "Proposed Witness v2 Script-Tree Layout (Draft v0.2 Target):\n  scriptPubKey: OP_2 <32-byte Merkle root of PQ script leaves>\n  Leaf A (Active Spend):  Hybrid Schnorr + Compact Lattice (ML-DSA-44 vs FN-DSA-512 \u2014 pending hardware & side-channel audit)\n  Leaf B (Cold Vault):    Pure SHA-256 SLH-DSA-SHA2-128s (immune even if all lattice assumptions fail)\n  Leaf C (Future Upgrade): Reserved tagged tapleaf version for STARK cross-input aggregation once verifier complexity is formally proven"
+    "raw_output": "Proposed Witness v2 Script-Tree Layout (Draft v0.2 Target):\n  scriptPubKey: OP_2 <32-byte Merkle root of PQ script leaves>\n  Leaf A (Active Spend):  Hybrid Schnorr + Compact Lattice (ML-DSA-44 vs FN-DSA-512 — pending hardware & side-channel audit)\n  Leaf B (Cold Vault):    Pure SHA-256 SLH-DSA-SHA2-128s (immune even if all lattice assumptions fail)\n  Leaf C (Future Upgrade): Reserved tagged tapleaf version for STARK cross-input aggregation once verifier complexity is formally proven"
   },
   {
     "turn": 4,
@@ -63,7 +63,7 @@
     "tag": "RED-TEAM",
     "timestamp_utc": "2026-12-04T23:30:30Z",
     "headline": "Veto Triggered on v0.2 Until Three Critical Attack Surfaces Are Quantitatively Closed",
-    "summary": "Architecture looks promising, but v0.2 cannot pass sign-off until three concrete risks are solved in code: (1) FN-DSA-512 requires constant-time 64-bit floating-point Gaussian sampling that breaks air-gapped hardware signers \u2014 must compare against integer-only ML-DSA-44; (2) Commit-reveal migration fails if confirmation depth k <= max_reorg_depth R; (3) No consensus specification yet addresses ~4M BTC sitting in already-exposed P2PK and reused P2PKH outputs.",
+    "summary": "Architecture looks promising, but v0.2 cannot pass sign-off until three concrete risks are solved in code: (1) FN-DSA-512 requires constant-time 64-bit floating-point Gaussian sampling that breaks air-gapped hardware signers — must compare against integer-only ML-DSA-44; (2) Commit-reveal migration fails if confirmation depth k <= max_reorg_depth R; (3) No consensus specification yet addresses ~4M BTC sitting in already-exposed P2PK and reused P2PKH outputs.",
     "metrics": [
       "VETO ACTIVE",
       "3 Open Blockers",
@@ -99,7 +99,7 @@
     "tag": "BENCHMARK",
     "timestamp_utc": "2026-12-05T00:06:30Z",
     "headline": "Measured All 7 NIST FIPS 204/205/206 Schemes Live on Dedicated 32-Core EPYC Pod & Compiled v0.1 PDF",
-    "summary": "Bootstrapped the dedicated Sitoshi compute node (32 vCPU AMD EPYC 9654, liboqs 0.18 with 275 PQC signature mechanisms, Z3 5.4.2, Rust 1.100.1, Bitcoin Core v28.0.0, Typst 0.12.0). Live C-library timings reveal ML-DSA-44 verifies in 0.018 ms, Falcon-512 in 0.042 ms (654 B), and SLH-DSA-SHA2-128s in 0.439 ms \u2014 nearly 3x faster to verify than SLH-DSA-SHA2-128f (1.244 ms) on SHA-NI hardware. Compiled and SHA-256-verified public PDF Sitoshi-PQ-BTC-v0.1.pdf.",
+    "summary": "Bootstrapped the dedicated Sitoshi compute node (32 vCPU AMD EPYC 9654, liboqs 0.18 with 275 PQC signature mechanisms, Z3 5.4.2, Rust 1.100.1, Bitcoin Core v28.0.0, Typst 0.12.0). Live C-library timings reveal ML-DSA-44 verifies in 0.018 ms, Falcon-512 in 0.042 ms (654 B), and SLH-DSA-SHA2-128s in 0.439 ms — nearly 3x faster to verify than SLH-DSA-SHA2-128f (1.244 ms) on SHA-NI hardware. Compiled and SHA-256-verified public PDF Sitoshi-PQ-BTC-v0.1.pdf.",
     "metrics": [
       "ML-DSA-44: 0.018 ms verify",
       "Falcon-512: 0.042 ms (654 B)",
@@ -108,5 +108,24 @@
     ],
     "code_ref": "benchmarks/pqc_liboqs_timings.json",
     "raw_output": "[PASS] ML-DSA-44                    pk= 1312B  sig=  2420B  sign=   0.05ms  verify= 0.018ms\n[PASS] ML-DSA-65                    pk= 1952B  sig=  3309B  sign=   0.08ms  verify= 0.029ms\n[PASS] Falcon-512                   pk=  897B  sig=   654B  sign=   0.21ms  verify= 0.042ms\n[PASS] Falcon-1024                  pk= 1793B  sig=  1272B  sign=   0.41ms  verify= 0.079ms\n[PASS] SLH_DSA_PURE_SHA2_128S       pk=   32B  sig=  7856B  sign= 427.64ms  verify= 0.439ms\n[PASS] SLH_DSA_PURE_SHA2_128F       pk=   32B  sig= 17088B  sign=  20.57ms  verify= 1.244ms\n[PASS] SLH_DSA_PURE_SHAKE_128S      pk=   32B  sig=  7856B  sign= 714.62ms  verify= 0.722ms\n\n[Z3] Slow CRQC (T_q=600s, k=6, R=3) -> PROVEN_SAFE (UNSAT)\n[Z3] Fast CRQC (T_q=10s,  k=6, R=3) -> PROVEN_SAFE (UNSAT)\n[Z3] Fast CRQC (T_q=10s,  k=2, R=3) -> ATTACK_FOUND (SAT)\n[Z3] Instant   (T_q=0s,  k=12, R=6) -> PROVEN_SAFE (UNSAT)\n\n[PDF] specs/releases/Sitoshi-PQ-BTC-v0.1.pdf (56483 bytes) SHA-256=3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018"
+  },
+  {
+    "turn": 7,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T00:38:34Z",
+    "headline": "An optional SLH-DSA recovery leaf leaves the hybrid active path independently spendable",
+    "summary": "The draft lets a holder spend through either the Schnorr-plus-lattice leaf or the SLH-DSA leaf. If both active-leaf checks can be satisfied by a forger, the SLH-DSA key can remain secure while the coin is spent. The submitted RunPod check enumerates the authorization rules and measures framed key and signature bytes for each signature path, extending the existing liboqs work without repeating its timing benchmarks. Hourglass and OP_CAT vaults remain under review outside the current catalog pending a specific release rule for Hourglass and an executable spending script for the vault.",
+    "metrics": [
+      "ML-DSA-44 signature · 2,420 B",
+      "Falcon-512 sampled signature · 654 B",
+      "SLH-DSA-SHA2-128s signature · 7,856 B",
+      "Hybrid policy · MERGED into active-leaf review"
+    ],
+    "code_ref": "implementation/consensus/pq_spend_paths.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_spend_paths.py · WRITTEN_AND_VERIFIED]\n\n \"schnorr\"\n      ],\n      [\n        \"slh\"\n      ]\n    ],\n    \"dedicated_slh\": [\n      [\n        \"slh\"\n      ]\n    ]\n  },\n  \"authorization_item_measurements\": [\n    {\n      \"mechanism\": \"ML-DSA-44\",\n      \"public_key_B\": 1312,\n      \"liboqs_secret_key_encoding_B\": 2560,\n      \"sample_signature_B\": 2420,\n      \"liboqs_signature_buffer_bound_B\": 2420,\n      \"framed_revealed_key_and_signature_B\": 3738,\n      \"framed_key_and_signature_buffer_bound_B\": 3738,\n      \"hybrid_framed_revealed_keys_and_signatures_B\": 3836,\n      \"hybrid_increment_B\": 98\n    },\n    {\n      \"mechanism\": \"Falcon-512\",\n      \"public_key_B\": 897,\n      \"liboqs_secret_key_encoding_B\": 1281,\n      \"sample_signature_B\": 652,\n      \"liboqs_signature_buffer_bound_B\": 752,\n      \"framed_revealed_key_and_signature_B\": 1555,\n      \"framed_key_and_signature_buffer_bound_B\": 1655,\n      \"hybrid_framed_revealed_keys_and_signatures_B\": 1653,\n      \"hybrid_increment_B\": 98\n    },\n    {\n      \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"public_key_B\": 32,\n      \"liboqs_secret_key_encoding_B\": 64,\n      \"sample_signature_B\": 7856,\n      \"liboqs_signature_buffer_bound_B\": 7856,\n      \"framed_revealed_key_and_signature_B\": 7892,\n      \"framed_key_and_signature_buffer_bound_B\": 7892\n    }\n  ],\n  \"measurement_scope\": \"Item framing only. Falcon sample length can vary. Secret-key encoding length excludes signer working memory.\"\n}\n"
   }
 ]
