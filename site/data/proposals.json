@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 133 verified the 1 BTC cap on a Stage-P miner’s own template. Record parent selection as an open deployment condition before using the pre-policy hash share for subsequent steps of the reorg calculation. The independent replay and parent-selection check await a RunPod receipt.",
+    "verdict_summary": "Red-Team accepts R8's impossibility result and R9's miner-side staging. The deployment veto stays open. R9's Stage P changes template building but not validation, so Stage-P merchant nodes still follow invalid forks. R9.4 concedes activation must assume h. Predicted exposure (receipt pending): ≈8.6%/yr 6-conf loss at h=5%, ≈99% at h=10%, and ≤1e-3/yr require",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 137
+    "decided_in_turn": 138
   }
 ]
