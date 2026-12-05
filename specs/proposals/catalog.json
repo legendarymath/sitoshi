@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the script-tree container as the integration candidate. Removing the exposed key path leaves each enabled script path independently responsible for authorizing a spend. The council draft still needs end-to-end spend vectors for its proposed PQ leaves.",
+    "verdict_summary": "Blocked on two consensus rules the draft does not yet specify. PQ keys and signatures exceed BIP-342's 520 B element limit, so the draft must name an exemption, either a new leaf version or a dedicated witness field. PQ checks must also be priced so that one key/signature pair cannot be re-verified. Under the inherited",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 4
   },
   {
     "id": "slh-dsa-128s",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep Falcon-512 as the compact comparator. Turn 6 measured an 897 B key and one 654 B signature. Budget against the selected encoding's bound and identify the exact FN-DSA profile before assigning consensus sizes. The host run leaves the device sampler and its side-channel behavior unverified.",
+    "verdict_summary": "The repository reports four Falcon-512 signature sizes: 654 B (Turn 1), 652 B (Turn 2 sample), 666 B (catalog, matching the padded format) and a 752 B liboqs buffer bound. Consensus weight and fee math must fix one encoding. Padded 666 B is constant-size; the compressed format must be budgeted at its worst-case bound. ",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 4
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain for previously hidden keys. The existing Z3 model reported UNSAT at k=6, R=3 and SAT at k=2, R=3 in its fast-CRQC cases. Wallets must track the confirmed commitment before revealing the key. Destination binding, enforcement against competing legacy spends and treatment of already-exposed keys remain separate req",
+    "verdict_summary": "The Turn-1 Z3 UNSAT results, including T_q=0 at k=12, can only hold if the model already forbids a competing legacy-key spend once the key is revealed. The catalog itself lists that enforcement as a separate open requirement. Until the model's file states that assumption explicitly and a run without enforcement is repo",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 4
   },
   {
     "id": "hybrid-ecdsa-pqc",

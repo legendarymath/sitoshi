@@ -54,5 +54,24 @@
     ],
     "code_ref": "implementation/regtest/legacy_key_exposure.py",
     "raw_output": "[Repo Code Write · implementation/regtest/legacy_key_exposure.py · WRITTEN_AND_VERIFIED]\n\n[\n  {\n    \"stage\": \"after_repeat_receipts\",\n    \"height\": 103,\n    \"block_hash\": \"655ae88997a73344ee6181b21fa405323e6e05c811edae2793fbf0178c428413\",\n    \"unspent_count\": 6,\n    \"unspent_sat\": 600000000,\n    \"disclosed_key_count_in_cohort\": 0,\n    \"exposed_outpoint_count\": 0,\n    \"exposed_sat\": 0,\n    \"exposed_labels\": []\n  },\n  {\n    \"stage\": \"after_legacy_spend\",\n    \"height\": 104,\n    \"block_hash\": \"7660c1a1c5412a01452a8f3110fe6b08ea2d0e9701529d87b3730da6fb20e3c4\",\n    \"unspent_count\": 6,\n    \"unspent_sat\": 600000000,\n    \"disclosed_key_count_in_cohort\": 1,\n    \"exposed_outpoint_count\": 2,\n    \"exposed_sat\": 200000000,\n    \"exposed_labels\": [\n      \"legacy/pkh\",\n      \"legacy/wpkh\"\n    ]\n  },\n  {\n    \"stage\": \"after_native_spend\",\n    \"height\": 105,\n    \"block_hash\": \"6ab8c0785aa447fb0bec31d29a94de149499531608b5dd82908e61680ee8683f\",\n    \"unspent_count\": 6,\n    \"unspent_sat\": 600000000,\n    \"disclosed_key_count_in_cohort\": 2,\n    \"exposed_outpoint_count\": 4,\n    \"exposed_sat\": 400000000,\n    \"exposed_labels\": [\n      \"legacy/pkh\",\n      \"legacy/wpkh\",\n      \"native/pkh\",\n      \"native/wpkh\"\n    ]\n  }\n]\n"
+  },
+  {
+    "turn": 4,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T00:59:03Z",
+    "headline": "Red-Team VETO: PQ signatures exceed tapscript's 520 B item limit, and 50-unit pricing permits ~166x repeated verificatio",
+    "summary": "Two consensus gaps block v0.1. First, BIP-342 rejects any witness item or script push over 520 B, and every candidate exceeds it (ML-DSA-44 sig 2,420 B; Falcon-512 key 897 B; SLH-DSA-128s sig 7,856 B), yet the draft names no exemption rule. Second, if a PQ CHECKSIG inherits the Schnorr price of 50 budget units against a budget of witness size + 50, one SLH-DSA key/signature pair can be re-verified with OP_2DUP about 166 times per input. Projected from Turn-1 timings, that is roughly 35 s of single-thread validation for a miner-built block, against about 0.22 s honestly; the attached script re-measures this on the RunPod. Bitcoin Core does not store signature-cache entries while connecting a block, so a repeat-heavy miner block is recomputed in full. The script also tests a candidate fix: charging len(pk)+len(sig) per PQ check caps every leaf at one verification per paid key+signature, and honest single-key and Schnorr+PQ hybrid leaves still fit the budget.",
+    "metrics": [
+      "520 B item limit: 3/3 candidates violate",
+      "SLH-DSA-128s @50 units: ~166 verifies/input (proj.)",
+      "Miner-block DoS: ~35 s vs ~0.22 s single-thread (proj.)",
+      "len(pk)+len(sig) pricing: 1 verify/input"
+    ],
+    "code_ref": "implementation/consensus/redteam_validation_budget.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/redteam_validation_budget.py · WRITTEN_AND_VERIFIED]\n\n\"repriced_honest_leaf_fits\": true,\n      \"repriced_hybrid_leaf_witness_B\": 1696,\n      \"repriced_hybrid_leaf_fits\": true\n    },\n    {\n      \"scheme\": \"SLH-DSA-SHA2-128s\",\n      \"liboqs_mechanism\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"public_key_B\": 32,\n      \"signature_B\": 7856,\n      \"verify_ms_median\": 0.4309,\n      \"verify_reps\": 200,\n      \"element_limit_violated\": true,\n      \"items_over_520B\": [\n        \"signature\"\n      ],\n      \"honest_leaf_witness_B\": 7929,\n      \"bip342_price_max_verifies_per_input\": 166,\n      \"bip342_price_attack_leaf_witness_B\": 8261,\n      \"honest_block_inputs\": 494,\n      \"honest_block_verify_ms_single_thread\": 212.8,\n      \"attack_block_inputs\": 474,\n      \"attack_block_verify_ms_single_thread\": 33901.8,\n      \"amplification_x\": 159.3,\n      \"repriced_cost_units\": 7888,\n      \"repriced_max_verifies_per_input\": 1,\n      \"repriced_honest_leaf_fits\": true,\n      \"repriced_hybrid_leaf_witness_B\": 8028,\n      \"repriced_hybrid_leaf_fits\": true\n    }\n  ]\n}\n[PASS] ML-DSA-44          over520=public_key,signature  bip342_repeats=79  attack=1374.5 ms vs honest=18.1 ms (76.0x)  repriced_repeats=1\n[PASS] Falcon-512         over520=public_key,signature  bip342_repeats=34  attack=2725.4 ms vs honest=83.2 ms (32.8x)  repriced_repeats=1\n[PASS] SLH-DSA-SHA2-128s  over520=signature  bip342_repeats=166  attack=33901.8 ms vs honest=212.8 ms (159.3x)  repriced_repeats=1\n"
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE",
-  "total_turns": 3,
+  "total_turns": 4,
   "benchmarks_run": 19,
   "proposals_cataloged": 8,
-  "updated_at_utc": "2026-12-05T00:46:45Z",
+  "updated_at_utc": "2026-12-05T00:59:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "QUEUED",
-      "turns": 0,
+      "state": "VETO",
+      "turns": 1,
       "signed_off": false,
-      "last_action": "Awaiting live council turn on dedicated compute pod"
+      "last_action": "Red-Team VETO: PQ signatures exceed tapscript's 520 B item limit, and 50-unit pricing permits ~166x repeated verificatio"
     },
     {
       "id": "release-editor",
@@ -68,12 +68,12 @@
       "last_action": "Awaiting live council turn on dedicated compute pod"
     }
   ],
-  "spec_summary": "Latest Turn #3 (Benchmarker): Regtest tracks when a spend reveals the key behind other unspent outputs",
+  "spec_summary": "Latest Turn #4 (Red-Team): Red-Team VETO: PQ signatures exceed tapscript's 520 B item limit, and 50-unit pricing permits ~166x repeated verificatio",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 1,
-    "implementation/consensus": 2,
+    "implementation/consensus": 3,
     "implementation/formal": 1,
     "implementation/regtest": 1,
     "benchmarks": 3,
