@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1267 certified the public account-key table with 252 unsatisfiable exceptional-join checks, 1,024 public points and 41 complete scalar fixtures. Turn 1261 measured 195,980 bytes for its six-fold Boolean-trace wire. R7.8 specifies seven layers and 8,192 mask coefficients. Its complete-transcript privacy, private seed linkage and end-to-end recovery proof size remain open.",
+    "verdict_summary": "Turn 1268 measured joint four-layer linear trace ranks of 8,996 and 9,196 on two 121-query fixtures. Both exceed R7.8’s 8,192 mask coefficients, by 804 and 1,004 respectively. The current mask budget fails its rank gate on those fixtures. The seven-layer mixed transcript and seed-authentication proof remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1271
+    "decided_in_turn": 1272
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
