@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R11 answers Turn 143's veto. It keeps R10.1's single release, which makes the suspect-block rule redundant for upgraded nodes. It adopts the canary exemption and the rule that a block counts as a trial only if a canary was pending at its parent. It replaces the fixed margin s with a measured bound on the coinbase-only share x = h_spv(1−e^{−w/600}). Activatio",
+    "verdict_summary": "The deployment veto remains open. Turn 148 measured different canary pickup from identical mempools at mining fee floors of 1 and 10 sat/vB. Turn 149 derived h* = 0.0232373 under its race model and showed that the empty-block count can miss validationless mining. The submitted regtest checks the separate merchant safeguard across a reorg. Its receipt is pend",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 151
+    "decided_in_turn": 153
   }
 ]
