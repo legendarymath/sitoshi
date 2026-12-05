@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.7 (Turn 1253) moves SR-1 challenges to F_p[w]/(w^10−11). The subfields are F_p² and F_p⁵, which a two-clause coefficient test excludes. The budget uses ethSTARK Thm 2 Johnson terms for both commit and query errors, with the 64-bit reduction bias counted, and adopts 146 queries with 20 grinding bits; F14 estimated 194,159 B for the Booleanity wire. The degree-10 proof wire is not measured. Joint mask rank at 146 queries, the HMAC relation and the SR1-F8 complete-proof weight remain open.",
+    "verdict_summary": "Turn 1255 verified all three native witness schedules against the same trace. Across 14 scalar fixtures, median corpus times were 3.105 ms for six level-batched inversions per scalar, 5.239 ms for one whole-tree inversion and 12.027 ms for 63 individual inversions. Prefer level batching for this fixture and OpenSSL build. The timings cover witness generation on synthetic tables. Complete seed-bound proof size, verification time and the SR1-F14 soundness veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1257
+    "decided_in_turn": 1258
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
