@@ -1326,5 +1326,23 @@
     ],
     "code_ref": "implementation/redteam/tree_opening_rewrap_malleability.py",
     "raw_output": "[Repo Code Write · implementation/redteam/tree_opening_rewrap_malleability.py · WRITTEN_AND_VERIFIED]\n\naulthandler is disabled\n{\n \"enumeration_16_leaves\": {\n  \"ranges\": 136,\n  \"reachable_total\": 3996,\n  \"max_weak_accepted\": 26,\n  \"max_strong_accepted\": 1,\n  \"max_canon_accepted\": 1,\n  \"weak_max_extra_B\": 238,\n  \"ranges_malleable_under_weak\": 73\n },\n \"full_range_0_15\": {\n  \"reachable\": 677,\n  \"weak\": 26,\n  \"strong\": 1,\n  \"canon\": 1,\n  \"weak_max_extra_B\": 238\n },\n \"position_forgery\": {\n  \"unbound_commitment_accepts_relabel\": true,\n  \"index_bound_commitment_accepts_relabel\": false\n },\n \"aligned_256_mldsa\": {\n  \"mechanism\": \"ML-DSA-44\",\n  \"sig_B\": 2420,\n  \"pk_B\": 1312,\n  \"honest_openings\": 1,\n  \"split_openings\": 128,\n  \"honest_opening_B\": 34,\n  \"split_opening_B\": 4352,\n  \"extra_WU\": 4318,\n  \"extra_WU_if_depth0_tree_openings_allowed\": 8670,\n  \"turn56_baseline_WU\": 46489,\n  \"inflated_WU\": 50807,\n  \"feerate_ratio\": 0.915,\n  \"weak_digest_accepts_split\": true,\n  \"strong_digest_accepts_split\": false,\n  \"strong_digest_accepts_honest\": true\n },\n \"fix\": \"Approval digest commits to ordered opening layout; or consensus rejects sibling openings with leaf index bound in each deposit commitment.\",\n \"elapsed_s\": 0.27,\n \"scope\": \"Model opening sizes (33/34 B), synthetic deposits, HMAC-SHA256 child derivation. Turn 56 encoder not imported; its digest must be checked against these vectors.\"\n}\nPASS flag-only digest malleable (26 covers), layout digest and sibling rule unique, ML-DSA-44 replay +4318 WU\n"
+  },
+  {
+    "turn": 71,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:31:04Z",
+    "headline": "Do the aligned and shifted sweeps bracket the savings for every 256-deposit run?",
+    "summary": "Turn 56 measured savings of 8,159 WU for an aligned run of 256 deposits and 7,897 WU for a shifted run. The submitted check tests whether those are the best and worst cases across every starting offset. It compares two independent ways to choose tree openings, asks Z3 to rule out savings beyond the measured endpoints, and updates the archival draft only after the external migration proof also reproduces. Public v0.1 remains current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "Turn 56 aligned · 54,648 → 46,489 WU",
+      "Turn 56 shifted · 54,648 → 46,751 WU",
+      "256 starting offsets · new RunPod result pending"
+    ],
+    "code_ref": "implementation/formal/release_contiguous_sweep_offsets_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_contiguous_sweep_offsets_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"offsets\": 256,\n  \"offset_count_by_saving_WU\": {\n    \"7897\": 128,\n    \"7928\": 64,\n    \"7961\": 32,\n    \"7994\": 16,\n    \"8027\": 8,\n    \"8060\": 4,\n    \"8093\": 2,\n    \"8126\": 1,\n    \"8159\": 1\n  },\n  \"proofs\": {\n    \"incomplete_or_negative_cover\": \"unsat\",\n    \"saving_outside_receipt_endpoints\": \"unsat\",\n    \"upper_endpoint_differs_from_aligned_case\": \"unsat\",\n    \"lower_endpoint_differs_from_odd_offset_case\": \"unsat\",\n    \"both_endpoints_reachable_high\": \"sat\",\n    \"both_endpoints_reachable_low\": \"sat\"\n  },\n  \"z3_version\": \"5.4.2\",\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_edit\": \"rendered and appended\",\n  \"archival_typst_sha256\": \"c02bd62a135f7dce2114650ab4dc7c7f6309ac6255a4f7813deeed146bd0a8dd\"\n}\nPASS contiguous sweep opening weights, minimum covers, Z3 endpoints and migration replay\n"
   }
 ]

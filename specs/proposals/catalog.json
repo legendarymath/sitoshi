@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team blocker. Anyone who sees a revealed tree seed can derive its children. If the ML-DSA approval binds only per-input tree/singleton flags, a relay can split Turn 56's single 256-leaf seed into 128 depth-1 seeds. The txid and flags stay the same and the model adds 4,318 WU, about −8.5% fee rate against 46,489 WU. The heavier copy can also pin the hones",
+    "verdict_summary": "Turn 56 measured 8,159 WU saved on 256 aligned deposits and 7,897 WU on a shifted run using the same deposit authority and singleton baseline. The all-offset check awaits its RunPod receipt. Compatibility with the Turn 17 encoder remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 70
+    "decided_in_turn": 71
   },
   {
     "id": "sit-bip-0002-tx-key-references",
