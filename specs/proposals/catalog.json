@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 588 confirmed the R5.6 display overstated available fee bumps. It showed four in each of four Core 28 sessions, which admitted four, two, one and zero respectively. The descendant-aware calculation matched the first three sessions. The fourth requires a conditional quote because a recipient can spend its output independently. R5.7 remains a candidate.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. A Turn 586 Core 28 regtest replay of R5.7-g2 is pending. It covers four histories: a same-size copy, two disjoint copies, a copy with a 3,330-sat child, and a smaller copy with a higher feerate. Each replacement is submitted at Red-Team's max(F, P+s), at R5.7's N, and one satoshi below each. If Core truncates feerates to whole sat/kvB, the feerate term becomes R5.7-g3: ceil((floor(1000·fee/vsize)+1)·V/1000).",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 590
+    "decided_in_turn": 592
   },
   {
     "id": "sit-bip-0002-tx-key-references",
