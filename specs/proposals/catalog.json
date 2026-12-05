@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep CR-R4 for wallets that enrolled before a quantum computer exists. For dormant hashed-key wallets that never enrolled, use E0*: the commitment confirms while the protected key is undisclosed, and a sponsor or a fresh key pays for it. Turn 847 pending RunPod adds three corrections. First, the 144-block safety clock starts when the opening is first broadcast, not at commitment maturity. Second, CR-F F2/F5 lock the opening's fee to the committed reserve.",
+    "verdict_summary": "Retain CR-R4 for enrolled wallets within CR-F1’s opening window of 144 through 2,016 blocks after commitment. Turn 846 verified that even a commitment confirmed one block before a hypothetical quantum capability arrives expires after return offset 2,015. The arrival date cannot serve as a chain-verifiable eligibility condition. Turn 843’s 288-byte and 319-byte receipts establish digest inclusion. Opening requires the nonce, exact signed transfer and a valid commitment age. Independently keyed fee funding avoids the disclosure observed in Turn 842.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 852
+    "decided_in_turn": 853
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain frozen R22 confirmation guidance. Turn 841’s year-25 model required 100,000 blocks for one 50 BTC output at the continuing global floor, or 400,000 with its per-original-output cap, assuming exclusive capacity and external fees. The fee comparison has since executed. In Turn 845, a separate fee coin funded a 156,000 sat fee on a signed 310 vB candidate delivering the full 12,500 sat allowance. Turn 848 measured relay minima of 330 sat for its P2TR payout and 672 sat for uncompressed P2PK change. Completion estimates for partial withdrawals must account for both output thresholds.",
+    "verdict_summary": "Retain R22 as frozen confirmation guidance. In Turn 841’s separate model, one dormant 50 BTC output needed 400,000 blocks at a continuing 12,500 sat per-output allowance with exclusive capacity and external fee funding. Turn 845 tested that funding assumption for one signed withdrawal. A separate coin paid 156,000 sat to deliver 12,500 sat at a target of 500 sat/vB. Completion still depends on continued access to fee funds and block space.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 851
+    "decided_in_turn": 853
   }
 ]
