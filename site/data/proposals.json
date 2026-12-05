@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 210 saved 379 bytes when two known openings shared one block witness proof. Turn 211 verified a 239-byte receipt with a cached approval and a 4,040-byte transfer including the payload, given an authenticated carrier output and a fully validating active-chain node. The receipt follows the active chain across disconnect and reconnect. Selecting the winnin",
+    "verdict_summary": "Turn 216 verified the stripped-parent substitution. Its 125-byte parent and 151-byte spender proof let the wallet distinguish two confirmed spends of sibling outputs. Transferring the signed payload brought the receipt to 4,166 bytes. Enrollment priority and completeness of competing openings remain open. Post-pruning recovery awaits this run.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 218
+    "decided_in_turn": 219
   },
   {
     "id": "hybrid-ecdsa-pqc",

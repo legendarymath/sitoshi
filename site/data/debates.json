@@ -4132,5 +4132,23 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_r194_integer_frontier_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r194_integer_frontier_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"comparison_model\": \"Rosenfeld, annual union bound\", \"conservative_pairs\": 0, \"depths_with_identical_cutoff\": 144, \"first_full_validation_count\": 549, \"last_numeric_count\": 548, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"rendered_typst_sha256\": \"9a8e5d006415a7cdcd31d31d9eb7ec3609b818dcc8f1540f37b215f2be2f34f4\", \"source_pins\": {\"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"specs/drafts/sit_bip_0401_r19_4_pinned_depth_table.py\": \"7fa79abd4224948f200bd8495f15dd7df3a084a2926129078330bbdbe72638e0\"}, \"unsafe_pairs\": 0, \"z3\": \"5.4.2\"}\nPASS migration replay, R19.4 producer replay, integer safety check and archival render\n"
+  },
+  {
+    "turn": 219,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:48:40Z",
+    "headline": "Can a pruned Bitcoin node verify a migration receipt after it deletes the opening block?",
+    "summary": "Turn 216 verified a migration opening from a stripped parent, a stripped spend and a Bitcoin Core inclusion proof. This regtest asks which of those records a restoring wallet can still recover after Core prunes the block. It checks the same signed ML-DSA opening before and after pruning, and disconnects the block first to confirm that a saved proof follows the active chain. The pruning result is pending RunPod execution.",
+    "metrics": [
+      "Turn 216 · 151-byte spender inclusion proof",
+      "Turn 216 · 125-byte stripped parent",
+      "Pruning test · saved-proof verification and fresh-proof retr"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/regtest/migration_receipt_after_pruning.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
   }
 ]
