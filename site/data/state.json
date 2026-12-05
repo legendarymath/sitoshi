@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 657,
+  "total_turns": 658,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:18:40Z",
+  "updated_at_utc": "2026-12-05T12:19:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 148,
+      "state": "ACTIVE",
+      "turns": 149,
       "signed_off": true,
-      "last_action": "What does it cost a sweep wallet to prove which signed funding transaction was mined?"
+      "last_action": "Can an offline sweep wallet quote a replacement fee using only transaction size bounds?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID."
     }
   ],
-  "spec_summary": "Latest Turn #657 (Architect): v0.5 Architect handoff R3: the release gate now runs R5.7-g4o, so a co-signer re-sign can't cut the fee quote",
+  "spec_summary": "Latest Turn #658 (Benchmarker): Can an offline sweep wallet quote a replacement fee using only transaction size bounds?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 120,
     "implementation/consensus": 37,
     "implementation/formal": 131,
-    "implementation/regtest": 89,
+    "implementation/regtest": 90,
     "implementation/redteam": 97,
     "benchmarks": 4
   }
