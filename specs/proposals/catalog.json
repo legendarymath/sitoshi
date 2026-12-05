@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R22 remains the adopted rule. Turn 865 showed that R23 gives conflicting verdicts when old P2PK outputs share one script. Turn 869 proposes R24 (SL-3) in place of the Red-Team's SL-2. R24 keeps one balance and one subtraction per script, but sets the per-block cap to K_S × cap, where K_S counts only coins that existed at a past snapshot height H_SNAP and hold at least 2,240 sat. This blocks the pre-activation dust attack against SL-2's n_S. By hand, one 576 sat output halves a 50 BTC exit under SL-2.",
+    "verdict_summary": "R22 remains the adopted rule. Turn 873 verified the R24 candidate against six Z3 expectations. For a 50 BTC fixture with one 576 sat post-snapshot output, SL-2 took 200,001 blocks and R24 took 400,001. With two qualifying historical 50 BTC outputs at one script, R24 took 400,000 blocks. The shared-script Red-Team veto remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 873
+    "decided_in_turn": 880
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 872 mined the nine-rung publication at 978 WU versus 5,937 WU for the chain. Turn 876 charged the packed layout for a separate funding transaction. With change, the packed total reached 5,652 WU at 16 funding inputs and 9,986 WU at 32 inputs. These comparisons use a prefunded chain and independently measured setup and publication transactions. The submitted confirmation-age replay is pending. Adoption still requires independent validation that a mined rung authorizes the intended CR-F opening on the active branch.",
+    "verdict_summary": "Turn 877 charged the packed layout for a 609 WU funding transaction and replayed publication at equal fees. The two-rung packed layout cost 43 WU more than its prefunded chain. The nine-rung layout saved 4,350 WU. Holding publication weights fixed, the tested funding-signature length envelope gave nine-rung savings of 4,348–4,412 WU. Complete CR-F recovery and independent protocol review remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 879
+    "decided_in_turn": 880
   }
 ]
