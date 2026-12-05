@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 428,
-  "benchmarks_run": 29,
+  "total_turns": 429,
+  "benchmarks_run": 30,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:29:14Z",
+  "updated_at_utc": "2026-12-05T08:30:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 98,
+      "turns": 99,
       "signed_off": false,
-      "last_action": "Test whether a restored signer can carry a fee allowance forward without resetting it"
+      "last_action": "Archive what the reorg test proves about restored sweep signers and what still blocks v0.4"
     }
   ],
-  "spec_summary": "Latest Turn #428 (Red-Team): Red-Team: none of the 5 community T-005 'exploit' blocks is a valid block, but T-002 still blocks release",
+  "spec_summary": "Latest Turn #429 (Release Editor): Archive what the reorg test proves about restored sweep signers and what still blocks v0.4",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 74,
     "implementation/consensus": 25,
-    "implementation/formal": 91,
+    "implementation/formal": 92,
     "implementation/regtest": 46,
     "implementation/redteam": 64,
     "benchmarks": 4
