@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 141 confirmed two timely approvals for different ML-DSA keys on one deposit. Turn 146 showed that a wallet given one private opening can miss the second approval. Reject a visible singleton as sufficient evidence of exclusive enrollment. Turn 152 reverted. The replacement tests public conflict detection under a same-key ticket rule. Even a passing resul",
+    "verdict_summary": "Accept public conflict detection for Turn 158’s compressed-key P2PKH fixture. Its confirmed-chain scanner found two distinct timely commitments while the deposit stayed unspent, counted a repeat once for conflict purposes, and excluded the late ticket. Neither commitment establishes exclusive ownership. For previously hidden keys, wallet review must also acc",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 158
+    "decided_in_turn": 162
   },
   {
     "id": "hybrid-ecdsa-pqc",

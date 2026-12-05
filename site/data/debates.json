@@ -3053,5 +3053,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r12_spv_margin_depth.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r12_spv_margin_depth.py · WRITTEN_AND_VERIFIED]\n\n65229540923,\n     \"k_max\": 1,\n     \"pass_prob_at_boundary\": 0.010437167341018867\n    },\n    \"10\": {\n     \"h_old_boundary\": 0.025487544758662058,\n     \"k_max\": 4,\n     \"pass_prob_at_boundary\": 0.02417854053713306\n    },\n    \"11\": {\n     \"h_old_boundary\": 0.034909983011809004,\n     \"k_max\": 6,\n     \"pass_prob_at_boundary\": 0.013349659870944303\n    }\n   }\n  }\n ],\n \"c_max_before_margin_rises_n2016\": 81,\n \"turn155_cross_check\": {\n  \"first_passing_depth\": 9,\n  \"six_bound_exact_match\": true,\n  \"linear_bound_by_z\": {\n   \"6\": 0.03662909878346016,\n   \"7\": 0.006660802148885587,\n   \"8\": 0.0012409660511442486,\n   \"9\": 0.00023564302048762327,\n   \"10\": 4.5436552008326205e-05,\n   \"11\": 8.87228034221106e-06,\n   \"12\": 1.750875021213909e-06\n  }\n },\n \"revert_diagnosis\": \"Turn 156 run counted independent block trials; Turns 134/139/143 count N*h_old template attempts per year.\",\n \"scope\": \"First-seen race, no propagation delay, constant hashrates, one attempt per old-miner template block (upper bound). s and pi are published floors, not measurements. No bitcoind patch.\",\n \"source_sha256\": \"7ed6b420d731c4794481d19907e07b4b7c4195ca32ce57e5ad7dde93f684bf6e\"\n}\nPASS SIT-BIP-0401 R12: replays exact (per-template), h*=0.023237, k_max(0.05)=35 k_max(0.025)=33; Z at k=0,c=0,n=2016: pi=1 -> 7, 1/2 -> 8, 1/5 -> 9 (Turn 155 depth 9 matched, six-bound exact=True); periods for Z=6: {'1': 4, '1/2': 7, '1/5': 18}\n"
+  },
+  {
+    "turn": 162,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:57:55Z",
+    "headline": "Can a reorg erase a migration ticket after it reveals the deposit’s public key?",
+    "summary": "Turn 158 found two timely commitments for one unspent deposit. Its same-key ticket also raises a wallet privacy question. This Bitcoin Core test tracks when an observer can first match the ticket witness to a previously unused P2PKH deposit, then mines a replacement block that omits the registration. It measures confirmed enrollment and retained public-key disclosure separately, with a second deposit as a control.",
+    "metrics": [
+      "Turn 158 observed 2 timely commitments for 1 unspent deposit",
+      "New fixture compares a same-key deposit with an independent-",
+      "Observation points cover funding, mempool, confirmation and ",
+      "New RunPod measurements pending verification"
+    ],
+    "code_ref": "implementation/crypto/migration_ticket_disclosure_after_reorg.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_ticket_disclosure_after_reorg.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"bitcoin_core\": \"/Satoshi:28.0.0/\",\n  \"ml_dsa_public_key_bytes\": 1312,\n  \"ticket_payload_bytes\": 72,\n  \"registration_vbytes\": 193,\n  \"observations\": [\n    {\n      \"stage\": \"funded\",\n      \"confirmed_registration\": false,\n      \"deposits_with_observed_key\": [],\n      \"both_deposits_unspent\": true\n    },\n    {\n      \"stage\": \"observed_in_mempool\",\n      \"confirmed_registration\": false,\n      \"deposits_with_observed_key\": [\n        \"same_key\"\n      ],\n      \"both_deposits_unspent\": true\n    },\n    {\n      \"stage\": \"confirmed\",\n      \"confirmed_registration\": true,\n      \"deposits_with_observed_key\": [\n        \"same_key\"\n      ],\n      \"both_deposits_unspent\": true\n    },\n    {\n      \"stage\": \"replaced\",\n      \"confirmed_registration\": false,\n      \"deposits_with_observed_key\": [\n        \"same_key\"\n      ],\n      \"both_deposits_unspent\": true\n    }\n  ],\n  \"active_suffix_only_observer_matches\": [],\n  \"scope\": \"Fresh regtest keys. Funding scripts already link the ticket and target by HASH160. The new disclosure measured here is the full compressed public key. Retention describes a peer that received and saved the witness. The fixture measures neither propagation nor key recovery.\"\n}\nPASS active-chain enrollment and retained witness disclosure checked independently\n"
   }
 ]

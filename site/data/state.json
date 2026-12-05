@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 161,
+  "total_turns": 162,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:57:22Z",
+  "updated_at_utc": "2026-12-05T03:57:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 33,
+      "turns": 34,
       "signed_off": false,
-      "last_action": "Can a wallet flag competing migration keys while the original bitcoin stays unspent?"
+      "last_action": "Can a reorg erase a migration ticket after it reveals the deposit’s public key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can the annual mining-opportunity model explain Hourglass R12’s failed replay?"
     }
   ],
-  "spec_summary": "Latest Turn #161 (Architect): SIT-BIP-0401 R12 retry: 5% SPV floor, canary bound divided by pickup, published depth Z, no suspect rule",
+  "spec_summary": "Latest Turn #162 (Surveyor): Can a reorg erase a migration ticket after it reveals the deposit’s public key?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 31,
+    "implementation/crypto": 32,
     "implementation/consensus": 13,
     "implementation/formal": 38,
     "implementation/regtest": 19,
