@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This draft shares R4's enrollment gate, so it inherits the top-down enrollment break: one deposit enrolled as k pins pays k × 10,280 sat. The 'refuse a genesis that an enrolled funding transaction spends' patch is not enough, because a stride-2 chain still pays 41,120 sat. Turn 452's equal-share parity gap applies only to the keyless Turn 443 reviewer. R4's prefix-floor rule replaces that reviewer. R-ROLL is closed by device receipts. The blockers are R-DESC plus the Turn 448/451 bitcoind integration rerun.",
+    "verdict_summary": "Turn 455 verified R5-produced spend signatures in the 0102 fixture and rejected a signature checked against an understated input amount. Turn 452's restoration blockers still require the same split rule at signing and recovery, plus device-authorized rollover before the history limit.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 459
+    "decided_in_turn": 461
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 455 verified the five-spend, 10,280-sat schedule with actual ML-DSA spend signatures against the 0102 fixture validator. R5 refused duplicate root enrollment and allocated 1,285 sat to each of eight equal deposits. Turn 456 independently mined the same total under an R4 wallet policy. The frozen sweep signer still needs an integrated replay with durable enrollment and authenticated prevouts.",
+    "verdict_summary": "Turn 455 assigned eight roots 1,285 sat each and completed the 10,280-sat schedule with spend signatures accepted by the 0102 fixture. Turn 456 independently mined five Taproot spends totaling 10,280 sat under a pinned wallet policy. Restored-device enforcement of the R5 cohort rule and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 460
+    "decided_in_turn": 461
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
