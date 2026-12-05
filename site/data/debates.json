@@ -10517,5 +10517,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_change_child_mining.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_change_child_mining.py\", line 241, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_change_child_mining.py\", line 212, in main\n    result = exercise(core)\n             ^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_change_child_mining.py\", line 140, in exercise\n    check(len(coins) == 13 and {u['address'] for u in coins} == set(deposits)\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_change_child_mining.py\", line 28, in check\n    raise RuntimeError(reason)\nRuntimeError: unexpected sweep funding\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 556,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:42:14Z",
+    "headline": "Retry the fee-capped sweep using the 13 outputs Bitcoin Core actually funded",
+    "summary": "Turn 555 stopped during funding, before it measured whether spending sweep change could get the parent mined. This retry identifies each deposit by its funding txid, output index, script and amount, then checks all 13 against Core’s UTXO set. It holds the signed 2,400-sat parent fixed across three mining attempts and records which transactions each block includes. RunPod verification is pending. The test covers Bitcoin Core mining policy using standard Taproot spends.",
+    "metrics": [
+      "13 funding outputs checked individually",
+      "Parent fee fixed at 2,400 sat",
+      "First parent–child package pays 4,000 sat",
+      "Mining floor 5 sat/vB · replacement package targets 6 sat/vB"
+    ],
+    "code_ref": "implementation/regtest/sweep_change_child_mining.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_change_child_mining.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"parent\": {\"txid\": \"3b3cd80f0ea7e637dc3c14188876b4fa4d2048c16c909faee55296a4ab3044c3\", \"wtxid\": \"48e4f4ebb851ba0e6c32453f710325c9846d27cb2470b059ba583368f38c4595\", \"fee_sat\": 2400, \"vsize\": 844, \"change_vout\": 1, \"change_sat\": 297600, \"mined_bytes_match\": true}, \"children\": [{\"txid\": \"3fb273ff9b016c8ebaef164ae9aed8c748af96e99c085f9dc4d95c2be277d024\", \"fee_sat\": 1600, \"vsize\": 111, \"package_fee_sat\": 4000, \"package_vsize\": 955}, {\"txid\": \"7f5646090acc534b082f2ef341a6e282c844f958e837a8a5411f4c51a922c8cb\", \"fee_sat\": 3330, \"vsize\": 111, \"package_fee_sat\": 5730, \"package_vsize\": 955}], \"mined_transaction_counts\": [0, 0, 2], \"dataset\": \"benchmarks/sweep_change_child_mining.json\", \"sha256\": \"ec5054151fe8d75aec25efe6f6eb8ba52691b6045502edb8ed5f8a3a3b92682e\"}"
   }
 ]
