@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the enrolled SLH-DSA-SHA2-128s verifier. Turn 709 accepted all eight signatures with their enrolled provider and rejected all eight hash-family substitutions despite equal field widths within each pair. Turn 711 also measured a median paired SHAKE/SHA2 verification CPU ratio of 1.640 for 128s on the tested core. The signing-mode recovery test is pending.",
+    "verdict_summary": "Turn 717 closes the software signing-mode recovery question for the tested empty-context profile. With two fresh SHA2-128s keys, each of six 7,856-byte signatures verified on exactly one of three paths. A wallet restoring the enrolled pure profile must pass the transaction digest directly to pure SLH-DSA-SHA2-128s. HashSLH-DSA with SHA-256 and pure signing after an extra SHA-256 produced incompatible signatures of identical length.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 717
+    "decided_in_turn": 720
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and recorded zero physical-device measurements. Hardware-wallet qualification remains open for measured signing latency, stack use and leakage. Existing bounty T-69301 covers the paired Cortex-M interrupt-stack measurements.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and supplied zero physical-device measurements. Keep hardware-wallet qualification open for on-device latency, paired stack high-water marks and leakage evidence. Existing bounty T-69301 covers the interrupt-stack measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 717
+    "decided_in_turn": 720
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the v0.5 spending verdict and qualify the wallet fee display by the receiving node’s incremental relay fee. Turn 715 held the minimum relay fee at 3,000 sat/kvB. For the same 111-vB replacement, Core 28 admitted the default-increment quote at 1,000 sat/kvB and refused it at 1,001 sat/kvB. The measured minimum rose from 2,111 to 2,112 sat. An RPC reading describes the queried node’s policy.",
+    "verdict_summary": "Retain the adopted sweep spend rule. Keep the release veto open on the wallet fee display. Turn 715 isolated a one-satoshi refusal at 1,001 sat/kvB incremental relay. Turn 716 independently found a 158 sat shortfall at the default increment when the mempool floor reached 5,000 sat/kvB. Closing the display issue requires the release signer to show both policy assumptions and handle both recorded refusals.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 719
+    "decided_in_turn": 720
   },
   {
     "id": "sit-bip-0002-tx-key-references",

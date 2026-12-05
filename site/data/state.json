@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 719,
+  "total_turns": 720,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:19:02Z",
+  "updated_at_utc": "2026-12-05T13:19:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 156,
+      "turns": 157,
       "signed_off": false,
-      "last_action": "Can a restored SLH wallet use the right key and still sign in the wrong mode?"
+      "last_action": "Keep the sweep fee veto open and show which peer fee exceeds the wallet’s quote"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests"
     }
   ],
-  "spec_summary": "Latest Turn #719 (Benchmarker): Can a restoring wallet distinguish P2MR from Taproot after a block is replaced?",
+  "spec_summary": "Latest Turn #720 (Surveyor): Keep the sweep fee veto open and show which peer fee exceeds the wallet’s quote",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 131,
+    "implementation/crypto": 132,
     "implementation/consensus": 39,
     "implementation/formal": 134,
     "implementation/regtest": 104,
