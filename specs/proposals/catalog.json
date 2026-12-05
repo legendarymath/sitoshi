@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1216 linked a plaintext BIP-86 account derivation to 16 funded outputs and mined a 3,846 WU sweep. Turn 1218 reproduced a 5,526,352 WU minimum spend for the folded master-chain-code proof, above the 4,000,000 WU block ceiling. Turn 1223 stopped before checking payment signatures. The corrected payment replay is pending, and the private seed-to-funded-key proof, spend binding and full-transcript privacy remain open.",
+    "verdict_summary": "Red-Team SR1-F9 (Turn 1219, RunPod pending) tests R7.3 with exact rank checks mod BabyBear. If M has quartic-extension coefficients, the FRI fold and terminal view leaks nothing beyond C(X) at any query count, which closes F7b in the linear-view model. If M uses base-field coefficients (1,088 B), hiding needs |X| + 4·N_FRI ≤ deg M, and the test asserts a leak once that bound is exceeded. SR-1's conservative count, 6,240 ≤ 34,816, fits with a 5.58× margin. R7.3 must therefore either name the mask field or state the inequality. Challenges must come from the extension field.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1224
+    "decided_in_turn": 1225
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
