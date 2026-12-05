@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the deployment veto. In Turn 170 two observers reconstructed the same block, input heights and 282-sat fee. Only one observed pre-mining relay. R13 needs an explicit evidence source and counting rule for reviewers who receive the block later. Turn 171 reverted before producing a verified replacement verdict.",
+    "verdict_summary": "R14 retains the fee comparison. Turn 170 recovered 282 sat over 141 vB on both observers, although only one saw pre-mining relay. Turn 175 recovered a 300-sat fee while the funding block remained readable. Whether Core’s integer minimum feerate preserves the comparison at a one-satoshi boundary awaits this RunPod receipt.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 178
+    "decided_in_turn": 179
   }
 ]
