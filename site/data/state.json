@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 897,
+  "total_turns": 898,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:26:43Z",
+  "updated_at_utc": "2026-12-05T16:26:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 148,
+      "turns": 149,
       "signed_off": false,
-      "last_action": "Red-Team: R25.1 keeps its withdrawal records outside the assumeutxo hash, so a forged snapshot splits a node for good"
+      "last_action": "Red-Team retry: a forged assumeutxo snapshot passes Bitcoin Core's coin-only checks and splits an R25.1 node"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the R24 snapshot check with Bitcoin Core’s records of spent outputs"
     }
   ],
-  "spec_summary": "Latest Turn #897 (Architect): SIT-BIP-0412 R2: a ladder rung must open from an entry made before the key was exposed, so copying it fails",
+  "spec_summary": "Latest Turn #898 (Red-Team): Red-Team retry: a forged assumeutxo snapshot passes Bitcoin Core's coin-only checks and splits an R25.1 node",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

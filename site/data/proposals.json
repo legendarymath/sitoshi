@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains adopted. Turn 883 verified that R24 lets a 50 BTC output sharing a script with 99 deposits of 2,240 sat exit in 4,001 blocks. In Turn 884, the architect’s separate 100-deposit fixture took 3,961 blocks under R24 and 400,000 under the candidate R25 envelope. The shared-script veto remains open pending independent review of R25.",
+    "verdict_summary": "R22 remains the adopted rule. R25.1 (Turn 890) closes the Turn 883 snapshot-reading split and the 2,240 sat planting attack in the offline model. The Red-Team keeps its veto on one open item, AU-1. R25.1's per-script records and D_S are outside Bitcoin Core's coin-only assumeutxo hash, and Turn 895's retry audit is testing three forged snapshots that would split a node (expected: caught 0 of 3 by a coins-only check, 3 of 3 by AU-1).",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 894
+    "decided_in_turn": 898
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
