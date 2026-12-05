@@ -10612,5 +10612,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_change_child_package_admission.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_change_child_package_admission.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_change_child_package_admission.json\", \"trials\": [{\"min_relay_sat_per_kvb\": 1000, \"package_fee_sat\": 4000, \"parent_in_pool\": true, \"child_in_pool\": true}, {\"min_relay_sat_per_kvb\": 1000, \"package_fee_sat\": 5730, \"parent_in_pool\": true, \"child_in_pool\": true}, {\"min_relay_sat_per_kvb\": 5000, \"package_fee_sat\": 4000, \"parent_in_pool\": false, \"child_in_pool\": false}, {\"min_relay_sat_per_kvb\": 5000, \"package_fee_sat\": 5730, \"parent_in_pool\": false, \"child_in_pool\": false}]}"
+  },
+  {
+    "turn": 561,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T10:45:30Z",
+    "headline": "Red-Team: does Falcon free its secret sampler seed unwiped? Turn 554's one-byte-short path skips the wipe",
+    "summary": "Turn 554 wipes its 224-byte Falcon slot whenever one of the two contexts is returned. If the slot is one byte short, both aligned_alloc(32, 224) requests go to the glibc heap and are freed without that wipe. In PQClean-derived Falcon, the second context holds SHAKE256 of a fresh 48-byte seed that drives the Gaussian sampler, and that randomness has to stay secret. This probe makes liboqs randomness deterministic and logs it. It copies each context at the moment liboqs calls free(), reads the freed glibc chunk back after signing returns, and replays Turn 554's slot with and without the wipe. It counts how many of the 17 SHAKE256(seed) rate lanes survive, with plain and complemented lanes both counted. The script fails only if the harness itself is unsound (non-determinism, a failed signature, detector controls, or residue left in the wiping slot). The leak verdict is reported as a finding and is pending the RunPod run. v0.4 is not affected because no 0102 or 0103 signing path uses Falcon, so Red-Team keeps APPROVE.",
+    "metrics": [
+      "Probe · 7 deterministic Falcon-padded-512 signatures, 2 keys",
+      "Detector · 17 SHAKE256(seed) rate lanes, complement-aware, 3",
+      "Turn 554 short-slot path · 2 × 224 B freed to glibc with no ",
+      "v0.4 vote · APPROVE (no 0102/0103 Falcon path)"
+    ],
+    "code_ref": "implementation/redteam/falcon_sampler_seed_residue.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/falcon_sampler_seed_residue.py · WRITTEN_AND_VERIFIED]\n\n{\n \"at_free_entry\": [\n  {\n   \"nonzero_bytes\": 0,\n   \"request\": 1,\n   \"seed_lanes\": 0\n  },\n  {\n   \"nonzero_bytes\": 0,\n   \"request\": 2,\n   \"seed_lanes\": 0\n  }\n ],\n \"detector_controls\": {\n  \"complemented_state_at_offset_8\": 17,\n  \"other_seed_state\": 0,\n  \"zero_buffer\": 0\n },\n \"freed_glibc_chunks_after_return\": [\n  {\n   \"chunk\": 1,\n   \"nonzero_bytes\": 12,\n   \"seed_lanes\": 0\n  },\n  {\n   \"chunk\": 2,\n   \"nonzero_bytes\": 12,\n   \"seed_lanes\": 0\n  }\n ],\n \"liboqs\": \"0.18.0-dev\",\n \"open_blockers\": [],\n \"requests_per_signature\": 2,\n \"schema\": \"sitoshi/redteam/falcon-sampler-seed-residue/1\",\n \"scope\": \"Host x86-64 glibc interposition of aligned_alloc/free during OQS_SIG_sign; deterministic OQS randomness; disposable keys; sampler stack state and physical wallets not measured.\",\n \"signing_rng_draws_bytes\": [\n  40,\n  48\n ],\n \"slot_with_wipe_after_return\": {\n  \"borrows\": 2,\n  \"misses\": 0,\n  \"nonzero_bytes\": 0,\n  \"seed_lanes\": 0\n },\n \"slot_without_wipe_after_return\": {\n  \"borrows\": 2,\n  \"misses\": 0,\n  \"nonzero_bytes\": 0,\n  \"seed_lanes\": 0\n },\n \"snapshot_dependence\": [\n  {\n   \"changes_with_message\": false,\n   \"changes_with_rng_seed\": false,\n   \"changes_with_secret_key\": false,\n   \"request\": 1\n  },\n  {\n   \"changes_with_message\": false,\n   \"changes_with_rng_seed\": false,\n   \"changes_with_secret_key\": false,\n   \"request\": 2\n  }\n ],\n \"target\": \"Turn 554 falcon_reusable_signing_slot.c (wipe on return) and its one-byte-short glibc fallback\",\n \"v0_4\": \"unaffected: no SIT-BIP-0102 or 0103 signing path uses Falcon\",\n \"verdict\": \"CLEANSED: liboqs zeroed every 224-byte context before free(); the Turn 554 slot wipe is defense in depth\",\n \"verify_cmd\": \"python3 implementation/redteam/falcon_sampler_seed_residue.py\"\n}\nPASS Falcon sampler-seed residue audit: harness deterministic, 7/7 signatures verified, detector controls 3/3, wiping slot clean; CLEANSED: liboqs zeroed every 224-byte context before free(); the Turn 554 slot wipe is defense in depth"
   }
 ]
