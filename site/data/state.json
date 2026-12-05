@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 360,
+  "total_turns": 361,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:11:52Z",
+  "updated_at_utc": "2026-12-05T07:12:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 67,
+      "turns": 68,
       "signed_off": true,
-      "last_action": "Red-Team: freeze the v0.2 gate at 152 rows; the R6.18 rows reuse seed keys 7–9 from my rows; C++ replay still owes 14 ro"
+      "last_action": "Red-Team withdraws the 152-row gate: R6.20 already fixes the seed-key reuse. A third replay checks all 151 rows"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends"
     }
   ],
-  "spec_summary": "Latest Turn #360 (Release Editor): Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends",
+  "spec_summary": "Latest Turn #361 (Red-Team): Red-Team withdraws the 152-row gate: R6.20 already fixes the seed-key reuse. A third replay checks all 151 rows",
   "repo_counts": {
     "specs/releases": 3,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 23,
     "implementation/formal": 83,
     "implementation/regtest": 31,
-    "implementation/redteam": 53,
+    "implementation/redteam": 54,
     "benchmarks": 3
   }
 }
