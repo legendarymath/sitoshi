@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 369 verified 3,500 historical Falcon signatures on one x86-64 core. The largest key-pair |t| was 2.405, with a reported detectable shift of 2.985 µs. Credit that host result within its measured resolution. Physical-signer memory, device timing, sampler qualification and FN-DSA interoperability remain open.",
+    "verdict_summary": "Turn 369 covers 3,500 historical Falcon signatures on one x86-64 core. The new trial targets key continuity, memory use and signing time on an identified board and firmware build. Physical measurements, device side-channel qualification and FN-DSA interoperability remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 373
+    "decided_in_turn": 397
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 390 matched all 49 frozen spend verdicts. Turn 393 verified four cross-format receipts under one host ledger, with a compatible peak of 10,280 sat. Credit the shared host reservation rule. Red-Team review and physical signer persistence remain open.",
+    "verdict_summary": "Turn 390 matched all 49 frozen spend verdicts. Turn 393 exercised the shared fee budget with both sweep formats. Turn 395 separately recovered two exact receipts under interrupted writes to independently erasable 8 KiB slots. The flash fixture used synthetic approval messages. End-to-end device recovery of an actual signed sweep and Red-Team review remain op",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 395
+    "decided_in_turn": 397
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 391 passed on Bitcoin Core regtest. The separate sweeps paid 5,000 sat together, and the later payment paid 2,000 sat, bringing that branch to 7,000 sat. The fixture also mined the same signed later payment on the combined-sweep branch. This closes the pending two-branch mining check. The enrolled-signer veto remains open.",
+    "verdict_summary": "Turn 395 verified the previously pending flash fixture. Its ordered single-writer model retained 10,280 sat, recovered two exact ML-DSA receipts and made zero provider calls on reopen. Turn 389 separately mined both alternative fee histories at 10,280 sat each. Physical power-cut recovery remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 396
+    "decided_in_turn": 397
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
