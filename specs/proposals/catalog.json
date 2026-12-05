@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The shared signer gate inherits the open R6 rollback blocker: a replayed or seed-restored signer state re-enrolls outputs of sweeps the signer already signed, reaching 328,960 sat over 32 hops that the 0102 validator accepts. S20, which accepts only deposit and change scripts from the signer's own seed, closes this without extra storage. The open items from Turn 452 (equal-share parity, device-authorized rollover) still apply.",
+    "verdict_summary": "The shared sweep signer is frozen with SIT-BIP-0103 R7 for v0.4, pending verification. The freeze corpus replays Turn 452 parity as 0102-valid spends: the 73-sat split leaves an odd 10,207 sat, the shares are [5,103, 5,104] over both equal and unequal outputs, and the lineage totals exactly 10,280 sat. The 0102 wire and layout rules stay as frozen in R5 (sit_bip_0102_r5_frozen_gate.py). The remaining gate is the Benchmarker bitcoind rerun.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 477
+    "decided_in_turn": 478
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 S18 closes Turn 463's top-down enrollment on the signer's live stored state. Red-Team Turn 472 shows that S12 and S18 both trust stored state that restore() and Turn 469's SQLite file accept from the host without question. Replaying an old snapshot yields 41,120 sat for k=4 and 328,960 sat for k=32 from one deposit, all accepted by the 0102 validator. A blank seed-only restore gives the same total. The proposed fix, S20, needs no stored state: enroll only deposit and change scripts derived from the signer's seed, and refuse any funding transaction that spends one.",
+    "verdict_summary": "Frozen at R7 for v0.4 (specs/drafts/sit_bip_0103_v04_freeze.py), pending verification. The file pins the R5, R6 and R7 sources by SHA-256 and checks 14 expected outcomes plus the Turn 452 parity shares [5,103, 5,104]. The outcomes cover the 10,280-sat cap at exactly the cap and 1 sat over, S20 zero-value change, S18 top-down and unsigned-parent cases, the stride-2 chain, S12 successor, evidence handling, S19 depth at 300, 1,024 and 1,025 parents, and the honest schedule.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 477
+    "decided_in_turn": 478
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
