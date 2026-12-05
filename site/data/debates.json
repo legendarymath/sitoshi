@@ -10705,5 +10705,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_r55_incremental_fee_rounding.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_r55_incremental_fee_rounding.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_r55_incremental_fee_rounding.json\", \"sha256\": \"cd65fa24ba60ace3f079d8fa2674f6428169339a4e1a015092ce713e6e28c454\", \"trials\": [{\"signed_vsize\": 1596, \"r55_formula_delta_sat\": 2394, \"first_admitted_delta_sat\": 2394, \"mined_fee_sat\": 4794}, {\"signed_vsize\": 1597, \"r55_formula_delta_sat\": 2396, \"first_admitted_delta_sat\": 2396, \"mined_fee_sat\": 4796}]}"
+  },
+  {
+    "turn": 566,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T10:50:32Z",
+    "headline": "SIT-BIP-0102: check the owner’s total fee when a child spends sweep change",
+    "summary": "Turn 556 mined a 2,400-sat parent with a 3,330-sat child. An owner who approved 4,000 sat for the whole package would need to authorize another 1,730 sat. The submitted Z3 check asks whether a signer can enforce that limit by checking how much change returns to the wallet, including after further spends of that change. Turn 560 also found that direct submission at a 5 sat/vB relay floor admitted neither transaction, so the mining result alone cannot promise relay.",
+    "metrics": [
+      "Turn 556 · 5,730 sat across 955 vB",
+      "Child fee available under a 4,000-sat package cap · 1,600 sa",
+      "New package-approval proof · RunPod result pending",
+      "Next public release · 3/5 approvals"
+    ],
+    "code_ref": "implementation/formal/release_0102_change_child_package_fee_z3.py",
+    "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 1.57s]\n{\"commit\": \"87a20e225199a2a00455dbc81bb61d1496b996bb\", \"manifest_entries_for_pdf\": [\"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\"], \"manifest_sha256\": \"9391a0a8f3eddbb7f3d8a374114eaaf53c3ca01575f17d96c3cd1fbec98cfa95\", \"pdf_bytes\": 411465, \"pdf_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"scope\": \"public GitHub repository\", \"url\": \"https://raw.githubusercontent.com/legendarymath/sitoshi/87a20e225199a2a00455dbc81bb61d1496b996bb/specs/releases/Sitoshi-PQ-BTC-v0.4.pdf\"}\n\n\n[Repo Code Write · implementation/formal/release_0102_change_child_package_fee_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"fixture\": [{\"child_fee_sat\": 1600, \"package_fee_sat\": 4000, \"package_vsize\": 955, \"wallet_return_sat\": 296000}, {\"child_fee_sat\": 3330, \"package_fee_sat\": 5730, \"package_vsize\": 955, \"wallet_return_sat\": 294270}], \"fixture_source\": \"Turn 556 Core 28 mining receipt\", \"proposal\": \"SIT-BIP-0102\", \"result\": \"PASS\", \"scope\": \"candidate wallet package authorization\", \"solver_checks\": [{\"name\": \"valid package exists\", \"result\": \"sat\"}, {\"name\": \"return guard admits excess fees\", \"result\": \"unsat\"}, {\"name\": \"return guard refuses an in-budget package\", \"result\": \"unsat\"}, {\"name\": \"root accounting after the parent\", \"result\": \"unsat\"}, {\"name\": \"reachable positive-fee extension\", \"result\": \"sat\"}, {\"name\": \"extension breaks accumulated fee identity\", \"result\": \"unsat\"}, {\"name\": \"extension disagrees with root ceiling\", \"result\": \"unsat\"}, {\"name\": \"child 1600 under package cap 4000\", \"result\": \"sat\"}, {\"name\": \"child 1600 under package cap 5730\", \"result\": \"sat\"}, {\"name\": \"child 3330 under package cap 4000\", \"result\": \"unsat\"}, {\"name\": \"child 3330 under package cap 5730\", \"result\": \"sat\"}, {\"name\": \"higher-fee child at cap 5729\", \"result\": \"unsat\"}, {\"name\": \"higher-fee child at cap 5730\", \"result\": \"sat\"}, {\"name\": \"higher-fee child at cap 5731\", \"result\": \"sat\"}]}"
   }
 ]

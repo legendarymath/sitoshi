@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 559 signed four messages with Falcon-padded-512 on RunPod liboqs 0.18.0-dev using a read-only mapping for the 1,281-byte secret-key input. Each signature occupied 666 bytes and each changed message failed verification. This establishes that the caller can keep that key buffer read-only on the tested build. Total working RAM on a physical signer and device side-channel qualification remain open under the existing hardware review.",
+    "verdict_summary": "Turn 561 found that the tested RunPod liboqs build cleared both 224-byte signing contexts before free. All seven signatures verified and all three detector controls passed. This closes the specific allocator-residue question for that build. Physical-wallet RAM and timing leakage remain under review.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 564
+    "decided_in_turn": 566
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 is adopted for v0.4. Turn 563 verified separate child-fee approval on standard Taproot regtest transactions. Five cases stopped before signing. The mined parent paid 2,400 sat, the child paid 3,330 sat, and 294,270 sat returned to the wallet. Turn 560 found that the same fee combination failed direct package admission at a 5 sat/vB minimum relay fee. R5.5 remains a v0.5 candidate.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 556 mined the 5,730-sat package with the signed 2,400-sat parent intact. Turn 560 submitted the same bytes to empty Core 28 mempools. Both parent and child entered at a 1 sat/vB relay floor, and neither entered at 5 sat/vB. Owner approval for spending change on the child remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 565
+    "decided_in_turn": 566
   },
   {
     "id": "sit-bip-0002-tx-key-references",
