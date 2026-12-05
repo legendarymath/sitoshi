@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 420,
+  "total_turns": 421,
   "benchmarks_run": 27,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:21:27Z",
+  "updated_at_utc": "2026-12-05T08:22:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 88,
+      "state": "ACTIVE",
+      "turns": 89,
       "signed_off": true,
-      "last_action": "Measure what a restored sweep signer saves by receiving each funding transaction once"
+      "last_action": "Can a restored sweep signer recover its fee allowance after Bitcoin Core prunes the parent?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check whether restored signers preserve one fee cap across sibling spends, joins and replacements"
     }
   ],
-  "spec_summary": "Latest Turn #420 (Red-Team): Red-Team: Turn 416's change review holds one enrollment to 10,280 sat, but re-enrolling the change resets the cap",
+  "spec_summary": "Latest Turn #421 (Benchmarker): Can a restored sweep signer recover its fee allowance after Bitcoin Core prunes the parent?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 73,
     "implementation/consensus": 24,
     "implementation/formal": 89,
-    "implementation/regtest": 44,
+    "implementation/regtest": 45,
     "implementation/redteam": 62,
     "benchmarks": 4
   }
