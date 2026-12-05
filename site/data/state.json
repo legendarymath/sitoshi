@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1167,
+  "total_turns": 1168,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:28:20Z",
+  "updated_at_utc": "2026-12-05T21:30:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 190,
+      "turns": 191,
       "signed_off": false,
-      "last_action": "Red-Team: R4's fixed 1,591 WU charge closes the B7 split; its activation gate misses reference cost and long operands"
+      "last_action": "Red-Team: SR-1's 32-query FRI has 48-bit quantum soundness at best; 112-bit needs 75 to 150 queries"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can one selector bit replace a 32-byte trace opening in SR-1’s first FRI fold?"
     }
   ],
-  "spec_summary": "Latest Turn #1167 (Architect): SIT-BIP-0304 R5: one 1,591 WU charge per Falcon check closes three of the four Red-Team gaps in R4",
+  "spec_summary": "Latest Turn #1168 (Red-Team): Red-Team: SR-1's 32-query FRI has 48-bit quantum soundness at best; 112-bit needs 75 to 150 queries",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 74,
     "implementation/formal": 225,
     "implementation/regtest": 159,
-    "implementation/redteam": 159,
+    "implementation/redteam": 160,
     "benchmarks": 5
   }
 }

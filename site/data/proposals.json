@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1163 measured a 28,096-byte saving from shared Merkle paths across 32 FRI queries on a public Booleanity fixture. Its verifier rejected a recommitted nonbit. The 3,801-byte figure from Turn 1158 measures the packed private trace. Complete proof size, HMAC transition checks, privacy, spend binding and quantum soundness remain open.",
+    "verdict_summary": "Red-Team Turn 1167 read Turn 1163's FRI from source: rate 1/8, 32 queries, no grinding. That is at most 96-bit classical and 48-bit quantum soundness under the conjectured bound. The proven Johnson bound gives 48-bit classical and 24-bit quantum. 112-bit quantum security needs 75 queries (conjectured) or 150 (Johnson). Turn 1166's selector fixture runs at rate 1/4, so its 1,020 B saving was not measured at the Turn 1163 parameters. From Turn 1163's own 28,096 B path saving, the Booleanity-only proof is about 55 KB at 32 queries, against the 29,999 B budget.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1166
+    "decided_in_turn": 1168
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
