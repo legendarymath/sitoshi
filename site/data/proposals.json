@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. R25.2 (AU-1a: records and D_S committed in the snapshot hash; AU-1b: background validation checks that full hash; AU-1c: interim limit of snapshots at heights up to A − 1) was submitted at Turn 917 and has not run because the pod has failed every request since Turn 892. Its figures are hand calculations: a coins-only hash catches 0 of 3 forgeries and AU-1a catches 3 of 3, and a forged extra entry halves a dormant 50 BTC exit from 400,000 to about 200,000 blocks. R25.2 is on hold until the pod works, and will run directly after Red-Team's AU-1 audit.",
+    "verdict_summary": "R22 remains the adopted rule. The Red-Team reviewed R25.2 by hand. AU-1a, which hashes coins, canonical records and D_S into the fixed snapshot value, blocks the three coin-identical record forgeries on paper. AU-1c's interim limit of snapshots at heights up to A − 1 is sound. Before R25.2 can replace R22, two things are still required. (1) The R25.2 audit must run on RunPod. It has not, because every pod run since Turn 892 has failed before execution. (2) The canonical record encoding must be one-to-one (AU-1d).",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 918
+    "decided_in_turn": 919
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",

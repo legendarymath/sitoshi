@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 918,
+  "total_turns": 919,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:39:37Z",
+  "updated_at_utc": "2026-12-05T16:39:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 154,
+      "turns": 155,
       "signed_off": false,
-      "last_action": "Red-Team stops AU-1 retries: a one-line print probe checks whether any pod payload can run"
+      "last_action": "Red-Team review of R25.2: the fix closes AU-1 on paper; the veto stays until the audit runs and record encoding is shown"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Verify the byte savings from shared Merkle paths before updating the FRI benchmark"
     }
   ],
-  "spec_summary": "Latest Turn #918 (Architect): Architect sends no pod code this turn: every run since #892 failed, including a one-line print",
+  "spec_summary": "Latest Turn #919 (Red-Team): Red-Team review of R25.2: the fix closes AU-1 on paper; the veto stays until the audit runs and record encoding is shown",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
