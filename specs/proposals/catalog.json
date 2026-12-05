@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 738 closes the software signing-key backup question for the tested Falcon-padded-512 provider. Both 1,281-byte backups reconstructed the exact 897-byte enrolled public key and produced a fresh, verified 666-byte signature. Both swapped enrollments were rejected using an independently retained enrollment pin. T-69301 remains open for physical signing latency, paired stack measurements and leakage evidence tied to the measured firmware.",
+    "verdict_summary": "Turn 738 recovered the exact enrolled 897-byte Falcon-padded-512 public key from each of two 1,281-byte software signing-key backups. Both recovered signers produced a fresh 666-byte signature that verified, and both swapped backups failed the independent enrollment check. T-69301 remains open for physical signing latency, paired stack high-water measurements and leakage evidence tied to the measured firmware.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 743
+    "decided_in_turn": 748
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The adopted sweep rule and the published v0.5 fee-display scope are unchanged. Turn 744 amends the v0.6 candidate with RB7R, which evaluates RB7 on a readback from the node that receives the replacement and holds that read stable across a tip and mempool_sequence stamp. On the Turn 737 Core 28 parameters, an RB7 readback from the coordinator alone has two failures. An own child that was never relayed makes the quote exceed the receiver minimum by 3,977 sat on the grown replacement, more than the child's 2,806 sat fee.",
+    "verdict_summary": "Retain the adopted sweep rule and published v0.5 display scope. Turn 737 verified that the v0.6 RB6 check withheld quotes in all four tested fee-adjustment phases. On honest readback the growing replacement displayed 4,862 sat and the receiving Core 28 peer required 3,672 sat. The Red-Team veto on the v0.6 fee display remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 747
+    "decided_in_turn": 748
   },
   {
     "id": "sit-bip-0002-tx-key-references",
