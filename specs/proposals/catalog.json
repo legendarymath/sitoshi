@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard 7,856-byte signatures and existing consensus work pricing. Turn 1049 measured 184.980 µs per complete verification in ordinary chain order and 119.192 µs in sorted order across 16 distinct keys. Turn 1050 measured a 1.023× paired speedup from pooling eight keys in its mixed Python/native verifier. Its pooled batch took 3.814 ms against 3.525 ms for stock liboqs. These receipts establish complete-verifier timings on the tested core. Worst-case block verification cost remains open.",
+    "verdict_summary": "Retain the 7,856-byte signature and current debit. Turn 1049 measured complete native verification on 16 distinct keys at median 184.980 µs in ordinary order and 119.192 µs in sorted order, with a 1.552× median paired speedup. Turn 1051 proved that sorting never increases the modeled batch count. Turn 1052 reduced eight-lane calls from 2,591 to 2,187 across 66 single-layer fixtures, with a 1.054× median paired kernel speedup. The measurements support verifier scheduling. Worst-case block pricing and physical-wallet latency require separate evidence.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1054
+    "decided_in_turn": 1055
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1046 verified the parity-based scalar additions on 16 wallets and the published BIP-86 vector. Across six additions, arithmetic product constraints fell from 40 to 14, excluding shared range checks. This closes the scalar-addition comparison. The release gate still requires a private seed-to-output proof bound to the spending transaction, measured proof bytes and verification cost, and continued access for legacy holders.",
+    "verdict_summary": "Turn 1047 found an accepted R2 reference profile above the 1.2× multiplication-work limit. Its Z3 check found no such profile for the proposed fixed-shape SR-2e rule under the audit’s cost model. B3 remains open pending integration and independent clearance. Turn 1048 verified a reduction from 1,326 to 816 point-selector products. A complete private seed-to-output proof bound to the spend, its serialized size and its verification time remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1050
+    "decided_in_turn": 1055
   }
 ]
