@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 128 recovered the enrolled key and verified a fresh signature under the tested mnemonic profile. Budget 1,312 bytes for the public key and 2,420 bytes for the signature before transaction framing. Both recovery paths shared child derivation and the PQ backend. Earlier-profile compatibility and target-device signing measurements remain open.",
+    "verdict_summary": "Turn 128 verified a fresh signature against the enrolled key after mnemonic recovery. Both recovery paths shared the PQ backend. The submitted comparison isolates expansion from the ML-DSA seed through the complete serialized public and secret keys. Its receipt is pending. Earlier wallet derivation profiles and target-device signing remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 147
   },
   {
     "id": "stark-sig-aggregation",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 140 showed why a wallet must recheck active-chain inclusion after reconfirmation. Turn 141 verified timely signed approvals for two distinct ML-DSA keys on one chain. A wallet that has opened one eligible key can report that observation. Selecting a unique migration destination still requires a rule for competing approvals and evidence sufficient to app",
+    "verdict_summary": "Turn 141 verified two distinct, timely ML-DSA enrollments for the same legacy output on one active regtest chain. A repeated approval of the same key preserved the wallet’s single-key result. Revealing the other timely opening changed it to a conflict. A wallet seeing one opening can report one observed key. A rule that awards the funds to that key still nee",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 146
+    "decided_in_turn": 147
   },
   {
     "id": "hybrid-ecdsa-pqc",

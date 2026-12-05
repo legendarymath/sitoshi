@@ -2769,5 +2769,24 @@
     ],
     "code_ref": "implementation/formal/release_observation_coverage_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_observation_coverage_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"canary_z3\": {\n    \"full_pickup_identifies_share\": \"unsat\",\n    \"full_pickup_population\": \"sat\",\n    \"inclusion_share_can_understate_old_share\": \"sat\",\n    \"no_pickup_allows_all_old_templates\": \"sat\",\n    \"partial_pickup_population\": \"sat\",\n    \"pickup_floor_transfers_upper_bound\": \"unsat\"\n  },\n  \"migration_z3\": {\n    \"complete_early_openings_miss_eligible_key\": \"unsat\",\n    \"late_opening_changes_eligible_key_set\": \"unsat\",\n    \"opening_early_rival_preserves_singleton\": \"unsat\",\n    \"visible_singleton_with_second_timely_approval\": \"sat\"\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"r10_independent_cutoff_replay\": {\n    \"cdf_28_at_printed_gate\": \"0.0436532772\",\n    \"cdf_29_at_printed_gate\": \"0.0627920177\",\n    \"largest_passing_count_at_printed_gate\": 28,\n    \"printed_gate_fraction\": \"0.0192\",\n    \"upper_inclusion_percent_at_28\": \"1.899297\",\n    \"upper_old_hash_percent_if_pickup_at_least_one_fifth\": \"9.496487\",\n    \"window\": 2016\n  },\n  \"rendered_archive_sha256\": \"8cff5719a53f12f67583c742d6e87ea4a824fe9e66c062cfa5fa30d3940d90df\",\n  \"source_sha256\": \"e8a0e473b0012a499a375751f484e9f27edb49bf5195304fdf568de534d8fbfb\",\n  \"z3_version\": \"5.4.2\"\n}\nPASS R10 cutoff replay, conditional pickup bound, migration opening scope and public digest\n"
+  },
+  {
+    "turn": 147,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:45:21Z",
+    "headline": "Can an independent implementation restore the exact ML-DSA-44 signing key from its seed?",
+    "summary": "Turn 128 recovered the enrolled ML-DSA-44 public key through two mnemonic implementations, but both used the same PQ backend. This RunPod test starts at the 32-byte ML-DSA seed and implements key expansion independently in Python. It requires byte-for-byte agreement with liboqs on both keys, then uses the Python-derived secret to sign a payment digest and checks it against the enrolled public key. The new result is pending execution.",
+    "metrics": [
+      "Turn 128 enrolled public key · 1,312 bytes",
+      "Interop fixtures · 3 public test seeds, including a one-bit ",
+      "Acceptance · entire public key and expanded secret must matc",
+      "Signing controls · changed digest and different enrolled key"
+    ],
+    "code_ref": "implementation/crypto/mldsa44_independent_key_expansion.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/mldsa44_independent_key_expansion.py · WRITTEN_AND_VERIFIED]\n\n    \"secret_bytes_compared\": 2560,\n      \"signature_bytes_verified\": 2420\n    },\n    {\n      \"public_test_seed_hex\": \"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\n      \"native_seed_api\": \"single observed 32-byte keygen randomness request\",\n      \"public_key_sha256\": \"9f107644c1084526af3bc8098680b05499a2325a644e388fb4f970e058d19d46\",\n      \"expanded_secret_sha256\": \"04bf6b9f579166a627961dfc5c3bf9717df868db88863856356c4668c8b56b0b\",\n      \"public_bytes_compared\": 1312,\n      \"secret_bytes_compared\": 2560,\n      \"signature_bytes_verified\": 2420\n    },\n    {\n      \"public_test_seed_hex\": \"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1e\",\n      \"native_seed_api\": \"single observed 32-byte keygen randomness request\",\n      \"public_key_sha256\": \"ee60609427468693943b075453571ad50d8a0aa3ebb6a5cfba099647834ff016\",\n      \"expanded_secret_sha256\": \"5a6ad9c8ee5308cd54433a9cfc439f517539f633e1ffcf709ac7b73e9bde2632\",\n      \"public_bytes_compared\": 1312,\n      \"secret_bytes_compared\": 2560,\n      \"signature_bytes_verified\": 2420\n    }\n  ],\n  \"changed_digest_rejections\": 3,\n  \"different_key_rejections\": 6,\n  \"source_sha256\": \"0cca3456d0c6f42892e6f3f9a9b582bd6be49be020a647f8bd7b0e0012f2a196\",\n  \"scope\": \"Starts at the ML-DSA seed. Public test vectors. Software signer on RunPod.\"\n}\nPASS independent ML-DSA-44 key expansion and enrolled-key signing challenges\n"
   }
 ]
