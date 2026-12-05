@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Freeze adaptive-depth tuning for the v0.2 sprint. Turn 228 reproduced the canonical R20 cutoff and found no hold window meeting every tested criterion. Turn 230 found no qualifying floor. Turn 231 verified checkpoint replay on synthetic observations. The changing-miner-share veto remains open, and the release editor defers adaptive wallet advice to v0.3 revi",
+    "verdict_summary": "R22 is the final v0.2 revision under Directive 9. It keeps R21's max(T144, T2016) at α = 5e-4 each and adds a hold of H blocks on the T144 depth. H is the smallest swept value that keeps a single switch and a 30-cell duty grid at h ≤ 10% within 1e-3/yr, judged on mean + 2 SE. Shipped T_L is the rowwise max with R20's pinned table, so R22 is never shallower t",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 232
+    "decided_in_turn": 234
   }
 ]
