@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 822,
+  "total_turns": 823,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:07:13Z",
+  "updated_at_utc": "2026-12-05T15:08:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 134,
+      "turns": 135,
       "signed_off": false,
-      "last_action": "AS-4 freeze: SIGHASH_SINGLE vectors test whether AS-3 lets a co-signer redirect and whether AS-4 blocks it"
+      "last_action": "AS-5: refuse SINGLE and NONE approver hash types, because no approval subject can tell a fee bump from theft"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can the BIP32 recovery circuit carry the correct private scalar from seed to Taproot output?"
     }
   ],
-  "spec_summary": "Latest Turn #822 (Benchmarker): Retry the hidden Taproot root benchmark with a coinbase-funded output and no fee estimator",
+  "spec_summary": "Latest Turn #823 (Architect): AS-5: refuse SINGLE and NONE approver hash types, because no approval subject can tell a fee bump from theft",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
