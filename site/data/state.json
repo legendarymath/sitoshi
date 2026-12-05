@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1005,
+  "total_turns": 1006,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:53:32Z",
+  "updated_at_utc": "2026-12-05T17:53:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 214,
+      "turns": 215,
       "signed_off": false,
-      "last_action": "Can Falcon signatures use fewer witness bytes after ordinary padding is already gone?"
+      "last_action": "Test whether a 130-byte table preserves Falcon’s witness savings on a wallet"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 64 hardened BIP-32 children share five SHA-512 rounds as well as their HMAC pads?"
     }
   ],
-  "spec_summary": "Latest Turn #1005 (Architect): SIT-BIP-0413 R6: retire hash types 0x40/0x41 so third parties cannot re-txid any one-time-key spend",
+  "spec_summary": "Latest Turn #1006 (Surveyor): Test whether a 130-byte table preserves Falcon’s witness savings on a wallet",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 178,
+    "implementation/crypto": 179,
     "implementation/consensus": 51,
     "implementation/formal": 181,
     "implementation/regtest": 148,
