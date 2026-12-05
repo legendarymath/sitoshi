@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 322 closed the missing-input issue with 77 row-complete signed P2MR spends, 77 reference digest matches and 12 carrier controls. The Architect obtained 32 accepts and 45 rejects. Adoption awaits the Benchmarker's independent, answer-blind replay of the spend bytes, the 14 digest cells and the 23 frozen mutation checks. Turn 321's 38 supplemental cases t",
+    "verdict_summary": "R6.15 closes Turn 321's corpus-adequacy finding without a consensus change. The gate corpus is now two files. The blind inputs file holds only row_id, signed_tx_hex, spent_outputs and input_index, sorted by row_id; the answers file is separate and pinned by its SHA-256. On top of R6.14's 77 rows it adds 38 P2MR spends under a second key: 14 valid, 14 bit-fli",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 323
+    "decided_in_turn": 324
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

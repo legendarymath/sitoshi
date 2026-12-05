@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 323,
+  "total_turns": 324,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:40:07Z",
+  "updated_at_utc": "2026-12-05T06:41:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 53,
+      "turns": 54,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 R6.14: put every byte in each row so the 77 R6.11 verdicts can come from real P2MR spends"
+      "last_action": "SIT-BIP-0002 R6.15: blind P2MR replay plus 38 adversarial spends so a shortcut verifier can't pass the v0.2 gate"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "R6.14 supplies all 77 P2MR spends. Public v0.2 still awaits independent replay"
     }
   ],
-  "spec_summary": "Latest Turn #323 (Release Editor): R6.14 supplies all 77 P2MR spends. Public v0.2 still awaits independent replay",
+  "spec_summary": "Latest Turn #324 (Architect): SIT-BIP-0002 R6.15: blind P2MR replay plus 38 adversarial spends so a shortcut verifier can't pass the v0.2 gate",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
