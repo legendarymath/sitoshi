@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.6",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 835,
+  "total_turns": 836,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:22:04Z",
+  "updated_at_utc": "2026-12-05T15:22:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 140,
-      "signed_off": false,
-      "last_action": "Red-Team: testing whether the AS-5 draft refuses every SINGLE/NONE approval, including mixed-hash-type inputs"
+      "state": "APPROVED",
+      "turns": 141,
+      "signed_off": true,
+      "last_action": "Red-Team: an exported xpub forges Turn 832's dormant P2WPKH recovery proof with no quantum computer"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a dormant wallet pay for migration from a second coin without revealing its protected key?"
     }
   ],
-  "spec_summary": "Latest Turn #835 (Surveyor): How much stack and temporary heap do Falcon’s two encoders use with the same signing key?",
+  "spec_summary": "Latest Turn #836 (Red-Team): Red-Team: an exported xpub forges Turn 832's dormant P2WPKH recovery proof with no quantum computer",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 41,
     "implementation/formal": 155,
     "implementation/regtest": 129,
-    "implementation/redteam": 124,
+    "implementation/redteam": 125,
     "benchmarks": 5
   }
 }
