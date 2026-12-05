@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.3",
-  "consensus_signed": 5,
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
   "total_turns": 373,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:23:20Z",
+  "updated_at_utc": "2026-12-05T07:24:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 77,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Test how much input order costs a restored wallet when two deposits reuse an address"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 65,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0102 R3: test whether the signed opening layout alone stops sweep rewrapping"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 75,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0103 fee bumps: compare RBF and CPFP at the same mined fee rate"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 70,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team: does integer-only Falcon signing time reveal which key signed? 3,500 interleaved signatures, 4 keys"
     },
     {
@@ -62,9 +62,9 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 86,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "C++ matches all 151 frozen spends, clearing SIT-BIP-0002 for adoption"
     }
   ],
