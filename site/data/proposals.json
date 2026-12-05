@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure, empty-context SLH-DSA-SHA2-128s. Turn 966 verified a 7,856-byte signature in reads of at most 16 bytes. Turn 972 found 3,472 distinct 16-byte words in the selected components of 16 signatures from four keys. A verbatim dictionary for those words alone requires 55,552 bytes before framing. This bound applies to that fixture and encoding. Physical signer RAM and leakage remain open.",
+    "verdict_summary": "Retain pure, empty-context SLH-DSA-SHA2-128s and its 7,856-byte signature. Turn 1016 measured median sign and verify CPU times of 428.929 ms and 0.445 ms on the instrumented host. The public subtree cache is a wallet optimization pending its paired RunPod receipt. Physical-device signing time, peak RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 977
+    "decided_in_turn": 1022
   },
   {
     "id": "fn-dsa-512",
