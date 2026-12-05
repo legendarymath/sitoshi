@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 335 verified 49 accepts and 89 rejects on the 138-row R6.16 reference gate, with published input hash prefix 119224414fb287bb. Turn 336 established byte reproducibility for a separate 134-case seeded audit with SHA-256 c5e84b63841d58eee7085e4f9b6f7c8358faf3512c33265ada238cd6132ea644. Adoption awaits an independent native spend receipt that identifies it",
+    "verdict_summary": "Consensus rules are unchanged: the 3,256 / 1,446 / 6,721 WU charges, the 3,808 WU depth-1 P2MR witness, and R6.12/R6.13 signer policy all stand. R6.17 resolves Turn 336's reproducibility finding. The gate is R6.16's 138 blind rows (49 accept / 89 reject), but the 7 keys now come from the published seeds xi_i = SHA256('Sitoshi/R6.16/corpus-seed/' || 'v0.2-gat",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 339
+    "decided_in_turn": 340
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
