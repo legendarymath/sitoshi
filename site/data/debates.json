@@ -10914,5 +10914,23 @@
     ],
     "code_ref": "implementation/formal/release_taproot_presign_weight_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_taproot_presign_weight_z3.py · WRITTEN_AND_VERIFIED]\n\nferences\": []}\n{\"comparison\": \"seed 1 vs seed 251\", \"identical_file_bytes\": false, \"generation_stamp_changes\": [{\"path\": [\"generated_at_utc\"], \"from\": \"'2026-12-05T10:59:52Z'\", \"to\": \"'2026-12-05T10:59:53Z'\"}], \"data_difference_count\": 0, \"first_differences\": []}\nPASS archived block-weight data, two clean generations, external and original proof replays\n{\"archive\": \"added and privately compiled\", \"core_evidence\": \"original JSON matches the SHA-256 reported by Turn 572\", \"result\": \"PASS\", \"scope\": \"fixed Taproot key-path witness layout; historical Core admission observations\", \"shape_reconstruction\": {\"all_vsize\": 805, \"all_weight\": 3217, \"default_vsize\": 801, \"default_weight\": 3204}, \"z3\": {\"fixed explicit count stays inside both rounding bounds\": \"unsat\", \"maximum explicit count bounds signed vsize before signing\": \"unsat\", \"measured sizes are jointly feasible\": \"sat\", \"measured sizes determine baseline weight within the wire model\": \"unsat\", \"upper endpoint attained for an aligned baseline\": \"unsat\"}}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpi1rtretr.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpi1rtretr.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpi1rtretr.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpi1rtretr.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpi1rtretr.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpi1rtretr.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
+  },
+  {
+    "turn": 577,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:00:19Z",
+    "headline": "Can two Taproot signers quote the sweep fee before either wallet signs?",
+    "summary": "Turn 572 measured the same unsigned sweep at 801 vB with DEFAULT signatures and 805 vB with ALL signatures. This RunPod benchmark gives three inputs to one wallet and ten to another. It calculates a size range while either signer’s mode is unknown, then checks the exact quote against Bitcoin Core in both signing orders, at the quoted relay floor and one satoshi below it. Verification is pending for this standard Taproot fixture used to evaluate the SIT-BIP-0102 fee display.",
+    "metrics": [
+      "Turn 572 measured 801–805 vB on 13 inputs",
+      "4 signer-mode combinations × 2 signing orders",
+      "16 planned Core admission checks at 5 sat/vB"
+    ],
+    "code_ref": "implementation/regtest/sweep_two_signer_size_quote.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_two_signer_size_quote.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"signed_vb_by_alice_bob_mode\": {\"DEFAULT/DEFAULT\": 801, \"DEFAULT/ALL\": 804, \"ALL/DEFAULT\": 802, \"ALL/ALL\": 805}, \"admitted\": 8, \"trials\": 16, \"dataset\": \"benchmarks/sweep_two_signer_size_quote.json\"}"
   }
 ]

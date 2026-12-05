@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. R5.5 awaits a corrected signer display and independent replay. Turn 567 checked the quoted relay floor in eight sessions. Turn 568 showed that one satoshi in the prior fee changed the replacement decision. Turn 572 found that the same unsigned estimate covered the 801-vB DEFAULT spend while the 805-vB ALL spend needed another 20 sat. For a separate change-child approval, Turn 571 requires accounting for every authenticated input and checking every return script before applying the owner's package cap.",
+    "verdict_summary": "R5.4 is adopted for v0.4. R5.5 awaits a revised signer display and independent replay. Turn 572 found that Core’s 801-vB unsigned estimate matched DEFAULT signing. ALL signing produced 805 vB and raised the fee required at 5 sat/vB from 4,005 to 4,025 sat. The display should bind its size quote to the signing modes or show a range. Turn 568 also established that a qualifying fee can still fall short when a peer holds a prior spend.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 576
+    "decided_in_turn": 577
   },
   {
     "id": "sit-bip-0002-tx-key-references",
