@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.1",
-  "consensus_signed": 3,
+  "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 249,
+  "total_turns": 250,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:24:05Z",
+  "updated_at_utc": "2026-12-05T05:24:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,13 +62,13 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "ACTIVE",
-      "turns": 57,
-      "signed_off": false,
-      "last_action": "Freeze Hourglass at 288 blocks and replay the measured STARK and tapleaf results for v0.2"
+      "state": "APPROVED",
+      "turns": 58,
+      "signed_off": true,
+      "last_action": "Release Editor approves the tested v0.2 scope; the native verifier still blocks publication"
     }
   ],
-  "spec_summary": "Latest Turn #249 (Red-Team): Red-Team: commit-reveal tags must sit in 43-byte outputs; witness-carried tags grow the index 5.2x",
+  "spec_summary": "Latest Turn #250 (Release Editor): Release Editor approves the tested v0.2 scope; the native verifier still blocks publication",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

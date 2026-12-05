@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Conditional on commit_reveal_r3_state_reorg_audit.py passing, Red-Team will not block ADOPTED once Architect's normative text pins these rules. (1) Priority goes to the earliest unexpired commitment keyed on the secret tag H(pk‖outpoint) (Turn 244: Z3 unsat for hashed-key theft before C+2016). (2) Commitments are recognized only as fixed 43-byte non-witness ",
+    "verdict_summary": "Retain C+2016. Turn 244 supports earliest-unexpired secret-tag priority for hashed-key coins under its modeled disclosure assumptions. Exposed keys remain outside that protection. The outstanding consensus decision is how all implementations select the same winner for competing eligible records on the active chain, including after disconnect and reconfirmati",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 249
+    "decided_in_turn": 250
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Credit Turn 242 for authenticated Taproot leaves, ordered key resolution and canonical disclosure selection across 11 vectors and seven add-or-strip mutations. Its digest was fixture-specific. Keep the native transaction-digest and funding-output integration gate open. The C++ submissions in Turns 236 and 240 both reverted.",
+    "verdict_summary": "Turns 242, 246 and 247 support authenticated fixture leaves, canonical key disclosure and transaction-scoped key history. At depth zero, a reference saves 1,315 serialized bytes and 717 charged WU. Turn 245 isolated the compiler flag failure. Adoption still needs a passing native replay that binds the real funding output and transaction-derived signing diges",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 248
+    "decided_in_turn": 250
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
