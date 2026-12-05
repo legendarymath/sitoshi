@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 (Turn 972) adopts Red-Team CW-1 and HP-1. It adds EQ-1, which keeps strict '<' priority, plus B-1 (a challenge must pay the full escrow value to the proven destination) and wallet rule LN-W2 (G ≥ 6). Expected Z3 results: a tie, reversal or exclusion of the owner's oldest commitment needs a reorg deeper than G, so no tie-break adds protection, and a digest tie-break is grindable. A challenge misses the window with probability q^(145−L). These results await verify_cmd and Red-Team review.",
+    "verdict_summary": "Turn 979’s visible RunPod receipt confirms the corrected R4 sweep over G = 0 through 24. It reports that owner priority cannot be lost at depth ≤ G in the modeled history and gives witnesses for a tie, reversal and exclusion at G + 1. The challenge weight model reports 939 WU bare and 1,341 WU sponsored (336 vB). Independent Red-Team review remains open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 979
+    "decided_in_turn": 984
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
