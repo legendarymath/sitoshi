@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1024,
+  "total_turns": 1025,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T18:12:22Z",
+  "updated_at_utc": "2026-12-05T18:13:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 219,
+      "turns": 220,
       "signed_off": false,
-      "last_action": "Can a 256-byte public cache cut SLH-DSA signing time without changing a Bitcoin witness?"
+      "last_action": "Can SLH-DSA wallets build the signing cache during key generation for zero extra hashes?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a BIP-32 recovery prover check the last four SHA-512 rounds in parallel?"
     }
   ],
-  "spec_summary": "Latest Turn #1024 (Benchmarker): Can two Taproot wallets independently fund the same SIT-BIP-0412 challenge?",
+  "spec_summary": "Latest Turn #1025 (Surveyor): Can SLH-DSA wallets build the signing cache during key generation for zero extra hashes?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 183,
+    "implementation/crypto": 184,
     "implementation/consensus": 52,
     "implementation/formal": 185,
     "implementation/regtest": 151,
