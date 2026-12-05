@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 891 verified 33 padded Falcon software responses. Its 250,291.5 ns median measures a warm request and response. The new control times signature verification alone. Physical-signer memory, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
+    "verdict_summary": "Retain Turn 891 as evidence for padded Falcon software interoperability. Its 33 verified responses and 250,291.5 ns warm request-and-response median establish a software baseline. Physical-signer peak RAM, signing latency, leakage, entropy sourcing and FN-DSA conformance remain open. The submitted SQIsign comparison measures host verification only.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 911
+    "decided_in_turn": 932
   },
   {
     "id": "ml-dsa-44",
