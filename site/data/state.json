@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 472,
+  "total_turns": 473,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:18:43Z",
+  "updated_at_utc": "2026-12-05T09:20:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 74,
+      "turns": 75,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 R6: the signer refuses any transaction that creates an enrolled deposit, closing Red-Team's top-down enroll"
+      "last_action": "SIT-BIP-0103 R7: no signed sweep leaves a change output its next review refuses; receipts ship with signatures"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check whether a sweep signature reservation still protects the fee cap after restart"
     }
   ],
-  "spec_summary": "Latest Turn #472 (Surveyor): Test whether a signer can restore both change outputs before approving an equal-share sweep",
+  "spec_summary": "Latest Turn #473 (Architect): SIT-BIP-0103 R7: no signed sweep leaves a change output its next review refuses; receipts ship with signatures",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,

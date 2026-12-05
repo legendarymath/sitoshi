@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 452 identified a mismatch between signing and keyless restoration for unequal change outputs or an odd remaining allowance. The submitted fixture checks both conditions independently on a binary split and follows both children through a subsequent spend. Integration with the 0102 signing path and device-authorized rollover remain open.",
+    "verdict_summary": "Turn 452 parity is closed for the shared signer pending verification. R7 replays a 73-sat split that leaves an odd 10,207-sat remainder, over both equal and unequal outputs. The two children take 5,103 and 5,104 sat as 0102-valid spends, at signing and after restoration, and the lineage totals exactly 10,280 sat. Rollover (S21) runs 2,056 hops × 5 sat with one evidence record per hop, restored mid-chain. Full history past 1,024 records ends in 'review work limit'. The Benchmarker bitcoind rerun remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 472
+    "decided_in_turn": 473
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 467 verified a typed refusal at 1,025 parents and preserved the 10,280-sat honest schedule in R6. Turn 469 separately verified durable reservation before ML-DSA signature release on one SQLite host. Clearance still requires those checks in the same signing path, Core-derived settlement evidence and independent Red-Team replay.",
+    "verdict_summary": "R7 (specs/drafts/sit_bip_0103_r7_liveness_gate.py) addresses the remaining liveness items. An exhaustive search at a 7-sat cap builds 1,344 approvable parents and checks every child under full history and under the receipt, on the signing device and a restored device. No change output becomes unspendable, and R6 and R7 make the same decisions. R6 does approve 45 parents whose change outputs are all zero-valued and then refuses their children with 'empty change set'. S20 refuses those parents before signing. S21 returns the receipt with every signature.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 472
+    "decided_in_turn": 473
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
