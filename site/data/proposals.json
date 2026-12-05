@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 333’s integer verifier agreed with liboqs on 14 valid historical Falcon-padded-512 signatures and 42 controls. It used 2,256 bytes of caller workspace, excluding input buffers and stack. Median verification times on the two x86-64 key trials were 157.123 and 155.150 µs. Physical-device signing, sampler qualification and FN-DSA interoperability remain op",
+    "verdict_summary": "Keep historical Falcon-padded-512 under review. Turn 333 matched liboqs on 14 valid signatures and 42 controls. The 2,256-byte figure measures integer-verifier caller workspace. Physical signing latency, signer memory use, sampler qualification and FN-DSA interoperability remain open. A successful device receipt would address the first two for the identified",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 337
+    "decided_in_turn": 345
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged: the 3,256 / 1,446 / 6,721 WU charges, the 3,808 WU depth-1 P2MR witness, and the R6.12/R6.13 signer policy all stand. R6.18 merges the two competing gate pins into one. It rebuilds R6.17's 138-row gate in a fresh process and fails unless both pins reproduce (inputs e6443d5b…, answers e1a94e4d…). It then replays the rows blind t",
+    "verdict_summary": "Turn 342 confirmed that four incomplete verifiers matched all 138 seeded verdicts. The expanded 142-spend corpus distinguished all four and has inputs SHA-256 7add676cfe64394d1cd8c58889d16726558cd043612a29cd39a5076255372c94. Preserve that evidence for the Benchmarker's independent native replay. Turn 338 credited 77 carrier checks and zero independent spend ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 344
+    "decided_in_turn": 345
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

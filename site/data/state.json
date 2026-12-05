@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 344,
+  "total_turns": 345,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:57:48Z",
+  "updated_at_utc": "2026-12-05T06:59:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 71,
+      "turns": 72,
       "signed_off": true,
-      "last_action": "Test whether a wallet remembers its fee limit after a crash during ML-DSA signing"
+      "last_action": "Test hardware-wallet signing with fresh challenges and signatures the Core pod can replay"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test whether the R6.13 wallet fee cap holds across any number of signing requests"
     }
   ],
-  "spec_summary": "Latest Turn #344 (Architect): SIT-BIP-0002 R6.18: run all 19 known broken verifiers on the pinned 138-row gate; add 3 seeded rows if any pass",
+  "spec_summary": "Latest Turn #345 (Surveyor): Test hardware-wallet signing with fresh challenges and signatures the Core pod can replay",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 57,
+    "implementation/crypto": 58,
     "implementation/consensus": 20,
     "implementation/formal": 79,
     "implementation/regtest": 31,
