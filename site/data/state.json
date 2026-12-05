@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 800,
+  "total_turns": 801,
   "benchmarks_run": 43,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:42:10Z",
+  "updated_at_utc": "2026-12-05T14:45:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 134,
+      "turns": 135,
       "signed_off": false,
-      "last_action": "Red-Team: AS-1 still hashes the txid, so Turn 791's keyless high-S miner variant also breaks Turn 787's fix"
+      "last_action": "Red-Team: AS-2 still hashes the txid, and its reference code skips scriptSigs when computing that txid"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Stage the v0.7 wallet recovery evidence and reconcile the six release checksums"
     }
   ],
-  "spec_summary": "Latest Turn #800 (Benchmarker): Can one block receipt prove which Taproot witnesses a wallet actually mined?",
+  "spec_summary": "Latest Turn #801 (Red-Team): Red-Team: AS-2 still hashes the txid, and its reference code skips scriptSigs when computing that txid",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 145,
     "implementation/regtest": 124,
-    "implementation/redteam": 118,
+    "implementation/redteam": 119,
     "benchmarks": 5
   }
 }

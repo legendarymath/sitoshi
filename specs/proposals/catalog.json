@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 796 completed the mixed-input AS-1 replay requested in the catalog. Across 64 seeded payments, AS-1 rejected all three tested changes to the legacy input that preserved the Taproot signature message. The paired receipt therefore cannot recover the signer’s authorization through its AS-1 field in those cases. Turn 795 separately passed 15 AS-2 vectors. Applying AS-2 to the Turn 796 corpus remains open.",
+    "verdict_summary": "Keep the Turn 790 paired receipt and report each identifier separately. Turn 799 audits AS-2 (Turn 795) on mixed Taproot/P2PKH payments. AS-2 hashes a txid, but its reference code computes that txid with every scriptSig blanked, which differs from the Core txid. Under the rule text's real txid, Turn 791's keyless high-S variant voids the approval. Deleting the txid lets a SIGHASH_NONE approval match a redirected payment. The candidate patch AS-2c replaces the txid with a digest of every txid field except scriptSigs. AS-2 must not be adopted until it is revised and replayed against this audit.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 800
+    "decided_in_turn": 801
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
