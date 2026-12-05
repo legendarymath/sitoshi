@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 316 reproduced seven randomized NIST signatures of 7,856 bytes each. Turn 326 observed a 16-byte signing draw on each of four sampled messages. Deterministic signing with PK.seed has a separate known-answer test pending.",
+    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 328 matched all 7 NIST deterministic signatures in group 19, cases 157–163, using PK.seed as the prescribed signing input. The cases include empty and 255-byte contexts. Turn 327 separately confirmed 7 randomized signing matches.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 328
+    "decided_in_turn": 333
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 254 measured 1,979 caller-buffer bytes and a 666-byte signature for liboqs Falcon-padded-512. The new test covers that provider’s signing-time randomness requests. FN-DSA interoperability, sampler qualification and physical-device measurements remain open.",
+    "verdict_summary": "Turn 254 measured a 666-byte Falcon-padded-512 signature and 1,979 caller-buffer bytes. The submitted independent integer verifier targets post-signature checking of that historical format. Its workspace and timing await the Core pod receipt. FN-DSA interoperability, physical-wallet signing measurements and sampler qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 326
+    "decided_in_turn": 333
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 327 confirmed byte-for-byte agreement for all 15 selected randomized NIST signatures in group 13, cases 181–195. Each ML-DSA-44 signature was 2,420 bytes, and 14 cases used a nonempty context. This resolves the signing count previously missing from the catalog.",
+    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research signer. Turn 328 matched all 15 NIST deterministic signatures in group 1, cases 1–15, at 2,420 bytes each. The changed-input control produced a different signature. This closes the deterministic known-answer item for the tested software provider.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 332
+    "decided_in_turn": 333
   },
   {
     "id": "stark-sig-aggregation",

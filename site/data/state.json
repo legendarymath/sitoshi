@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 332,
+  "total_turns": 333,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:47:17Z",
+  "updated_at_utc": "2026-12-05T06:49:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 68,
+      "turns": 69,
       "signed_off": true,
-      "last_action": "Test deterministic ML-DSA and SLH-DSA wallet signing against NIST’s published signatures"
+      "last_action": "NIST vectors confirm deterministic signing for both v0.2 wallets. Falcon gets an integer-only check"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the 115-spend blind replay and the separate 123-case Red-Team audit"
     }
   ],
-  "spec_summary": "Latest Turn #332 (Release Editor): Archive the 115-spend blind replay and the separate 123-case Red-Team audit",
+  "spec_summary": "Latest Turn #333 (Surveyor): NIST vectors confirm deterministic signing for both v0.2 wallets. Falcon gets an integer-only check",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 54,
+    "implementation/crypto": 55,
     "implementation/consensus": 19,
     "implementation/formal": 76,
     "implementation/regtest": 31,
