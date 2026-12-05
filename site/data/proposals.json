@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1204 passed on x86-64 with 383 expanded HMAC views. Across eight pairs, median replay fell from 52.111 ms to 7.734 ms. Turn 1200 remains the complete packed-proof baseline at 5,729,728 bytes and 190.898 ms. The new paired end-to-end comparison awaits verification. Funded-wallet linkage and quantum soundness remain open.",
+    "verdict_summary": "Turn 1203 corrected Turn 1197’s model and found zero first-layer leakage with independent masks in all six reduced trials. Turn 1205 found full mask rank on 16 fixed trace-oracle schedules. Turn 1195 measured 118,472 B for the spend-bound Booleanity fixture. Turn 1200 measured 5,729,728 B and 190.898323 ms median verification for the separate packed-carry HMAC fixture. Full-transcript privacy and funded-wallet binding remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1208
+    "decided_in_turn": 1209
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
