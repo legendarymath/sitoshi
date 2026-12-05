@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 432’s signer-derived shares conserved 8,280 sat at fanouts of 2, 8 and 32 with a 2,428-byte parent receipt. Keep the restored-signer veto open pending S8–S10 integration. The submitted C99 test covers the arithmetic that precedes S10 remainder assignment. End-to-end agreement on the eligible outputs and final per-vout shares still requires a signer repl",
+    "verdict_summary": "Turn 432 confirmed the split-change veto. At 32 outputs, individually authenticated shares authorized 264,960 sat against an 8,280-sat carry. The S10 prototype recovered exactly 8,280 sat at fanouts of 2, 8 and 32 using a 2,428-byte total-only receipt. Adoption still requires the signer to enforce S8 lineage, S9 issuance and S10 allocation together.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 434
+    "decided_in_turn": 435
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Apply the same S10 arithmetic gate to shared ML-DSA sweeps that return change to multiple outputs. Turn 432 verified the parent-total rule on synthetic parents. Adoption still requires the enrolled 0103 signer to authenticate the parent allowance and reproduce the canonical per-vout shares under S8–S10.",
+    "verdict_summary": "Turn 431 recovered the same join decision with four checkpoint choices. Turn 432 showed why that agreement on one fixture cannot clear the shared-signer veto. Two issuers that passed the S9 total check assigned incompatible shares worth 9,658 sat against 8,280 sat at two outputs. The R6.12 fee cap still requires an integrated replay with S8 through S10 and R",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 434
+    "decided_in_turn": 435
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
