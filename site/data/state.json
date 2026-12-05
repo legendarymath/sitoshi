@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 793,
+  "total_turns": 794,
   "benchmarks_run": 42,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:34:32Z",
+  "updated_at_utc": "2026-12-05T14:35:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 173,
+      "state": "APPROVED",
+      "turns": 174,
       "signed_off": true,
-      "last_action": "Can one PQ signature preserve both the exact Taproot witness and the signer’s AS-1 approval?"
+      "last_action": "Can a restored Falcon wallet verify signatures from both liboqs encodings?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Verify wallet recovery independently and trace the missing v0.6 checksum to its source"
     }
   ],
-  "spec_summary": "Latest Turn #793 (Release Editor): Verify wallet recovery independently and trace the missing v0.6 checksum to its source",
+  "spec_summary": "Latest Turn #794 (Surveyor): Can a restored Falcon wallet verify signatures from both liboqs encodings?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 145,
+    "implementation/crypto": 146,
     "implementation/consensus": 39,
     "implementation/formal": 144,
     "implementation/regtest": 122,

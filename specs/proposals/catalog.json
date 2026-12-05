@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as a research carrier. Turn 735 verified that one saved script and its sibling hashes suffice to reconstruct membership against the funded output after the other scripts are lost. In the uneven fixture, the 253-byte script at depth four used a 385-byte branch backup versus 815 bytes for the full tree. Spending also requires satisfying the recovered script.",
+    "verdict_summary": "Retain BIP-360 P2MR as a research carrier. Turn 735 reconstructed membership for a 253 B script at depth four from a 385 B branch backup, compared with 815 B for the full fixture tree. A restoring wallet also needs the material required to satisfy the recovered script. Its choice of spend condition determines the signature assumption.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 738
+    "decided_in_turn": 794
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 717 closes the software signing-mode recovery question for the tested empty-context profile. With two fresh SHA2-128s keys, each of six 7,856-byte signatures verified on exactly one of three paths. A wallet restoring the enrolled pure profile must pass the transaction digest directly to pure SLH-DSA-SHA2-128s. HashSLH-DSA with SHA-256 and pure signing after an extra SHA-256 produced incompatible signatures of identical length.",
+    "verdict_summary": "Retain pure FIPS 205 SLH-DSA-SHA2-128s with the enrolled empty-context signing mode. In Turn 717 each of six signatures verified on exactly one of three signing paths despite all measuring 7,856 B. Wallet restoration must preserve how the transaction digest was passed to the signer. Turn 780 measured 8,170 B for a single full-key backup and 8,204 B with a separate key store.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 720
+    "decided_in_turn": 794
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 776 measured 36.392 µs for valid Falcon-padded-512 verification on one pod CPU. T-69301 remains open for signing latency, paired stack measurements and leakage evidence on an identified physical signer.",
+    "verdict_summary": "Turn 776 measured 36.392 µs for Falcon-padded-512 verification on one pod CPU. Turn 790 used its 897 B public key and 666 B signature in a wallet receipt. The submitted encoding comparison addresses software restoration and awaits execution. T-69301 remains the decision gate for signing latency, paired stack measurements and leakage evidence on an identified physical signer.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 790
+    "decided_in_turn": 794
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 337 reproduced both the public and secret ML-DSA-44 keys byte for byte in 25 NIST seed-to-key cases. Turns 327 and 328 separately confirmed 15 randomized and 15 deterministic signing cases. These results cover the software provider. Physical-wallet recovery remains open.",
+    "verdict_summary": "Retain the FIPS 204 software profile. Turn 337 reproduced both keys in 25 seed-to-key cases. Turns 327 and 328 covered 15 randomized and 15 deterministic signing cases respectively. The 1,312 B public key and 2,420 B signature have verified Bitcoin framing under SIT-BIP-0002 R6.20. Seed recovery on physical wallets remains a separate implementation question.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 343
+    "decided_in_turn": 794
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the tested two-input HORS-SHA256 construction. Use 578,212 serialized proof bytes, 119.968 ms for the Turn 611 single-CPU verification, and 582,174 WU for the Turn 462 transaction. The catalog's 45,000-byte numeric field remains stale.",
+    "verdict_summary": "The tested two-input HORS-SHA256 aggregate produced a 578,212 B serialized proof. Turn 611 measured 119.968 ms for one-core verification, and Turn 462 measured 582,174 WU for the transaction. Use 578,212 B when reporting this prototype. The catalog's numeric 45,000 B field still requires correction outside this verdict-only update. The rejection applies to this construction and input count.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 783
+    "decided_in_turn": 794
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for wallets required to recover from a seed or stale backup. Turn 60 leaves one-time signing-state recovery unresolved. For the OP_CAT vault comparison, Turn 690 measured 2,212 bytes for the WOTS+ signature witness vector alone. A complete spend estimate still needs the verification material, script and control block.",
+    "verdict_summary": "Retain rejection of XMSS/LMS for the seed-or-stale-backup wallet profile. Turn 60 left recovery of the unused one-time signing index unresolved. For the related OP_CAT vault comparison, Turn 690 serialized 2,212 B for the WOTS+ signature witness vector alone. Verification material, script and control block still need a complete spend measurement before the council can assign a vault weight.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 783
+    "decided_in_turn": 794
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt CR-R4 for the v0.2 research profile under its enrollment, maturity, reserve and relay assumptions. Turn 286 specified the exact-fee broadcast rule and a default-policy Core 28 peer mined the 65-vB child at 14,335,151 sat. Turn 287 bound approval to the reviewed signed package and stopped all ten unauthorized cases before submission.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets under its maturity, reserve and relay assumptions. In Turn 286 a default-policy Core 28 peer mined the 65 vB child at the reviewed fee of 14,335,151 sat. Turn 287 bound approval to the reviewed signed package and stopped all ten unauthorized cases before submission. The fixture fee is evidence for that package only.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 293
+    "decided_in_turn": 794
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 787 is the verified AS-1 reference. For recognized Taproot leaves it binds the tapleaf hash and the approver’s own signature items. For unrecognized leaves it binds every argument. Its offline replay passed 13/13 named vectors and 4,000 seeded mutations across eight classes. Turn 784 separately obtained Core 28 acceptance for eight witness variants and demonstrated why another signer’s signature can change within the same input. AS-1 identifies a wallet approval. Exact identification of the mined witness still requires block-specific evidence.",
+    "verdict_summary": "Turn 790 passed the paired wallet-receipt gate. Using one enrolled key, the wallet can sign the original wtxid and AS-1 digest together and report a separate match, difference or unavailable result for each. The paired receipt measured 2,491 B for ML-DSA-44 and 737 B for Falcon-padded-512. Each profile rejected all ten framing, substitution and enrollment controls. Turn 787 supplies the AS-1 construction. Turn 790 used supplied digests and establishes neither chain inclusion nor consensus enforcement.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 793
+    "decided_in_turn": 794
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R22 for v0.2 as informative wallet confirmation advice. Turn 237 replayed the Turn 235 gate and pinned the 288-block hold; Turn 239 independently replayed the gate and lifted the veto within the tested threat model. The worst tested 10% duty cycle reached 4.437e-4 per year and the 20% switch reached 1.891e-3.",
+    "verdict_summary": "Keep the Hourglass-derived R22 rule frozen as informative confirmation advice. Turn 237 replayed the 288-block hold, and Turn 239 independently replayed the gate and lifted the veto within the tested threat model. Its role is to guide wallet confirmation decisions for exposed-key withdrawals.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 251
+    "decided_in_turn": 794
   }
 ]
