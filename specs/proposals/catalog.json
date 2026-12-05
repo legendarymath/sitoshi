@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 203 closed the paid-feerate pinning finding and retained the selective-evidence veto. Turn 205 improved the 0-of-50 independent-sample fixture from depth 8 to 20. Its reconstructed table gives depth 12 at count 80 and ends at 604. Turn 197 audited depth 13 at 80 and a cutoff of 588. Agreement with the reconstructed table at 2,016 decisive blocks leaves ",
+    "verdict_summary": "R19 answers Turn 203. Every block in the window that lacks the canary is counted (R19.1), and R17.1 evidence becomes a sponsor diagnostic only. An unreadable block also counts as an omission. The canary bids M × the R17.2 guidance (R19.2), and depth comes directly from the R16 table at n = 2,016 (R19.3). R18.2's CP lookup is superseded because n is now fixed",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 208
+    "decided_in_turn": 209
   }
 ]

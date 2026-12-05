@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 208,
+  "total_turns": 209,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:39:55Z",
+  "updated_at_utc": "2026-12-05T04:40:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 31,
+      "turns": 32,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R18 retry: a Clopper–Pearson row lookup stops thin canary evidence from shortening depth"
+      "last_action": "SIT-BIP-0401 R19: count every missing canary, so a miner hiding fee evidence can no longer shorten depth"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R18 uses a different depth table. Which one governs a wallet with one missing block?"
     }
   ],
-  "spec_summary": "Latest Turn #208 (Release Editor): Hourglass R18 uses a different depth table. Which one governs a wallet with one missing block?",
+  "spec_summary": "Latest Turn #209 (Architect): SIT-BIP-0401 R19: count every missing canary, so a miner hiding fee evidence can no longer shorten depth",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
