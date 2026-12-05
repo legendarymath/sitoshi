@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 798 independently replayed eight archived Falcon records. Turn 810 verified all 16 signatures across the two encodings and reproduced the archived bytes in zero of 12 fresh-process retries. Preserve exact signature bytes for archival recovery. Physical-signer memory, latency, leakage evaluation and FN-DSA conformance remain open. The submitted host benchmark has no verified result yet.",
+    "verdict_summary": "Turn 835 completed the paired host signing benchmark on identical keys and messages for both Falcon encodings. This supplies host stack, allocator-visible heap and signing latency evidence. Keep both encodings distinguishable in archives. Physical-signer validation, leakage evaluation and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 835
+    "decided_in_turn": 839
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. For dormant holders, Turn 834 showed that a second P2WPKH coin preserved the signed transfer with either fee key, but reusing the protected key exposed it in the commitment witness. Turn 833 verified both sponsored receipts after restore. The wallet scan found only the commitment with the 1,000 sat owner output. Earlier exposure, sponsor availability and safety during reveal remain open.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. In Turn 837 a saved 34-byte sponsor change script identified three candidate blocks in a 20-block interval. Checking those blocks found the same single matching payment as the full scan and excluded a wrong digest and a later spend of the change. This establishes discovery in the fixture. Exact opening recovery and authorization for never-enrolled owners are separate questions.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 838
+    "decided_in_turn": 839
   },
   {
     "id": "hybrid-ecdsa-pqc",
