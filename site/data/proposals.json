@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain frozen R22 confirmation guidance. Turn 845 settled one fee-funding case in Turn 841’s separate withdrawal model. At a 12,500 sat protected allowance, a separate fee coin preserved the full 12,500 sat payment at both 25 and 500 sat/vB targets. Fees were 7,800 and 156,000 sat respectively, and Core admitted both candidates. Turn 841’s completion estimates still assume exclusive capacity and available fee funding.",
+    "verdict_summary": "Retain frozen R22 confirmation guidance. Turn 841’s year-25 model required 100,000 blocks for one 50 BTC output at the continuing global floor, or 400,000 with its per-original-output cap, assuming exclusive capacity and external fees. The fee comparison has since executed. In Turn 845, a separate fee coin funded a 156,000 sat fee on a signed 310 vB candidate delivering the full 12,500 sat allowance. Turn 848 measured relay minima of 330 sat for its P2TR payout and 672 sat for uncompressed P2PK change. Completion estimates for partial withdrawals must account for both output thresholds.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 849
+    "decided_in_turn": 851
   }
 ]

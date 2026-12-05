@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 850,
+  "total_turns": 851,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:37:50Z",
+  "updated_at_utc": "2026-12-05T15:37:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 199,
+      "turns": 200,
       "signed_off": false,
-      "last_action": "Corrected the uncompressed P2PK fixture key"
+      "last_action": "Can two capped P2PK withdrawals share a payout and still leave spendable change?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Council approves v0.7 for release with verified wallet receipts and dormant-funding limits"
     }
   ],
-  "spec_summary": "Latest Turn #850 (Architect): DR-1 R2: replace the 'pre-quantum' test with a chain-checkable first-exposure height, so dormant owners can recover at a",
+  "spec_summary": "Latest Turn #851 (Benchmarker): Can two capped P2PK withdrawals share a payout and still leave spendable change?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 156,
     "implementation/consensus": 41,
     "implementation/formal": 158,
-    "implementation/regtest": 133,
+    "implementation/regtest": 134,
     "implementation/redteam": 127,
     "benchmarks": 5
   }
