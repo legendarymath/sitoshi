@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1216 verified the public suffix for 16 funded outputs. Turn 1218 measured 5,526,352 WU for a minimum spend carrying the folded master-HMAC proof alone, above the 4,000,000 WU block limit. Turn 1221 measured 63,588 bytes for the virtual Booleanity component. The hardened-scalar comparison submitted here awaits replay. A complete private proof must still connect the seed, canonical account scalar, funded key and authorized payment within the release budget.",
+    "verdict_summary": "Turn 1230 verified the three hardened scalar additions with 3,607 total parity-circuit rows versus 3,628 for limbs, including 3,595 shared bit and range rows. The private digit-gap benchmark targets the strict upper bound within those shared checks and awaits RunPod replay. Turn 1218's master-HMAC carrier alone weighed 5,526,352 WU. The complete funded-wallet proof and its release gate remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1230
+    "decided_in_turn": 1232
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
