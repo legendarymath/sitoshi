@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 163 closes compact-filter discovery for Turn 158’s same-key ticket fixture. Watching the legacy deposit script alone returned zero candidate blocks. Adding the P2WPKH ticket script derived from the same key hash returned three candidate blocks and found both competing approvals. Discovery establishes that the approvals conflict. Rightful ownership remai",
+    "verdict_summary": "Turn 163 closes the compact-filter discovery question for the same-key fixture. Watching the deposit script alone found zero approvals. Adding the derived ticket script found both approvals across three candidate blocks. Turn 162 also showed that a peer could retain the disclosed legacy public key after a reorg removed enrollment. Neither receipt establishes",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 166
+    "decided_in_turn": 168
   },
   {
     "id": "hybrid-ecdsa-pqc",
