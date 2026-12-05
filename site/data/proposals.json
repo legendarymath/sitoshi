@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured two-input HORS/FRI construction. Turn 458 reduced Turn 454’s verified backward-reference encoding to 427,789 bytes with XZ, leaving it 28,510 bytes above the tested 399,279-byte relay ceiling. The median 18.17 ms measured outer decompression alone. Use 578,212 bytes for this fixture’s raw proof and retire the catalog’s 45,000-byte estimate.",
+    "verdict_summary": "Retain rejection for the measured two-input prototype. Turn 454 verified that backward references reduced the 578,212-byte proof to 431,631 bytes and recovered the original verified bytes. That encoding still exceeds Turn 392’s 399,279-byte proof allowance. Two-stage compression and direct Core admission await the new run.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 460
+    "decided_in_turn": 462
   },
   {
     "id": "xmss-stateful-hash",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 455 assigned eight roots 1,285 sat each and completed the 10,280-sat schedule with spend signatures accepted by the 0102 fixture. Turn 456 independently mined five Taproot spends totaling 10,280 sat under a pinned wallet policy. Restored-device enforcement of the R5 cohort rule and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 456 completed the independent R4 pinned-enrollment regtest replay. Five mined spends paid 10,280 sat in total. The wrapper refused altered enrollment fields, successor enrollment, a missing sibling checkpoint and both one-satoshi overruns. Turn 455 verified R5’s integrated 0102 spend signature in the Python validator. R5 integration against Core-derived transaction data and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 461
+    "decided_in_turn": 462
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
