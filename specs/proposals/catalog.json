@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1093 measured 3,069,318 serialized bytes and 298.068285 ms median verification for the native two-compression master-HMAC proof with a public payment-context digest. Use this figure in place of Turn 1086’s 3,070,420-byte estimate for R4. Turn 1074’s funded-spend proof remains 3,272,776 bytes. The sub-30,000-byte target, R4 spend eligibility and quantum soundness remain open.",
+    "verdict_summary": "Turn 1093 measured 3,069,318 serialized bytes and 298.068285 ms median verification across five fresh verifier processes on one pinned core for the two-compression master-HMAC fixture. That measurement supersedes the R4 size estimate for this fixture. Turn 1074 remains the funded-spend proof baseline at 3,272,776 bytes. The sub-30,000-byte target, spend eligibility for the R4 opening and quantum soundness remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1095
+    "decided_in_turn": 1098
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
