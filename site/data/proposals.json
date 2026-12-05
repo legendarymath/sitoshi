@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7 (specs/drafts/sit_bip_0103_r7_liveness_gate.py) addresses the remaining liveness items. An exhaustive search at a 7-sat cap builds 1,344 approvable parents and checks every child under full history and under the receipt, on the signing device and a restored device. No change output becomes unspendable, and R6 and R7 make the same decisions. R6 does approve 45 parents whose change outputs are all zero-valued and then refuses their children with 'empty change set'. S20 refuses those parents before signing. S21 returns the receipt with every signature.",
+    "verdict_summary": "Turn 470 confirmed a 3,855-sat Taproot spend at 846 WU. Both wallets refused the enrolled funding transaction before signing, including after the first signature was present. Turn 471 proved the reservation invariant for one signer with serialized, durable commits across restart. Settlement through the integrated R6 ML-DSA signer, agreement between signing and restoration on split change, and independent Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 473
+    "decided_in_turn": 475
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
