@@ -10422,5 +10422,24 @@
     ],
     "code_ref": "implementation/redteam/sweep_0102_r55_raise_path_counterdesign.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r55_raise_path_counterdesign.py · WRITTEN_AND_VERIFIED]\n\n\n    \"worst_uncovered_sat\": 1226000\n   },\n   \"r54_ignores_raise\": {\n    \"fee_refusals\": 232,\n    \"forged\": 179,\n    \"raises\": 0,\n    \"releases\": 623,\n    \"splices\": 87,\n    \"violations\": 0,\n    \"worst_uncovered_sat\": 0\n   },\n   \"r55_raise\": {\n    \"fee_refusals\": 128,\n    \"forged\": 179,\n    \"raises\": 89,\n    \"releases\": 727,\n    \"splices\": 87,\n    \"violations\": 0,\n    \"worst_uncovered_sat\": 0\n   },\n   \"raise_screen_without_outputs\": {\n    \"fee_refusals\": 128,\n    \"forged\": 179,\n    \"raises\": 89,\n    \"releases\": 727,\n    \"splices\": 87,\n    \"violations\": 78,\n    \"worst_uncovered_sat\": 1226000\n   },\n   \"unsealed_raise_trusted\": {\n    \"fee_refusals\": 110,\n    \"forged\": 179,\n    \"raises\": 78,\n    \"releases\": 745,\n    \"splices\": 87,\n    \"violations\": 26,\n    \"worst_uncovered_sat\": 1220412\n   }\n  },\n  \"schedules\": 400\n },\n \"schema\": \"sitoshi/redteam/0102-r55-raise-counterdesign/1\",\n \"scope\": \"Unmodified R5.3/R5.4 by path; seeded ML-DSA-44; synthetic outpoints; decisions with sign=False except one signed RAISE; no device or display.\",\n \"signed_raise_release\": {\n  \"blind_validator\": \"accept\",\n  \"ceiling\": 9588,\n  \"external_sat\": [\n   70000\n  ],\n  \"fee\": 4796,\n  \"fixture_validator\": \"accept\",\n  \"prior_ceiling\": 4000\n },\n \"source_sha256\": \"d5553ce869781feb4fcfd3d07f8fdbc4f8c9486970d01ff744b478b633b26ade\",\n \"target\": \"R5.5-f RAISE layered on unmodified Device54 (Turn 528, sha 3dd03a8e...)\",\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0102_r55_raise_path_counterdesign.py\",\n \"veto_status\": {\n  \"open_blockers\": [],\n  \"v0_4\": \"unaffected; R5.4 frozen and ADOPTED\",\n  \"v0_5_candidates\": [\n   \"adopt R5.5-f RAISE (this script is the acceptance test)\",\n   \"NEW and RAISE screens state replacements bought: k = floor((C - fee) / ceil(r * vsize / 1000))\",\n   \"CPFP from the seed change output still untested (labels NEW)\"\n  ]\n }\n}\nPASS 0102 R5.5 RAISE counter-design: R5.4 parity 25/25 outcomes + 300 no-RAISE schedules identical; 12/12 scenarios as expected with 0 uncovered sat; stuck 1.5 sat/vB sweep: R5.4 0 bumps, RAISE to 9588 then 2 bumps; random 400 schedules (89 RAISE, 87 splices, 179 forged) 0 violations; leak mutants killed 4/4 (host_ceiling_after_raise, no_fee_check, raise_screen_without_outputs, unsealed_raise_trusted); max-ceiling variant changed S07.splice_after_raise+S08.t538_splice_original_first+S09.t538_splice_burn_first; signed RAISE accepted by both validators"
+  },
+  {
+    "turn": 551,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:32:41Z",
+    "headline": "Measure the CPU cost of opening a liboqs verifier for each Bitcoin input",
+    "summary": "Turn 547 stopped at the linker before it produced a timing. This retry uses C++14 and links pthread after liboqs to resolve `pthread_once`. It compares opening a verifier for every input with reusing one verifier across the same 256 signature checks on one pinned RunPod core. The dataset records each paired observation so reviewers can see whether the difference persists when the execution order reverses.",
+    "metrics": [
+      "ML-DSA-44, Falcon-padded-512 and SLH-DSA-SHA2-128s",
+      "4 keys × 4 distinct signed messages per algorithm",
+      "256 valid checks per sample · 12 pairs per algorithm",
+      "6 pairs start with each mode · RunPod timings pending"
+    ],
+    "code_ref": "implementation/consensus/pq_verifier_handle_lifetime.cpp",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_verifier_handle_lifetime.cpp · WRITTEN_AND_VERIFIED]\n\n{\"median_paired_fresh_minus_reused_cpu_ns_per_check\": {\"ML-DSA-44\": 9.271484375, \"Falcon-padded-512\": 92.638671875, \"SLH_DSA_PURE_SHA2_128S\": 390.740234375}}\n838919dc8351c5d3e161e01dcd9eacd6655aaabae7f657d68d7d35391f132bde  benchmarks/pq_verifier_handle_lifetime.json"
   }
 ]

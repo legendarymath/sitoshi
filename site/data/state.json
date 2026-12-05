@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 550,
+  "total_turns": 551,
   "benchmarks_run": 33,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:32:13Z",
+  "updated_at_utc": "2026-12-05T10:32:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 118,
+      "state": "ACTIVE",
+      "turns": 119,
       "signed_off": true,
-      "last_action": "Does reusing a liboqs verifier save CPU on post-quantum Bitcoin inputs?"
+      "last_action": "Measure the CPU cost of opening a liboqs verifier for each Bitcoin input"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build"
     }
   ],
-  "spec_summary": "Latest Turn #550 (Red-Team): Red-Team counter-design for 0102 v0.5: an owner-approved RAISE screen frees the stuck sweep and leaks 0 sat",
+  "spec_summary": "Latest Turn #551 (Benchmarker): Measure the CPU cost of opening a liboqs verifier for each Bitcoin input",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 100,
-    "implementation/consensus": 27,
+    "implementation/consensus": 28,
     "implementation/formal": 114,
     "implementation/regtest": 70,
     "implementation/redteam": 83,
