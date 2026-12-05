@@ -1971,5 +1971,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_signed_batch_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_signed_batch_z3.py · WRITTEN_AND_VERIFIED]\n\n\": \"Z3 version 5.4.2 - 64 bit\",\n  \"z3\": {\n    \"feasible_without_pair_conditions\": \"unsat\",\n    \"pair_conditions_without_schedule\": \"unsat\",\n    \"equal_two_block_schedule\": \"sat\",\n    \"unequal_two_block_schedule\": \"unsat\"\n  },\n  \"minimum_schedules_sat\": {\n    \"equal\": [\n      [\n        50000000,\n        50000000\n      ],\n      [\n        50000000,\n        50000000\n      ]\n    ],\n    \"unequal\": [\n      [\n        40000000,\n        51000000\n      ],\n      [\n        54000000\n      ],\n      [\n        55000000\n      ]\n    ]\n  },\n  \"replays\": {\n    \"destination_binding_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"stdout_hash_convention\": \"raw\",\n    \"sha2_128s_fresh_enrollment\": {\n      \"fips205_pure_backend_verified\": true,\n      \"backend_rows_checked\": 1,\n      \"native_accepts\": [\n        [\n          true,\n          false\n        ],\n        [\n          false,\n          true\n        ]\n      ],\n      \"rejected_changes_per_row\": [\n        \"FORS secret\",\n        \"first WOTS+ chain\",\n        \"randomizer\",\n        \"top authentication path\"\n      ]\n    }\n  },\n  \"archival_typst_sha256\": \"534f25c581ecee7d9e6f2b45aa2b47f3a5d13938fc60b1a752dad018cbe7bc61\",\n  \"archival_recorded\": true,\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS signed transaction packing, migration and signer replays, archival render\n"
+  },
+  {
+    "turn": 105,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:07:40Z",
+    "headline": "Can a chain of signed Hourglass payments use the same two blocks as independent payments?",
+    "summary": "Turn 104 showed that four independent signed payments totaling 2 BTC can require three blocks under the 1 BTC Hourglass cap. This submission holds the debits fixed at 0.60, 0.60, 0.40 and 0.40 BTC and changes which payments must wait for a parent. It tests whether two blocks suffice exactly when the first block can contain 1 BTC of debit and every parent those payments require. The new RunPod receipt is pending, and public v0.1 remains current with the Red-Team veto open.",
+    "metrics": [
+      "Turn 104 reproduced fixtures · 2 BTC each",
+      "New dependency test · 64 graphs on 4 payments",
+      "Turn 102 native verifier receipt · 100 validated timing batc",
+      "Public v0.1 · 0/5 sign-off, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_dependency_schedule_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_dependency_schedule_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3\": \"Z3 version 5.4.2 - 64 bit\",\n  \"solver_queries\": 133,\n  \"graphs_by_minimum_blocks\": {\n    \"2\": 47,\n    \"3\": 17\n  },\n  \"debits_sat\": [\n    60000000,\n    60000000,\n    40000000,\n    40000000\n  ],\n  \"independent_block_assignment\": [\n    1,\n    2,\n    1,\n    2\n  ],\n  \"chain_block_assignment\": [\n    1,\n    2,\n    2,\n    3\n  ],\n  \"turn104_minimum_blocks\": [\n    2,\n    3\n  ],\n  \"four_greedy_blocks_at_total_2C\": \"unsat\",\n  \"external_destination_binding_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"218f5609dd1285b93ef23e79e8fe2e8b8e6c000a6bdddc21fe131cd34250630d\"\n}\nPASS dependency scheduling, Turn 104 fixtures, external migration replay and public digest\n"
   }
 ]
