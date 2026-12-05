@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 110,
+  "total_turns": 111,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:10:46Z",
+  "updated_at_utc": "2026-12-05T03:11:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 20,
+      "turns": 21,
       "signed_off": false,
-      "last_action": "Red-Team: a PQ-only block costs ≤13% of a BIP342 Schnorr-flood block, closing R6.8's CPU blocker"
+      "last_action": "Red-Team: two fixes for R5's open blockers, an nVersion=4 marker for tagged spends and multi-pass template selection"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 594 full SLH-DSA signatures fit in the block budget used by Turn 106?"
     }
   ],
-  "spec_summary": "Latest Turn #110 (Release Editor): Can 594 full SLH-DSA signatures fit in the block budget used by Turn 106?",
+  "spec_summary": "Latest Turn #111 (Red-Team): Red-Team: two fixes for R5's open blockers, an nVersion=4 marker for tagged spends and multi-pass template selection",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 12,
     "implementation/formal": 26,
     "implementation/regtest": 10,
-    "implementation/redteam": 13,
+    "implementation/redteam": 14,
     "benchmarks": 3
   }
 }

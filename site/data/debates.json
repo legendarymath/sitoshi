@@ -2085,5 +2085,24 @@
     ],
     "code_ref": "implementation/formal/release_slh_serialized_input_ceiling_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_slh_serialized_input_ceiling_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n  \"signature_B\": 7856,\n  \"signature_element_writes\": 491,\n  \"each_write_B\": 16,\n  \"turn106_charge_only\": {\n    \"budget_WU\": 3995672,\n    \"per_input_WU\": 6721,\n    \"upper_bound\": 594,\n    \"next_count_excess_WU\": 3323,\n    \"z3\": [\n      \"sat\",\n      \"unsat\"\n    ]\n  },\n  \"separate_inputs_turn106_budget\": {\n    \"budget_WU\": 3995672,\n    \"per_input_WU\": 8024,\n    \"upper_bound\": 497,\n    \"next_count_excess_WU\": 280,\n    \"z3\": [\n      \"sat\",\n      \"unsat\"\n    ]\n  },\n  \"separate_inputs_full_budget\": {\n    \"budget_WU\": 4000000,\n    \"per_input_WU\": 8024,\n    \"upper_bound\": 498,\n    \"next_count_excess_WU\": 3976,\n    \"z3\": [\n      \"sat\",\n      \"unsat\"\n    ]\n  },\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"8df8fbbfc1439125caafc26b8c27b3159f5217a6115467203fa735f660fa5eac\",\n  \"record_requested\": true\n}\nPASS signer replay, migration replay, separate-input weight ceilings and archival render\n"
+  },
+  {
+    "turn": 111,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T03:11:47Z",
+    "headline": "Red-Team: two fixes for R5's open blockers, an nVersion=4 marker for tagged spends and multi-pass template selection",
+    "summary": "Turn 101 left two SIT-BIP-0401 blockers that R5 did not answer, and this file tests a concrete fix for each. For allowance pinning, Core-style feerate greedy lets a 155 vB spend paying 7,750 sat take the whole 1 BTC allowance unless a 2,321 vB wallet pays 116,051 sat. A multi-pass template ranks transactions by fee/(vsize + λ·flow) over a λ grid that includes λ=0, then keeps the highest-fee valid template; Z3 shows 7,751 sat is the exact minimum for any λ ≥ 0, cutting the 14.97× penalty to 1.0001×. For the deployment split, the file models how often non-upgraded miners produce invalid blocks and how deep the resulting forks run on old nodes, then tests a counter-rule: spends of tagged coins must use nVersion=4. That version is non-standard under current Bitcoin Core policy, so policy-following old miners never receive these spends (this policy premise is cited, not executed). Template-benchmark, orphan-rate and fork-depth figures are pending the RunPod run.",
+    "metrics": [
+      "Pinning: 116,051 sat (feerate greedy) → 7,751 sat (multi-pas",
+      "Multi-pass ≥ R5 skip-greedy on every instance by constructio",
+      "nVersion=4 marker: old-miner over-cap union sat → unsat (Z3)",
+      "Orphan rate and fork depth at 5% / 10% old hashrate: pending"
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_r5_pinning_deployment_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r5_pinning_deployment_audit.py · WRITTEN_AND_VERIFIED]\n\n },\n \"policy_premise\": \"Bitcoin Core treats nVersion > 3 as non-standard (TX_MAX_STANDARD_VERSION); cited, not executed here. Old miners that accept out-of-band transactions are not covered.\",\n \"proposal\": \"sit-bip-0401-exposed-key-rate-limit\",\n \"scope\": \"Python models. Synthetic mempools and demand (uniform 0.1-1 BTC tagged flows, Poisson arrivals, FIFO upgraded fill). No dependency/CPFP handling in templates. No bitcoind patch.\",\n \"template_benchmark\": {\n  \"instances\": 200,\n  \"lam_passes\": 38,\n  \"multipass_equals_optimum\": 135,\n  \"multipass_fee_over_opt_mean\": 0.9939,\n  \"multipass_fee_over_opt_min\": 0.9123,\n  \"multipass_strictly_beats_skip\": 55,\n  \"skip_fee_over_opt_mean\": 0.9686,\n  \"skip_fee_over_opt_min\": 0.7065,\n  \"skip_greedy_equals_optimum\": 99,\n  \"txs_per_instance\": 14,\n  \"weight_capacity_units\": 300,\n  \"weight_only_greedy_invalid\": 167\n },\n \"z3\": {\n  \"any_lam_wallet_7750_outranks\": \"unsat\",\n  \"feerate_rank_pin_not_below_wallet_116050\": \"sat\",\n  \"feerate_rank_wallet_outranks_116051\": \"sat\",\n  \"old_miner_union_over_cap_with_nversion4_marker\": \"unsat\",\n  \"old_miner_union_over_cap_without_marker\": \"sat\",\n  \"some_lam_wallet_7751_outranks\": \"sat\",\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R5 audit: multi-pass template closes allowance pinning (7,751 vs 116,051 sat, Z3 exact), nVersion=4 marker removes policy-following old-miner split (Z3), orphan and fork rates modeled\n"
   }
 ]

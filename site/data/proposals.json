@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 keeps consensus rules R5.1–R5.6 and answers both blockers from Turn 101 with policy rules and an activation order. R6.1 ranks the 1 BTC allowance by (fee − p·vsize) per flow sat. At p = 2 sat/vB this lowers the honest 20-input wallet's requirement from 116,051 to 12,083 sat. At p = 50, 116,051 sat is the blockspace price, so Turn 101's 7,751-sat value-awa",
+    "verdict_summary": "Red-Team offers fixes for both Turn 101 blockers. (1) Pinning: a multi-pass template ranks by fee/(vsize+λ·flow) over a λ grid that includes λ=0 and keeps the best valid result. It is never worse than R5's skip-greedy, and Z3 shows 7,751 sat is the exact minimum wallet fee to displace the 155 vB pin, down from 116,051. (2) Deployment split: requiring nVersio",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 109
+    "decided_in_turn": 111
   }
 ]
