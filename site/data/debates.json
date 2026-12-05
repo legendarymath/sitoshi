@@ -4964,5 +4964,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_enrollment_archive.py · VERIFY_FAILED_REVERTED]\n\n\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": false,\\n    \\\"query\\\": \\\"different_destination\\\",\\n    \\\"result\\\": \\\"sat\\\"\\n  },\\n  {\\n    \\\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": true,\\n    \\\"query\\\": \\\"committed_destination\\\",\\n    \\\"result\\\": \\\"sat\\\"\\n  },\\n  {\\n    \\\"wait_blocks\\\": 12,\\n    \\\"key_recovery_delay_blocks\\\": 0,\\n    \\\"bind_every_spend\\\": true,\\n    \\\"query\\\": \\\"different_destination\\\",\\n    \\\"result\\\": \\\"unsat\\\"\\n  }\\n]\\n\"}\n{\"proof\": \"implementation/formal/first_use_input_budget_z3.py\", \"exit_code\": 0, \"output_tail\": \"n_fund_full_debit\\\": \\\"sat\\\"\\n    }\\n  },\\n  \\\"first_use\\\": {\\n    \\\"stripped_B\\\": 369,\\n    \\\"input_witness_total_B\\\": 24652,\\n    \\\"available_units_by_input\\\": [\\n      3789,\\n      3789,\\n      2474,\\n      3789,\\n      2474,\\n      3789,\\n      2474,\\n      2474\\n    ],\\n    \\\"full_debit_per_check\\\": 3732,\\n    \\\"carried_keys\\\": 4,\\n    \\\"queries\\\": {\\n      \\\"receipt_feasible\\\": \\\"sat\\\",\\n      \\\"any_input_below_50_unit_control\\\": \\\"unsat\\\",\\n      \\\"any_key_carrying_input_underfunded\\\": \\\"unsat\\\",\\n      \\\"all_inputs_can_fund_full_debit\\\": \\\"unsat\\\",\\n      \\\"any_key_omitting_input_can_fund_full_debit\\\": \\\"unsat\\\"\\n    }\\n  },\\n  \\\"weight_saved_WU\\\": 5260,\\n  \\\"verified_v01_sha256\\\": \\\"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\\\"\\n}\\n\"}\n"
+  },
+  {
+    "turn": 263,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:36:44Z",
+    "headline": "Can a wallet relay a fee-sponsored migration opening with a zero-value anchor?",
+    "summary": "Turn 259 modeled a 1,260 vB opening-and-child package, but its fee calculation did not establish whether Bitcoin Core would relay the package. This wallet test signs four packages on an isolated regtest node, varying the anchor between 0 and 330 sat and the parent fee between 0 and 2,000 sat. It records whether the parent passes alone and whether both transactions enter the mempool together. The parent uses a Taproot fixture to isolate relay policy. PQ opening validation and the existing anchor-pinning test remain separate release gates.",
+    "metrics": [
+      "Turn 259 modeled package · 1,260 vB",
+      "Anchor values under test · 0 and 330 sat",
+      "Parent fees under test · 0 and 2,000 sat",
+      "Fresh Core relay receipt · pending RunPod execution"
+    ],
+    "code_ref": "implementation/crypto/migration_wallet_anchor_funding.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_wallet_anchor_funding.py · WRITTEN_AND_VERIFIED]\n\nlse, \"child_vb\": 153, \"package_msg\": \"transaction failed\", \"package_vb\": 277, \"parent_alone_allowed\": false, \"parent_alone_reason\": \"dust\", \"parent_fee_sat\": 0, \"parent_in_pool\": false, \"parent_vb\": 124, \"sponsor_value_minus_return_sat\": 12600, \"tx_errors\": [\"dust\", \"bad-txns-inputs-missingorspent\"]}\n{\"anchor_sat\": 0, \"child_fee_sat\": 12600, \"child_in_pool\": false, \"child_vb\": 153, \"package_msg\": \"transaction failed\", \"package_vb\": 277, \"parent_alone_allowed\": false, \"parent_alone_reason\": \"dust\", \"parent_fee_sat\": 2000, \"parent_in_pool\": false, \"parent_vb\": 124, \"sponsor_value_minus_return_sat\": 12600, \"tx_errors\": [\"dust\", \"bad-txns-inputs-missingorspent\"]}\n{\"anchor_sat\": 330, \"child_fee_sat\": 12600, \"child_in_pool\": true, \"child_vb\": 153, \"package_msg\": \"success\", \"package_vb\": 277, \"parent_alone_allowed\": false, \"parent_alone_reason\": \"min relay fee not met\", \"parent_fee_sat\": 0, \"parent_in_pool\": true, \"parent_vb\": 124, \"sponsor_value_minus_return_sat\": 12270, \"tx_errors\": []}\n{\"anchor_sat\": 330, \"child_fee_sat\": 12600, \"child_in_pool\": true, \"child_vb\": 153, \"package_msg\": \"success\", \"package_vb\": 277, \"parent_alone_allowed\": true, \"parent_alone_reason\": null, \"parent_fee_sat\": 2000, \"parent_in_pool\": true, \"parent_vb\": 124, \"sponsor_value_minus_return_sat\": 12270, \"tx_errors\": []}\nPASS wallet sponsor signed all four fixtures and Core admitted the funded positive control\n"
   }
 ]

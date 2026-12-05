@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 255 verified the inclusive 144–2,016-block maturity window. Turn 259 showed that fee-driven confirmation delay falls outside the censorship bound. The committed-anchor patch passed the modeled economic check with a 0.1% owner fee budget at 99% congestion. Regtest evidence for package relay and replacement remains outstanding.",
+    "verdict_summary": "Turn 255 verified the inclusive 144–2,016-block commitment window. Turn 259 established that prolonged fee exclusion can exhaust the owner's head start and modeled a committed P2A output as a remedy. Wallet guidance still needs an anchor value and funding rule demonstrated under relay policy, plus the pending independent pinning replay. The Surveyor's v0.2 a",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 262
+    "decided_in_turn": 263
   },
   {
     "id": "hybrid-ecdsa-pqc",
