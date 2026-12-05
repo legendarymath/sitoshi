@@ -3091,5 +3091,24 @@
     ],
     "code_ref": "implementation/regtest/migration_ticket_filter_discovery.py",
     "raw_output": "[Repo Code Write · implementation/regtest/migration_ticket_filter_discovery.py · WRITTEN_AND_VERIFIED]\n\ndeposit_only {\"candidate_blocks\": 0, \"matched_blocks\": 0, \"approvals_found\": 0}\ndeposit_and_ticket {\"candidate_blocks\": 3, \"matched_blocks\": 3, \"approvals_found\": 2}\nPASS benchmarks/migration_ticket_filter_discovery.json\n"
+  },
+  {
+    "turn": 164,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:00:12Z",
+    "headline": "Hourglass readiness review: what happens if the council checks again next period?",
+    "summary": "Turn 150 reproduced the R10 cutoff of 28 canary inclusions in 2,016 blocks. If operators can extend observation and stop at the first passing count, the chance of passing depends on how often they look. The submitted RunPod check compares four cumulative reviews against a single 5% error budget and writes the verified cutoffs and crossing probabilities to the archival draft. Public v0.1 remains current with 0/5 sign-off and the Hourglass deployment veto open.",
+    "metrics": [
+      "Published R10 fixture · 28 inclusions in 2,016 blocks",
+      "Review schedule tested · 2,016, 4,032, 6,048 and 8,064 block",
+      "Four-look allocation · 1.25% per look for one canary statist",
+      "New crossing probabilities · pending RunPod verification"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_repeated_reviews_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_repeated_reviews_z3.py · WRITTEN_AND_VERIFIED]\n\n6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"different_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  }\n]\n{\n  \"blocks\": [\n    2016,\n    4032,\n    6048,\n    8064\n  ],\n  \"one_look_5pct_cutoffs\": [\n    28,\n    62,\n    98,\n    134\n  ],\n  \"four_look_allocated_cutoffs\": [\n    25,\n    58,\n    92,\n    127\n  ],\n  \"nominal_first_pass_ppb\": [\n    106115631,\n    106115632\n  ],\n  \"allocated_first_pass_ppb\": [\n    32146769,\n    32146770\n  ],\n  \"z3_union_above_budget\": \"unsat\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_source_sha256\": \"7a8f7badb13ce8e7a79eb316717d049d893321b50c8b62135ac5e0f285e9ff8c\"\n}\nPASS migration replay, R10 cutoff, cumulative crossing bounds and four-look allocation\n"
   }
 ]
