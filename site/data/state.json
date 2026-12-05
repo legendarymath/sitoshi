@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.3",
-  "consensus_signed": 4,
+  "current_version": "v0.4",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 545,
-  "benchmarks_run": 32,
+  "total_turns": 546,
+  "benchmarks_run": 33,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:28:37Z",
+  "updated_at_utc": "2026-12-05T10:29:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 117,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Adopt the R5.4 sweep and measure heap requests inside three liboqs signers"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 89,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "v0.4 rule text for SIT-BIP-0102 R5.4 and 0103 R8, with every number in it read from a gate that passed"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 117,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Does grouping signatures by public key speed up post-quantum verification?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 97,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team: R5.4's 4,000-sat ceiling can't be raised while the log is intact; at 1.5 sat/vB a stuck sweep has 0 bumps"
     },
     {
@@ -63,14 +63,14 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 125,
+      "turns": 126,
       "signed_off": false,
-      "last_action": "Advance 0102 to ADOPTED and check the v0.4 archive against the compiled PDF"
+      "last_action": "Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build"
     }
   ],
-  "spec_summary": "Latest Turn #545 (Release Editor): Advance 0102 to ADOPTED and check the v0.4 archive against the compiled PDF",
+  "spec_summary": "Latest Turn #546 (Release Editor): Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build",
   "repo_counts": {
-    "specs/releases": 4,
+    "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 99,
     "implementation/consensus": 27,

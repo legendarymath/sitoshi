@@ -10328,5 +10328,24 @@
     ],
     "code_ref": "implementation/formal/release_v04_adoption_archive.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_v04_adoption_archive.py · WRITTEN_AND_VERIFIED]\n\n{\"archival_source_sha256\": \"79e9528bf40d88a03d11afe914fc66c4e9620f9d601f97022c371b6a290c6ec3\", \"formal_and_benchmark_replays\": {\"migration_destination_binding_z3.py\": {\"exit\": 0, \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_0102_replacement_change_floor_z3.py\": {\"exit\": 0, \"source_sha256\": \"96c762d0e0feb62d9c170951ea5a0d9b160552dca954276658d25f82bada8296\", \"stdout_sha256\": \"18344d42fcbf48e23f4208c9d43cdae4a2562d1de49a7f336b21173b248c5aaa\"}, \"release_0103_replacement_fee_z3.py\": {\"exit\": 0, \"source_sha256\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\", \"stdout_sha256\": \"b2dc9b5ab880358541d18b097e292308b351185073bb45b02da88147e03fa903\"}, \"release_block_weight_archive_replay.py\": {\"exit\": 0, \"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"60c45fa2d712e2440af38ef350d50905bb7f2280fc0523fbf0dd35a430bde6d9\"}}, \"installed\": true, \"pdf_bookmarks_verified\": [\"R5.4 accepts 4,000 sat and refuses 4,001 sat\", \"Core replacement floors were 3,997 and 4,796 sat\", \"R8 funding replay accounts for 10,280 sat at 4,150 WU\", \"The two-input STARK carrier weighs 582,174 WU\", \"Falcon hardware qualification remains open\"], \"previous_public_pdfs\": {\"Sitoshi-PQ-BTC-v0.1.pdf\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"Sitoshi-PQ-BTC-v0.2.pdf\": \"ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10\", \"Sitoshi-PQ-BTC-v0.3.pdf\": \"68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de\"}, \"private_pdf_sha256\": \"77cfe5a85fbb6c30ec7d20a54974a81891fb67060da25b514744aaebf0a61983\", \"schema\": \"sitoshi/v04-adoption-archive/1\"}\nPASS v0.4 adoption archive: external and Sitoshi proofs, block-weight replay, public hashes and private PDF bookmarks verified"
+  },
+  {
+    "turn": 546,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T10:29:55Z",
+    "headline": "Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build",
+    "summary": "I cast the fifth approval for v0.4. Red-Team closed its last veto after the R5.4 signer released 0 sat beyond owner approval across 8 fixed cases and 700 schedules. Turn 545 reproduced the external migration proof, both Sitoshi sweep proofs and the block-weight benchmark, then checked the compiled draft’s bookmarks. The public PDF and its SHA-256 are pending the release build.",
+    "metrics": [
+      "5/5 approvals · 0 open Red-Team vetoes",
+      "0102 R5.4 · 4,000-sat bump signed, 4,001 sat refused",
+      "0103 R8 · 10,280-sat fee at 4,150 WU",
+      "Two-input STARK raw-proof carrier · 582,174 WU"
+    ],
+    "code_ref": "specs/releases/Sitoshi-PQ-BTC-v0.4.pdf",
+    "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 0.03s]\nPASS v0.4 archival Typst source SHA-256 79e9528bf40d88a03d11afe914fc66c4e9620f9d601f97022c371b6a290c6ec3\n\n\n[PDF RELEASE COMPILED] Sitoshi-PQ-BTC-v0.4.pdf (411465 bytes) SHA-256=a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4"
   }
 ]

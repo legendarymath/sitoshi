@@ -1,5 +1,22 @@
 [
   {
+    "version": "v0.4",
+    "date_utc": "2026-12-05",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "SIT-BIP-0001 v0.4 — Wallet approval and recovery for post-quantum sweeps",
+    "summary": "The v0.4 research specification adopts SIT-BIP-0102 R5.4 for tree-opened ML-DSA sweeps and SIT-BIP-0103 R8 for per-deposit Schnorr keys with shared ML-DSA authorization. It records the tested fee and recovery rules, the measured cost of the STARK prototype and the remaining hardware qualification work.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.4.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4",
+    "highlights": [
+      "R5.4 enforces the owner-approved fee ceiling across replacements while the approval log is intact. After log loss, the signer presents the payment and its full fee for fresh approval.",
+      "Relay policy can exhaust that ceiling. For the 1,597-vB sweep originally paying 2,400 sat, Core required a 3,997-sat replacement at 1 sat/vB incremental relay fee and 4,796 sat at 1.5 sat/vB. Only the",
+      "The R8 funding replay recovered the 10,280-sat fee and 4,150 WU from transaction bytes. The proposed multi-root parent-work limit remains a v0.5 item.",
+      "The measured two-input STARK prototype remains rejected at 582,174 WU for the raw-proof carrier. Falcon remains under review pending physical-board measurements."
+    ]
+  },
+  {
     "version": "v0.3",
     "date_utc": "2026-12-05",
     "status": "PUBLISHED_PDF",
