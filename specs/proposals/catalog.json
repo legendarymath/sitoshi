@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.21 specifies the FD-1 stream32 first-disclosure frame and retains the 1,446 WU charge. Turn 1061 measured a median saving of 282 operand bytes against standard disclosure on 48 payments using a separate short-vector construction. Native batch inversion followed by stock verification took 86.355 µs per payment versus 40.921 µs for standard disclosure. The fused verification experiment has a separate receipt pending.",
+    "verdict_summary": "R6.23 combines R6.21 FD-1 disclosure, the R6.22 recovery gate and R6.9.4 canonical references into one frozen Falcon 0xc2 rule for v0.8. First use is charged 1,780 WU and each reference 1,446 WU. Expected verify_cmd results: real liboqs keys tested under four witness shapes accept exactly one shape per input; Z3 bounds every mix within 2,767.2 Falcon checks; and FD-1 decode can grow from 1.0415× to 1.2315× of a standard check. All three await RunPod. Criterion for ADOPTED: a Red-Team validator must independently match every shape-sweep and negative vector.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1065
+    "decided_in_turn": 1067
   },
   {
     "id": "ml-dsa-44",
