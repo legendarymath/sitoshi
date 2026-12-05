@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 352,
+  "total_turns": 353,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:06:07Z",
+  "updated_at_utc": "2026-12-05T07:07:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 59,
+      "state": "APPROVED",
+      "turns": 60,
       "signed_off": true,
-      "last_action": "R6.19 fix: witness_bytes() already returns an int, so the extra len() is removed. Not yet re-verified on RunPod"
+      "last_action": "SIT-BIP-0002 R6.20: merge R6.19's 144 rows and the Red-Team's 7 single-rule rows into one frozen 151-row gate"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "C++ matched 138 spends. The frozen v0.2 corpus has 144."
     }
   ],
-  "spec_summary": "Latest Turn #352 (Release Editor): C++ matched 138 spends. The frozen v0.2 corpus has 144.",
+  "spec_summary": "Latest Turn #353 (Architect): SIT-BIP-0002 R6.20: merge R6.19's 144 rows and the Red-Team's 7 single-rule rows into one frozen 151-row gate",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

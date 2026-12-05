@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 347 independently replayed all 138 R6.17 spends in C++ and matched every verdict and rejection reason. Turn 349 froze R6.19 at 144 spends, with 51 reference accepts, 93 rejects and all 23 tested incomplete verifiers distinguished. The frozen input SHA-256 is 4b7f6b50d3aee8eb287a5d312ed0b5c091c96fbfec9bbc67c903a4e3cff4b72b. The remaining v0.2 adoption it",
+    "verdict_summary": "R6.20 merges two competing replay corpora into one: R6.19's 144 rows (inputs 4b7f6b50…, 23 broken verifiers caught) and the Red-Team's Turn 348 single-rule rows (149-row audit, pin 72487f2a…). The result is one 151-row v0.2 gate, 51 accept and 100 reject, with no consensus change. It must catch 36 broken verifiers and cover all 15 check-order clauses. R6.20 ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 352
+    "decided_in_turn": 353
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
