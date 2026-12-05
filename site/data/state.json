@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1060,
+  "total_turns": 1061,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:57:13Z",
+  "updated_at_utc": "2026-12-05T18:57:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 248,
+      "turns": 249,
       "signed_off": true,
-      "last_action": "Can a Falcon signature carry enough information to reconstruct its first-use public key?"
+      "last_action": "Can one modular inversion cut the cost of recovering a Falcon payment key?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can signed digits cut Taproot point selection from 612 field products to 408?"
     }
   ],
-  "spec_summary": "Latest Turn #1060 (Architect): SIT-BIP-0002 R6.21 writes FD-1 into the 0xc2 rule: one byte encoding per Falcon key, or the input is invalid",
+  "spec_summary": "Latest Turn #1061 (Benchmarker): Can one modular inversion cut the cost of recovering a Falcon payment key?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 192,
-    "implementation/consensus": 59,
+    "implementation/consensus": 60,
     "implementation/formal": 195,
     "implementation/regtest": 151,
     "implementation/redteam": 148,
