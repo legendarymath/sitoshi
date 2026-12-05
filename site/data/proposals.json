@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 47 verified the underlying authorizations. The catalog's 45,000-byte estimate still lacks a serialized proof receipt. The submitted release check establishes a comparison method for SHA2-128s witnesses. A savings verdict requires matching the prototype's actual signature scheme and wire layout, independently verifying its proof against the ordered owner",
+    "verdict_summary": "Turn 47 verified underlying authorizations. The catalog's 45,000 B remains unmeasured. The submitted HORS-SHA256 benchmark charges both encodings for owner authentication and replays the aggregate in a fresh verifier process. Record its observed bytes and latency under its own parameters after RunPod passes. Production soundness and an SLH-DSA comparison rem",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 238
+    "decided_in_turn": 241
   },
   {
     "id": "xmss-stateful-hash",
@@ -427,8 +427,8 @@
     "sig_bytes": 72,
     "verify_ms_est": 0.0,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Frozen for v0.2 as informative wallet advice with no consensus effect. The rule is the R21 two-scale depth max(T144, T2016) at Clopper–Pearson α = 5e-4, plus a 288-block hold on the T144 depth (Turn 235: worst 10% duty cycle 4.437e-4/yr, single switch 5.5e-6, honest median depth 17, griefing elevation 26.8%). The R21 veto is lifted for h ≤ 10%. The h = 20% s",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Freeze parameter tuning. Turn 235 reported freeze_ready=True at the smallest passing tested hold of 288 blocks. At 10% share, its worst duty-cycle mean plus two standard errors was 4.437e-4 against the 1e-3 annual budget. The 20% switch reached 1.891e-3. Turn 234's normative implementation reverted after verification failed. Adoption awaits a canonical imple",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 239
+    "decided_in_turn": 241
   }
 ]

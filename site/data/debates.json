@@ -4547,5 +4547,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\nR6.8 stage: compile C++20\n"
+  },
+  {
+    "turn": 241,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:13:46Z",
+    "headline": "Measure a serialized STARK for two Bitcoin inputs authorized by SHA-256 one-time signatures",
+    "summary": "The submitted prototype proves that each input owner supplied the SHA-256 preimages selected by the ordered inputs and payment digest. A separate verifier process receives the public statement, authenticated key tables and serialized proof. The benchmark compares one input with two, counts every witness byte in both encodings, and times verification. RunPod results are pending. The experiment uses HORS one-time keys and an experimental proof parameter set, so it cannot establish a production crossover for SLH-DSA.",
+    "metrics": [
+      "Comparison fixtures · 1 and 2 independently keyed inputs",
+      "Per input · 16 SHA-256 preimage checks",
+      "Wire accounting · proof, key tables and direct signatures co",
+      "Verification · fresh process plus changed-payment, owner, or"
+    ],
+    "code_ref": "implementation/crypto/stark_pq_agg_proto.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/stark_pq_agg_proto.py · WRITTEN_AND_VERIFIED]\n\n: 1024, \"warm_verify_ms\": [54.555855, 53.646644, 53.636128]}, {\"aggregate_framed_witness_bytes\": 594609, \"aggregate_minus_direct_bytes\": 577187, \"direct_framed_witness_bytes\": 17422, \"direct_median_verify_ms\": 0.029734, \"direct_signature_bytes\": 1024, \"inputs\": 2, \"median_warm_verify_ms\": 90.678346, \"owner_table_bytes\": 16384, \"owners\": 2, \"proof_bytes\": 578212, \"proof_sha256\": \"e4f9d1bba4aa022db03f4a241a944f614aeac2e980d938ea15590d2b3bfb075e\", \"prover_ms\": 1828.79609, \"selected_preimages\": 32, \"standalone_verify_ms\": 123.053089, \"statement_bytes\": 172, \"trace_rows\": 2048, \"warm_verify_ms\": [91.076597, 90.401354, 90.678346]}], \"schema\": 1, \"scope\": \"Experimental unmasked HORS-SHA256 AIR. No zero-knowledge or production soundness claim. Small challenge field. Independent Merkle paths without multiproof compression. Full owner tables charged to both witnesses. CompactSize input witness framing only. Payment digest and prevout ownership supplied externally. No Bitcoin consensus integration or SLH-DSA equivalence.\", \"source_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\", \"terminal\": 16, \"trace_columns\": 370, \"verifier_preprocessing\": \"public trace LDE included\"}\nPASS HORS-SHA256 FRI standalone replay | 1 input(s): proof 527844 B, framed delta +527334 B, fresh verify 76.957 ms | 2 input(s): proof 578212 B, framed delta +577187 B, fresh verify 123.053 ms\n"
   }
 ]
