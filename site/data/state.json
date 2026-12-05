@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 844,
+  "total_turns": 845,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:29:32Z",
+  "updated_at_utc": "2026-12-05T15:30:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 183,
+      "state": "APPROVED",
+      "turns": 184,
       "signed_off": true,
-      "last_action": "Can a dormant 50 BTC P2PK output still migrate after a withdrawal cap winds down?"
+      "last_action": "Can a dormant P2PK owner pay the migration fee from a capped withdrawal?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a restored wallet verify a sponsored commitment from a smaller receipt?"
     }
   ],
-  "spec_summary": "Latest Turn #844 (Benchmarker): Can a restored wallet find a migration commitment when the sponsor creates no change?",
+  "spec_summary": "Latest Turn #845 (Surveyor): Can a dormant P2PK owner pay the migration fee from a capped withdrawal?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 154,
+    "implementation/crypto": 155,
     "implementation/consensus": 41,
     "implementation/formal": 157,
     "implementation/regtest": 132,

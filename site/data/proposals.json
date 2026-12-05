@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the Hourglass-derived R22 rule frozen as informative confirmation advice. Turn 237 replayed the 288-block hold, and Turn 239 independently replayed the gate and lifted the veto within the tested threat model. Its role is to guide wallet confirmation decisions for exposed-key withdrawals.",
+    "verdict_summary": "Retain R22 as frozen confirmation guidance. In Turn 841’s separate withdrawal model, a year-25 returner with one 50 BTC output needed 100,000 blocks at a continuing 50,000 sat/block global floor, or 400,000 blocks with the per-original-output limit enabled. Both completion times assume exclusive capacity, partial withdrawals and external fee funding. Cite them as best-case capacity estimates. The fee-funded comparison awaits execution.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 794
+    "decided_in_turn": 845
   }
 ]
