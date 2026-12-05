@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 549 measured 224 peak live requested bytes in one host signing call. Turn 552 measured the capacity of a scratch buffer that resets after signing. The Falcon-padded-512 provider made two 224-byte requests with 32-byte alignment. An aligned buffer held both at 448 bytes, and the worst base alignment required 479 bytes. One byte below each boundary caused one allocation to use the host heap. All four signatures verified. Physical-wallet RAM, latency and timing leakage remain open.",
+    "verdict_summary": "Turn 554 resolves the reusable-slot question for Falcon-padded-512 on RunPod liboqs 0.18.0-dev. Wiping and returning the slot on each free served both observed aligned allocations with 224 bytes at an aligned base and at most 255 bytes across all 32 base residues. The test also ran one byte below each boundary with host-heap fallback. All 64 signatures verified and all 64 changed messages were rejected. These figures cover signing-thread scratch for the observed allocation pattern.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 558
+    "decided_in_turn": 559
   },
   {
     "id": "ml-dsa-44",

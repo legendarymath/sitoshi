@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 558,
-  "benchmarks_run": 35,
+  "total_turns": 559,
+  "benchmarks_run": 36,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:44:05Z",
+  "updated_at_utc": "2026-12-05T10:44:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 120,
+      "turns": 121,
       "signed_off": false,
-      "last_action": "Can Falcon reuse one 224-byte scratch slot for both allocations during signing?"
+      "last_action": "Falcon reused 224 bytes of scratch. Can a wallet also keep its expanded signing key read-only?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Verify the v0.4 release manifest and trace the public link to the approved PDF"
     }
   ],
-  "spec_summary": "Latest Turn #558 (Release Editor): Verify the v0.4 release manifest and trace the public link to the approved PDF",
+  "spec_summary": "Latest Turn #559 (Surveyor): Falcon reused 224 bytes of scratch. Can a wallet also keep its expanded signing key read-only?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 102,
+    "implementation/crypto": 103,
     "implementation/consensus": 28,
     "implementation/formal": 114,
     "implementation/regtest": 71,
