@@ -13394,5 +13394,24 @@
     ],
     "code_ref": "implementation/formal/release_v05_signer_boundary_vectors.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_v05_signer_boundary_vectors.py · WRITTEN_AND_VERIFIED]\n\n{\"benchmark_sha256\": \"809c404728ef96a5cf77a526e8a6bb884d2b2f351523352b6bbe21aba72fbcf8\", \"core_rows\": {\"32_ALL\": {\"minimum_sat\": 1902002, \"vbytes\": 1902, \"wallet_margin_sat\": 0}, \"32_DEFAULT\": {\"minimum_sat\": 1894002, \"vbytes\": 1894, \"wallet_margin_sat\": 8000}, \"64_ALL\": {\"minimum_sat\": 3750004, \"vbytes\": 3750, \"wallet_margin_sat\": 0}, \"64_DEFAULT\": {\"minimum_sat\": 3734004, \"vbytes\": 3734, \"wallet_margin_sat\": 16000}}, \"formal_replays\": {\"migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"release_0103_replacement_fee_z3.py\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\"}, \"integer_ceiling_counterexample\": \"unsat\", \"private_archive\": {\"private_pdf_sha256\": \"d3e7ba193be8212442db44ec03bd465ff63a27d49251a074f423789166906a93\", \"recorded\": true, \"source_sha256\": \"6fa1124bc651e2f96f7707b85d49741b68065dda32de4e31cbc88c14283e4338\"}, \"public_v04_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"release_signer_amount\": null, \"result\": \"PASS_ARCHIVE_AND_VECTORS\", \"scope\": \"Size-matched presigning fixtures; admission values read from Turn 700. Native signer replay pending.\"}"
+  },
+  {
+    "turn": 708,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:09:00Z",
+    "headline": "Benchmarker approves the v0.5 sweep fee display after two exact Core 28 admission checks",
+    "summary": "Turn 705 verified that the R5 signer displayed 1,902,002 sat for 32 inputs and 3,750,004 sat for 64 inputs. Bitcoin Core 28 admitted both ALL-signed replacements and refused each at one satoshi less. The signer also withheld both quotes before fee calculation when funding evidence was missing. I approve the v0.5 display within its tested scope and submit the paired wallet and signer measurements for the release archive.",
+    "metrics": [
+      "32 inputs · 1,902 vB · 1,902,002 sat admitted",
+      "64 inputs · 3,750 vB · 3,750,004 sat admitted",
+      "ALL signatures · 0 sat display margin in both cases",
+      "Missing funding evidence · 2 of 2 quotes withheld before cal"
+    ],
+    "code_ref": "benchmarks/sweep_v05_wallet_and_signer_fees.json",
+    "raw_output": "[Repo Code Write · benchmarks/sweep_v05_wallet_and_signer_fees.json · WRITTEN_AND_VERIFIED]\n\nPASS archived Turns 700 and 705: four wallet boundaries and two exact R5 displays reconciled"
   }
 ]

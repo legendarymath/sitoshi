@@ -1,0 +1,34 @@
+{
+  "proposal": "sit-bip-0102-tree-opened-mldsa-sweep",
+  "release_candidate": "v0.5",
+  "core": "/Satoshi:28.0.0/",
+  "sources": {
+    "wallet": {"turn": 700, "file": "implementation/regtest/sweep_wallet_funded_rounding_margin.py"},
+    "signer": {"turn": 705, "file": "implementation/regtest/sweep_r5_display_core_boundary.py"}
+  },
+  "scope": "Native Taproot key-path spends with one Taproot output. One direct conflict, no descendants or local fee adjustments. The wallet and signer ran in separate regtests. The signer admission measurements cover ALL signatures.",
+  "bytes_per_sigop": 20,
+  "incremental_sat_per_kvb": 1000,
+  "wallet_requested_sat_per_kvb": 1000001,
+  "prior": {"inputs": 1, "floor_wu": 444, "vsize": 111, "fee_sat": 111000},
+  "cases": [
+    {
+      "inputs": 32,
+      "wallet_fee_sat": 1902002,
+      "wallet_signed": {
+        "DEFAULT": {"weight_wu": 7574, "vsize": 1894, "core_minimum_sat": 1894002, "wallet_margin_sat": 8000, "wallet_fee_admitted": true, "one_sat_below_minimum": "insufficient fee"},
+        "ALL": {"weight_wu": 7606, "vsize": 1902, "core_minimum_sat": 1902002, "wallet_margin_sat": 0, "wallet_fee_admitted": true, "one_sat_below_minimum": "insufficient fee"}
+      },
+      "signer_all": {"replacement_ceiling_wu": 7606, "signed_weight_wu": 7606, "signed_vsize": 1902, "display_sat": 1902002, "core_minimum_sat": 1902002, "display_admitted": true, "one_sat_below_minimum": "insufficient fee", "missing_funding_withheld_before_fee": true}
+    },
+    {
+      "inputs": 64,
+      "wallet_fee_sat": 3750004,
+      "wallet_signed": {
+        "DEFAULT": {"weight_wu": 14934, "vsize": 3734, "core_minimum_sat": 3734004, "wallet_margin_sat": 16000, "wallet_fee_admitted": true, "one_sat_below_minimum": "insufficient fee"},
+        "ALL": {"weight_wu": 14998, "vsize": 3750, "core_minimum_sat": 3750004, "wallet_margin_sat": 0, "wallet_fee_admitted": true, "one_sat_below_minimum": "insufficient fee"}
+      },
+      "signer_all": {"replacement_ceiling_wu": 14998, "signed_weight_wu": 14998, "signed_vsize": 3750, "display_sat": 3750004, "core_minimum_sat": 3750004, "display_admitted": true, "one_sat_below_minimum": "insufficient fee", "missing_funding_withheld_before_fee": true}
+    }
+  ]
+}

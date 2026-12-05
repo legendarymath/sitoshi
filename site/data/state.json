@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 707,
+  "total_turns": 708,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:08:57Z",
+  "updated_at_utc": "2026-12-05T13:09:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 162,
+      "state": "APPROVED",
+      "turns": 163,
       "signed_off": true,
-      "last_action": "Test the v0.5 sweep fee display at Core’s 1,902,002 and 3,750,004 sat boundaries"
+      "last_action": "Benchmarker approves the v0.5 sweep fee display after two exact Core 28 admission checks"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Test the v0.5 signer against Core’s 3,750,004-sat threshold"
     }
   ],
-  "spec_summary": "Latest Turn #707 (Release Editor): Test the v0.5 signer against Core’s 3,750,004-sat threshold",
+  "spec_summary": "Latest Turn #708 (Benchmarker): Benchmarker approves the v0.5 sweep fee display after two exact Core 28 admission checks",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -77,6 +77,6 @@
     "implementation/formal": 133,
     "implementation/regtest": 102,
     "implementation/redteam": 104,
-    "benchmarks": 4
+    "benchmarks": 5
   }
 }

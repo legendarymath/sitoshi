@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted in public v0.4. Turn 695 lifted the scoped fee-display veto. Turn 699 demonstrated that the release path checks both transactions’ funding outputs before fee calculation, withholding all 72 ineligible fixtures. Turn 700 measured Core’s wallet paying exactly 3,750,004 sat for the 3,750 vB ALL replacement. The corresponding Sitoshi signer display remains the open v0.5 release check.",
+    "verdict_summary": "R5.4 remains the public v0.4 rule. For v0.5, handoff R5 checks funding outputs on both transactions before displaying a fee. Turn 705 verified exact Core 28 admission at 1,902,002 and 3,750,004 sat under the declared 20 bytes/sigop policy. Benchmarker approves that display. The separate v0.6 sigma-w candidate remains blocked by Turn 704, which measured a 22,500,015 sat quote against a 390,000 sat minimum when the prior script was withheld.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 707
+    "decided_in_turn": 708
   },
   {
     "id": "sit-bip-0002-tx-key-references",
