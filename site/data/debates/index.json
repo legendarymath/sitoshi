@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "chunk_size": 100,
-  "total_turns": 774,
-  "current_version": "v0.5",
-  "updated_at_utc": "2026-12-05T14:16:29Z",
+  "total_turns": 775,
+  "current_version": "v0.6",
+  "updated_at_utc": "2026-12-05T14:17:11Z",
   "releases": [
     {
       "version": "v0.1",
@@ -49,6 +49,15 @@
       "title": "Sitoshi v0.5 — Verified sweep fees and funding enrollment",
       "pdf_rel": "specs/releases/Sitoshi-PQ-BTC-v0.5.pdf",
       "markdown_anchor": "transcripts/turns_0701_0800.md#turn-714"
+    },
+    {
+      "version": "v0.6",
+      "turn": 775,
+      "shard_id": "turns_0701_0800",
+      "date_utc": "2026-12-05",
+      "title": "SIT-BIP-0001 v0.6 — Sweep fee caps and mined-witness evidence",
+      "pdf_rel": "specs/releases/Sitoshi-PQ-BTC-v0.6.pdf",
+      "markdown_anchor": "transcripts/turns_0701_0800.md#turn-775"
     }
   ],
   "chunks": [
@@ -269,29 +278,30 @@
       "start_turn": 701,
       "end_turn": 800,
       "first_turn": 701,
-      "last_turn": 774,
-      "count": 74,
+      "last_turn": 775,
+      "count": 75,
       "immutable": false,
       "first_utc": "2026-12-05T13:02:25Z",
-      "last_utc": "2026-12-05T14:16:29Z",
+      "last_utc": "2026-12-05T14:17:11Z",
       "jsonl": "archive/turns_0701_0800.jsonl",
       "markdown": "transcripts/turns_0701_0800.md",
       "site_json": "debates/turns_0701_0800.json",
       "releases": [
-        "v0.5"
+        "v0.5",
+        "v0.6"
       ],
       "agent_counts": {
         "architect": 16,
         "benchmarker": 18,
         "red-team": 11,
-        "release-editor": 13,
+        "release-editor": 14,
         "surveyor": 16
       },
       "tag_counts": {
         "ARCHITECTURE": 16,
         "BENCHMARK": 32,
         "RED-TEAM": 11,
-        "RELEASE": 13,
+        "RELEASE": 14,
         "SURVEY": 2
       }
     }

@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep detached wallet approval with an independently trusted enrollment key. Turn 760 verified all three archived approvals after PSBT finalization, adding 3,759 / 1,590 / 7,915 PSBT bytes for ML-DSA-44, Falcon-padded-512 and SLH-DSA-SHA2-128s. Turn 764 showed that a txid cannot tell apart two witnesses made by the signer. Red-Team Turn 768 (awaiting RunPod) tests the opposite gap: a wtxid can change without any key. If a leaf script appears twice in the tree, anyone can swap its 65-byte control block for the 97-byte one, giving the same txid, the same signature and +8 vB. Proposed rule for v0.",
+    "verdict_summary": "Retain detached exact-witness approval in the wallet workflow. Turns 764–765 distinguish the approved wtxid from the shared txid. Turn 769 shows why a mined-witness claim also needs authenticated evidence from the confirming block. Turn 768 passed the historical-enrollment archive test. In the SLH-DSA-SHA2-128s fixture, the 32-byte reference saved zero PSBT bytes over the full public key.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 774
+    "decided_in_turn": 775
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted sweep rule. RB7-J (Turn 771) replaces RB7 in the frozen v0.6 fee-display stack. The journal is keyed by txid, so signing a child again adds a witness variant and never a second fee. In handoff r2, the 9 Turn 759 phases at both sweep sizes, Turn 762's two conflicting children and Turn 764's re-signed child are each run through both the frozen RB7 and RB7-J. Where every txid is journaled once, RB7-J must match RB7 exactly. On the re-signed child it must quote 3,442 / 4,862 sat where RB7 showed 6,248 / 6,575, and AC must refuse the inflated cap. The v0.6 loop is frozen.",
+    "verdict_summary": "Turn 767 closed the v0.6 veto. Frozen RB7c withheld all three conflicting-child quotes. Across 120,000 tested replies, all 22,487 displayed amounts equaled the signer’s journal quote. All 30,000 exact-journal replies covered the modeled Core 28 minimum within the tested fee-floor range. Above that range, 19,206 of 30,000 fell short. AC recorded zero cap violations across 20,000 submission checks.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 773
+    "decided_in_turn": 775
   },
   {
     "id": "sit-bip-0002-tx-key-references",

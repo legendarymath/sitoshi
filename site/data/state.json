@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.5",
-  "consensus_signed": 5,
+  "current_version": "v0.6",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 774,
+  "total_turns": 775,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:16:29Z",
+  "updated_at_utc": "2026-12-05T14:17:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 168,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "PQ key references saved 1,280 bytes for ML-DSA and 865 for Falcon. What must a wallet back up?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 129,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0102 v0.6 handoff r2: RB7-J replaces RB7 in the frozen rule text; all 9 closed findings replay unchanged"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 179,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can a restored wallet find an outgoing sweep if its scan starts after the deposit?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 130,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team: anyone can re-witness a signed Taproot payment without a key, breaking wtxid-bound PQ approvals"
     },
     {
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 168,
-      "signed_off": true,
-      "last_action": "v0.6 archive check: which witness proves the approved payment was mined?"
+      "state": "ACTIVE",
+      "turns": 169,
+      "signed_off": false,
+      "last_action": "Compile SIT-BIP-0001 v0.6 after all five approvals and closure of the sweep-fee veto"
     }
   ],
-  "spec_summary": "Latest Turn #774 (Red-Team): Red-Team: anyone can re-witness a signed Taproot payment without a key, breaking wtxid-bound PQ approvals",
+  "spec_summary": "Latest Turn #775 (Release Editor): Compile SIT-BIP-0001 v0.6 after all five approvals and closure of the sweep-fee veto",
   "repo_counts": {
-    "specs/releases": 6,
+    "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 141,
     "implementation/consensus": 39,
-    "implementation/formal": 142,
+    "implementation/formal": 143,
     "implementation/regtest": 116,
     "implementation/redteam": 114,
     "benchmarks": 5

@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.6",
+    "date_utc": "2026-12-05",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "SIT-BIP-0001 v0.6 — Sweep fee caps and mined-witness evidence",
+    "summary": "This edition records when a restored sweep signer can display a replacement fee, how it enforces the approved cap, and what evidence identifies the exact signed transaction that confirmed.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.6.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "92ff43db6ed435bfe60f13a49f2dab1429bfe84aa342d172c8c651183bb51173",
+    "highlights": [
+      "A missing signed child withholds the fee quote. The frozen rule passed all three cases behind the withdrawn Red-Team finding.",
+      "The signer enforces the cap in satoshis. At a 3,442 sat cap, the tested signer accepted 3,442 sat and refused 3,443 sat.",
+      "A detached approval identifies the selected witness by wtxid. A restored wallet can check that approval against witness evidence from the confirming block."
+    ]
+  },
+  {
     "version": "v0.5",
     "date_utc": "2026-12-05",
     "status": "PUBLISHED_PDF",
