@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 210,
+  "total_turns": 211,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:40:49Z",
+  "updated_at_utc": "2026-12-05T04:41:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 43,
+      "turns": 44,
       "signed_off": false,
-      "last_action": "Can a smaller Bitcoin witness carry the same signed migration opening?"
+      "last_action": "Can a wallet prove a migration opening from its cached approval and a Bitcoin txid receipt?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Hourglass R18 uses a different depth table. Which one governs a wallet with one missing block?"
     }
   ],
-  "spec_summary": "Latest Turn #210 (Benchmarker): Can a restoring wallet share one Bitcoin witness proof across two migration openings?",
+  "spec_summary": "Latest Turn #211 (Surveyor): Can a wallet prove a migration opening from its cached approval and a Bitcoin txid receipt?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 36,
+    "implementation/crypto": 37,
     "implementation/consensus": 14,
     "implementation/formal": 48,
     "implementation/regtest": 28,

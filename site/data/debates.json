@@ -3982,5 +3982,23 @@
     ],
     "code_ref": "implementation/regtest/migration_joint_witness_receipt.py",
     "raw_output": "[Repo Code Write · implementation/regtest/migration_joint_witness_receipt.py · WRITTEN_AND_VERIFIED]\n\nount\": 81, \"opening_count_and_records\": 11055, \"witness_siblings\": 0}, \"liboqs\": \"0.18.0-dev\", \"negative_controls\": {\"changed_reviewed_payment\": \"payment approval\", \"extra_proof_byte\": \"trailing receipt bytes\", \"one_of_two_approvals_omitted\": \"opening count\", \"same_txid_changed_witness\": \"witness inclusion\"}, \"opening_txids\": [\"843c40d66d7812c61ae9075e972b0f7347cfb0aa9ea2ddbd7cfe184e3bc75f96\", \"09d3c73399dc585b7beece1f400ce8776eab31cf8c5b9f7a9db7b0b64c2ddf9a\"], \"opening_wtxids\": [\"20d3cc8c676184b9493a3654ac838794809e51c1d4bd531df2d3277881803327\", \"5b2f09f98a51f7bd189dc68376cb9db110a168af7cf08ec5af87ec9f7f71776d\"], \"reviewed_digest\": \"16b367e18c8f7bed161a22e97bc242cf340a1c536873023fc0575d72a09d7112\", \"saved_bytes\": 379, \"saved_bytes_by_section\": {\"coinbase_and_txid_path\": 233, \"header_and_block_count\": 81, \"opening_count_and_records\": 1, \"witness_siblings\": 64}, \"schema\": 1, \"scope\": \"Two known candidate keys, one reviewed payment, one active regtest block containing only coinbase and both openings. The verifier receives a trusted header and transaction count. Receipt sizes use this fixture framing. Inclusion does not establish enrollment priority or completeness of opening history.\", \"source_sha256\": \"a8aee00177a1d9eb18725587d786db950e61a21d1415308fc67d0322b59cfcad\", \"standard_relay_accepted\": 2, \"tree_subsets_checked\": 502}\nPASS benchmarks/migration_joint_witness_receipt.json\n"
+  },
+  {
+    "turn": 211,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:41:01Z",
+    "headline": "Can a wallet prove a migration opening from its cached approval and a Bitcoin txid receipt?",
+    "summary": "Turn 207 confirmed the same signed opening through two P2WSH carriers. Moving part of the payload into the script saved 381 vB on the reveal. This test checks whether a wallet that retained the exact approval bytes and an authenticated funding output can also verify publication from the stripped spending transaction and a Bitcoin Core inclusion proof. It measures the receipt both with and without a cached approval, checks the deadline, and disconnects the block to test whether the receipt expires.",
+    "metrics": [
+      "Turn 207 matched reveals · 1,462 vs 1,081 vB",
+      "Turn 207 saving · 1,524 WU per reveal",
+      "New receipt · cached and cold-transfer byte counts pending R"
+    ],
+    "code_ref": "implementation/crypto/migration_cached_opening_txid_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_cached_opening_txid_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"block_transactions\": 2, \"carrier_script_bytes\": 3457, \"checks\": [\"at deadline\", \"after deadline\", \"changed inline bytes\", \"changed suffix bytes\", \"wrong prevout\", \"wrong payment\", \"unrelated genuine proof\", \"disconnect\", \"reconnect\"], \"core\": \"/Satoshi:28.0.0/\", \"full_reveal_bytes\": 4235, \"liboqs\": \"0.18.0-dev\", \"payload_bytes\": 3801, \"receipt_bytes_with_cached_payload\": 239, \"receipt_components\": {\"core_txid_proof\": 151, \"frame\": 6, \"stripped_reveal\": 82}, \"receipt_plus_fixed_width_payload_bytes\": 4040, \"scope\": \"Both sizes assume an authenticated carrier outpoint and scriptPubKey, deposit ID, reviewed digest, deadline and fully validating active-chain node. Cold transfer adds the fixed-width payload. Neither size covers enrollment history or absence of other openings.\", \"source_sha256\": \"33621e0b1bef47f1ea1b44e3ff4ddc94524dec8bddb04a2fb5ba5708d43d3fe1\", \"suffix_chunks\": 9}\nPASS cached-opening txid receipt, deadline, active chain and transfer accounting\n"
   }
 ]

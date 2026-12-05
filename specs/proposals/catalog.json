@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 207 confirmed a 1,524-byte saving on reveal serialization for its paired carriers. Turn 201 authenticated one opening against the active chain. The joint-receipt benchmark tests an additional wallet storage saving for two known same-block openings. Determining the winner still requires evidence about earlier eligible registrations and their openings.",
+    "verdict_summary": "Turn 207 confirmed identical recovered ML-DSA approval bytes in both standard-relayed P2WSH spends. The inline-prefix carrier used 4,321 WU versus 5,845 WU for the matched chunk-hash carrier, saving 381 vB per reveal. Use that matched comparison for carrier selection. Turn 201 authenticated one opening on the active chain. Determining the winning registratio",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 210
+    "decided_in_turn": 211
   },
   {
     "id": "hybrid-ecdsa-pqc",
