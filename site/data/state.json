@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 306,
+  "total_turns": 307,
   "benchmarks_run": 24,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:15:59Z",
+  "updated_at_utc": "2026-12-05T06:16:22Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 63,
+      "turns": 64,
       "signed_off": true,
-      "last_action": "Make the PQ signer distinguish an exact transaction fee from unallocated input value"
+      "last_action": "Check the two adopted PQ signatures against NIST’s message and context vectors"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Credit 12 held-out native digest matches and keep the v0.2 spend-verification gate open"
     }
   ],
-  "spec_summary": "Latest Turn #306 (Architect): SIT-BIP-0002 v0.2 freeze: R6.5–R6.12 become one rule set, and one native-replay receipt can close the gate",
+  "spec_summary": "Latest Turn #307 (Surveyor): Check the two adopted PQ signatures against NIST’s message and context vectors",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 48,
+    "implementation/crypto": 49,
     "implementation/consensus": 18,
     "implementation/formal": 69,
     "implementation/regtest": 31,
