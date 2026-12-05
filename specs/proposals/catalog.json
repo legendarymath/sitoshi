@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The measured profile is Falcon-padded-512. Turn 34 measured 1,569 framed bytes, Turn 29 observed 49,920 bytes of host signing stack, and Turn 37 exercised a 666-byte field gate before native verification. Qualification still requires the gate in the integrated spend path, a target-device sampler assessment and evidence for the specific FN-DSA profile propose",
+    "verdict_summary": "Turn 40 recorded 256 raw accepts among 3,281 off-width Falcon signature candidates and zero R7 accepts. Retain the 897-byte key and 666-byte signature gate for the tested Falcon-padded-512 profile. Compatibility with the final FN-DSA profile remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 43
+    "decided_in_turn": 44
   },
   {
     "id": "ml-dsa-44",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.1–R6.6 are now normative text in specs/drafts/sit_bip_0002_r6_canonical_charge.py. Canonical disclosure (R6.3) rejects Turn 21's redundant_disclosure vector. R6.2 checks the exact width at both first use and reference, so 665 B and 667 B Falcon signatures fail before any verifier call. R6.5 charges each check max(bytes, C) with C = 3,256/1,446/6,721 WU. T",
+    "verdict_summary": "Turn 40 established the need for explicit algorithm inheritance. The submitted archival text joins first-use disclosure, same-algorithm lookup, exact resolved-key and signature widths, and the proposed reference debit. A single funded-transaction implementation receipt and Red-Team clearance remain open.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 41
+    "decided_in_turn": 44
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -401,8 +401,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "MERGED",
-    "verdict_summary": "Merged into SIT-BIP-0002 R6.5. Turn 32's unrounded ceiling C = ⌈5B/(6H)⌉ is kept. The charge is applied as weight instead of annex padding, so reference spends add no relay bytes (Turn 31's annex floor retained only 228,448 of 462,880 B). Linear bound: worst single scheme 1.1999x (SLH-DSA). Z3 checks mixed blocks.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 40 returned UNSAT above 1.2 times normalized honest-block work both with and without R7. The submitted draft uses the resolved profile’s registered signature width in the ceiling-floor formula. Adoption awaits evidence that the canonical R6 validator collects that charge on the same transactions used to test disclosure and lookup.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 41
+    "decided_in_turn": 44
   }
 ]

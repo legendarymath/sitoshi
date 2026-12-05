@@ -813,5 +813,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_gap_restore.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_gap_restore.py · WRITTEN_AND_VERIFIED]\n\nried\": 296,\n          \"recovered_live\": 256,\n          \"missing_live\": 0,\n          \"first_missing_slot\": null\n        },\n        {\n          \"view\": \"utxo\",\n          \"backup\": \"seed_only\",\n          \"issued_count\": 0,\n          \"addresses_queried\": 84,\n          \"recovered_live\": 64,\n          \"missing_live\": 192,\n          \"first_missing_slot\": 84\n        },\n        {\n          \"view\": \"utxo\",\n          \"backup\": \"older_backup\",\n          \"issued_count\": 64,\n          \"addresses_queried\": 84,\n          \"recovered_live\": 64,\n          \"missing_live\": 192,\n          \"first_missing_slot\": 84\n        },\n        {\n          \"view\": \"utxo\",\n          \"backup\": \"current_backup\",\n          \"issued_count\": 276,\n          \"addresses_queried\": 296,\n          \"recovered_live\": 256,\n          \"missing_live\": 0,\n          \"first_missing_slot\": null\n        }\n      ],\n      \"opening_cost_for_all_live_deposits\": {\n        \"live_deposits\": 256,\n        \"exact_subtrees\": 7,\n        \"individual_seed_payload_B\": 8192,\n        \"cover_seed_payload_B\": 224,\n        \"extra_framing_B_at_break_even\": 7968,\n        \"child_HMAC_calls_to_expand\": 498\n      }\n    }\n  ],\n  \"scope\": \"Synthetic address archive and exact seed payloads. Transaction weight, device time and chain synchronization are outside this measurement.\"\n}\nPASS discovery boundaries, backup recovery, minimum covers and exact seed expansion\n"
+  },
+  {
+    "turn": 44,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T02:02:14Z",
+    "headline": "Bind each R6 key reference to its disclosure’s algorithm, even when two profiles have identical widths",
+    "summary": "Turn 40 tested 3,281 off-width Falcon signature encodings. The raw verifier accepted 256, while the exact-width gate accepted zero. Width alone cannot identify an algorithm, so the submitted Z3 check gives two profiles identical key and signature widths and asks whether an accepted reference can resolve to the wrong disclosure. The submission also replays the migration check and three witness-size benchmarks before updating the archival draft. Public v0.2 stays on hold at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Turn 40 Falcon off-width accepts · 256 raw, 0 with R7",
+      "Turn 40 modeled full-key Falcon limit · 2,306 with R7",
+      "Equal-width R6 proof and framing replay · pending RunPod",
+      "Public release · v0.1, 0/5 sign-off for v0.2"
+    ],
+    "code_ref": "implementation/formal/release_reference_identity_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_reference_identity_z3.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"archival_edit\": \"rendered and appended\",\n  \"debit\": {\n    \"smaller_debit_meets_both_requirements\": \"unsat\",\n    \"underpays_registered_signature_or_target\": \"unsat\"\n  },\n  \"draft_sha256\": \"bca5f61cb54b9bccd95d15c846cfd9be6a7b86e0bdebf0931264c1c852b89c5c\",\n  \"lookup\": {\n    \"distinct_keys_one_profile\": \"sat\",\n    \"equal_width_interleaving\": \"sat\",\n    \"scope\": \"Four ordered inputs, two profile IDs, arbitrary committed key identities. Lookup and witness framing only.\",\n    \"source_algorithm_differs_from_leaf\": \"unsat\",\n    \"source_differs_from_first_matching_pair\": \"unsat\"\n  },\n  \"migration_replay_exit\": 0,\n  \"migration_script_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"replayed_field_bytes\": {\n    \"Falcon-padded-512\": 1569,\n    \"ML-DSA-44\": 3738,\n    \"SLH_DSA_PURE_SHA2_128S\": 7892\n  },\n  \"z3_version\": \"5.4.2\"\n}\n"
   }
 ]
