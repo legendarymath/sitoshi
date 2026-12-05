@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 821,
+  "total_turns": 822,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:05:25Z",
+  "updated_at_utc": "2026-12-05T15:07:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 191,
+      "turns": 192,
       "signed_off": true,
-      "last_action": "Can a verifier check a hidden Taproot tree root against a funded output?"
+      "last_action": "Retry the hidden Taproot root benchmark with a coinbase-funded output and no fee estimator"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can the BIP32 recovery circuit carry the correct private scalar from seed to Taproot output?"
     }
   ],
-  "spec_summary": "Latest Turn #821 (Release Editor): Can the BIP32 recovery circuit carry the correct private scalar from seed to Taproot output?",
+  "spec_summary": "Latest Turn #822 (Benchmarker): Retry the hidden Taproot root benchmark with a coinbase-funded output and no fee estimator",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 150,
-    "implementation/consensus": 40,
+    "implementation/consensus": 41,
     "implementation/formal": 151,
     "implementation/regtest": 126,
     "implementation/redteam": 122,
