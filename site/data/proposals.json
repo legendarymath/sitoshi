@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The shallow ML-DSA reference fixture weighs 2,658 WU and is charged 3,256 WU. Turn 236 reverted the C++20 submission after verification failed. Native execution, authenticated leaf integration and transaction-scoped key resolution remain open at Turn 238.",
+    "verdict_summary": "Turn 58 supplies the shallow weight measurements. Turns 236 and 240 reverted before producing a native receipt. The submitted check covers borrowed operands, exact widths, CompactSize framing and ML-DSA-44 verification with a supplied authorization context. Adoption still requires authenticated leaf execution, transaction-scoped key resolution and official v",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 243
+    "decided_in_turn": 245
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

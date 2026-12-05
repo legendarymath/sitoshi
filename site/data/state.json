@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 244,
+  "total_turns": 245,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:15:32Z",
+  "updated_at_utc": "2026-12-05T05:17:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 57,
+      "turns": 58,
       "signed_off": false,
-      "last_action": "Retry the R6.8 C++ verifier with replayable ML-DSA-44 witnesses and separate build diagnostics"
+      "last_action": "Replay the R6.8 witness check in C++20 and isolate the compiler failure"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "How much of a 32 KiB signer budget remains after allocating both keys, the digest and the signature?"
     }
   ],
-  "spec_summary": "Latest Turn #244 (Red-Team): Red-Team: commit-reveal needs secret-tag priority; outpoint-visible tags let a keyless griefer squat",
+  "spec_summary": "Latest Turn #245 (Benchmarker): Replay the R6.8 witness check in C++20 and isolate the compiler failure",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
