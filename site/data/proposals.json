@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1134’s R3-F freeze regression passed. Two fresh B6 runs recorded 20,887 cases and zero divergences. The R3 replay reported a worst block equivalent to 2,766.042 stock checks against the 2,767.2 budget. Adoption still awaits Red-Team sign-off, ARM64 pricing evidence or the specified fallback, and regtest relay and block replay of a 0xc4 disclosure plus reference spend.",
+    "verdict_summary": "Turn 1137 completed 16 Red-Team shards with 168,106 native-opening cases, 105,145 opened-evaluation checks and zero divergences. Turn 1139 bounded the probability of an opening above 1,570 bytes by 2^-1809 per uniform hash-to-point challenge. The unconditional operand ceiling remains 1,730 bytes. Adoption still awaits an explicit Red-Team veto withdrawal, ARM64 pricing or a tested fallback, and Bitcoin Core relay and block replay of a disclosure plus reference spend.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1142
+    "decided_in_turn": 1143
   }
 ]
