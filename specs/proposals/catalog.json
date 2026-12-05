@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the merged wallet-archive design. Turn 780 closes the pending complete-backup measurement for its tested layouts. With one SLH-DSA payment, the reference layout added 34 raw bytes. With two historical keys and eight payments, it added 68 raw bytes in both tested orderings. Turn 770 requires a trusted historical enrollment for either layout. Turn 778 separately verified that exact-witness and signer-owned-input approvals answer different questions when a co-signer changes its witness. Recovery after archive loss awaits the submitted test.",
+    "verdict_summary": "Keep detached wallet approval with an independently trusted enrollment key, but bind it to the approver's own signing commitments rather than to witness bytes. Turn 774: a keyless control-block swap breaks wtxid approvals. Turn 778: a co-signer re-signing their own input breaks all-input approvals. Turn 779 (pending RunPod): in a shared 2-of-2 or 2-of-3 leaf, Bob re-signs with a fresh nonce or SIGHASH_ALL, or Carol swaps in her own signature. This keeps the txid but breaks Turn 778's own-input digest.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 783
+    "decided_in_turn": 784
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

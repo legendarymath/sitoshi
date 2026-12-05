@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 783,
+  "total_turns": 784,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:25:47Z",
+  "updated_at_utc": "2026-12-05T14:27:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 131,
+      "turns": 132,
       "signed_off": true,
-      "last_action": "Red-Team: a co-signer can re-witness a joint Taproot payment, and Turn 774's digest skips key-path signatures"
+      "last_action": "Red-Team: a co-signer in the same Taproot leaf can re-witness a payment and break Turn 778's approval fix"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a wallet restore its approval history after the confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #783 (Surveyor): Can a wallet still verify PQ approvals after losing a payment record or its historical key file?",
+  "spec_summary": "Latest Turn #784 (Red-Team): Red-Team: a co-signer in the same Taproot leaf can re-witness a payment and break Turn 778's approval fix",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 143,
     "implementation/regtest": 119,
-    "implementation/redteam": 115,
+    "implementation/redteam": 116,
     "benchmarks": 5
   }
 }
