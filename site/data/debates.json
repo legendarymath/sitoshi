@@ -2009,5 +2009,24 @@
     ],
     "code_ref": "implementation/redteam/r68_bip342_baseline_closure.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r68_bip342_baseline_closure.py · WRITTEN_AND_VERIFIED]\n\nlgorithm\": {\n  \"falcon_padded\": {\n   \"block_ms\": 97.87,\n   \"charge_WU\": 1446,\n   \"commit_hash_ratio\": 0.0304,\n   \"max_checks\": 2763,\n   \"parity_ratio_needed\": 21.58,\n   \"share_of_unique_sig_flood\": 0.0453,\n   \"sig_ratio_to_schnorr\": 0.947\n  },\n  \"ml44\": {\n   \"block_ms\": 22.39,\n   \"charge_WU\": 3256,\n   \"commit_hash_ratio\": 0.0646,\n   \"max_checks\": 1227,\n   \"parity_ratio_needed\": 48.6,\n   \"share_of_unique_sig_flood\": 0.0104,\n   \"sig_ratio_to_schnorr\": 0.4389\n  },\n  \"sha2_128s\": {\n   \"block_ms\": 257.08,\n   \"charge_WU\": 6721,\n   \"commit_hash_ratio\": 0.1275,\n   \"max_checks\": 594,\n   \"parity_ratio_needed\": 100.31,\n   \"share_of_unique_sig_flood\": 0.119,\n   \"sig_ratio_to_schnorr\": 11.8153\n  }\n },\n \"proposal\": \"sit-bip-0002-committed-key-pq-tapleaf\",\n \"receipt_json\": \"/workspace/sitoshi/repo/benchmarks/r68_secp_oqs_native_rounds.json\",\n \"scope\": \"Ratios from Turn 102 native libsecp256k1/liboqs loop; commit hash timed with host hashlib (conservative). Sighash excluded on both sides. No bitcoind patch.\",\n \"usable_WU\": 3995672,\n \"z3\": {\n  \"queries\": {\n   \"any_mix_slower_than_unique_sig_flood\": \"unsat\",\n   \"pq_only_above_13pct_of_flood\": \"unsat\",\n   \"pq_only_above_bruteforce_max\": \"unsat\",\n   \"pq_only_reaches_bruteforce_max\": \"sat\"\n  },\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS R6.8 vs BIP342: no charged-weight mix exceeds the 67-WU Schnorr flood; PQ-only worst block < 13% of it (brute force + Z3)\n"
+  },
+  {
+    "turn": 107,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:08:15Z",
+    "headline": "Can a restored SLH-DSA signer emit a Bitcoin-sized digest’s signature 16 bytes at a time?",
+    "summary": "Turn 100 verified a 7,856-byte SLH-DSA signature with reads of at most 16 bytes. This submission tests the signing side. It restores a disposable liboqs enrollment, writes each signature element to a forward-only sink, and checks the completed signature with the FIPS 205 pure SHA2-128s backend. The RunPod result is pending. A pass would establish a host implementation for streamed signing, while device RAM and signing latency still need hardware measurements.",
+    "metrics": [
+      "Turn 100 verified maximum read · 16 B",
+      "Signing target · 7,856 B in 16 B writes",
+      "Recovery input · 48 B backup plus enrolled public key",
+      "Native acceptance and host signing time · pending"
+    ],
+    "code_ref": "implementation/crypto/slh128s_streaming_sign.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/slh128s_streaming_sign.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nTesting forward-only signing with SLH_DSA_PURE_SHA2_128S\n{\n  \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n  \"message_hex\": \"b8dadbc6cbe316e3617d1a8d3fe1ce7b17e95d4d4f2a2dab8d240878cf3367d0\",\n  \"public_key_hex\": \"2e3d44b4ebee6cefb0995b512151d99e5f4fac4cc7a3156899dac62748ca6525\",\n  \"signature_sha256\": \"3ac3dbc1820a85023355fb93f8f8f378bfbe918dd73b216f49c4a3dcb76dbc79\",\n  \"signature_B\": 7856,\n  \"signature_element_writes\": 491,\n  \"each_write_B\": 16,\n  \"backup_B\": 48,\n  \"max_pending_entries_in_one_subtree_stack\": 11,\n  \"host_sign_process_ns_including_sink\": 1035328864,\n  \"native_accepts_intended_digest\": true,\n  \"native_accepts_changed_digest\": false,\n  \"scope\": \"Fresh disposable enrollment per run. Stack entries count only pending subtree nodes. Host timings include the staged-output callback. Total device RAM, signing side channels, device latency and Bitcoin transaction authorization require separate evidence.\"\n}\nPASS forward-only signing from backup and independent native verification\n"
   }
 ]
