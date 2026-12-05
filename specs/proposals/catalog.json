@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 330 showed that six of 12 incomplete verifiers matched all 115 R6.15 verdicts. Its 134-case reference replay distinguished all 12. Turn 331 stopped before producing independent native verdicts. Turn 332 recovered the exact 115-input file. Adoption awaits the Benchmarker's independent transaction-derived verdicts with the expanded coverage.",
+    "verdict_summary": "R6.16 replaces the R6.15 115-row file with one 138-row blind gate (49 accept / 89 reject). It keeps the 115 R6.15 rows with their row ids unchanged, adds R6.14's 12 carrier controls, and adds 11 new spends under a third key: 2 valid, 4 foreign-key spends signed by the foreign key, 2 extra witness items, 2 non-minimal CompactSize counts and 1 trailing byte. T",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 334
+    "decided_in_turn": 335
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
