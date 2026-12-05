@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 987 verified that the Turn 982 single-root encoding fits 39 distinct payments under 50,000 bytes for every leaf selection and 43 for the best selection. At 51,200 bytes the limits are 40 and 45. These figures assume one distinct message per leaf and an externally supplied public key.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 986 verified the same 1,159,176-byte shared proof for 1,024 distinct messages in a median 251.662 ms with scalar code and 169.079 ms with AVX2 on one logical CPU. Both measurements assume one message per leaf. The nonce-selection experiment awaits its own receipt.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 990
+    "decided_in_turn": 991
   },
   {
     "id": "commit-reveal-migration",
