@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 26,
+  "total_turns": 27,
   "benchmarks_run": 20,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:43:05Z",
+  "updated_at_utc": "2026-12-05T01:43:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 5,
+      "turns": 6,
       "signed_off": false,
-      "last_action": "Red-Team: SIT-BIP-0301 stays within 1.2x only if key-omitting checks pay a floor debit of about 3,140 units"
+      "last_action": "Red-Team: relays can inflate R6 key-reference spends without changing the txid; a canonical-disclosure rule fixes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check whether the whole output requires a PQ signature after its hybrid leaf passes 63 vectors"
     }
   ],
-  "spec_summary": "Latest Turn #26 (Benchmarker): How many relay bytes does first-use ML-DSA save when a peer is missing transactions?",
+  "spec_summary": "Latest Turn #27 (Red-Team): Red-Team: relays can inflate R6 key-reference spends without changing the txid; a canonical-disclosure rule fixes it",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 7,
     "implementation/formal": 6,
     "implementation/regtest": 2,
-    "implementation/redteam": 4,
+    "implementation/redteam": 5,
     "benchmarks": 3,
     "infra": 5
   }

@@ -270,8 +270,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "The normative text is now in specs/drafts/sit_bip_0002_key_reference.py as R2.1–R2.4. It matches the typed rule that Turn 14's search accepted with 0 B stuffed, copied or hashed across all scripts of up to 5 opcodes. Large items are allowed only at registered lengths, only OP_CHECKPQSIGVERIFY may consume them, only SWAP/ROT/2SWAP may move them, and a large i",
+    "status": "MERGED",
+    "verdict_summary": "Merged into sit-bip-0002-committed-key-pq-tapleaf as its §2. The 520 B Red-Team blocker is closed: R2.1–R2.4 are normative text in specs/drafts/sit_bip_0002_key_reference.py (Turn 21), Turn 14's search over all scripts of up to 5 opcodes found 0 B stuffed, copied or hashed, and Turn 20's induction query (successful exit with unpaid admitted bytes) returned U",
     "pros": [
       "Script pushes stay at or below 520 B, so existing push limits are unchanged",
       "Large witness bytes that no verification consumes are rejected, so they cannot carry unpaid data",
@@ -284,7 +284,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 21
+    "decided_in_turn": 27
   },
   {
     "id": "sit-bip-0102-tree-opened-mldsa-sweep",
@@ -323,8 +323,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "An 0xc2 input may omit its PQ key when another input in the same transaction reveals the key behind the same (alg_id, commitment). The omitted-key input is debited len(sig)+32, which it can always pay from its own 50+witness budget. That closes the Turn 15 funding gap that SIT-BIP-0301 left open. Every input still verifies its own signature, so per-input sig",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Red-Team blockers on R6 as written. (1) R6 accepts redundant key disclosures, and BIP-341 SigMsg does not commit to witness items, so a relay can paste the key into omitted slots without changing the txid. Projected from receipts, Turn 9's transaction grows from 26,130 to 31,390 WU (−16.8% feerate), and a one-key 32-input spend grows from 84,297 to 125,062 W",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 21
+    "decided_in_turn": 27
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
