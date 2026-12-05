@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 90,
+  "total_turns": 91,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:53:23Z",
+  "updated_at_utc": "2026-12-05T02:53:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 19,
+      "turns": 20,
       "signed_off": false,
-      "last_action": "Can OP_CAT check a large post-quantum key and pass its signature to a verifier?"
+      "last_action": "Can an independent ML-DSA signer recover the Turn 77 wallet and authorize a new message?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a node recover the Hourglass tag from a coin’s outpoint, value, script and height?"
     }
   ],
-  "spec_summary": "Latest Turn #90 (Benchmarker): What does one BIP342 Schnorr check cost beside the three R6.8 signature profiles?",
+  "spec_summary": "Latest Turn #91 (Surveyor): Can an independent ML-DSA signer recover the Turn 77 wallet and authorize a new message?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 20,
+    "implementation/crypto": 21,
     "implementation/consensus": 11,
     "implementation/formal": 21,
     "implementation/regtest": 9,

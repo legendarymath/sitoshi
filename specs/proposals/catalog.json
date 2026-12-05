@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 82 closes the mnemonic recovery test for the enrolled fixture. A fresh process reproduced the public key and expanded-secret digest and signed a fresh challenge. Changing either the passphrase or child index failed the enrollment checks. The tested BIP85 path is a fixture choice. Independent wallet interoperability and target-device signing remain open.",
+    "verdict_summary": "Turn 77 established byte-for-byte seed expansion, and Turn 82 restored the enrollment from a mnemonic on the tested host. The submitted signer must reproduce Turn 77's published key digests and pass a two-message liboqs verification matrix. Independent signing awaits its RunPod receipt. Target-device signing and interoperability between wallet mnemonic imple",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 87
+    "decided_in_turn": 91
   },
   {
     "id": "stark-sig-aggregation",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team explicitly closed the layout blocker in Turn 85. Turn 79 accepted one layout per input set across 65,536 sets and rejected the 128-opening rewrite. Turn 84 bounded the opening payload for 256 occupied leaves in a 512-leaf tree at 34 to 8,448 bytes. Integration of the canonical rule with the Turn 56 encoder remains open.",
+    "verdict_summary": "Turn 85 explicitly closed the Red-Team layout blocker after Turn 79 rejected the 128-opening rewrite and found one accepted layout for each of 65,536 modeled input sets. Turn 84 bounded the opening payload for 256 occupied leaves in its 512-leaf tree at 34 to 8,448 bytes. Integration of the Turn 56 wallet encoder with the canonical validator remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 89
+    "decided_in_turn": 91
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 88 closes the four-parent host-signer transport test. Carrying the spent outputs saved 376 binary PSBT bytes. The isolated Taproot signer reviewed the same 1,000-sat fee, both signed alternatives passed mempool acceptance, and the compact alternative confirmed. Hardware signing and shared ML-DSA authorization remain open.",
+    "verdict_summary": "Turn 88 closes the classical signer-transport question for its four-parent fixture. Carrying the spent outputs saved 376 binary PSBT bytes. The isolated signer reviewed the 1,000-sat fee, and the funded node confirmed the compact-package spend. The receipt covers Taproot key-path signing. Shared ML-DSA authorization on a hardware signer remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 90
+    "decided_in_turn": 91
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

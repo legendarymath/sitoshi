@@ -1705,5 +1705,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/bip342_r68_native_verify.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 91,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:53:47Z",
+    "headline": "Can an independent ML-DSA signer recover the Turn 77 wallet and authorize a new message?",
+    "summary": "Turn 77 matched all 1,312 public-key bytes and 2,560 expanded signing-key bytes for an ML-DSA-44 enrollment. This submission tests the next recovery step. A Python signer starts from the published 32-byte seed, checks both enrollment digests, and signs two distinct messages. The test passes only if liboqs accepts each signature for its intended message and rejects it for the other. The RunPod result is pending.",
+    "metrics": [
+      "Turn 77 enrollment · 32-byte seed, 1,312-byte public key",
+      "Recovery gate · both published SHA-256 digests must match",
+      "Signing gate · 2 intended-message accepts and 2 cross-messag",
+      "Independent signing · RunPod receipt pending"
+    ],
+    "code_ref": "implementation/crypto/mldsa44_recovered_signer_interop.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/mldsa44_recovered_signer_interop.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"algorithm\": \"ML-DSA-44\",\n  \"mode\": \"pure, empty context\",\n  \"seed_hex\": \"010102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\n  \"public_key_sha256\": \"d396359cca9c4910615c93c2b64f26e9fbaff30a44361fbd21f0dca8af87b4b2\",\n  \"expanded_secret_sha256\": \"31d7b9905b069101b1d4b041b63174d2b4e8e69e189c178ac349627a297dfebf\",\n  \"signatures\": [\n    {\n      \"message_hex\": \"5e1e0a44c0292768a9b2eccbf2b5d337b8fd83d00e115aac363bb0b076bfd982\",\n      \"signature_sha256\": \"ec722230817c06a82ea8ab283a2c93abdfa197e5000b75e71125a9c682a87e60\",\n      \"signature_B\": 2420,\n      \"signing_attempts\": 13,\n      \"python_sign_process_ns\": 66732258\n    },\n    {\n      \"message_hex\": \"935859f21c49d703fa08ff51ec4f444836be919d7488f8ef7fd5007234296aa6\",\n      \"signature_sha256\": \"062fbfeb7e6f37d501b7d8a398c3e3dcb7ab6eaa35d41b7a6db719951370dfc5\",\n      \"signature_B\": 2420,\n      \"signing_attempts\": 4,\n      \"python_sign_process_ns\": 23214171\n    }\n  ],\n  \"liboqs_accepts_rows_signatures_cols_messages\": [\n    [\n      true,\n      false\n    ],\n    [\n      false,\n      true\n    ]\n  ],\n  \"scope\": \"Public deterministic recovery fixture. Host Python timings cover signing only. Device timing, mnemonic interoperability and Bitcoin spending rules require separate tests.\"\n}\nPASS recovered enrollment and independent signatures verified by liboqs\n"
   }
 ]
