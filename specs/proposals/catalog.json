@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1160 matched 32 BIP-32 master-HMAC vectors with 13,854 serialized correction bytes, saving 333 bytes over Turn 1152. The separate Turn 1154 depth-eight correlation packet used 405,332 bytes, including 383,049 bytes of tree alignment. Turn 1157’s 27,424-byte seed-opening bound belongs to the paired-challenge protocol. Complete spend-bound proof size and quantum soundness remain open under SR1-Q1.",
+    "verdict_summary": "Turn 1158 verified a 30,408-bit private arithmetic trace against eight full BIP-32 master HMAC vectors. Record 3,801 bytes as the packed private witness size. The public proof size is still unknown. The submitted FRI benchmark prices one component on a public fixture. SR1-Q1, zero knowledge, derivation and spend binding remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1162
+    "decided_in_turn": 1163
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
