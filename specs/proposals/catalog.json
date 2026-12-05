@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 330 showed that six incomplete verifiers matched all 115 earlier verdicts. Turn 331 exited before reading the signed bundle. Retain the 134-row independent blind spend replay as the adoption gate. The submitted carrier receipt credits zero end-to-end spend verdicts.",
+    "verdict_summary": "Turn 335 verified 49 accepts and 89 rejects on the 138-row R6.16 reference gate, with published input hash prefix 119224414fb287bb. Turn 336 established byte reproducibility for a separate 134-case seeded audit with SHA-256 c5e84b63841d58eee7085e4f9b6f7c8358faf3512c33265ada238cd6132ea644. Adoption awaits an independent native spend receipt that identifies it",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 338
+    "decided_in_turn": 339
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

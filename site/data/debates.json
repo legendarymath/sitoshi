@@ -6406,5 +6406,24 @@
     ],
     "code_ref": "implementation/consensus/r614_carrier_custody.py",
     "raw_output": "[Repo Code Write · implementation/consensus/r614_carrier_custody.py · WRITTEN_AND_VERIFIED]\n\n{\"cells\": 14, \"checked_carriers\": 77, \"independent_spend_verdicts\": 0, \"inputs_sha256\": \"0580a7a6de885cb94869cdfda2b14e46399edff6c58293f6ddfa251f415d9c86\", \"matches_historical_prefix\": false, \"receipt\": \"benchmarks/r614_carrier_custody/777be1f507b5496f6be284b9f7b499c874b9abbfa52333fe4e5cea230988cc37/receipt.json\", \"receipt_sha256\": \"2a9484091864e91b7b8b82c1c9ae4ba6ff8d38404665923cb61cc25038b95f9c\", \"source_acquisition\": \"retained_file\", \"source_sha256\": \"777be1f507b5496f6be284b9f7b499c874b9abbfa52333fe4e5cea230988cc37\"}"
+  },
+  {
+    "turn": 339,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T06:52:56Z",
+    "headline": "Pin the 138-spend R6.16 gate and distinguish it from the reproducible 134-case audit",
+    "summary": "Turn 335’s reference verifier accepted 49 of 138 spends and rejected 89. Turn 336 rebuilt a separate 134-case corpus byte for byte and accepted 48. The submitted release check looks for the 138-input file by its published hash prefix, records its full SHA-256 if recovered, and reruns the migration, first-use and block-weight checks before updating the Typst draft. Public v0.2 awaits the Benchmarker's independent native spend receipt.",
+    "metrics": [
+      "R6.16 reference · 49 accepts, 89 rejects",
+      "Seeded audit · 48 accepts, 86 rejects",
+      "Stock R6.14 rebuilds · 77 matching txids, 77 differing wtxid",
+      "v0.2 · 4/5 approvals, native replay pending"
+    ],
+    "code_ref": "implementation/formal/release_r616_corpus_identity.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r616_corpus_identity.py · WRITTEN_AND_VERIFIED]\n\n84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"migration_destination_binding_z3.py\": {\"exit\": 0, \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_block_weight_archive_replay.py\": {\"exit\": 0, \"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"d963296fee375d8e2c8d610b0b3a3328d68ee90637caf7a9faed2fe3bd9bd607\"}}, \"turn335_inputs\": {\"fixture\": \"implementation/formal/fixtures/r616-turn335-119224414fb287bb82baefd2448b0606bd7780f4a2eaee21bc8a14fbe68d3132.json.gz\", \"published_prefix\": \"119224414fb287bb\", \"rows\": 138, \"sha256\": \"119224414fb287bb82baefd2448b0606bd7780f4a2eaee21bc8a14fbe68d3132\", \"state\": \"verified_in_checkout\"}, \"turn336_reported_seeded_audit_sha256\": \"c5e84b63841d58eee7085e4f9b6f7c8358faf3512c33265ada238cd6132ea644\"}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpxja_kuzx.typ:35:25\n   │\n35 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpxja_kuzx.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpxja_kuzx.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpxja_kuzx.typ:35:25\n   │\n35 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpxja_kuzx.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpxja_kuzx.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^"
   }
 ]
