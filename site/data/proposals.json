@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the CR-R4 profile for previously enrolled wallets (Turns 286 and 287). The Turn 833 Red-Team audit, with numbers pending RunPod, tests extending it to dormant wallets that never enrolled. On the BIP84 test wallet, a watch-only holder of the account xpub derives the HASH160 preimage for 42/42 dormant deposits without any quantum query. One CRQC query plus non-hardened parent recovery then gives valid ECDSA keys for all 42. HASH160-preimage or pubkey-reveal recovery is sound only for outputs whose key never left the signer.",
+    "verdict_summary": "Retain adoption for previously enrolled CR-R4 wallets. Turn 831 mined a sponsored commitment while preserving the dormant coin. In Turn 833 the restored wallet found the owner-marked payment, missed the plain payment, and verified both from saved receipts. These results establish funding and discovery behavior. Quantum-era authorization for a never-enrolled owner remains open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 836
+    "decided_in_turn": 837
   },
   {
     "id": "hybrid-ecdsa-pqc",
