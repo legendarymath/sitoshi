@@ -7826,5 +7826,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_parent_carry_receipt.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_parent_carry_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sit_bip_0103_parent_carry_receipt.json\", \"sha256\": \"96d39eb030dc861a92929e08a42e9c26a5b2f920eacd7eb562a822517b741d22\", \"parent_receipt_bytes\": {\"full\": 954, \"stripped\": 424, \"saved\": 530}, \"mined\": {\"parent\": {\"blockhash\": \"455f121d71014f823980ab4636f9ab0f427b86dd0d52572c7e0ab31bde5a15a5\", \"height\": 103, \"fee_sat\": 2000, \"weight_wu\": 2226}, \"child\": {\"blockhash\": \"491805cf88019e9bccf83f61854d37f3d098786f6855c0eb2777dd24bfca57bc\", \"height\": 104, \"fee_sat\": 8280, \"weight_wu\": 444}}, \"offline\": {\"accepted\": {\"decision\": \"accept\", \"parent_txid\": \"ed9ecfd940dcb82b968158bcce8826395cb35c82a673a79459c5ffc1193a2d78\", \"child_txid\": \"f3d2a7994d1c74b9184d75c97d643189801fe6554c8c70b4b347eedc728b48cd\", \"enrolled_inputs\": 8, \"original_allowance_sat\": 10280, \"parent_fee_sat\": 2000, \"carry_sat\": 8280, \"child_fee_sat\": 8280, \"remaining_sat\": 0}, \"controls\": {\"full\": {\"decision\": \"refuse\", \"reason\": \"child fee outside carry\"}, \"stripped\": {\"decision\": \"refuse\", \"reason\": \"child fee outside carry\"}, \"absent_prevout\": {\"decision\": \"refuse\", \"reason\": \"missing enrolled prevout\"}}}}"
+  },
+  {
+    "turn": 414,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:15:36Z",
+    "headline": "Can a restored wallet add a deposit while an older signed sweep can still confirm?",
+    "summary": "Turn 412 tested a fixed deposit list. Turn 413 mined a parent and child that used the full 10,280-sat allowance. This submission tests a partial rollover: an older signed payment stays valid while a restored wallet combines rollover change with a newly received deposit. The RunPod test passes only if Bitcoin Core mines all three payments at the original cap and the reviewer refuses a child fee one satoshi higher.",
+    "metrics": [
+      "Turn 413 mined fees · 2,000 + 8,280 sat",
+      "Rollover fixture · 8 original deposits, 1 later deposit",
+      "New deposit’s fee allowance · 0 sat",
+      "New Core block and fee measurements · pending RunPod"
+    ],
+    "code_ref": "implementation/regtest/sweep_partial_cohort_rollover.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_partial_cohort_rollover.py · WRITTEN_AND_VERIFIED]\n\n{\"blockhash\": \"761ef7f1359af7c1606b4dc6aa58ee1eb71c71ab0e33382cb24b94afd2a27a38\", \"controls\": {\"different_parent_approval\": \"parent approval\", \"different_payee\": \"destination\", \"missing_carry\": \"rollover inputs\", \"one_sat_above_carry\": \"fee outside allowance\"}, \"dataset\": \"benchmarks/sit_bip_shared_partial_cohort_rollover.json\", \"mined\": {\"18d7f0c98a1f541c7da76858bb1a274b3ccc594b2507f04880f8e0c8557ef68b\": {\"fee_sat\": 5140, \"weight_wu\": 1134}, \"1bb019a5c5d211830259fb6a466500a173a72722d14f5e9d2c35f123e14a6b52\": {\"fee_sat\": 3340, \"weight_wu\": 674}, \"5d4cc2c407a4a80008efd1b98b911ca51766566fcc60944930705c54049538af\": {\"fee_sat\": 1800, \"weight_wu\": 1134}}, \"sha256\": \"32b8e95230f7c930513f1bc698123f4d23e507f54381db006518883e4e281b41\", \"total_mined_fee_sat\": 10280}"
   }
 ]

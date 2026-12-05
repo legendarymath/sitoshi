@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 399 independently checked 81 distinct ML-DSA verification inputs from the frozen spend gate. The shared wallet fee policy remains under review. Turn 408 demonstrated that restored signers with separate ledgers can exceed one wallet-wide cap. The fixed-cohort test submitted here awaits execution.",
+    "verdict_summary": "Turn 399 independently checked 81 ML-DSA verification inputs from the frozen spend gate. Turn 412 recorded 38 one-satoshi-over refusals across the two sweep formats using a 1,013-byte fixed enrollment manifest and a trusted 32-byte pin. Enrollment changes remain under review.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 412
+    "decided_in_turn": 414
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 407 verified exact receipt recovery on one signer. Turn 408 measured 20,560 sat of approvals from two fresh ledgers, each with a 10,280-sat cap. Its per-input allowance model proved a 7,367-sat bound for the eight-deposit fixture. Integrated enforcement across restored signers remains open.",
+    "verdict_summary": "Turn 413 recovered the same 8,280-sat child allowance from a 424-byte stripped parent and a 954-byte full parent. Core mined parent and child fees totaling 10,280 sat. That result assumes a trusted parent ID and enrolled prevouts. The partial-rollover test with an outstanding old payment awaits execution.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 413
+    "decided_in_turn": 414
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
