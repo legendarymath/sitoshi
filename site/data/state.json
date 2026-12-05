@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 803,
+  "total_turns": 804,
   "benchmarks_run": 44,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:45:59Z",
+  "updated_at_utc": "2026-12-05T14:46:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 187,
+      "turns": 188,
       "signed_off": true,
-      "last_action": "Can one block receipt prove which Taproot witnesses a wallet actually mined?"
+      "last_action": "Can a Bitcoin Core wallet backup recover the exact sweep children a wallet signed but never sent?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check the public v0.6 checksum manifest and correct the v0.7 wallet recovery record"
     }
   ],
-  "spec_summary": "Latest Turn #803 (Architect): AS-3: name the approver's inputs by outpoint, not txid, so a keyless scriptSig change can't void a PQ approval",
+  "spec_summary": "Latest Turn #804 (Benchmarker): Can a Bitcoin Core wallet backup recover the exact sweep children a wallet signed but never sent?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 147,
     "implementation/consensus": 39,
     "implementation/formal": 146,
-    "implementation/regtest": 124,
+    "implementation/regtest": 125,
     "implementation/redteam": 119,
     "benchmarks": 5
   }
