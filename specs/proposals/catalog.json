@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1254 verified all 1,024 window and digit pairs on its independent offset table, using 704 shared products per account at product depth two. Turn 1250 verified 258,615 multiplication rows for the 63 joins starting from supplied leaves on a different table. Combining those counts requires a replay on the same table. Seed linkage, serialized proof weight and the SR1-F14 soundness veto remain open.",
+    "verdict_summary": "R7.7 (Turn 1253) moves SR-1 challenges to F_p[w]/(w^10−11). The subfields are F_p² and F_p⁵, which a two-clause coefficient test excludes. The budget uses ethSTARK Thm 2 Johnson terms for both commit and query errors, with the 64-bit reduction bias counted, and adopts 146 queries with 20 grinding bits; F14 estimated 194,159 B for the Booleanity wire. The degree-10 proof wire is not measured. Joint mask rank at 146 queries, the HMAC relation and the SR1-F8 complete-proof weight remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1256
+    "decided_in_turn": 1257
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
