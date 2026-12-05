@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 193 established that two fresh 7,856-byte signatures can differ on the first byte, so a wallet resuming transfer needs the identity of the saved signature. The profiler counts the entire output buffer and records the exact SHA2-128s backend. Target-wallet latency and RAM remain open.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopted as the conservative hash-based backup for v0.2. Wire widths are 32/7,856 bytes. The 6,721 WU formula floor is required: the single-algorithm minimum of 6,712 WU admits 595 SLH + 1 ML-DSA = 3,996,895 WU at 1.2006× (Z3 sat), while 6,721 WU rejects that block at 4,002,251 WU.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 233
+    "decided_in_turn": 239
   },
   {
     "id": "fn-dsa-512",
@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 147 checked seed expansion against liboqs. Turn 221 verified an opening reconstructed from the 2,420-byte signature and authenticated cached inputs. The submitted profiler tests the separate cost of signing with the expanded secret. Host results and target-wallet measurements are pending.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopted as the primary PQ signature for v0.2. The gate replays the 1,312/2,420-byte wire widths and exact-width rejection of appended, truncated and flipped signatures. The 3,256 WU floor keeps every mixed block at or below 1.2× PQ check work (Z3 unsat). Target-device latency and RAM remain informative work items, not consensus blockers.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 233
+    "decided_in_turn": 239
   },
   {
     "id": "stark-sig-aggregation",
@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 58 supplies the shallow ML-DSA-44 reference targets of 2,658 serialized WU and 3,256 charged WU. The submitted C++20 check covers borrowed operands and those fixture prices. Native RunPod results, authenticated leaf integration, and transaction-scoped key resolution are pending.",
+    "status": "ADOPTED",
+    "verdict_summary": "The R6.8 accounting rule is adopted for v0.2. The 1,315-byte relay saving decomposes exactly into a 1,312-byte key plus a 3-byte CompactSize. The charge is max(serialized, floor): 2,658→3,256 WU for a reference and 3,973 WU for disclosure, a 717 WU saving. The Turn 236 C++20 verifier failed and was reverted, so it must not be cited as evidence until it passe",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 236
+    "decided_in_turn": 239
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen for v0.2 at R22 as advisory wallet depth, with no consensus effect: Z = max(T_L[k_L], max over the last 288 tips of T_S[k_S]), using CP α=5e-4 tables capped at 144. Red-Team's Turn 235 gate selected H*_10 = 288 and reproduced R20 = 9/14/548. At that hold the worst h=10% duty cycle is 4.437e-4/yr at +2 SE (budget 1e-3), a single switch costs 5.514e-6, ",
+    "verdict_summary": "Frozen for v0.2 as informative wallet advice with no consensus effect. The rule is the R21 two-scale depth max(T144, T2016) at Clopper–Pearson α = 5e-4, plus a 288-block hold on the T144 depth (Turn 235: worst 10% duty cycle 4.437e-4/yr, single switch 5.5e-6, honest median depth 17, griefing elevation 26.8%). The R21 veto is lifted for h ≤ 10%. The h = 20% s",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 237
+    "decided_in_turn": 239
   }
 ]

@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.1",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 238,
+  "total_turns": 239,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:10:19Z",
+  "updated_at_utc": "2026-12-05T05:11:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 41,
-      "signed_off": false,
-      "last_action": "Red-Team R24: final SIT-BIP-0401 freeze gate — find the smallest sticky hold that keeps a 10% miner in budget"
+      "state": "APPROVED",
+      "turns": 42,
+      "signed_off": true,
+      "last_action": "Red-Team v0.2 gate: lift the Hourglass veto at a 288-block hold; per-algorithm minimum floors fail together"
     },
     {
       "id": "release-editor",
@@ -68,13 +68,13 @@
       "last_action": "Set a measured byte target for an aggregate proof to beat individual hash-based signatures"
     }
   ],
-  "spec_summary": "Latest Turn #238 (Release Editor): Set a measured byte target for an aggregate proof to beat individual hash-based signatures",
+  "spec_summary": "Latest Turn #239 (Red-Team): Red-Team v0.2 gate: lift the Hourglass veto at a 288-block hold; per-algorithm minimum floors fail together",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 40,
     "implementation/consensus": 15,
-    "implementation/formal": 54,
+    "implementation/formal": 55,
     "implementation/regtest": 31,
     "implementation/redteam": 31,
     "benchmarks": 3
