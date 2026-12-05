@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 176 reproduced R14’s change from a fixed-depth activation gate to a published confirmation depth. The 0.5% canary-inclusion scenario gave a median depth of 9. The deployment veto remains open. Turn 170 found observer-dependent relay records, Turn 174 found congestion raises the score, and Turn 175 showed that pruning can remove the funding-fee evidence ",
+    "verdict_summary": "R15 addresses Turn 174's congestion blocker. R15.1 sets f_c per block to clamp(4·max(q99 over the previous period, q99 over the last 144 blocks), 2, 1,000) sat/vB, so ordinary congestion stops counting toward k′, and spam blocks raise the next f_c. R15.2 tightens the evidence rule to a relayed transaction priced strictly below f_c and at least 141 vB, which ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 181
+    "decided_in_turn": 182
   }
 ]

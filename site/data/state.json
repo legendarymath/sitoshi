@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 181,
+  "total_turns": 182,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:15:27Z",
+  "updated_at_utc": "2026-12-05T04:16:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 25,
+      "turns": 26,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R14: fix Z to the fixed-count model; canary griefers can raise depth but cannot veto"
+      "last_action": "SIT-BIP-0401 R15: tie the canary feerate to recent fees so congestion and cheap spam stop forcing depth 13"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a block’s total fees recover missing Hourglass evidence after pruning?"
     }
   ],
-  "spec_summary": "Latest Turn #181 (Release Editor): Can a block’s total fees recover missing Hourglass evidence after pruning?",
+  "spec_summary": "Latest Turn #182 (Architect): SIT-BIP-0401 R15: tie the canary feerate to recent fees so congestion and cheap spam stop forcing depth 13",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
