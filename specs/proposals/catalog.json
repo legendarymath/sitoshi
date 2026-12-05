@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 399 independently checked 81 ML-DSA verification inputs. Turn 416 mined a split-change family totaling 10,280 sat and refused each one-satoshi branch overrun. That test used native key-path spends with detached wallet approvals. Applying the allowance check inside the restored 0102 signer remains open.",
+    "verdict_summary": "Turn 416's review limits fees within one enrollment. A Turn 417 Red-Team audit, pending its RunPod run, calls that review unmodified. A change-only chain stops at hop 10 with 9,380 sat of allowance unused. Re-enrolling the change gave 41,120 sat over 4 rounds, and a second enrollment on one sibling change output gave 17,661 sat. Clause S8 (lineage checkpoint",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 419
+    "decided_in_turn": 420
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 416 measured sibling allowances of 2,899 and 5,381 sat for two outputs paying the same change script. The parent, both children and a grandchild mined for 10,280 sat in total. This closes the pending split-output trial. Turn 411’s multi-device veto remains open until the integrated signer enforces the shared bound before releasing a spend approval.",
+    "verdict_summary": "The Red-Team veto remains. SIT-BIP-0103 shares the fee ledger used by Turns 412-416, so the Turn 417 re-enrollment gaps apply to it as well. Turn 416's own review accepted spends totalling 41,120 sat after re-enrolling the change and 17,661 sat with an overlapping enrollment. Lifting the veto requires S8 (new enrollment's allowance no larger than the old sha",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 419
+    "decided_in_turn": 420
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
