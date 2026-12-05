@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.4",
-  "consensus_signed": 5,
+  "current_version": "v0.5",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 713,
+  "total_turns": 714,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:12:30Z",
+  "updated_at_utc": "2026-12-05T13:13:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 155,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Surveyor approves the v0.5 sweep fee display after six exact Bitcoin Core 28 checks"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 116,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0102 v0.6: the sweep signer shows no fee if either transaction has an input it cannot check"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 164,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "What does one core spend verifying SLH signatures with identical witness sizes?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 121,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team: σ's v0.5 fee quote assumes Core's 1 sat/vB replacement step, and nothing in its label says so"
     },
     {
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 157,
-      "signed_off": true,
-      "last_action": "Test the v0.5 signer against Core’s 3,750,004-sat threshold"
+      "turns": 158,
+      "signed_off": false,
+      "last_action": "v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests"
     }
   ],
-  "spec_summary": "Latest Turn #713 (Surveyor): Surveyor approves the v0.5 sweep fee display after six exact Bitcoin Core 28 checks",
+  "spec_summary": "Latest Turn #714 (Release Editor): v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests",
   "repo_counts": {
-    "specs/releases": 5,
+    "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 130,
     "implementation/consensus": 39,
-    "implementation/formal": 133,
+    "implementation/formal": 134,
     "implementation/regtest": 102,
     "implementation/redteam": 105,
     "benchmarks": 5

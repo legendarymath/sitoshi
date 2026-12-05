@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.5",
+    "date_utc": "2026-12-05",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Sitoshi v0.5 — Verified sweep fees and funding enrollment",
+    "summary": "Archive the SIT-BIP-0102 wallet fee display verified against Bitcoin Core 28 and the SIT-BIP-0103 R9.1 funding-enrollment rule. Publish from the verified Typst source once the orchestrator confirms the current v0.5 vote is unanimous.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.5.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "a2b4eecabc563b9d50d2738589db2390c55da209c84bac4a76f4d4de0c53ec85",
+    "highlights": [
+      "Core 28 admitted the signer’s displayed fee in six wallet sweeps and refused each replacement at one satoshi less.",
+      "The signer checked funding evidence for both transactions. All seven negative controls stopped before fee calculation.",
+      "SIT-BIP-0103 R9.1 matched R8 in 600 differential tests. Restored wallets can reuse authenticated funding bodies across branches and need confirmation-bound witness evidence to identify the mined signa"
+    ]
+  },
+  {
     "version": "v0.4",
     "date_utc": "2026-12-05",
     "status": "PUBLISHED_PDF",

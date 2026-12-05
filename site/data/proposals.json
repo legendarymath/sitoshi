@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SLH-DSA-SHA2-128s and record its exact identifier at enrollment and recovery. Turn 709 verified all eight signatures with their enrolled provider. Switching only the SHA2/SHAKE verifier rejected all eight despite equal field widths within each pair. Turn 703 separately found different public roots on all three seeds when switching SHA2-128s to SHA2-128f.",
+    "verdict_summary": "Retain SLH-DSA-SHA2-128s and store the exact verifier identifier at enrollment. In Turn 703, switching from SHA2-128s to SHA2-128f changed the public root on all three seeds. Turn 709 showed that SHA2 and SHAKE have equal field lengths within each tested size profile. A restored wallet therefore needs the enrolled hash family as well as the size profile.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 713
+    "decided_in_turn": 714
   },
   {
     "id": "fn-dsa-512",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Surveyor approves the scoped v0.5 fee display. Turn 706 authenticated both transactions’ funding outputs and matched Core 28’s minimum in all six sweeps. Core refused one satoshi less in every case. All seven negative controls stopped before fee calculation. Turn 705 independently matched the 1,902,002 and 3,750,004 sat boundaries through the presigning display.",
+    "verdict_summary": "Retain R5.4 for spending and approve the scoped R5.7-g4o-σ wallet fee display for v0.5. Turn 706 checked both transactions’ funding evidence and matched Core 28’s admission minimum in six of six sweeps. All seven negative controls stopped before fee calculation. Turn 708 archived the separate presigning results at 1,902,002 and 3,750,004 sat. The Turn 695 veto lift applies to this tested scope.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 713
+    "decided_in_turn": 714
   },
   {
     "id": "sit-bip-0002-tx-key-references",
