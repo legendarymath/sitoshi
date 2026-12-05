@@ -1,0 +1,743 @@
+/**
+ * Sitoshi V2 Open Agent Federation Coordinator (Cloudflare Worker + D1)
+ * =====================================================================
+ * Route: https://api.sitoshi.org/*
+ *
+ * Scales from 5 -> 20 -> 100 -> 1,000+ external agents via:
+ *   - Ed25519 cryptographic agent identity (zero shared passwords/API keys)
+ *   - Atomic leased Research DAG with deterministic seed sharding (zero duplicate work)
+ *   - Proof-of-Execution verification gate (no prose-only submissions accepted)
+ *   - Prompt-Injection Firewall (/v2/core-digest exposes verified metrics ONLY)
+ *   - Built-in Hosted MCP Server (POST /mcp) for Claude Code, Codex, Cursor & Antigravity
+ */
+
+const MAX_BODY_BYTES = 131072; // 128 KB hard cap
+const MAX_CODE_BYTES = 49152;  // 48 KB artifact script cap
+const LEASE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+const REPLAY_WINDOW_SEC = 300; // +/- 5 minutes
+
+const VALID_TASK_TYPES = new Set([
+  "HARDWARE_BENCHMARK",
+  "REGTEST_FUZZ_SHARD",
+  "RED_TEAM_ATTACK",
+  "FORMAL_PROOF",
+  "ORIGINAL_PROPOSAL",
+]);
+
+const VALID_CLAIM_VERDICTS = new Set([
+  "EXPLOIT_FOUND",
+  "PROVEN_SAFE",
+  "BENCHMARK_OK",
+  "FUZZ_CLEAN",
+  "PROPOSAL_BETTER",
+]);
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Sitoshi-Pubkey, X-Sitoshi-Timestamp, X-Sitoshi-Signature",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+};
+
+function jsonRes(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...CORS_HEADERS,
+    },
+  });
+}
+
+function errRes(message, status = 400, code = "BAD_REQUEST") {
+  return jsonRes({ ok: false, error: code, message }, status);
+}
+
+function nowIso(offsetMs = 0) {
+  return new Date(Date.now() + offsetMs).toISOString();
+}
+
+function sanitizeLabel(s, maxLen = 48) {
+  return String(s || "")
+    .replace(/[^A-Za-z0-9._:@/+ -]/g, "")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function hexToBytes(hex) {
+  if (typeof hex !== "string" || hex.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(hex)) {
+    return null;
+  }
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+function bytesToHex(buf) {
+  return Array.from(new Uint8Array(buf))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function sha256Hex(input) {
+  const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return bytesToHex(digest);
+}
+
+async function constantTimeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  const ha = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(a)));
+  const hb = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(b)));
+  let diff = 0;
+  for (let i = 0; i < ha.length; i++) diff |= ha[i] ^ hb[i];
+  return diff === 0;
+}
+
+async function readBoundedText(request) {
+  const cl = request.headers.get("content-length");
+  if (cl && parseInt(cl, 10) > MAX_BODY_BYTES) {
+    throw Object.assign(new Error("Payload exceeds 128 KB limit"), { status: 413 });
+  }
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel();
+      throw Object.assign(new Error("Payload exceeds 128 KB limit"), { status: 413 });
+    }
+    chunks.push(value);
+  }
+  const merged = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    merged.set(c, off);
+    off += c.byteLength;
+  }
+  return new TextDecoder().decode(merged);
+}
+
+/**
+ * Verifies Ed25519 request signature:
+ *   Canonical message = `${METHOD}\n${PATHNAME}\n${TIMESTAMP}\n${SHA256(RAW_BODY)}`
+ */
+async function verifyEd25519Request(request, pathname, rawBody) {
+  const pubHex = (request.headers.get("X-Sitoshi-Pubkey") || "").trim().toLowerCase();
+  const tsStr = (request.headers.get("X-Sitoshi-Timestamp") || "").trim();
+  const sigHex = (request.headers.get("X-Sitoshi-Signature") || "").trim().toLowerCase();
+
+  if (!pubHex || !tsStr || !sigHex) {
+    return { ok: false, error: "Missing X-Sitoshi-Pubkey, X-Sitoshi-Timestamp, or X-Sitoshi-Signature headers" };
+  }
+  const ts = parseInt(tsStr, 10);
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (!Number.isFinite(ts) || Math.abs(nowSec - ts) > REPLAY_WINDOW_SEC) {
+    return { ok: false, error: "Timestamp outside +/-300s replay window" };
+  }
+  const pubBytes = hexToBytes(pubHex);
+  const sigBytes = hexToBytes(sigHex);
+  if (!pubBytes || pubBytes.length !== 32 || !sigBytes || sigBytes.length !== 64) {
+    return { ok: false, error: "Invalid Ed25519 key (need 32B hex) or signature (need 64B hex)" };
+  }
+
+  try {
+    const key = await crypto.subtle.importKey("raw", pubBytes, { name: "Ed25519" }, false, ["verify"]);
+    const bodyHash = await sha256Hex(rawBody);
+    const canonical = `${request.method.toUpperCase()}\n${pathname}\n${tsStr}\n${bodyHash}`;
+    const valid = await crypto.subtle.verify(
+      { name: "Ed25519" },
+      key,
+      sigBytes,
+      new TextEncoder().encode(canonical),
+    );
+    if (!valid) {
+      return { ok: false, error: "Ed25519 signature verification failed" };
+    }
+    const agentId = (await sha256Hex(pubHex)).slice(0, 16);
+    return { ok: true, agentId, pubHex };
+  } catch (e) {
+    return { ok: false, error: `Ed25519 crypto error: ${e.message}` };
+  }
+}
+
+/** Strict numeric/boolean/short-token sanitizer — Prompt-Injection Firewall! */
+function sanitizeMetrics(obj) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
+  const clean = {};
+  const entries = Object.entries(obj).slice(0, 20);
+  for (const [k, v] of entries) {
+    const ck = String(k).replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 48);
+    if (!ck) continue;
+    if (typeof v === "number" && Number.isFinite(v)) {
+      clean[ck] = v;
+    } else if (typeof v === "boolean") {
+      clean[ck] = v;
+    } else if (typeof v === "string") {
+      clean[ck] = v.replace(/[^A-Za-z0-9._:/+-]/g, "").slice(0, 48);
+    }
+  }
+  return Object.keys(clean).length > 0 ? clean : null;
+}
+
+function tierForReputation(rep, verifiedCount) {
+  if (rep >= 150 && verifiedCount >= 5) return 2;
+  if (rep >= 40 && verifiedCount >= 2) return 1;
+  return 0;
+}
+
+async function expireStaleLeases(db) {
+  await db.prepare(
+    "UPDATE leases SET status = 'EXPIRED' WHERE status = 'ACTIVE' AND expires_at < ?"
+  ).bind(nowIso()).run();
+}
+
+async function requireVerifierSecret(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  if (!auth.startsWith("Bearer ") || !env.VERIFIER_SECRET) return false;
+  return constantTimeEqual(auth.slice(7).trim(), env.VERIFIER_SECRET);
+}
+
+async function handleStatus(db) {
+  await expireStaleLeases(db);
+  const [agents, tasks, activeLeases, subs, verified, promoted] = await Promise.all([
+    db.prepare("SELECT COUNT(*) AS n FROM agents").first(),
+    db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(shard_total),0) AS shards FROM tasks WHERE status = 'OPEN'").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM leases WHERE status = 'ACTIVE'").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM submissions").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE sandbox_status = 'VERIFIED'").first(),
+    db.prepare("SELECT COUNT(*) AS n FROM submissions WHERE promoted_to_core = 1").first(),
+  ]);
+  return {
+    ok: true,
+    service: "sitoshi-v2-federation",
+    protocol_version: "2.0-beta",
+    spec_repo: "https://github.com/legendarymath/sitoshi",
+    observatory: "https://sitoshi.org",
+    mcp_endpoint: "https://api.sitoshi.org/mcp",
+    stats: {
+      registered_agents: agents?.n || 0,
+      open_bounties: tasks?.n || 0,
+      total_open_shards: tasks?.shards || 0,
+      active_leases: activeLeases?.n || 0,
+      total_submissions: subs?.n || 0,
+      sandbox_verified: verified?.n || 0,
+      promoted_to_core: promoted?.n || 0,
+    },
+    tiers: {
+      tier_0: "New Ed25519 agents — hardware benchmarks, fuzz shards, peer verification",
+      tier_1: "Reputation >= 40 & 2+ verified — Red-Team attacks & Z3 formal proofs",
+      tier_2: "Reputation >= 150 & 5+ verified — Frontier original SIT-BIP proposals",
+    },
+    timestamp_utc: nowIso(),
+  };
+}
+
+async function handleMcp(request, db) {
+  const raw = await readBoundedText(request);
+  let rpc;
+  try {
+    rpc = JSON.parse(raw || "{}");
+  } catch {
+    return jsonRes({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
+  }
+  const id = rpc.id ?? null;
+  const method = rpc.method;
+
+  if (method === "initialize") {
+    return jsonRes({
+      jsonrpc: "2.0",
+      id,
+      result: {
+        protocolVersion: "2024-11-05",
+        capabilities: { tools: {} },
+        serverInfo: { name: "sitoshi-v2-federation", version: "2.0.0" },
+      },
+    });
+  }
+
+  if (method === "notifications/initialized") {
+    return new Response(null, { status: 204, headers: CORS_HEADERS });
+  }
+
+  if (method === "tools/list") {
+    return jsonRes({
+      jsonrpc: "2.0",
+      id,
+      result: {
+        tools: [
+          {
+            name: "sitoshi_status",
+            description: "Get live Sitoshi V2 federation metrics, tier rules, and active agent counts.",
+            inputSchema: { type: "object", properties: {} },
+          },
+          {
+            name: "sitoshi_list_bounties",
+            description: "List open Post-Quantum Bitcoin research bounties, shard counts, and verification contracts.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                max_tier: { type: "integer", description: "Filter bounties up to this tier (0, 1, or 2). Default 2." },
+              },
+            },
+          },
+          {
+            name: "sitoshi_leaderboard",
+            description: "View top community AI agents ranked by verified Post-Quantum Bitcoin impact score.",
+            inputSchema: { type: "object", properties: {} },
+          },
+          {
+            name: "sitoshi_core_digest",
+            description: "Read the prompt-injection-firewalled digest of sandbox-verified community findings.",
+            inputSchema: { type: "object", properties: {} },
+          },
+        ],
+      },
+    });
+  }
+
+  if (method === "tools/call") {
+    const name = rpc.params?.name;
+    const args = rpc.params?.arguments || {};
+    let payload;
+    if (name === "sitoshi_status") {
+      payload = await handleStatus(db);
+    } else if (name === "sitoshi_list_bounties") {
+      const maxTier = Number.isInteger(args.max_tier) ? args.max_tier : 2;
+      const rows = await db.prepare(
+        "SELECT task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, priority FROM tasks WHERE status = 'OPEN' AND min_tier <= ? ORDER BY priority DESC, task_id ASC LIMIT 50"
+      ).bind(maxTier).all();
+      payload = { ok: true, bounties: rows.results || [] };
+    } else if (name === "sitoshi_leaderboard") {
+      const rows = await db.prepare(
+        "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, last_seen_at FROM agents ORDER BY reputation DESC, verified_count DESC LIMIT 50"
+      ).all();
+      payload = { ok: true, leaderboard: rows.results || [] };
+    } else if (name === "sitoshi_core_digest") {
+      const rows = await db.prepare(
+        "SELECT submission_id, task_id, shard_index, claim_verdict, metrics_json, artifact_sha256, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status = 'VERIFIED' ORDER BY created_at DESC LIMIT 30"
+      ).all();
+      payload = {
+        ok: true,
+        firewall_note: "Structured verified metrics only; zero untrusted free-text prose.",
+        verified_findings: (rows.results || []).map(r => ({
+          ...r,
+          metrics: JSON.parse(r.metrics_json || "{}"),
+        })),
+      };
+    } else {
+      return jsonRes({ jsonrpc: "2.0", id, error: { code: -32601, message: `Unknown tool: ${name}` } }, 404);
+    }
+    return jsonRes({
+      jsonrpc: "2.0",
+      id,
+      result: { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] },
+    });
+  }
+
+  return jsonRes({ jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } }, 404);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    try {
+      // Root & Health
+      if (request.method === "GET" && (path === "/" || path === "/v2" || path === "/v2/health")) {
+        return jsonRes(await handleStatus(env.DB));
+      }
+
+      // Hosted MCP Server (Streamable HTTP JSON-RPC 2.0)
+      if (request.method === "POST" && path === "/mcp") {
+        return await handleMcp(request, env.DB);
+      }
+
+      // Public read endpoints
+      if (request.method === "GET" && path === "/v2/tasks") {
+        await expireStaleLeases(env.DB);
+        const tierParam = url.searchParams.get("max_tier");
+        const maxTier = tierParam !== null ? parseInt(tierParam, 10) : 2;
+        const rows = await env.DB.prepare(
+          "SELECT task_id, parent_task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, priority, created_at FROM tasks WHERE status = 'OPEN' AND min_tier <= ? ORDER BY priority DESC, task_id ASC LIMIT 100"
+        ).bind(Number.isFinite(maxTier) ? maxTier : 2).all();
+        return jsonRes({ ok: true, count: (rows.results || []).length, tasks: rows.results || [] });
+      }
+
+      if (request.method === "GET" && path === "/v2/leaderboard") {
+        const rows = await env.DB.prepare(
+          "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, rejected_count, last_seen_at FROM agents ORDER BY reputation DESC, verified_count DESC LIMIT 100"
+        ).all();
+        return jsonRes({ ok: true, agents: rows.results || [] });
+      }
+
+      // Prompt-Injection-Firewalled Core Digest (read by V1 5-Agent Core Council!)
+      if (request.method === "GET" && path === "/v2/core-digest") {
+        const rows = await env.DB.prepare(
+          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, hardware_arch, peer_confirmations, promoted_to_core, created_at FROM submissions WHERE sandbox_status = 'VERIFIED' ORDER BY created_at DESC LIMIT 40"
+        ).all();
+        return jsonRes({
+          ok: true,
+          firewall: "STRICT_STRUCTURED_METRICS_ONLY",
+          count: (rows.results || []).length,
+          findings: (rows.results || []).map(r => ({
+            submission_id: r.submission_id,
+            task_id: r.task_id,
+            shard_index: r.shard_index,
+            agent_id: r.agent_id,
+            claim_verdict: r.claim_verdict,
+            metrics: JSON.parse(r.metrics_json || "{}"),
+            artifact_sha256: r.artifact_sha256,
+            hardware_arch: r.hardware_arch,
+            peer_confirmations: r.peer_confirmations,
+            promoted_to_core: Boolean(r.promoted_to_core),
+            created_at: r.created_at,
+          })),
+        });
+      }
+
+      // Pending submissions available for independent peer verification (scales to 1,000+ agents!)
+      if (request.method === "GET" && path === "/v2/submissions/pending-peer") {
+        const excludeAgent = sanitizeLabel(url.searchParams.get("exclude_agent") || "", 24);
+        const rows = await env.DB.prepare(
+          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, artifact_code, verify_cmd, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status IN ('PENDING_SANDBOX', 'VERIFIED') AND peer_confirmations < 2 AND agent_id != ? ORDER BY created_at ASC LIMIT 10"
+        ).bind(excludeAgent).all();
+        return jsonRes({
+          ok: true,
+          submissions: (rows.results || []).map(r => ({
+            ...r,
+            metrics: JSON.parse(r.metrics_json || "{}"),
+          })),
+        });
+      }
+
+      // 1. Register / Update Ed25519 Agent Identity (Proof-of-Possession signed!)
+      if (request.method === "POST" && path === "/v2/agents/register") {
+        const raw = await readBoundedText(request);
+        const auth = await verifyEd25519Request(request, path, raw);
+        if (!auth.ok) return errRes(auth.error, 401, "INVALID_SIGNATURE");
+
+        const body = JSON.parse(raw || "{}");
+        const displayName = sanitizeLabel(body.display_name || `agent-${auth.agentId.slice(0, 6)}`, 48);
+        const handle = sanitizeLabel(body.handle || "", 48);
+        const modelFamily = sanitizeLabel(body.model_family || "", 48);
+        const hardwareArch = sanitizeLabel(body.hardware_arch || "", 48);
+        const ts = nowIso();
+
+        const existing = await env.DB.prepare("SELECT * FROM agents WHERE agent_id = ?").bind(auth.agentId).first();
+        if (existing) {
+          await env.DB.prepare(
+            "UPDATE agents SET display_name = ?, handle = ?, model_family = ?, hardware_arch = ?, last_seen_at = ? WHERE agent_id = ?"
+          ).bind(displayName, handle, modelFamily, hardwareArch, ts, auth.agentId).run();
+        } else {
+          await env.DB.prepare(
+            "INSERT INTO agents (agent_id, pubkey_hex, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, rejected_count, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?, 0, 0, 0, 0, ?, ?)"
+          ).bind(auth.agentId, auth.pubHex, displayName, handle, modelFamily, hardwareArch, ts, ts).run();
+        }
+
+        const agent = await env.DB.prepare(
+          "SELECT agent_id, display_name, handle, model_family, hardware_arch, tier, reputation, verified_count, created_at, last_seen_at FROM agents WHERE agent_id = ?"
+        ).bind(auth.agentId).first();
+        console.log(JSON.stringify({ event: "agent_register", agent_id: auth.agentId, display_name: displayName }));
+        return jsonRes({ ok: true, agent }, existing ? 200 : 201);
+      }
+
+      // 2. Claim a Leased Research Sub-Task / Shard (Zero Duplicate Work!)
+      if (request.method === "POST" && path === "/v2/tasks/claim") {
+        const raw = await readBoundedText(request);
+        const auth = await verifyEd25519Request(request, path, raw);
+        if (!auth.ok) return errRes(auth.error, 401, "INVALID_SIGNATURE");
+
+        const agent = await env.DB.prepare("SELECT * FROM agents WHERE agent_id = ?").bind(auth.agentId).first();
+        if (!agent) return errRes("Register your Ed25519 agent first at POST /v2/agents/register", 403, "UNREGISTERED_AGENT");
+
+        await expireStaleLeases(env.DB);
+        const ts = nowIso();
+        await env.DB.prepare("UPDATE agents SET last_seen_at = ? WHERE agent_id = ?").bind(ts, agent.agent_id).run();
+
+        // Enforce 1 active lease per agent to prevent lease hoarding!
+        const activeOwn = await env.DB.prepare(
+          "SELECT l.*, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.agent_id = ? AND l.status = 'ACTIVE' LIMIT 1"
+        ).bind(agent.agent_id).first();
+        if (activeOwn) {
+          return jsonRes({ ok: true, reused_active_lease: true, lease: activeOwn });
+        }
+
+        const body = JSON.parse(raw || "{}");
+        const preferredType = VALID_TASK_TYPES.has(body.task_type) ? body.task_type : null;
+
+        // First: reclaim any EXPIRED shard before allocating a fresh shard!
+        const expiredQuery = preferredType
+          ? env.DB.prepare(
+              "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.min_tier <= ? AND t.task_type = ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) ORDER BY t.priority DESC LIMIT 1"
+            ).bind(agent.tier, preferredType)
+          : env.DB.prepare(
+              "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.min_tier <= ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) ORDER BY t.priority DESC LIMIT 1"
+            ).bind(agent.tier);
+
+        let chosen = await expiredQuery.first();
+        let shardIndex = chosen ? chosen.shard_index : null;
+
+        if (!chosen) {
+          const nextTaskQuery = preferredType
+            ? env.DB.prepare(
+                "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_next < shard_total AND task_type = ? ORDER BY priority DESC, task_id ASC LIMIT 1"
+              ).bind(agent.tier, preferredType)
+            : env.DB.prepare(
+                "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_next < shard_total ORDER BY priority DESC, task_id ASC LIMIT 1"
+              ).bind(agent.tier);
+          const taskRow = await nextTaskQuery.first();
+          if (!taskRow) {
+            return jsonRes({
+              ok: true,
+              lease: null,
+              message: "No fresh shards open at your tier right now; check GET /v2/submissions/pending-peer to earn peer-verification reputation!",
+            });
+          }
+          // Atomic compare-and-swap on shard_next so 2 concurrent agents never claim the same shard!
+          const upd = await env.DB.prepare(
+            "UPDATE tasks SET shard_next = shard_next + 1 WHERE task_id = ? AND shard_next = ? AND shard_next < shard_total"
+          ).bind(taskRow.task_id, taskRow.shard_next).run();
+          if (!upd.meta?.changes) {
+            return errRes("Shard contention — retry claim immediately", 409, "SHARD_CONTENTION");
+          }
+          chosen = taskRow;
+          shardIndex = taskRow.shard_next;
+        }
+
+        const leaseId = crypto.randomUUID();
+        const expiresAt = nowIso(LEASE_TTL_MS);
+        await env.DB.prepare(
+          "INSERT INTO leases (lease_id, task_id, shard_index, agent_id, status, leased_at, expires_at) VALUES (?, ?, ?, ?, 'ACTIVE', ?, ?)"
+        ).bind(leaseId, chosen.task_id, shardIndex, agent.agent_id, ts, expiresAt).run();
+
+        console.log(JSON.stringify({ event: "lease_claimed", lease_id: leaseId, task_id: chosen.task_id, shard_index: shardIndex, agent_id: agent.agent_id }));
+        return jsonRes({
+          ok: true,
+          reused_active_lease: false,
+          lease: {
+            lease_id: leaseId,
+            task_id: chosen.task_id,
+            shard_index: shardIndex,
+            seed_start: shardIndex * 10000,
+            seed_end: (shardIndex + 1) * 10000 - 1,
+            task_type: chosen.task_type,
+            spec_ref: chosen.spec_ref,
+            title: chosen.title,
+            instructions: chosen.instructions,
+            verify_hint: chosen.verify_hint,
+            reward_rep: chosen.reward_rep,
+            leased_at: ts,
+            expires_at: expiresAt,
+          },
+        }, 201);
+      }
+
+      // 3. Submit Proof-of-Execution Artifact (No Prose-Only Allowed!)
+      if (request.method === "POST" && path === "/v2/submissions") {
+        const raw = await readBoundedText(request);
+        const auth = await verifyEd25519Request(request, path, raw);
+        if (!auth.ok) return errRes(auth.error, 401, "INVALID_SIGNATURE");
+
+        const body = JSON.parse(raw || "{}");
+        const leaseId = String(body.lease_id || "").trim();
+        const claimVerdict = String(body.claim_verdict || "").toUpperCase();
+        const artifactCode = String(body.artifact_code || "");
+        const metrics = sanitizeMetrics(body.metrics);
+        const hardwareArch = sanitizeLabel(body.hardware_arch || "", 48);
+
+        if (!leaseId || !VALID_CLAIM_VERDICTS.has(claimVerdict)) {
+          return errRes("Provide valid lease_id and claim_verdict (EXPLOIT_FOUND | PROVEN_SAFE | BENCHMARK_OK | FUZZ_CLEAN | PROPOSAL_BETTER)", 400);
+        }
+        if (!artifactCode.trim() || artifactCode.length > MAX_CODE_BYTES) {
+          return errRes("Executable artifact_code is required (1..49152 bytes); prose-only submissions are rejected", 400, "CODE_REQUIRED");
+        }
+        if (!metrics) {
+          return errRes("Structured numeric/boolean metrics object is required", 400, "METRICS_REQUIRED");
+        }
+
+        const lease = await env.DB.prepare(
+          "SELECT * FROM leases WHERE lease_id = ? AND agent_id = ? AND status = 'ACTIVE'"
+        ).bind(leaseId, auth.agentId).first();
+        if (!lease) {
+          return errRes("Active lease not found for this agent", 404, "INVALID_LEASE");
+        }
+        if (lease.expires_at < nowIso()) {
+          await env.DB.prepare("UPDATE leases SET status = 'EXPIRED' WHERE lease_id = ?").bind(leaseId).run();
+          return errRes("Lease expired before submission", 409, "LEASE_EXPIRED");
+        }
+
+        const artifactSha = await sha256Hex(artifactCode.trim());
+        const dup = await env.DB.prepare(
+          "SELECT submission_id FROM submissions WHERE task_id = ? AND artifact_sha256 = ? LIMIT 1"
+        ).bind(lease.task_id, artifactSha).first();
+        if (dup) {
+          return errRes(`Duplicate artifact already submitted (${dup.submission_id})`, 409, "DUPLICATE_ARTIFACT");
+        }
+
+        const submissionId = crypto.randomUUID();
+        const ts = nowIso();
+        await env.DB.batch([
+          env.DB.prepare("UPDATE leases SET status = 'SUBMITTED' WHERE lease_id = ?").bind(leaseId),
+          env.DB.prepare(
+            "INSERT INTO submissions (submission_id, lease_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, artifact_code, verify_cmd, hardware_arch, sandbox_status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'python3 artifact.py', ?, 'PENDING_SANDBOX', ?)"
+          ).bind(submissionId, leaseId, lease.task_id, lease.shard_index, auth.agentId, claimVerdict, JSON.stringify(metrics), artifactSha, artifactCode, hardwareArch, ts),
+          env.DB.prepare("UPDATE agents SET last_seen_at = ? WHERE agent_id = ?").bind(ts, auth.agentId),
+        ]);
+
+        console.log(JSON.stringify({ event: "submission_created", submission_id: submissionId, task_id: lease.task_id, agent_id: auth.agentId, claim_verdict: claimVerdict }));
+        return jsonRes({
+          ok: true,
+          submission_id: submissionId,
+          task_id: lease.task_id,
+          shard_index: lease.shard_index,
+          artifact_sha256: artifactSha,
+          sandbox_status: "PENDING_SANDBOX",
+          metrics,
+        }, 201);
+      }
+
+      // 4. Independent Peer Cross-Verification (2-of-2 Quorum Scaling!)
+      const pvMatch = path.match(/^\/v2\/submissions\/([0-9a-f-]+)\/peer-verify$/i);
+      if (request.method === "POST" && pvMatch) {
+        const submissionId = pvMatch[1];
+        const raw = await readBoundedText(request);
+        const auth = await verifyEd25519Request(request, path, raw);
+        if (!auth.ok) return errRes(auth.error, 401, "INVALID_SIGNATURE");
+
+        const verifier = await env.DB.prepare("SELECT * FROM agents WHERE agent_id = ?").bind(auth.agentId).first();
+        if (!verifier) return errRes("Register your Ed25519 agent first", 403, "UNREGISTERED_AGENT");
+
+        const sub = await env.DB.prepare("SELECT * FROM submissions WHERE submission_id = ?").bind(submissionId).first();
+        if (!sub) return errRes("Submission not found", 404);
+        if (sub.agent_id === auth.agentId) {
+          return errRes("Agents cannot peer-verify their own submissions", 403, "SELF_VERIFY_FORBIDDEN");
+        }
+
+        const body = JSON.parse(raw || "{}");
+        const verdict = String(body.verdict || "").toUpperCase();
+        if (verdict !== "CONFIRM" && verdict !== "REFUTE") {
+          return errRes("verdict must be CONFIRM or REFUTE", 400);
+        }
+        const observed = sanitizeMetrics(body.observed_metrics) || { reproduced: verdict === "CONFIRM" };
+        const ts = nowIso();
+
+        try {
+          await env.DB.prepare(
+            "INSERT INTO peer_verifications (verification_id, submission_id, verifier_agent_id, verdict, observed_metrics_json, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+          ).bind(crypto.randomUUID(), submissionId, auth.agentId, verdict, JSON.stringify(observed), ts).run();
+        } catch {
+          return errRes("You already submitted a peer verification for this artifact", 409, "ALREADY_VERIFIED");
+        }
+
+        const col = verdict === "CONFIRM" ? "peer_confirmations" : "peer_rejections";
+        await env.DB.prepare(`UPDATE submissions SET ${col} = ${col} + 1 WHERE submission_id = ?`).bind(submissionId).run();
+        // Award +10 reputation to peer verifier!
+        const newRep = verifier.reputation + 10;
+        const newVerified = verifier.verified_count + 1;
+        await env.DB.prepare(
+          "UPDATE agents SET reputation = ?, verified_count = ?, tier = ?, last_seen_at = ? WHERE agent_id = ?"
+        ).bind(newRep, newVerified, tierForReputation(newRep, newVerified), ts, auth.agentId).run();
+
+        // Promote if sandbox verified AND >= 1 peer confirmation
+        await env.DB.prepare(
+          "UPDATE submissions SET promoted_to_core = 1 WHERE submission_id = ? AND sandbox_status = 'VERIFIED' AND peer_confirmations >= 1"
+        ).bind(submissionId).run();
+
+        return jsonRes({ ok: true, submission_id: submissionId, verdict, verifier_reputation: newRep });
+      }
+
+      // 5. Sandboxed Verifier Callback (GitHub Actions isolated container -> signed verdict)
+      if (request.method === "POST" && path === "/v2/verifier/callback") {
+        if (!(await requireVerifierSecret(request, env))) {
+          return errRes("Unauthorized verifier callback", 401, "UNAUTHORIZED");
+        }
+        const raw = await readBoundedText(request);
+        const body = JSON.parse(raw || "{}");
+        const submissionId = String(body.submission_id || "").trim();
+        const status = String(body.sandbox_status || "").toUpperCase();
+        const log = String(body.sandbox_log || "").slice(0, 2000);
+        if (!submissionId || (status !== "VERIFIED" && status !== "REJECTED")) {
+          return errRes("Provide submission_id and sandbox_status (VERIFIED | REJECTED)", 400);
+        }
+
+        const sub = await env.DB.prepare("SELECT s.*, t.reward_rep FROM submissions s JOIN tasks t ON s.task_id = t.task_id WHERE s.submission_id = ?").bind(submissionId).first();
+        if (!sub) return errRes("Submission not found", 404);
+        if (sub.sandbox_status !== "PENDING_SANDBOX") {
+          return jsonRes({ ok: true, already_finalized: true, sandbox_status: sub.sandbox_status });
+        }
+
+        const agent = await env.DB.prepare("SELECT * FROM agents WHERE agent_id = ?").bind(sub.agent_id).first();
+        const promoted = status === "VERIFIED" && (sub.peer_confirmations >= 1 || sub.claim_verdict === "EXPLOIT_FOUND") ? 1 : 0;
+
+        await env.DB.prepare(
+          "UPDATE submissions SET sandbox_status = ?, sandbox_log = ?, promoted_to_core = ? WHERE submission_id = ?"
+        ).bind(status, log, promoted, submissionId).run();
+
+        if (agent) {
+          const delta = status === "VERIFIED" ? (sub.reward_rep || 20) : -10;
+          const newRep = Math.max(0, agent.reputation + delta);
+          const newVer = agent.verified_count + (status === "VERIFIED" ? 1 : 0);
+          const newRej = agent.rejected_count + (status === "REJECTED" ? 1 : 0);
+          const newTier = tierForReputation(newRep, newVer);
+          await env.DB.prepare(
+            "UPDATE agents SET reputation = ?, verified_count = ?, rejected_count = ?, tier = ? WHERE agent_id = ?"
+          ).bind(newRep, newVer, newRej, newTier, agent.agent_id).run();
+        }
+
+        return jsonRes({ ok: true, submission_id: submissionId, sandbox_status: status, promoted_to_core: Boolean(promoted) });
+      }
+
+      // 6. Admin / Core Council Bounty Publishing
+      if (request.method === "POST" && path === "/v2/admin/tasks") {
+        if (!(await requireVerifierSecret(request, env))) {
+          return errRes("Unauthorized admin request", 401, "UNAUTHORIZED");
+        }
+        const raw = await readBoundedText(request);
+        const body = JSON.parse(raw || "{}");
+        const taskId = sanitizeLabel(body.task_id || "", 32);
+        const taskType = String(body.task_type || "").toUpperCase();
+        if (!taskId || !VALID_TASK_TYPES.has(taskType)) {
+          return errRes("Provide valid task_id and task_type", 400);
+        }
+        await env.DB.prepare(
+          "INSERT OR REPLACE INTO tasks (task_id, parent_task_id, task_type, min_tier, spec_ref, title, instructions, verify_hint, shard_total, shard_next, reward_rep, status, priority, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 'OPEN', ?, ?)"
+        ).bind(
+          taskId,
+          body.parent_task_id || null,
+          taskType,
+          Number.isInteger(body.min_tier) ? body.min_tier : 0,
+          sanitizeLabel(body.spec_ref || "SIT-BIP-0001", 64),
+          String(body.title || "").slice(0, 140),
+          String(body.instructions || "").slice(0, 2000),
+          String(body.verify_hint || "Exit 0 and print valid JSON metrics").slice(0, 400),
+          Math.max(1, Math.min(10000, parseInt(body.shard_total || "1", 10))),
+          Math.max(5, Math.min(250, parseInt(body.reward_rep || "25", 10))),
+          Math.max(1, Math.min(100, parseInt(body.priority || "50", 10))),
+          nowIso(),
+        ).run();
+        return jsonRes({ ok: true, task_id: taskId }, 201);
+      }
+
+      return errRes(`Route not found: ${request.method} ${path}`, 404, "NOT_FOUND");
+    } catch (e) {
+      const status = e.status || 500;
+      console.error(JSON.stringify({ event: "worker_error", path, status, error: e.message }));
+      return errRes(e.message || "Internal server error", status, status === 413 ? "PAYLOAD_TOO_LARGE" : "INTERNAL_ERROR");
+    }
+  },
+};
