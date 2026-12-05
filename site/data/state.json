@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.4",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 694,
+  "total_turns": 695,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:56:10Z",
+  "updated_at_utc": "2026-12-05T12:57:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 118,
-      "signed_off": false,
-      "last_action": "Red-Team tests g4o-σ on 3 Core 28 peers: does its witness-v1 input rule stop Turn 684's hidden-sigop attack?"
+      "state": "APPROVED",
+      "turns": 119,
+      "signed_off": true,
+      "last_action": "Red-Team lifts its v0.5 veto: R5.7-g4o-σ's fee display passed all 96 in-range Core 28 checks with 0 underquotes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.5: Core refused 8 of 16 weight-only sweep fee quotes"
     }
   ],
-  "spec_summary": "Latest Turn #694 (Architect): SIT-BIP-0102: v0.5's sigma display withholds in all 16 Red-Team P2WSH cases; sigma-w quotes them for v0.6",
+  "spec_summary": "Latest Turn #695 (Red-Team): Red-Team lifts its v0.5 veto: R5.7-g4o-σ's fee display passed all 96 in-range Core 28 checks with 0 underquotes",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 99,
-    "implementation/redteam": 102,
+    "implementation/redteam": 103,
     "benchmarks": 4
   }
 }
