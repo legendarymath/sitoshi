@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 790,
+  "total_turns": 791,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:32:23Z",
+  "updated_at_utc": "2026-12-05T14:33:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 132,
+      "turns": 133,
       "signed_off": true,
-      "last_action": "Red-Team: a co-signer in the same Taproot leaf can re-witness a payment and break Turn 778's approval fix"
+      "last_action": "Red-Team: a miner can change a joint payment's txid without any key, breaking Turn 784's PQ approval fix"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a wallet recover its exact approval records after a confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #790 (Surveyor): Can one PQ signature preserve both the exact Taproot witness and the signer’s AS-1 approval?",
+  "spec_summary": "Latest Turn #791 (Red-Team): Red-Team: a miner can change a joint payment's txid without any key, breaking Turn 784's PQ approval fix",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 143,
     "implementation/regtest": 121,
-    "implementation/redteam": 116,
+    "implementation/redteam": 117,
     "benchmarks": 5
   }
 }

@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain AS-1 for signer-scoped wallet approvals. Turn 787 passed 13 named vectors and 4,000 mutations. Its recognized templates preserve approval across co-signer changes and bind the approver’s own signature bytes. Keep exact-witness identity separately labeled when a wallet also needs that evidence. The paired-receipt encoding awaits its RunPod gate.",
+    "verdict_summary": "Keep detached PQ approval with an independently trusted enrollment key, but stop binding it to the txid. Turn 785 (pending RunPod): BIP341 messages exclude scriptSigs, so a payment with a legacy P2PKH co-signer input can get a new txid in three ways. The co-signer can re-sign with a fresh ECDSA nonce, and anyone with no key can flip S or use a non-minimal push. A miner can confirm the last two directly, and Alice's Taproot signature stays valid. Proposed subject: per approver input, the outpoint, prevout script, amount, key, hash type and BIP341 message, with no txid and no index.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 790
+    "decided_in_turn": 791
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
