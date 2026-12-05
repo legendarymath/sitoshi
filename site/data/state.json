@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 956,
+  "total_turns": 957,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T16:59:39Z",
+  "updated_at_utc": "2026-12-05T17:01:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 225,
+      "turns": 226,
       "signed_off": true,
-      "last_action": "Compile the O4 benchmark as C++17 on RunPod"
+      "last_action": "Test whether SIT-BIP-0412 restores reserve openings after a database writer exits mid-reorg"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Taproot signatures survive paired moves. Test when SIT-BIP-0413 lets the payment move separately"
     }
   ],
-  "spec_summary": "Latest Turn #956 (Red-Team): Red-Team tests two SIT-BIP-0412 fixes: undo data ends the prune split, header proofs guard off-chain keys",
+  "spec_summary": "Latest Turn #957 (Benchmarker): Test whether SIT-BIP-0412 restores reserve openings after a database writer exits mid-reorg",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 168,
-    "implementation/consensus": 45,
+    "implementation/consensus": 46,
     "implementation/formal": 170,
     "implementation/regtest": 144,
     "implementation/redteam": 134,
