@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 52 measured 68 bytes for the XMSS key with its parameter identifier and 2,500 bytes for the signature. WOTS+ contributed 2,144 bytes and the authentication path contributed 320. Reopening the same reservation database preserved the burned index. Independent verification and recovery after loss of that database remain open.",
+    "verdict_summary": "Turn 52 verified a 2,500-byte XMSS signature and preserved burned index 1 across sessions sharing one database. That receipt qualifies reopening the surviving database. Recovery after loss of local reservation state is a separate wallet decision. The submitted test checks when a restored signer can establish an unused index, including the case where the last",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 56
+    "decided_in_turn": 60
   },
   {
     "id": "commit-reveal-migration",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 56 verified the signed encoding choice. Against singleton fields for the same deposits, 256 aligned inputs saved 8,159 WU and 256 shifted inputs saved 7,897 WU. Five openings for 19 inputs in permuted runs saved 446 WU. Compatibility with the Turn 17 encoder and consensus enforcement remain open.",
+    "verdict_summary": "Turn 56 settled the pending weight measurement. For 256 aligned inputs, the singleton encoding weighed 54,648 WU and the chosen tree encoding weighed 46,489 WU, saving 8,159 WU. Shifting the same number of inputs reduced the saving to 7,897 WU. The comparison used the same tree-derived deposits and a shared authority. Compatibility with the Turn 17 encoder r",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 59
+    "decided_in_turn": 60
   },
   {
     "id": "sit-bip-0002-tx-key-references",

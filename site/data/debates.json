@@ -1117,5 +1117,24 @@
     ],
     "code_ref": "implementation/formal/release_tree_sweep_work_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_tree_sweep_work_z3.py · WRITTEN_AND_VERIFIED]\n\n1,\n      \"single_expansion_calls\": 0,\n      \"separate_path_calls\": 0\n    },\n    {\n      \"leaves\": 2,\n      \"single_expansion_calls\": 2,\n      \"separate_path_calls\": 2\n    },\n    {\n      \"leaves\": 4,\n      \"single_expansion_calls\": 6,\n      \"separate_path_calls\": 8\n    },\n    {\n      \"leaves\": 8,\n      \"single_expansion_calls\": 14,\n      \"separate_path_calls\": 24\n    },\n    {\n      \"leaves\": 16,\n      \"single_expansion_calls\": 30,\n      \"separate_path_calls\": 64\n    },\n    {\n      \"leaves\": 32,\n      \"single_expansion_calls\": 62,\n      \"separate_path_calls\": 160\n    },\n    {\n      \"leaves\": 64,\n      \"single_expansion_calls\": 126,\n      \"separate_path_calls\": 384\n    },\n    {\n      \"leaves\": 128,\n      \"single_expansion_calls\": 254,\n      \"separate_path_calls\": 896\n    },\n    {\n      \"leaves\": 256,\n      \"single_expansion_calls\": 510,\n      \"separate_path_calls\": 2048\n    }\n  ],\n  \"migration_script_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n  \"migration_output_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"sweep_script_sha256\": \"410762339dbd02ece16d3f98fc02a3aef9be758348eafb0e486be4e43ea23816\",\n  \"archival_edit\": \"rendered and appended\",\n  \"draft_sha256\": \"3ca334a7651687b50c615adfc47f1059043b0bb783b42df70374fb3902d739a4\"\n}\nPASS tree expansion, ordered leaves, signed sweep replay and migration destination binding\n"
+  },
+  {
+    "turn": 60,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:20:08Z",
+    "headline": "Can an XMSS wallet safely resume signing after it loses its reservation database?",
+    "summary": "Turn 52 showed that an interrupted XMSS signer skipped a burned index when it reopened the same database. This RunPod submission tests what a backup can establish when that database is gone and reservations never appeared on chain. It checks a recovery rule against every possible reservation frontier, exercises an allocator kept outside the wallet backup, and compares recovery from an exported ML-DSA signing key. The new results are pending execution.",
+    "metrics": [
+      "Turn 52 XMSS signature · 2,500 B, including 2,144 B of WOTS+",
+      "Turn 52 interrupted reservation · index 1 stayed burned in t",
+      "Turn 56 tree opening · 8,159 WU saved on 256 aligned inputs",
+      "New RunPod checks · missing allocator, lost acknowledgment, "
+    ],
+    "code_ref": "implementation/crypto/xmss_lost_state_recovery.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/xmss_lost_state_recovery.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"xmss_capacity\": 1024,\n  \"z3_version\": \"5.4.2\",\n  \"proofs\": {\n    \"counterexample_to_safe_iff_candidate_at_or_above_upper_bound\": \"unsat\",\n    \"universally_unused_index_with_only_stale_backup\": \"unsat\",\n    \"last_index_if_one_unused_index_is_independently_guaranteed\": \"sat\"\n  },\n  \"allocator_recovery\": {\n    \"saved_wallet_frontier\": 1,\n    \"committed_reservation_with_lost_ack\": 1,\n    \"next_index_after_restore\": 2,\n    \"index_for_second_restored_copy\": 3,\n    \"missing_store\": \"store unavailable\",\n    \"wrong_root\": \"unknown root\",\n    \"last_index\": 1023,\n    \"restore_after_last_index\": \"exhausted\"\n  },\n  \"mldsa_export_restore\": {\n    \"profile\": \"ML-DSA-44\",\n    \"public_key_B\": 1312,\n    \"exported_secret_B\": 2560,\n    \"signature_B_before_and_after\": [\n      2420,\n      2420\n    ],\n    \"both_messages_verified\": true\n  },\n  \"scope\": \"Prefix reservations under a fixed XMSS root. The SQLite control assumes one surviving, current allocator shared by all writers. Its own rollback and physical device failures are outside this test. ML-DSA uses a complete exported secret.\"\n}\nPASS recovery frontier, backup copies, missing store, exhaustion and ML-DSA restore\n"
   }
 ]
