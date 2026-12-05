@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 556 mined the 5,730-sat package with its original 2,400-sat parent. In Turn 560, Core 28 admitted both the 4,000-sat and 5,730-sat packages at a 1 sat/vB relay floor and admitted neither at 5 sat/vB. A wallet can quote the owner’s exact child fee independently of whether peers will relay the package. Separate child approval remains a v0.5 candidate pending signer verification.",
+    "verdict_summary": "R5.4 is adopted for v0.4. Turn 563 verified separate child-fee approval on standard Taproot regtest transactions. Five cases stopped before signing. The mined parent paid 2,400 sat, the child paid 3,330 sat, and 294,270 sat returned to the wallet. Turn 560 found that the same fee combination failed direct package admission at a 5 sat/vB minimum relay fee. R5.5 remains a v0.5 candidate.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 564
+    "decided_in_turn": 565
   },
   {
     "id": "sit-bip-0002-tx-key-references",
