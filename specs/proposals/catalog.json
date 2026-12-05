@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1168 measured 108,480 bytes at 75 queries and 190,080 bytes at 150 for the rate-1/8 Booleanity proof. Turn 1173 isolated the first commitment with four field values per leaf. At 75 queries its median opening was 30,960 bytes and 1 of 64 sampled openings fit 29,999 bytes. At 150 queries the median was 57,184 bytes and 0 of 64 fit. SR1-Q1 remains open.",
+    "verdict_summary": "R6 follows the R5 frontier, where Booleanity alone needs at least 126,040 B under Johnson, so no solo carrier meets the 30,000 B target at 112-bit quantum. ZKBoo's floor is 5.28 MB (Turn 1150). For VOLE-in-the-head, τ·k + g ≥ 224 forces τ ≥ 12 at k ≤ 16, and Z3 reports unsat for every k ≤ 64 within 29,999 B. R6 adds SR-B batch receipts. Anyone can aggregate the public zero-knowledge SR-1 proofs into one STARK under the R5.1 rule. Each owner adds a 64 B record bound under SIGHASH_SINGLE|ANYONECANPAY, and the solo path stays valid.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1177
+    "decided_in_turn": 1181
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
