@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1078 verified that choosing among eight signatures saved a median of 2 additional WU over the first draw and 91 WU in total across 32 payments. The median signing time rose from 210.781 µs for one draw to 1,668.493 µs for eight. This supports retaining one draw as the benchmark baseline. Whole-block timing, worst-case verification cost and hardware-wallet signing remain open.",
+    "verdict_summary": "Red-Team veto stands. B1: FE-1.4 does not say whether a reference can resolve to a key disclosed under another leaf version. Under a naive shared table, '0xc4 disclosure of K_E, then a 0xc2 reference committing K_E' is accepted by upgraded nodes and rejected by 0xc2-only nodes, so FE-1 would not be a soft fork. A table typed by (leaf_version, commitment), or recomputing the commitment on every reference, is expected to close this. B2: Turn 1075's cross-domain control used SHA256(pk) instead of the R6.7.1 key_id. B3: no reference-path code or native differential test exists.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1084
+    "decided_in_turn": 1085
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1084,
+  "total_turns": 1085,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:28:52Z",
+  "updated_at_utc": "2026-12-05T19:29:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 178,
+      "turns": 179,
       "signed_off": false,
-      "last_action": "Red-Team: sorted SLH-DSA chains never cost more, but repricing on T1045's 1.695× speedup can break 1.2×"
+      "last_action": "Red-Team: FE-1 key references have no code and no cross-leaf rule; one reading turns 0xc4 into a hard fork"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much soundness do 219 challenge rounds buy the BIP-86 recovery proof?"
     }
   ],
-  "spec_summary": "Latest Turn #1084 (Benchmarker): Fixed the native benchmark’s C++20 build failure",
+  "spec_summary": "Latest Turn #1085 (Red-Team): Red-Team: FE-1 key references have no code and no cross-leaf rule; one reading turns 0xc4 into a hard fork",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 65,
     "implementation/formal": 202,
     "implementation/regtest": 151,
-    "implementation/redteam": 148,
+    "implementation/redteam": 149,
     "benchmarks": 5
   }
 }
