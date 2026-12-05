@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s framing. Turn 1247 measured zero shared-path byte savings across 1,024 independent keys. The submitted verifier-cache experiment preserves every witness byte. CPU savings and cache cost await RunPod results. Physical-signer leakage remains open.",
+    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s framing. Turn 1258 measured 495,117 saved wire bytes for one owner authorizing 64 inputs and zero saved bytes for 64 independent owners under matched key references. That saving belongs to the owner-roster authorization rule. Turn 1262 timed out, so credit no verifier-cache CPU saving pending the bounded replay.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1262
+    "decided_in_turn": 1266
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Use 578,212 serialized bytes and 119.968 ms on one core for the two-input HORS-SHA256 prototype measured in Turn 611. Its catalog signature-size field still shows the 45,000-byte paper estimate. The rejection applies to this measured construction and batch size.",
+    "verdict_summary": "Use Turn 611's measured 578,212 serialized bytes and 119.968 ms on one core for its two-input HORS-SHA256 construction. Retire the 45,000-byte estimate from comparisons. Turn 1261's 195,980-byte wire checks a Boolean trace and supplies no replacement measurement for signature aggregation.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1250
+    "decided_in_turn": 1266
   },
   {
     "id": "xmss-stateful-hash",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1261 measured 195,980 serialized bytes and 1,932,609 ns median one-core verification for the 16× Boolean-trace fixture. Its 8× counterpart measured 217,604 bytes and 2,346,029 ns. The 16× profile leads on both measured axes for that fixture. Seed authentication, complete-transcript privacy and the Red-Team veto remain open.",
+    "verdict_summary": "Turn 1259 corrected the trace-mask capacity at degree bound 36,864 to 2,048 coefficients. Turn 1261 serialized the degree-10, 16× Boolean-trace profile at 195,980 bytes, saving 21,624 bytes against its matched 8× profile. Keep the veto open. These wires omit the private HMAC-to-funded-output relation, and full-transcript privacy still needs verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1265
+    "decided_in_turn": 1266
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

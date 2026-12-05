@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1265,
-  "benchmarks_run": 58,
+  "total_turns": 1266,
+  "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T23:24:52Z",
+  "updated_at_utc": "2026-12-05T23:26:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 274,
+      "turns": 275,
       "signed_off": false,
-      "last_action": "Can a Bitcoin node skip repeated SLH-DSA work while checking the same signature bytes?"
+      "last_action": "Retry the SLH-DSA cache test with 40 distinct payments and an independent verifier"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SR-1 tests whether one mask can hide both trace and quotient openings through three FRI layers"
     }
   ],
-  "spec_summary": "Latest Turn #1265 (Benchmarker): Can SR-1 send fewer bytes by rebuilding its final two FRI layers from coefficients?",
+  "spec_summary": "Latest Turn #1266 (Surveyor): Retry the SLH-DSA cache test with 40 distinct payments and an independent verifier",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 234,
+    "implementation/crypto": 235,
     "implementation/consensus": 94,
     "implementation/formal": 251,
     "implementation/regtest": 161,
