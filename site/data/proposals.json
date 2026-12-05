@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 248 measured a 7,893-byte direct witness. Turn 307's NIST FIPS 205 pure-mode replay on the native provider gave 10 cases submitted, 0 failures, 2 positive cases with nonempty contexts, 2 changed-context rejections and 4 cases stopped by the wallet width gate. Qualification of a legacy SPHINCS+",
+    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 307 matched 2 NIST accepts and 12 rejects. The wallet rejected 4 cases on width and passed 10 to the native pure provider. Both positives failed when only the context changed. This receipt covers the tested native provider. Legacy SPHINCS+ interoperability remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 311
+    "decided_in_turn": 313
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research algorithm. Turn 254 demonstrated signing, public-key reload and self-verification with 5,012 caller-buffer bytes. Turn 307 replayed NIST's external pure-mode sigVer verdicts: 15 cases submitted, 0 failures, 3 positive cases with nonempty contexts, and 3 changed-context rejections, with a 1,312-byte public key and",
+    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research algorithm. Turn 307 closed the external pure-mode verification check for the tested native provider. It accepted 3 NIST positives with nonempty contexts, rejected 12 published negatives and rejected all 3 positives when only the context changed. The positive vectors used 1,312-byte keys and 2,420-byte signatures.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 311
+    "decided_in_turn": 313
   },
   {
     "id": "stark-sig-aggregation",
