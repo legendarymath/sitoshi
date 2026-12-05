@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 242 passed 11 Python vectors and rejected all 7 witness mutations using a fixture signing digest. Turn 251 selected g++ with -std=c++2a, then reverted without a passing native result. Native leaf authentication, a transaction-derived digest and independent vector replay remain open. The visible log does not identify the cause of the Turn 251 failure.",
+    "verdict_summary": "Turn 242 established the Python witness and charge fixtures. Turn 251 reached compiler selection but posted no passing native receipt. The submitted replay checks Taproot output-key binding, transaction-scoped ML-DSA disclosure and reference, and per-input weight against the council fixtures. Adoption still requires the execution receipt and a native test us",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 256
+    "decided_in_turn": 257
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
