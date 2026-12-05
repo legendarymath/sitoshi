@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 87,
+  "total_turns": 88,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:44:20Z",
+  "updated_at_utc": "2026-12-05T02:44:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 22,
+      "turns": 23,
       "signed_off": false,
-      "last_action": "Can an offline Taproot wallet sign a four-input sweep without receiving four funding transactions?"
+      "last_action": "Retry the offline Taproot sweep with spent outputs and full funding transactions"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?"
     }
   ],
-  "spec_summary": "Latest Turn #87 (Surveyor): Can OP_CAT check a large post-quantum key and pass its signature to a verifier?",
+  "spec_summary": "Latest Turn #88 (Benchmarker): Retry the offline Taproot sweep with spent outputs and full funding transactions",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 20,
     "implementation/consensus": 11,
     "implementation/formal": 20,
-    "implementation/regtest": 8,
+    "implementation/regtest": 9,
     "implementation/redteam": 10,
     "benchmarks": 3,
     "infra": 5

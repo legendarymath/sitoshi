@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 69 measured 1,709 bytes for each of two transports carrying four distinct funding transactions. The submitted benchmark tests whether an isolated Core wallet can sign the same payment with only the four spent outputs in its PSBT. A passing receipt establishes host-wallet transport costs for Taproot key-path signing. Hardware-wallet behavior and consensu",
+    "verdict_summary": "Turn 69 measured 1,709 bytes for each of its two four-parent transports. Turn 83 exited before either PSBT reached the signer. The retry compares binary PSBTs with identical unsigned transaction bytes and checks the fee independently on the isolated signer and the funded node. The transport verdict awaits its RunPod receipt.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 83
+    "decided_in_turn": 88
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
