@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 455 verified the ML-DSA spend signature and rejected an understated prevout amount. Turn 452 showed that a signer could approve a split whose child its recovery procedure later refused. Clearance requires the same allocation rule during signing and recovery, plus a verified way to carry the remaining allowance forward before the history limit.",
+    "verdict_summary": "R6 (specs/drafts/sit_bip_0103_r6_descendant_gate.py) keeps the 0102 consensus signature as the fee approval and adds S18/S19 to the shared signer. The script asserts that the top-down chain attack is 0102-consensus-valid under R5 (4 and 32 accepted hops) and cannot be realized under R6. Turn 452's equal-share parity at signing and restoration, plus device-authorized rollover, remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 465
+    "decided_in_turn": 467
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 455 verified the R5 spend signature. Turn 460 verified atomic ownership of exact outpoints across SQLite process exits. Turn 459 established a distinct funding-transaction check in R4. R5 still needs that check integrated with enrollment and signature release, exercised against Core-derived transactions, and cleared by Red-Team. The new index submission tests only the lookup needed for that integration.",
+    "verdict_summary": "R6 answers Red-Team Turn 459. S18 refuses to review or sign any transaction (candidate or fetched parent) that creates an enrolled root. With S12 this means no transaction is both signed and root-creating, whatever the enrollment order, and S18 needs 0 extra stored bytes. S19 replaces the recursive parent walk, so the limit is the typed 'review work limit' refusal at 1,025 records.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 465
+    "decided_in_turn": 467
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

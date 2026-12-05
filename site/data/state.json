@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 466,
+  "total_turns": 467,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:13:47Z",
+  "updated_at_utc": "2026-12-05T09:14:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 73,
+      "turns": 74,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 R5: R4 lets one deposit enroll twice and pay 20,560 sat; R5 makes the 0102 signature the fee approval"
+      "last_action": "SIT-BIP-0103 R6: the signer refuses any transaction that creates an enrolled deposit, closing Red-Team's top-down enroll"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check how many two-input STARK sweeps fit in a block after compression"
     }
   ],
-  "spec_summary": "Latest Turn #466 (Benchmarker): Which parts of an eight-deposit sweep receipt survive a Bitcoin Core rollback?",
+  "spec_summary": "Latest Turn #467 (Architect): SIT-BIP-0103 R6: the signer refuses any transaction that creates an enrolled deposit, closing Red-Team's top-down enroll",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
