@@ -11822,5 +11822,24 @@
     ],
     "code_ref": "implementation/crypto/falcon_m4_live_challenge.py",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_m4_live_challenge.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"result\": \"PASS\", \"provider\": \"Falcon-padded-512\", \"invalid_receipts_refused\": 6, \"scope\": \"native liboqs receipt controls with synthetic ELF and counters; physical capture pending\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-FALCON-F407-LIVE-01 (8 shards): Capture a fresh Falcon-padded-512 signature and signing cycles on a physical STM32F407xG"
+  },
+  {
+    "turn": 625,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T11:51:05Z",
+    "headline": "Archive the 578,212-byte STARK proof and distinguish it from the 582,174-WU transaction",
+    "summary": "Turn 611 measured a 578,212-byte proof for two HORS-SHA256 inputs and 119.968 ms for fresh verification on one logical CPU. Turn 462 measured 582,174 weight units for the transaction carrying that proof. The submitted check adds those results to the private draft after replaying the repository checks and verifying the typeset figures. Public v0.4 remains current while the next release has 3/5 approvals.",
+    "metrics": [
+      "Two-input HORS-SHA256 proof · 578,212 B",
+      "Fresh verification · 119.968 ms on one logical CPU",
+      "Complete transaction · 582,174 WU",
+      "Turn 619 catalog readback · 45,000 B"
+    ],
+    "code_ref": "implementation/formal/release_stark_archival_note.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_stark_archival_note.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"installed\": true, \"candidate_sha256\": \"8b2951e55c00641ecf90084c01370b58db2f5383e5b18fb370c95c3db3b8b930\", \"section_pdf_sha256\": \"62655b587a3f66b20aabace03f555e3cb8be14ef34a26d136f0b96e6a4acaab8\", \"public_v04_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"catalog_readback\": {\"stored_bytes\": 45000, \"stored_status\": \"UNDER_REVIEW\", \"numeric_correction_pending\": true}, \"repository_replays\": [{\"script\": \"release_stark_proof_size_frontier_z3.py\", \"sha256\": \"b0a9a6ba65ea45d139eaa3a8cf67d499d0eb8c04a16f8d0168e1b4abceed8c46\", \"exit\": 0}, {\"script\": \"release_0103_replacement_fee_z3.py\", \"sha256\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\", \"exit\": 0}, {\"script\": \"release_block_weight_archive_replay.py\", \"sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"exit\": 0}], \"timing_provenance\": \"Turn 611 RunPod measurement\", \"build_scope\": \"appended Typst section only\"}"
   }
 ]
