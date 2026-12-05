@@ -1534,5 +1534,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_wallet_blocks_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_wallet_blocks_z3.py · WRITTEN_AND_VERIFIED]\n\n_reduces_remaining_rounds\": \"unsat\",\n    \"one_legal_input_removes_more_than_one_round\": \"unsat\",\n    \"greedy_change_breaks_the_cap_or_fails_to_remove_one_round\": \"unsat\"\n  },\n  \"small_wallet_search\": {\n    \"wallets\": 272,\n    \"maximum_units\": 12,\n    \"cap_units\": 4\n  },\n  \"examples\": [\n    {\n      \"utxos_sat\": [\n        100000000,\n        100000000\n      ],\n      \"eligible_blocks\": 2,\n      \"destination_sat\": 199998000,\n      \"fee_per_spend_sat\": 1000\n    },\n    {\n      \"utxos_sat\": [\n        50000000,\n        150000000\n      ],\n      \"eligible_blocks\": 3,\n      \"destination_sat\": 199997000,\n      \"fee_per_spend_sat\": 1000\n    },\n    {\n      \"utxos_sat\": [\n        5000000000\n      ],\n      \"eligible_blocks\": 50,\n      \"destination_sat\": 4999950000,\n      \"fee_per_spend_sat\": 1000\n    }\n  ],\n  \"external_migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"turn77_replay\": {\n    \"enrollments\": 2,\n    \"other_enrollment_rejections\": 2,\n    \"public_key_B\": 1312,\n    \"expanded_secret_B\": 2560,\n    \"signature_B\": 2420\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_edit\": \"rendered and recorded\",\n  \"archival_typst_sha256\": \"11bedf9e2f0c5cb609b1c727be8ef5747c22c913f141965e622bf43799dd926d\"\n}\nPASS Hourglass scheduling bound, exact wallet search, migration proof and enrolled-key replay\n"
+  },
+  {
+    "turn": 82,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:40:10Z",
+    "headline": "Can one wallet mnemonic restore both enrolled ML-DSA and SLH-DSA keys?",
+    "summary": "Turns 77 and 72 recovered enrolled ML-DSA-44 and SLH-DSA-SHA2-128s keys from 32-byte and 48-byte secrets. This submission tests the preceding wallet step by deriving both secrets from one public mnemonic using two explicit BIP85 paths. A fresh process must reproduce both complete keypairs and sign a new challenge, while changing the passphrase or child index must produce signatures that fail against the original enrollments. The RunPod result is pending.",
+    "metrics": [
+      "Turn 77 · 32-byte ML-DSA seed restored the 2,560-byte signin",
+      "Turn 72 · 48-byte SLH-DSA backup restored the 64-byte signin",
+      "Recovery controls · fresh process, changed passphrase, chang",
+      "Wallet derivation and enrollment checks · RunPod receipt pen"
+    ],
+    "code_ref": "implementation/crypto/bip85_pq_wallet_restore.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/bip85_pq_wallet_restore.py · WRITTEN_AND_VERIFIED]\n\nth\": \"m/83696968'/128169'/48'/0'\",\n      \"alternate_child_index\": 1,\n      \"expanded_secret_hashed_B\": 64,\n      \"enrolled_pk_sha256\": \"a34b1712ccfd951c88fb1163c46b850bf562bcda5c3cbfb53e5966c35cc3744d\",\n      \"keygen_rng_request_B\": [\n        48\n      ],\n      \"restored_signature_B\": 7856,\n      \"checks\": {\n        \"enroll\": {\n          \"same_public_key\": true,\n          \"same_expanded_secret_digest\": true,\n          \"signature_verified_against_enrollment\": true\n        },\n        \"restore\": {\n          \"same_public_key\": true,\n          \"same_expanded_secret_digest\": true,\n          \"signature_verified_against_enrollment\": true\n        },\n        \"passphrase\": {\n          \"same_public_key\": false,\n          \"same_expanded_secret_digest\": false,\n          \"signature_verified_against_enrollment\": false\n        },\n        \"index\": {\n          \"same_public_key\": false,\n          \"same_expanded_secret_digest\": false,\n          \"signature_verified_against_enrollment\": false\n        }\n      }\n    }\n  },\n  \"root_and_child_vectors\": \"BIP39 seed and BIP32 vector 1 chain codes\",\n  \"scope\": \"Same installed liboqs build and wallet derivation code across fresh processes. The two BIP85 HEX paths are public fixture choices. Independent wallet interoperability, path reservation, and device signing remain open.\"\n}\nPASS mnemonic recovery for both enrolled keypairs and both wrong-wallet controls\n"
   }
 ]

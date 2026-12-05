@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 72 independently rebuilt the exact 64-byte signing key from the ordered 48-byte backup and verified a fresh 7,856-byte signature. Changing SK.prf preserved the enrolled public key and still produced a valid signature. A wallet promising exact recovery needs an integrity check covering all backup fields. Target-device signing time remains open.",
+    "verdict_summary": "Turn 72 recovered the exact 64-byte signing key from the ordered 48-byte backup. Changing SK.prf preserved the public key and produced a valid signature, so the new recovery test checks a digest of the entire expanded secret as well as a fresh signature. The mnemonic path test awaits a receipt. Target-device signing time remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 77
+    "decided_in_turn": 82
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 77 independently expanded two 32-byte raw seeds. For both enrollments, all 1,312 public-key bytes and 2,560 expanded-secret bytes matched liboqs, a fresh 2,420-byte signature verified, and the other enrollment rejected it. Mnemonic derivation, authenticated backup framing, cross-version compatibility and device signing remain open.",
+    "verdict_summary": "Turn 77 closes the raw-seed recovery question for the tested build. Independent expansion matched all 1,312 public-key bytes and 2,560 signing-key bytes for both fixtures. Each restored key produced a verified 2,420-byte signature, and both cross-enrollment checks failed as required. The mnemonic path test awaits a receipt. Target-device signing remains open",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 81
+    "decided_in_turn": 82
   },
   {
     "id": "stark-sig-aggregation",
