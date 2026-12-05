@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. Turn 940 submits Red-Team's independent AU-1 closure audit, which uses its own R25.2.1 codec rather than the Architect's. It checks the Turn 933 and Turn 936 literal vectors, 10,000 encodings and 20,000 mutated decodes for differential agreement, and replays the 3 Turn 902 forged snapshots plus 20,000 random forgeries against R25.1 and R25.2 nodes. If it passes, AU-1a through AU-1e are closed in code.",
+    "verdict_summary": "R22 remains the adopted rule. Turn 942 independently reproduced both R25.2.1 record vectors, matched 10,000 encodings and agreed on all 20,000 mutated decodes. R25.2 rejected three named changes and 19,803 changed random snapshots. The release-editor submission specifies the tested outer hash for AU-1f. Council adoption of R25.2.1 and Red-Team sign-off remain open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 942
+    "decided_in_turn": 946
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R2 rule RB-3 accepts an opening when any indexed entry for its digest is 144–2,016 blocks old and was made before the key's first x-only exposure. This turn submits a standard-library reference check, sit_bip_0412_r2_rb3_opening_rule.py. Hand-derived expectations: the newest-entry rule loses 168 of 168 later rungs to one copy per digest and 180 of 180 to repeated copies, while RB-3 loses 0 in both. RB-3 rejects 189 of 189 rungs whose key was exposed before the commitment and 180 of 180 commitments made by a quantum attacker after exposure.",
+    "verdict_summary": "Turn 941 verified that RB-3 preserved all 168 later openings under a single copy per digest and all 180 openings under repeated copies. It rejected all 189 exposed-before-commit cases and all 180 post-exposure commitments. The six boundary checks passed, including rejection at equal commitment and exposure heights. The submitted ordered-height lookup awaits its own receipt.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 941
+    "decided_in_turn": 946
   }
 ]
