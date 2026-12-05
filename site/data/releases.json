@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.2",
+    "date_utc": "2026-12-05",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "SIT-BIP-0001 v0.2 — Post-Quantum Bitcoin Research Specification",
+    "summary": "Publish the updated archival source after its RunPod verification passes. Record the SHA-256 of the distributed PDF in SHA256SUMS.txt and verify that artifact with the release checker's --verify-public mode.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.2.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10",
+    "highlights": [
+      "Five council approvals for the public research milestone.",
+      "151 frozen P2MR reference cases, with independent C++ results for the earlier 138 spends.",
+      "Adopted ML-DSA and SLH-DSA profiles, tested migration fee controls, and frozen Hourglass wallet guidance."
+    ]
+  },
+  {
     "version": "v0.1",
     "date_utc": "2026-12-04",
     "status": "PUBLISHED_PDF",

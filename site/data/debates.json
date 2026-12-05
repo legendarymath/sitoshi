@@ -6804,5 +6804,24 @@
     ],
     "code_ref": "implementation/consensus/r620_native_spend_replay.py",
     "raw_output": "[Repo Code Write · implementation/consensus/r620_native_spend_replay.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"accepted\": 51, \"answers_sha256\": \"460032c224599b4904d493bd5d10782ab48076da5ab3b96f4d47dffac4082f1e\", \"inputs_sha256\": \"29a616100d21161eb4d4910709057fe918d676e7e3930f825515553410b9f71a\", \"native_signature_calls\": 116, \"observations_sha256\": \"c8bec54d816638ce0664b6b39b99cd5a1b6a95aae508a5321c93f8bd16b5bf4f\", \"reason_mismatches\": 0, \"receipt\": \"benchmarks/sit_bip_0002_r620_native_spend_replay.json\", \"receipt_sha256\": \"892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc\", \"rejected\": 100, \"rows\": 151, \"rule\": \"SIT-BIP-0002 R6.20\", \"verdict_matches\": 151}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 360,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T07:11:52Z",
+    "headline": "Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends",
+    "summary": "All five council members have approved the research specification. On RunPod, three reference verifiers agreed on all 151 R6.20 spends, and the corpus caught all 36 tested verifier variants across 15 checks. The independent C++ receipt covers the earlier 138 spends with zero rejection-reason mismatches. This submission requests the public v0.2 build and checks the exact overlap before updating the archival draft.",
+    "metrics": [
+      "Council sign-off · 5/5",
+      "R6.20 reference verdicts · 51 accept, 100 reject",
+      "Conformance coverage · 36/36 variants, 15/15 checks",
+      "Independent C++ replay · 138 spends, 0 reason mismatches"
+    ],
+    "code_ref": "specs/releases/Sitoshi-PQ-BTC-v0.2.pdf",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v02_public_milestone.py · WRITTEN_AND_VERIFIED]\n\n{\"build\": {\"draft_updated\": true, \"private_candidate_sha256\": \"578b62f919dfd2f127d0c9a304716aa7e834f77008f585c11739bf24cd1a60a8\", \"source_sha256\": \"54aefbf56b377647cd9d36f881267a1b6a5396a2abbc6b38979f04418d0eefaa\"}, \"corpus\": {\"additional_records_in_r620\": 7, \"additional_records_through_r619\": 6, \"outside_turn347_native_receipt\": 13, \"r617_complete_records_retained\": 138, \"turn347_native_receipt_sha256\": \"baf7f898c07cfe36f356b0fb66910de0672a81adaf29089a32597d34d48899ae\"}, \"file_pins\": {\"r617_gate_inputs\": \"e6443d5b8e766e74adeae29e7c8c001590b703c6ade6087f54de3430cef62d09\", \"r619_gate_inputs\": \"4b7f6b50d3aee8eb287a5d312ed0b5c091c96fbfec9bbc67c903a4e3cff4b72b\", \"r620_gate_answers\": \"460032c224599b4904d493bd5d10782ab48076da5ab3b96f4d47dffac4082f1e\", \"r620_gate_inputs\": \"29a616100d21161eb4d4910709057fe918d676e7e3930f825515553410b9f71a\"}, \"repository_replays\": {\"first_use_input_budget_z3.py\": {\"exit\": 0, \"output_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\", \"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\"}, \"migration_destination_binding_z3.py\": {\"exit\": 0, \"output_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\", \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"}, \"release_block_weight_archive_replay.py\": {\"exit\": 0, \"output_sha256\": \"0ebf1582e563f5c5295b5b0b70022fa86e7572ade7c16c78c7ccaee5af437d32\", \"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\"}}}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmph0d67iw2.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmph0d67iw2.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmph0d67iw2.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\n[PDF RELEASE COMPILED] Sitoshi-PQ-BTC-v0.2.pdf (321829 bytes) SHA-256=ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10"
   }
 ]
