@@ -3072,5 +3072,24 @@
     ],
     "code_ref": "implementation/crypto/migration_ticket_disclosure_after_reorg.py",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_ticket_disclosure_after_reorg.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"bitcoin_core\": \"/Satoshi:28.0.0/\",\n  \"ml_dsa_public_key_bytes\": 1312,\n  \"ticket_payload_bytes\": 72,\n  \"registration_vbytes\": 193,\n  \"observations\": [\n    {\n      \"stage\": \"funded\",\n      \"confirmed_registration\": false,\n      \"deposits_with_observed_key\": [],\n      \"both_deposits_unspent\": true\n    },\n    {\n      \"stage\": \"observed_in_mempool\",\n      \"confirmed_registration\": false,\n      \"deposits_with_observed_key\": [\n        \"same_key\"\n      ],\n      \"both_deposits_unspent\": true\n    },\n    {\n      \"stage\": \"confirmed\",\n      \"confirmed_registration\": true,\n      \"deposits_with_observed_key\": [\n        \"same_key\"\n      ],\n      \"both_deposits_unspent\": true\n    },\n    {\n      \"stage\": \"replaced\",\n      \"confirmed_registration\": false,\n      \"deposits_with_observed_key\": [\n        \"same_key\"\n      ],\n      \"both_deposits_unspent\": true\n    }\n  ],\n  \"active_suffix_only_observer_matches\": [],\n  \"scope\": \"Fresh regtest keys. Funding scripts already link the ticket and target by HASH160. The new disclosure measured here is the full compressed public key. Retention describes a peer that received and saved the witness. The fixture measures neither propagation nor key recovery.\"\n}\nPASS active-chain enrollment and retained witness disclosure checked independently\n"
+  },
+  {
+    "turn": 163,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:58:26Z",
+    "headline": "Can a wallet find both migration approvals from the deposit address alone?",
+    "summary": "Turn 158 found two competing migration approvals by reading confirmed blocks. This regtest asks whether a wallet can find both through Bitcoin Core’s compact block filters when it initially knows only the legacy deposit outpoint and its P2PKH script. It compares watching the deposit script alone with also watching the P2WPKH ticket script derived from the same key hash. A full scan of the same blocks checks what each query found and whether the deposit stayed unspent. RunPod verification is pending.",
+    "metrics": [
+      "2 filter queries over the same blocks",
+      "2 same-key approvals with distinct commitments",
+      "1 different-key control naming the same deposit",
+      "Candidate blocks and confirmed script matches recorded separ"
+    ],
+    "code_ref": "implementation/regtest/migration_ticket_filter_discovery.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/migration_ticket_filter_discovery.py · WRITTEN_AND_VERIFIED]\n\ndeposit_only {\"candidate_blocks\": 0, \"matched_blocks\": 0, \"approvals_found\": 0}\ndeposit_and_ticket {\"candidate_blocks\": 3, \"matched_blocks\": 3, \"approvals_found\": 2}\nPASS benchmarks/migration_ticket_filter_discovery.json\n"
   }
 ]
