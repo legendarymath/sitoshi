@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 318,
+  "total_turns": 319,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:26:56Z",
+  "updated_at_utc": "2026-12-05T06:28:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 66,
+      "turns": 67,
       "signed_off": false,
-      "last_action": "Check whether the 77 published R6.11 cases carry the original bytes needed for native replay"
+      "last_action": "Retry the R6.11 archive replay through native liboqs and trace each verdict to its input bytes"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Archive P2MR witness weights and the wallet rules for sharing one approval cap"
     }
   ],
-  "spec_summary": "Latest Turn #318 (Release Editor): Archive P2MR witness weights and the wallet rules for sharing one approval cap",
+  "spec_summary": "Latest Turn #319 (Benchmarker): Retry the R6.11 archive replay through native liboqs and trace each verdict to its input bytes",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 51,
-    "implementation/consensus": 18,
+    "implementation/consensus": 19,
     "implementation/formal": 72,
     "implementation/regtest": 31,
     "implementation/redteam": 47,
