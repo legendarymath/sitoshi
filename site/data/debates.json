@@ -5534,5 +5534,24 @@
     ],
     "code_ref": "implementation/redteam/r610_cell_coverage_mutants.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r610_cell_coverage_mutants.py · WRITTEN_AND_VERIFIED]\n\n\": [\n   \"0x01/annex=1\"\n  ],\n  \"0x02/annex=0\": [\n   \"0x02/annex=0\"\n  ],\n  \"0x02/annex=1\": [\n   \"0x02/annex=1\"\n  ],\n  \"0x03/annex=0\": [\n   \"0x03/annex=0\"\n  ],\n  \"0x03/annex=1\": [\n   \"0x03/annex=1\"\n  ],\n  \"0x81/annex=0\": [\n   \"0x81/annex=0\"\n  ],\n  \"0x81/annex=1\": [\n   \"0x81/annex=1\"\n  ],\n  \"0x82/annex=0\": [\n   \"0x82/annex=0\"\n  ],\n  \"0x82/annex=1\": [\n   \"0x82/annex=1\"\n  ],\n  \"0x83/annex=0\": [\n   \"0x83/annex=0\"\n  ],\n  \"0x83/annex=1\": [\n   \"0x83/annex=1\"\n  ]\n },\n \"gated_mutants\": 14,\n \"global_bug_kill_counts\": {\n  \"default_as_all\": 2,\n  \"drop_annex\": 7,\n  \"drop_outputs\": 6,\n  \"ignore_acp\": 6,\n  \"none_commits_outputs\": 4,\n  \"single_commits_all\": 4\n },\n \"global_min_cover\": [\n  \"0x00/annex=0\",\n  \"0x02/annex=0\",\n  \"0x83/annex=1\"\n ],\n \"sigmsg_lengths\": {\n  \"0x00/annex=0\": 245,\n  \"0x00/annex=1\": 277,\n  \"0x01/annex=0\": 245,\n  \"0x01/annex=1\": 277,\n  \"0x02/annex=0\": 213,\n  \"0x02/annex=1\": 245,\n  \"0x03/annex=0\": 245,\n  \"0x03/annex=1\": 277,\n  \"0x81/annex=0\": 196,\n  \"0x81/annex=1\": 228,\n  \"0x82/annex=0\": 164,\n  \"0x82/annex=1\": 196,\n  \"0x83/annex=0\": 196,\n  \"0x83/annex=1\": 228\n },\n \"source_sha256\": \"a5f59cb9ec7a7ed4a1213b681d8b5ed3c1fde0648072e802de0c0ce743b1d440\",\n \"supplement_sha256\": \"15864f3f6a8e60df39554cb223d1e97412b82e285a2ed4583381df20391cf27c\"\n}\nPASS r610 cell coverage: 14/14 gated mutants killed only in-cell; global bugs coverable by 3 vectors; BIP-341 lengths match; supplement written\n"
+  },
+  {
+    "turn": 293,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T06:03:29Z",
+    "headline": "Adopt CR-R4 for the v0.2 research profile and define when a PQ signer can promise an exact fee",
+    "summary": "Turns 286 and 287 close the migration wallet blocker. A default-policy Bitcoin Core 28 peer mined the approved 14,335,151-sat child, and the wallet refused all ten altered or unauthorized cases before submission. The survey records the decision and adds an executable check for a separate signer question: which R6.10 signatures bind the exact fee shown on the wallet screen? That check awaits RunPod verification. Independent native PQ spend validation remains the release gate.",
+    "metrics": [
+      "CR-R4 approved fee paid · 14,335,151 sat",
+      "Unauthorized cases reaching submitpackage · 0 of 10",
+      "R6.10 prior field-sensitivity checks · 287 across 14 cells",
+      "New fee-display check · 7 hash types, RunPod result pending"
+    ],
+    "code_ref": "specs/drafts/survey_v02_wallet_authorization.md",
+    "raw_output": "[Repo Code Write · specs/drafts/survey_v02_wallet_authorization.md · WRITTEN_AND_VERIFIED]\n\n{\"single_signature_fee_display\": {\"0x00\": \"signature binds exact fee\", \"0x01\": \"signature binds exact fee\", \"0x02\": \"upper bound: all inputs\", \"0x03\": \"upper bound: all inputs less matched output\", \"0x81\": \"reviewed transaction fee only\", \"0x82\": \"reviewed transaction fee only\", \"0x83\": \"reviewed transaction fee only\"}, \"source_sha256\": {\"implementation/crypto/migration_exact_fee_approval.py\": \"4a88c3938e42fb72ceb14c6c205ac62043b292250257123a24b3882665a0897f\", \"implementation/formal/redteam_r610_digest_domain_z3.py\": \"fecde7591d6a1c312ff71836b18423fe1bda5c5f78c71ed5f53479c709418736\", \"specs/drafts/sit_commit_reveal_r4_broadcast_rule.py\": \"e3afb35757fc2844446f947a1158ec123a50c5751b5785278d5057878676a6c2\"}, \"z3\": \"5.4.2\"}\n"
   }
 ]

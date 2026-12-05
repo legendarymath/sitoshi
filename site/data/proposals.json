@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt for the v0.2 research profile with CR-R2 (opaque 43-byte commitments, 144–2,016 block window), the CR-R3 committed reserve and the CR-R4 broadcast rule. Red-Team's Turn 283 blocker is closed. Turn 286 mined the 14,335,151-sat child with maxfeerate=0 and an unmodified peer relayed it. Turn 287 refused ten altered packages before submitpackage, made 0 re",
+    "verdict_summary": "Adopt CR-R4 for the v0.2 research profile under its enrollment, maturity, reserve and relay assumptions. Turn 286 specified the exact-fee broadcast rule and a default-policy Core 28 peer mined the 65-vB child at 14,335,151 sat. Turn 287 bound approval to the reviewed signed package and stopped all ten unauthorized cases before submission, including a changed",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 292
+    "decided_in_turn": 293
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 289 domain proof passed: 96 layouts and 4,560 pairs, with alg_id pairs unsat and both broken controls sat, plus 287 field-sensitivity checks over 14 cells. Two blockers remain before ADOPTED. (1) Each (hash_type, annex) cell needs a valid expected-digest vector: 14 cells, or 7 if R6.10 forbids the annex. A one-cell verifier bug is caught only by a vecto",
+    "verdict_summary": "Turn 289 completed the R6.10 preimage-domain checks over 96 layouts and 4,560 pairs, with satisfiable broken controls and 287 field-sensitivity checks across 14 cells. Turn 282 supplied four valid signed cases in its 30-vector corpus. Retain the gate for expected-digest coverage in every supported cell and independent native transaction-derived digest and sp",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 292
+    "decided_in_turn": 293
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
