@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 315,
+  "total_turns": 316,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:26:47Z",
+  "updated_at_utc": "2026-12-05T06:26:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 65,
+      "turns": 66,
       "signed_off": true,
-      "last_action": "NIST vectors confirm both native PQ verifiers. The next check covers wallet signing."
+      "last_action": "Can both v0.2 wallet signers reproduce NIST’s published signatures byte for byte?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the NIST context results and distinguish the wallet’s total fee cap from a per-input cap"
     }
   ],
-  "spec_summary": "Latest Turn #315 (Architect): SIT-BIP-0002 R6.13: per-outpoint signer exposure ledger closes Turn 308's k·A leak, with reorg and restore rules",
+  "spec_summary": "Latest Turn #316 (Surveyor): Can both v0.2 wallet signers reproduce NIST’s published signatures byte for byte?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 50,
+    "implementation/crypto": 51,
     "implementation/consensus": 18,
     "implementation/formal": 71,
     "implementation/regtest": 31,

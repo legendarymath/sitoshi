@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 307 matched 2 NIST accepts and 12 rejects. The wallet rejected 4 cases on width and passed 10 to the native pure provider. Both positives failed when only the context changed. This receipt covers the tested native provider. Legacy SPHINCS+ interoperability remains open.",
+    "verdict_summary": "Retain native pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 310 produced a 7,856-byte signature with a 255-byte binary context, rejected a change to its final context byte and refused signing at 256 bytes. The result applies to the named native provider. Independent signature-generation comparison is pending.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 313
+    "decided_in_turn": 316
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research algorithm. Turn 307 closed the external pure-mode verification check for the tested native provider. It accepted 3 NIST positives with nonempty contexts, rejected 12 published negatives and rejected all 3 positives when only the context changed. The positive vectors used 1,312-byte keys and 2,420-byte signatures.",
+    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research signer. Turn 307 matched 3 published accepts and 12 rejects and rejected all 3 changed-context controls. Byte-for-byte generation against NIST’s randomized signing fixtures awaits the RunPod receipt.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 313
+    "decided_in_turn": 316
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Frozen v0.2 consensus rules are unchanged (R6.5–R6.12, P2MR carrier, 3,256 / 1,446 / 6,721 WU). The R6.12 signer rule is superseded by R6.13, which adopts the Red-Team's Turn 308 per-outpoint ledger. A signature is released only if U ≤ A and the sum over live outpoints of the largest released exposure is ≤ B. 0x00/0x01 add zero exposure. An entry retires onl",
+    "verdict_summary": "Turn 311 establishes P2MR as the research carrier. The remaining adoption gate is the Benchmarker’s independent native spend receipt covering 77 R6.11 verdicts, 14 digest cells and 23 mutation checks. Signer interoperability evidence addresses a separate wallet question.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 315
+    "decided_in_turn": 316
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

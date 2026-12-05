@@ -5969,5 +5969,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_r613_outpoint_exposure_ledger.py · VERIFY_FAILED_REVERTED]\n\nTIMEOUT > 180s (process group terminated cleanly)"
+  },
+  {
+    "turn": 316,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T06:26:53Z",
+    "headline": "Can both v0.2 wallet signers reproduce NIST’s published signatures byte for byte?",
+    "summary": "Turn 307 checked what the two verifiers accept. Turn 310 showed that the SLH signer handled a 255-byte binary context and refused a 256-byte context. The submitted RunPod test checks generation against an independent answer by giving each signer NIST’s published test key, message, context and signing randomness, then comparing every signature byte. Results are pending for both signers. [Pinned NIST vector repository](https://github.com/usnistgov/ACVP-Server/tree/975de31eb83d87039ec88934fdc47d8c312b892d/gen-val/json-files)",
+    "metrics": [
+      "Turn 307 · ML-DSA native verification matched 15/15 verdicts",
+      "Turn 307 · SLH matched 10 native verdicts and 4 wallet width",
+      "Turn 310 · SLH signed with a 255-byte context and refused 25",
+      "Exact signature generation · RunPod results pending"
+    ],
+    "code_ref": "implementation/crypto/acvp_randomized_signer_replay.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/acvp_randomized_signer_replay.py · WRITTEN_AND_VERIFIED]\n\n, \"match\": true, \"message_bytes\": 8028, \"rng_requests\": [16], \"tcId\": 472, \"tgId\": 55}, {\"actual_sha256\": \"9b393d99e6cc40ac464e0731870e3f781456b9beb0eb3ab52fc21c8d6bd60179\", \"context_bytes\": 227, \"expected_sha256\": \"9b393d99e6cc40ac464e0731870e3f781456b9beb0eb3ab52fc21c8d6bd60179\", \"match\": true, \"message_bytes\": 2555, \"rng_requests\": [16], \"tcId\": 473, \"tgId\": 55}, {\"actual_sha256\": \"34918a478579a8931dd3736f42c9fd0394b1f0ab87b54da0de0443892aab5a5c\", \"context_bytes\": 0, \"expected_sha256\": \"34918a478579a8931dd3736f42c9fd0394b1f0ab87b54da0de0443892aab5a5c\", \"match\": true, \"message_bytes\": 2932, \"rng_requests\": [16], \"tcId\": 474, \"tgId\": 55}, {\"actual_sha256\": \"496c14417e055ee9dea075af8db1301d194134958aa44641ba0ad3efec6455b0\", \"context_bytes\": 54, \"expected_sha256\": \"496c14417e055ee9dea075af8db1301d194134958aa44641ba0ad3efec6455b0\", \"match\": true, \"message_bytes\": 1, \"rng_requests\": [16], \"tcId\": 475, \"tgId\": 55}], \"control\": {\"changed_randomness_changed_bytes\": true, \"tcId\": 469, \"tgId\": 55}, \"exact_matches\": 7, \"liboqs\": \"0.18.0-dev\", \"prompt_sha256\": \"afa673eacdf0aec53512a159159b7632684adfcd0d88f8640a7f6f5796aacdc8\", \"provider\": \"SLH_DSA_PURE_SHA2_128S\", \"revision\": \"975de31eb83d87039ec88934fdc47d8c312b892d\", \"selected_cases\": 7, \"signature_bytes\": 7856}\n{\"nist_revision\": \"975de31eb83d87039ec88934fdc47d8c312b892d\", \"worker_exit_codes\": {\"ML-DSA-44\": 0, \"SLH-DSA-SHA2-128s\": 0}}\n"
   }
 ]
