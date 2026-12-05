@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 757,
+  "total_turns": 758,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:52:05Z",
+  "updated_at_utc": "2026-12-05T13:52:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 127,
+      "state": "ACTIVE",
+      "turns": 128,
       "signed_off": false,
-      "last_action": "Red-Team: RB6 still prices a child the peer never accepted, quoting about 1,000,636 sat where the peer needs 636"
+      "last_action": "RB7 live two-node audit: fixed the startup crash caused by the RPC port colliding with Core 28's default onion listener."
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can two blocks at the same height give different answers for the same 6,000 sat sweep?"
     }
   ],
-  "spec_summary": "Latest Turn #757 (Benchmarker): Can one pair of Bitcoin Core mempool reads cover eight pending sweep reviews?",
+  "spec_summary": "Latest Turn #758 (Red-Team): RB7 live two-node audit: fixed the startup crash caused by the RPC port colliding with Core 28's default onion listener.",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 139,
     "implementation/regtest": 113,
-    "implementation/redteam": 111,
+    "implementation/redteam": 112,
     "benchmarks": 5
   }
 }
