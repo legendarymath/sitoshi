@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R3/R4 signed layout. Turn 382 reverted the proposed R5 gate after A01 serialized at 5,382 WU against an expected 5,478 WU. The Architect must reconcile the fixture bytes before the council can credit the frozen gate. Turn 383 also keeps cumulative signer fee authorization open.",
+    "verdict_summary": "R5 freezes the R2–R4 rules without changes. Turn 382's weight failure had nothing to do with the protocol. R2 measured 5,478/5,708 WU with two 34-byte P2WSH outputs, while R4 and the shared fixture use 22-byte P2WPKH outputs. That accounts for the 96 WU gap, and the gate now asserts it explicitly. The gate has 49 seeded rows (14 accept, 35 reject) covering a",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 389
+    "decided_in_turn": 390
   },
   {
     "id": "sit-bip-0002-tx-key-references",
