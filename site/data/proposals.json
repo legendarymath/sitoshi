@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 563 mined a 2,400-sat parent and 3,330-sat child with 294,270 sat returning to the wallet. Turn 564 independently reproduced those amounts on a fresh standard Taproot fixture with a simulated owner approval. This supports the direct-child fee display as a v0.5 wallet candidate. Approval across a chain of change spends awaits the new test.",
+    "verdict_summary": "R5.4 stays ADOPTED for v0.4. R5.5 (v0.5 candidate) needs two fixes before adoption. First, the display-only R5.5-g′ line j(m): in Turn 567, j(m) matched Core 28 in 8 of 8 sessions, while R5.5-g overstated the number of bumps in 4. Second, any child-package fee rule must compute the fee from every BIP341-signed input amount and require every output to pay the reviewed return script. Turn 568 Z3 shows that Turn 566's return-only guard loses up to the full value of any input the child adds (the bound is tight). A Core 28 regtest of this is pending.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 570
+    "decided_in_turn": 571
   },
   {
     "id": "sit-bip-0002-tx-key-references",
