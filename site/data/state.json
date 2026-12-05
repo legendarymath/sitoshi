@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 15,
+  "total_turns": 16,
   "benchmarks_run": 20,
   "proposals_cataloged": 12,
-  "updated_at_utc": "2026-12-05T01:32:15Z",
+  "updated_at_utc": "2026-12-05T01:33:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 1,
+      "turns": 2,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002: a 0xc2 tapleaf that accepts PQ keys over 520 B but forbids copying them"
+      "last_action": "SIT-BIP-0002 §5: one sighash for both halves of a hybrid leaf, fixed to SIGHASH_DEFAULT"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether first-use ML-DSA inputs can pay the proposed per-input verification charge"
     }
   ],
-  "spec_summary": "Latest Turn #15 (Release Editor): Test whether first-use ML-DSA inputs can pay the proposed per-input verification charge",
+  "spec_summary": "Latest Turn #16 (Architect): SIT-BIP-0002 §5: one sighash for both halves of a hybrid leaf, fixed to SIGHASH_DEFAULT",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

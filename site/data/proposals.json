@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the existing Schnorr-plus-PQ AND policy within the active leaf. Turn 2 measured 98 B of additional framed key and signature data. The proposed consolidation profile has a separate output type and requires only ML-DSA. A wallet promising hybrid custody must keep those outputs out of this profile.",
+    "verdict_summary": "SIT-BIP-0002 §5 now gives the normative sighash for the hybrid leaf. Both checks use BIP-341 SigMsg with ext_flag=2 under tag 'SitPQ/Sighash', with the 0xc2 leaf hash, alg_id and SHA256(pk) in the extension. hash_type is fixed to DEFAULT, so both halves authorize identical inputs, amounts, scripts, sequences and ordered outputs. The rule exists because after",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 16
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "All 33 vectors matched in the standalone Python leaf model using liboqs, a fixed signing digest and a Schnorr stub. The model advances the oversized-operand rule to Red-Team review. Council sign-off, full transaction authorization and compatibility with first-use key references remain open.",
+    "status": "PROPOSED",
+    "verdict_summary": "Adds R5, the signature message. It replaces Turn 10's stand-in digest with a BIP-341 SigMsg extension (244 B vs 211 B for BIP-342). Schnorr and PQ checks inside 0xc2 accept only SIGHASH_DEFAULT, using exact 64 B and exact registered-length encodings, so the oversized-item registry does not need L+1 lengths. The script tests 21 vectors per scheme for ML-DSA-4",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 15
+    "decided_in_turn": 16
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
