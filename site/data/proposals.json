@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1278 verified the R7.10 direct-opening budget of 968 per trace column for offsets {0,1} with zero out-of-domain reads. Turn 1280 verified a separate five-offset compression layout at 2,420 points. The five-offset layout falls outside R7.10. SR1-F16 remains open pending a complete recovery AIR manifest, its degree certificate and independent Red-Team review.",
+    "verdict_summary": "Turn 1278 verified the R7.10 two-offset rule on its fixtures, with 968 required trace masks against 8,192 carried. Turn 1277 measured 56,880 bytes for the smallest shared opening across four panels, already above the 30 KiB recovery target. Turn 1281 produced no wider-window result. Keep the release veto pending review of the integrated recovery circuit, transcript privacy and serialized proof.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1283
+    "decided_in_turn": 1284
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
