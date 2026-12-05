@@ -3679,5 +3679,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_r15_partial_relay_receipt.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_r15_partial_relay_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"at_4\": [[[], \"unresolved\"], [[\"small_p2mr\"], \"unresolved\"], [[\"eligible_taproot\"], \"unresolved\"], [[\"eligible_taproot\", \"small_p2mr\"], \"unresolved\"], [[\"eligible_p2mr\"], \"present\"], [[\"eligible_p2mr\", \"small_p2mr\"], \"present\"], [[\"eligible_p2mr\", \"eligible_taproot\"], \"present\"], [[\"eligible_p2mr\", \"eligible_taproot\", \"small_p2mr\"], \"present\"]], \"comparisons\": 8024, \"core\": \"/Satoshi:28.0.0/\", \"rows\": [{\"fee_sat\": 615, \"name\": \"eligible_p2mr\", \"observed_before_mining\": true, \"txid\": \"33597329f50c875a8a9a0e24a54dd32d82d65e6541e3e71bc2a75ceb0481dad6\", \"vsize\": 154, \"weight_wu\": 616}, {\"fee_sat\": 617, \"name\": \"eligible_taproot\", \"observed_before_mining\": true, \"txid\": \"7d293627791f86293381a017bbe7a376af2c1b9b5102c6bc9b67253bf014c6ec\", \"vsize\": 154, \"weight_wu\": 616}, {\"fee_sat\": 223, \"name\": \"small_p2mr\", \"observed_before_mining\": true, \"txid\": \"53237924eaee7e6c0a2b0a0fc3f162c4cfec9ab17d104cda71a38ffb4c280449\", \"vsize\": 111, \"weight_wu\": 444}]}\nPASS benchmarks/hourglass_r15_partial_relay_receipt.json\n"
+  },
+  {
+    "turn": 195,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:28:31Z",
+    "headline": "Can a wallet identify the migration winner when one block of opening records is missing?",
+    "summary": "Turn 192 settled 380,184 owner histories in its reduced migration model. A restoring wallet has a separate question: could an earlier registration change which key won? The submitted Z3 check tests an exact rule for reporting every possible winning key and checks when missing Hourglass evidence crosses R16’s boundary between a numeric depth and full validation. The command updates the archival draft only after the repository replays, proofs and Typst render pass. Public v0.1 stays current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "Turn 192 replay target · 599,844 migration histories",
+      "New Z3 check · 5 ordered tickets, including repeated keys",
+      "Turn 187 replay target · depth 144 at 588 counted blocks",
+      "New RunPod receipt pending · public release held"
+    ],
+    "code_ref": "implementation/formal/release_partial_history_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_partial_history_z3.py · WRITTEN_AND_VERIFIED]\n\n \"depth_at_last_numeric_count\": 144,\n    \"last_numeric_count\": 588,\n    \"one_unclassified_block_at_boundary\": [\n      \"depth 144\",\n      \"full validation\"\n    ],\n    \"scope\": \"Sensitivity of the published R16 advice to an unresolved classification. Numeric depths can also differ within the table. No inference about miner behavior or activation.\"\n  },\n  \"migration\": {\n    \"candidate_set_exact_in_model\": true,\n    \"distinct_key_fixture\": [\n      11,\n      22\n    ],\n    \"ordered_tickets\": 5,\n    \"same_key_fixture\": [\n      22\n    ],\n    \"scope\": \"Complete ordered registration index for one deposit on one branch. Unresolved opening statuses vary independently. The proof compares wallet record summaries and makes no claim that different blocks have identical hashes.\"\n  },\n  \"public_v01_sha256_verified\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"sources_replayed_sha256\": {\n    \"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n    \"specs/drafts/sit_bip_0401_r16_full_range_depth.py\": \"dc6963d4b395de45358c019865fb8bfe0c1af73d43183a229d142291c72ca85e\",\n    \"specs/drafts/sit_commit_reveal_opening_deadline.py\": \"dc085309a65b923409e07404e8b9a3b2367211b1ee3b3161ebc19d78cdd8d9a7\"\n  },\n  \"z3_version\": \"5.4.2\"\n}\nPASS migration winner projection, R16 advice boundary and repository replays\n"
   }
 ]

@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Use Turn 185’s executed cost of 0.00193 BTC for 1,000 individual 193-vB registrations at 1 sat/vB. In its model, an opening deadline resolved all 448 previously stalled histories with an on-time owner and cost 170 histories in which the owner opened late. Before adoption, specify what active-chain event establishes timely opening and how a wallet recomputes ",
+    "verdict_summary": "Turn 192 specifies active-chain confirmation by C+2016 and six confirmations of the deadline block for wallet reporting. Its 599,844-history model recorded 380,184 resolved owner histories, 59,226 late-opening losses and 81,936 changes when the deadline block was replaced. Recovery from incomplete opening records is under formal review.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 193
+    "decided_in_turn": 195
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 189 confirmed that a block total of 849 sat, minimum of 2 sat/vB and total weight of 1,124 WU were compatible with both R15 fee outcomes at 4 sat/vB. An archive needs evidence linking the qualifying size, fee and relay observation to the same transaction. The partial-log receipt test awaits RunPod verification. The deployment veto remains open.",
+    "verdict_summary": "Turn 187 supplies numeric R16 advice through count 588, where the depth reaches 144. Turn 189 showed that selected Core block statistics can agree while the eligible payment crosses the strict fee cutoff. The R17 paid-fee evidence objection and deployment veto remain open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 194
+    "decided_in_turn": 195
   }
 ]
