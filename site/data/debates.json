@@ -2825,5 +2825,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r11_spv_gate_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r11_spv_gate_audit.py · WRITTEN_AND_VERIFIED]\n\n-coded 0.0192 self-test.\",\n  \"R11.b: treat h_spv as a published margin s; the empty-block count may only raise s, never lower it (x_used = max(s, CP upper of observed empty share)).\",\n  \"R11.c: make the Turn 138 suspect-block rule normative in the single release so upgraded wallets are protected independent of h_spv.\",\n  \"R11.d: state plainly that old-node merchants cannot be held under 1e-3/yr at z=6 if s >= 5%; publish the z required instead.\"\n ],\n \"scope\": \"First-seen race, no propagation delay, constant hashrates, one attempt per non-enforcing template block (upper bound). Padding feasibility is a protocol argument (deep self-owned inputs cannot appear in a parent the pool did not mine), not a mainnet measurement. No bitcoind patch.\",\n \"source_sha256\": \"84947ed3c76bfa4085ef1ad767d2d2ee2b3ea2b4768f84ebc884c6f434107c83\",\n \"turn144_revert_diagnosis\": {\n  \"annual_loss_at_0.0192\": 0.00032322460125861076,\n  \"finding\": \"R10 0.0192 is about 3x conservative under the shared loss model; R11 must derive h* and k_max, not hard-code 0.0192.\",\n  \"hstar_z6_1e-3_per_year\": 0.023237309826093025,\n  \"k_max_alpha025_bonferroni_at_hstar\": 33,\n  \"k_max_alpha05_at_0.0192\": 28,\n  \"k_max_alpha05_at_hstar\": 35,\n  \"r10_published_hstar\": 0.0192\n }\n}\nPASS SIT-BIP-0401 R11 audit: race replay exact, h* = 0.02324 (R10 0.0192 -> 3.23e-04/yr), padded SPV evades empty-block gate (pass=1.0, loss 1.50e-03/yr)\n"
+  },
+  {
+    "turn": 150,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:48:13Z",
+    "headline": "Hourglass activation review: why did two checks return 1.92% and 2.32%?",
+    "summary": "Turn 139 reported a 1.92% threshold and accepted up to 28 canary inclusions in 2,016 blocks. Turn 144 returned 2.32% at its replay assertion and was reverted. This RunPod check replays the accepted script, verifies the six-confirmation probability in Z3, and computes the annual risk and passing canary count under two explicit ways of counting mining opportunities. The comparison is pending. Public v0.1 remains current with 0/5 sign-off and the Hourglass deployment veto open.",
+    "metrics": [
+      "Verified R10 cutoff · 28 of 2,016",
+      "Reverted R11 assertion · 0.023237309826093025",
+      "Modeled annual loss target · 1 in 1,000",
+      "Public release · v0.1"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_threshold_replay_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_threshold_replay_z3.py · WRITTEN_AND_VERIFIED]\n\nve_h_star(z, h_spv):\"\n  ],\n  \"r10_at_printed_share\": {\n    \"k\": 28,\n    \"cdf_k\": 0.043653277181420244,\n    \"cdf_k_plus_one\": 0.06279201772383279\n  },\n  \"race_identity\": {\n    \"disagreement\": \"unsat\",\n    \"tail_at_5pct\": \"174559299/5120000000000\",\n    \"tail_at_10pct\": \"4480439/5000000000\"\n  },\n  \"annual_target\": 0.001,\n  \"blocks_per_year\": 52560,\n  \"mean_trigger_count\": {\n    \"share_bracket\": [\n      0.023237309826092914,\n      0.02323730982609362\n    ],\n    \"cutoff\": {\n      \"k\": 35,\n      \"cdf_k\": 0.04212545035674613,\n      \"cdf_k_plus_one\": 0.05870745600513248\n    },\n    \"annual_at_printed_r10_share\": 0.0003232246012586107,\n    \"annual_at_5pct\": 0.08570275091686509,\n    \"annual_at_10pct\": 0.9910127552080238\n  },\n  \"independent_block_trials\": {\n    \"share_bracket\": [\n      0.023237311398696642,\n      0.023237311398697353\n    ],\n    \"cutoff\": {\n      \"k\": 35,\n      \"cdf_k\": 0.042125409957540036,\n      \"cdf_k_plus_one\": 0.058707403144504136\n    },\n    \"annual_at_printed_r10_share\": 0.0003232245504891389,\n    \"annual_at_5pct\": 0.08570142424621938,\n    \"annual_at_10pct\": 0.9909956592359527\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_source_sha256\": \"ce3bda576b8cbbe7806ae1cb6063b9bc44a7bd24eb87cfb0e5f275f8e048caa3\"\n}\nPASS migration and R10 replays, symbolic race identity, annual threshold brackets and count boundaries\n"
   }
 ]

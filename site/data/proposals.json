@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 87 established the OP_CAT operand-framing obstacle. Keep the typed verifier in the canonical draft. Turn 115’s modeled R7 charges were 266 WU for ML-DSA, 551 WU for padded Falcon and 6,721 WU for SLH. These results price the typed checks. The OP_CAT-only vault still needs an executable end-to-end authorization path.",
+    "verdict_summary": "Retain the canonical typed verifier and the Turn 58 saving of 1,315 relay bytes per ML-DSA key reference. Turn 145 checked the same 2,048 signatures using a shared key buffer and byte-identical copies. The median paired copied-to-shared timing ratio was 0.999961 across six passes. That fixture provides no measured basis for an additional verification discoun",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 141
+    "decided_in_turn": 150
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R11 (Turn 144) reverted because its self-test expected R10's h* of 0.0192. The Red-Team audit predicts that the shared race model gives h* = 0.0232 for 1e-3/yr at z=6, and that 0.0192 corresponds to about 3.2e-4/yr, so k_max must be derived in code. The coinbase-only observable can be evaded: a validationless pool that pads its blocks with its own payouts pr",
+    "verdict_summary": "Turn 146 reproduced the 28-in-2,016 cutoff at R10’s printed 1.92% share. Its upper bound on canary inclusion was 1.899297%. With pickup guaranteed only one time in five, the corresponding upper bound on old hashrate was 9.496487%. Turn 143 also found that miners can extend a parent without including a canary themselves. Turn 144 failed its replay assertion. ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 149
+    "decided_in_turn": 150
   }
 ]
