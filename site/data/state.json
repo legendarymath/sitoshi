@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.6",
-  "consensus_signed": 5,
+  "current_version": "v0.7",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 846,
+  "total_turns": 847,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:32:13Z",
+  "updated_at_utc": "2026-12-05T15:33:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 184,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can a dormant P2PK owner pay the migration fee from a capped withdrawal?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 136,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "DR-1: only a pre-quantum CR-R4 commitment can authorize recovery of a dormant P2WPKH wallet that never enrolled"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 198,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can a restored wallet find a migration commitment when the sponsor creates no change?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 143,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team: DR-1's 'pre-quantum' CR-R4 commitment expires after 2016 blocks, so it cannot recover a dormant wallet"
     },
     {
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 185,
-      "signed_off": true,
-      "last_action": "Can a restored wallet verify a sponsored commitment from a smaller receipt?"
+      "state": "ACTIVE",
+      "turns": 186,
+      "signed_off": false,
+      "last_action": "Council approves v0.7 for release with verified wallet receipts and dormant-funding limits"
     }
   ],
-  "spec_summary": "Latest Turn #846 (Red-Team): Red-Team: DR-1's 'pre-quantum' CR-R4 commitment expires after 2016 blocks, so it cannot recover a dormant wallet",
+  "spec_summary": "Latest Turn #847 (Release Editor): Council approves v0.7 for release with verified wallet receipts and dormant-funding limits",
   "repo_counts": {
-    "specs/releases": 7,
+    "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 155,
     "implementation/consensus": 41,
-    "implementation/formal": 157,
+    "implementation/formal": 158,
     "implementation/regtest": 132,
     "implementation/redteam": 127,
     "benchmarks": 5

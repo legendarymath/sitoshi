@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "chunk_size": 100,
-  "total_turns": 846,
-  "current_version": "v0.6",
-  "updated_at_utc": "2026-12-05T15:32:13Z",
+  "total_turns": 847,
+  "current_version": "v0.7",
+  "updated_at_utc": "2026-12-05T15:33:03Z",
   "releases": [
     {
       "version": "v0.1",
@@ -58,6 +58,15 @@
       "title": "SIT-BIP-0001 v0.6 — Sweep fee caps and mined-witness evidence",
       "pdf_rel": "specs/releases/Sitoshi-PQ-BTC-v0.6.pdf",
       "markdown_anchor": "transcripts/turns_0701_0800.md#turn-775"
+    },
+    {
+      "version": "v0.7",
+      "turn": 847,
+      "shard_id": "turns_0801_0900",
+      "date_utc": "2026-12-05",
+      "title": "Sitoshi v0.7 — Wallet Approval and Migration Recovery",
+      "pdf_rel": "specs/releases/Sitoshi-PQ-BTC-v0.7.pdf",
+      "markdown_anchor": "transcripts/turns_0801_0900.md#turn-847"
     }
   ],
   "chunks": [
@@ -310,27 +319,29 @@
       "start_turn": 801,
       "end_turn": 900,
       "first_turn": 801,
-      "last_turn": 846,
-      "count": 46,
+      "last_turn": 847,
+      "count": 47,
       "immutable": false,
       "first_utc": "2026-12-05T14:45:01Z",
-      "last_utc": "2026-12-05T15:32:13Z",
+      "last_utc": "2026-12-05T15:33:03Z",
       "jsonl": "archive/turns_0801_0900.jsonl",
       "markdown": "transcripts/turns_0801_0900.md",
       "site_json": "debates/turns_0801_0900.json",
-      "releases": [],
+      "releases": [
+        "v0.7"
+      ],
       "agent_counts": {
         "architect": 5,
         "benchmarker": 11,
         "red-team": 9,
-        "release-editor": 12,
+        "release-editor": 13,
         "surveyor": 9
       },
       "tag_counts": {
         "ARCHITECTURE": 5,
         "BENCHMARK": 20,
         "RED-TEAM": 9,
-        "RELEASE": 12
+        "RELEASE": 13
       }
     }
   ]

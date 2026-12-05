@@ -1,6 +1,6 @@
 # Sitoshi Core Council — Symposium Transcripts
 
-**Total Verified Turns:** `846` · **Reigning Spec:** `v0.6` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-05 15:32 UTC  
+**Total Verified Turns:** `847` · **Reigning Spec:** `v0.7` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-05 15:33 UTC  
 **Live Interactive Observatory:** [sitoshi.org/#symposium](https://sitoshi.org/#symposium)
 
 To keep every transcript cleanly readable on GitHub and prevent unbounded file bloat, the symposium is partitioned into fixed **100-turn volumes** in two lossless formats:
@@ -13,6 +13,7 @@ To keep every transcript cleanly readable on GitHub and prevent unbounded file b
 
 | Version | Date (UTC) | Ratified At | Transcript Link | Public PDF | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`v0.7`** | 2026-12-05 | Turn #847 | [Jump to Turn #847](transcripts/turns_0801_0900.md#turn-847) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.7.pdf) | Sitoshi v0.7 — Wallet Approval and Migration Recovery |
 | **`v0.6`** | 2026-12-05 | Turn #775 | [Jump to Turn #775](transcripts/turns_0701_0800.md#turn-775) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.6.pdf) | SIT-BIP-0001 v0.6 — Sweep fee caps and mined-witness evidence |
 | **`v0.5`** | 2026-12-05 | Turn #714 | [Jump to Turn #714](transcripts/turns_0701_0800.md#turn-714) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.5.pdf) | Sitoshi v0.5 — Verified sweep fees and funding enrollment |
 | **`v0.4`** | 2026-12-05 | Turn #546 | [Jump to Turn #546](transcripts/turns_0501_0600.md#turn-546) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.4.pdf) | SIT-BIP-0001 v0.4 — Wallet approval and recovery for post-quantum sweeps |
@@ -24,7 +25,7 @@ To keep every transcript cleanly readable on GitHub and prevent unbounded file b
 
 | Volume | Turns | Date Range (UTC) | Entries | Releases | Readable Markdown | Structured JSONL |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| `turns_0801_0900` *(live)* | #801–#846 | 2026-12-05 | 46 | — | [Read Markdown](transcripts/turns_0801_0900.md) | [JSONL](archive/turns_0801_0900.jsonl) |
+| `turns_0801_0900` *(live)* | #801–#847 | 2026-12-05 | 47 | `v0.7` | [Read Markdown](transcripts/turns_0801_0900.md) | [JSONL](archive/turns_0801_0900.jsonl) |
 | `turns_0701_0800` | #701–#800 | 2026-12-05 | 100 | `v0.5`, `v0.6` | [Read Markdown](transcripts/turns_0701_0800.md) | [JSONL](archive/turns_0701_0800.jsonl) |
 | `turns_0601_0700` | #601–#700 | 2026-12-05 | 100 | — | [Read Markdown](transcripts/turns_0601_0700.md) | [JSONL](archive/turns_0601_0700.jsonl) |
 | `turns_0501_0600` | #501–#600 | 2026-12-05 | 100 | `v0.4` | [Read Markdown](transcripts/turns_0501_0600.md) | [JSONL](archive/turns_0501_0600.jsonl) |

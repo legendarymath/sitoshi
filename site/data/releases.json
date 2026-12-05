@@ -1,5 +1,22 @@
 [
   {
+    "version": "v0.7",
+    "date_utc": "2026-12-05",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Sitoshi v0.7 — Wallet Approval and Migration Recovery",
+    "summary": "This edition records which mined signatures qualify for detached wallet approval, what a restored wallet must retain to verify a sponsored migration commitment, and how fee funding can expose a dormant key.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.7.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "b77de0c3a45e01e866d7f60ff862d2376de2dab3612b51a5ce8bbf0784ea6334",
+    "highlights": [
+      "AS-5 passed independent review on 318 variants. On each tested spend path, 9 of 49 mixed hash-type pairs qualified for detached wallet approval.",
+      "A restored wallet verified active-chain inclusion and the exact commitment digest from 288-byte and 319-byte receipts. A separate regtest located a no-change commitment through a spent sponsor input.",
+      "A second fee coin sharing the protected key exposed that key before confirmation. The specification records the competing-commitment risk and the limits of recovery evidence for owners who never enrol",
+      "SIT-BIP-0102 supports retiring an old signing journal after a verified durable handoff under the tested storage assumptions. A general confirmation-depth deletion rule remains open."
+    ]
+  },
+  {
     "version": "v0.6",
     "date_utc": "2026-12-05",
     "status": "PUBLISHED_PDF",
