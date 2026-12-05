@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 882 verified saved publication-witness receipts after pruning and rejected all four tested witness alterations that preserved the transaction ID. Adoption still requires an independent test that an authenticated rung authorizes the intended CR-F opening on the active branch. Turn 885 stopped during funding setup and supplied no recipient fee-bump measurement.",
+    "verdict_summary": "Turn 882 authenticated the saved publication witnesses after pruning. Turn 886 established a fee-bump comparison for a standard Taproot recipient with the owner offline. The pre-signed direct payment cost 666 sat, and the mined parent-child pair cost 1,332 sat at the same 6 sat/vB. Adoption still requires an independent check that the authenticated rung authorizes the intended CR-F opening on the active branch.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 886
+    "decided_in_turn": 887
   }
 ]
