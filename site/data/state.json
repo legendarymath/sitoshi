@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 868,
+  "total_turns": 869,
   "benchmarks_run": 49,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:53:27Z",
+  "updated_at_utc": "2026-12-05T15:55:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 204,
+      "turns": 205,
       "signed_off": true,
-      "last_action": "Can a sponsor relay a dormant wallet’s reserve ladder with one OP_RETURN per rung?"
+      "last_action": "Which reserve rungs can a dormant wallet relay when it has only the sponsor’s first transaction?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Does the dormant-wallet fee ladder still save money after the sponsor pays for its extra outputs?"
     }
   ],
-  "spec_summary": "Latest Turn #868 (Architect): DR-1 R4: key the exposure index by x-coordinate, which closes three exposure paths CK-1 still misses",
+  "spec_summary": "Latest Turn #869 (Benchmarker): Which reserve rungs can a dormant wallet relay when it has only the sponsor’s first transaction?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 159,
     "implementation/consensus": 41,
     "implementation/formal": 160,
-    "implementation/regtest": 138,
+    "implementation/regtest": 139,
     "implementation/redteam": 130,
     "benchmarks": 5
   }
