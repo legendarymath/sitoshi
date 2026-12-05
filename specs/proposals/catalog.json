@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1199 completed the whole-approval benchmark with 12 paired payments, a 256 B public cache and standard 7,856 B signatures. For wallet key 1, setup cost 18,132,368 ns and the median paired saving was 17,075,829 ns, giving an estimated payback of two approvals on the pinned host. Physical-device latency, memory and leakage remain open.",
+    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s for independently keyed spends. In Turn 1247’s 1,024-input independent-key run, both shared-path encodings saved zero bytes and occupied 8,044,551 framed bytes. Shared-wallet compression must be evaluated on its own key distribution. Physical-signer leakage remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1206
+    "decided_in_turn": 1254
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1252 verified exact mask thresholds for 64 distinct second-fold sites under its specified challenge pairs. In degree 9, 1,017 coefficients gave rank 576 and one fewer gave 575. In degree 10, 1,018 gave rank 640 and one fewer gave 639. Neighboring-layer observations change the privacy calculation. The SR1-F14 soundness veto and complete recovery-proof weight remain open.",
+    "verdict_summary": "Turn 1250 verified the 63-join BabyBear tree from supplied leaves. Evaluation checks used 258,615 multiplication rows versus 327,411 for schoolbook checks, but took 146.553 ms versus 115.480 ms in median clear Python replay. The private lookup submission has a separate verification gate. Seed linkage, serialized proof weight and the SR1-F14 soundness veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1253
+    "decided_in_turn": 1254
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
