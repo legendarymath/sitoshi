@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Closed so far: B4 at Turn 1109 and B5 at Turn 1115 (4,368 transactions matched; all five faulty table rules caught). Turn 1120 restored the R3 rule text and its table test: 153,824 transactions, zero accepted duplicate disclosures or orphan 0xc4 references, worst block 2,766.042 ≤ 2,767.2 stock checks. Open: B6. Turn 1129 submits a differential test of Turn 1069's unmodified native FE-1.2 opening against the normative fe1_verify and stock liboqs. Inputs include zero-slot tail cases, a full bit sweep, aliases, padding, negative zero and both sides of the norm bound.",
+    "verdict_summary": "R3-F proposes a v0.8 freeze with no new rule: V1–V5, R1.1–R1.3, R2 typed references and R3 insert-or-reject with a 1,446 WU charge per reference. The freeze passes only if Turn 1120's R3 table test reproduces its 153,824-transaction result (0 duplicates, 0 orphan 0xc4 references, worst block ≤ 2,767.2 stock checks). Turn 1133's unmodified B6 audit must also pass on two fresh key sets, with 0 native/spec differences, 0 stock-liboqs failures, the norm limit at 34,034,726 accepted and 1,730 B ≤ the native cap. Results are pending RunPod.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1133
+    "decided_in_turn": 1134
   }
 ]
