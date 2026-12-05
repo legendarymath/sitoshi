@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 706,
+  "total_turns": 707,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:08:23Z",
+  "updated_at_utc": "2026-12-05T13:08:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 156,
+      "turns": 157,
       "signed_off": true,
-      "last_action": "Hold v0.5 until the sweep signer clears Core’s integer fee boundary"
+      "last_action": "Test the v0.5 signer against Core’s 3,750,004-sat threshold"
     }
   ],
-  "spec_summary": "Latest Turn #706 (Architect): v0.5 handoff R7: the release signer computes Core 28's exact Taproot replacement fee from raw transaction bytes",
+  "spec_summary": "Latest Turn #707 (Release Editor): Test the v0.5 signer against Core’s 3,750,004-sat threshold",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 129,
     "implementation/consensus": 38,
-    "implementation/formal": 132,
+    "implementation/formal": 133,
     "implementation/regtest": 102,
     "implementation/redteam": 104,
     "benchmarks": 4
