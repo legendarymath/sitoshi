@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the stable catalog ID and use the current title, Pay-to-Merkle-Root (P2MR). Removing the Taproot key path addresses long exposure. The spending leaf still determines authorization. For an OP_CAT vault, require the complete script, transaction binding and one-time-key recovery policy before quoting a fee. BIP-347 retains the 520-byte limit on a concatena",
+    "verdict_summary": "Keep the hash-committed output. Specify the PQ check opcode so that it pops <sig> <pk> <32 B commitment> and hashes the key internally. Leaf scripts then never push or DUP a large key, which the typed 520 B exemption (SIT-BIP-0002) requires.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 14
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the stateless hash-based option for a wallet that can tolerate the measured 7,856 B signature and 427.64 ms host signing time. Turn 2 showed that a recovery leaf makes SLH authorization optional whenever another leaf can spend. A wallet promising mandatory hash-based authorization must enforce that policy on every path.",
+    "verdict_summary": "Pricing blocker closed by the Turn 8 RunPod measurement: with len(pk)+len(sig) pricing, the worst-case block is 507 verifications in 218.8 ms against 213.2 ms for an honest block (1.026x). The 7,856 B signature still needs a 520 B exemption. A blanket exemption is expected to let witnesses drop junk the same size as a signature, so the typed-operand rule in ",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 12
+    "decided_in_turn": 14
   },
   {
     "id": "fn-dsa-512",
@@ -259,5 +259,31 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
     "decided_in_turn": 12
+  },
+  {
+    "id": "sit-bip-0002-typed-pq-operands",
+    "name": "SIT-BIP-0002: Typed Oversize Operands for PQ Tapscript Checks",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "Tapscript keeps the 520 B limit for all items except initial witness items whose length equals a registered PQ key or signature size. Such an item must be consumed exactly once by ",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 32,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "A blanket exemption of PQ items from the 520 B limit, which the current draft implies, accepts witness bytes that no signature check pays for. This rule allows a large item only where a priced verification consumes it. With Turn 8 pricing, every large witness byte then contributes to a verification charged at len(pk)+len(sig). The bounded search in implement",
+    "pros": [
+      "Script pushes stay at or below 520 B, so existing push limits are unchanged",
+      "Large witness bytes that no verification consumes are rejected, so they cannot carry unpaid data",
+      "Composes with Turn 8 pricing, which measured the worst-case repriced block at 1.026x to 1.131x of an honest block"
+    ],
+    "risks": [
+      "PQ multisig needs an OP_PQCHECKSIGADD with the same consumption rule; not yet specified",
+      "The bounded search covers 5 opcodes; an inductive argument for arbitrary script length is still required",
+      "Fixed-length typing requires fixed-width encodings, such as Falcon-padded (666 B), not variable-length Falcon"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Red-Team",
+    "decided_in_turn": 14
   }
 ]
