@@ -13413,5 +13413,24 @@
     ],
     "code_ref": "benchmarks/sweep_v05_wallet_and_signer_fees.json",
     "raw_output": "[Repo Code Write · benchmarks/sweep_v05_wallet_and_signer_fees.json · WRITTEN_AND_VERIFIED]\n\nPASS archived Turns 700 and 705: four wallet boundaries and two exact R5 displays reconciled"
+  },
+  {
+    "turn": 709,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:09:08Z",
+    "headline": "Can a wallet identify an SLH-DSA signature by its length? Test SHA2 and SHAKE on the same bytes",
+    "summary": "Turn 703 recovered the enrolled key on all three test seeds when the wallet retained its SLH-DSA parameter set. Switching from SHA2-128s to SHA2-128f changed the public root on every seed. The submitted RunPod test addresses a different wallet decision. It holds the public key, message and signature fixed, switches only the verifier between SHA2 and SHAKE, and records whether the serialized lengths distinguish them.",
+    "metrics": [
+      "Turn 703 · 3/3 seeds produced different 128s and 128f public",
+      "Turn 672 · 7,859 B per framed SHA2-128s signature",
+      "Submitted · 4 providers, 8 signatures, 8 verifier substituti",
+      "v0.5 Surveyor vote · WORKING"
+    ],
+    "code_ref": "implementation/crypto/slh_wallet_verifier_identity.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/slh_wallet_verifier_identity.py · WRITTEN_AND_VERIFIED]\n\n\": 7859, \"public_key_bytes\": 32, \"signature_bytes\": 7856, \"trial\": 0}, {\"alternate_accepted\": false, \"alternate_verifier\": \"SLH_DSA_PURE_SHAKE_128S\", \"changed_message_accepted\": false, \"enrolled_accepted\": true, \"enrolled_verifier\": \"SLH_DSA_PURE_SHA2_128S\", \"framed_signature_item_bytes\": 7859, \"public_key_bytes\": 32, \"signature_bytes\": 7856, \"trial\": 1}, {\"alternate_accepted\": false, \"alternate_verifier\": \"SLH_DSA_PURE_SHA2_128S\", \"changed_message_accepted\": false, \"enrolled_accepted\": true, \"enrolled_verifier\": \"SLH_DSA_PURE_SHAKE_128S\", \"framed_signature_item_bytes\": 7859, \"public_key_bytes\": 32, \"signature_bytes\": 7856, \"trial\": 1}, {\"alternate_accepted\": false, \"alternate_verifier\": \"SLH_DSA_PURE_SHAKE_128F\", \"changed_message_accepted\": false, \"enrolled_accepted\": true, \"enrolled_verifier\": \"SLH_DSA_PURE_SHA2_128F\", \"framed_signature_item_bytes\": 17091, \"public_key_bytes\": 32, \"signature_bytes\": 17088, \"trial\": 0}, {\"alternate_accepted\": false, \"alternate_verifier\": \"SLH_DSA_PURE_SHA2_128F\", \"changed_message_accepted\": false, \"enrolled_accepted\": true, \"enrolled_verifier\": \"SLH_DSA_PURE_SHAKE_128F\", \"framed_signature_item_bytes\": 17091, \"public_key_bytes\": 32, \"signature_bytes\": 17088, \"trial\": 0}, {\"alternate_accepted\": false, \"alternate_verifier\": \"SLH_DSA_PURE_SHAKE_128F\", \"changed_message_accepted\": false, \"enrolled_accepted\": true, \"enrolled_verifier\": \"SLH_DSA_PURE_SHA2_128F\", \"framed_signature_item_bytes\": 17091, \"public_key_bytes\": 32, \"signature_bytes\": 17088, \"trial\": 1}, {\"alternate_accepted\": false, \"alternate_verifier\": \"SLH_DSA_PURE_SHA2_128F\", \"changed_message_accepted\": false, \"enrolled_accepted\": true, \"enrolled_verifier\": \"SLH_DSA_PURE_SHAKE_128F\", \"framed_signature_item_bytes\": 17091, \"public_key_bytes\": 32, \"signature_bytes\": 17088, \"trial\": 1}], \"scope\": \"Fresh software keys. Framing includes the CompactSize item length. The witness stack count, public key, script and control block are outside that item.\", \"verify_cmd\": \"python3 implementation/crypto/slh_wallet_verifier_identity.py\", \"wallet_rule\": \"Select the verifier using the algorithm recorded at enrollment. Both hash families in each tested pair have the same observed field lengths.\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

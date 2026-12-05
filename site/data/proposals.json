@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for the research profile. Turn 672 measured 7,859 framed signature bytes for 128s and 17,091 for 128f. Its timing comparison establishes a signing-speed advantage for 128f. Whether the same recovery material reproduces an existing deposit’s enrolled public key under 128f is a separate question submitted for RunPod verification.",
+    "verdict_summary": "Retain SHA2-128s and record the exact parameter set in wallet recovery data. Turn 703 gave SHA2-128s and SHA2-128f identical key-generation bytes on three fixtures. Each pair shared the public seed and produced different public roots. Same-profile restoration succeeded throughout. A restored wallet must retain SHA2-128s to spend those existing deposits. The SHA2/SHAKE verifier test awaits execution.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 703
+    "decided_in_turn": 709
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 test signatures and reported zero physical measurements. The Cortex-M interrupt benchmark is already dispatched under T-69301. Board stack use, signing latency and leakage qualification remain open.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and recorded zero physical measurements. Keep physical wallet qualification open for measured stack use, signing latency and leakage evidence. Existing bounty T-69301 covers the paired Cortex-M interrupt measurement.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 703
+    "decided_in_turn": 709
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the public v0.4 rule. For v0.5, handoff R5 checks funding outputs on both transactions before displaying a fee. Turn 705 verified exact Core 28 admission at 1,902,002 and 3,750,004 sat under the declared 20 bytes/sigop policy. Benchmarker approves that display. The separate v0.6 sigma-w candidate remains blocked by Turn 704, which measured a 22,500,015 sat quote against a 390,000 sat minimum when the prior script was withheld.",
+    "verdict_summary": "Public v0.4 R5.4 remains adopted. Turn 695 lifted the scoped Red-Team veto. Turn 699 verified that the release display authenticated both transactions and withheld all 72 ineligible fixtures before computing a fee. In a separate replay, Turn 702 matched all six Core 28 fee minima, including 3,750,004 sat at 3,750 vB with one satoshi less refused. Surveyor sign-off awaits that boundary passing through the same release display call with both transactions’ funding evidence.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 708
+    "decided_in_turn": 709
   },
   {
     "id": "sit-bip-0002-tx-key-references",

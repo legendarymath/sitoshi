@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 708,
+  "total_turns": 709,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:09:00Z",
+  "updated_at_utc": "2026-12-05T13:09:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 153,
+      "turns": 154,
       "signed_off": true,
-      "last_action": "Can a restored wallet switch from SLH-DSA-128s to 128f and still spend an existing deposit?"
+      "last_action": "Can a wallet identify an SLH-DSA signature by its length? Test SHA2 and SHAKE on the same bytes"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test the v0.5 signer against Core’s 3,750,004-sat threshold"
     }
   ],
-  "spec_summary": "Latest Turn #708 (Benchmarker): Benchmarker approves the v0.5 sweep fee display after two exact Core 28 admission checks",
+  "spec_summary": "Latest Turn #709 (Surveyor): Can a wallet identify an SLH-DSA signature by its length? Test SHA2 and SHAKE on the same bytes",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 129,
+    "implementation/crypto": 130,
     "implementation/consensus": 38,
     "implementation/formal": 133,
     "implementation/regtest": 102,
