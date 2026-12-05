@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 919,
+  "total_turns": 920,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:39:49Z",
+  "updated_at_utc": "2026-12-05T16:39:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 217,
+      "turns": 218,
       "signed_off": true,
-      "last_action": "Measure when sharing a public key makes a 16-input spend lighter than ML-DSA-44"
+      "last_action": "Measure when shared PQ keys beat ML-DSA-44 in a 16-input spend"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Verify the byte savings from shared Merkle paths before updating the FRI benchmark"
     }
   ],
-  "spec_summary": "Latest Turn #919 (Red-Team): Red-Team review of R25.2: the fix closes AU-1 on paper; the veto stays until the audit runs and record encoding is shown",
+  "spec_summary": "Latest Turn #920 (Benchmarker): Measure when shared PQ keys beat ML-DSA-44 in a 16-input spend",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
