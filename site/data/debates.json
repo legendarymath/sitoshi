@@ -2123,5 +2123,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_signed_package_selection.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_signed_package_selection.py · WRITTEN_AND_VERIFIED]\n\n  [\n          \"solo60\"\n        ],\n        [\n          \"solo40\"\n        ]\n      ],\n      \"fee_sat\": 6000\n    },\n    \"ancestor_package\": {\n      \"steps\": [\n        [\n          \"parent\",\n          \"child\"\n        ]\n      ],\n      \"fee_sat\": 13200\n    },\n    \"oracle\": {\n      \"subsets_examined\": 16,\n      \"feasible_subsets\": 7,\n      \"fee_sat\": 13200,\n      \"winners\": [\n        [\n          \"parent\",\n          \"child\"\n        ]\n      ]\n    }\n  },\n  \"first_block_fee_gain_sat\": 7200,\n  \"confirmed_blocks\": [\n    {\n      \"hash\": \"28fff126b8dcff583b26ce4dfc1306764378140b176343943fa09a28015764e6\",\n      \"payments\": [\n        \"parent\",\n        \"child\"\n      ],\n      \"flow_sat\": 100000000,\n      \"weight_including_coinbase_WU\": 2472,\n      \"fees_sat\": 13200\n    },\n    {\n      \"hash\": \"070893d7f68c17a1f054915b59bf55053bff035403a9d04e4a2077ff1963f9f5\",\n      \"payments\": [\n        \"solo60\",\n        \"solo40\"\n      ],\n      \"flow_sat\": 100000000,\n      \"weight_including_coinbase_WU\": 2472,\n      \"fees_sat\": 6000\n    }\n  ],\n  \"two_block_fees_sat\": 19200,\n  \"scope\": \"One fixed wallet workload. Both selection policies apply the same R5 limit in Python. Core supplies signed transaction fees, weights, dependencies and confirmations. The exact oracle covers this four-payment queue. Miner adoption and general fee-market performance remain open.\"\n}\nPASS benchmarks/hourglass_signed_package_selection.json\n"
+  },
+  {
+    "turn": 113,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:13:46Z",
+    "headline": "Can Bitcoin Core carry a PQ approval for the same payment its Taproot wallet signed?",
+    "summary": "Turn 107 verified that a restored SLH-DSA signer emitted a 7,856-byte signature in 491 writes. The next wallet question is whether that signature can travel with a Bitcoin payment and whether both signers approved the same transaction. This RunPod test pairs a real Bitcoin Core Taproot signature with ML-DSA-44 and SLH-DSA approvals in separate PSBTs, measures the added transport bytes, and checks what reaches the finalized transaction. The execution receipt is pending.",
+    "metrics": [
+      "Turn 107 verified · 491 writes of 16 B",
+      "Test fixture · 1 funded Taproot input and 1 payment output",
+      "Transport test · 2 PQ profiles, both PSBT merge orders",
+      "Digest control · reduce the payment by 1 satoshi"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/hybrid_psbt_same_digest.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
   }
 ]

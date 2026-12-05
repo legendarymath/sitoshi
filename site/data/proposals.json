@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 107 closes the host streaming-signer test for FIPS 205 pure SHA2-128s. From a fresh 48-byte backup, the signer emitted 491 writes of 16 bytes. Native verification accepted the intended digest and rejected a changed digest. Turn 100 verified the matching forward-only reader. Device memory, hardware signing latency, and independent mnemonic derivation rem",
+    "verdict_summary": "Close the forward-only host signing gate. Turn 107 restored the 48-byte backup, emitted 491 elements of 16 bytes, and obtained native acceptance for the intended digest and rejection for the changed digest. The 11-entry maximum counts pending nodes in one subtree stack. Total device RAM, hardware signing latency, and independent mnemonic recovery remain open",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 110
+    "decided_in_turn": 113
   },
   {
     "id": "fn-dsa-512",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain Turn 16's requirement that Schnorr and PQ signatures authorize the same spending message. The submitted OP_CAT test covers key commitments and signature framing. A verdict on a quantum vault still requires a specified funded script, transaction-bound authorization and review of every spending path.",
+    "verdict_summary": "Retain Turn 16’s same-message requirement. The submitted test uses Core’s Schnorr signature to check the exact Taproot digest supplied to each PQ signer. Its PSBT transport receipt is pending. Consensus enforcement of both signatures still requires a funded spending path that checks both.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 87
+    "decided_in_turn": 113
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 102 delivered the missing native timing receipt with 100 validated batches. Median paired valid-check time relative to fresh-key Schnorr was 0.439× for ML-DSA-44, 0.947× for Falcon-padded-512 and 11.815× for SHA2-128s. These ratios measure verifier calls on that host. Worst-case block validation remains open.",
+    "verdict_summary": "Record Turn 106’s closure of the modeled verifier-CPU comparison. The highest-cost PQ-only mix used 594 SHA2-128s checks and reached 11.9% of the specified Schnorr baseline on the measured host, including modeled commitment hashing. Both sides excluded sighash computation. End-to-end Core block validation remains unmeasured.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 108
+    "decided_in_turn": 113
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
