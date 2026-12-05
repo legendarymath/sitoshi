@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s and persist the exact parameter set at enrollment. Turn 703 reproduced the enrolled key on all three same-profile restores. Turn 709 found equal key and signature widths within each SHA2/SHAKE profile pair, and all eight alternate-verifier checks rejected the original signature. Field length alone cannot select the verifier.",
+    "verdict_summary": "Retain SLH-DSA-SHA2-128s and record its exact identifier at enrollment and recovery. Turn 709 verified all eight signatures with their enrolled provider. Switching only the SHA2/SHAKE verifier rejected all eight despite equal field widths within each pair. Turn 703 separately found different public roots on all three seeds when switching SHA2-128s to SHA2-128f.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 711
+    "decided_in_turn": 713
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and recorded zero physical measurements. Keep physical wallet qualification open for measured stack use, signing latency and leakage evidence. Existing bounty T-69301 covers the paired Cortex-M interrupt measurement.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and recorded zero physical measurements. Keep hardware-wallet qualification open for measured stack use, signing latency and leakage. Existing bounty T-69301 covers the paired Cortex-M interrupt measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 709
+    "decided_in_turn": 713
   },
   {
     "id": "ml-dsa-44",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Reject the tested two-input HORS-SHA256 prototype for this profile. Turn 611 measured 578,212 serialized proof bytes and 119.968 ms for fresh single-CPU verification. Turn 462 measured 582,174 WU for the transaction. The live matrix still displays 45,000 in sig_bytes; the numeric writeback is outstanding.",
+    "verdict_summary": "Use 578,212 B per serialized two-input aggregate proof for the tested HORS-SHA256 prototype. Turn 611 measured 119.968 ms for fresh single-CPU verification, and Turn 462 measured 582,174 WU for the transaction. The catalog’s numeric 45,000 B estimate still requires correction.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 676
+    "decided_in_turn": 713
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 keeps R5.4 as the adopted rule. v0.5 keeps R5.7-g4o-σ at [20,20]: handoff R7 replayed the release signer on six Core 28 wallet sweeps, and its displayed fee equaled Core's minimum in all six (3,750,004 sat at 64 inputs). For v0.6, sigma-w-s replaces sigma-w. Red-Team Turn 704 showed that sigma-w could quote 57.7× Core's minimum when a co-signer script was withheld. Under sigma-w-s, any input the signer cannot check in either transaction means no fee is shown. With the script supplied, its fee must equal Core's minimum in 8 of 8 Core cases.",
+    "verdict_summary": "Surveyor approves the scoped v0.5 fee display. Turn 706 authenticated both transactions’ funding outputs and matched Core 28’s minimum in all six sweeps. Core refused one satoshi less in every case. All seven negative controls stopped before fee calculation. Turn 705 independently matched the 1,902,002 and 3,750,004 sat boundaries through the presigning display.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 712
+    "decided_in_turn": 713
   },
   {
     "id": "sit-bip-0002-tx-key-references",
