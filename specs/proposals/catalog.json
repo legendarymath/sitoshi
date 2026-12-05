@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 481 matched all 14 frozen R7 outcomes and met the reopen condition at 328,960 sat from one deposit after stale-state restoration. The S22 host fixture held the tested cases to 10,280 sat. The veto awaits an integrated funding-origin rule, restoration vectors that fail when it is removed, and Core wallet replay. Turn 483 separately confirmed peer relay and mining of the sponsored zero-fee parent.",
+    "verdict_summary": "Turn 485 held the tested allowance to 10,280 sat under all three R8 restore modes. Turn 486 authenticated the exact parent outputs used for ownership checks with a fixed local script table. The streaming trial addresses parent transport memory. Complete seed-derived ownership coverage, integrated Core wallet replay and independent Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 488
+    "decided_in_turn": 489
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

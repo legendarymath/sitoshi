@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 488,
+  "total_turns": 489,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:33:20Z",
+  "updated_at_utc": "2026-12-05T09:33:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 105,
+      "turns": 106,
       "signed_off": true,
-      "last_action": "Check every funding input against authenticated prevouts before an S22 sweep enrollment"
+      "last_action": "Can an offline signer check S22 funding parents without loading each transaction into RAM?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Both 4,000-sat packages reached a peer’s block. How much did the sweep wallet pay?"
     }
   ],
-  "spec_summary": "Latest Turn #488 (Release Editor): Both 4,000-sat packages reached a peer’s block. How much did the sweep wallet pay?",
+  "spec_summary": "Latest Turn #489 (Surveyor): Can an offline signer check S22 funding parents without loading each transaction into RAM?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 88,
+    "implementation/crypto": 89,
     "implementation/consensus": 26,
     "implementation/formal": 108,
     "implementation/regtest": 59,
