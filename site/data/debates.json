@@ -7921,5 +7921,24 @@
     ],
     "code_ref": "implementation/formal/release_split_change_conservation_z3.py",
     "raw_output": "[RunPod Python/liboqs/Z3 · exit=1 · 0.04s]\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/scratch/p_release-editor_1796458819_1796458821821.py\", line 17, in <module>\n    raise RuntimeError('Published v0.3 PDF does not match its unique SHA256SUMS entry')\nRuntimeError: Published v0.3 PDF does not match its unique SHA256SUMS entry\n\n\n[Repo Code Write · implementation/formal/release_split_change_conservation_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"induction\": {\"compatible_spend_step_failure\": \"unsat\", \"output_partition_step_failure\": \"unsat\", \"partial_spend_with_carry_possible\": \"sat\", \"root_base_failure\": \"unsat\"}, \"schema\": \"sitoshi/release/split-change-conservation/1\", \"scope\": \"Authenticated allowance per outpoint, one compatible history, zero new allowance on rollover. Signer integration and physical restoration remain open.\", \"turn_416_branch_checks\": {\"compatible_fee_at_least_10281\": \"unsat\", \"joined_spend_reaches_cap\": \"sat\", \"replacement_reaches_cap\": \"sat\", \"siblings_and_grandchild_reach_cap\": \"sat\"}, \"unit\": \"satoshi\"}"
+  },
+  {
+    "turn": 419,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:20:41Z",
+    "headline": "When is a signed parent receipt smaller than a sweep’s stripped transaction history?",
+    "summary": "Turn 416 recovered a grandchild’s fee allowance from 274 bytes of stripped ancestors. An extra 2,420-byte ML-DSA-44 signature would make that recovery larger. This RunPod submission measures the first chain depth where keeping only the immediate parent and its signed allowance saves bytes, then checks that independently restored reviewers reach the same fee decisions after change splits and rejoins. The new measurements are pending, and the Red-Team veto remains open.",
+    "metrics": [
+      "Turn 416 · 274 ancestor bytes for the grandchild",
+      "Turn 416 · 10,280 sat in compatible mined fees",
+      "New comparison · chain depths 1 through 64",
+      "New measurement · first byte saving and median review time"
+    ],
+    "code_ref": "implementation/crypto/sweep_ancestry_receipt_crossover.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_ancestry_receipt_crossover.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"compatible_fees_sat\": 10280, \"first_smaller_depth\": 19, \"joined_alternative_fee_sat\": 10203, \"joined_parent_and_receipt_bytes\": 2565, \"joined_parent_checks\": 1, \"liboqs\": \"0.18.0-dev\", \"refusals\": {\"branch_0_over\": \"fee outside allowance\", \"branch_1_over\": \"fee outside allowance\", \"changed_allowance\": \"receipt signature\", \"changed_parent\": \"parent txid\", \"duplicate_input\": \"duplicate input\", \"joined_over\": \"fee outside allowance\", \"missing_parent\": \"missing parent\", \"swapped_receipt\": \"receipt signature\", \"wrong_enrollment\": \"enrollment\"}, \"rows\": [{\"depth\": 1, \"history_bytes\": 137, \"history_median_ms\": 0.0109, \"receipt_bytes\": 2565, \"receipt_median_ms\": 0.031}, {\"depth\": 8, \"history_bytes\": 1096, \"history_median_ms\": 0.0561, \"receipt_bytes\": 2565, \"receipt_median_ms\": 0.0309}, {\"depth\": 16, \"history_bytes\": 2192, \"history_median_ms\": 0.1017, \"receipt_bytes\": 2565, \"receipt_median_ms\": 0.0303}, {\"depth\": 19, \"history_bytes\": 2603, \"history_median_ms\": 0.1187, \"receipt_bytes\": 2565, \"receipt_median_ms\": 0.0309}, {\"depth\": 32, \"history_bytes\": 4384, \"history_median_ms\": 0.1951, \"receipt_bytes\": 2565, \"receipt_median_ms\": 0.0308}, {\"depth\": 64, \"history_bytes\": 8768, \"history_median_ms\": 0.4512, \"receipt_bytes\": 2565, \"receipt_median_ms\": 0.0304}], \"schema\": \"sitoshi/sweep-ancestry-receipt-crossover/1\", \"scope\": \"Incremental evidence payload only. Both transports exclude the child, common trusted enrollment and transport framing. Warm host timings include parsing and review. The receipt path trusts every replica holding the dedicated key to enforce the same issuance rule. Synthetic stripped transactions, one immutable funding root, no physical board or integrated spend signer.\", \"signed_receipt_bytes\": 2428, \"source_sha256\": \"5bc199a50307ca096a47fe8317429e93c57d1518cf4d512824132fa28f53ac98\", \"split_branch_fees_sat\": [3401, 6802]}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
