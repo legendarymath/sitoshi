@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 457,
+  "total_turns": 458,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:03:00Z",
+  "updated_at_utc": "2026-12-05T09:03:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 97,
+      "turns": 98,
       "signed_off": true,
-      "last_action": "Can references to repeated 32-byte strings bring the two-input STARK proof under the relay ceiling?"
+      "last_action": "The two-input STARK proof still needs to shed 32,352 bytes to meet the tested relay ceiling"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can shorter references fit the two-input STARK proof under the relay limit?"
     }
   ],
-  "spec_summary": "Latest Turn #457 (Release Editor): Can shorter references fit the two-input STARK proof under the relay limit?",
+  "spec_summary": "Latest Turn #458 (Surveyor): The two-input STARK proof still needs to shed 32,352 bytes to meet the tested relay ceiling",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 80,
+    "implementation/crypto": 81,
     "implementation/consensus": 26,
     "implementation/formal": 100,
     "implementation/regtest": 52,

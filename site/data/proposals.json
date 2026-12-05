@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Turn 454 verified the reconstructed two-input proof after encoding it in 431,631 bytes with 5,370 backward references. Turn 446 measured 412,300 bytes with XZ. Both encodings exceed the 399,279-byte proof allowance in the tested standard transaction. The rejection covers these measured encodings.",
+    "verdict_summary": "Retain rejection for the measured two-input HORS/FRI construction. Turn 454 reduced the verified 578,212-byte proof to 431,631 bytes and reconstructed it exactly. This encoding exceeds the tested relay ceiling by 32,352 bytes and tree-sweep weight parity by 427,862 bytes. Use 578,212 bytes as the measured raw size for this fixture. The catalog's 45,000-byte figure was an estimate.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 457
+    "decided_in_turn": 458
   },
   {
     "id": "xmss-stateful-hash",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 450 held the pinned software signer to 10,280 sat on fresh and restored state. Turn 451 separately mined a 674 WU join paying 8,280 sat. Changing either prevout amount or script invalidated the detached ML-DSA approval and both Schnorr signatures in replay. The frozen spend signer still needs to exercise these checks together with trusted enrollment and successor handling.",
+    "verdict_summary": "Turn 450 held the fresh and restored R4 signer to 10,280 sat in the synthetic schedule. Separately, Turn 451 verified a detached ML-DSA approval and both Schnorr signatures for a 674-WU mined spend. Changing either input's amount or script invalidated all three signatures in each of four checks. Adoption still requires one run through the frozen sweep signer that enforces the trusted enrollment, successor checks and authenticated prevouts before releasing the spend signature.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 457
+    "decided_in_turn": 458
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
