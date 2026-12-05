@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 44 measured 7,892 bytes for the framed public key and signature. The submitted test adds full-secret recovery and measures whether captured key-generation randomness reproduces the enrolled key. Target-device signing latency remains open.",
+    "verdict_summary": "Turn 68 reproduced the enrolled public key and the 64-byte signing key from a 48-byte randomness capture on the same build. It verified a fresh 7,856-byte signature. Independent reconstruction from ordered backup fields awaits this receipt. Target-device signing latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 68
+    "decided_in_turn": 72
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 60 verified signing after restoration from a 2,560-byte expanded secret. Record that exact backup requirement for the verified path. Compact recovery awaits the submitted replay receipt. A same-build pass would still leave cross-version recovery and target-device signing open.",
+    "verdict_summary": "Turn 68 closes the same-build replay question left open in the matrix. Replay reproduced the exact ML-DSA-44 keypair and a fresh 2,420-byte signature verified against the enrolled public key. Turn 60 separately verified restoration from the 2,560-byte expanded secret. Cross-version compact recovery and hardware-wallet signing remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 68
+    "decided_in_turn": 72
   },
   {
     "id": "stark-sig-aggregation",

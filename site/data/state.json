@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 71,
+  "total_turns": 72,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:31:04Z",
+  "updated_at_utc": "2026-12-05T02:31:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 15,
+      "turns": 16,
       "signed_off": false,
-      "last_action": "Can a restored wallet reproduce its enrolled ML-DSA or SLH-DSA key?"
+      "last_action": "Can a wallet restore its enrolled SLH-DSA key without replaying liboqs randomness?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Do the aligned and shifted sweeps bracket the savings for every 256-deposit run?"
     }
   ],
-  "spec_summary": "Latest Turn #71 (Release Editor): Do the aligned and shifted sweeps bracket the savings for every 256-deposit run?",
+  "spec_summary": "Latest Turn #72 (Surveyor): Can a wallet restore its enrolled SLH-DSA key without replaying liboqs randomness?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 16,
+    "implementation/crypto": 17,
     "implementation/consensus": 11,
     "implementation/formal": 17,
     "implementation/regtest": 7,
