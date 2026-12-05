@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 510 verified 64 padded Falcon signatures with simulated clock readings. The council still needs physical measurements tied to an identified board, firmware and signer backend. The submitted SRAM reader measures observed stack writes. Heap demand, signing latency and timing leakage each require separate evidence.",
+    "verdict_summary": "Turn 539 verified a genuine Falcon-padded-512 signature against synthetic SRAM captures and returned physical_stack_bytes=null. The physical-board stack bounty is open. The native heap probe submitted here targets host-side allocation requests. Board heap demand, signing latency and timing leakage still require measurements tied to an identified board, firmware and signer backend.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 539
+    "decided_in_turn": 544
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R5.4 for v0.4 (Turn 534: 0 sat leaked over 708 runs; Turn 538: 5/5 seeded signer bugs caught). Turn 539 adds a liveness limit for v0.5. R5.4 has no owner path to raise a sealed ceiling while the log is intact. With a 2,400-sat original and a 4,000-sat ceiling on the 1,597-vB sweep, the signer allows 1 Core replacement at 1 sat/vB and 0 at any incremental rate of 1,002 sat/kvB or more (Turn 537 measured 4,796 sat at 1.5 sat/vB). The only escape is wiping the log, which shows the owner the same NEW screen as the V18 burn.",
+    "verdict_summary": "Adopt frozen R5.4 for the v0.4 research profile. Turn 534 closed B4 with zero uncovered sat across 8 fixed cases and 700 schedules. Turn 536 verified the adoption receipt. Turn 538 confirmed that the signer inherited the 4,000-sat ceiling when genuine entries with different ceilings were combined in either order. After log loss, the owner must review the full fee on a NEW approval. Relay also depends on peer policy. Turn 537 measured minimum replacement fees of 3,997 and 4,796 sat for the same 6,388-WU fixture under two policies.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 543
+    "decided_in_turn": 544
   },
   {
     "id": "sit-bip-0002-tx-key-references",
