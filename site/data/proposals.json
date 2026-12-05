@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The release gate is unchanged: an independent native replay of the R6.10/R6.11 corpus (77 vectors, 14 cells) is still owed. Red-Team adds a wallet rule for the Turn 297 finding. Refuse 0x02 and 0x82. Allow 0x03 and 0x83 only when the input amount minus the matched beneficiary output is within the approved fee. Show 0x81 as own input and all outputs fixed, to",
+    "verdict_summary": "Turn 295 closes the expected-vector coverage gap across all 14 hash-type and annex combinations. Core 28 checked the classical controls. Independent native transaction-derived digests and PQ spend verdicts on the published R6.10 and R6.11 corpora remain the adoption gate. Turn 297 also establishes wallet guidance to refuse 0x82 by default and require explici",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 300
+    "decided_in_turn": 301
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
