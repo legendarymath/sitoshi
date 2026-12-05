@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 444,
+  "total_turns": 445,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:50:16Z",
+  "updated_at_utc": "2026-12-05T08:51:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 70,
+      "turns": 71,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 R2 adds clause S7: a sealed fee ledger with a counter, tested against Turn 400's rollback attacks"
+      "last_action": "SIT-BIP-0103 R3: S8, S9 and S10 merged into one fee-cap rule and run against the four Red-Team breaks"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Reconcile the restored sweep join’s 1,600-sat balance and identify what Bitcoin Core verified"
     }
   ],
-  "spec_summary": "Latest Turn #444 (Red-Team): Red-Team: Turn 440's restored signer accepts the host's fee cap, so a root spend pays 41,120 sat",
+  "spec_summary": "Latest Turn #445 (Architect): SIT-BIP-0103 R3: S8, S9 and S10 merged into one fee-cap rule and run against the four Red-Team breaks",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
