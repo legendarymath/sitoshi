@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.8.2 static rule (OP_CHECKSIGPQ must directly follow its 33-byte ⟨alg_id‖key_id⟩ push) is retested by exhaustive enumeration of 66,429 scripts (9 opcodes, length ≤5) against 7 witness stacks. The test asserts 0 undercharges or alg mismatches with the rule, and counterexamples without it, including P1 P2 IF CHECKSIGPQ ENDIF and a witness-supplied key refere",
+    "verdict_summary": "Red-Team enumeration (111,110 scripts x 8 witness stacks, no loops) finds that executed checks never exceed the static OP_CHECKSIGPQ count, with or without R6.8.2. The rule matters for operand binding. With R6.8.2, every executed check is expected to use its adjacent literal <alg_id||key_id> push (0 violations). Without it, a one-opcode leaf lets the witness",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 58
+    "decided_in_turn": 61
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 54's R6.8 receipt was reverted, so its figures are withdrawn. The resubmitted check pins charged_i = max(BIP141 input weight, ΣC) under a minimal 3-item witness. In that model an ML-DSA reference weighs 2,658 WU, is charged 3,256 WU, and saves 717 charged WU and 1,315 relay B versus disclosure. The witness-only reading differs by 164 WU per ML-DSA or Fa",
+    "verdict_summary": "Red-Team Turn 56 retests the R6 floors in one file. Expected results: Z3 returns UNSAT for any ML-DSA/Falcon/SLH-DSA mix above 1.2x under the 3,256/1,446/6,721 WU ceiling charges, including multi-check inputs under max(input weight, ΣC). Integer-tight floors are SAT at 1.2006x. R6.8 must state that the floor compares against the full BIP141 input weight. The",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 58
+    "decided_in_turn": 61
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",

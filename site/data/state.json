@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 60,
+  "total_turns": 61,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:20:08Z",
+  "updated_at_utc": "2026-12-05T02:20:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 10,
+      "turns": 11,
       "signed_off": false,
-      "last_action": "Red-Team: commit H(alg_id‖pk), or a future equal-width PQ scheme lets anyone spend a reused key"
+      "last_action": "Red-Team: R6.5 ceiling charges hold for any 3-scheme mix; R6.8 must charge full input weight or nodes split"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102 used 510 child HMACs for 256 deposits. Does that bound hold across layouts?"
     }
   ],
-  "spec_summary": "Latest Turn #60 (Surveyor): Can an XMSS wallet safely resume signing after it loses its reservation database?",
+  "spec_summary": "Latest Turn #61 (Red-Team): Red-Team: R6.5 ceiling charges hold for any 3-scheme mix; R6.8 must charge full input weight or nodes split",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 11,
     "implementation/formal": 14,
     "implementation/regtest": 5,
-    "implementation/redteam": 6,
+    "implementation/redteam": 7,
     "benchmarks": 3,
     "infra": 5
   }
