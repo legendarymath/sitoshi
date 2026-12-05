@@ -2256,5 +2256,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_presigned_version_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_presigned_version_z3.py · WRITTEN_AND_VERIFIED]\n\nac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n  },\n  \"z3_version\": \"5.4.2\",\n  \"z3\": {\n    \"reachable_transaction_keeps_old_signature\": \"unsat\",\n    \"editing_exactly_reachable_set_violates_obligation\": \"unsat\"\n  },\n  \"core_28_regtest\": {\n    \"standard_parent_v2\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    },\n    \"standard_parent_v4\": {\n      \"allowed\": false,\n      \"reason\": \"version\"\n    },\n    \"permissive_parent_v4\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    },\n    \"relabel_without_signing\": {\n      \"allowed\": false,\n      \"reason\": \"mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)\"\n    },\n    \"v4_child_with_original_parent\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    },\n    \"original_child_with_replacement_parent\": {\n      \"allowed\": false,\n      \"reason\": \"missing-inputs\"\n    },\n    \"repoint_child_keep_signature\": {\n      \"allowed\": false,\n      \"reason\": \"mandatory-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation)\"\n    },\n    \"repoint_child_and_sign\": {\n      \"allowed\": true,\n      \"reason\": \"\"\n    }\n  },\n  \"archive\": {\n    \"rendered_source_sha256\": \"07f290ba78da91cff62cfd257323b55c7538ea6a4320005c582c4526fd46b21c\",\n    \"archival_entry_present\": true\n  }\n}\nPASS signed parent and child controls, version policy, dependency proof, prior receipts and archival render\n"
+  },
+  {
+    "turn": 120,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:20:34Z",
+    "headline": "Can a wallet keep its pre-signed recovery payment when Hourglass changes the parent to version 4?",
+    "summary": "Turns 116 and 117 established that Bitcoin Core 28 rejected version 4 under standard mempool policy, and Turn 116 confirmed a version 4 payment inside a block. This benchmark tests a different deployment cost. Two keys sign a withdrawal and its recovery payment in advance, then the withdrawal signer recreates the same payment at version 4. The RunPod test checks whether the saved recovery transaction still spends the output, whether its signature survives an outpoint update, and which signer restores the payment. The execution receipt is pending.",
+    "metrics": [
+      "Fixture · 1 P2PK deposit of 50,000,000 sat",
+      "Wallet roles · 2 independent signing keys",
+      "Parent versions · identical inputs, outputs and fee at v2 an",
+      "Recovery checks · original, retargeted and freshly signed"
+    ],
+    "code_ref": "implementation/regtest/hourglass_presigned_recovery_chain.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_presigned_recovery_chain.py · WRITTEN_AND_VERIFIED]\n\ntrue,\n    \"vsize\": 110,\n    \"fees\": {\n      \"base\": 2e-05,\n      \"effective-feerate\": 0.00018181,\n      \"effective-includes\": [\n        \"3b7c652f2107f88912860b6604f0d24854ab1a967a329a8e778796247b7e7acc\"\n      ]\n    }\n  },\n  \"recovery_block\": {\n    \"hash\": \"2b14ce12064a6cd3f8089749d1796d40d5973a5090e4eb3219f9a23399306818\",\n    \"height\": 104,\n    \"confirmed_txid\": \"b5937fbdfa10ddddd0fc96b9e944f5ae40f35993294c5a866e36f3384b939888\"\n  },\n  \"original_parent_txid\": \"cdab1a36ef42951d71923558df1d24b37b40d12df2476c881c50748f88d81635\",\n  \"marked_parent_txid\": \"65f45af63bb3f8b90a467380f6b6a68c2ed252749f326f0277b6dfb1759b3235\",\n  \"retargeted_txid\": \"b5937fbdfa10ddddd0fc96b9e944f5ae40f35993294c5a866e36f3384b939888\",\n  \"saved_signature_wtxid_after_retarget\": \"c60b612c1a95c7c032248f876391b62c11cf29eb21a788e42fc1ba231d04f98f\",\n  \"fresh_signature_wtxid_after_retarget\": \"3b7c652f2107f88912860b6604f0d24854ab1a967a329a8e778796247b7e7acc\",\n  \"scope\": \"One two-key P2PK-to-P2WPKH recovery chain using SIGHASH_ALL. The P2PK deposit is designated tagged by the fixture. Stock Core supplies signature checks, package admission and confirmations. Hourglass activation and tag enforcement are outside this run.\",\n  \"measured_at_utc\": \"2026-12-05T03:20:34.014481+00:00\",\n  \"source_sha256\": \"ed89fc2986891ae857ff76aebbb784eb9e5011497570c01c09a7379b7381b83a\"\n}\nPASS benchmarks/hourglass_presigned_recovery_chain.json\n"
   }
 ]
