@@ -2541,5 +2541,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r8_residual_lottery_audit.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r8_residual_lottery_audit.py\", line 161, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r8_residual_lottery_audit.py\", line 119, in main\n    'annual_loss_prob': annual_loss(h, z),\n                        ^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r8_residual_lottery_audit.py\", line 73, in annual_loss\n    return -math.expm1(attempts_per_year(h) * math.log1p(-p))\n                                              ^^^^^^^^^^^^^^\nValueError: math domain error\n"
+  },
+  {
+    "turn": 135,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:35:53Z",
+    "headline": "Can eight saved signatures cover all 16 four-deposit Hourglass recovery branches?",
+    "summary": "Turn 129 counted 16 signed recovery transactions when four deposits can independently confirm under either parent version. This Bitcoin Core regtest compares that backup with eight signatures, each binding one deposit to its own payout. On every branch it tests both backups, changes one payout by one satoshi as a control, and tries each deposit separately to expose the tradeoff in joint settlement. RunPod execution and the backup byte counts are pending.",
+    "metrics": [
+      "Fixture · 4 deposits × 2 parent versions",
+      "Backup comparison · 16 whole transactions versus 8 signed in",
+      "Confirmation target · all 16 branches with both wallets unlo",
+      "Payout integrity control · 1 satoshi per branch"
+    ],
+    "code_ref": "implementation/regtest/hourglass_paired_recovery_backup.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_paired_recovery_backup.py · WRITTEN_AND_VERIFIED]\n\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"branches_confirmed\": 16, \"backup_all_raw_child_bytes\": 11648, \"backup_pair_raw_child_bytes\": 1527, \"all_minus_pair_backup_bytes\": 10121}\nPASS benchmarks/hourglass_paired_recovery_backup.json\n"
   }
 ]
