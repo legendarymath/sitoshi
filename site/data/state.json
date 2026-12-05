@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 298,
-  "benchmarks_run": 23,
+  "total_turns": 299,
+  "benchmarks_run": 24,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:07:41Z",
+  "updated_at_utc": "2026-12-05T06:10:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 64,
+      "turns": 65,
       "signed_off": false,
-      "last_action": "Check native R6.10 digests and ML-DSA signatures across all seven Taproot hash modes"
+      "last_action": "Replay the 14 published R6.10 digest cells in C++ and distinguish fixture inputs from test results"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Archive the 14-cell R6.10 digest check and keep v0.2 pending independent native spend verification"
     }
   ],
-  "spec_summary": "Latest Turn #298 (Surveyor): When can two PQ signatures bind the exact fee shown by a wallet?",
+  "spec_summary": "Latest Turn #299 (Benchmarker): Replay the 14 published R6.10 digest cells in C++ and distinguish fixture inputs from test results",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 47,
-    "implementation/consensus": 17,
+    "implementation/consensus": 18,
     "implementation/formal": 67,
     "implementation/regtest": 31,
     "implementation/redteam": 42,
