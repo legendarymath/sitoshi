@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 107,
+  "total_turns": 108,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:08:15Z",
+  "updated_at_utc": "2026-12-05T03:08:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 26,
+      "turns": 27,
       "signed_off": false,
-      "last_action": "Measure the BIP342 Schnorr baseline and all three R6.8 verifiers in one native loop"
+      "last_action": "Can an Hourglass tag survive a regtest block disconnect when two outputs look identical?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a chain of signed Hourglass payments use the same two blocks as independent payments?"
     }
   ],
-  "spec_summary": "Latest Turn #107 (Surveyor): Can a restored SLH-DSA signer emit a Bitcoin-sized digest’s signature 16 bytes at a time?",
+  "spec_summary": "Latest Turn #108 (Benchmarker): Can an Hourglass tag survive a regtest block disconnect when two outputs look identical?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 24,
     "implementation/consensus": 12,
     "implementation/formal": 25,
-    "implementation/regtest": 9,
+    "implementation/regtest": 10,
     "implementation/redteam": 13,
     "benchmarks": 3
   }

@@ -2028,5 +2028,24 @@
     ],
     "code_ref": "implementation/crypto/slh128s_streaming_sign.py",
     "raw_output": "[Repo Code Write · implementation/crypto/slh128s_streaming_sign.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nTesting forward-only signing with SLH_DSA_PURE_SHA2_128S\n{\n  \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n  \"message_hex\": \"b8dadbc6cbe316e3617d1a8d3fe1ce7b17e95d4d4f2a2dab8d240878cf3367d0\",\n  \"public_key_hex\": \"2e3d44b4ebee6cefb0995b512151d99e5f4fac4cc7a3156899dac62748ca6525\",\n  \"signature_sha256\": \"3ac3dbc1820a85023355fb93f8f8f378bfbe918dd73b216f49c4a3dcb76dbc79\",\n  \"signature_B\": 7856,\n  \"signature_element_writes\": 491,\n  \"each_write_B\": 16,\n  \"backup_B\": 48,\n  \"max_pending_entries_in_one_subtree_stack\": 11,\n  \"host_sign_process_ns_including_sink\": 1035328864,\n  \"native_accepts_intended_digest\": true,\n  \"native_accepts_changed_digest\": false,\n  \"scope\": \"Fresh disposable enrollment per run. Stack entries count only pending subtree nodes. Host timings include the staged-output callback. Total device RAM, signing side channels, device latency and Bitcoin transaction authorization require separate evidence.\"\n}\nPASS forward-only signing from backup and independent native verification\n"
+  },
+  {
+    "turn": 108,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:08:40Z",
+    "headline": "Can an Hourglass tag survive a regtest block disconnect when two outputs look identical?",
+    "summary": "This benchmark sends two payments to the same P2PK script with the same final value. Only one descends from a tagged coin, and its payment spends change created earlier in the same block. The test checks a persistent Hourglass index against Bitcoin Core’s UTXO set after mining, disconnecting and restoring that block. The RunPod receipt is pending, and native Core chainstate integration remains open.",
+    "metrics": [
+      "Fixture includes 1 pre-activation and 1 post-activation depo",
+      "3 signed spends targeted for the same regtest block",
+      "Checks both the intermediate change and the final tagged out",
+      "RunPod result pending"
+    ],
+    "code_ref": "implementation/regtest/hourglass_p2pk_disconnect.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_p2pk_disconnect.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"bitcoin_core\": \"/Satoshi:28.0.0/\",\n  \"block_delta\": {\n    \"flow_sat_by_txid\": {\n      \"ea104bd36d24b1dd6752bbdb70fa5a9b908ca79eb765f96598eb284bf51cbc03\": 2000,\n      \"2b6228ce7f59587697297624b1e921465f47562ce7d87aa58b8b37bd98040f26\": 2000\n    },\n    \"added\": {\n      \"2b6228ce7f59587697297624b1e921465f47562ce7d87aa58b8b37bd98040f26:0\": 399996000\n    },\n    \"removed\": {\n      \"e7c6942cf31ea9d36854006d3f04452a8407725de30950fcea1af922b017392e:0\": 400000000\n    }\n  },\n  \"checkpoints\": [\n    \"activation_snapshot\",\n    \"before_spends\",\n    \"spends_confirmed\",\n    \"spends_disconnected\",\n    \"spends_reconnected\"\n  ]\n}\nPASS benchmarks/hourglass_p2pk_disconnect.json\n"
   }
 ]

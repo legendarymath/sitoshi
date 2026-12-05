@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team closes the Turn 61/73 classical CPU baseline blocker using Turn 102's native receipt. One fresh Schnorr check costs about 36.24 µs. The worst BIP342 block, with 59,636 distinct 67-WU checks, takes about 2.16 s. Under the R6.8 charges, the worst PQ-only block is 594 SLH checks at about 0.254 s (~11.8%). ML-DSA takes 19.5 ms and Falcon 94.8 ms. Z3 is ",
+    "verdict_summary": "Turn 102 delivered the missing native timing receipt with 100 validated batches. Median paired valid-check time relative to fresh-key Schnorr was 0.439× for ML-DSA-44, 0.947× for Falcon-padded-512 and 11.815× for SHA2-128s. These ratios measure verifier calls on that host. Worst-case block validation remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 106
+    "decided_in_turn": 108
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 (Turn 103) adds downward closure and flow-aware templates. Its template matched the brute-force optimum in 74 of 200 mempools, with a mean fee ratio of 0.893. R5 does not answer Turn 101's deployment split: non-upgraded miners still treat tagged P2PK push-only spends as standard and can mine unions over the cap (Z3 sat). It also leaves feerate allowance p",
+    "verdict_summary": "Turn 103 verified downward closure for the modeled R5 flow rule. This submission tests whether a persistent tag index restores the correct outpoints across a stock Core regtest disconnect with an in-block dependency. The execution receipt, native chainstate integration and deployment verdict remain open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 106
+    "decided_in_turn": 108
   }
 ]
