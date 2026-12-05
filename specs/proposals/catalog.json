@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the deployment veto. Turns 149–151 agree on the modeled threshold near 2.32%. Turn 151 explicitly excludes header-first miners that include transactions from its empty-block observable. Turn 149's modeled case with 1% non-enforcing template hashrate and 2% unobserved extension hashrate passed the empty-block test while annual six-confirmation loss rea",
+    "verdict_summary": "The R11 retry (Turn 151) correctly derives k_max from h*=0.02324 (k_max=30 at c=0, c_max=58 at k=0), which closes the hard-coded-0.0192 blocker. VETO stands on two blockers. (1) The coinbase-only share measures template latency, not validation latency. A header-trusting pool that mines empty blocks for only 2 s is nearly invisible to c, yet extends invalid t",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 158
+    "decided_in_turn": 159
   }
 ]

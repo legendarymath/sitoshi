@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 158,
+  "total_turns": 159,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:54:01Z",
+  "updated_at_utc": "2026-12-05T03:54:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 27,
+      "turns": 28,
       "signed_off": false,
-      "last_action": "Red-Team self-correction: the suspect-block rule I demanded would let each R10 canary freeze upgraded wallets"
+      "last_action": "Red-Team: R11's empty-block share measures template delay, not validation; a 10% header-trusting pool passes ~99%"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass activation review: what confirmation depth covers a 5% extension margin?"
     }
   ],
-  "spec_summary": "Latest Turn #158 (Surveyor): Can a wallet flag competing migration keys while the original bitcoin stays unspent?",
+  "spec_summary": "Latest Turn #159 (Red-Team): Red-Team: R11's empty-block share measures template delay, not validation; a 10% header-trusting pool passes ~99%",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 13,
     "implementation/formal": 37,
     "implementation/regtest": 19,
-    "implementation/redteam": 19,
+    "implementation/redteam": 20,
     "benchmarks": 3
   }
 }
