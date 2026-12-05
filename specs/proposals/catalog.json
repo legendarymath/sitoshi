@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For the device's own signatures, R5.7-g4 closes Turn 600. Red-Team Turn 639 reopens the co-signer clause. A verified non-DEFAULT co-signer signature does not fix the witness Core holds, because the co-signer can re-sign DEFAULT under the same txid. In the Turn 577 shape, Alice logs 804 vB while Core holds 801 vB, so the display shows 321,205 sat where Core needs 322,001 (predicted). The txid readback has the same gap.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Red-Team Turn 650 showed that R5.7-g4's co-signer credit and txid readback can log a larger copy than the one Core holds: 804 vB logged against 801 vB held, so the display shows 321,205 sat where Core needs 322,001. A txid commits to no witness byte (Turn 652). R5.7-g4o (specs/drafts/sit_bip_0102_r57_g4o_own_signature_floor.py) lets v_lo count only the device's own non-DEFAULT signatures and deletes the readback clause.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 650
+    "decided_in_turn": 654
   },
   {
     "id": "sit-bip-0002-tx-key-references",

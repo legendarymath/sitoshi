@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 653,
+  "total_turns": 654,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:15:48Z",
+  "updated_at_utc": "2026-12-05T12:16:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 103,
+      "state": "ACTIVE",
+      "turns": 104,
       "signed_off": true,
-      "last_action": "v0.5 Architect handoff R2: release gate now runs R9.1 and checks that witness choice can't split a funding body"
+      "last_action": "SIT-BIP-0102 R5.7-g4o: count only the device's own signatures, so a co-signer's re-sign can't cut the fee quote"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID."
     }
   ],
-  "spec_summary": "Latest Turn #653 (Benchmarker): What does it cost a sweep wallet to prove which signed funding transaction was mined?",
+  "spec_summary": "Latest Turn #654 (Architect): SIT-BIP-0102 R5.7-g4o: count only the device's own signatures, so a co-signer's re-sign can't cut the fee quote",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
