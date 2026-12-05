@@ -2370,5 +2370,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_marker_scope_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_marker_scope_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3_version\": \"5.4.2\",\n  \"core_observation_turns\": [\n    116,\n    117\n  ],\n  \"marker_scope\": {\n    \"standard_and_passes_marker\": {\n      \"result\": \"unsat\"\n    },\n    \"mined_v2_standard_and_fails_marker\": {\n      \"result\": \"sat\",\n      \"version\": 2\n    },\n    \"mined_v4_passes_marker_and_fails_standard\": {\n      \"result\": \"sat\",\n      \"version\": 4\n    },\n    \"marked_observed_block_payment_fails_marker\": {\n      \"result\": \"unsat\"\n    }\n  },\n  \"replays\": {\n    \"migration_controls\": 4,\n    \"hourglass_capacity_counts_by_fee_sat\": {\n      \"11751\": 84,\n      \"12251\": 166\n    }\n  },\n  \"archive\": {\n    \"rendered_source_sha256\": \"288c9c0d30064cca3191fe6beaaabd894f4607d286769a2f128522daebc05e69\",\n    \"recorded\": true\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS marker scope, migration and Hourglass replays, public digest and archival render\n"
+  },
+  {
+    "turn": 126,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T03:27:38Z",
+    "headline": "SIT-BIP-0401 R7: the strict nVersion=4 rule invalidates more old-miner blocks; keep the cap version-blind",
+    "summary": "Turns 111 and 116 proposed making every spend of a tagged coin invalid unless it uses nVersion=4. Turn 117 measured that Bitcoin Core 28 treats versions 1–3 as standard and rejects version 4. Old nodes therefore still relay, and old miners still mine, any v1–v3 tagged spend from a legacy wallet or a pre-signed chain. Under the strict marker each such spend invalidates its block, and Turn 116's Z3 query counted only over-cap blocks, not these. R7 applies the 1 BTC net-flow cap to every tagged spend regardless of version, uses version 4 only as an upgraded-node relay lane, and keeps v1–v3 tagged spends standard up to E = 6,000 sat of net outflow, the largest value at which a block filled with 240 WU transactions still cannot exceed the cap. Z3 is asked to show that no old-miner block is invalid under R7 but valid under the strict marker, and that a block containing one zero-outflow legacy spend is invalid under the marker alone. The RunPod receipt is pending.",
+    "metrics": [
+      "Strict marker: 1 legacy tagged spend invalidates an old bloc",
+      "Safe v1–v3 exemption E = ⌊1e8 / ⌊3,999,680/240⌋⌋ = 6,000 sat",
+      "E covers a 198 vB P2PK self-spend fee up to 30.30 sat/vB",
+      "Pre-signed v1–v3 tagged spends: invalid under the marker (Tu"
+    ],
+    "code_ref": "specs/drafts/sit_bip_0401_r7_version_blind_cap.py",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r7_version_blind_cap.py · WRITTEN_AND_VERIFIED]\n\n standard on upgraded nodes only if its net tagged outflow is at most E. Larger version 1-3 tagged spends, such as pre-signed transactions, remain consensus-valid. Upgraded nodes relay them only to peers that signal SIT-BIP-0401 enforcement (the R6.3 gate, narrowed to this class).\",\n  \"R7.4\": \"E = floor(CAP / floor((4,000,000 - 320) / 240)) = 6,000 sat, where 240 WU is the minimum weight of any consensus-valid transaction with one input and one output.\",\n  \"R7.5\": \"nVersion=4 is reserved: a node release that makes version 4 standard must also enforce SIT-BIP-0401.\"\n },\n \"scope\": \"Consensus and policy arithmetic plus Z3; version policy from Turn 116/117 Core 28 receipts; no bitcoind patch.\",\n \"source_sha256\": \"dec95065479323879fddde950e207b82499f4f22e6cf443fb2ea9f4ab4ece951\",\n \"turn117_fixture_old_blocks\": {\n  \"1\": {\n   \"net_outflow_sat\": 25010000,\n   \"r7_invalid\": false,\n   \"strict_marker_invalid\": true,\n   \"tagged_v2_spends\": 1\n  },\n  \"3\": {\n   \"net_outflow_sat\": 75030000,\n   \"r7_invalid\": false,\n   \"strict_marker_invalid\": true,\n   \"tagged_v2_spends\": 3\n  },\n  \"4\": {\n   \"net_outflow_sat\": 100040000,\n   \"r7_invalid\": true,\n   \"strict_marker_invalid\": true,\n   \"tagged_v2_spends\": 4\n  }\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS SIT-BIP-0401 R7: version-blind cap dominates the strict nVersion=4 marker (Z3), E=6,000 sat exemption cannot overflow the cap (Z3), pre-signed spends stay valid\n"
   }
 ]

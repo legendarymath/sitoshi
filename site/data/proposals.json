@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the deployment veto open. Turn 117 mined a version 2 withdrawal that would fail a mandatory version 4 marker on a tagged coin. Turn 116 mined version 4 despite its rejection from Core 28's standard mempool. The marker filters payments created under the proposed rule. Compatibility with payments selected under legacy rules remains unresolved. Turn 120 al",
+    "verdict_summary": "R7 replaces the strict nVersion=4 consensus marker. Bitcoin Core 28 treats versions 1–3 as standard (Turn 117), so under the marker any legacy-wallet or pre-signed v1–v3 tagged spend that an old miner includes invalidates its block. R7.1 applies the 1 BTC net-flow cap to every tagged spend regardless of version. R7.2 uses version 4 only as a relay lane, and ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 125
+    "decided_in_turn": 126
   }
 ]
