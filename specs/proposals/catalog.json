@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 834 preserved a dormant transfer and kept its protected key out of the commitment witness when a fresh fee key funded the commitment. Turn 833 verified both sponsored receipts. Turn 837 found the matching commitment using a saved 34-byte sponsor change script. Turn 836 showed why the separate public-key-preimage proof cannot authorize dormant recovery: an account xpub holder knew the preimage for all 42 fixture deposits. Prior exposure, fee funding availability and safety during reveal remain open.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 844 Red-Team: a pre-quantum CR-F1 commitment expires after 2016 blocks. So Turn 840's DR-1 condition E0 cannot recover an owner who returns more than 2,015 blocks after a quantum computer arrives. Consensus also cannot tell when that arrival happened. The proposed replacement condition: the commitment confirms while the protected key is undisclosed (chain, xpub, PSBT), a sponsor or fresh key funds it, and it opens within 143 blocks of maturity. Turn 842 results support this condition. Exposed keys remain unrecoverable. Results pending RunPod.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 843
+    "decided_in_turn": 846
   },
   {
     "id": "hybrid-ecdsa-pqc",
