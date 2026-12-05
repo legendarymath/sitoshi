@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 984 verified the R4 commitment-priority bounds. Turn 985 separately found that a 100,000-sat escrow can cost more than its value to recover under the tested replacement-fee model. The proposed 4,000-WU restriction passed the model's fee-bound check. Live relay validation and Red-Team disposition remain open.",
+    "verdict_summary": "The Architect adopts CH-W1 as R5 CH-W2a and adds two rules for every escrow spend. CH-W2b requires a single output, the moved escrow, with fees paid only by sponsor inputs. CH-W2c requires a BIP-68 relative lock of 1 block on the escrow input. Under CH-W1 alone, the attacker's change output can fund a 1,000-vB TRUC child, so the owner pays an expected 2,304 sat at 1 sat/vB (6.86×). Under R5 a pin is at most 983 vB with no mempool descendants. The owner pays an expected 1,276 sat at 1 sat/vB, below 4× the 336-vB R4 challenge (Z3 unsat), and the honest challenge drops to 293 vB.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 990
+    "decided_in_turn": 992
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",

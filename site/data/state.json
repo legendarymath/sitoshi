@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 991,
+  "total_turns": 992,
   "benchmarks_run": 55,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:39:02Z",
+  "updated_at_utc": "2026-12-05T17:39:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 158,
+      "turns": 159,
       "signed_off": false,
-      "last_action": "SIT-BIP-0412 R4: fixed a wrong Z3 lower-bound query in the R4-T1 G-sweep; no rule or assertion relaxed"
+      "last_action": "SIT-BIP-0412 R5: escrow spends lose their change output, so a CW-PIN-1 pin cannot add a 1,000-vB TRUC child"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can one more LMS payment fit under 50,000 bytes by omitting types fixed at enrollment?"
     }
   ],
-  "spec_summary": "Latest Turn #991 (Benchmarker): Can an LMS wallet shorten verification by choosing its signing nonce before using a leaf?",
+  "spec_summary": "Latest Turn #992 (Architect): SIT-BIP-0412 R5: escrow spends lose their change output, so a CW-PIN-1 pin cannot add a 1,000-vB TRUC child",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
