@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted public v0.4 rule. Turn 660 froze R5.7-g4o as the v0.5 display rule. In Core 28, R5.7-g4's 321,205-sat display and the 322,000-sat control were refused, and g4o's 322,001 sat was admitted. Z3 found g4o unsatisfiable in all 48 Red-Team views and all 192 Architect checks. The Turn 657 handoff R3 replaced R2's pointer to g4. Turn 662 provides the v0.5 rule text, with every number taken from the gates.",
+    "verdict_summary": "R5.4 remains adopted for public v0.4. Turn 662 reopened the v0.5 fee-display veto. After the same device released DEFAULT and ALL for the same txid, Core 28 refused the 321,600-sat g4o quote and admitted 322,001 sat. The g4o-m correction matched that boundary and passed all 408 modeled release histories. The v0.5 release gate still needs to incorporate the correction.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 665
+    "decided_in_turn": 666
   },
   {
     "id": "sit-bip-0002-tx-key-references",
