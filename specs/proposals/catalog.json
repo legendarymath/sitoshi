@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep. Turn 752 passed all 11 RB7 journal vectors and 6 absolute-cap vectors. The signer submitted 3,442 sat and withheld 3,443 sat even though Core would admit the higher fee. Turn 754 supersedes the failed Turn 751 TLS run. The other valid gateway received only a ping. Across child admission, the selected receiver kept the same block tip while its sequence changed from 2 to 3. Surveyor approves the frozen v0.6 display for the tested honest receiver. A later broadcast needs a fresh admission decision. The separate Red-Team veto remains open.",
+    "verdict_summary": "Retain the adopted sweep and published v0.5 fee display. Turn 752 passed 11/11 child-journal and 6/6 absolute-cap vectors. Turn 754 completed the receiver check left open in Turn 751. Only the selected TLS gateway received child lookups, and the mempool sequence changed at the same tip. Turn 755 recovered the same 6,000 sat fee on sibling blocks at height 103 while Core’s admission decision changed with input availability. The v0.6 display remains under Red-Team veto.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 760
+    "decided_in_turn": 761
   },
   {
     "id": "sit-bip-0002-tx-key-references",

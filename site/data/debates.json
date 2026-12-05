@@ -14400,5 +14400,24 @@
     ],
     "code_ref": "implementation/crypto/hybrid_finalized_psbt_approval_archive.py",
     "raw_output": "[Repo Code Write · implementation/crypto/hybrid_finalized_psbt_approval_archive.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"baseline_finalized_psbt_bytes\": 315, \"core\": \"/Satoshi:28.0.0/\", \"fee_sat\": 1000, \"profiles\": [{\"archived_approval_verified\": true, \"changed_locktime_rejected\": true, \"extracted_tx_extra_bytes\": 0, \"field_framing_bytes\": 27, \"finalized_psbt_extra_bytes\": 3759, \"profile\": \"ML-DSA-44\", \"provider\": \"ML-DSA-44\", \"public_key_bytes\": 1312, \"signature_bytes\": 2420}, {\"archived_approval_verified\": true, \"changed_locktime_rejected\": true, \"extracted_tx_extra_bytes\": 0, \"field_framing_bytes\": 27, \"finalized_psbt_extra_bytes\": 1590, \"profile\": \"Falcon-padded-512\", \"provider\": \"Falcon-padded-512\", \"public_key_bytes\": 897, \"signature_bytes\": 666}, {\"archived_approval_verified\": true, \"changed_locktime_rejected\": true, \"extracted_tx_extra_bytes\": 0, \"field_framing_bytes\": 27, \"finalized_psbt_extra_bytes\": 7915, \"profile\": \"SLH-DSA-SHA2-128s\", \"provider\": \"SLH_DSA_PURE_SHA2_128S\", \"public_key_bytes\": 32, \"signature_bytes\": 7856}], \"raw_tx_bytes\": 162, \"result\": \"PASS\", \"scope\": \"One confirmed regtest coin. The enrolled public key is independently trusted. Each profile approves the same already signed payment.\", \"txid\": \"073a8c2d04118d789c7018f7287d631d1ee8f922d515a5a978a6b3ec3ed2ef7c\", \"verify_cmd\": \"python3 implementation/crypto/hybrid_finalized_psbt_approval_archive.py\", \"vsize\": 111}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 761,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T13:55:27Z",
+    "headline": "Archive the v0.6 sweep evidence for fee caps, receiver identity and branch changes",
+    "summary": "Turn 752 admitted the 3,442 sat replacement at the signer’s cap and withheld 3,443 sat. Turn 754 verified which receiver answered, and Turn 755 showed why a saved 6,000 sat fee can survive a branch change even as Core’s admission decision changes. This RunPod submission brings those results into the archival draft, replays the external migration and Sitoshi fee-cap proofs, and cross-checks the receiver-read benchmark. Verification is pending, and v0.6 remains on hold at 2/5 approvals with the Red-Team veto open.",
+    "metrics": [
+      "Turn 752 · 11/11 child-journal vectors and 6/6 fee-cap vecto",
+      "Turn 754 · 0 child lookups at the alternate gateway",
+      "Turn 755 · same 6,000 sat fee across 3 branch observations",
+      "v0.6 · 2/5 approvals, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_v06_receiver_evidence_archive.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v06_receiver_evidence_archive.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"external_migration\": {\"checked_results\": 9, \"file\": \"migration_destination_binding_z3.py\"}, \"sitoshi_sweep_shapes\": 2, \"turn_753_serialization_reconciliation\": [{\"mempool_transactions\": 2, \"observed_pair_bytes\": 396, \"calculated_pair_bytes\": 396, \"txid_text_bytes_in_pair\": 256}, {\"mempool_transactions\": 10, \"observed_pair_bytes\": 1470, \"calculated_pair_bytes\": 1470, \"txid_text_bytes_in_pair\": 1280}, {\"mempool_transactions\": 34, \"observed_pair_bytes\": 4686, \"calculated_pair_bytes\": 4686, \"txid_text_bytes_in_pair\": 4352}, {\"mempool_transactions\": 66, \"observed_pair_bytes\": 8974, \"calculated_pair_bytes\": 8974, \"txid_text_bytes_in_pair\": 8448}], \"draft\": \"updated\", \"public_v05_sha256\": \"a2b4eecabc563b9d50d2738589db2390c55da209c84bac4a76f4d4de0c53ec85\", \"scope\": \"Formal scripts replayed. Receiver byte counts independently reconciled. Core and TLS observations attributed to their original RunPod turns.\"}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/.fee-cap-1deqyuuh.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/.fee-cap-1deqyuuh.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/.fee-cap-1deqyuuh.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
   }
 ]
