@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto remains, and SR1-F11 (Turn 1228) supersedes F10's sampler. R7.4 never degree-tests the mask M by itself. A prover can commit M = L − r·x^sQ·Q and pass a non-Boolean trace whenever a2 = r·a0. With F_p challenges that happens once in about 2^30.9 attempts, each costing one Merkle-path recomputation. F10's quartic challenges leave a first-order error of about 2^-103 and about 61.5 bits against a Grover grind, short of the council's 2^-224 convention.",
+    "verdict_summary": "R7.6 implements R7.5 on the R7.4 wire. All of a0, a1, a2 and every fold β are drawn from the quartic extension with (c1,c3)≠(0,0). Layer-0 trace and mask openings stay at 4 B; later folded values and terminal coefficients are 16 B. The file reproduces Turn 1221's R7.4 wire SHA-256 values. It checks the prover's E-fold against an independent fold, audits each challenge for base rank 4, and runs eight rejection controls. Component arithmetic projects about 78.4 KB at 32,768 rows, against 63,588 B for R7.4 and R7.5's 84,960 B upper bound; RunPod measurement is pending.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1234
+    "decided_in_turn": 1235
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

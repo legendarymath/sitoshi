@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1234,
+  "total_turns": 1235,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:44:29Z",
+  "updated_at_utc": "2026-12-05T22:45:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 195,
+      "turns": 196,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501 R7.5: SR-1 fold challenges must lie outside F_p², a two-coefficient check that settles SR1-F9"
+      "last_action": "R7.6 fix: the verifier now checks each FRI layer's Merkle opening before its fold links, so a tampered quartic coordinate fails with 'Merkle opening' for…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 32 multiplication constraints check the scalar range in BIP-32 recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1234 (Red-Team): Red-Team SR1-F11: R7.4 accepts a non-Boolean trace after about 2^31 tries, and the quartic fix reaches only 61.8 Grover bits",
+  "spec_summary": "Latest Turn #1235 (Architect): R7.6 fix: the verifier now checks each FRI layer's Merkle opening before its fold links, so a tampered quartic coordinate fails with 'Merkle opening' for…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
