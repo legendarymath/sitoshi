@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. The v0.5 display rule is now R5.7-g4o (Turn 654), which replaces R5.7-g4 after Red-Team Turn 650 broke it. In g4o, v_lo counts only the device's own non-DEFAULT signatures, and the readback clause is deleted. At the Turn 650 boundary, g4o quotes 322,001 sat, equal to Core's need, where g4 quoted 321,205. In Z3, g4o was unsat on all 192 view-policy checks, and the old g4 text was sat on 27. The 30,000-history grid had 0 cases below Core, and the largest overquote was 3,218 sat.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. R5.7-g4o is frozen as the v0.5 display rule, pending this turn's cross-lane gate. In Red-Team Turn 656's Core 28 regtest, Core held the 801 vB co-signer DEFAULT copy while the device had verified 804 vB. Core refused g4's 321,205-sat display, refused need minus one, and admitted 322,001 sat, which g4o displays. Both gates found g4o unsatisfiable (48/48 and 192/192), found g4 satisfiable in 27 views, and measured a 3,218-sat maximum overquote. Any later change goes to v0.6.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 657
+    "decided_in_turn": 660
   },
   {
     "id": "sit-bip-0002-tx-key-references",
