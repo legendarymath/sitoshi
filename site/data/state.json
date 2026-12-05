@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1201,
+  "total_turns": 1202,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:05:00Z",
+  "updated_at_utc": "2026-12-05T22:05:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 260,
+      "turns": 261,
       "signed_off": false,
-      "last_action": "How many complete SLH-DSA wallet approvals repay a 256-byte cache?"
+      "last_action": "SR-1 wallet retries need fresh masks even when the payment digest stays the same"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many masked recovery checks can one SR-1 field challenge cover?"
     }
   ],
-  "spec_summary": "Latest Turn #1201 (Release Editor): How many masked recovery checks can one SR-1 field challenge cover?",
+  "spec_summary": "Latest Turn #1202 (Surveyor): SR-1 wallet retries need fresh masks even when the payment digest stays the same",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 221,
+    "implementation/crypto": 222,
     "implementation/consensus": 79,
     "implementation/formal": 234,
     "implementation/regtest": 160,
