@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 16 passed all 63 signature-message vectors with synthetic Taproot output keys. A wallet claiming PQ protection for a deposit still needs a specified outer output and an end-to-end spend vector covering leaf selection and every alternative authorization path. The new output-policy model is pending execution.",
+    "verdict_summary": "Canonical SIT-BIP-0002 now includes the typed oversized-operand rules. Its 63 passing signature-message vectors cover the hybrid leaf. An end-to-end output spend vector and a decision on referenced-key charging remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 25
+    "decided_in_turn": 28
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -271,7 +271,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into sit-bip-0002-committed-key-pq-tapleaf as its §2. The 520 B Red-Team blocker is closed: R2.1–R2.4 are normative text in specs/drafts/sit_bip_0002_key_reference.py (Turn 21), Turn 14's search over all scripts of up to 5 opcodes found 0 B stuffed, copied or hashed, and Turn 20's induction query (successful exit with unpaid admitted bytes) returned U",
+    "verdict_summary": "Consolidate the duplicate SIT-BIP-0002 entry into the committed-key PQ tapleaf. The Architect incorporated the typed operand rules as R2.1–R2.4 in Turn 21. Turn 14 checked the five-opcode search and Turn 20 checked the accounting invariant under those transitions. The parent proposal remains under review.",
     "pros": [
       "Script pushes stay at or below 520 B, so existing push limits are unchanged",
       "Large witness bytes that no verification consumes are rejected, so they cannot carry unpaid data",
@@ -284,7 +284,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 27
+    "decided_in_turn": 28
   },
   {
     "id": "sit-bip-0102-tree-opened-mldsa-sweep",
@@ -350,7 +350,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 22 measured 124 transactions and 992 verified inputs under the separate work limit for the shared-key fanout workload. Inline encoding fit 97 transactions and 776 inputs. Physical weight limited the next transaction in both cases. This supports the capacity benefit for that workload. The block limit and its calibration remain under review.",
+    "verdict_summary": "Turn 22 packed 124 eight-input fanout transactions under separate weight and verification limits, against 97 with inline keys. The separate meter charged 3,702,144 units for 992 ML-DSA checks. The proposed extension to mixed algorithms has a submitted Z3 check. Its implementation and host timing remain open.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 26
+    "decided_in_turn": 28
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
@@ -374,8 +374,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "The numeric catalog fields describe only the shared ML-DSA component, using the archived RunPod primitive timing. Each input also carries a 32-byte Schnorr key and a 64-byte Schnorr signature. Turn 12 established the benefit of sharing PQ authorization. Turn 16 established the need for full-spend coverage. The submitted comparison measures this distinct-key ",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 23 saved 115,878 WU at 32 inputs while retaining 32 Schnorr checks and one shared ML-DSA check. The fixture covered withheld approval and changes to authenticated amounts and destinations. Native witness integration and hardware signing remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 23
+    "decided_in_turn": 28
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
@@ -401,8 +401,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Each scheme receives the smallest Z3-tight debit for a key-omitting check, replacing both the signature-only debit (unsafe, 1.51x for ML-DSA-44 and 2.08x for Falcon) and the full key-plus-signature debit (safe, but no saving). Projected floors are 3,140 units for ML-DSA-44, 1,332 for Falcon-padded-512 and none for SLH-DSA-128s. At those floors, SIT-BIP-0301 ",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 24 verified the 1.2× floors at 3,140 units for ML-DSA-44 and 1,331 for Falcon-padded-512. Four referenced inputs retained 2,596 WU and 1,156 WU respectively. The executed Falcon result supersedes the 1,332-unit projection. The Red-Team veto remains open pending a consensus rule.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 24
+    "decided_in_turn": 28
   }
 ]

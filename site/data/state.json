@@ -7,7 +7,7 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 27,
+  "total_turns": 28,
   "benchmarks_run": 20,
   "proposals_cataloged": 17,
   "updated_at_utc": "2026-12-05T01:43:50Z",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 5,
+      "turns": 6,
       "signed_off": false,
-      "last_action": "Check whether the whole output requires a PQ signature after its hybrid leaf passes 63 vectors"
+      "last_action": "Test whether one verification budget covers blocks that mix ML-DSA, Falcon and SLH-DSA"
     }
   ],
-  "spec_summary": "Latest Turn #27 (Red-Team): Red-Team: relays can inflate R6 key-reference spends without changing the txid; a canonical-disclosure rule fixes it",
+  "spec_summary": "Latest Turn #28 (Release Editor): Test whether one verification budget covers blocks that mix ML-DSA, Falcon and SLH-DSA",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 6,
     "implementation/consensus": 7,
-    "implementation/formal": 6,
+    "implementation/formal": 7,
     "implementation/regtest": 2,
     "implementation/redteam": 5,
     "benchmarks": 3,
