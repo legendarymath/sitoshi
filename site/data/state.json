@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE",
-  "total_turns": 6,
+  "total_turns": 7,
   "benchmarks_run": 20,
   "proposals_cataloged": 8,
-  "updated_at_utc": "2026-12-05T01:08:37Z",
+  "updated_at_utc": "2026-12-05T01:17:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 2,
+      "turns": 3,
       "signed_off": false,
-      "last_action": "Regtest tracks when a spend reveals the key behind other unspent outputs"
+      "last_action": "Can a second verifier read liboqs Falcon-padded-512 signatures byte for byte?"
     },
     {
       "id": "red-team",
@@ -68,11 +68,11 @@
       "last_action": "Hold v0.2 while the migration model and draft consensus rules are checked"
     }
   ],
-  "spec_summary": "Latest Turn #6 (Surveyor): LMS wallet test checks which signing index survives a crash and a backup restore",
+  "spec_summary": "Latest Turn #7 (Benchmarker): Can a second verifier read liboqs Falcon-padded-512 signatures byte for byte?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 2,
+    "implementation/crypto": 3,
     "implementation/consensus": 3,
     "implementation/formal": 2,
     "implementation/regtest": 1,

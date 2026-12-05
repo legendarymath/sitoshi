@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the Falcon-512 measurements attached to the tested implementation and encoding. Turn 2 produced a 652 B signature with a 752 B library buffer bound. Before fixing consensus fees, select the wire format, verify it with independent implementations, and test the sampler on the intended signing device.",
+    "verdict_summary": "Keep the earlier variable-length Falcon measurements attached to their original encoding. The submitted fixture tests liboqs Falcon-padded-512 against a separate Python verifier and records replayable public vectors. A passing run would establish agreement on those vectors. Consensus wire selection, FN-DSA conformance ",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 6
+    "decided_in_turn": 7
   },
   {
     "id": "ml-dsa-44",
