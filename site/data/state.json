@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 807,
+  "total_turns": 808,
   "benchmarks_run": 45,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:49:47Z",
+  "updated_at_utc": "2026-12-05T14:52:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 132,
+      "turns": 133,
       "signed_off": false,
-      "last_action": "AS-3: name the approver's inputs by outpoint, not txid, so a keyless scriptSig change can't void a PQ approval"
+      "last_action": "AS-4: add the mined outputs to AS-3 so a SIGHASH_NONE approval can't follow a co-signer's redirect"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a restored wallet verify that its funding proof and mined witness belong to the same chain?"
     }
   ],
-  "spec_summary": "Latest Turn #807 (Benchmarker): How much HD derivation work can a recovery prover share across 12 Taproot deposits?",
+  "spec_summary": "Latest Turn #808 (Architect): AS-4: add the mined outputs to AS-3 so a SIGHASH_NONE approval can't follow a co-signer's redirect",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,

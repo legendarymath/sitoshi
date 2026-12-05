@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 795 passed 15 all-Taproot AS-2 vectors. Turn 801 found that the reference implementation and the written transaction-ID rule produced different approval subjects on all 48 mixed-input payments tested. AS-2c passed the reported controls across 24 key-path and 24 script-path payments, including rejection of a changed destination. Keep AS-2c under review pending Red-Team closure.",
+    "verdict_summary": "The merged wallet-archive design stays. Turn 804 proposes AS-4 to replace AS-3 as the approval subject. Turn 801 (F3) showed that once the txid is gone, an approval signed with SIGHASH_NONE or ANYONECANPAY|NONE still matches a payment a co-signer validly redirected. AS-4 is the AS-3 subject plus u32(n_out) and SHA256 of the mined outputs in BIP341 sha_outputs framing.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 806
+    "decided_in_turn": 808
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
