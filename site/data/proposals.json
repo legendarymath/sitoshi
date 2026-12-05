@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 581 closes the pending host provisioning check. The smallest tested Linux stack on which all three Falcon-padded-512 trials verified was 65,536 bytes for each workflow, including generation on the worker. This measures a stack mapping. Physical-wallet qualification still requires whole-device peak RAM and device leakage measurements.",
+    "verdict_summary": "Turn 581 found that 65,536 bytes was the smallest tested Linux thread stack mapping on which all three Falcon-padded-512 trials verified in each workflow. One workflow used a provisioned key. The other generated its key on the worker before signing and verifying. Turn 561 observed both 224-byte contexts cleansed before free on the tested build. Physical-signer peak RAM and leakage evidence remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 584
+    "decided_in_turn": 586
   },
   {
     "id": "ml-dsa-44",
