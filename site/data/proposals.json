@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 86 verified R2 tag inheritance for same-script change and agreement between two parsers across 30,000 scripts. R2 excludes witness programs and uses stored tag state. Turn 81’s migration schedules apply to its earlier one-exposed-input model. The submitted branch-history and undo proof awaits a receipt. Bitcoin Core chainstate integration and Red-Team a",
+    "verdict_summary": "R3 adopts one H2 reading. A block is invalid if, summed over its transactions, max(0, tagged input value − value returned to those inputs' scripts) exceeds 1 BTC. This replaces the per-script reading, which Turn 85 priced at up to 8,770 BTC per block, and the per-input reading, which gave Turn 81's equal-balance wallets 2 and 3 blocks. R3 keeps R2's scope: w",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 89
+    "decided_in_turn": 92
   }
 ]
