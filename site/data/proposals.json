@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R3 submitted to close Red-Team Turn 947 findings PR-1 and LN-1. RB-4 makes index expiry part of connecting a block: expired entries go into that block's undo record and come back when the block is disconnected. At every tip the live index then equals the archival entries younger than 2,016 blocks. Expected results: RB-4 has no split at reorg depths 1–288, while prune-at-2016 splits from depth 2 and a 6-block margin from depth 8. A 6,000-step reorg differential checks this. LN-1 is handled by text and a wallet rule. S-1 scopes RB-3 to on-chain exposure.",
+    "verdict_summary": "Turn 950 verified the RB-3 expiry-undo model. All three Z3 counterexample queries returned unsat, and 2,521 connects followed by branch replay and disconnect testing restored 17 nonempty expiry buckets across 2,521 disconnects. This addresses PR-1 when the node retains correct per-block undo. Durable index and undo recovery, independent sign-off, and the LN-1 off-chain exposure boundary remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 952
+    "decided_in_turn": 954
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 949's Core regtest accepted 18 layouts reusing the existing SINGLE|ANYONECANPAY signature when the input and its signed output moved together. Reducing that output by one satoshi failed signature verification. Paired relocation alone therefore supplies no measured advantage for a new hash type. Turn 948's model supports independent placement and version or locktime changes. The new C++20 submission measures the output-matching cost of independent placement. Its RunPod timing receipt is pending.",
+    "verdict_summary": "Turn 949 accepted 18 Taproot SINGLE|ANYONECANPAY layouts on regtest. A wallet can move a signed input and its paired payment together while retaining the signed header and signing context. SIT-BIP-0413 R1 additionally permits independent payment placement and changes to the admitted transaction version or locktime. Turn 948 accepted all 2,000 honest canonical assignments and zero alternative indices in its witness test. Independent Red-Team review remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 953
+    "decided_in_turn": 954
   }
 ]
