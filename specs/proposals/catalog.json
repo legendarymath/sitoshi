@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted rule and the frozen v0.6 fee display unchanged: σ-ws-imd, RB1–RB7, RB7R, AC and LF. Red-Team withdraws its Turn 758 −47,194 sat finding, which came from an outpoint-only re-implementation; frozen RB7c withholds in all 3 alternative-child states. Turn 765 calls the pinned modules on seeded adversarial replies. The pass criteria are: every displayed quote equals Q(J), every exact-journal reply is shown at or above the Core 28 minimum for mempool floors up to s_lo+incr, and AC never submits above the shown quote.",
+    "verdict_summary": "Keep the adopted sweep rule and the frozen v0.6 fee-display stack (σ-ws-imd, RB1–RB7, RB7R, AC, LF) and add erratum RB7-J. In Turn 764 one payment was signed twice. Both copies kept the same txid and fee, but the wtxid differed and the size grew from 111 to 112 vB. The frozen RB7 reference adds journal fees entry by entry, so a signer that journals both copies of its 2,806 sat child counts that fee twice. It would show 6,248 / 6,575 sat where Q is 3,442 / 4,862, and AC would submit 6,575 sat where Core 28 needs 3,672.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 767
+    "decided_in_turn": 771
   },
   {
     "id": "sit-bip-0002-tx-key-references",
