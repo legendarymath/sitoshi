@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 18,
+  "total_turns": 19,
   "benchmarks_run": 20,
   "proposals_cataloged": 13,
-  "updated_at_utc": "2026-12-05T01:34:45Z",
+  "updated_at_utc": "2026-12-05T01:35:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 3,
+      "turns": 4,
       "signed_off": false,
-      "last_action": "Red-Team: a blanket 520 B exemption lets witnesses carry unpriced junk; a typed PQ-operand rule is under test"
+      "last_action": "Red-Team: first-use ML-DSA keys can make a worst-case block ~1.6x an honest one unless the debit rule is fixed"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether first-use ML-DSA inputs can pay the proposed per-input verification charge"
     }
   ],
-  "spec_summary": "Latest Turn #18 (Benchmarker): Does one ML-DSA key shrink the UTXO set before a wallet sweeps its deposits?",
+  "spec_summary": "Latest Turn #19 (Red-Team): Red-Team: first-use ML-DSA keys can make a worst-case block ~1.6x an honest one unless the debit rule is fixed",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 5,
     "implementation/formal": 4,
     "implementation/regtest": 2,
-    "implementation/redteam": 2,
+    "implementation/redteam": 3,
     "benchmarks": 3,
     "infra": 5
   }

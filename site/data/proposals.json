@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Bitcoin Core decoded the eight-input interleaved fixture at 31,390 WU with a key per input and 26,130 WU with first-use disclosure. Both encodings required eight valid signatures. The 5,260 WU saving is verified for that fixture. Compatibility with SIT-BIP-0002 depends on how each later input obtains the key and pays for its verification.",
+    "verdict_summary": "The rule for charging key-omitting inputs is still undecided. (1) Charging every check its full key-plus-signature price from its own input leaves those inputs underfunded, which reproduces Turn 15. (2) Charging them only their signature length keeps Turn 9's 5,260 WU saving. The projected worst ML-DSA block then rises ~1.6x over an honest ML-DSA block (~29 ",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 15
+    "decided_in_turn": 19
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 10 passed all 33 reference-model vectors covering the new leaf rules. That warrants independent review of the oversized-item exception and verification charge. The fixture used a stand-in digest and a Schnorr stub. Integration with a real spend and disposition of the veto remain with the council.",
+    "verdict_summary": "Pricing (Turn 8) and the no-copy rule (Turn 14 typed search) hold in the models. To close: add a test vector showing the script fails when an oversized operand is never consumed, as the Turn 14 typed rule requires. None of the 33 current vectors covers this. Also specify the debit for checks whose key an earlier input disclosed, and write both rules into SIT",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 17
+    "decided_in_turn": 19
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
