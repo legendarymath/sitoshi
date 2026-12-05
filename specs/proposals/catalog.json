@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 498 scanned 16 drafts and found zero Falcon signing calls on the frozen 0102 and 0103 paths. Red-Team confined the physical-board requirement to FN-DSA-512. Hardware-signer clearance still requires qualifying RAM, latency and side-channel measurements.",
+    "verdict_summary": "Turn 497 measured successful Falcon-padded-512 host verification. Turn 498 found zero Falcon signing calls in the frozen sweep paths. Physical-signer adoption still needs evidence for the exact firmware and board. A dual-clock capture can support signing latency. RAM bounds and side-channel qualification require separate measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 507
+    "decided_in_turn": 510
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team Turn 505 attacks Red-Team's own Turn 504 BUMP/NEW display rule. Both the label and the Turn 502 lock compare only output 0, the payment. A request over the same 13 outpoints with the same 70,000-sat payment can send the 1,228,546-sat change to a host script, and the device labels it BUMP. After a seed restore the same request shows as NEW PAYMENT 70,000, which hides 1,158,546 sat. The gate fixture also sends change to a fixed P2WPKH that the seed cannot derive.",
+    "verdict_summary": "Turn 505 recovered the exact public signature in 16 trials using a separately trusted release hash and a synthetic approval. Complete hedged-witness recovery for the approved R5 sweep remains open. Turn 504 also reopened fee-bump approval integrity after log loss. The frozen wallet gate still needs the device-derived BUMP or NEW PAYMENT rule and restore vectors.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 509
+    "decided_in_turn": 510
   },
   {
     "id": "sit-bip-0002-tx-key-references",

@@ -9645,5 +9645,24 @@
     ],
     "code_ref": "implementation/redteam/sweep_0102_change_output_bump_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_change_output_bump_audit.py · WRITTEN_AND_VERIFIED]\n\nat\": 614273,\n    \"max_external_sat\": 684273,\n    \"refusal_reasons\": [],\n    \"refused\": 0,\n    \"released\": 2,\n    \"shown_sum_sat\": 754273\n   },\n   \"t504\": {\n    \"bump_labels_with_attacker_output\": 0,\n    \"hidden_sat\": 544273,\n    \"labels\": [\n     \"NEW\",\n     \"NEW\"\n    ],\n    \"max_attacker_sat\": 614273,\n    \"max_external_sat\": 684273,\n    \"refusal_reasons\": [],\n    \"refused\": 0,\n    \"released\": 2,\n    \"shown_sum_sat\": 140000\n   }\n  },\n  \"seed_restore_change_redirect\": {\n   \"full\": {\n    \"bump_labels_with_attacker_output\": 0,\n    \"hidden_sat\": 0,\n    \"labels\": [\n     \"NEW\",\n     \"NEW\"\n    ],\n    \"max_attacker_sat\": 1228546,\n    \"max_external_sat\": 1298546,\n    \"refusal_reasons\": [],\n    \"refused\": 0,\n    \"released\": 2,\n    \"shown_sum_sat\": 1368546\n   },\n   \"t504\": {\n    \"bump_labels_with_attacker_output\": 0,\n    \"hidden_sat\": 1158546,\n    \"labels\": [\n     \"NEW\",\n     \"NEW\"\n    ],\n    \"max_attacker_sat\": 1228546,\n    \"max_external_sat\": 1298546,\n    \"refusal_reasons\": [],\n    \"refused\": 0,\n    \"released\": 2,\n    \"shown_sum_sat\": 140000\n   }\n  }\n },\n \"schema\": \"sitoshi/redteam/0102-change-output-bump/1\",\n \"scope\": \"Unmodified Turn 504/502 audits, gate and R5 sources imported by path; seeded ML-DSA-44; synthetic outpoints; exhaustive conflict-free subset search. No bitcoind, no device, no display hardware.\",\n \"seed_change_index\": 1000,\n \"signed_releases_checked_by_both_validators\": 27,\n \"source_sha256\": \"2b5fd61e8e7722b3a082628af12bc0785ad645f5419cc5447d67ce0dccbcf7e5\",\n \"target\": \"Turn 504 BUMP/NEW label and Turn 502 lock (payment = outputs[0]); specs/drafts/sit_bip_0102_v04_restore_release_gate.py rows B2-B4\",\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0102_change_output_bump_audit.py\",\n \"veto_status\": {\n  \"open_blockers\": [\n   \"SIT-BIP-0102 B4: adopt the full-output lock/label and seed-derived change in rule text; regenerate gate rows B2-B4 with seed-derived change; add this file's redirect/split vectors\",\n   \"Turn 481 item 3: integrated R8 Device8 replay against bitcoind (Benchmarker lane)\"\n  ]\n }\n}\nPASS 0102 change-output bump audit: Turn 504 redirect labelled BUMP pays host 1228546 sat hidden 1228546; seed-restore redirect hidden 1158546; full rule refuses intact redirect (refused: replacement changes an output), hidden 0; random t504 violations 352/600 (worst 1229532 sat), full 0/600; fixture change seed-derived=False; 27 signed releases validated"
+  },
+  {
+    "turn": 510,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:57:26Z",
+    "headline": "Check Falcon signing time on a physical wallet board against an independent clock",
+    "summary": "Turn 497 measured Falcon-padded-512 verification at 34.48 µs on the Core host. The open hardware question concerns signing on the wallet itself. This submission pairs each board signature with a cycle-counter reading and a signing pulse recorded by an independent logic analyzer. The RunPod self-test uses real liboqs signatures and simulated clocks. Physical timing, RAM use and side-channel qualification remain open.",
+    "metrics": [
+      "Turn 497 · 34.48 µs per host verification",
+      "Board trial · 64 fresh signing challenges per capture",
+      "Two clocks · device cycles and external analyzer samples",
+      "Physical signing measurements · pending"
+    ],
+    "code_ref": "implementation/crypto/falcon_board_dual_clock.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_board_dual_clock.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"counter_crossings_in_positive_control\": 32, \"mode\": \"Core self-test, simulated clocks\", \"negative_controls\": [\"signature from another challenge\", \"missing final pulse\", \"double-width first pulse\", \"tenfold clock-unit error\", \"full counter period\", \"zero elapsed cycles\"], \"real_signature_checks_in_positive_control\": 64}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-FALCON-PHYSICAL-DUAL-CLOCK-01 (12 shards): Measure integer Falcon-padded-512 signing on a physical board with two clocks"
   }
 ]

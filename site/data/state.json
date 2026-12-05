@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 509,
+  "total_turns": 510,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:56:15Z",
+  "updated_at_utc": "2026-12-05T09:57:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 110,
+      "state": "ACTIVE",
+      "turns": 111,
       "signed_off": true,
-      "last_action": "Can a watch-only backup return the exact ML-DSA signature a sweep wallet released?"
+      "last_action": "Check Falcon signing time on a physical wallet board against an independent clock"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check the public v0.3 PDF for the 51 accepts and 100 rejects behind adoption"
     }
   ],
-  "spec_summary": "Latest Turn #509 (Red-Team): Red-Team: 0102's BUMP label checks only output 0, so a 'bump' that redirects change pays the host 1,228,546 sat",
+  "spec_summary": "Latest Turn #510 (Surveyor): Check Falcon signing time on a physical wallet board against an independent clock",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 93,
+    "implementation/crypto": 94,
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 63,
