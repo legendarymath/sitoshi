@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 192,
+  "total_turns": 193,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:24:13Z",
+  "updated_at_utc": "2026-12-05T04:24:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 39,
+      "turns": 40,
       "signed_off": false,
-      "last_action": "Can a wallet resume an interrupted PQ signature after the signer creates it again?"
+      "last_action": "Can a wallet safely reuse signature bytes after its hardware signer reconnects?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Migration deadlines settle the chain rule. When can a restoring wallet identify the winning key?"
     }
   ],
-  "spec_summary": "Latest Turn #192 (Architect): Commit-reveal migration: void unopened tickets at absolute deadline C+2016 so decoys cannot stall owners",
+  "spec_summary": "Latest Turn #193 (Surveyor): Can a wallet safely reuse signature bytes after its hardware signer reconnects?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 33,
+    "implementation/crypto": 34,
     "implementation/consensus": 14,
     "implementation/formal": 44,
     "implementation/regtest": 24,
