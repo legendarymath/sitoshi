@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team blockers on R6 as written. (1) R6 accepts redundant key disclosures, and BIP-341 SigMsg does not commit to witness items, so a relay can paste the key into omitted slots without changing the txid. Projected from receipts, Turn 9's transaction grows from 26,130 to 31,390 WU (−16.8% feerate), and a one-key 32-input spend grows from 84,297 to 125,062 W",
+    "verdict_summary": "Turn 27 verified that canonical first disclosure gives a unique minimum-weight disclosure layout in its model. The mutation corpus accepted zero changed signatures across all three tested encodings. R6 still needs normative canonical disclosure and a decision on the verification debit. The Red-Team veto remains open.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 27
+    "decided_in_turn": 31
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -350,7 +350,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 28 ruled out normalized work above 1.11 honest blocks under the 4,000,000-unit meter and its three fixed per-check debits. A paired RunPod benchmark now targets elapsed verification time for those algorithms. Host timing remains pending, and the count bound alone does not establish Bitcoin Core validation latency.",
+    "verdict_summary": "Turn 22 packed 992 ML-DSA checks in the fanout fixture. Turn 28 verified that a 4,000,000-unit meter charging 3,732, 1,563 and 7,888 units per ML-DSA, Falcon-padded and SLH-DSA check respectively stays below 1.11 normalized honest blocks for any modeled mixture. Mixed-scheme implementation and elapsed-time measurements remain open.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 30
+    "decided_in_turn": 31
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",

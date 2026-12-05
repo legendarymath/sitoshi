@@ -567,5 +567,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/mixed_pq_verification_time.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 31,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T01:47:39Z",
+    "headline": "How much relay bandwidth survives the proposed 3,140-unit ML-DSA floor?",
+    "summary": "When a peer needed all 96 transactions in Turn 26, first-use keys saved 462,880 bytes across the recovery request and response. Turn 24 separately verified that four ML-DSA inputs retained 2,596 WU of savings after paying the proposed floor. The submitted RunPod check connects those results by serializing the annex, replaying all eight relay cases, and asking Z3 for tight savings bounds at each missing-transaction count. Public v0.2 stays on hold at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "96 missing transactions · 462,880 B saved before the floor",
+      "32 distinct-key transactions · 0 B saved",
+      "ML-DSA floor · 2,596 WU retained across 4 omitted keys",
+      "Floor-adjusted relay replay · pending RunPod"
+    ],
+    "code_ref": "implementation/formal/release_relay_floor_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_relay_floor_z3.py · WRITTEN_AND_VERIFIED]\n\nine_B\": 363474,\n      \"first_use_B\": 320079,\n      \"modeled_floor_B\": 342057,\n      \"retained_B\": 21417\n    },\n    \"mixed_48\": {\n      \"missing\": 48,\n      \"omitted_keys\": 173,\n      \"inline_B\": 1453698,\n      \"first_use_B\": 1226203,\n      \"modeled_floor_B\": 1341421,\n      \"retained_B\": 112277\n    },\n    \"mixed_96\": {\n      \"missing\": 96,\n      \"omitted_keys\": 352,\n      \"inline_B\": 2907330,\n      \"first_use_B\": 2444450,\n      \"modeled_floor_B\": 2678882,\n      \"retained_B\": 228448\n    },\n    \"only_shared\": {\n      \"missing\": 32,\n      \"omitted_keys\": 224,\n      \"inline_B\": 969154,\n      \"first_use_B\": 674594,\n      \"modeled_floor_B\": 823778,\n      \"retained_B\": 145376\n    },\n    \"only_interleaved\": {\n      \"missing\": 32,\n      \"omitted_keys\": 128,\n      \"inline_B\": 969154,\n      \"first_use_B\": 800834,\n      \"modeled_floor_B\": 886082,\n      \"retained_B\": 83072\n    },\n    \"only_distinct\": {\n      \"missing\": 32,\n      \"omitted_keys\": 0,\n      \"inline_B\": 969154,\n      \"first_use_B\": 969154,\n      \"modeled_floor_B\": 969154,\n      \"retained_B\": 0\n    }\n  },\n  \"annex_payload_B\": 663,\n  \"annex_wire_B\": 666,\n  \"smaller_paying_annex\": \"unsat\",\n  \"outside_cohort_bounds\": \"unsat\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"z3_version\": \"5.4.2\",\n  \"private_typst_sha256\": \"3b50c3903deeb1517122004bf8a320958339121751336575e0d24cb19230e431\"\n}\n"
   }
 ]
