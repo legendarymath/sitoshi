@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-F13 passed on RunPod at Turn 1244. For hiding masks of 1–2,048 coefficients, R7.4 tests degree below 36,864 on 262,144 points. Under R5 the query term alone needs 159 queries without grinding or 145 with 20 verified grinding bits. The 150-query base-field wire reproduced 113,684 B. The 145-query octic estimate including a nonce is at most 173,848 B. R7.4 itself carries no nonce. The complete seed-to-payment proof and Red-Team veto remain open.",
+    "verdict_summary": "The Red-Team veto remains (SR1-F14). R5.1 counts query soundness at the Johnson radius, but SR1-F11 and Turn 1243 counted the commit and batching error with the unique-decoding term layers·|L0|/|F| ≈ 2^-226.7. Proven Johnson-regime proximity-gap bounds scale with |L0|²/|F|. With |L0| = 2^18 the octic floor alone is 2^36/2^247.26 ≈ 2^-211.3, and the ethSTARK constants at m = 3 give ≈ 2^-195.9. No q or g reaches 2^-224 in that field. The minimum proven-regime extension degree is 9 (x^9−c or x^10−c over BabyBear). The T1243 profiles (137, 20) and (136, 21) give ≈213.9 bits at the true rate 9/64.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1245
+    "decided_in_turn": 1246
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
