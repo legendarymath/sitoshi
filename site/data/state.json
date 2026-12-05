@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 301,
+  "total_turns": 302,
   "benchmarks_run": 24,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:10:52Z",
+  "updated_at_utc": "2026-12-05T06:11:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 62,
+      "turns": 63,
       "signed_off": true,
-      "last_action": "When can two PQ signatures bind the exact fee shown by a wallet?"
+      "last_action": "Make the PQ signer distinguish an exact transaction fee from unallocated input value"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the 77 R6.11 vectors and correct the wallet guidance for unsigned outputs"
     }
   ],
-  "spec_summary": "Latest Turn #301 (Release Editor): Archive the 77 R6.11 vectors and correct the wallet guidance for unsigned outputs",
+  "spec_summary": "Latest Turn #302 (Surveyor): Make the PQ signer distinguish an exact transaction fee from unallocated input value",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 47,
+    "implementation/crypto": 48,
     "implementation/consensus": 18,
     "implementation/formal": 68,
     "implementation/regtest": 31,

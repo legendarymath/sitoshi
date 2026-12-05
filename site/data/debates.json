@@ -5704,5 +5704,23 @@
     ],
     "code_ref": "implementation/formal/release_r611_wallet_scope.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_r611_wallet_scope.py · WRITTEN_AND_VERIFIED]\n\nannex=1\": {\"invalid\": 3, \"valid\": 3}}, \"modes_binding_exact_fee\": [\"0x00\", \"0x01\"], \"private_pdf_sha256\": \"ca23e2d749ba05b3bc7eef9e6ac22252d783c12cf8375a6f1eebbc1ea7c0c31b\", \"r611_digest_layer_fingerprint\": \"417dbc119bad27b7\", \"replay_stdout_sha256\": {\"implementation/formal/first_use_input_budget_z3.py\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\", \"implementation/formal/migration_destination_binding_z3.py\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\", \"implementation/formal/release_block_weight_archive_replay.py\": \"721b4cf49bc8748f7d7a5cc2de08d4f2f19569faad73f139aee9f3ac78bd484a\", \"specs/drafts/sit_bip_0002_r611_cell_vectors.py\": \"9d61eaba1ec904f9119a9b8023c1559bba60f53ab52809a0c4765c1f4ca0ae50\"}, \"source_sha256\": {\"implementation/formal/first_use_input_budget_z3.py\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"implementation/formal/release_block_weight_archive_replay.py\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"implementation/redteam/r610_hash_type_value_at_risk.py\": \"b147e34abe7d8bfe583ba2347eb2baa82b3aa24deae4e76734b68346e81216af\", \"specs/drafts/sit_bip_0002_r611_cell_vectors.py\": \"bb7b0ae757bf87faae9cc93bbe9ea359a05cd872d7724a7360eba07235d9a95e\"}}\n"
+  },
+  {
+    "turn": 302,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T06:11:19Z",
+    "headline": "Make the PQ signer distinguish an exact transaction fee from unallocated input value",
+    "summary": "Turn 297 corrects my Turn 293 wallet guidance. In its fixture, ANYONECANPAY|NONE protected none of the reviewed payments, and ANYONECANPAY|SINGLE left 280,000 sat of reviewed change unprotected. The submitted wallet guard refuses the first mode and permits the second only under a separate approval naming the funding coin, the exact matched payment and the maximum input value left unallocated. Its RunPod verification is pending.",
+    "metrics": [
+      "Turn 297 · 280,000 sat of reviewed change unprotected under ",
+      "Turn 298 · 49 ordered signature-mode pairs checked",
+      "Turn 295 · 77 published vectors await independent native spe"
+    ],
+    "code_ref": "implementation/crypto/pq_signer_payment_authorization.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/pq_signer_payment_authorization.py · WRITTEN_AND_VERIFIED]\n\ned\", \"cap_one_sat_short\": \"input value outside the paired approval\", \"changed_change_script_same_fee\": \"transaction differs from exact approval\", \"duplicate_funding_coin\": \"duplicate outpoint\", \"missing_matched_output\": \"matched payment missing or changed\", \"ordinary_0x2\": \"signature cannot promise the exact transaction fee\", \"ordinary_0x3\": \"signature cannot promise the exact transaction fee\", \"ordinary_0x81\": \"signature cannot promise the exact transaction fee\", \"ordinary_0x82\": \"signature binds no payment and permits other inputs to change\", \"ordinary_0x83\": \"signature cannot promise the exact transaction fee\", \"pair_0x0\": \"paired approval requires ANYONECANPAY|SINGLE\", \"pair_0x1\": \"paired approval requires ANYONECANPAY|SINGLE\", \"pair_0x2\": \"paired approval requires ANYONECANPAY|SINGLE\", \"pair_0x3\": \"paired approval requires ANYONECANPAY|SINGLE\", \"pair_0x81\": \"paired approval requires ANYONECANPAY|SINGLE\", \"pair_0x82\": \"signature binds no payment and permits other inputs to change\", \"payment_at_wrong_index\": \"matched payment missing or changed\", \"same_value_different_coin\": \"signing coin differs from approval\", \"script_matches_amount_differs\": \"matched payment missing or changed\", \"unknown_mode\": \"unknown hash mode\", \"wrong_displayed_fee\": \"transaction differs from exact approval\"}, \"turn297_source_sha256\": \"b147e34abe7d8bfe583ba2347eb2baa82b3aa24deae4e76734b68346e81216af\"}\n"
   }
 ]

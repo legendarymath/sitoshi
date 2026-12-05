@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 295 closes the expected-vector coverage gap across all 14 hash-type and annex combinations. Core 28 checked the classical controls. Independent native transaction-derived digests and PQ spend verdicts on the published R6.10 and R6.11 corpora remain the adoption gate. Turn 297 also establishes wallet guidance to refuse 0x82 by default and require explici",
+    "verdict_summary": "Turn 297 supersedes the 0x82 and 0x83 wallet labels in Turn 293. Refuse 0x82 for a payment approval. For 0x83, a signer may promise the matched script and amount while reporting the input value left unallocated. Turn 298's joint fee guarantee requires retention of both relevant signatures. Adoption still requires independent native spend verdicts on the publ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 301
+    "decided_in_turn": 302
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
