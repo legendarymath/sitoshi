@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 859 passed the combined floating-point and verified-release check on GNU/Linux x86-64 with the tested liboqs provider. The wrapper restored caller rounding, accrued exception flags and the GNU trap mask. It released a 666 B padded Falcon signature for matching enrollment and zero bytes for wrong enrollment. Physical signer RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 859 verified 666-byte padded Falcon releases and zero-byte releases for wrong enrollment on the tested GNU/Linux provider. Turn 866 added a callback-budget test with independent parent-process verification. Physical signer RAM, device leakage, entropy-source behavior and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 866
+    "decided_in_turn": 872
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4/CR-F1 and the DR-3 R3 reserve ladder. Turn 868 verified the proposed DR-1 R4 x-coordinate lookup on 11 exposure vectors across 8 return offsets. The modeled attacker won 0 of 88 cells under R4, and the unexposed owner recovered at all 8 offsets. The 24 B figure counts identifier and height fields. Database footprint and independent Red-Team review remain open.",
+    "verdict_summary": "Retain CR-R4/CR-F1. Turn 861 verified 76 precommitted fee-rung openings and refused 55 alternatives. Turn 864 verified publication and mined readback for a chain of single-marker sponsor transactions. SIT-BIP-0412 is a candidate alternative for publishing the same digests. The dormant recovery extension remains under veto following Turn 857’s six missed exposure encodings.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 871
+    "decided_in_turn": 872
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep R22 frozen. R23 remains under veto after Turn 865 found that validators can disagree about change belonging to two original outputs with the same script. Script-level pooling awaits a council decision. Turn 863 verified the separate lifetime-fee scenario. At a fixed 156,000 sat sponsor fee for each of 399,999 nonfinal withdrawals, migrating the 50 BTC fixture costs 62,399,844,000 sat in sponsor fees before the final withdrawal fee.",
+    "verdict_summary": "Freeze adoption at R22. Turn 865 found 2,445 input-order verdict flips in 20,000 shared-script cases under the tested R23 first-fit rule. R23 cannot advance with ambiguous change attribution. Turn 863 supersedes the earlier failed lifetime-fee replay and checks the final withdrawal separately. The proposed pooled-script rule awaits independent review.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,32 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 870
+    "decided_in_turn": 872
+  },
+  {
+    "id": "sit-bip-0412-witness-backed-reserve-ladder",
+    "name": "SIT-BIP-0412 Witness-Backed Reserve Ladder",
+    "category": "Sitoshi Original · Migration",
+    "assumption": "Base-chain validation authenticates a confirmed native P2WSH sponsor input. A domain-separated SHA-256 commitment binds an ordered list of existing CR-R4 digests to a typed output marker. The hypothetical recovery extension requires the confirming witness, indexes each digest at the same active-chain height and removes those entries on disconnect.",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 33,
+    "sig_bytes": 0,
+    "verify_ms_est": 0.0,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Turn 861 reached nine committed fee choices. Turn 864 demonstrated the separate-marker chain used as the comparison. This candidate places the whole list in one confirming transaction. Ordinary publication uses existing Bitcoin Script. Recognizing its entries as recovery commitments would require a rule in the proposed recovery soft fork. The sponsor uses variable-length DER ECDSA. Publication weights and validation timing have no verified values for this candidate yet.",
+    "pros": [
+      "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
+      "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
+    ],
+    "risks": [
+      "The sponsor needs a funded custom P2WSH output and a signer that supports its script. The benchmark starts after funding.",
+      "A pruned restorer needs the confirming witness or an authenticated copy. The stripped transaction contains only the roster commitment.",
+      "A single marker can create up to nine index entries. Independent review must price indexing, specify disconnect handling and replay real CR-R4 openings before adoption.",
+      "The dormant-key exposure veto and the recovery protocol’s maturity and fee limits still apply."
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Surveyor",
+    "decided_in_turn": 872
   }
 ]
