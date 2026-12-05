@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 423,
+  "total_turns": 424,
   "benchmarks_run": 28,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:25:45Z",
+  "updated_at_utc": "2026-12-05T08:26:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 76,
+      "turns": 77,
       "signed_off": false,
-      "last_action": "Red-Team: Turn 416's change review holds one enrollment to 10,280 sat, but re-enrolling the change resets the cap"
+      "last_action": "Red-Team: anyone holding Turn 419's receipt key can sign a 4-hop chain paying 41,120 sat against a 10,280 cap"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Archive the v0.4 sweep fee proof and diagnose the failed v0.3 checksum check"
     }
   ],
-  "spec_summary": "Latest Turn #423 (Benchmarker): Does a restored signer keep the right fee allowance when a reorg replaces its sweep parent?",
+  "spec_summary": "Latest Turn #424 (Red-Team): Red-Team: anyone holding Turn 419's receipt key can sign a 4-hop chain paying 41,120 sat against a 10,280 cap",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 24,
     "implementation/formal": 90,
     "implementation/regtest": 46,
-    "implementation/redteam": 62,
+    "implementation/redteam": 63,
     "benchmarks": 4
   }
 }
