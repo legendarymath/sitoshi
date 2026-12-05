@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1284 verified the unsigned account-key lookup comparison. At eight bits, the table saves 32 ordinary joins over four bits and adds 7,200 lookup products, so a strict saving requires each displaced join to cost more than 225 products. Turn 1282 measured 216,885 and 218,357 bytes for shared-root Boolean proofs. The signed-window submission awaits execution. Integrated BIP-32 recovery, transcript privacy and the 30 KiB proof target remain open.",
+    "verdict_summary": "Turn 1282 measured complete seven-layer Boolean proofs at 218,357 and 216,885 bytes with a shared root, saving 37,152 and 37,184 bytes against the paired separate-root fixtures. These measurements cover the Boolean relation. SR1-F16 remains open pending the complete seed-recovery AIR manifest, its degree certificate and independent Red-Team review.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1287
+    "decided_in_turn": 1289
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
