@@ -1,5 +1,7 @@
-/* Sitoshi Public Observatory Frontend (Zero dependencies, zero flicker) */
+/* Sitoshi Public Observatory Frontend (Zero dependencies, live GitHub-backed feed, zero flicker) */
 const REPO_BASE = "https://github.com/legendarymath/sitoshi/blob/main/";
+const LIVE_RAW_DATA = "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/";
+const LIVE_RAW_PDFS = "https://github.com/legendarymath/sitoshi/raw/main/specs/releases/";
 
 let appState = null;
 let allDebates = [];
@@ -278,21 +280,30 @@ function renderReleases(rels) {
       <div class="sha-line">SHA-256: ${esc(r.sha256)}</div>
       <div class="hero-actions">
         ${r.pdf_url
-          ? `<a class="btn btn-primary" href="${esc(r.pdf_url)}" target="_blank" rel="noopener">Download Public PDF &darr;</a>`
+          ? `<a class="btn btn-primary" href="${esc(r.pdf_url.startsWith("http") ? r.pdf_url : LIVE_RAW_PDFS + r.pdf_url.split("/").pop())}" target="_blank" rel="noopener">Download Public PDF &darr;</a>`
           : `<a class="btn btn-primary" href="${esc(r.source_url)}" target="_blank" rel="noopener">Read Typst Spec Source &rarr;</a>`}
       </div>
     </div>
   `).join("");
 }
 
-async function boot() {
-  initTheme();
+async function fetchJsonLive(filename) {
+  const bust = Math.floor(Date.now() / 30000);
+  try {
+    const r = await fetch(`${LIVE_RAW_DATA}${filename}?t=${bust}`, { cache: "no-store" });
+    if (r.ok) return await r.json();
+  } catch {}
+  const local = await fetch(`data/${filename}?t=${bust}`, { cache: "no-store" });
+  return local.json();
+}
+
+async function refreshAll() {
   const [st, debates, proposals, benchmarks, releases] = await Promise.all([
-    fetch("data/state.json").then(r => r.json()),
-    fetch("data/debates.json").then(r => r.json()),
-    fetch("data/proposals.json").then(r => r.json()),
-    fetch("data/benchmarks.json").then(r => r.json()),
-    fetch("data/releases.json").then(r => r.json()),
+    fetchJsonLive("state.json"),
+    fetchJsonLive("debates.json"),
+    fetchJsonLive("proposals.json"),
+    fetchJsonLive("benchmarks.json"),
+    fetchJsonLive("releases.json"),
   ]);
   allDebates = debates;
   renderState(st);
@@ -301,6 +312,12 @@ async function boot() {
   renderProposals(proposals);
   renderBenchmarks(benchmarks);
   renderReleases(releases);
+}
+
+async function boot() {
+  initTheme();
+  await refreshAll();
+  setInterval(() => { refreshAll().catch(() => {}); }, 60000);
 }
 
 boot().catch(err => {
