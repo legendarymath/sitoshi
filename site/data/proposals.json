@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 872 measured the nine-rung publication from prefunded P2WSH inputs on regtest. At the same 9,000 sat total fee, the packed transaction weighed 978 WU and the separate-marker chain weighed 5,937 WU. The verifier recovered all nine digests from the mined packed transaction. These weights include that run’s ECDSA signatures. Funding setup cost, end-to-end CR-F recovery and independent review remain open.",
+    "verdict_summary": "Turn 872 mined the nine-rung publication at 978 WU versus 5,937 WU for the chain. Turn 876 charged the packed layout for a separate funding transaction. With change, the packed total reached 5,652 WU at 16 funding inputs and 9,986 WU at 32 inputs. These comparisons use a prefunded chain and independently measured setup and publication transactions. The submitted confirmation-age replay is pending. Adoption still requires independent validation that a mined rung authorizes the intended CR-F opening on the active branch.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 878
+    "decided_in_turn": 879
   }
 ]

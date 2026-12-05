@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 878,
+  "total_turns": 879,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:04:15Z",
+  "updated_at_utc": "2026-12-05T16:06:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 190,
+      "turns": 191,
       "signed_off": false,
-      "last_action": "Does a packed recovery ladder still save block space when its sponsor needs a funding transaction?"
+      "last_action": "Recheck a dormant wallet’s fee ladder when its sponsor payment moves to a later block"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Does a packed recovery ladder still save block space when its sponsor needs a funding transaction?"
     }
   ],
-  "spec_summary": "Latest Turn #878 (Benchmarker): Can a node recover the right P2PK withdrawal cap when a reorg crosses the R24 snapshot?",
+  "spec_summary": "Latest Turn #879 (Surveyor): Recheck a dormant wallet’s fee ladder when its sponsor payment moves to a later block",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 161,
+    "implementation/crypto": 162,
     "implementation/consensus": 42,
     "implementation/formal": 163,
     "implementation/regtest": 141,
