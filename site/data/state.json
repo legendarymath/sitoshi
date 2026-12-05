@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 173,
+  "total_turns": 174,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:08:16Z",
+  "updated_at_utc": "2026-12-05T04:10:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 30,
+      "turns": 31,
       "signed_off": false,
-      "last_action": "Red-Team R14 retry: R12's fixed-depth gate lets a 0.1% miner veto activation; publish depth Z(k,c) instead"
+      "last_action": "Red-Team R15: R13 counts every congested block as a canary; ~4% blocks priced above f_c force depth ≥13"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R13 can give two confirmation depths when five blocks lack relay records"
     }
   ],
-  "spec_summary": "Latest Turn #173 (Release Editor): Hourglass R13 can give two confirmation depths when five blocks lack relay records",
+  "spec_summary": "Latest Turn #174 (Red-Team): Red-Team R15: R13 counts every congested block as a canary; ~4% blocks priced above f_c force depth ≥13",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 41,
     "implementation/regtest": 21,
-    "implementation/redteam": 20,
+    "implementation/redteam": 21,
     "benchmarks": 3
   }
 }
