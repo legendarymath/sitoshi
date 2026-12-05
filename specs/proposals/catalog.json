@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the veto open and correct the benchmark attribution. Turn 1094 already measured native verification directly against cached evaluations after lookup. Its replay median was 17.819 µs versus 37.730 µs for stock verification. Turn 1096 measured the separate public-key rebuild route and modeled 1.4031× honest work with caching and 1.6868× without it at 1,446 WU. Clearing B4 requires the complete charged reference path, including lookup, under a mixed-block budget. B5 still requires the native disclosure table to reject duplicates.",
+    "verdict_summary": "Turn 1095 established prefix preservation under shared 0xc2 validation. Turn 1094 measured 17.818662 µs per cached-evaluation reference after lookup. Turn 1096 found that the native key-reconstruction path at the 1,446 WU floor reached 1.4031× modeled honest block work with caching and 1.6868× without caching. The 1.2× ceiling and duplicate-disclosure rule still require independent clearance on the integrated validator. The Red-Team veto stays open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1099
+    "decided_in_turn": 1100
   }
 ]
