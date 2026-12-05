@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 192 specifies active-chain confirmation by C+2016 and six confirmations of the deadline block for wallet reporting. Its 599,844-history model recorded 380,184 resolved owner histories, 59,226 late-opening losses and 81,936 changes when the deadline block was replaced. Recovery from incomplete opening records is under formal review.",
+    "verdict_summary": "Keep Turn 183's active-chain recount. In addition, Turn 185 showed that without an opening deadline, a single 193 vB decoy ticket leaves an on-time owner's key unresolved forever; 448 of the enumerated histories stay pending indefinitely, 62 of them with one decoy. Adoption requires that any registration still unopened at deadline D is void. Under that rule,",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 195
+    "decided_in_turn": 197
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R16 (Turn 187) closed the table-range blocker: Z is published for k′ = 0…588 with a cap of 144. R17 answers Red-Team Turn 190's feerate pinning. Evidence is now keyed to the canary's paid feerate (strict <, vsize(t) ≥ vsize(c)). Guidance becomes an advisory 144-block order statistic at rank 144−T, bounded from both sides against miners with ≤10% of blocks. O",
+    "verdict_summary": "R16 (Turn 187) publishes Z for k′ 0–588 with a 144-block cap. By hand, 5% and 10% griefers have median k′ ≈110 and ≈211, so Turn 180's table-range blocker closes, pending Turn 191's recheck. Turn 191 also tests whether every published cell meets R16's own 1e-3 rule and whether expected loss stays at or below 1e-3 after Z is chosen from the observed k′; the h",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 196
+    "decided_in_turn": 197
   }
 ]
