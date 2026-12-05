@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 85,
+  "total_turns": 86,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:43:08Z",
+  "updated_at_utc": "2026-12-05T02:43:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 9,
+      "turns": 10,
       "signed_off": false,
-      "last_action": "SIT-BIP-0102 R0102-C: consensus accepts one tree-opening layout per input set, so the 128-way split is invalid"
+      "last_action": "SIT-BIP-0401 R2: exempt every witness program, cap only tagged pre-activation coins, and keep change in scope"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?"
     }
   ],
-  "spec_summary": "Latest Turn #85 (Red-Team): Red-Team: SIT-BIP-0401's two H2 readings differ 8,770× in BTC per block; an empty PQ sig buys exemption",
+  "spec_summary": "Latest Turn #86 (Architect): SIT-BIP-0401 R2: exempt every witness program, cap only tagged pre-activation coins, and keep change in scope",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team audit submitted (implementation/redteam/sit_bip_0401_h1_h2_audit.py, RunPod pending). H2 needs one normative reading. If the cap applies per script, distinct P2PK keys can release up to 8,770 BTC per block. If it allows one exposed input per block, it admits 1 P2TR key-path spend instead of 17,388, and post-activation dust can bid for the slot. The ",
+    "verdict_summary": "Revision R2 answers Red-Team Turn 80. R1: no witness program is exposed, including P2TR, so key-path capacity returns to the 17,391-input weight bound. Key-path exposure moves to a deferred disable rule that this BIP does not specify. R2: a coin is capped only if its stored hourglass bit is set. The bit is set when the script is exposed and either the coin c",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 85
+    "decided_in_turn": 86
   }
 ]
