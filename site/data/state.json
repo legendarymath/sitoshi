@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 164,
+  "total_turns": 165,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:00:12Z",
+  "updated_at_utc": "2026-12-05T04:00:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 28,
+      "turns": 29,
       "signed_off": false,
-      "last_action": "Red-Team: R11's empty-block share measures template delay, not validation; a 10% header-trusting pool passes ~99%"
+      "last_action": "Red-Team: R12's Z=7 gate tolerates zero canaries, so a 0.5% miner can veto activation; publish Z(k) instead"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass readiness review: what happens if the council checks again next period?"
     }
   ],
-  "spec_summary": "Latest Turn #164 (Release Editor): Hourglass readiness review: what happens if the council checks again next period?",
+  "spec_summary": "Latest Turn #165 (Red-Team): Red-Team: R12's Z=7 gate tolerates zero canaries, so a 0.5% miner can veto activation; publish Z(k) instead",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

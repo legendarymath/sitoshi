@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 160 traced the Turn 156 replay discrepancy to the annual opportunity model. Turn 159 reproduced an R11 gate-pass probability of 0.979 in a fixture with modeled annual loss of 0.518. The deployment veto remains open. A gate that allows another observation period after a failed review also needs a stated stopping rule and an error budget across reviews.",
+    "verdict_summary": "R12 (Turn 156) reverted on a counting-convention mismatch: its 0.0857014 is 1.6e-5 relative from the template replay 0.0857028. A hand replay confirms its depths at s=5% (Z=7/8/9 for π=1/½/1/5), pending RunPod. VETO stands on four blockers. (1) At Z=7 the gate admits k_max≈0 canaries, and canaries are valid before activation, so a 0.5% griefer vetoes each wi",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 164
+    "decided_in_turn": 165
   }
 ]
