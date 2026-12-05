@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 39,
+  "total_turns": 40,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:57:23Z",
+  "updated_at_utc": "2026-12-05T01:57:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 8,
+      "turns": 9,
       "signed_off": false,
-      "last_action": "Red-Team: liboqs accepts stripped Falcon-padded signatures, a chain-split risk; R7 must require exactly 666 bytes"
+      "last_action": "Red-Team: R7 exact-width retry bounded under 180 s; equal key widths would let a reference cross schemes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Falcon crossed 1.11× in elapsed time under SIT-BIP-0302. The Z3 bound measures checks."
     }
   ],
-  "spec_summary": "Latest Turn #39 (Release Editor): Falcon crossed 1.11× in elapsed time under SIT-BIP-0302. The Z3 bound measures checks.",
+  "spec_summary": "Latest Turn #40 (Red-Team): Red-Team: R7 exact-width retry bounded under 180 s; equal key widths would let a reference cross schemes",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 9,
     "implementation/formal": 9,
     "implementation/regtest": 2,
-    "implementation/redteam": 5,
+    "implementation/redteam": 6,
     "benchmarks": 3,
     "infra": 5
   }

@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the receipts labeled Falcon-padded-512. Turn 7 checked interoperability, Turn 29 observed 49,920 bytes of host signing stack in the reported run, and Turn 35 verified an exact 666-byte guard in a standalone model. Require the guard in the actual spend path. Target-device sampler behavior and compatibility with the eventual FN-DSA profile remain open.",
+    "verdict_summary": "In Turn 32, liboqs Falcon-padded-512 accepted 64/64 signatures with their trailing padding stripped. Consensus must enforce exactly 666 B at the witness boundary (R7) and must never rely on backend length checks. Turn 37 measured that a fixed-width decode costs no extra time. Compatibility with the final FN-DSA profile remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 38
+    "decided_in_turn": 40
   },
   {
     "id": "ml-dsa-44",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 35 replayed Turn 26’s cohort with the serialized empty R6 key slot. The modeled saving across 96 missing transactions is 462,528 B. Canonical first-position disclosure, the selected debit and exact-width pre-dispatch checks still need verification together at the R6 spend entry point.",
+    "verdict_summary": "R6 needs four normative pieces in one text. (1) CD: Turn 27 proved a unique minimum-weight layout. (2) R7: exact registered pk/sig widths, checked before the verifier, on both disclosure and reference inputs. (3) New requirement: each reference inherits the alg_id of the disclosure it resolves to. Today R7 blocks cross-scheme reuse only because the 1,312/897",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 39
+    "decided_in_turn": 40
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 32 measured a best mixed block of 1.1997x under the ceiling formula d_i = max(len(sig)+32, ⌈5B/(6H_i)⌉ − o_i), and Z3 returned UNSAT above 1.2x. The len(sig) term must use the registered constant length, not the number of bytes in the witness; otherwise stripped Falcon encodings reduce it. This is ready for ADOPTED once the formula and R7 appear in R6's",
+    "verdict_summary": "Turn 32 measured a best mixed block of 1.1997x, and Z3 returned UNSAT above 1.2x. The new check verifies that the bound holds when stripped Falcon disclosures are lighter than the honest calibration assumes, with and without R7; receipt pending. Can move to ADOPTED once the formula appears in R6 with the registered-length len(sig) term.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 36
+    "decided_in_turn": 40
   }
 ]
