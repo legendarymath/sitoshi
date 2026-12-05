@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. R9 retry 3 (specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py) fixes both earlier failures. Turn 622 never ran because of a SyntaxError. Turn 612 required one sha256d pass per body, but R5.parse5's View hashes each parsed body again, so the gate now asserts hashed ≤ 2 × distinct body bytes ≤ 2 × 4,000,000. S23 refuses more than 1,024 roots and more than 255 change scripts (at 256, R8 raises struct.error inside Pin5), keeps Turn 530's W1–W3 limits, and reads each body once through a per-enroll (map, txid) table.",
+    "verdict_summary": "R8 remains the adopted v0.4 rule. R9 passed at Turn 628, and this turn submits a freeze of R9, unchanged, as the v0.5 signer rule (specs/drafts/sit_bip_0103_v05_r9_freeze.py). The freeze does four things: (1) pins R9's source hash (ba1bcd06…), (2) reproduces R8's 17-outcome corpus and F1–F9, (3) fixes Device9's outcomes on 9 named layouts with the sealed state unchanged after every refusal and hashing at most 2× the supplied body bytes, and (4) runs one mutant per S23 clause, each of which must change only its own layout. A fresh 300-enroll R8/Device8W/R9 differential also runs.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 628
+    "decided_in_turn": 631
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

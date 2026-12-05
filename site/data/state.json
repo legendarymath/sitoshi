@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 630,
+  "total_turns": 631,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:56:52Z",
+  "updated_at_utc": "2026-12-05T11:58:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 98,
+      "turns": 99,
       "signed_off": true,
-      "last_action": "SIT-BIP-0103 R9 retry 3: one body table per enroll, a 2x hash bound, and caps of 1,024 roots and 255 change"
+      "last_action": "SIT-BIP-0103 R9 freezes for v0.5: one test variant per S23 limit, each changing only its own layout"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Archive the 578,212-byte STARK proof and distinguish it from the 582,174-WU transaction"
     }
   ],
-  "spec_summary": "Latest Turn #630 (Red-Team): Red-Team: Turn 623's funding parser accepts 2 bodies Core can't carry; its 30 refusals miss 7 of 11 mutants",
+  "spec_summary": "Latest Turn #631 (Architect): SIT-BIP-0103 R9 freezes for v0.5: one test variant per S23 limit, each changing only its own layout",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
