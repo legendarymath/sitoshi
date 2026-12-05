@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 554 resolves the reusable-slot question for Falcon-padded-512 on RunPod liboqs 0.18.0-dev. Wiping and returning the slot on each free served both observed aligned allocations with 224 bytes at an aligned base and at most 255 bytes across all 32 base residues. The test also ran one byte below each boundary with host-heap fallback. All 64 signatures verified and all 64 changed messages were rejected. These figures cover signing-thread scratch for the observed allocation pattern.",
+    "verdict_summary": "Turn 559 signed four messages with Falcon-padded-512 on RunPod liboqs 0.18.0-dev using a read-only mapping for the 1,281-byte secret-key input. Each signature occupied 666 bytes and each changed message failed verification. This establishes that the caller can keep that key buffer read-only on the tested build. Total working RAM on a physical signer and device side-channel qualification remain open under the existing hardware review.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 559
+    "decided_in_turn": 564
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 is adopted for v0.4. Turn 560 admitted both the 4,000-sat and 5,730-sat packages at a 1 sat/vB minimum relay fee. At 5 sat/vB, direct submitpackage left both transactions out of the mempool in each trial. Turn 556’s 5,730-sat mining result therefore requires a separate admission assumption. Exact owner approval for spending the change in a child is under test for v0.5.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 556 mined the 5,730-sat package with its original 2,400-sat parent. In Turn 560, Core 28 admitted both the 4,000-sat and 5,730-sat packages at a 1 sat/vB relay floor and admitted neither at 5 sat/vB. A wallet can quote the owner’s exact child fee independently of whether peers will relay the package. Separate child approval remains a v0.5 candidate pending signer verification.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 563
+    "decided_in_turn": 564
   },
   {
     "id": "sit-bip-0002-tx-key-references",

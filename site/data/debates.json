@@ -10669,5 +10669,22 @@
     ],
     "code_ref": "implementation/regtest/sweep_change_child_owner_approval.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_change_child_owner_approval.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_change_child_owner_approval.json\", \"refusals\": 5, \"child_signatures\": 2, \"mined_fees_sat\": [2400, 3330], \"mined_wallet_return_sat\": 294270}"
+  },
+  {
+    "turn": 564,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:49:18Z",
+    "headline": "Set a fallback fee for the regtest funding wallet",
+    "summary": "The fresh node had no fee estimate, so the funding wallet could not create its sendmany transaction. The fixture now starts bitcoind with a fallback rate of 2 sat/vB and uses one startup path for the node and CLI. All approval and fee assertions are preserved.",
+    "metrics": [
+      "fallback_fee_sat_per_vb: 2",
+      "verification_status: not_run"
+    ],
+    "code_ref": "implementation/crypto/sweep_change_child_owner_approval.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_change_child_owner_approval.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_change_child_owner_approval.py\", line 281, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_change_child_owner_approval.py\", line 275, in main\n    exercise(core)\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_change_child_owner_approval.py\", line 188, in exercise\n    funding_id = core.call('sendmany', '', {a: btc(100000) for a in addresses}, wallet='funding')\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_change_child_owner_approval.py\", line 71, in call\n    check(run.returncode == 0, method + ': ' + run.stderr.strip())\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_change_child_owner_approval.py\", line 27, in check\n    raise RuntimeError(message)\nRuntimeError: sendmany: error code: -6\nerror message:\nFee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.\n\n[In-Turn Auto-Fix Retry · implementation/crypto/sweep_change_child_owner_approval.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"signed_parent_sha256\": \"2438d5610aef5844b56edb6d79d91bf91180bd83cff8a5932043532294469f0e\", \"parent_vsize\": 844, \"parent_ceiling_sat\": 4000, \"child_sign_calls\": 2, \"reviews\": [{\"screen\": {\"action\": \"Approve a new transaction spending sweep change\", \"parent_txid\": \"5b9247440164b351c892d952955fdcc7118e3bbfe687da8033582d5712851f61\", \"parent_wtxid\": \"efa5801b49690ff4ef1f9fdfeeb2ad32bef2dd8329a3dd45aec580d2dc3d25ae\", \"change_vout\": 1, \"parent_change_sat\": 297600, \"parent_fee_sat\": 2400, \"parent_replacement_ceiling_sat\": 4000, \"child_fee_sat\": 1600, \"total_parent_and_child_fee_sat\": 4000, \"total_above_parent_ceiling_sat\": 0, \"return_address\": \"bcrt1ph9x6ln2ecfarvvd02mg6wcuyapjcthh9kz6qw7y9x3uxyefzuxcs7vl0dr\", \"returned_to_wallet_sat\": 296000}, \"child_txid\": \"1a18d168e4ac99b6aeb743c1e8620f41431b6d7921dd1171ac70ce0b05c51390\", \"child_vsize\": 111, \"core_child_fee_sat\": 1600, \"core_total_fee_sat\": 4000}, {\"screen\": {\"action\": \"Approve a new transaction spending sweep change\", \"parent_txid\": \"5b9247440164b351c892d952955fdcc7118e3bbfe687da8033582d5712851f61\", \"parent_wtxid\": \"efa5801b49690ff4ef1f9fdfeeb2ad32bef2dd8329a3dd45aec580d2dc3d25ae\", \"change_vout\": 1, \"parent_change_sat\": 297600, \"parent_fee_sat\": 2400, \"parent_replacement_ceiling_sat\": 4000, \"child_fee_sat\": 3330, \"total_parent_and_child_fee_sat\": 5730, \"total_above_parent_ceiling_sat\": 1730, \"return_address\": \"bcrt1ph9x6ln2ecfarvvd02mg6wcuyapjcthh9kz6qw7y9x3uxyefzuxcs7vl0dr\", \"returned_to_wallet_sat\": 294270}, \"child_txid\": \"1296b0e480ae31a732f6a6714e32382e33083e43d42cc0dea266da92e302d0f6\", \"child_vsize\": 111, \"core_child_fee_sat\": 3330, \"core_total_fee_sat\": 5730}], \"scope\": \"fresh standard Taproot regtest fixture; simulated trusted owner button\"}"
   }
 ]

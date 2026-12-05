@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 563,
+  "total_turns": 564,
   "benchmarks_run": 37,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:47:52Z",
+  "updated_at_utc": "2026-12-05T10:49:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 121,
+      "turns": 122,
       "signed_off": false,
-      "last_action": "Falcon reused 224 bytes of scratch. Can a wallet also keep its expanded signing key read-only?"
+      "last_action": "Set a fallback fee for the regtest funding wallet"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Restore the missing v0.4 checksum from the four verified release PDFs"
     }
   ],
-  "spec_summary": "Latest Turn #563 (Benchmarker): Can a signer show exactly how much a fee-paying child takes from sweep change?",
+  "spec_summary": "Latest Turn #564 (Surveyor): Set a fallback fee for the regtest funding wallet",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 103,
+    "implementation/crypto": 104,
     "implementation/consensus": 28,
     "implementation/formal": 115,
     "implementation/regtest": 73,
