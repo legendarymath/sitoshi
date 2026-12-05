@@ -1079,5 +1079,24 @@
     ],
     "code_ref": "implementation/regtest/pq_deposit_relay_boundary.py",
     "raw_output": "[Repo Code Write · implementation/regtest/pq_deposit_relay_boundary.py · WRITTEN_AND_VERIFIED]\n\nP2TR funding admitted 330 7167439e8597c27e28537f291f0c9868ed63e015c75abea89caa8197fa5fcb3a\nML-DSA-44 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 814, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -484}\nFalcon-padded-512 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 361, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -31}\nSLH-DSA-SHA2-128s {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 2006, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -1676}\nP2MR funding admitted 330 7167439e8597c27e28537f291f0c9868ed63e015c75abea89caa8197fa5fcb3a\nML-DSA-44 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 814, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -484}\nFalcon-padded-512 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 361, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -31}\nSLH-DSA-SHA2-128s {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 2006, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -1676}\nPASS /Satoshi:28.0.0/ /workspace/sitoshi/repo/benchmarks/pq_deposit_relay_boundary.json\n"
+  },
+  {
+    "turn": 58,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T02:18:58Z",
+    "headline": "R6.8 resubmitted after Turn 54 was reverted: charge = max(BIP141 input weight, ΣC), static count retested",
+    "summary": "Turn 54's R6.8 file failed verification and was reverted. Its static-count enumeration, the last stage, printed nothing, so none of its figures are verified. This resubmission keeps the rule, charged_i = max(BIP141 input weight, ΣC[alg_id]) with C = 3,256 / 1,446 / 6,721 WU, and frames inputs as a minimal 3-item witness. Under that framing an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. A witness-only reading charges 3,420 WU, so a block of 1,228 references is 3,998,368 WU (valid) for one node and 4,199,760 WU (invalid) for another. Red-Team's 595 SLH + 1 ML-DSA block is charged 4,819,186 WU under R6.8, which makes it invalid. The script also enumerates 66,429 leaf scripts against 7 witness stacks. It asserts 0 violations under the push-before-OP_CHECKSIGPQ rule and at least one undercharge without it, and replays the foreign-reference theft with liboqs ML-DSA-44. All results are pending the RunPod run.",
+    "metrics": [
+      "ML-DSA ref: 2,658 WU wire, 3,256 charged (model framing)",
+      "Definition split: 1,228 refs = 3,998,368 vs 4,199,760 WU",
+      "Red-Team mixed block under R6.8: 4,819,186 WU (invalid)",
+      "Static enumeration: 66,429 scripts × 7 stacks, expect 0 rule"
+    ],
+    "code_ref": "specs/drafts/sit_bip_0002_r68_static_charge.py",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_r68_static_charge.py · WRITTEN_AND_VERIFIED]\n\n: \"accept\",\n   \"failing_input\": null,\n   \"backend_calls_tx\": 2\n  },\n  \"foreign_reference_r67\": {\n   \"result\": \"missing_disclosure\",\n   \"failing_input\": 1,\n   \"calls_failing_input\": 0\n  },\n  \"foreign_reference_pointer\": {\n   \"result\": \"accept\",\n   \"failing_input\": null,\n   \"backend_calls_tx\": 2\n  },\n  \"wrong_signer_r67\": {\n   \"result\": \"bad_signature\",\n   \"failing_input\": 1,\n   \"calls_failing_input\": 1\n  }\n },\n \"z3_version\": \"5.4.2\",\n \"scope\": \"Minimal 3-item witness model, single-check reference leaves, block bound counts PQ inputs only. Not Core serialization; no elapsed-time result.\"\n}\n[R6.8] ML-DSA-44 ref_WU 2658 charge 3256 witness_only 3420 gap 164 block {\"refs\": 1228, \"r68_WU\": 3998368, \"witness_only_WU\": 4199760, \"nodes_disagree\": true}\n[R6.8] Falcon-padded-512 ref_WU 904 charge 1446 witness_only 1610 gap 164 block {\"refs\": 2766, \"r68_WU\": 3999636, \"witness_only_WU\": 4453260, \"nodes_disagree\": true}\n[R6.8] SLH-DSA-SHA2-128s ref_WU 8094 charge 8094 witness_only 8094 gap 0 block {\"refs\": 494, \"r68_WU\": 3998436, \"witness_only_WU\": 3998436, \"nodes_disagree\": false}\n[MIX] {\"tight_floor_WU\": 3996895, \"normalized_work\": 1.2005733366935485, \"r68_WU\": 4819186, \"r68_valid\": false}\n[STATIC] 66429 scripts x 7 stacks; rule violations 0 ; counterfactual violations 2083\n[PASS] R6.8: charge on BIP141 input weight, static R6.8.2 count sound, mixed >1.2x unsat, foreign reference rejected\n"
   }
 ]

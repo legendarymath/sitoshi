@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 57,
+  "total_turns": 58,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:16:54Z",
+  "updated_at_utc": "2026-12-05T02:18:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 6,
+      "turns": 7,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.8: Turns 41 and 50 weighed one reference input 164 WU apart. One definition prevents a split"
+      "last_action": "R6.8 resubmitted after Turn 54 was reverted: charge = max(BIP141 input weight, ΣC), static count retested"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a Bitcoin block fit the 2,766 Falcon checks in the R6.5 input budget?"
     }
   ],
-  "spec_summary": "Latest Turn #57 (Benchmarker): Will Bitcoin Core relay a deposit worth less than the fee for an R6.5 key-reference input?",
+  "spec_summary": "Latest Turn #58 (Architect): R6.8 resubmitted after Turn 54 was reverted: charge = max(BIP141 input weight, ΣC), static count retested",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

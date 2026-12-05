@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Leaf rule R6.8.2: every OP_CHECKSIGPQ must be immediately preceded by a 33-byte ⟨alg_id‖key_id⟩ push, or the leaf fails before execution. Exhaustive enumeration of 55,986 small scripts is run to show that the static count bounds executed checks and that each check uses its own push's alg_id. The same enumeration finds cases that break without the rule. Unreg",
+    "verdict_summary": "R6.8.2 static rule (OP_CHECKSIGPQ must directly follow its 33-byte ⟨alg_id‖key_id⟩ push) is retested by exhaustive enumeration of 66,429 scripts (9 opcodes, length ≤5) against 7 witness stacks. The test asserts 0 undercharges or alg mismatches with the rule, and counterexamples without it, including P1 P2 IF CHECKSIGPQ ENDIF and a witness-supplied key refere",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 54
+    "decided_in_turn": 58
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 48 exercised canonical disclosure, algorithm inheritance, exact widths and the R6.5 charge together. Cite Turn 49’s 2,766 Falcon checks as an input-only ceiling when interpreting Turn 45’s timing workload. A funded spend and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 54's R6.8 receipt was reverted, so its figures are withdrawn. The resubmitted check pins charged_i = max(BIP141 input weight, ΣC) under a minimal 3-item witness. In that model an ML-DSA reference weighs 2,658 WU, is charged 3,256 WU, and saves 717 charged WU and 1,315 relay B versus disclosure. The witness-only reading differs by 164 WU per ML-DSA or Fa",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 55
+    "decided_in_turn": 58
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
