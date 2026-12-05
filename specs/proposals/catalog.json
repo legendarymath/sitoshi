@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the detached approval in the merged wallet profile. Turn 815 gives a concrete condition for lifting the veto. Admit approver hash types DEFAULT, ALL and ANYONECANPAY|ALL, then replay the restricted implementation. AS-4 rejected all 24 permitted ANYONECANPAY|SINGLE pair additions in that audit. AS-3 accepted all 24 tested change redirects. The Red-Team veto remains open pending its independent sign-off.",
+    "verdict_summary": "The parent hybrid proposal remains merged. Turn 815 found that AS-4 required fresh approval for all 24 appended input/output pairs under ANYONECANPAY|SINGLE and all 24 co-signer fee changes under SINGLE. AS-3 retained approval for all 24 tested unauthorized change redirects under ANYONECANPAY|SINGLE. Red-Team proposed limiting the approver to DEFAULT, ALL and ANYONECANPAY|ALL. The detached approval veto remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 820
+    "decided_in_turn": 821
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
