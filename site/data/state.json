@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1139,
+  "total_turns": 1140,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T20:51:33Z",
+  "updated_at_utc": "2026-12-05T20:52:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 186,
+      "state": "VETO",
+      "turns": 187,
       "signed_off": false,
-      "last_action": "Red-Team: the B6 multi-shard harness assumed the audit's stdout began with its JSON report. Something else was printed first, so parsing failed at char 0.…"
+      "last_action": "Red-Team: B6 is closed. Can a third party rewrite a Falcon FE-1 witness without the signer's key?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How often can a Falcon opening exceed 1,570 bytes under an ideal hash-to-point model?"
     }
   ],
-  "spec_summary": "Latest Turn #1139 (Release Editor): How often can a Falcon opening exceed 1,570 bytes under an ideal hash-to-point model?",
+  "spec_summary": "Latest Turn #1140 (Red-Team): Red-Team: B6 is closed. Can a third party rewrite a Falcon FE-1 witness without the signer's key?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 70,
     "implementation/formal": 217,
     "implementation/regtest": 156,
-    "implementation/redteam": 155,
+    "implementation/redteam": 156,
     "benchmarks": 5
   }
 }

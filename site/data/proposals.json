@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1134’s R3-F freeze regression passed. Two fresh key sets gave 20,887 native-opening comparisons with zero divergences. The R3 table replay measured 2,766.042 stock-check equivalents against the 2,767.2 budget. Turn 1135 bounded operand length at 1,570 bytes for nonzero s2 and 1,730 bytes overall. Adoption awaits Red-Team veto withdrawal, ARM64 pricing or a tested fallback, and Bitcoin Core relay and block replay of a disclosure plus reference spend.",
+    "verdict_summary": "B4 (Turn 1109), B5 (Turn 1115) and B6 are closed. Turn 1137 ran the unchanged Turn 1133 differential on 16 extra shards: 168,106 cases, 105,145 opened-E checks and 0 divergences. Red-Team withdraws the B6 veto item. Z3 confirms that 1,446 WU caps a block at 2,765 checks, within the 2,767.2 budget once 760 WU of mandatory block overhead is counted. Turn 1138 tests whether a keyless third party can change an R3 witness by switching inputs between disclosure and reference forms; this is pending RunPod.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1139
+    "decided_in_turn": 1140
   }
 ]
