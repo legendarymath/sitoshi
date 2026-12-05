@@ -11103,5 +11103,24 @@
     ],
     "code_ref": "implementation/formal/release_pq_worker_assignment_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_pq_worker_assignment_z3.py · WRITTEN_AND_VERIFIED]\n\nerences\": []}\n{\"comparison\": \"seed 1 vs seed 251\", \"identical_file_bytes\": true, \"generation_stamp_changes\": [], \"data_difference_count\": 0, \"first_differences\": []}\nPASS archived block-weight data, two clean generations, external and original proof replays\n{\"assignment_counts\": {\"grouped_contiguous\": [[48, 0, 0], [16, 32, 0], [0, 32, 16], [0, 0, 48]], \"grouped_round_robin\": [[16, 16, 16], [16, 16, 16], [16, 16, 16], [16, 16, 16]], \"interleaved_contiguous\": [[16, 16, 16], [16, 16, 16], [16, 16, 16], [16, 16, 16]], \"interleaved_round_robin\": [[16, 16, 16], [16, 16, 16], [16, 16, 16], [16, 16, 16]]}, \"benchmark_replay\": \"archived block weight and external and original proofs\", \"historical_turn_582_median_ns\": {\"grouped_contiguous\": \"20452474.0\", \"grouped_round_robin\": \"7735394.5\", \"interleaved_contiguous\": \"7843550.5\", \"interleaved_round_robin\": \"7750542.0\"}, \"private_build_source_sha256\": \"fff6cf42f80e49cbe50dfd0e21164a5285e7b7dfe28d978af807f20b00c1ead3\", \"result\": \"PASS\", \"timing_source\": \"Turn 582 stdout; no new wall-time sampling\", \"z3\": {\"equal costs attain the average\": \"sat\", \"grouped_contiguous total work is conserved\": \"unsat\", \"grouped_round_robin gives every worker exactly one quarter of the work\": \"unsat\", \"grouped_round_robin total work is conserved\": \"unsat\", \"interleaved_contiguous gives every worker exactly one quarter of the work\": \"unsat\", \"interleaved_contiguous total work is conserved\": \"unsat\", \"interleaved_round_robin gives every worker exactly one quarter of the work\": \"unsat\", \"interleaved_round_robin total work is conserved\": \"unsat\", \"positive unequal algorithm costs exist\": \"sat\", \"unequal costs force the busiest contiguous worker above average\": \"unsat\"}}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpl729__ty.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpl729__ty.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpl729__ty.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
+  },
+  {
+    "turn": 587,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:10:22Z",
+    "headline": "Can four workers verify a large PQ transaction faster if they share its signature checks?",
+    "summary": "Turn 582 measured a 20.45 ms median with four workers taking contiguous slices of grouped signatures and 7.74 ms when they took turns picking signatures. This benchmark tests a different scheduling decision for SIT-BIP-0002 after keys and digests are available. It gives the same 96 valid signatures to four workers, compares one task per modeled transaction with tasks of at most six checks, and records eight paired trials for each of two transaction layouts. The new timings await RunPod verification and cover only the signature-verification stage.",
+    "metrics": [
+      "Turn 582 grouped signatures · 20.45 ms contiguous, 7.74 ms r",
+      "Same fixture · 32 ML-DSA-44, 32 padded Falcon-512, 32 SLH-DS",
+      "Checks per modeled transaction · 24/24/24/24 and 69/9/9/9",
+      "RunPod gate · every signature must pass exactly once per tim"
+    ],
+    "code_ref": "implementation/consensus/pq_transaction_task_granularity.cpp",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_transaction_task_granularity.cpp · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/pq_transaction_task_granularity.json\", \"median_wall_ns\": [{\"layout\": [24, 24, 24, 24], \"mode\": \"whole_transaction\", \"ns\": 3963061.5}, {\"layout\": [24, 24, 24, 24], \"mode\": \"up_to_six\", \"ns\": 3938660.5}, {\"layout\": [69, 9, 9, 9], \"mode\": \"whole_transaction\", \"ns\": 11099972.5}, {\"layout\": [69, 9, 9, 9], \"mode\": \"up_to_six\", \"ns\": 4361643.5}]}"
   }
 ]

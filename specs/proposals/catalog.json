@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 581 found that 65,536 bytes was the smallest tested Linux thread stack mapping on which all three Falcon-padded-512 trials verified in each workflow. One workflow used a provisioned key. The other generated its key on the worker before signing and verifying. Turn 561 observed both 224-byte contexts cleansed before free on the tested build. Physical-signer peak RAM and leakage evidence remain open.",
+    "verdict_summary": "Turn 581 completed the host provisioning test. On RunPod, 65,536 bytes was the smallest tested Linux thread-stack mapping on which all three trials verified for each workflow: signing with a provisioned key, and generating a key before signing on the same worker. Physical signer qualification still needs board peak-RAM and leakage measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 586
+    "decided_in_turn": 587
   },
   {
     "id": "ml-dsa-44",
