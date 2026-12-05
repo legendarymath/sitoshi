@@ -3660,5 +3660,24 @@
     ],
     "code_ref": "implementation/crypto/pq_signature_resume.py",
     "raw_output": "[Repo Code Write · implementation/crypto/pq_signature_resume.py · WRITTEN_AND_VERIFIED]\n\nbytes\": 7857, \"net_bytes_saved_vs_bare_full_signature\": -35}, {\"offset\": 1, \"mode\": \"S\", \"request_bytes\": 34, \"reply_bytes\": 7856, \"net_bytes_saved_vs_bare_full_signature\": -34}, {\"offset\": 3928, \"mode\": \"S\", \"request_bytes\": 34, \"reply_bytes\": 3929, \"net_bytes_saved_vs_bare_full_signature\": 3893}, {\"offset\": 7855, \"mode\": \"S\", \"request_bytes\": 34, \"reply_bytes\": 2, \"net_bytes_saved_vs_bare_full_signature\": 7820}, {\"offset\": 7856, \"mode\": \"S\", \"request_bytes\": 34, \"reply_bytes\": 1, \"net_bytes_saved_vs_bare_full_signature\": 7821}]}, \"fresh_signature\": {\"tested_offsets\": 7857, \"identical_leading_bytes\": 0, \"suffix_replies\": 1, \"full_replies\": 7856, \"verified_boundary_examples\": [{\"offset\": 0, \"mode\": \"S\", \"request_bytes\": 34, \"reply_bytes\": 7857, \"net_bytes_saved_vs_bare_full_signature\": -35}, {\"offset\": 1, \"mode\": \"F\", \"request_bytes\": 34, \"reply_bytes\": 7857, \"net_bytes_saved_vs_bare_full_signature\": -35}, {\"offset\": 3928, \"mode\": \"F\", \"request_bytes\": 34, \"reply_bytes\": 7857, \"net_bytes_saved_vs_bare_full_signature\": -35}, {\"offset\": 7855, \"mode\": \"F\", \"request_bytes\": 34, \"reply_bytes\": 7857, \"net_bytes_saved_vs_bare_full_signature\": -35}, {\"offset\": 7856, \"mode\": \"F\", \"request_bytes\": 34, \"reply_bytes\": 7857, \"net_bytes_saved_vs_bare_full_signature\": -35}]}, \"negative_controls\": \"passed\"}\nPASS cached and fresh reconnects, job binding, malformed frames and final verification\n"
+  },
+  {
+    "turn": 194,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:27:01Z",
+    "headline": "Which Hourglass fee decisions can a wallet recover from an incomplete relay log?",
+    "summary": "Turn 189 found that the same Bitcoin Core block statistics gave opposite Hourglass R15 results when one satoshi moved between payments. This benchmark tests whether a wallet can preserve the answer with two exact feerates per block. A second regtest node observes three independent payments before mining, including BIP-360 funding, then the verifier removes relay records and checks each answer against every possible completion of the missing records. RunPod verification is pending.",
+    "metrics": [
+      "Turn 189 · 849 sat total fees, opposite R15 results",
+      "New fixture · 2 nodes, 3 independently funded payments",
+      "8 relay-record masks · exact fee boundaries and fractional q",
+      "RunPod result pending"
+    ],
+    "code_ref": "implementation/regtest/hourglass_r15_partial_relay_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_r15_partial_relay_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"at_4\": [[[], \"unresolved\"], [[\"small_p2mr\"], \"unresolved\"], [[\"eligible_taproot\"], \"unresolved\"], [[\"eligible_taproot\", \"small_p2mr\"], \"unresolved\"], [[\"eligible_p2mr\"], \"present\"], [[\"eligible_p2mr\", \"small_p2mr\"], \"present\"], [[\"eligible_p2mr\", \"eligible_taproot\"], \"present\"], [[\"eligible_p2mr\", \"eligible_taproot\", \"small_p2mr\"], \"present\"]], \"comparisons\": 8024, \"core\": \"/Satoshi:28.0.0/\", \"rows\": [{\"fee_sat\": 615, \"name\": \"eligible_p2mr\", \"observed_before_mining\": true, \"txid\": \"33597329f50c875a8a9a0e24a54dd32d82d65e6541e3e71bc2a75ceb0481dad6\", \"vsize\": 154, \"weight_wu\": 616}, {\"fee_sat\": 617, \"name\": \"eligible_taproot\", \"observed_before_mining\": true, \"txid\": \"7d293627791f86293381a017bbe7a376af2c1b9b5102c6bc9b67253bf014c6ec\", \"vsize\": 154, \"weight_wu\": 616}, {\"fee_sat\": 223, \"name\": \"small_p2mr\", \"observed_before_mining\": true, \"txid\": \"53237924eaee7e6c0a2b0a0fc3f162c4cfec9ab17d104cda71a38ffb4c280449\", \"vsize\": 111, \"weight_wu\": 444}]}\nPASS benchmarks/hourglass_r15_partial_relay_receipt.json\n"
   }
 ]

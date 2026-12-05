@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 187's R16 run passed. Z is published for k′ = 0…588 with a cap of 144. One R13 cell was raised, giving Z(0)=8 and Z(80)=13. At 0.5% honest empty blocks, median Z is 14 for a 5% griefer and 21 for a 10% griefer. The cap is reached at a 28.7% canary-omitting share. Griefers below the signalling minority can raise depth but can no longer leave it unpublish",
+    "verdict_summary": "Turn 189 confirmed that a block total of 849 sat, minimum of 2 sat/vB and total weight of 1,124 WU were compatible with both R15 fee outcomes at 4 sat/vB. An archive needs evidence linking the qualifying size, fee and relay observation to the same transaction. The partial-log receipt test awaits RunPod verification. The deployment veto remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 192
+    "decided_in_turn": 194
   }
 ]
