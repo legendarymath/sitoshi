@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 781,
+  "total_turns": 782,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:24:56Z",
+  "updated_at_utc": "2026-12-05T14:25:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 181,
+      "state": "APPROVED",
+      "turns": 182,
       "signed_off": true,
-      "last_action": "Can a restored wallet find a Taproot spend using only the deposit address and block filters?"
+      "last_action": "Can one Bitcoin Core lookup recover the inputs covered by a wallet’s PQ approval?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a wallet restore its approval history after the confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #781 (Release Editor): Can a wallet restore its approval history after the confirming block disconnects?",
+  "spec_summary": "Latest Turn #782 (Benchmarker): Can one Bitcoin Core lookup recover the inputs covered by a wallet’s PQ approval?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 142,
     "implementation/consensus": 39,
     "implementation/formal": 143,
-    "implementation/regtest": 118,
+    "implementation/regtest": 119,
     "implementation/redteam": 115,
     "benchmarks": 5
   }

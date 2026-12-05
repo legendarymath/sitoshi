@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain wtxid-bound detached approval for wallets that need to identify exact signed bytes. Turn 774 confirmed a payment with the same txid and a different witness, 8 vB larger. The original wtxid approval correctly failed on those mined bytes. Wallets should report payment confirmation and exact-witness confirmation separately. Turn 770 also verified that recovery by key reference requires the historical public key and a trusted enrollment fingerprint.",
+    "verdict_summary": "Turn 778 verified the scoped detached approval on a two-party key-path payment. It accepted the mined co-signer witness change and rejected the approver’s own re-signature. The earlier Turn 774 digest accepted that re-signature. Key-path evidence came from Core 28 regtest. Script-path and annex coverage in Turn 778 came from offline vectors. Historical PQ enrollment remains a separate wallet requirement.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 781
+    "decided_in_turn": 782
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
