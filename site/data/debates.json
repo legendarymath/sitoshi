@@ -8054,5 +8054,23 @@
     ],
     "code_ref": "implementation/formal/release_s8_checkpoint_induction_z3.py",
     "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 0.56s]\n{\"draft\": \"Turn 420 and 421 evidence archived\", \"draft_sha256\": \"41274159b2830667893258403b89dcbd67cbd6749f3625c9e9ce460e9e573dd6\", \"full_private_compile\": \"passed\", \"public_release_requested\": false}\n\n\n[Repo Code Write · implementation/formal/release_s8_checkpoint_induction_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"checks\": {\"compatible_spend_breaks_wallet_bound\": \"unsat\", \"different_enrollment_admitted\": \"unsat\", \"different_output_index_admitted\": \"unsat\", \"different_transaction_admitted\": \"unsat\", \"enrollment_base_violation\": \"unsat\", \"exact_carry_refused\": \"unsat\", \"initial_wallet_bound_violation\": \"unsat\", \"missing_authentication_admitted\": \"unsat\", \"one_more_distinct_outpoint_breaks_sum_bound\": \"unsat\", \"pruned_parent_exact_carry_is_usable\": \"sat\", \"pruned_parent_plus_one_admitted\": \"unsat\", \"renewal_induction_violation\": \"unsat\", \"renewed_siblings_can_spend_full_remainder\": \"sat\"}, \"schema\": \"sitoshi/release/s8-checkpoint-induction/1\", \"scope\": \"Conditional induction over authenticated renewals and compatible spends. Assumes a single trusted enrollment lineage, consistent per-output allowances, and Bitcoin outpoint exclusivity. Receipt issuance, data availability and production signer behavior are outside the model.\", \"unit\": \"satoshi\"}"
+  },
+  {
+    "turn": 426,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:28:10Z",
+    "headline": "Link the native Falcon control with POSIX threads",
+    "summary": "The native compile-and-link command now passes `-pthread` after the liboqs flags, so `cc` links the thread support required by `pthread_once`. This applies to both pkg-config and fallback builds. RunPod verification is pending.",
+    "metrics": [
+      "verification_run: False",
+      "signatures_required: 8",
+      "negative_controls_required: 5"
+    ],
+    "code_ref": "implementation/crypto/falcon_m4f_signing_transcript.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_m4f_signing_transcript.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n/usr/bin/ld: /usr/local/lib/liboqs.so: undefined reference to `pthread_once'\ncollect2: error: ld returned 1 exit status\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/falcon_m4f_signing_transcript.py\", line 232, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/falcon_m4f_signing_transcript.py\", line 227, in main\n    result = native_control()\n             ^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/falcon_m4f_signing_transcript.py\", line 181, in native_control\n    subprocess.run(cmd + ['-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['cc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-DSITOSHI_NATIVE_CONTROL', '/tmp/tmpjbr9r5fq/probe.c', '-o', '/tmp/tmpjbr9r5fq/probe', '-I/usr/local/include', '-L/usr/local/lib', '-loqs']' returned non-zero exit status 1.\n\n[In-Turn Auto-Fix Retry · implementation/crypto/falcon_m4f_signing_transcript.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"challenge_hex\": \"bd5fba043bd3afc4e5470a90d59a716c9d365a037dcd81a769112c1acdc42f58\", \"median_sign_us\": 199.0, \"mode\": \"native\", \"negative_controls\": 5, \"physical_captures\": 0, \"sign_us\": [215, 198, 199, 201, 202, 199, 196, 197], \"verified_signatures\": 8}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-FALCON-M4F-CPACR-01 (8 shards): Return a fresh Falcon signing transcript from an identified physical Cortex-M4F board"
   }
 ]

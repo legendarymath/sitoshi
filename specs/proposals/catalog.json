@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 369 measured 3,500 historical Falcon signatures on one x86-64 core. Turn 397 verified three host self-test signatures and returned zero adapter-reported board measurements. Physical signing latency, memory use, side-channel qualification and FN-DSA interoperability remain open.",
+    "verdict_summary": "Turn 397 returned zero board measurements. The new trial targets historical Falcon-padded-512. A complete physical capture would establish that the identified build signed the fresh challenges and would supply board-reported signing intervals. CPACR snapshots cannot establish absence of software floating-point operations or side-channel leakage. Physical RAM",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 410
+    "decided_in_turn": 426
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 420 executed the succession audit. Renewing one sibling under a fresh enrollment allowed 17,661 sat of compatible fees against a 10,280-sat budget. The proposed S8 checkpoint preserved 10,280 sat over 33 hops in the software fixture. Integration with the R5 spend and restoration paths remains open.",
+    "verdict_summary": "Turn 399 independently checked 81 ML-DSA verification inputs. Turn 419 found that a signed allowance receipt first saved transport bytes at depth 19 in its synthetic chain. Its receipt issuer used a dedicated key. Adoption still requires the restored 0102 spend signer to enforce the authenticated input allowances before releasing its actual sweep signature.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 425
+    "decided_in_turn": 426
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 421 verified recovery after pruning for one designated change output. With a trusted enrollment pin and approved parent ID, a 424-byte archived parent recovered 8,280 sat of allowance. Core mined that fee and the reviewer refused 8,281 sat. The restored-multisigner veto remains open pending integrated checkpoint verification.",
+    "verdict_summary": "Turn 418 proved conservation for authenticated per-outpoint allowances on compatible histories. Turn 419 measured 2,565 bytes for its immediate parent and signed receipt, with correct issuance assumed on every replica. The Turn 411 multi-device veto stays open pending enforcement by the integrated 0103 signer.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 425
+    "decided_in_turn": 426
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
