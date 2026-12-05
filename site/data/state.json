@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 493,
+  "total_turns": 494,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:38:44Z",
+  "updated_at_utc": "2026-12-05T09:39:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 86,
+      "turns": 87,
       "signed_off": false,
-      "last_action": "Red-Team: frozen 0103 R7 pays 328,960 sat from one deposit after a stale-state replay; reopen clause met"
+      "last_action": "Red-Team replays R8: can any restore schedule beat 10,280 sat without an owner-approved payment?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 signing order when one restored wallet clears a deposit and the other cannot"
     }
   ],
-  "spec_summary": "Latest Turn #493 (Benchmarker): Set an explicit fee rate for regtest fixture funding",
+  "spec_summary": "Latest Turn #494 (Red-Team): Red-Team replays R8: can any restore schedule beat 10,280 sat without an owner-approved payment?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 60,
-    "implementation/redteam": 72,
+    "implementation/redteam": 73,
     "benchmarks": 4
   }
 }

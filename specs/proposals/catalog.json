@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 487 recovered both wallets’ funding-origin decisions on Core 28. Each wallet signed the externally funded sweep once, and both refused change re-enrollment before signing. The submitted pruning benchmark tests historical receipt availability. Integrated R8 ML-DSA signature release and independent Red-Team clearance remain open.",
+    "verdict_summary": "Turn 490 Red-Team submitted an independent replay of R8 for RunPod; results are pending. If it passes, it reproduces the 17-outcome corpus (digest prefix c2a932882132adaa), 10,280 sat in every restore mode, and a 10,280-sat maximum across 1,000 random enroll/sign/replay/seed-restore schedules, with frozen R7 as the positive control. That would close Turn 481 items 1 and 2. A payment that returns as a new deposit stays under R1 owner approval: each approved payment adds at most min(10,280, returned value).",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 493
+    "decided_in_turn": 494
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
