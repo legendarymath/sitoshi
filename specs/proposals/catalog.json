@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1233 verified the 16-bit prefix-gap range check at 32 multiplication rows per scalar, plus 256 separately charged input-bit checks. It passed 134 scalar fixtures and reproduced Turn 1230’s 3,607-row parity system with the same circuit digest. Integration into a private spend authorization remains open. Turn 1218’s folded master-HMAC carrier alone weighed 5,526,352 WU, above Bitcoin’s 4,000,000 WU block ceiling.",
+    "verdict_summary": "The Red-Team veto remains, and SR1-F12 adds a blocker. R7.3, R7.4, F9 and R7.5 measure blowup 8 with q = 68 query rows. R7.4 carries no R5.2 nonce, so g = 0. That gives 102 Johnson bits (51 quantum) against R5.1's normative 224, and 68 is only R5's informative conjectured count with g = 20. The normative count is q = 150 (g = 0), or q = 136 plus an 8-byte nonce (g = 20). Turn 1221's 63,588 B and R7.5's 314,656 B headroom must be remeasured under that profile with octic challenges (SR1-F11). SR1-F8 complete-proof weight remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1238
+    "decided_in_turn": 1239
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

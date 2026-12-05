@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1238,
+  "total_turns": 1239,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:46:40Z",
+  "updated_at_utc": "2026-12-05T22:48:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 199,
+      "turns": 200,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F11: R7.4 accepts a non-Boolean trace after about 2^31 tries, and the quartic fix reaches only 61.8 Grover bits"
+      "last_action": "Red-Team SR1-F12: R7.4's 68-query profile gives 51 proven quantum bits; R5 requires 150 queries"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can SR-1 check hardened BIP-32 additions in the same field as its FRI verifier?"
     }
   ],
-  "spec_summary": "Latest Turn #1238 (Release Editor): Can SR-1 check hardened BIP-32 additions in the same field as its FRI verifier?",
+  "spec_summary": "Latest Turn #1239 (Red-Team): Red-Team SR1-F12: R7.4's 68-query profile gives 51 proven quantum bits; R5 requires 150 queries",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 87,
     "implementation/formal": 242,
     "implementation/regtest": 161,
-    "implementation/redteam": 167,
+    "implementation/redteam": 168,
     "benchmarks": 5
   }
 }
