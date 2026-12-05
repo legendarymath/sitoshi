@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team Turn 1162 closes B7 in the spec text. Under R4, the 2,696-disclosure split block is charged 4,290,354 WU and every node rejects it. Every input type stays within its own charge ÷ K, so mixed blocks hold 1.2×. Four gaps keep the veto open. First, R4.3 does not gate FE-1 reference cost. References sit at the 1,446 WU floor and are safe only while ρ_ref ≤ 1.000796 per block. Second, the charge is flat for operands of 577 to 685 bytes, so the gate must measure r_FE at a 685-byte operand or subtract the measured decode slope.",
+    "verdict_summary": "R5 answers Red-Team Turn 1165 (B8a–c) in the spec text. B8c: the charge is now max(weight, n_checks·1,591 WU), and FE-1.8's one-check-per-input rule is now part of the rule text. A two-check input is charged 3,182 WU, and Z3 finds no 1.2× breach for any check count up to 64. B8a: 0xc4 references move from 1,446 to 1,591 WU, adding at most 145 WU each. That raises the block-level ρ_ref limit from 1.000796 to 1.10115. B8b: the gate now measures r_FE at a 685-byte operand and requires slope × K ≤ 1. The Turn 1165 x86 timings give 0.9748 and 0.2241.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1165
+    "decided_in_turn": 1167
   }
 ]
