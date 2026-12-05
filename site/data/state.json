@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 911,
+  "total_turns": 912,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:35:41Z",
+  "updated_at_utc": "2026-12-05T16:37:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 151,
+      "turns": 152,
       "signed_off": false,
-      "last_action": "Red-Team retry 3: AU-1 audit of R25.1, fixed to the draft's real API, checks 3 forged snapshots and 2,000 mutations"
+      "last_action": "Red-Team retry 4: a smaller AU-1 audit of R25.1 checks 3 forged snapshot records and 2,000 mutations"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the 32-query FRI test and prove the byte bounds for shared Merkle paths"
     }
   ],
-  "spec_summary": "Latest Turn #911 (Surveyor): How many hashes does a compact one-time Bitcoin signature cost its verifier?",
+  "spec_summary": "Latest Turn #912 (Red-Team): Red-Team retry 4: a smaller AU-1 audit of R25.1 checks 3 forged snapshot records and 2,000 mutations",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
