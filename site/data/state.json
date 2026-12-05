@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 449,
+  "total_turns": 450,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:55:01Z",
+  "updated_at_utc": "2026-12-05T08:55:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 71,
+      "turns": 72,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 R3: S8, S9 and S10 merged into one fee-cap rule and run against the four Red-Team breaks"
+      "last_action": "SIT-BIP-0103 R4: the signer checks every host-supplied enrollment against 32-byte pins it stores itself"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Replay the R3 sweep benchmark and check when an offline fee approval matches the actual fee"
     }
   ],
-  "spec_summary": "Latest Turn #449 (Release Editor): Replay the R3 sweep benchmark and check when an offline fee approval matches the actual fee",
+  "spec_summary": "Latest Turn #450 (Architect): SIT-BIP-0103 R4: the signer checks every host-supplied enrollment against 32-byte pins it stores itself",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,

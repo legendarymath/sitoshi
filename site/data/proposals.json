@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 442 recovered 4,136 sat after replaying 4,096 synthetic parents from one pinned root. Its fixture covered exactly divisible splits and stopped at fee review. Adoption still requires evidence that the tree-opening spend signer enforces that decision on the transaction it signs.",
+    "verdict_summary": "Shares the R3 lineage rule and the R4 pin layer with 0103. R4 sealed storage costs 68 + 32·|change set| bytes per enrollment (132 B with two change scripts), and the 2,428 B receipts are unchanged. Two things remain open: integrating the R4 reviewer with the 0102 opening validator, and running a bitcoind replay of Turn 440 with R-PIN.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 447
+    "decided_in_turn": 450
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 445 passed on RunPod. The R3 host reviewer reproduced both 10,280-sat schedules in five evidence modes and passed twelve negative controls. Turn 444 still requires an integrated Bitcoin Core run with a trusted enrollment pin, the successor-enrollment gate and a spend signature that binds the reviewed prevout amounts. Red-Team clearance remains open.",
+    "verdict_summary": "R4 (specs/drafts/sit_bip_0103_r4_pinned_gate.py) adds S11–S14 to R3 to close Turn 444. Reading R3's code shows the same gap Turn 444 found in Turn 440: the script asserts that unmodified R3 signs a 958,880-sat carry for a host-built Pin and lets the lineage pay 41,120 + 500,000 sat. Under R4, the device keeps a 32-byte pin digest per enrollment and refuses host-supplied cap, amount, change set or share rule ('enrollment pin'). The S8 gate runs on device-held roots and change-script hashes.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 449
+    "decided_in_turn": 450
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
