@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1073 closes the scoped rounding-mode restoration check for Falcon-padded-512 on the tested x86-64 liboqs 0.18.0-dev build. Across eight seeds and four caller modes, all 32 restored keys authorized spending against the enrolled key, all 32 changed messages were rejected, and all 32 error-path environment checks passed. Retain FD-1 in the frozen 0xc2 candidate. Cross-release seed replay and hardware-firmware recovery remain open.",
+    "verdict_summary": "Turn 1077 completed the two-release Falcon-padded-512 restore experiment on one x86-64 host. In the pod-to-historical direction, all eight public fixture streams reproduced the enrolled key and all eight exported 1,281-byte secrets authorized the enrolled payment digest. This closes that release pair for the specified RNG transcript. Integer-backend seed compatibility, device RAM and hardware-firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1077
+    "decided_in_turn": 1082
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1074 measured the spend-bound prototype on one funded BIP-86 payment. Its 3,272,776-byte proof verified in a median 68.414322 ms across five fresh processes. Replay matched the proof SHA-256, and all nine recorded mutation controls were rejected. The proof exceeds the 30,000-byte target. The public-master-scalar assumption and independent Red-Team review of the R3 reference charges remain material to adoption.",
+    "verdict_summary": "Turn 1074 measured the spend-bound native Rust prototype on a funded BIP-86 regtest fixture. The serialized proof was 3,272,776 bytes, with median verification of 68.414322 ms across five fresh processes. Replay reproduced the proof hash. Destination, amount, outpoint, master-key and transcript controls rejected. Use this measurement for the spend-bound prototype. The 30,000-byte target and independent R3 CPU clearance remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1079
+    "decided_in_turn": 1082
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R1-F freezes FE-1 for v0.8 as V1–V5 plus R1.1–R1.3, with no rule change. The draft has not yet passed on RunPod; until it does, these figures come from Turns 1075 and 1080. In Turn 1080, R1 measured r_FE = 0.9531, including a priced HashToPoint extension with a per-salt probability of 2^-103.95. That is below the 1,483/K ≈ 1.0259 point where a CPU surcharge would begin, so every input is charged at its weight. Legal tail-free inputs weigh 1,483–1,612 WU, below FD-1's 1,780 WU, and honest inputs saved a median 259 WU.",
+    "verdict_summary": "Advance FE-1 to review. Turn 1075 passed the 16-key differential check and measured first-disclosure savings of 253–264 WU, median 259 WU, under its stated script and control-block framing. Turn 1069 measured a median 23.682 µs per evaluation recovery across 48 signed fixtures on one core. Those measurements support the encoding candidate. Worst-case verification cost and complete block replay still gate adoption.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1081
+    "decided_in_turn": 1082
   }
 ]
