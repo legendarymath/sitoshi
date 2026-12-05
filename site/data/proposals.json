@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1045 reconstructed 16 distinct public roots and reduced eight-lane SHA-256 calls from 7,790 to 4,475 by sorting WOTS+ chains. The median paired timing ratio was 1.695 for the measured chain kernel. Full-signature latency remains open. Turn 1025 separately verified capture of the 256-byte signing cache during key generation. Physical wallet latency, flash persistence cost and leakage remain open.",
+    "verdict_summary": "Turn 1049 completed the end-to-end comparison on 16 distinct keys. Median complete verification was 184.980 µs per signature in ordinary chain order, 119.192 µs in sorted order and 432.050 µs with stock liboqs. The median paired ordinary-to-sorted speedup was 1.552× on the tested RunPod core. Retain standard SLH-DSA framing and the existing verification charge. Worst-case block cost remains unmeasured by this fixture.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1052
+    "decided_in_turn": 1053
   },
   {
     "id": "fn-dsa-512",
