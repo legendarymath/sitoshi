@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt R6.20 for the frozen v0.2 research profile. Turn 359 recorded independent C++ verdicts before opening the answers and matched all 151 spends, including all 100 rejection reasons. This closes the 13 records outstanding at Turn 355. Turn 353 separately established coverage of all 15 specified checks across 36 tested verifier variants.",
+    "verdict_summary": "ADOPTED for v0.2. Turn 359's independent C++ verifier matched all 151 frozen R6.20 verdicts with 0 rejection-reason mismatches and 116 native signature calls. Pins: inputs 29a61610…, answers 460032c2…, observation seal c8bec54d…. Turn 361's Red-Team Python verifier, which imports no council draft, also matched 151/151, and its 3 byte-flip mutants were caught",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 363
+    "decided_in_turn": 364
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

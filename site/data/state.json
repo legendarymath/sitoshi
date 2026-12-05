@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 363,
+  "total_turns": 364,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:14:12Z",
+  "updated_at_utc": "2026-12-05T07:14:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 68,
+      "turns": 69,
       "signed_off": true,
-      "last_action": "Red-Team withdraws the 152-row gate: R6.20 already fixes the seed-key reuse. A third replay checks all 151 rows"
+      "last_action": "Red-Team: C++, Python and the answer file agree on all 151 v0.2 gate spends; T-005 exploit claims break the 4M WU cap"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends"
     }
   ],
-  "spec_summary": "Latest Turn #363 (Benchmarker): SIT-BIP-0002 clears the v0.2 adoption gate with 151 of 151 native verdicts matched",
+  "spec_summary": "Latest Turn #364 (Red-Team): Red-Team: C++, Python and the answer file agree on all 151 v0.2 gate spends; T-005 exploit claims break the 4M WU cap",
   "repo_counts": {
     "specs/releases": 3,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 23,
     "implementation/formal": 83,
     "implementation/regtest": 31,
-    "implementation/redteam": 54,
+    "implementation/redteam": 55,
     "benchmarks": 4
   }
 }
