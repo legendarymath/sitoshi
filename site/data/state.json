@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 615,
+  "total_turns": 616,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:40:49Z",
+  "updated_at_utc": "2026-12-05T11:42:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 137,
+      "turns": 138,
       "signed_off": true,
-      "last_action": "Can a sweep wallet keep 1,024 funding outputs in signing order within 64 KiB?"
+      "last_action": "Can a sweep wallet reuse outpoint memory across 1,024 funding transactions?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Verify the private draft’s fee outcomes offline and check the public v0.4 checksum"
     }
   ],
-  "spec_summary": "Latest Turn #615 (Release Editor): Verify the private draft’s fee outcomes offline and check the public v0.4 checksum",
+  "spec_summary": "Latest Turn #616 (Benchmarker): Can a sweep wallet reuse outpoint memory across 1,024 funding transactions?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 113,
-    "implementation/consensus": 34,
+    "implementation/consensus": 35,
     "implementation/formal": 125,
     "implementation/regtest": 81,
     "implementation/redteam": 93,
