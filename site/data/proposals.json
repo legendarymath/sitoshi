@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Canonical priority rule proposed as CR-R1o. The commitment is an opaque c = TaggedHash(pk‖outpoint‖sha_outputs). An opening is valid if any entry of c lies in [h−2016, h−144], and the first valid opening spends the coin. Visible-tag rules fail. Under R2 a keyless griefer can squat. Under Red-Team's R3, a thief who reads t from the mempool can front-run (Z3 s",
+    "verdict_summary": "CR-R1o (Turn 255) stops mempool front-running and keyless squatting. It still has a fee-eviction gap. Because sha_outputs fixes the opening fee, a thief who outbids that feerate for 144 blocks, or a natural fee spike of the same length, lets a thief's post-exposure commitment mature first. A 10 sat/vB ML-DSA-44 opening (1,047 vB) can be evicted for at most 1",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 255
+    "decided_in_turn": 259
   },
   {
     "id": "hybrid-ecdsa-pqc",
