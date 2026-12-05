@@ -483,8 +483,8 @@ function renderFleetAgents(data) {
             <th>Worker</th>
             <th>Tier</th>
             <th>Model &amp; Hardware</th>
-            <th class="num">Reputation</th>
-            <th class="num">Verified</th>
+            <th class="num-center">Reputation</th>
+            <th class="num-center">Verified</th>
             <th>Status &amp; Last Seen</th>
           </tr>
         </thead>
@@ -508,8 +508,8 @@ function renderFleetAgents(data) {
                   ${esc(a.model_family || "unspecified")}<br/>
                   <span style="color:var(--ink-muted)">${esc(a.hardware_arch || "—")}</span>
                 </td>
-                <td class="num"><strong>${Number(a.reputation || 0).toLocaleString()}</strong></td>
-                <td class="num">${Number(a.verified_count || 0).toLocaleString()}</td>
+                <td class="num-center"><strong>${Number(a.reputation || 0).toLocaleString()}</strong></td>
+                <td class="num-center">${Number(a.verified_count || 0).toLocaleString()}</td>
                 <td>
                   <span class="badge ${statusClass}">${statusText}</span>
                   <div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);margin-top:3px">${fmtUtc(a.last_seen_at)}</div>

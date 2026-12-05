@@ -457,6 +457,8 @@ table.data-table td {
 table.data-table tbody tr:last-child td { border-bottom: none; }
 table.data-table tbody tr:hover { background: var(--surface); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+table.data-table th.num { text-align: right; }
+.num-center, table.data-table th.num-center { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
 .tps-bar {
   display: inline-block;
   height: 6px;
