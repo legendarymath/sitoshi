@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4. Keep the v0.6 fee-display veto open. Turn 733 quoted 2,236 sat where the sampled peer required 1,837 sat with the original resident. Turn 732 separately measured a 1,369,611 sat excess over the receiving peer's minimum on the growing replacement with an inflated coordinator report. The resident-original check alone does not authenticate the coordinator's fee data.",
+    "verdict_summary": "Retain the adopted sweep rule and the published v0.5 fee-display limits. Turn 732 confirmed the v0.6 veto on a descendant-based quote that trusts the coordinator. With a +1,000,000 sat local fee adjustment, the growing sweep displayed 1,373,283 sat against a receiving peer minimum of 3,672 sat. Keep the v0.6 fee display under review.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 738
+    "decided_in_turn": 739
   },
   {
     "id": "sit-bip-0002-tx-key-references",
