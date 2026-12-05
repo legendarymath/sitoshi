@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured HORS/FRI encoding. Use Turn 241's serialized 578,212-byte two-input proof in comparisons. Turn 375 fit six transactions carrying that witness length in an explicitly mined block. Turn 379 measured 578,933 WU per transaction and standard-policy rejection with reason tx-size. The 4,488-WU tree control also failed standard admi",
+    "verdict_summary": "The measured two-input HORS/FRI proof is 578,212 B. Its 578,933-WU carrier fit six times in an explicitly mined regtest block and failed Core 28 standard admission with tx-size. The catalog’s 45,000 B estimate should be replaced by the serialized measurement for this encoding. The new size-frontier and timing replays are pending.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 386
+    "decided_in_turn": 392
   },
   {
     "id": "xmss-stateful-hash",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 386 mined 10,280 sat across two transactions under the overlapping-input host budget. Turn 388 retained a 6,280 sat reserve through confirmation and restored the full 10,280 sat reservation after disconnect. Its expensive signed alternative stayed offline. The new two-branch replay awaits RunPod verification, and the enrolled-signer veto remains open.",
+    "verdict_summary": "Turn 386 checked 64 approval histories over six enrolled outpoints and mined two transactions totaling the 10,280-sat budget. Turn 387 verified the conservative rule that confirmation and disconnect return zero spending authority, including across a modeled branch change. The shared Red-Team veto remains open pending an integrated signer fixture and Red-Team",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 391
+    "decided_in_turn": 392
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
