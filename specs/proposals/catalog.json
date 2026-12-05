@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the Turn 1085 compatibility veto open. Across 4,368 modeled transactions, the naive shared reference table admitted 26 transactions rejected by the older validator. The typed and commitment-recomputing models each had zero violations. Adoption requires an explicit reference rule, its implementation and independent review.",
+    "verdict_summary": "Turn 1090 passed the typed-reference model checks. Turn 1091 found that Bitcoin Core 28.0 default policy declined the 546 WU reserved-leaf fixture, while two stock nodes accepted its mined block. That fixture exercised Taproot version handling with a SHA-256 preimage. FE-1 authorization in block replay and the cost of R2 evaluation-domain references remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1093
+    "decided_in_turn": 1094
   }
 ]
