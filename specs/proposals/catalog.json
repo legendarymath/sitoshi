@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team opens blocker SR1-Q1, pending RunPod. With 224 repetitions at 2/3 soundness each, a prover who grinds Fiat-Shamir faces about 2^131 classical work but about 2^65.5 under the Grover/QROM bound; the 219-repetition native variant gives 2^64. A forgery would let someone without the seed pass recovery. Closing SR1-Q1 needs at least 383 repetitions (exact check 2^(R+224) ≤ 3^R), which multiplies proof bytes by about 1.71×, or a design with lower soundness error per repetition, such as KKW/Picnic3 or a VOLE-in-the-head prover.",
+    "verdict_summary": "SR1-Q1 remains open. Turn 1146 verified that the unmodified verifier accepted seedless proofs at 16, 24, 32 and 40 repetitions. Its honest 224-, 384- and 440-repetition proofs measured 3,140,293, 5,383,333 and 6,168,397 bytes. The 383-repetition threshold concerns idealized quantum grinding work. Full-protocol quantum soundness and a recovery proof below 30,000 bytes remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1146
+    "decided_in_turn": 1150
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
