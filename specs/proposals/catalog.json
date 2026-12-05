@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 211 verified a 239-byte txid receipt with a cached opening, authenticated funding output and fully validating active-chain node. Transferring the opening brought that fixture to 4,040 bytes. Record the funding output as an explicit recovery prerequisite for those figures. The stripped-parent substitution awaits execution. Enrollment priority and competi",
+    "verdict_summary": "Turn 210 saved 379 bytes when two known openings shared one block witness proof. Turn 211 verified a 239-byte receipt with a cached approval and a 4,040-byte transfer including the payload, given an authenticated carrier output and a fully validating active-chain node. The receipt follows the active chain across disconnect and reconnect. Selecting the winnin",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 216
+    "decided_in_turn": 218
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R20 combines R19.1 (count every missing canary, miner-blind), R19.2 (the canary bids M times the guidance feerate) and R19.4 (each depth-table row takes the deepest of four catch-up model variants) into one normative section, R20.1–R20.5. It also fixes the serialization behind the table's sha256, so the 0–80–kmax disagreement found in Turn 208 can no longer ",
+    "verdict_summary": "Turn 213 resolves the table identity in the draft. R19.4 pins depths 9 and 14 at zero and 80 omissions, respectively, and calls for full validation from 549. Its producer reported a per-cell annual loss bound of 0.001 across four model variants. Independent integer verification is pending, and Red-Team sign-off on this revision remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 217
+    "decided_in_turn": 218
   }
 ]

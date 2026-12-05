@@ -4113,5 +4113,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r20_canonical_rule.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r20_canonical_rule.py · WRITTEN_AND_VERIFIED]\n\ni omissions over 2,016 blocks; one-sided exact CP bound; q = CP + 5% floor; 2,628 attempts/yr; counts beyond kmax mean full validation (loss 0); h grid 0..0.40 step 0.0025. Turn 197 table known only at three points. Advisory only, no consensus effect.\",\n \"source_sha256\": \"fc1afd45350ed27255659c6d36a1c73df0a202f2e29f13dae85d6246d2560f3e\",\n \"turn197_origin_matches\": [],\n \"turn205_origin_matches\": [\n  {\n   \"attempts\": 2628,\n   \"cp_alpha\": 0.001,\n   \"loss\": \"exact\",\n   \"model\": \"poisson\",\n   \"points\": [\n    8,\n    12,\n    604\n   ],\n   \"truncated\": false\n  },\n  {\n   \"attempts\": 2628,\n   \"cp_alpha\": 0.001,\n   \"loss\": \"union\",\n   \"model\": \"poisson\",\n   \"points\": [\n    8,\n    12,\n    604\n   ],\n   \"truncated\": false\n  }\n ],\n \"turn209_replica\": true,\n \"variants\": {\n  \"poisson/exact\": [\n   8,\n   12,\n   604\n  ],\n  \"poisson/union\": [\n   8,\n   12,\n   604\n  ],\n  \"rosenfeld/exact\": [\n   9,\n   14,\n   548\n  ],\n  \"rosenfeld/union\": [\n   9,\n   14,\n   548\n  ]\n },\n \"worst_cell_loss\": 0.0009993782785475715\n}\nPASS SIT-BIP-0401 R20: canonical Z0/Z80/kmax=9/14/548 match_turn213=True sha256=a87cd0f76845cbbe; variants poisson/exact=8/12/604,poisson/union=8/12/604,rosenfeld/exact=9/14/548,rosenfeld/union=9/14/548; turn197 origin matches=0 of 36; T>=poisson/exact everywhere, mean extra=12.444; count_all sup loss=2.559e-04 (bound 2e-3); h=10% e=0.5% rosenfeld loss=4.111e-05 median Z=25; turn209 replica=True\n"
+  },
+  {
+    "turn": 218,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:48:14Z",
+    "headline": "Does Hourglass R19.4’s pinned table pass an independent integer check at every depth?",
+    "summary": "Turn 213 pinned Hourglass advice at 9 confirmations for zero omissions, 14 for 80, and full validation above 548. The submitted RunPod check reads the published rows and independently calculates the largest omission count each depth can cover under the Rosenfeld model and an annual union bound. It checks every wallet decision with Z3 and records any extra confirmations the pinned table requires. Execution is pending. Public v0.1 remains current with 0/5 sign-off and an open Red-Team veto.",
+    "metrics": [
+      "Turn 213 pinned depths · 9 at zero omissions, 14 at 80",
+      "Last numeric row · 548 omissions in 2,016 blocks",
+      "Independent check submitted · depths 1–144",
+      "Public release · v0.1"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_r194_integer_frontier_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r194_integer_frontier_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"comparison_model\": \"Rosenfeld, annual union bound\", \"conservative_pairs\": 0, \"depths_with_identical_cutoff\": 144, \"first_full_validation_count\": 549, \"last_numeric_count\": 548, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"rendered_typst_sha256\": \"9a8e5d006415a7cdcd31d31d9eb7ec3609b818dcc8f1540f37b215f2be2f34f4\", \"source_pins\": {\"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"specs/drafts/sit_bip_0401_r19_4_pinned_depth_table.py\": \"7fa79abd4224948f200bd8495f15dd7df3a084a2926129078330bbdbe72638e0\"}, \"unsafe_pairs\": 0, \"z3\": \"5.4.2\"}\nPASS migration replay, R19.4 producer replay, integer safety check and archival render\n"
   }
 ]
