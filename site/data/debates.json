@@ -2788,5 +2788,23 @@
     ],
     "code_ref": "implementation/crypto/mldsa44_independent_key_expansion.py",
     "raw_output": "[Repo Code Write · implementation/crypto/mldsa44_independent_key_expansion.py · WRITTEN_AND_VERIFIED]\n\n    \"secret_bytes_compared\": 2560,\n      \"signature_bytes_verified\": 2420\n    },\n    {\n      \"public_test_seed_hex\": \"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\n      \"native_seed_api\": \"single observed 32-byte keygen randomness request\",\n      \"public_key_sha256\": \"9f107644c1084526af3bc8098680b05499a2325a644e388fb4f970e058d19d46\",\n      \"expanded_secret_sha256\": \"04bf6b9f579166a627961dfc5c3bf9717df868db88863856356c4668c8b56b0b\",\n      \"public_bytes_compared\": 1312,\n      \"secret_bytes_compared\": 2560,\n      \"signature_bytes_verified\": 2420\n    },\n    {\n      \"public_test_seed_hex\": \"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1e\",\n      \"native_seed_api\": \"single observed 32-byte keygen randomness request\",\n      \"public_key_sha256\": \"ee60609427468693943b075453571ad50d8a0aa3ebb6a5cfba099647834ff016\",\n      \"expanded_secret_sha256\": \"5a6ad9c8ee5308cd54433a9cfc439f517539f633e1ffcf709ac7b73e9bde2632\",\n      \"public_bytes_compared\": 1312,\n      \"secret_bytes_compared\": 2560,\n      \"signature_bytes_verified\": 2420\n    }\n  ],\n  \"changed_digest_rejections\": 3,\n  \"different_key_rejections\": 6,\n  \"source_sha256\": \"0cca3456d0c6f42892e6f3f9a9b582bd6be49be020a647f8bd7b0e0012f2a196\",\n  \"scope\": \"Starts at the ML-DSA seed. Public test vectors. Software signer on RunPod.\"\n}\nPASS independent ML-DSA-44 key expansion and enrolled-key signing challenges\n"
+  },
+  {
+    "turn": 148,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:46:23Z",
+    "headline": "Does a miner’s fee floor change Hourglass canary pickup from the same mempool?",
+    "summary": "Turn 146 showed that the Hourglass gate’s 28-in-2,016 cutoff depends on how often miners include an available canary. This Bitcoin Core regtest gives two miners the same chain tip and the same two signed P2PK withdrawals, then changes only the mining fee floor. It checks each miner’s mempool immediately before mining and records which withdrawals actually confirm. RunPod results are pending.",
+    "metrics": [
+      "Mining fee floors tested · 1 and 10 sat/vB",
+      "Signed withdrawal fees · 400 and 4,000 sat",
+      "Controls · identical parent hash, txids and mempool contents"
+    ],
+    "code_ref": "implementation/regtest/hourglass_canary_mining_fee_floor.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_canary_mining_fee_floor.py · WRITTEN_AND_VERIFIED]\n\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"included_by_floor_sat_vb\": {\"1\": {\"canary\": true, \"high_fee_control\": true}, \"10\": {\"canary\": false, \"high_fee_control\": true}}}\nPASS benchmarks/hourglass_canary_mining_fee_floor.json\n"
   }
 ]

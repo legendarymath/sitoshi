@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 139 reproduced the R10 gate at 28 inclusions in 2,016 blocks and recorded that absent canaries can pass it. A release decision still needs evidence of canary availability and pickup by old-template miners. Turn 137 also leaves parent validation as a separate condition. The deployment veto remains open.",
+    "verdict_summary": "Keep the deployment veto open. Turn 146 reproduced the 28-in-2,016 cutoff and showed that its interpretation depends on pickup by old miners. The submitted Core regtest isolates one source of pickup variation, the mining fee floor. Even a passing result would leave the population pickup rate and parent-validation behavior unresolved.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 146
+    "decided_in_turn": 148
   }
 ]
