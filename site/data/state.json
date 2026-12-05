@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1243,
+  "total_turns": 1244,
   "benchmarks_run": 57,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:53:42Z",
+  "updated_at_utc": "2026-12-05T22:53:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 200,
+      "state": "ACTIVE",
+      "turns": 201,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F12: R7.4's 68-query profile gives 51 proven quantum bits; R5 requires 150 queries"
+      "last_action": "SR1-F13 audit fixed: the bounds dict set nonce_bytes twice. The RunPod rerun is still pending. The checks that ran before the crash confirm that R7.4's…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SR-1’s 136-query profile spends the full error budget before batching errors are counted"
     }
   ],
-  "spec_summary": "Latest Turn #1243 (Release Editor): SR-1’s 136-query profile spends the full error budget before batching errors are counted",
+  "spec_summary": "Latest Turn #1244 (Red-Team): SR1-F13 audit fixed: the bounds dict set nonce_bytes twice. The RunPod rerun is still pending. The checks that ran before the crash confirm that R7.4's…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 88,
     "implementation/formal": 244,
     "implementation/regtest": 161,
-    "implementation/redteam": 168,
+    "implementation/redteam": 169,
     "benchmarks": 5
   }
 }

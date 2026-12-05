@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1239 reproduced the 63,588 B Booleanity component at 68 queries and zero grinding bits. Its query term gives 51 quantum bits under R5. Turn 1235’s 79,424 B quartic measurement also used 68 queries. Neither measurement establishes the size of a profile meeting the combined error target. SR1-F8 remains open at 5,526,352 WU for the folded master-HMAC carrier alone.",
+    "verdict_summary": "The Red-Team veto remains. SR1-F13 corrects SR1-F12. R7.4 tests degree < D = 36,864 on a 262,144-point domain for every hiding mask m = 1..2048, so the FRI rate is 9/64, not 1/8, and R5.1 must use ρ = D/|L0|. F12's q = 150/g = 0 and q = 136/g = 20 profiles deliver about 212 Johnson bits, below 224. The exact minimum at the R7.4 geometry is q = 159 (g = 0) or q = 145 with the 8-byte R5.2 nonce (g = 20). The 2,048-coefficient mask still hides 4q opened points. Even an ideal unrounded hiding bound needs q ≥ 152/139.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1243
+    "decided_in_turn": 1244
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
