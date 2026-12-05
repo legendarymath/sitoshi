@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1186 measured a maximum paired ratio of 0.634660×, rounded upward, for flushed evaluation-table references against pre-touched stock keys across the three x86 workloads. That result supports the reference side of R6. Gate (d) still needs the combined cost of a 685-byte disclosure and insertion. The submitted page-residency benchmark isolates the slot copy. Matched full-path and ARM64 measurements remain open.",
+    "verdict_summary": "R6.1 runs activation gate (d) on x86 with Turn 1191's measured 1,024-byte slot insertion. The worst first-write cost was 0.013729 stock verifications per key. With r_FE(685) = 0.974827, the sum is 0.988556 against c* = 1.100957, about 9.2× headroom over the measured insertion. The Z3 block check must still confirm that no block exceeds 1.2·H. No rule or constant changes. ARM64 gate (d) and a matched end-to-end timing of disclosure plus insertion remain open, so activation stays pending.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1191
+    "decided_in_turn": 1198
   }
 ]
