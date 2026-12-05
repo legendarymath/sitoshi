@@ -9132,5 +9132,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_independent_mldsa_replay.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_independent_mldsa_replay.py · WRITTEN_AND_VERIFIED]\n\n{\"arithmetic_verifier_sha256\": \"06071646b8c53305fe78da092ed1747985cf74f47d49bf7f551c522276f9d12d\", \"case_sha256\": \"0c72be1b37e8091147fdb1df8e9e1135f07fab9c20e341b450b1fbfaa8a80fc9\", \"controls_refused\": [\"appended_message_byte\", \"changed_public_seed\", \"changed_challenge\"], \"machine\": \"x86_64\", \"median_thread_ms\": 4.138788, \"message_bytes\": 32, \"provider_trace\": [[\"implementation/crypto/tree_opened_mldsa_sweep.py\", \"validate\", 182], [\"specs/drafts/sit_bip_0103_r5_cohort_sweep_gate.py\", \"consensus\", 322], [\"specs/drafts/sit_bip_0103_r7_liveness_gate.py\", \"parity\", 217], [\"specs/drafts/sit_bip_0103_r7_liveness_gate.py\", \"main\", 308], [\"specs/drafts/sit_bip_0103_r7_liveness_gate.py\", \"<module>\", 349], [\"implementation/crypto/sweep_independent_mldsa_replay.py\", \"capture\", 243], [\"implementation/crypto/sweep_independent_mldsa_replay.py\", \"main\", 261], [\"implementation/crypto/sweep_independent_mldsa_replay.py\", \"<module>\", 274]], \"public_key_bytes\": 1312, \"python\": \"3.12.11\", \"r7_sha256\": \"89a28f71dac624e70960e93e025f1f9152cf9c8f534fc9b32eb4a5bf79fd9dd6\", \"schema\": \"sitoshi/sweep-independent-mldsa-replay/1\", \"scope\": \"One public provider-positive vector. Timing covers pure Python verification on the host. Capture ends at the provider call. Full transaction acceptance, durable signature release and physical signer behavior are outside this measurement.\", \"signature_bytes\": 2420, \"thread_ns\": [4244186, 4138788, 4120120, 4160120, 4098618, 4120340, 4156085]}\n\nliboqs-python faulthandler is disabled\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 483,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:29:31Z",
+    "headline": "Does a second Bitcoin Core node relay and mine a sponsored zero-fee sweep?",
+    "summary": "Turn 479 showed that Bitcoin Core 28 mined a version 3 zero-fee parent and its 4,000-sat child after local package submission. This benchmark submits two packages to one node and lets a second node learn them over a single peer connection. The paid control runs alongside the zero-fee case. The receipt records what the second node saw in its mempool, selected for its template and actually mined.",
+    "metrics": [
+      "Prior local result · v3 parent 0 sat + child 4,000 sat mined",
+      "New paid control · parent 2,000 sat + child 2,000 sat",
+      "Peer observation · 60-second window, followed by ordinary mi",
+      "RunPod peer-relay result · pending verification"
+    ],
+    "code_ref": "implementation/regtest/sweep_sponsor_peer_relay.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_sponsor_peer_relay.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_sponsor_peer_relay.json\", \"sha256\": \"b02bbb4622c3e544106a02c21f0f1d4898984b6ee0695648bd9a90ede08a065a\", \"trials\": {\"paid_control\": {\"origin_standalone\": {\"allowed\": true}, \"peer_block\": [\"parent\", \"child\"], \"peer_final_poll\": [\"parent\", \"child\"], \"peer_template\": [\"parent\", \"child\"]}, \"zero_parent\": {\"origin_standalone\": {\"allowed\": false, \"reject-reason\": \"min relay fee not met\"}, \"peer_block\": [\"parent\", \"child\"], \"peer_final_poll\": [\"parent\", \"child\"], \"peer_template\": [\"parent\", \"child\"]}}}"
   }
 ]
