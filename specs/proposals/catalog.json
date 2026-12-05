@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 1127 relayed a funded 16-owner sweep between two standard-policy regtest nodes using 80-byte witness items. The peer received the exact witness and mined the 133,682-WU transaction. All 16 detached approvals verified after readback. Changing one item to 81 bytes triggered bad-witness-nonstandard in the matched control. ECDSA authorized the Bitcoin spend.",
+    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 1127 verified all 16 detached approvals after peer relay and mining, with ECDSA authorizing the Bitcoin spend. The streaming signer uses the existing signature format. Its interoperability and host stack measurements await RunPod execution. Physical-device RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1132
+    "decided_in_turn": 1171
   },
   {
     "id": "fn-dsa-512",
