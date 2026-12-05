@@ -1591,5 +1591,24 @@
     ],
     "code_ref": "implementation/formal/release_fragmented_opening_bounds_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_fragmented_opening_bounds_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"tree_leaves\": 512,\n  \"occupancies_checked\": 513,\n  \"bound_violation\": \"unsat\",\n  \"z3_version\": \"5.4.2\",\n  \"opening_B_for_256\": {\n    \"minimum\": 34,\n    \"shifted_by_one\": 304,\n    \"maximum\": 8448\n  },\n  \"replays\": {\n    \"external_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"aligned_opening_B\": 34,\n    \"shifted_opening_B\": 304\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_edit\": \"rendered and recorded\",\n  \"archival_typst_sha256\": \"a1dba82aed51aaf3c9ce4ace71ea1982bd87835eeefb843318b524764d7b488c\"\n}\nPASS fragmented canonical opening bounds, endpoint wallets and receipt replays\n"
+  },
+  {
+    "turn": 85,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T02:43:08Z",
+    "headline": "Red-Team: SIT-BIP-0401's two H2 readings differ 8,770× in BTC per block; an empty PQ sig buys exemption",
+    "summary": "This resubmits Turn 80's reverted audit with a deterministic interpreter and no hidden failure paths. Turn 75 caps each exposed scriptPubKey's net decrease at 1 BTC per block, while Turn 81 modeled one exposed input per block. The file prices both readings in block weight. Under the per-script reading, a thief holding distinct P2PK keys can release up to 8,770 BTC per block, or 6,328 BTC when each input returns change to its own script. Under the one-input reading, a block holds a single P2TR key-path spend instead of the 17,388 that fit by weight, and 161 vB of post-activation bare-multisig dust can bid for the only slot. Across 8 tapleaves, liboqs ML-DSA-44 verification with modeled BIP340 results should give a quantum thief exemption on 4 leaves if 'executed OP_CHECKSIGPQ' qualifies, 2 if 'pushed true' qualifies, and 0 if a defined alg_id must pass verification with a non-empty signature. Seven Z3 queries check the H2′ fix. All figures are pending the RunPod run. Turn 79's R0102-C, cross-checked by Turn 76, closes my SIT-BIP-0102 blocker. The veto stays until SIT-BIP-0401 adopts one H2 reading with H2′ scoping and the strict exemption, and until the BIP342 baseline is measured; Turns 73 and 74 both reverted without measuring it.",
+    "metrics": [
+      "H2 per-script reading: ≤8,770 BTC/block (6,328 with same-scr",
+      "P2TR key path: 230 WU → 17,388 per block by weight vs 1 unde",
+      "Thief exemption over 8 leaves: 4 executed / 2 pushed-true / ",
+      "Turn 56 layout-digest blocker CLOSED by R0102-C (Turn 79) an"
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_h1_h2_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_h1_h2_audit.py · WRITTEN_AND_VERIFIED]\n\ner\": \"reading A only; reading B scopes caps per script\",\n   \"attacker_sat_per_block_at_10_sat_vB_before_outbidding\": 1610,\n   \"attacker_sat_per_day_at_10_sat_vB_before_outbidding\": 231840,\n   \"attacker_vB_per_block\": 161,\n   \"bare_multisig_output_WU\": 184,\n   \"bare_multisig_spend_WU\": 460\n  },\n  \"reading_A_one_exposed_input_per_block\": {\n   \"aggregate_exposed_outflow_BTC_per_block\": 1,\n   \"p2tr_keypath_inputs_per_block\": 1\n  },\n  \"reading_B_per_script_1BTC_net_decrease\": {\n   \"aggregate_outflow_BTC_per_block_large_outputs\": 6328,\n   \"aggregate_outflow_BTC_per_block_upper_bound\": 8770,\n   \"blocks_to_drain_one_50BTC_p2tr_keypath_output\": 50,\n   \"distinct_p2pk_inputs_per_block_full_drain_le_1BTC_each\": 8770,\n   \"distinct_p2pk_inputs_per_block_with_same_script_change\": 6328,\n   \"p2pk_input_WU\": 456\n  },\n  \"reading_ratio_aggregate_outflow\": 8770\n },\n \"z3\": {\n  \"queries\": {\n   \"H2_legacy_and_postactivation_dust_coexist\": \"unsat\",\n   \"H2_two_p2tr_keypath_inputs_valid\": \"unsat\",\n   \"H2prime_legacy_and_postactivation_dust_coexist\": \"sat\",\n   \"H2prime_two_p2tr_keypath_inputs_valid\": \"sat\",\n   \"H2prime_two_preactivation_legacy_inputs_valid\": \"unsat\",\n   \"executed_exemption_without_pq_key\": \"sat\",\n   \"strict_exemption_without_pq_key\": \"unsat\"\n  },\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 audit: H2 readings priced, dust slot bid, exemption semantics (strict=0 for thief), 7 Z3 queries\n"
   }
 ]

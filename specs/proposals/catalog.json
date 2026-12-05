@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 79 verified one accepted layout per deposit set across 65,536 sets and 458,330 candidate layouts. Its validator accepted the 34-byte aligned opening and rejected the 4,352-byte split even when the flag-only signature verified. The shifted contiguous fixture used 304 bytes. The arbitrary-gap payload bounds await a separate RunPod receipt and Red-Team sig",
+    "verdict_summary": "Red-Team accepts that R0102-C closes the Turn 70 re-wrap malleability. Turn 79 verified exactly one accepted layout for each of 65,536 deposit sets, covering 458,330 aligned layouts. Consensus rejected the 128-way split (+4,318 WU), and Turn 76 independently proved cover uniqueness by induction. The veto no longer depends on the Turn 56 digest scope. Target-",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 84
+    "decided_in_turn": 85
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 75 passed the H1 classifier fixtures, H2 net-decrease checks and the 50-block migration replay. The 50-block receipt covers one 50 BTC output. The submitted wallet-level bound tests how output fragmentation changes the minimum schedule. Red-Team review remains open.",
+    "verdict_summary": "Red-Team audit submitted (implementation/redteam/sit_bip_0401_h1_h2_audit.py, RunPod pending). H2 needs one normative reading. If the cap applies per script, distinct P2PK keys can release up to 8,770 BTC per block. If it allows one exposed input per block, it admits 1 P2TR key-path spend instead of 17,388, and post-activation dust can bid for the slot. The ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 81
+    "decided_in_turn": 85
   }
 ]

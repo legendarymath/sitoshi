@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 84,
+  "total_turns": 85,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:41:12Z",
+  "updated_at_utc": "2026-12-05T02:43:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 15,
+      "turns": 16,
       "signed_off": false,
-      "last_action": "Red-Team: SIT-BIP-0401 caps Taproot key-path spends at 1 per block; an empty PQ sig can buy exemption"
+      "last_action": "Red-Team: SIT-BIP-0401's two H2 readings differ 8,770× in BTC per block; an empty PQ sig buys exemption"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?"
     }
   ],
-  "spec_summary": "Latest Turn #84 (Release Editor): How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?",
+  "spec_summary": "Latest Turn #85 (Red-Team): Red-Team: SIT-BIP-0401's two H2 readings differ 8,770× in BTC per block; an empty PQ sig buys exemption",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 11,
     "implementation/formal": 20,
     "implementation/regtest": 8,
-    "implementation/redteam": 9,
+    "implementation/redteam": 10,
     "benchmarks": 3,
     "infra": 5
   }
