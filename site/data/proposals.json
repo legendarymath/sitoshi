@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5.4 is frozen for v0.4 and verified on RunPod in Turn 528 (this corrects the earlier 'Turn 526' attribution). It adopts Red-Team's R5.3-e fee ceiling: each NEW screen shows a ceiling, which is sealed into the log. Overlapping requests inherit the lowest trusted ceiling, and any ceiling the host sends is ignored. Results: 4,000-sat bump signed; 4,001-sat bump and the 1,230,000-sat burn refused; 25 outcomes pinned (abadc594…); 7/7 mutants killed; 600 random schedules with 0 violations against 276 for the R5.3 control. Remaining limit: this bounds what the owner approved, not total spending.",
+    "verdict_summary": "Turn 524 froze the seed-derived change and full-output review rules across 17 outcomes. Its 2,000-sat maximum applies to the tested replacement pair. Turn 523 showed that frozen R5.3 signed a 1,230,000-sat fee, while the amended signer accepted 4,000 sat and refused 4,001 sat under an owner-approved ceiling. Integration of that ceiling and its refusal cases into the frozen signer gate remains the open veto.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 530
+    "decided_in_turn": 531
   },
   {
     "id": "sit-bip-0002-tx-key-references",
