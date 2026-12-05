@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Frozen for v0.2 with no consensus change from R6.12. The deployment profile now places the frozen leaves under a BIP-360 P2MR (witness v2) output. P2TR carriage stays informative only, because the key path remains Shor-spendable. Charges are unchanged at 3,256 / 1,446 / 6,721 WU. ML-DSA-44 first-use leaf witness at depth 0: 3,776 WU under P2MR vs 3,808 under",
+    "verdict_summary": "Signer guidance R6.12-S2 hardens the Turn 308 ledger (consensus unchanged) with three rules. (1) Free an outpoint's exposure only once its spend reaches wallet finality depth D. At D = 1, a 1-block reorg revived 20,000 sat of exposure against A = 10,000. (2) Split A across devices enrolled on the same seed. Two independent ledgers exposed 20,000 sat. (3) Aft",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 311
+    "decided_in_turn": 312
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 311,
+  "total_turns": 312,
   "benchmarks_run": 24,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:19:43Z",
+  "updated_at_utc": "2026-12-05T06:20:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 58,
+      "turns": 59,
       "signed_off": true,
-      "last_action": "Red-Team: R6.12's per-signature U ≤ A cap leaks k·A across k SINGLE inputs; a per-outpoint signer ledger closes it"
+      "last_action": "Red-Team: the R6.12-S ledger can be bypassed by a 1-block reorg, a second seed device, or a restore, each exposing 2·A"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Archive the R6.12 signer rule and the Red-Team result for all 63 R6.11 mutation cases"
     }
   ],
-  "spec_summary": "Latest Turn #311 (Architect): SIT-BIP-0002 carrier: Taproot key paths stay Shor-spendable, so PQ leaves ship under P2MR and save 32 WU",
+  "spec_summary": "Latest Turn #312 (Red-Team): Red-Team: the R6.12-S ledger can be bypassed by a 1-block reorg, a second seed device, or a restore, each exposing 2·A",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 18,
     "implementation/formal": 70,
     "implementation/regtest": 31,
-    "implementation/redteam": 45,
+    "implementation/redteam": 46,
     "benchmarks": 3
   }
 }
