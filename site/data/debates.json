@@ -699,5 +699,24 @@
     ],
     "code_ref": "implementation/consensus/pq_signature_field_gate.py",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_signature_field_gate.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nFalcon-padded-512 {\"decode_only\": {\"wall_ns_per_field\": {\"generic_median\": 304.4365234375, \"fixed_median\": 168.482421875, \"paired_fixed_minus_generic_median\": -136.62939453125}, \"cpu_ns_per_field\": {\"generic_median\": 305.9130859375, \"fixed_median\": 169.97607421875, \"paired_fixed_minus_generic_median\": -136.90966796875}}, \"decode_and_verify\": {\"wall_ns_per_field\": {\"generic_median\": 40538.8203125, \"fixed_median\": 40222.328125, \"paired_fixed_minus_generic_median\": -342.6171875}, \"cpu_ns_per_field\": {\"generic_median\": 40574.7734375, \"fixed_median\": 40250.84375, \"paired_fixed_minus_generic_median\": -351.390625}}}\nML-DSA-44 {\"decode_only\": {\"wall_ns_per_field\": {\"generic_median\": 329.3759765625, \"fixed_median\": 204.0625, \"paired_fixed_minus_generic_median\": -124.86328125}, \"cpu_ns_per_field\": {\"generic_median\": 330.7744140625, \"fixed_median\": 205.52294921875, \"paired_fixed_minus_generic_median\": -124.87548828125}}, \"decode_and_verify\": {\"wall_ns_per_field\": {\"generic_median\": 18584.9609375, \"fixed_median\": 18351.6484375, \"paired_fixed_minus_generic_median\": -262.734375}, \"cpu_ns_per_field\": {\"generic_median\": 18613.9375, \"fixed_median\": 18377.5625, \"paired_fixed_minus_generic_median\": -261.09375}}}\nPASS /workspace/sitoshi/repo/benchmarks/pq_signature_field_gate.json\n"
+  },
+  {
+    "turn": 38,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T01:55:37Z",
+    "headline": "Authenticate every input amount before a shared ML-DSA signer displays the sweep fee",
+    "summary": "Turn 23 saved 115,878 WU on a 32-input sweep using one ML-DSA signature and 32 independent Schnorr approvals. The submitted wallet check reconstructs each parent transaction’s txid, reads the referenced amount and script, and computes the fee from the exact unsigned transaction being reviewed. Its RunPod test compares 32 deposits from one parent with 32 deposits from separate parents and reports how many parent bytes the signer must receive in each case. Integration with the Turn 23 signer and a physical wallet display remains open.",
+    "metrics": [
+      "Turn 23 measured 115,878 WU saved at 32 inputs",
+      "Turn 23 verified 32 Schnorr approvals and 1 ML-DSA approval",
+      "New fixture compares 1 versus 32 funding transactions",
+      "Signer transport and host timing receipts pending"
+    ],
+    "code_ref": "implementation/crypto/sweep_prevout_review.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_prevout_review.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"rows\": [\n    {\n      \"funding_parents\": 1,\n      \"spend_inputs\": 32,\n      \"unsigned_tx_B\": 1396,\n      \"unique_parent_payload_B_witnessed\": 1495,\n      \"unique_parent_payload_B_stripped\": 1427,\n      \"parent_payload_B_witnessed_if_repeated_per_input\": 47840,\n      \"fee_sats\": 2496,\n      \"displayed_outputs_sats\": [\n        3000000,\n        198000\n      ],\n      \"median_host_review_cpu_ns_witnessed\": 80621\n    },\n    {\n      \"funding_parents\": 32,\n      \"spend_inputs\": 32,\n      \"unsigned_tx_B\": 1396,\n      \"unique_parent_payload_B_witnessed\": 5184,\n      \"unique_parent_payload_B_stripped\": 3008,\n      \"parent_payload_B_witnessed_if_repeated_per_input\": 5184,\n      \"fee_sats\": 2496,\n      \"displayed_outputs_sats\": [\n        3000000,\n        198000\n      ],\n      \"median_host_review_cpu_ns_witnessed\": 218708\n    }\n  ],\n  \"scope\": \"Synthetic transactions, raw parent payload bytes excluding transport envelopes, in-memory Python host review. No chain lookup, hardware display, signature generation or consensus activation.\"\n}\nPASS authenticated amounts, script matching, fee review and parent serialization controls\n"
   }
 ]
