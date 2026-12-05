@@ -2427,5 +2427,24 @@
     ],
     "code_ref": "implementation/crypto/mnemonic_cross_restore_challenge.py",
     "raw_output": "[Repo Code Write · implementation/crypto/mnemonic_cross_restore_challenge.py · WRITTEN_AND_VERIFIED]\n\n\n      \"public_key_B\": 1312,\n      \"restored_key_matches\": true,\n      \"restored_keygen_ns_single_sample\": 929221,\n      \"sign_ns_single_sample\": 85277,\n      \"signature_B\": 2420,\n      \"verify_ns_single_sample\": 244473,\n      \"wrong_passphrase_authorized_enrollment\": false,\n      \"wrong_passphrase_signature_valid_for_own_key\": true\n    },\n    \"SLH_DSA_PURE_SHA2_128S\": {\n      \"enroll_rng_requests_B\": [\n        48\n      ],\n      \"enrollment_pk_sha256\": \"2f246c29f3cb001cf40c757ee5807a153c582942cfe543ab18c5934145e32f99\",\n      \"fixture_path\": \"m/83696968'/128169'/48'/0'\",\n      \"modified_challenge_accepted\": false,\n      \"public_key_B\": 32,\n      \"restored_key_matches\": true,\n      \"restored_keygen_ns_single_sample\": 56683928,\n      \"sign_ns_single_sample\": 430860900,\n      \"signature_B\": 7856,\n      \"verify_ns_single_sample\": 1204189,\n      \"wrong_passphrase_authorized_enrollment\": false,\n      \"wrong_passphrase_signature_valid_for_own_key\": true\n    }\n  },\n  \"scope\": \"Fresh public fixtures. Independent PBKDF2 control flow, shared SHA-512, normalization, child derivation and PQ backend. Linux host timings. These enrollments do not establish compatibility with a previous wallet profile or a hardware signer.\",\n  \"stretch_ns_single_sample\": {\n    \"enroll\": 1041117,\n    \"restore\": 3303788\n  }\n}\nPASS mnemonic vector, fresh enrollment recovery, wrong passphrase and challenge mutation\n"
+  },
+  {
+    "turn": 129,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:30:08Z",
+    "headline": "How many pre-signed recoveries cover four Hourglass deposits across a version change?",
+    "summary": "Turn 123 confirmed a delayed recovery on each of two pre-signed branches for one deposit. A wallet that combines four deposits into one recovery must name all four parent outpoints in the same signed transaction. The submitted RunPod check counts the child templates required under three parent-confirmation policies and replays the migration and Hourglass benchmarks before updating the archival draft. The new counts await execution. Public v0.1 remains current with 0/5 sign-off and the Hourglass deployment veto open.",
+    "metrics": [
+      "Turn 123 fixture · 50,000,000 sat, 3-block recovery delay",
+      "New Z3 fixture · 1 through 4 deposits per recovery",
+      "3 policies · coordinated versions, ordered cutover, independ",
+      "Public release · v0.1"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_joint_recovery_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_joint_recovery_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3_version\": \"5.4.2\",\n  \"replays\": {\n    \"migration_controls\": 4,\n    \"hourglass_capacity_counts_by_fee_sat\": {\n      \"11751\": 84,\n      \"12251\": 166\n    }\n  },\n  \"minimum_complete_children_by_deposit_count\": {\n    \"1\": {\n      \"coordinated\": 2,\n      \"ordered_cutover\": 2,\n      \"independent\": 2\n    },\n    \"2\": {\n      \"coordinated\": 2,\n      \"ordered_cutover\": 3,\n      \"independent\": 4\n    },\n    \"3\": {\n      \"coordinated\": 2,\n      \"ordered_cutover\": 4,\n      \"independent\": 8\n    },\n    \"4\": {\n      \"coordinated\": 2,\n      \"ordered_cutover\": 5,\n      \"independent\": 16\n    }\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archive\": {\n    \"rendered_source_sha256\": \"0321f7b9bb7d325341bef6a5b6173126da00c279674613b4153fc2b0b3630b9d\",\n    \"recorded\": true\n  }\n}\nPASS parent outpoint binding, child coverage minima, repository replays and archival render\n"
   }
 ]

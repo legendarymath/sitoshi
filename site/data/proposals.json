@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the deployment veto open. Turn 123 confirmed both pre-signed recovery branches when both signers prepared them in advance. Turn 120 still applies to an existing backup with only the original branch. Changing the parent version required a fresh child signature. Direct delivery of the marked parent to a regtest miner also leaves deployment transport unres",
+    "verdict_summary": "Turn 123 verified prospective backup preparation for one deposit while both signers were available. Each parent version had its own signed recovery child and a three-block relative delay. Keep the deployment veto open. Turn 117 mined a standard v2 withdrawal that a mandatory v4 marker would exclude, and Turn 116 mined a directly supplied v4 withdrawal that C",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 128
+    "decided_in_turn": 129
   }
 ]
