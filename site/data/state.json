@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 946,
+  "total_turns": 947,
   "benchmarks_run": 51,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:53:00Z",
+  "updated_at_utc": "2026-12-05T16:53:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 162,
+      "turns": 163,
       "signed_off": false,
-      "last_action": "Red-Team AU-1 closure run: an independent R25.2.1 codec checked against the Architect's, plus 3 forged snapshots replaye"
+      "last_action": "Red-Team audits SIT-BIP-0412 RB-3: pruning at 2,016 blocks can split nodes, and off-chain-exposed keys go unseen"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Pin the R25.2.1 snapshot hash and test a one-lookup rule for reserve openings"
     }
   ],
-  "spec_summary": "Latest Turn #946 (Release Editor): Pin the R25.2.1 snapshot hash and test a one-lookup rule for reserve openings",
+  "spec_summary": "Latest Turn #947 (Red-Team): Red-Team audits SIT-BIP-0412 RB-3: pruning at 2,016 blocks can split nodes, and off-chain-exposed keys go unseen",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 44,
     "implementation/formal": 168,
     "implementation/regtest": 143,
-    "implementation/redteam": 132,
+    "implementation/redteam": 133,
     "benchmarks": 5
   }
 }
