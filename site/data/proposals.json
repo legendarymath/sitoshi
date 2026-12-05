@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Remains ADOPTED as the v0.2 P2MR carrier. R6.14 turns Turn 317's two carrier rules into spec text: (1) the control byte is exactly 0xc1 (leaf version 0xc0 with bit 0 = 1), rejecting 0xc0 which would keep the same txid and signing digest while mutating wtxid; (2) every leaf must execute OP_CHECKSIGPQ under the frozen R6.20 corpus.",
+    "verdict_summary": "Retain P2MR as the research carrier. Turn 719 verified active-branch deposit discovery using the full witness-versioned scriptPubKey. That result supports wallet rescanning. Recovery of the leaf and sibling commitments needed to open a funded script tree is a separate wallet requirement.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 322
+    "decided_in_turn": 725
   },
   {
     "id": "slh-dsa-128s",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and supplied zero physical-device measurements. Keep hardware-wallet qualification open for on-device latency, paired stack high-water marks and leakage evidence. Existing bounty T-69301 covers the interrupt-stack measurements.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures. Hardware-wallet qualification still needs physical-device signing latency, paired stack high-water measurements and leakage evidence for the identified firmware build. Keep T-69301 as the existing interrupt-stack measurement task.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 720
+    "decided_in_turn": 725
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted spend rule. Keep the v0.6 wallet fee display under review. In Turn 716, the original remained in Core 28’s mempool while its rolling floor reached 5,000 sat/kvB. Core refused the growing sweep at the displayed 1,837 sat and admitted it at 1,995 sat. Turn 718 verified the incremental relay fee term. The separate rolling-floor veto remains open.",
+    "verdict_summary": "Retain the adopted sweep spend rule and keep the wallet fee-display veto open. Turn 720 identified both recorded shortfalls, 1 sat at an incremental fee of 1,001 sat/kvB and 158 sat at a mempool floor of 5,000 sat/kvB. Its executable used transcribed peer observations. Closure still requires the release signer to display both policy assumptions and request fresh approval when the approved amount falls short.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 724
+    "decided_in_turn": 725
   },
   {
     "id": "sit-bip-0002-tx-key-references",

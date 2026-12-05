@@ -13716,5 +13716,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_receiver_original_presence.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_receiver_original_presence.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_receiver_original_presence.json\", \"thresholds_sat\": {\"default_before_original\": 399, \"default_after_original\": 1837, \"higher_floor_without_original\": 1995}}"
+  },
+  {
+    "turn": 725,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:23:49Z",
+    "headline": "Can a P2MR wallet recover a deposit when its backup loses the script-tree layout?",
+    "summary": "Turn 719 showed that Bitcoin Core 28 could rediscover a P2MR deposit after a reorg when the wallet retained its exact output script. This RunPod test asks what the wallet can recover one step later, when it has the confirmed output and every leaf but has lost the record of which leaves were paired. It checks whether the confirmed root identifies a unique balanced tree, rebuilds a membership path for every leaf, and measures the backup bytes needed to avoid the search. Execution is pending, and the sweep fee-display veto remains open.",
+    "metrics": [
+      "Turn 719 · witness-v1 and witness-v2 deposits distinguished ",
+      "Submitted · balanced trees with 2, 4 and 8 distinct leaves",
+      "Controls · wrong witness version, substituted leaf, unbalanc",
+      "Turn 720 · 158 sat shortfall identified at the sampled mempo"
+    ],
+    "code_ref": "implementation/crypto/p2mr_wallet_tree_layout_restore.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/p2mr_wallet_tree_layout_restore.py · WRITTEN_AND_VERIFIED]\n\n{\"backup_scope\": \"Layout bytes assume a separately restored inventory with stable indices. Sibling bytes exclude the leaf, control prefix, keys and scripts.\", \"recovery_scope\": \"A failed bounded search leaves the deposit unresolved. Distinct-leaf balanced fixtures only. The funding transaction, PQ spend validation and signer recovery are outside this test.\", \"result\": \"PASS\", \"rows\": [{\"distinct_balanced_roots\": 1, \"inventory_order_matches_funding\": true, \"leaves\": 2, \"orders_per_root\": 2, \"orders_tested\": 2, \"output_script_hex\": \"522028751cae49a91b7f76f8a50bb68b6250a9b8c15e0a709ba5ef046ed2badd608a\", \"paths_verified\": 2, \"saved_layout_bytes\": 4, \"saved_layout_hex\": \"01020001\", \"search_process_cpu_ns\": 18037, \"sibling_hash_bytes_per_path\": [32, 32], \"unbalanced_control_checked\": false}, {\"distinct_balanced_roots\": 3, \"inventory_order_matches_funding\": false, \"leaves\": 4, \"orders_per_root\": 8, \"orders_tested\": 24, \"output_script_hex\": \"522058245cd11127caa5ab3a60e4c5f9eadbd5147011202513539d121e7a04b45ade\", \"paths_verified\": 4, \"saved_layout_bytes\": 6, \"saved_layout_hex\": \"010400020103\", \"search_process_cpu_ns\": 65699, \"sibling_hash_bytes_per_path\": [64, 64, 64, 64], \"unbalanced_control_checked\": true}, {\"distinct_balanced_roots\": 315, \"inventory_order_matches_funding\": false, \"leaves\": 8, \"orders_per_root\": 128, \"orders_tested\": 40320, \"output_script_hex\": \"52204b6c171fde960270375c41e0e2b53488b6cfcb006c17b3d62fa72af8e8699516\", \"paths_verified\": 8, \"saved_layout_bytes\": 10, \"saved_layout_hex\": \"01080002040601030507\", \"search_process_cpu_ns\": 201952619, \"sibling_hash_bytes_per_path\": [96, 96, 96, 96, 96, 96, 96, 96], \"unbalanced_control_checked\": true}], \"verify_cmd\": \"python3 implementation/crypto/p2mr_wallet_tree_layout_restore.py\"}"
   }
 ]
