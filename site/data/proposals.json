@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 236 reverted the native verifier and produced no timing receipt. Turn 58 remains the source for the shallow ML-DSA-44 weights. This retry checks operand borrowing and shallow accounting. Authenticated tapleaf execution, transaction-scoped key resolution, and official consensus vectors remain open.",
+    "verdict_summary": "R6.9 specifies the two open integration rules. The PQ leaf commits TaggedHash('SitoshiPQ/KeyCommit', alg||pk) and is authenticated under BIP-341 before any ML-DSA work. Keys are resolved within the transaction from strictly earlier inputs, with a canonical rule: disclose on first use and reference on every later use. That rule leaves one valid witness shape ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 240
+    "decided_in_turn": 242
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
