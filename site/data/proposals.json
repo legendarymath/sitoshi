@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 130 bounds expected incompatible discoveries by 144h per day under its discovery-rate and non-enforcement assumptions. At h = 5%, 7.2 is an expected-count bound. The reported mean reorganization depth of 1.1111 blocks measures a different outcome. Council acceptance of the deployment risk remains open.",
+    "verdict_summary": "R9 stages R7 behind a policy release whose template builder enforces the 1 BTC cap on every mempool entry, including direct RPC injection. In the Z3 model, Stage-P and enforcing miners cannot produce an R7-invalid block, and only pre-Stage-P software can. The Turn 116 residual therefore falls from 144·h to 144·h_old invalid old-miner blocks per day, with mea",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 132
+    "decided_in_turn": 133
   }
 ]
