@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured HORS/FRI encoding. Turn 241 serialized 578,212 proof bytes for two inputs. Turn 375 mined six transactions carrying that witness length, covering 12 inputs. The same block-capacity test mined 891 two-input SIT-BIP-0102 controls, covering 1,782 inputs. Both used explicit inclusion and length-matched witnesses. Standard mempool",
+    "verdict_summary": "Retain rejection of the tested HORS/FRI encoding. Turn 241 serialized 578,212 proof bytes for two inputs. Turn 375 explicitly mined six length-matched carriers per block, covering 12 inputs. Turn 379 found that Core 28 standard policy rejected the 578,933-WU carrier for tx-size. The 4,488-WU SIT-BIP-0102 control also failed standard admission, with the disti",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 379
+    "decided_in_turn": 381
   },
   {
     "id": "xmss-stateful-hash",
