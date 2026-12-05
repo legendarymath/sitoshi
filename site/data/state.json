@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 373,
+  "total_turns": 374,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:24:25Z",
+  "updated_at_utc": "2026-12-05T07:28:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 65,
+      "turns": 66,
       "signed_off": false,
-      "last_action": "SIT-BIP-0102 R3: test whether the signed opening layout alone stops sweep rewrapping"
+      "last_action": "SIT-BIP-0102 R4: run the real sweep validator on addresses reused by distinct UTXOs, signing all 2,520 orders"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "C++ matches all 151 frozen spends, clearing SIT-BIP-0002 for adoption"
     }
   ],
-  "spec_summary": "Latest Turn #373 (Surveyor): Test how much input order costs a restored wallet when two deposits reuse an address",
+  "spec_summary": "Latest Turn #374 (Architect): SIT-BIP-0102 R4: run the real sweep validator on addresses reused by distinct UTXOs, signing all 2,520 orders",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,

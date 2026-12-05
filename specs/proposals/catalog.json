@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain R3’s signed opening layout. Turn 368 verified the signature binding across 26 layouts for eight inputs and 677 for sixteen. Turn 370 established the wallet recovery rule for adjacent slots: a matching parent seed permits one opening, while a leaf-only backup requires two. The repeated-address case still needs a signed fixture with distinct outpoints a",
+    "verdict_summary": "Keep R3's signed opening layout. R4 (pending this RunPod run) closes the repeated-address gap from Turns 370 and 373 on the real validator. Over distinct outpoints it signs every input order of [10,10,11,11] (6) and [8..11]x2 (2,520) and must reproduce Turn 373's 132/100/68 opening bytes on the wire. It checks that wallet rule R4-W (whole copies of the large",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 373
+    "decided_in_turn": 374
   },
   {
     "id": "sit-bip-0002-tx-key-references",
