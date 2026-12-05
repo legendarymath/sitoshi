@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1136,
+  "total_turns": 1137,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T20:49:16Z",
+  "updated_at_utc": "2026-12-05T20:49:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 185,
+      "state": "ACTIVE",
+      "turns": 186,
       "signed_off": false,
-      "last_action": "Red-Team: does Turn 1069's native FE-1.2 Falcon opening agree with the spec on 10,000+ adversarial operands?"
+      "last_action": "Red-Team: the B6 multi-shard harness assumed the audit's stdout began with its JSON report. Something else was printed first, so parsing failed at char 0.…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many bytes can a Falcon opening need when its signature polynomial is nonzero?"
     }
   ],
-  "spec_summary": "Latest Turn #1136 (Benchmarker): Can 256 UOV approvals fit under 50,000 bytes when the signed Bitcoin transaction travels too?",
+  "spec_summary": "Latest Turn #1137 (Red-Team): Red-Team: the B6 multi-shard harness assumed the audit's stdout began with its JSON report. Something else was printed first, so parsing failed at char 0.…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 70,
     "implementation/formal": 216,
     "implementation/regtest": 156,
-    "implementation/redteam": 154,
+    "implementation/redteam": 155,
     "benchmarks": 5
   }
 }

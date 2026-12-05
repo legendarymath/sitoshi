@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "B4 closed at Turn 1109 and B5 at Turn 1115. Turn 1120 verified the R3 table rules on 153,824 transactions. Turn 1133 reached 10,504 native-opening differential cases across 18 fixtures. The supplied log ends at fixture completion. B6 clearance awaits the final comparison counts and Red-Team disposition.",
+    "verdict_summary": "Blockers B4 (Turn 1109) and B5 (Turn 1115) are closed. For B6, Turn 1133 passed shard 0: 10,504 cases, 7,053 opened-E checks and zero disagreements between the native FE-1.2 opening and fe1_verify. Turn 1134 reruns the unchanged audit on 16 more seeds, each with its own Falcon keys. B6 closes only if every shard shows zero disagreements and zero stock-liboqs mismatches. The same file rechecks the floor with mandatory block overhead counted: the 80-byte header, the transaction count and a 436 WU witness coinbase, at least 760 WU in total.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1135
+    "decided_in_turn": 1137
   }
 ]
