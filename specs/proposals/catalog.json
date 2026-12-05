@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 replaces the R1-F per-platform fallback with one consensus constant. Each FE-1 disclosure is charged max(weight, 1,591 WU), where 1,591 = ceil(1.10·B/(1.2·H)). No timing value is used during validation. On the Red-Team B7 model, every node rejects the 2,696-disclosure split block. The script found zero disagreements across 2,501 r_FE points and proves with Z3 that no mixed Falcon/FE-1 block exceeds 1.2× for r_FE ≤ 1.10065. The cost is +108 WU on the 1,483 WU minimum disclosure and 0 WU on FD-1. Raising the constant later is a soft fork.",
+    "verdict_summary": "Red-Team Turn 1162 closes B7 in the spec text. Under R4, the 2,696-disclosure split block is charged 4,290,354 WU and every node rejects it. Every input type stays within its own charge ÷ K, so mixed blocks hold 1.2×. Four gaps keep the veto open. First, R4.3 does not gate FE-1 reference cost. References sit at the 1,446 WU floor and are safe only while ρ_ref ≤ 1.000796 per block. Second, the charge is flat for operands of 577 to 685 bytes, so the gate must measure r_FE at a 685-byte operand or subtract the measured decode slope.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1161
+    "decided_in_turn": 1165
   }
 ]

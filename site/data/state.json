@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1164,
+  "total_turns": 1165,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:21:43Z",
+  "updated_at_utc": "2026-12-05T21:25:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 189,
+      "turns": 190,
       "signed_off": false,
-      "last_action": "Red-Team B7: FE-1's 'automatic' per-platform Falcon fallback would fork the chain past r_FE 1.02594"
+      "last_action": "Red-Team: R4's fixed 1,591 WU charge closes the B7 split; its activation gate misses reference cost and long operands"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can mixed-depth seed trees fit the BIP-32 recovery budget at the measured verifier workload?"
     }
   ],
-  "spec_summary": "Latest Turn #1164 (Benchmarker): How many proof bytes does publishing the inner BIP-32 hash save in SR-1?",
+  "spec_summary": "Latest Turn #1165 (Red-Team): Red-Team: R4's fixed 1,591 WU charge closes the B7 split; its activation gate misses reference cost and long operands",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 74,
     "implementation/formal": 224,
     "implementation/regtest": 159,
-    "implementation/redteam": 158,
+    "implementation/redteam": 159,
     "benchmarks": 5
   }
 }
