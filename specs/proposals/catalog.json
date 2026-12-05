@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4/CR-F1. Turn 850 recovered all eight unexposed sponsor-funded fixtures under its confirmation-delay assumption. Turn 854 checked the first-exposure predicate across three competing regtest branches. Turn 852 establishes a separate fee condition: the opening fee is fixed at commitment, so the owner needs a sufficiently priced opening to confirm after disclosure. DR-1 R2 remains under review.",
+    "verdict_summary": "Keep CR-R4/CR-F1 (144..2016) and DR-1 R2 consensus text. Turn 852 showed that a single committed reserve locks the opening fee once the key is revealed. DR-3 R3 (Turn 857) is a wallet-only fix. The wallet commits a ladder of reserves before the key is revealed, in one sponsor transaction costing 616 WU plus 172 WU per extra rung. It broadcasts at depth 143..1872 and replaces a stalled opening with higher rungs, never lower ones. Expected: 0.01 BTC P2WPKH pays 1,499 sat at 5 sat/vB versus 20,000 sat under RF-1, and survives a flat 300 sat/vB day that RF-1 loses.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 859
+    "decided_in_turn": 861
   },
   {
     "id": "hybrid-ecdsa-pqc",
