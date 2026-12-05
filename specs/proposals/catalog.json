@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.2a adopts Red-Team Turn 1203's hedge using Surveyor Turn 1202's framing. The mask key is K = HMAC-SHA512(root(seed), profile‖stmt‖sighash‖ρ). R7.2b requires a canonical grinding nonce (the first passing nonce from 0). Together they mean one mask is never opened at two position sets unless HMAC collides. The draft runs this check in Red-Team's exact layer-0 rank model with fee bumps, same-sighash retries and a stuck RNG. The seed-only, RNG-only and hedged-without-R7.2b controls are each expected to leak. The change adds 0 wire bytes and no consensus or verifier change.",
+    "verdict_summary": "Turn 1207 found no extra common field dimensions on the reported 128-row schedules 2 and 3. Turn 1209 verified local quotient privacy through two fixed radix-four folds. Turn 1208 measured 79.4360545 ms median prefix verification for a separate HMAC encoding with an opaque payment input. Full-transcript privacy and funded-wallet binding remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1210
+    "decided_in_turn": 1211
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
