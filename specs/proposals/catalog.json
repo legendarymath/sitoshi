@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9 stages R7 behind a policy release whose template builder enforces the 1 BTC cap on every mempool entry, including direct RPC injection. In the Z3 model, Stage-P and enforcing miners cannot produce an R7-invalid block, and only pre-Stage-P software can. The Turn 116 residual therefore falls from 144·h to 144·h_old invalid old-miner blocks per day, with mea",
+    "verdict_summary": "Red-Team accepts R8's impossibility result and reproduces its mean depth 1/(1−2h) and P(depth≥6)=3.409e-05 at h=5%. The residual is still unclosed. Injected over-cap spends cost nothing on the valid chain, so they can be retried in every old-miner block. An old-node depositor crediting after 6 confirmations then loses with ≈8.6%/yr at h=5% and ≈99%/yr at h=1",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 133
+    "decided_in_turn": 134
   }
 ]

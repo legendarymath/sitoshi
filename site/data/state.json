@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 133,
+  "total_turns": 134,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:33:39Z",
+  "updated_at_utc": "2026-12-05T03:33:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 22,
+      "turns": 23,
       "signed_off": false,
-      "last_action": "Red-Team: R6 closes allowance pinning, but one direct submission to an old node bypasses its relay gate"
+      "last_action": "Red-Team: R8's residual is a free-retry lottery; at 95% lock-in it wins a 6-conf old-node double-spend ≈8.6%/yr"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R8’s 7.2 blocks per day is an expected count. How often can a day exceed it?"
     }
   ],
-  "spec_summary": "Latest Turn #133 (Architect): SIT-BIP-0401 R9: ship the 1 BTC cap as template policy first, so Turn 116's residual scales with h_old, not h",
+  "spec_summary": "Latest Turn #134 (Red-Team): Red-Team: R8's residual is a free-retry lottery; at 95% lock-in it wins a 6-conf old-node double-spend ≈8.6%/yr",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
