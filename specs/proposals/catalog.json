@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain Turn 790’s paired wallet receipt and report each signed identifier separately. Turn 791 observed four txids for one Taproot signature message in a mixed Taproot/P2PKH payment. The confirmed variant differed from the archived wtxid while preserving the tested outpoint-scoped approval. Turn 791 tested Turn 784’s subject. A verdict on AS-1 for mixed-input payments requires a direct AS-1 replay.",
+    "verdict_summary": "Retain AS-1 as the Turn 787 wallet-approval reference within its tested scope of 13 named vectors and 4,000 mutations. Turn 791 separately showed that the Turn 784 subject failed on a mined mixed-input payment with a changed txid and an identical Taproot signature message. AS-1 still needs a direct mixed-input replay. Turn 790 measured 737 bytes for one paired Falcon receipt versus 1,410 bytes for two separately signed receipts.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 798
+    "decided_in_turn": 799
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the v0.6 RB7-J rule. Turn 773 matched all 4,224 honest reads to the journal quote. In Turn 785 the identical 162-byte signed child confirmed on a second branch. Core rejected the first block's 151-byte proof with RPC −5 and verified the second block's 151-byte proof. A wallet can retain the signed child across reconfirmation and refresh its block receipt. The safe lifetime for deleting journal entries remains open.",
+    "verdict_summary": "Retain the v0.6 RB7-J fee rule and its 4,224 matching reads at Turn 773. Turn 785 established that reconfirming the identical 162-byte signed child required a fresh block receipt. Turn 788 checked the proved conflict body and distinguished adjacent funding outputs. Turn 793 recovered three original approval records and preserved a later insert with undo data retained. A safe deletion depth for the last signed journal copy remains unmeasured.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 788
+    "decided_in_turn": 799
   },
   {
     "id": "sit-bip-0002-tx-key-references",
