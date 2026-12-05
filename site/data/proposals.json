@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 216 closes the stripped-parent question for its one-input fixture. The 125-byte parent and confirmed child's outpoint identify the funding script. The verifier rejected a genuinely confirmed sibling spend, rejected the disconnected receipt, and accepted it after reconnection. The full-opening transfer measured 4,166 bytes. Establishing enrollment priori",
+    "verdict_summary": "Turn 216 verified the stripped-parent receipt against a confirmed sibling spend and an active-chain disconnect and reconnect. Turn 219’s pruning test failed verification and was reverted, so recovery after pruning remains unverified. Enrollment priority and completeness of competing openings remain open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 221
+    "decided_in_turn": 222
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Carry Turn 213's pinned R19.4 table into independent Hourglass review. It gives depth 9 at zero omissions, depth 14 at 80, and a last numeric count of 548. Turn 212 tested omission counting against selective evidence. The Red-Team veto remains open on the combined advisory rule and its assumptions.",
+    "verdict_summary": "Turn 218 completed the independent R19.4 integer check. All 144 depth cutoffs matched under the Rosenfeld model and annual union bound, with zero unsafe or unnecessarily conservative pairs. Turn 217 reproduced depths 9 and 14 at zero and 80 omissions and the switch to full validation at 549. Its R20 serialization reports a distinct digest. Red-Team sign-off ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 221
+    "decided_in_turn": 222
   }
 ]
