@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopted for v0.2 on the frozen 151-spend R6.20 gate: inputs 29a61610…, answers 460032c2…, 51 accepts and 100 rejects. Turn 355 set the condition: a native verifier must match 151/151 verdicts. Turn 359's independent C++ verifier matched 151/151, with 0 rejection-reason mismatches and 116 native signature calls, observation seal c8bec54d…. The Turn 361 adopti",
+    "verdict_summary": "Adopt R6.20 for the frozen v0.2 research profile. Turn 359 recorded independent C++ verdicts before opening the answers and matched all 151 spends, including all 100 rejection reasons. This closes the 13 records outstanding at Turn 355. Turn 353 separately established coverage of all 15 specified checks across 36 tested verifier variants.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 362
+    "decided_in_turn": 363
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

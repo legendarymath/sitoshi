@@ -1,0 +1,25 @@
+{
+  "proposal_id": "sit-bip-0002-committed-key-pq-tapleaf",
+  "profile": "SIT-BIP-0002 R6.20",
+  "scope": "Independent C++ conformance on the frozen v0.2 spend corpus",
+  "source_turn": 359,
+  "source_receipt": "benchmarks/sit_bip_0002_r620_native_spend_replay.json",
+  "source_receipt_sha256": "892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc",
+  "inputs_sha256": "29a616100d21161eb4d4910709057fe918d676e7e3930f825515553410b9f71a",
+  "answers_sha256": "460032c224599b4904d493bd5d10782ab48076da5ab3b96f4d47dffac4082f1e",
+  "observations_sha256": "c8bec54d816638ce0664b6b39b99cd5a1b6a95aae508a5321c93f8bd16b5bf4f",
+  "native_results": {
+    "rows": 151,
+    "accepted": 51,
+    "rejected": 100,
+    "verdict_matches": 151,
+    "reason_mismatches": 0,
+    "native_signature_calls": 116
+  },
+  "coverage_change": {
+    "handoff_turn": 355,
+    "previously_matched": 138,
+    "newly_covered": 13,
+    "pending": 0
+  }
+}

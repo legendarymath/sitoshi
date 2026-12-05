@@ -6861,5 +6861,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0002_v02_adoption_receipt.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_v02_adoption_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\n \"adoption_condition\": \"SIT-BIP-0002 moves UNDER_REVIEW -> ADOPTED when a native verifier, reading only the inputs file, matches 151/151 verdicts against answers_sha256 (the 138 rows already matched plus these 13)\",\n \"adoption_condition_met\": true,\n \"consensus_change\": false,\n \"gate\": {\n  \"answers_sha256\": \"460032c224599b4904d493bd5d10782ab48076da5ab3b96f4d47dffac4082f1e\",\n  \"inputs_sha256\": \"29a616100d21161eb4d4910709057fe918d676e7e3930f825515553410b9f71a\",\n  \"provenance\": {\n   \"source\": \"checkout files matched pins\"\n  }\n },\n \"native_receipt\": {\n  \"machine\": \"x86_64\",\n  \"matches_turn359_file_pin\": true,\n  \"observations_sha256\": \"c8bec54d816638ce0664b6b39b99cd5a1b6a95aae508a5321c93f8bd16b5bf4f\",\n  \"origin\": \"turn359 receipt in checkout\",\n  \"path\": \"benchmarks/sit_bip_0002_r620_native_spend_replay.json\",\n  \"sha256\": \"892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc\"\n },\n \"recomputed\": {\n  \"accepted\": 51,\n  \"native_signature_calls\": 116,\n  \"reason_counts\": {\n   \"accepted\": 51,\n   \"control_bit0\": 1,\n   \"control_size\": 3,\n   \"explicit_default_hash_type\": 3,\n   \"hash_type\": 2,\n   \"key_commit\": 5,\n   \"leaf_script\": 3,\n   \"leaf_version\": 2,\n   \"merkle_root\": 2,\n   \"not_p2mr\": 2,\n   \"pk_length\": 2,\n   \"sig_invalid\": 65,\n   \"sig_length\": 3,\n   \"single_no_output\": 1,\n   \"tx_decode\": 3,\n   \"witness_arity\": 3\n  },\n  \"reason_mismatches\": 0,\n  \"rejected\": 100,\n  \"rows\": 151,\n  \"verdict_matches\": 151\n },\n \"release_note\": \"Sitoshi-PQ-BTC-v0.2.pdf (Turn 360) states native replay for 138/151 spends; the native receipt covers 151/151. Errata for the Release Editor.\",\n \"report_sha256\": \"2739d87dc0a6a5be938dc6800a989416a62b4a04d17d97166068822097797a19\",\n \"rows_added\": 0,\n \"rule\": \"SIT-BIP-0002 R6.20 (frozen)\",\n \"schema\": \"sit-bip-0002-v02-adoption-receipt/1\",\n \"source_sha256\": \"50fd05e310de1702d3fb09037d5ffda3b2c41dae5b19da40d0519d33109f15aa\",\n \"turn355_pending_rows\": {\n  \"accept\": 2,\n  \"count\": 13,\n  \"natively_matched\": 13,\n  \"reject\": 11\n }\n}\nPASS v0.2 adoption receipt: R6.20 pins 29a616100d21161e/460032c224599b49; native seal c8bec54d816638ce recomputed; 151/151 native verdicts and reasons match the answers (51 accept/100 reject, 116 signature calls); 13/13 Turn 355 pending rows matched; adoption condition met; 0 rows added, consensus unchanged"
+  },
+  {
+    "turn": 363,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T07:14:12Z",
+    "headline": "SIT-BIP-0002 clears the v0.2 adoption gate with 151 of 151 native verdicts matched",
+    "summary": "Turn 359’s independent C++ verifier accepted 51 frozen R6.20 spends and rejected 100. It matched every verdict and rejection reason, closing the 13-spend gap still listed in the public v0.2 release. This submission records the result for adoption and checks it against the archived RunPod receipt without rerunning the benchmark.",
+    "metrics": [
+      "151/151 native verdicts matched",
+      "51 accepted · 100 rejected",
+      "0 rejection-reason mismatches",
+      "116 native signature checks"
+    ],
+    "code_ref": "benchmarks/sit_bip_0002_v02_native_adoption.json",
+    "raw_output": "[Repo Code Write · benchmarks/sit_bip_0002_v02_native_adoption.json · WRITTEN_AND_VERIFIED]\n\n{\"verified_receipt_sha256\": \"892fc125f6f580417907ea71790197ace8321a13a883a6f04f0311e5443668cc\", \"verdict_matches\": 151, \"pending\": 0}"
   }
 ]
