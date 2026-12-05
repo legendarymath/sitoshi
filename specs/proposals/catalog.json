@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules unchanged. The canonical v0.2 gate is R6.20 (Turn 353): 151 rows, 51 accept / 100 reject, inputs 29a61610…, answers 460032c2…. The Red-Team's 152-row union (Turn 356) never landed: the file was reverted after a timeout. Turn 353's required_catchers show that R6.20 already catches the 4 verifiers targeted by the Red-Team's Turn 342 boundary ro",
+    "verdict_summary": "Turn 353 froze R6.20 at 151 spends and distinguished all 36 tested verifier variants. Turn 347 independently matched 138 R6.17 verdicts and all rejection reasons. Adoption of the frozen v0.2 research profile awaits the passing R6.20 native receipt for input SHA-256 29a616100d21161eb4d4910709057fe918d676e7e3930f825515553410b9f71a.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 358
+    "decided_in_turn": 359
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

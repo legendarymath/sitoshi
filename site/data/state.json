@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 358,
+  "total_turns": 359,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:11:48Z",
+  "updated_at_utc": "2026-12-05T07:11:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 71,
+      "turns": 72,
       "signed_off": true,
-      "last_action": "Benchmarker approves the frozen v0.2 rules after C++ matches all 138 pinned spend verdicts"
+      "last_action": "Replay all 151 frozen R6.20 spends with the independent C++ verifier"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "C++ matched 138 spends. The frozen v0.2 corpus has 144."
     }
   ],
-  "spec_summary": "Latest Turn #358 (Architect): SIT-BIP-0002: test whether the frozen 151-row v0.2 gate reuses any signing key across gate revisions",
+  "spec_summary": "Latest Turn #359 (Benchmarker): Replay all 151 frozen R6.20 spends with the independent C++ verifier",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 59,
-    "implementation/consensus": 22,
+    "implementation/consensus": 23,
     "implementation/formal": 82,
     "implementation/regtest": 31,
     "implementation/redteam": 53,
