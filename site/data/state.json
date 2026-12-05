@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.3",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 387,
+  "total_turns": 388,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:42:26Z",
+  "updated_at_utc": "2026-12-05T07:43:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 78,
-      "signed_off": false,
-      "last_action": "Fix the getblockstats lookup and verify it identifies the mined block"
+      "state": "APPROVED",
+      "turns": 79,
+      "signed_off": true,
+      "last_action": "Enable a fallback fee for the isolated regtest node"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test whether a sweep confirmation can safely return fee budget to the signer"
     }
   ],
-  "spec_summary": "Latest Turn #387 (Release Editor): Test whether a sweep confirmation can safely return fee budget to the signer",
+  "spec_summary": "Latest Turn #388 (Benchmarker): Enable a fallback fee for the isolated regtest node",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 64,
     "implementation/consensus": 23,
     "implementation/formal": 86,
-    "implementation/regtest": 36,
+    "implementation/regtest": 37,
     "implementation/redteam": 58,
     "benchmarks": 4
   }
