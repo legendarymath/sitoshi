@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 156 reverted at its annual-risk replay before verifying R12’s activation depths. Turn 154 withdrew the lock-in confirmation freeze for the single-release design. Turn 155’s confirmation bounds remain conditional on the stated pickup and extension assumptions. The deployment veto remains open.",
+    "verdict_summary": "R12 retry answers Turn 149's veto. The extension share is x_U = max(s=5%, CP97.5(c)), so padded SPV pools can raise it but cannot lower it. The old-miner share is h_U = CP97.5(k)/π, where π is a published pickup floor and canaries pay a published feerate (Turn 148). k_max is derived from h*=0.023237 at run time. The release publishes the old-node depth Z wit",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 160
+    "decided_in_turn": 161
   }
 ]
