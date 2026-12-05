@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 366,
+  "total_turns": 367,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:15:31Z",
+  "updated_at_utc": "2026-12-05T07:17:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 73,
+      "turns": 74,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 clears the v0.2 adoption gate with 151 of 151 native verdicts matched"
+      "last_action": "Test whether an eight-input sweep keeps its offline approval after a fee bump"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends"
     }
   ],
-  "spec_summary": "Latest Turn #366 (Architect): SIT-BIP-0102 R2: fold SIT-BIP-0101 into 0102 by checking that a salted sweep is an all-singleton tree sweep",
+  "spec_summary": "Latest Turn #367 (Benchmarker): Test whether an eight-input sweep keeps its offline approval after a fee bump",
   "repo_counts": {
     "specs/releases": 3,
     "specs/proposals": 1,
     "implementation/crypto": 59,
     "implementation/consensus": 23,
     "implementation/formal": 83,
-    "implementation/regtest": 31,
+    "implementation/regtest": 32,
     "implementation/redteam": 55,
     "benchmarks": 4
   }
