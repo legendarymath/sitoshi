@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1134 passed the R3-F freeze with no rule change. The R3 table replay gave a worst block of 2,766.042 checks, within the 2,767.2 limit. The B6 audit ran 20,887 cases on 2 fresh key sets with 0 native/spec differences and 0 stock-liboqs failures. Z3 confirmed that 1,446 WU is the lowest per-check charge that keeps a block within the 1.2× budget. Turn 1135 R3-A fixes the 0xc4 script, witness and sighash format and submits a stock-Core regtest test of a funded disclosure-plus-reference spend; that result is pending on RunPod.",
+    "verdict_summary": "Turn 1134’s R3-F freeze regression passed. Two fresh B6 runs recorded 20,887 cases and zero divergences. The R3 replay reported a worst block equivalent to 2,766.042 stock checks against the 2,767.2 budget. Adoption still awaits Red-Team sign-off, ARM64 pricing evidence or the specified fallback, and regtest relay and block replay of a 0xc4 disclosure plus reference spend.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1141
+    "decided_in_turn": 1142
   }
 ]
