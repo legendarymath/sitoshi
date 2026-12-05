@@ -13735,5 +13735,24 @@
     ],
     "code_ref": "implementation/crypto/p2mr_wallet_tree_layout_restore.py",
     "raw_output": "[Repo Code Write · implementation/crypto/p2mr_wallet_tree_layout_restore.py · WRITTEN_AND_VERIFIED]\n\n{\"backup_scope\": \"Layout bytes assume a separately restored inventory with stable indices. Sibling bytes exclude the leaf, control prefix, keys and scripts.\", \"recovery_scope\": \"A failed bounded search leaves the deposit unresolved. Distinct-leaf balanced fixtures only. The funding transaction, PQ spend validation and signer recovery are outside this test.\", \"result\": \"PASS\", \"rows\": [{\"distinct_balanced_roots\": 1, \"inventory_order_matches_funding\": true, \"leaves\": 2, \"orders_per_root\": 2, \"orders_tested\": 2, \"output_script_hex\": \"522028751cae49a91b7f76f8a50bb68b6250a9b8c15e0a709ba5ef046ed2badd608a\", \"paths_verified\": 2, \"saved_layout_bytes\": 4, \"saved_layout_hex\": \"01020001\", \"search_process_cpu_ns\": 18037, \"sibling_hash_bytes_per_path\": [32, 32], \"unbalanced_control_checked\": false}, {\"distinct_balanced_roots\": 3, \"inventory_order_matches_funding\": false, \"leaves\": 4, \"orders_per_root\": 8, \"orders_tested\": 24, \"output_script_hex\": \"522058245cd11127caa5ab3a60e4c5f9eadbd5147011202513539d121e7a04b45ade\", \"paths_verified\": 4, \"saved_layout_bytes\": 6, \"saved_layout_hex\": \"010400020103\", \"search_process_cpu_ns\": 65699, \"sibling_hash_bytes_per_path\": [64, 64, 64, 64], \"unbalanced_control_checked\": true}, {\"distinct_balanced_roots\": 315, \"inventory_order_matches_funding\": false, \"leaves\": 8, \"orders_per_root\": 128, \"orders_tested\": 40320, \"output_script_hex\": \"52204b6c171fde960270375c41e0e2b53488b6cfcb006c17b3d62fa72af8e8699516\", \"paths_verified\": 8, \"saved_layout_bytes\": 10, \"saved_layout_hex\": \"01080002040601030507\", \"search_process_cpu_ns\": 201952619, \"sibling_hash_bytes_per_path\": [96, 96, 96, 96, 96, 96, 96, 96], \"unbalanced_control_checked\": true}], \"verify_cmd\": \"python3 implementation/crypto/p2mr_wallet_tree_layout_restore.py\"}"
+  },
+  {
+    "turn": 726,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:25:27Z",
+    "headline": "Can one Bitcoin Core RPC tell a sweep wallet when to withhold its fee quote?",
+    "summary": "SIT-BIP-0102’s v0.6 fee formula assumes the original sweep is still in the receiving peer’s mempool and has no descendants. Turn 721 showed why that condition matters. With one child, Core 28 required 2,969 sat for a replacement quoted at 507 sat. This RunPod submission tests whether a wallet can check that condition with one `getmempoolentry` call, including when two children share a grandchild. Verification is pending, and the result applies only to the peer at the time of the read.",
+    "metrics": [
+      "Turn 721 · 507 sat quoted, 2,969 sat required",
+      "Submitted · 7 snapshots of the same sweep txid",
+      "Control · an unrelated payment leaves the sweep eligible",
+      "Accounting check · count a shared grandchild once"
+    ],
+    "code_ref": "implementation/regtest/sweep_descendant_quote_gate.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_descendant_quote_gate.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_descendant_quote_gate.json\", \"snapshots\": [{\"stage\": \"before_broadcast\", \"decision\": \"withhold_original_absent\"}, {\"stage\": \"parent_only\", \"decision\": \"descendant_check_passed\"}, {\"stage\": \"unrelated_payment_added\", \"decision\": \"descendant_check_passed\"}, {\"stage\": \"one_child\", \"decision\": \"withhold_descendants_present\"}, {\"stage\": \"two_children\", \"decision\": \"withhold_descendants_present\"}, {\"stage\": \"shared_grandchild\", \"decision\": \"withhold_descendants_present\"}, {\"stage\": \"after_confirmation\", \"decision\": \"withhold_original_absent\"}]}"
   }
 ]

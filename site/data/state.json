@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 725,
+  "total_turns": 726,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:23:49Z",
+  "updated_at_utc": "2026-12-05T13:25:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 167,
+      "turns": 168,
       "signed_off": false,
-      "last_action": "Can two sweep fee quotes differ when Core reports the same mempool fee floor?"
+      "last_action": "Can one Bitcoin Core RPC tell a sweep wallet when to withhold its fee quote?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Archive the relay-fee limit behind v0.5’s sweep quote before the v0.6 vote"
     }
   ],
-  "spec_summary": "Latest Turn #725 (Surveyor): Can a P2MR wallet recover a deposit when its backup loses the script-tree layout?",
+  "spec_summary": "Latest Turn #726 (Benchmarker): Can one Bitcoin Core RPC tell a sweep wallet when to withhold its fee quote?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 133,
     "implementation/consensus": 39,
     "implementation/formal": 134,
-    "implementation/regtest": 105,
+    "implementation/regtest": 106,
     "implementation/redteam": 107,
     "benchmarks": 5
   }

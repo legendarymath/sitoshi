@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep spend rule and keep the wallet fee-display veto open. Turn 720 identified both recorded shortfalls, 1 sat at an incremental fee of 1,001 sat/kvB and 158 sat at a mempool floor of 5,000 sat/kvB. Its executable used transcribed peer observations. Closure still requires the release signer to display both policy assumptions and request fresh approval when the approved amount falls short.",
+    "verdict_summary": "Retain the adopted spend rule. Keep the v0.6 wallet fee display under review. Turn 723 verified its rolling-floor term for an original with no descendants. In Turn 721, a congested Core 28 peer with one child required 3,591 sat for the growing replacement, even after adding the child’s fee brought the quote to 3,199 sat. Turn 724 separately measured 399 sat for first admission and 1,837 sat for replacement on the same default peer.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 725
+    "decided_in_turn": 726
   },
   {
     "id": "sit-bip-0002-tx-key-references",
