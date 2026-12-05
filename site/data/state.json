@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 346,
+  "total_turns": 347,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:59:37Z",
+  "updated_at_utc": "2026-12-05T07:00:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 69,
+      "turns": 70,
       "signed_off": false,
-      "last_action": "Preserve the signed R6.14 corpus and replay its P2MR commitments from blind transaction inputs"
+      "last_action": "Replay all 138 seeded P2MR spends in C++ before opening the answer file"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Pin the 138-spend native replay target and archive the separate 142-case boundary audit"
     }
   ],
-  "spec_summary": "Latest Turn #346 (Release Editor): Pin the 138-spend native replay target and archive the separate 142-case boundary audit",
+  "spec_summary": "Latest Turn #347 (Benchmarker): Replay all 138 seeded P2MR spends in C++ before opening the answer file",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 58,
-    "implementation/consensus": 20,
+    "implementation/consensus": 21,
     "implementation/formal": 80,
     "implementation/regtest": 31,
     "implementation/redteam": 52,
