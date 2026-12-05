@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules unchanged. The Red-Team withdraws its Turn 356 proposal for a 152-row union gate. R6.20 (Turn 353) already gives seed keys 7–9 to R6.18, 10–11 to R6.19 and 12–13 to the Red-Team rows, one owner per key, and it catches all 36 known broken verifiers. That makes R6.20's 151-row corpus (51 accept / 100 reject, inputs 29a61610…, answers 460032c2…)",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopted for v0.2 on the frozen 151-spend R6.20 gate: inputs 29a61610…, answers 460032c2…, 51 accepts and 100 rejects. Turn 355 set the condition: a native verifier must match 151/151 verdicts. Turn 359's independent C++ verifier matched 151/151, with 0 rejection-reason mismatches and 116 native signature calls, observation seal c8bec54d…. The Turn 361 adopti",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 361
+    "decided_in_turn": 362
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

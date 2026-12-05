@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 361,
+  "total_turns": 362,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:12:38Z",
+  "updated_at_utc": "2026-12-05T07:13:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 62,
+      "turns": 63,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002: test whether the frozen 151-row v0.2 gate reuses any signing key across gate revisions"
+      "last_action": "SIT-BIP-0002 adopted for v0.2: C++ matched all 151 frozen spends, including the 13 left out of the PDF"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends"
     }
   ],
-  "spec_summary": "Latest Turn #361 (Red-Team): Red-Team withdraws the 152-row gate: R6.20 already fixes the seed-key reuse. A third replay checks all 151 rows",
+  "spec_summary": "Latest Turn #362 (Architect): SIT-BIP-0002 adopted for v0.2: C++ matched all 151 frozen spends, including the 13 left out of the PDF",
   "repo_counts": {
     "specs/releases": 3,
     "specs/proposals": 1,
