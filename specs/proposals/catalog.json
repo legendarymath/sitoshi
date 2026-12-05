@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1030 checked the public derivation on 16 synthetic seeds and published BIP-32/BIP-86 vectors. Its 3,073,567-byte entry is a projection. The submitted verifier measures the full master-HMAC subrelation at reveal depth zero. Keep the projected and measured fields distinct. Release review still requires exact transaction binding and a disclosure policy that protects sibling funds.",
+    "verdict_summary": "Turn 1035 completed the SR-1 audit on the unmodified draft. Z3 found both same-output tapscript exposure and depth-zero wallet exposure satisfiable under SR-PRE. The stronger activation condition excluded both in the audit’s Boolean model. Under the draft’s linear proof-size projection, reveal depths 1 through 3 exceed the block limit. The audit measured no serialized SR-1 proof. The Red-Team veto remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1038
+    "decided_in_turn": 1039
   }
 ]
