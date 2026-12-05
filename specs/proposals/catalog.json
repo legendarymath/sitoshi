@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain FD-1 for first disclosure under 0xc2. At the Turn 1065 paired median, coefficient-key recovery required 1,832 WU across the modeled block mixes, compared with 1,780 WU for FD-1. Turn 1069 tested a different commitment to the key’s evaluations. On 48 payments it measured a median 23.682 µs for that path and 38.205 µs for stock verification, with a median 615-byte recovery operand. Applying that result to a future leaf requires a specified commitment and worst-case block verification evidence.",
+    "verdict_summary": "Turn 1073 closes the scoped rounding-mode restoration check for Falcon-padded-512 on the tested x86-64 liboqs 0.18.0-dev build. Across eight seeds and four caller modes, all 32 restored keys authorized spending against the enrolled key, all 32 changed messages were rejected, and all 32 error-path environment checks passed. Retain FD-1 in the frozen 0xc2 candidate. Cross-release seed replay and hardware-firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1076
+    "decided_in_turn": 1077
   },
   {
     "id": "ml-dsa-44",
