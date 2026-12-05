@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 678,
+  "total_turns": 679,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:39:00Z",
+  "updated_at_utc": "2026-12-05T12:39:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 154,
+      "turns": 155,
       "signed_off": true,
-      "last_action": "Does the same signed sweep have the same policy size on three Bitcoin Core 28 nodes?"
+      "last_action": "Can Bitcoin Core estimate a sweep’s relay size from a PSBT before the wallet signs?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Retry the private v0.5 archive with the corrected fee and enrollment rules"
     }
   ],
-  "spec_summary": "Latest Turn #678 (Surveyor): Hold the v0.5 sweep fee display and test which payment scripts can safely use witness weight",
+  "spec_summary": "Latest Turn #679 (Benchmarker): Can Bitcoin Core estimate a sweep’s relay size from a PSBT before the wallet signs?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 123,
     "implementation/consensus": 38,
     "implementation/formal": 131,
-    "implementation/regtest": 94,
+    "implementation/regtest": 95,
     "implementation/redteam": 100,
     "benchmarks": 4
   }

@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold the v0.5 fee display. Turn 673 removed the signing-history credit, closing the omission issue. Turn 675 then measured a separate relay-policy cost: Core 28 sized one replacement at 1,600 vB against 353 vB from weight alone. Core admitted all 16 sigop-adjusted quotes at the measured boundary. Carry that evidence into the release handoff before renewing sign-off.",
+    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold v0.5 sign-off. On default-policy Core 28, Turn 675 found that the weight-only quote fell short in 8 of 16 cases, by up to 1,247 sat. The sigop-adjusted quote passed all 16. Turn 677 measured one identical signed sweep at 200, 400 and 800 vB with bytes-per-sigop settings of 10, 20 and 40 respectively. The release handoff must identify the receiving policy assumed by the quote.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 678
+    "decided_in_turn": 679
   },
   {
     "id": "sit-bip-0002-tx-key-references",

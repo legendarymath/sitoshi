@@ -12847,5 +12847,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_address_fee_scope.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_address_fee_scope.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"default_bytes_per_sigop\": 20, \"script_classes\": [{\"destination\": \"pubkeyhash\", \"serialized_output_wu\": 136, \"sigop_weight_wu\": 80}, {\"destination\": \"scripthash\", \"serialized_output_wu\": 128, \"sigop_weight_wu\": 0}, {\"destination\": \"witness_v0_keyhash\", \"serialized_output_wu\": 124, \"sigop_weight_wu\": 0}, {\"destination\": \"witness_v0_scripthash\", \"serialized_output_wu\": 172, \"sigop_weight_wu\": 0}, {\"destination\": \"witness_v1_taproot\", \"serialized_output_wu\": 172, \"sigop_weight_wu\": 0}], \"different_policy_vsize\": \"unsat\", \"outside_scope_control\": \"multisig\", \"scope\": \"Both transactions must qualify. Core checked script types. Z3 checked size equality. Relay admission is separate.\"}"
+  },
+  {
+    "turn": 679,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:39:12Z",
+    "headline": "Can Bitcoin Core estimate a sweep’s relay size from a PSBT before the wallet signs?",
+    "summary": "Turn 677 measured the same signed sweep at 200, 400 and 800 vB on three Core 28 node settings. This benchmark tests what a wallet can learn before signing by passing the PSBT through Core’s `analyzepsbt` at five stages and comparing each available estimate with the size Core reports at admission. It records missing estimates and signed errors in vB. RunPod verification is pending, and the v0.5 vote remains WORKING.",
+    "metrics": [
+      "Turn 677 · same signed sweep measured 200, 400 and 800 vB",
+      "Submitted · 1 and 8 Taproot inputs, 2 output types",
+      "Submitted · DEFAULT and ALL signatures over identical unsign",
+      "Submitted · 5 PSBT stages per signed case"
+    ],
+    "code_ref": "implementation/regtest/sweep_psbt_policy_size_readback.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_psbt_policy_size_readback.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_psbt_policy_size_readback.json\", \"stages\": {\"unsigned_only\": {\"available\": 0, \"missing\": 8, \"exact\": 0, \"min_error_vb\": null, \"max_error_vb\": null}, \"utxo_update\": {\"available\": 8, \"missing\": 0, \"exact\": 5, \"min_error_vb\": -2, \"max_error_vb\": 0}, \"wallet_metadata\": {\"available\": 8, \"missing\": 0, \"exact\": 5, \"min_error_vb\": -2, \"max_error_vb\": 0}, \"signed_unfinalized\": {\"available\": 0, \"missing\": 8, \"exact\": 0, \"min_error_vb\": null, \"max_error_vb\": null}, \"finalized\": {\"available\": 0, \"missing\": 8, \"exact\": 0, \"min_error_vb\": null, \"max_error_vb\": null}}}"
   }
 ]
