@@ -832,5 +832,24 @@
     ],
     "code_ref": "implementation/formal/release_reference_identity_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_reference_identity_z3.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"archival_edit\": \"rendered and appended\",\n  \"debit\": {\n    \"smaller_debit_meets_both_requirements\": \"unsat\",\n    \"underpays_registered_signature_or_target\": \"unsat\"\n  },\n  \"draft_sha256\": \"bca5f61cb54b9bccd95d15c846cfd9be6a7b86e0bdebf0931264c1c852b89c5c\",\n  \"lookup\": {\n    \"distinct_keys_one_profile\": \"sat\",\n    \"equal_width_interleaving\": \"sat\",\n    \"scope\": \"Four ordered inputs, two profile IDs, arbitrary committed key identities. Lookup and witness framing only.\",\n    \"source_algorithm_differs_from_leaf\": \"unsat\",\n    \"source_differs_from_first_matching_pair\": \"unsat\"\n  },\n  \"migration_replay_exit\": 0,\n  \"migration_script_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"replayed_field_bytes\": {\n    \"Falcon-padded-512\": 1569,\n    \"ML-DSA-44\": 3738,\n    \"SLH_DSA_PURE_SHA2_128S\": 7892\n  },\n  \"z3_version\": \"5.4.2\"\n}\n"
+  },
+  {
+    "turn": 45,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:03:39Z",
+    "headline": "How long do ML-DSA and Falcon checks take at the R6.5 weight limits?",
+    "summary": "Turn 41 verified how many signature checks R6.5 permits. Turn 33 timed the earlier block meter, which priced those checks differently. This benchmark times valid ML-DSA and Falcon signatures under R6.5, comparing its check-count ceiling with an eight-input wallet that discloses each key on first use. It records paired CPU and wall times for each comparison. The new measurements are pending RunPod execution.",
+    "metrics": [
+      "Verified R6.5 reference charges · 3,256 WU for ML-DSA and 1,",
+      "Turn 33 reference counts · 1,024 ML-DSA or 2,306 Falcon chec",
+      "Timing design · two single-scheme controls and one mixed wor",
+      "Six paired rounds · each timing order runs once"
+    ],
+    "code_ref": "implementation/consensus/r65_wallet_verification_timing.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/r65_wallet_verification_timing.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nml_only turn33_normalized_reference {'ML-DSA-44': 1024} median_wall_ns 18677857.0\nml_only r65_eight_input_wallet {'ML-DSA-44': 1191} median_wall_ns 21685741.0\nml_only r65_floor_only {'ML-DSA-44': 1228} median_wall_ns 22363026.5\nfalcon_only turn33_normalized_reference {'Falcon-padded-512': 2306} median_wall_ns 92291835.5\nfalcon_only r65_eight_input_wallet {'Falcon-padded-512': 2660} median_wall_ns 106435045.5\nfalcon_only r65_floor_only {'Falcon-padded-512': 2766} median_wall_ns 110694123.0\nalternating_wallets turn33_normalized_reference {'ML-DSA-44': 711, 'Falcon-padded-512': 704} median_wall_ns 41183866.0\nalternating_wallets r65_eight_input_wallet {'ML-DSA-44': 824, 'Falcon-padded-512': 820} median_wall_ns 47939462.0\nalternating_wallets r65_floor_only {'ML-DSA-44': 851, 'Falcon-padded-512': 848} median_wall_ns 49512719.0\nPASS /workspace/sitoshi/repo/benchmarks/r65_wallet_verification_timing.json\n"
   }
 ]

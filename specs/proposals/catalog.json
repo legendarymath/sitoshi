@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 40 established the need for explicit algorithm inheritance. The submitted archival text joins first-use disclosure, same-algorithm lookup, exact resolved-key and signature widths, and the proposed reference debit. A single funded-transaction implementation receipt and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 41 verified that a first-use ML-DSA input costs 817 WU more than a reference and that the Falcon difference is 458 WU. The submitted timing comparison charges those differences to the first input of each wallet group. R6.5 elapsed-time figures await the new receipt. Turn 33 measured the earlier meter.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 44
+    "decided_in_turn": 45
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
