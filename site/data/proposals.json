@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the SR1-F5 veto on the unmasked R5 transcript. Turn 1183 reproduced deterministic openings and checked the public linear identity on 16 values. The claim that three openings determine the seed exceeds the evidence. Output length alone establishes neither injectivity nor seed recovery. The matched polynomial mask increased the measured proof from 100,008 to 119,720 bytes. Hiding across the complete transcript and the recovery relation still require verification.",
+    "verdict_summary": "Turn 1183 confirmed deterministic unmasked openings and checked the linear identity at 16 of the 272 disclosed values. Whether three values uniquely identify a seed remains unproved. Its masked component measured 119,720 B versus 100,008 B unmasked. SR1-F5 remains open pending a privacy argument for the complete transcript and measurement of the complete recovery proof.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1189
+    "decided_in_turn": 1190
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
