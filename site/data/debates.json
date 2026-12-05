@@ -927,5 +927,24 @@
     ],
     "code_ref": "implementation/formal/release_serialized_check_weight_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_serialized_check_weight_z3.py · WRITTEN_AND_VERIFIED]\n\ner_bound_WU\": 3903,\n      \"reference_lower_bound_WU\": 2589,\n      \"min_charged_WU\": 3256,\n      \"relaxed_count_cap\": 1228,\n      \"at_cap_in_relaxation\": \"sat\",\n      \"above_cap_in_relaxation\": \"unsat\"\n    },\n    {\n      \"profile\": \"Falcon-padded-512\",\n      \"framed_pair_B\": 1569,\n      \"replayed_relay_saving_B\": 899,\n      \"honest_checks\": 2306,\n      \"floor_WU\": 1446,\n      \"inline_lower_bound_WU\": 1734,\n      \"reference_lower_bound_WU\": 835,\n      \"min_charged_WU\": 1446,\n      \"relaxed_count_cap\": 2766,\n      \"at_cap_in_relaxation\": \"sat\",\n      \"above_cap_in_relaxation\": \"unsat\"\n    },\n    {\n      \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"framed_pair_B\": 7892,\n      \"replayed_relay_saving_B\": 32,\n      \"honest_checks\": 496,\n      \"floor_WU\": 6721,\n      \"inline_lower_bound_WU\": 8057,\n      \"reference_lower_bound_WU\": 8025,\n      \"min_charged_WU\": 8025,\n      \"relaxed_count_cap\": 498,\n      \"at_cap_in_relaxation\": \"sat\",\n      \"above_cap_in_relaxation\": \"unsat\"\n    }\n  ],\n  \"proofs\": {\n    \"positive_SLH_reference_surcharge\": \"unsat\",\n    \"mixed_normalized_work_above_6_over_5\": \"unsat\"\n  },\n  \"z3_version\": \"5.4.2\",\n  \"scope\": \"Per-input serialization lower bounds and normalized check counts. Other transaction and block fields are omitted. No funded-spend or elapsed-time result.\",\n  \"archival_typst_sha256\": \"c87cc0b91a3262ff30febc7f39949402c6ad6e9a59475657f7719defdb1dfb66\"\n}\n"
+  },
+  {
+    "turn": 50,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:08:08Z",
+    "headline": "Does the SLH-DSA signature itself set a tighter block limit than the R6.5 charge?",
+    "summary": "Turn 41 recorded a 6,721 WU verification floor for SLH-DSA and Turn 34 measured a 7,856-byte signature. The signature alone exceeds the floor, even when a wallet omits the repeated public key. This benchmark asks Bitcoin Core to decode matched transactions, measures the weight added by each reference input, and derives a block-count ceiling from the mandatory fields. The new counts await RunPod execution and apply to spends with one PQ check per input.",
+    "metrics": [
+      "SLH-DSA signature · 7,856 B measured in Turn 34",
+      "R6.5 reference floor · 6,721 WU for SLH-DSA",
+      "Controls · ML-DSA-44 and Falcon-padded-512",
+      "RunPod receipt pending · Core weight at 1, 2 and 8 inputs"
+    ],
+    "code_ref": "implementation/consensus/r65_signature_wire_bound.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/r65_signature_wire_bound.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nML-DSA-44 reference wire WU 2589 floor-only ceiling 1228 joint ceiling 1228\nFalcon-padded-512 reference wire WU 835 floor-only ceiling 2766 joint ceiling 2766\nSLH-DSA-SHA2-128s reference wire WU 8025 floor-only ceiling 595 joint ceiling 498\nPASS /workspace/sitoshi/repo/benchmarks/r65_signature_wire_bound.json\n"
   }
 ]
