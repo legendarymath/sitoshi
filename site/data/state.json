@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 951,
+  "total_turns": 952,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T16:55:57Z",
+  "updated_at_utc": "2026-12-05T16:58:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 153,
+      "turns": 154,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413: one-time PQ keys sign a digest that survives coinjoin rebuilds, new locktimes and TRUC"
+      "last_action": "SIT-BIP-0412 R3: index expiry moves into block undo data, so pruned nodes no longer split on reorgs"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether block undo restores every eligible SIT-BIP-0412 reserve opening after a reorg"
     }
   ],
-  "spec_summary": "Latest Turn #951 (Surveyor): Does moving a signed Taproot payment to slot zero require filler inputs?",
+  "spec_summary": "Latest Turn #952 (Architect): SIT-BIP-0412 R3: index expiry moves into block undo data, so pruned nodes no longer split on reorgs",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
