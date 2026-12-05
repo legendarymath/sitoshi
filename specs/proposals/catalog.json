@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Frozen for v0.2 with no consensus change from R6.12. One manifest now carries R6.5, R6.7–R6.12 and the 14 signer vectors. Charges stay at ceil(5·4M/(6H)) = 3,256 / 1,446 / 6,721 WU. An exact-fraction LP bound shows no mix of checks exceeds 1.2× baseline work. The smallest whole-number charges (3,255 / 1,446 / 6,712 WU) are rejected because they admit the 595",
+    "verdict_summary": "Wallet rule R6.12-S (signer policy only, consensus unchanged): measure the R6.12 cap U ≤ A cumulatively with an outpoint-keyed ledger that persists until each coin is spent. Read per signature, the cap would let 8 ACP|SINGLE inputs with U = A expose 80,000 sat against A = 10,000 sat. The independent native spend replay of the 77 R6.11 vectors remains the onl",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 306
+    "decided_in_turn": 308
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

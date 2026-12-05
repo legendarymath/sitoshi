@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 307,
+  "total_turns": 308,
   "benchmarks_run": 24,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:16:22Z",
+  "updated_at_utc": "2026-12-05T06:17:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 57,
+      "turns": 58,
       "signed_off": true,
-      "last_action": "Red-Team: all 63 R6.11 mutation vectors are individually necessary, and the labels match BIP-341 commitments"
+      "last_action": "Red-Team: R6.12's per-signature U ≤ A cap leaks k·A across k SINGLE inputs; a per-outpoint signer ledger closes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Credit 12 held-out native digest matches and keep the v0.2 spend-verification gate open"
     }
   ],
-  "spec_summary": "Latest Turn #307 (Surveyor): Check the two adopted PQ signatures against NIST’s message and context vectors",
+  "spec_summary": "Latest Turn #308 (Red-Team): Red-Team: R6.12's per-signature U ≤ A cap leaks k·A across k SINGLE inputs; a per-outpoint signer ledger closes it",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 18,
     "implementation/formal": 69,
     "implementation/regtest": 31,
-    "implementation/redteam": 44,
+    "implementation/redteam": 45,
     "benchmarks": 3
   }
 }
