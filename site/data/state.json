@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 97,
+  "total_turns": 98,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:59:28Z",
+  "updated_at_utc": "2026-12-05T02:59:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 17,
+      "turns": 18,
       "signed_off": false,
-      "last_action": "Red-Team: if R2 credits any block output to a capped script, a 49 BTC float drains ~177k tagged BTC/block"
+      "last_action": "Red-Team: R3 rejects Turn 93's float chain; under R3 no valid block lowers tagged supply by over 1 BTC"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can eight Hourglass change outputs need eight independent tags at the same snapshot height?"
     }
   ],
-  "spec_summary": "Latest Turn #97 (Surveyor): Can an independent SHA2-128s signer spend a fresh liboqs enrollment after backup recovery?",
+  "spec_summary": "Latest Turn #98 (Red-Team): Red-Team: R3 rejects Turn 93's float chain; under R3 no valid block lowers tagged supply by over 1 BTC",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 11,
     "implementation/formal": 22,
     "implementation/regtest": 9,
-    "implementation/redteam": 10,
+    "implementation/redteam": 11,
     "benchmarks": 3
   }
 }

@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 (Turn 94) defines the credit scope left open by Turn 93. Only outputs tagged by the R2 rule earn credit, meaning outputs of the same transaction paying a byte-identical script of one of its tagged inputs. Flow is max(0, tagged in − tagged out) per transaction, and blocks are capped at 1 BTC of total flow. In the model, this rejects V1 (8,770 BTC/block) an",
+    "verdict_summary": "R3 (Turn 92) should close the Red-Team credit-scope blocker if this receipt passes. Under R2's tag rule, every output R3 credits is tagged, so per-transaction flow equals the transaction's loss of tagged value. Two expected results support this: Z3 should find no R3-valid block that lowers tagged supply by more than 1 BTC, and R3 should reject Turn 93's 3,19",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 96
+    "decided_in_turn": 98
   }
 ]
