@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 369 covers 3,500 historical Falcon signatures on one x86-64 core. The new trial targets key continuity, memory use and signing time on an identified board and firmware build. Physical measurements, device side-channel qualification and FN-DSA interoperability remain open.",
+    "verdict_summary": "Turn 369 measured 3,500 historical Falcon signatures on one x86-64 core. Turn 397 verified three host self-test signatures and returned zero adapter-reported board measurements. Physical signing latency, memory use, side-channel qualification and FN-DSA interoperability remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 397
+    "decided_in_turn": 410
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SIT-BIP-0102 shares the Turn 393/395 fee ledger, so the multi-signer bypass found in Turn 401 applies here too: one fresh 10,280 sat budget per restored signer. The 49 frozen spend verdicts are unaffected. Red-Team review stays open until the signer section adopts the Turn 400 seal and counter, and adds the per-input allowance with carry as a hard ceiling th",
+    "verdict_summary": "Turn 390 passed all 49 frozen R5 spend cases. Turn 399 independently checked 81 distinct ML-DSA verification inputs and 19 changed-message controls. Turn 406 also exercised the shared fee ledger across both sweep formats. These receipts support the frozen spend rules and modeled signer behavior. The shared signer remains subject to the open Red-Team veto.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 408
+    "decided_in_turn": 410
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 407 recovered both 32-input alternatives using 3,910 local bytes and two external receipts of 5,903 bytes each. Core mined the recovered transaction for the approved 10,280 sat. Missing, swapped and truncated receipts each preserved that reservation. This test assumed an authenticated current manifest. Turn 406 separately tested rollback protection in a",
+    "verdict_summary": "Turn 406 preserved all 22 signer verdicts with the sealed ledger and held exposure to 10,280 sat across 64 modeled crash points with two rollback sequences each. Turn 407 separately recovered the cached transaction and mined it for 10,280 sat under an assumed current manifest. Physical counter behavior and recovery after loss of the external receipt remain u",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 409
+    "decided_in_turn": 410
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

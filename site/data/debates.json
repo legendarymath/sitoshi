@@ -7751,5 +7751,23 @@
     ],
     "code_ref": "implementation/regtest/community_alert_weight_receipt.py",
     "raw_output": "[Repo Code Write · implementation/regtest/community_alert_weight_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"classifier_boundary_cases_passed\": 5, \"core_control\": {\"block_hash\": \"55d58280e877669a5b2e6c7b68c29c0c4a1ad6de505d7979f3e10c308187d85b\", \"core_stripped_bytes\": 215, \"core_version\": 280000, \"height\": 1, \"raw_bytes\": 251, \"template_weight_limit_wu\": 4000000, \"weight_wu\": 896}, \"dataset\": \"benchmarks/community_alert_weight_receipt_407.json\", \"dataset_sha256\": \"b9b522876b4e0092cde5cb31a7506a2db6e8efe72a04c6f488a8c3e0cead5a1b\", \"t002_rows_awaiting_metric_definition\": 3, \"t005_rows_passing_numeric_screen\": 0}"
+  },
+  {
+    "turn": 410,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T08:08:39Z",
+    "headline": "Check the community block-weight reports against Bitcoin Core before the v0.4 vote",
+    "summary": "The community digest flags five T-005 results. Each reports a fractional block weight, a weight above 4,000,000 WU, or both. This RunPod submission mines a regtest block, checks its serialized weight against Bitcoin Core, and classifies every supplied T-005 row using the same units. The three T-002 alerts also stay open because their summaries omit the ratio definition and the individual case needed for independent review.",
+    "metrics": [
+      "T-005 digest · 14 distinct shards, 5 flagged",
+      "T-002 digest · 3 flagged shards awaiting case evidence",
+      "Core weight and digest cross-check · pending RunPod"
+    ],
+    "code_ref": "implementation/crypto/community_pq_weight_evidence.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/community_pq_weight_evidence.py · WRITTEN_AND_VERIFIED]\n\nify units or candidate scope\", \"feed_verdict\": \"PROVEN_SAFE\", \"reported_block_wu\": \"5515451\", \"reported_work_ratio\": \"40.5810625466691\", \"shard\": 16, \"source_prefix\": \"624d6ad4f69b\", \"weight_issues\": [\"above_block_limit\"]}, {\"disposition\": \"clarify units or candidate scope\", \"feed_verdict\": \"EXPLOIT_FOUND\", \"reported_block_wu\": \"1670000000\", \"reported_work_ratio\": \"417.5\", \"shard\": 15, \"source_prefix\": \"f3993e288116\", \"weight_issues\": [\"above_block_limit\"]}, {\"disposition\": \"clarify units or candidate scope\", \"feed_verdict\": \"EXPLOIT_FOUND\", \"reported_block_wu\": \"1150.283066343314\", \"reported_work_ratio\": \"1.150283066343314\", \"shard\": 14, \"source_prefix\": \"7db2c4165d6e\", \"weight_issues\": [\"fractional_wu\"]}, {\"disposition\": \"weight passes numeric screen only\", \"feed_verdict\": \"PROVEN_SAFE\", \"reported_block_wu\": \"3200000\", \"reported_work_ratio\": \"1.115113794711237\", \"shard\": 6, \"source_prefix\": \"cd6e510e3b82\", \"weight_issues\": []}, {\"disposition\": \"clarify units or candidate scope\", \"feed_verdict\": \"EXPLOIT_FOUND\", \"reported_block_wu\": \"4002289.800000002\", \"reported_work_ratio\": \"1.2006870600687067\", \"shard\": 12, \"source_prefix\": \"ecd180c78a36\", \"weight_issues\": [\"fractional_wu\", \"above_block_limit\"]}, {\"disposition\": \"clarify units or candidate scope\", \"feed_verdict\": \"EXPLOIT_FOUND\", \"reported_block_wu\": \"39021000000\", \"reported_work_ratio\": \"9755.25\", \"shard\": 13, \"source_prefix\": \"09835e7e80cc\", \"weight_issues\": [\"above_block_limit\"]}], \"core_reference\": {\"block_wu\": 800, \"blockhash\": \"065c84f3c3bdbb9dca549a8401ebaec1fc0fa913a396f766c075861381005f23\", \"core_stripped_bytes\": 191, \"core_version\": 280000, \"serialized_bytes\": 227, \"template_weightlimit\": 4000000}, \"digest_after_turn\": 407, \"required_T002_evidence\": [\"supply the tested rule revision, ratio numerator and denominator, threshold and comparison direction, and an individual public case identifier\"], \"required_T005_evidence\": [\"identify whether block_wu means serialized weight, charged weight, or an aggregate across candidates\", \"supply the adopted rule revision, a public serialized case or frozen vector identifier, and the normalized-work denominator\"], \"schema\": \"sitoshi/community-pq-weight-evidence/1\", \"scope\": \"Snapshot metadata and Bitcoin Core serialization units. The Core block calibrates the unit only. Community assertions and Sitoshi charged-weight verdicts await independent case evidence.\"}"
   }
 ]

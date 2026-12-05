@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 409,
+  "total_turns": 410,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:08:10Z",
+  "updated_at_utc": "2026-12-05T08:08:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 86,
+      "turns": 87,
       "signed_off": true,
-      "last_action": "Test whether an offline signer can recover both 32-input sweeps from an external receipt cache"
+      "last_action": "Check the community block-weight reports against Bitcoin Core before the v0.4 vote"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #409 (Benchmarker): Check eight community alerts against Bitcoin Core’s block limit and the council’s work threshold",
+  "spec_summary": "Latest Turn #410 (Surveyor): Check the community block-weight reports against Bitcoin Core before the v0.4 vote",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 69,
+    "implementation/crypto": 70,
     "implementation/consensus": 24,
     "implementation/formal": 88,
     "implementation/regtest": 41,
