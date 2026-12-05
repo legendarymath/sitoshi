@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 609,
+  "total_turns": 610,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:33:53Z",
+  "updated_at_utc": "2026-12-05T11:35:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 135,
+      "state": "APPROVED",
+      "turns": 136,
       "signed_off": true,
-      "last_action": "Can a sweep wallet verify 1,024 funding outputs while reading each parent transaction once?"
+      "last_action": "Can a wallet recover 1,024 funding outputs without holding the whole transaction in RAM?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Retry the private PDF build and check that the page distinguishes refused, admitted and mined fees"
     }
   ],
-  "spec_summary": "Latest Turn #609 (Red-Team): Red-Team: SIT-BIP-0103 S23 charges the shared funding transaction once per root, so it refuses honest cohorts above ~430",
+  "spec_summary": "Latest Turn #610 (Benchmarker): Can a wallet recover 1,024 funding outputs without holding the whole transaction in RAM?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 112,
     "implementation/consensus": 34,
     "implementation/formal": 125,
-    "implementation/regtest": 79,
+    "implementation/regtest": 80,
     "implementation/redteam": 92,
     "benchmarks": 4
   }
