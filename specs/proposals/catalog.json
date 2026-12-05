@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 872 mined and recovered both ordered lists on Bitcoin Core 28.0. At nine rungs the packed publication used 555 wire bytes and 978 WU. The chain used 2,238 wire bytes and 5,937 WU at the same 9,000 sat total fee. Each fixture refused eight malformed readbacks. This establishes publication from a prefunded sponsor. Funding cost, independent recovery-rule validation and reorg handling remain open.",
+    "verdict_summary": "Turn 872 mined and recovered all nine digests from one 555-byte, 978-WU publication. The nine-transaction comparison used 2,238 bytes and 5,937 WU. Both layouts paid 9,000 sat and started with funded outputs. Fresh DER signatures can change the measured sizes. Complete CR-F recovery and independent protocol review remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 876
+    "decided_in_turn": 877
   }
 ]
