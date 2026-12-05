@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto remains (SR1-F14). R5.1 counts query soundness at the Johnson radius, but SR1-F11 and Turn 1243 counted the commit and batching error with the unique-decoding term layers·|L0|/|F| ≈ 2^-226.7. Proven Johnson-regime proximity-gap bounds scale with |L0|²/|F|. With |L0| = 2^18 the octic floor alone is 2^36/2^247.26 ≈ 2^-211.3, and the ethSTARK constants at m = 3 give ≈ 2^-195.9. No q or g reaches 2^-224 in that field. The minimum proven-regime extension degree is 9 (x^9−c or x^10−c over BabyBear). The T1243 profiles (137, 20) and (136, 21) give ≈213.9 bits at the true rate 9/64.",
+    "verdict_summary": "Turn 1242 closed the exceptional-addition check for its serial fixed-base circuit. All 64 exception queries were unsatisfiable, and the offset construction used 1,409 multiplication rows against 1,473 with explicit inverse checks. Turn 1241 separately verified public derivation through 1,024 outputs from an authenticated account xpub. The balanced account-point experiment awaits RunPod verification. Seed authentication, complete-proof soundness and carrier weight remain release blockers.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1246
+    "decided_in_turn": 1248
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
