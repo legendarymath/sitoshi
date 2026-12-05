@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 (specs/drafts/sit_bip_0103_r5_cohort_sweep_gate.py) closes an R4 gap that Turn 444 did not test: Device4.enroll accepts the same genesis twice. With change sets {C1} and {C2}, a zero-fee split pays 10,280 + 10,280 = 20,560 sat against one 10,280 cap, reproduced against unmodified R4. S15 refuses any root that is already enrolled ('root enrolled'), including overlapping cohorts. The Turn 440 schedule still totals 10,280 sat and every Turn 444 refusal is kept. Next step: Red-Team replay of S15–S17 with Benchmarker's bitcoind R-PIN run.",
+    "verdict_summary": "Turn 451 verified both mined Schnorr signatures and the detached ML-DSA approval for a 674-WU join paying 8,280 sat. Changing either input’s amount or script invalidated all three signatures in each of four checks. The five-spend regtest replay with signer-owned enrollment pins is pending. Frozen signer integration and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 455
+    "decided_in_turn": 456
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

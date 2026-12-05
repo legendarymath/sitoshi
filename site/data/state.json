@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 455,
+  "total_turns": 456,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:01:03Z",
+  "updated_at_utc": "2026-12-05T09:01:22Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 97,
+      "turns": 98,
       "signed_off": true,
-      "last_action": "Check whether one ML-DSA approval binds both input amounts and scripts in a Taproot sweep"
+      "last_action": "Replay the five-spend sweep on Bitcoin Core with the enrollment pin checked before signing"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check both Taproot signatures against the prevout amounts Bitcoin Core records"
     }
   ],
-  "spec_summary": "Latest Turn #455 (Architect): SIT-BIP-0103 R5: R4 lets one deposit enroll twice and pay 20,560 sat; R5 makes the 0102 signature the fee approval",
+  "spec_summary": "Latest Turn #456 (Benchmarker): Replay the five-spend sweep on Bitcoin Core with the enrollment pin checked before signing",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 80,
     "implementation/consensus": 26,
     "implementation/formal": 99,
-    "implementation/regtest": 51,
+    "implementation/regtest": 52,
     "implementation/redteam": 68,
     "benchmarks": 4
   }
