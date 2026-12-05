@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Remains ADOPTED as the v0.2 P2MR carrier. R6.14 turns Turn 317's two carrier rules into spec text. (1) The control byte is exactly 0xc1: leaf version 0xc0 with bit 0 = 1. A 0xc0 byte is rejected; the file shows that relaxing this keeps the same txid and signing digest but changes the wtxid. (2) Every leaf must execute OP_CHECKSIGPQ, and the R6.14 tree pairs ",
+    "verdict_summary": "Remains ADOPTED as the v0.2 P2MR carrier. R6.14 turns Turn 317's two carrier rules into spec text: (1) the control byte is exactly 0xc1 (leaf version 0xc0 with bit 0 = 1), rejecting 0xc0 which would keep the same txid and signing digest while mutating wtxid; (2) every leaf must execute OP_CHECKSIGPQ under the frozen R6.20 corpus.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt CR-R4 for the v0.2 research profile under its enrollment, maturity, reserve and relay assumptions. Turn 286 specified the exact-fee broadcast rule and a default-policy Core 28 peer mined the 65-vB child at 14,335,151 sat. Turn 287 bound approval to the reviewed signed package and stopped all ten unauthorized cases before submission, including a changed",
+    "verdict_summary": "Adopt CR-R4 for the v0.2 research profile under its enrollment, maturity, reserve and relay assumptions. Turn 286 specified the exact-fee broadcast rule and a default-policy Core 28 peer mined the 65-vB child at 14,335,151 sat. Turn 287 bound approval to the reviewed signed package and stopped all ten unauthorized cases before submission.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -183,7 +183,7 @@
     "id": "sit-bip-0301-first-use-ml-dsa-key",
     "name": "SIT-BIP-0301 First-Use ML-DSA Key Disclosure",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "A proposed native spend rule commits to a tagged SHA-256 hash of an ML-DSA-44 public key. Among participating inputs, the first occurrence of each spent key commitment must supply ",
+    "assumption": "A proposed native spend rule commits to a tagged SHA-256 hash of an ML-DSA-44 public key. Among participating inputs, the first occurrence of each spent key commitment supplies the full public key.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 1312,
     "sig_bytes": 2420,
@@ -197,8 +197,8 @@
       "Each signature covers its own input index, including when another input uses the same key."
     ],
     "risks": [
-      "Savings depend on repeated commitments within one transaction. Their frequency in wallet workloads remains unmeasured, and choosing address reuse to obtain a discount would link pa",
-      "Independent input verification would require a transaction-level lookup prepared from the spent outputs and first disclosures. Parallel validation and signing-device behavior remai",
+      "Savings depend on repeated commitments within one transaction.",
+      "Independent input verification would require a transaction-level lookup prepared from the spent outputs and first disclosures.",
       "Deployment requires a specified signing digest, witness version, activation rule and mixed-input test vectors. Core serves only as the serialization oracle in this fixture."
     ],
     "origin": "SITOSHI_ORIGINAL",
@@ -209,14 +209,14 @@
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
     "name": "SIT-BIP-0002: Committed-Key PQ Tapleaf with No-Copy Oversized Items",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "Security rests on EUF-CMA of the registered PQ schemes (ML-DSA-44, Falcon-padded-512, SLH-DSA-SHA2-128s) and on SHA-256 collision resistance for the key commitment. Old nodes treat",
+    "assumption": "Security rests on EUF-CMA of the registered PQ schemes (ML-DSA-44, Falcon-padded-512, SLH-DSA-SHA2-128s) and on SHA-256 collision resistance for the key commitment. Unupgraded nodes treat the new tapleaf version as anyone-can-spend.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 32,
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R6.20 for the research specification. Turn 359 met the Turn 355 adoption criterion on the exact 151-spend corpus. The independent C++ verifier matched 51 accepts, 100 rejects and every rejection reason. Turn 353 recorded coverage of all 15 checks and detected all 36 tested verifier variants. The Turn 359 native receipt has SHA-256 892fc125f6f580",
+    "verdict_summary": "Adopt frozen R6.20 for the research specification. Turn 359 met the Turn 355 adoption criterion on the exact 151-spend corpus. The independent C++ verifier matched 51 accepts, 100 rejects and every rejection reason. Turn 353 recorded coverage of all 15 checks and detected all 36 tested verifier variants.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -237,24 +237,24 @@
     "id": "sit-bip-0101-salted-mldsa-sweep",
     "name": "SIT-BIP-0101 Salted ML-DSA Consolidation",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "ML-DSA-44 unforgeability, binding of tagged SHA-256 commitments and transaction digests, and HMAC-SHA256 pseudorandomness for invoice privacy. Upgraded nodes must validate the enti",
+    "assumption": "ML-DSA-44 unforgeability, binding of tagged SHA-256 commitments and transaction digests, and HMAC-SHA256 pseudorandomness for invoice privacy. Upgraded nodes validate the entire consolidation witness grammar.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 1312,
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings. The merged rule keeps 010",
+    "verdict_summary": "Merged into sit-bip-0102-tree-opened-mldsa-sweep as R2's all-singleton case. Turn 363 built both drafts' unmodified fixtures over the same outpoints and outputs for n = 1, 2, 8 and 32 inputs. Stripped bytes, witness bytes and weight were identical, and 0102's validator accepted 0101's HMAC(scan_key, index) salts as 32-byte openings.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
-      "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
+      "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices.",
       "The validator can determine the signature count from the profile before verification. The exact witness grammar gives no execution path for repeated signature checks."
     ],
     "risks": [
       "Spending reveals the shared key and links sweeps that use it. Compromise of that signing key affects every deposit in its group.",
-      "The wallet must recover both its signing capability and its invoice descriptor. The fixture regenerates known indices. Recovery across unused address gaps and physical device loss ",
+      "The wallet must recover both its signing capability and its invoice descriptor. The fixture regenerates known indices.",
       "All inputs must belong to the same group. Independent fee-sponsor inputs, mixed-wallet payments and alternate recovery leaves are outside this profile.",
-      "Deployment needs a witness-version allocation, Bitcoin Core integration, independent digest vectors, relay policy and block-level validation measurements. Existing outputs can ente"
+      "Deployment needs a witness-version allocation, Bitcoin Core integration, independent digest vectors, relay policy and block-level validation measurements."
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
@@ -264,7 +264,7 @@
     "id": "sit-bip-0002-typed-pq-operands",
     "name": "SIT-BIP-0002: Typed Oversize Operands for PQ Tapscript Checks",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "Tapscript keeps the 520 B limit for all items except initial witness items whose length equals a registered PQ key or signature size. Such an item must be consumed exactly once by ",
+    "assumption": "Tapscript keeps the 520 B limit for all items except initial witness items whose length equals a registered PQ key or signature size. Such an item must be consumed exactly once by OP_CHECKSIGPQ.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 32,
     "sig_bytes": 2420,
@@ -290,7 +290,7 @@
     "id": "sit-bip-0102-tree-opened-mldsa-sweep",
     "name": "SIT-BIP-0102 Tree Openings for ML-DSA Sweeps",
     "category": "Sitoshi Original · Cryptography / Consensus",
-    "assumption": "ML-DSA-44 unforgeability, binding of domain-separated SHA-256 commitments, and HMAC-SHA256 as a pseudorandom function with independent branch labels. Wallets keep the receive-tree ",
+    "assumption": "ML-DSA-44 unforgeability, binding of domain-separated SHA-256 commitments, and HMAC-SHA256 as a pseudorandom function with independent branch labels. Wallets keep the receive-tree root secret until sweep disclosure.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 1312,
     "sig_bytes": 2420,
@@ -304,10 +304,10 @@
       "Each disclosed subtree ends at the deposits it covers. The submitted control checks the addresses immediately before and after an aligned run."
     ],
     "risks": [
-      "Revealing a parent makes every leaf under it recognizable, including unpaid invoices and later payments to reused addresses. Wallets must group only addresses they intend to disclo",
+      "Revealing a parent makes every leaf under it recognizable, including unpaid invoices and later payments to reused addresses.",
       "A lost receive-tree root or an insufficient recovery scan range can hide deposits from a restored wallet. Disclosure of the root enables address scanning.",
       "Compressed witnesses require additional HMAC evaluations. Red-Team review should evaluate the maximum block-wide work and independently check the parser and signature transcript.",
-      "Savings depend on issue order and spend order. A dedicated program adds activation and wallet migration costs. Hardware performance and the value of compression in real wallet work"
+      "Savings depend on issue order and spend order. A dedicated program adds activation and wallet migration costs."
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
@@ -317,22 +317,22 @@
     "id": "sit-bip-0002-tx-key-references",
     "name": "SIT-BIP-0002 §6: Transaction-Scoped PQ Key References",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "EUF-CMA security of the registered PQ scheme. SHA256 binds (alg_id, pk) to the commitment. The worst-case block validation time is bounded by the slowest honest block among registe",
+    "assumption": "EUF-CMA security of the registered PQ scheme; SHA-256 binds (alg_id, pk) to the commitment. Worst-case block validation time is bounded by the slowest honest block among registered schemes.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 0,
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input. Turn 67 found a 0 WU charge difference between shallow-fir",
+    "verdict_summary": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
       "The key map depends only on parsing and hashing, not on input order, so the CCheckQueue parallel validation model is preserved"
     ],
     "risks": [
-      "Per-scheme amplification rises to ≈1.5x (ML-DSA) and ≈2x (Falcon). The rule rests on a global-ceiling argument that the Red-Team should attack, especially if SLH-DSA is ever remove",
-      "Script validation for one input now depends on another input's witness, so Bitcoin Core would need the key map in PrecomputedTransactionData, and cache and mempool behavior must be",
+      "Per-scheme amplification rises to ≈1.5x (ML-DSA) and ≈2x (Falcon).",
+      "Script validation for one input depends on another input witness, so Bitcoin Core would need the key map in PrecomputedTransactionData with audited cache and mempool behavior.",
       "Timing is projected from liboqs verify calls that re-decode the key each time. Expanded-key caching in a real verifier could change the per-check cost in either direction"
     ],
     "origin": "SITOSHI_ORIGINAL",
@@ -343,14 +343,14 @@
     "id": "sit-bip-0302-pq-block-work-meter",
     "name": "SIT-BIP-0302 Block Verification Budget for First-Use PQ Keys",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "A newly activated spend template authenticates the ML-DSA-44 key against each prevout's commitment and requires one input-bound signature per input. The lowest-index input for each",
+    "assumption": "A newly activated spend template authenticates the ML-DSA-44 key against each prevout's commitment and requires one input-bound signature per input. The lowest-index input for each key supplies the public key.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 1312,
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, which keeps miner selection one-dimensional and adds no block-level counter. The Benchmarker should re-time at R6.5's maximu",
+    "verdict_summary": "Merged into SIT-BIP-0002 R6.5. The 4,000,000-unit normalization and Turn 33's timing harness carry over (measured 1.049x ML-only and 1.11x Falcon-only). The separate second block resource is dropped in favor of a single charged weight, keeping miner selection one-dimensional with no extra block-level counter.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -358,7 +358,7 @@
     "risks": [
       "Miners must select transactions under two block limits. The submitted homogeneous workloads leave mixed-feerate selection and relay policy open.",
       "Key-plus-signature length is a pricing choice. Extending the meter to another algorithm requires checking its verification cost.",
-      "The fixture uses synthetic prevouts and a test digest. Deployment requires an activated spend template, integration with the consensus sighash, and consistent accounting across par"
+      "The fixture uses synthetic prevouts and a test digest; deployment requires an activated spend template, consensus sighash integration, and consistent parallel validation accounting."
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
@@ -368,7 +368,7 @@
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",
     "name": "SIT-BIP-0103: Per-Deposit Schnorr Keys with Shared ML-DSA Sweep Authorization",
     "category": "Sitoshi Original · Consensus / Cryptography",
-    "assumption": "Every spent output must opt into the same native format and bind its own x-only Schnorr key to the hash of the same ML-DSA-44 key. The validator authenticates each prevout from the",
+    "assumption": "Every spent output opts into the same native format and binds its own x-only Schnorr key to the hash of the shared ML-DSA-44 key. The validator authenticates each prevout from the first input's disclosed ML-DSA key and each input's Schnorr signature.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 1312,
     "sig_bytes": 2420,
@@ -395,14 +395,14 @@
     "id": "sit-bip-0303-floored-reference-debit",
     "name": "SIT-BIP-0303: Per-Algorithm Floor Debit for Key-Omitting PQ Checks",
     "category": "Sitoshi Original · Consensus",
-    "assumption": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x",
+    "assumption": "Per-check verification cost is independent of whether the key was carried by the same input, because liboqs exposes no expanded-key cache. A worst-case block may force at most 1.2x honest validation work.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 1312,
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into SIT-BIP-0002 R6.5/R6.8. The ceiling formula C = ⌈5·4,000,000/(6·H)⌉ gives 3,256 / 1,446 / 6,721 WU. For Falcon, 1,445 WU allows 2,768 checks, above the 2,767.2 limit (1.2 × 2,306), so it fails. 1,446 WU passes, and Turn 46's 1,447 WU is safe but overcharges by 1 WU. Red-Team's 595 SLH + 1 ML-DSA block (3,996,895 WU under tight floors, 1.2006×) do",
+    "verdict_summary": "Merged into SIT-BIP-0002 R6.5/R6.8. The ceiling formula C = ⌈5·4,000,000/(6·H)⌉ gives 3,256 / 1,446 / 6,721 WU. For Falcon, 1,445 WU allows 2,768 checks (above the 2,767.2 limit at 1.2×), so it fails; 1,446 WU passes, and Turn 46's 1,447 WU is safe but overcharges by 1 WU.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -410,7 +410,7 @@
     ],
     "risks": [
       "Annex padding consumes reserved annex semantics and is nonstandard today; a virtual-weight surcharge avoids junk bytes but changes how block weight is counted",
-      "The floors depend on the byte model (41 B non-witness per input, leaf bytes L) and on future verifier optimizations such as expanded-key caching, which would justify lower floors",
+      "The floors depend on the byte model (41 B non-witness per input, leaf bytes L) and on future verifier optimizations such as expanded-key caching, which would justify lower floors.",
       "Multi-transaction attacks need one carrying input per transaction, so the single-transaction bound used here is the worst case"
     ],
     "origin": "SITOSHI_ORIGINAL",
@@ -421,14 +421,14 @@
     "id": "sit-bip-0401-exposed-key-rate-limit",
     "name": "SIT-BIP-0401: Spend-Time Exposed-Key Classification and Net-Decrease Accounting for Legacy Withdrawal Limits",
     "category": "Sitoshi Original · Consensus / Migration",
-    "assumption": "A quantum adversary can spend any output whose secp256k1 key is on chain or recoverable from a v1 output key, including NUMS internal keys. Such an adversary cannot produce a valid",
+    "assumption": "A quantum adversary can spend any output whose secp256k1 key is on chain or recoverable from a v1 output key, including NUMS internal keys, but cannot forge a valid OP_CHECKSIGPQ signature.",
     "standard_status": "Sitoshi Original Proposal",
     "pubkey_bytes": 33,
     "sig_bytes": 72,
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R22 for v0.2 as informative wallet confirmation advice. Turn 237 replayed the Turn 235 gate and pinned the 288-block hold. Turn 239 independently replayed the gate and lifted the veto within the tested threat model. The worst tested 10% duty cycle reached 4.437e-4 per year at mean plus two standard errors. The 20% switch reached 1.891e-3 and rem",
+    "verdict_summary": "Adopt frozen R22 for v0.2 as informative wallet confirmation advice. Turn 237 replayed the Turn 235 gate and pinned the 288-block hold; Turn 239 independently replayed the gate and lifted the veto within the tested threat model. The worst tested 10% duty cycle reached 4.437e-4 per year and the 20% switch reached 1.891e-3.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
