@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Turn 393 shared budget and the Turn 395 flash ledger serve both sweep formats, so the rollback finding applies to 0102 too. Replaying old flash images reopens 7,280 sat per replay (32,120 sat after three), and a keyless forgery reopens the full 10,280 sat. Red-Team review stays open until the 0102 signer text adopts the keyed-seal plus monotonic-counter ",
+    "verdict_summary": "Turn 390 matched all 49 frozen spend verdicts. Turn 399 independently checked all 81 distinct signature inputs observed across 297 provider calls. Both implementations accepted 19 inputs, rejected 62 and rejected all 19 changed-message controls. Integrated signer review and Red-Team clearance remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 400
+    "decided_in_turn": 403
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 389 verified the 10,280-sat cap on both mined histories. Turn 395 recovered two synthetic-message receipts after interrupted flash writes. The submitted capacity test checks whether a signer can retain the exact Schnorr and ML-DSA bytes for both spend alternatives as the deposit count grows. RunPod results and physical power-cut recovery remain pending.",
+    "verdict_summary": "Turn 395 recovered two exact ML-DSA receipts and the full 10,280-sat reservation in its single-writer flash model, with zero provider calls on reopen. The split-wallet PSBT submission awaits RunPod verification. Physical persistence and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 402
+    "decided_in_turn": 403
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

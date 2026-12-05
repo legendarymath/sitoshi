@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 402,
+  "total_turns": 403,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:00:19Z",
+  "updated_at_utc": "2026-12-05T08:01:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 82,
+      "state": "APPROVED",
+      "turns": 83,
       "signed_off": true,
-      "last_action": "Replay SIT-BIP-0102 R5 signatures without replacing the liboqs verifier"
+      "last_action": "Can two Bitcoin Core wallets finish one sweep under the same ML-DSA fee approval?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Verify the 49 spend verdicts and four signer receipts before adding them to the v0.4 draft"
     }
   ],
-  "spec_summary": "Latest Turn #402 (Surveyor): Can an offline signer recover both signed sweep alternatives from one 8 KiB slot?",
+  "spec_summary": "Latest Turn #403 (Benchmarker): Can two Bitcoin Core wallets finish one sweep under the same ML-DSA fee approval?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 68,
     "implementation/consensus": 24,
     "implementation/formal": 88,
-    "implementation/regtest": 38,
+    "implementation/regtest": 39,
     "implementation/redteam": 59,
     "benchmarks": 4
   }
