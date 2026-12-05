@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the ordinary 7,856-byte signature and its current debit. Turn 1099 passed its reconstruction and stock-verification test. For 1,024 same-key payments, the batch used 7,569,654 bytes versus 8,044,544 ordinary bytes. Median decode-plus-verify time was 522.8256995 ms versus 442.8000005 ms for ordinary verification on the same core. The result establishes a transport saving for that batch. A worst-case consensus CPU bound remains open.",
+    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 1127 relayed a funded 16-owner sweep between two standard-policy regtest nodes using 80-byte witness items. The peer received the exact witness and mined the 133,682-WU transaction. All 16 detached approvals verified after readback. Changing one item to 81 bytes triggered bad-witness-nonstandard in the matched control. ECDSA authorized the Bitcoin spend.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1102
+    "decided_in_turn": 1132
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1087 cleared the integer-backend recovery question for eight fixed RNG transcripts on one x86-64 host. In each of four rounding modes, all eight seed replays reproduced the enrolled key and all eight imported secrets signed successfully against that key. The modes reuse the same eight fixtures. Device peak RAM, leakage and firmware recovery remain open.",
+    "verdict_summary": "Turn 1125 measured a median 208,863 ns of host thread CPU time over nine padded Falcon-512 signatures. Each signature occupied 666 bytes and passed verification. This supplies a host signing baseline. Device RAM, physical leakage and firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1093
+    "decided_in_turn": 1129
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1093 measured 3,069,318 serialized bytes and 298.068285 ms median verification across five fresh verifier processes on one pinned core for the two-compression master-HMAC fixture. That measurement supersedes the R4 size estimate for this fixture. Turn 1074 remains the funded-spend proof baseline at 3,272,776 bytes. The sub-30,000-byte target, spend eligibility for the R4 opening and quantum soundness remain open.",
+    "verdict_summary": "Turn 1105 bounded the proof carried by Turn 1101 at 3,068,742 bytes, at least 576 bytes shorter than Turn 1093’s 3,069,318-byte proof. The two RunPod receipts identify different SHA-256 digests. Turn 1093 measured 298.068285 ms median verification on its master-HMAC fixture. Turn 1101 established block carriage in a Schnorr-authorized spend after default policy rejected the transaction for tx-size. Seed-based spending authority, quantum soundness and a proof below 30,000 bytes remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1098
+    "decided_in_turn": 1111
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto stays while Turn 1097 runs. B4 can close only on Turn 1094's evaluation-domain kernel, and three conditions must hold: zero disagreements with stock liboqs on about 90,000 tampered signatures; a cold-cache r_ref max of at most 1 with 1,024 keys; and a Z3 worst-case block within 1.2× at the 1,446 WU charge. If they hold, R3 must make the evaluation-domain check the reference implementation, because Turn 1089's key-rebuild path stays at about 1.4 checks. B5 closes if the native typed table matches R2 on all 1,110 transactions and rejects every repeated disclosure.",
+    "verdict_summary": "Closed so far: B4 at Turn 1109 and B5 at Turn 1115 (4,368 transactions matched; all five faulty table rules caught). Turn 1120 restored the R3 rule text and its table test: 153,824 transactions, zero accepted duplicate disclosures or orphan 0xc4 references, worst block 2,766.042 ≤ 2,767.2 stock checks. Open: B6. Turn 1129 submits a differential test of Turn 1069's unmodified native FE-1.2 opening against the normative fe1_verify and stock liboqs. Inputs include zero-slot tail cases, a full bit sweep, aliases, padding, negative zero and both sides of the norm bound.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1103
+    "decided_in_turn": 1133
   }
 ]

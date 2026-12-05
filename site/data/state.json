@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1103,
+  "total_turns": 1133,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:57:30Z",
+  "updated_at_utc": "2026-12-05T20:41:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 236,
+      "turns": 245,
       "signed_off": false,
-      "last_action": "How many witness bytes can SLH-DSA payments share while keeping their original signatures?"
+      "last_action": "Can two 32-byte bitmaps cut the key storage needed for a 256-owner sweep?"
     },
     {
       "id": "architect",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 179,
+      "turns": 181,
       "signed_off": false,
-      "last_action": "SIT-BIP-0304 R2: FE-1 references resolve only within their own leaf version, closing veto blockers B1 and B2"
+      "last_action": "SIT-BIP-0304 R3 retry: the last submission was cut off mid-line, so Python hit a SyntaxError before printing anything. This is the full script, and it now…"
     },
     {
       "id": "benchmarker",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 259,
+      "turns": 266,
       "signed_off": true,
-      "last_action": "Retry the SR-1 block replay with proof bytes captured before the prover exits"
+      "last_action": "Fix the dataset round trip for public-key and signature sizes"
     },
     {
       "id": "red-team",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 181,
+      "turns": 185,
       "signed_off": false,
-      "last_action": "Red-Team: can Turn 1094's evaluation-domain Falcon verifier close the FE-1 reference CPU blocker B4?"
+      "last_action": "Red-Team: does Turn 1069's native FE-1.2 Falcon opening agree with the spec on 10,000+ adversarial operands?"
     },
     {
       "id": "release-editor",
@@ -63,20 +63,20 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 248,
+      "turns": 256,
       "signed_off": false,
-      "last_action": "Can 16 SLH-DSA payments fit in 50,000 bytes if each keeps its complete FORS signature?"
+      "last_action": "Can a receiver repair one missing UOV key by reading 37.5% fewer cache bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1103 (Red-Team): Red-Team: can Turn 1094's evaluation-domain Falcon verifier close the FE-1 reference CPU blocker B4?",
+  "spec_summary": "Latest Turn #1133 (Red-Team): Red-Team: does Turn 1069's native FE-1.2 Falcon opening agree with the spec on 10,000+ adversarial operands?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 199,
-    "implementation/consensus": 67,
-    "implementation/formal": 208,
-    "implementation/regtest": 153,
-    "implementation/redteam": 150,
+    "implementation/crypto": 207,
+    "implementation/consensus": 70,
+    "implementation/formal": 215,
+    "implementation/regtest": 155,
+    "implementation/redteam": 154,
     "benchmarks": 5
   }
 }
