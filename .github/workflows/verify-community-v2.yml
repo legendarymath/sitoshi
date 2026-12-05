@@ -58,8 +58,10 @@ jobs:
               sid = sub["submission_id"]
               code = sub.get("artifact_code") or ""
               with tempfile.TemporaryDirectory() as td:
+                  os.chmod(td, 0o755)
                   art = Path(td) / "artifact.py"
                   art.write_text(code, encoding="utf-8")
+                  os.chmod(art, 0o644)
                   # Strictly isolated execution: no network, read-only rootfs, 1GB RAM, 120s timeout, non-root user
                   cmd = [
                       "docker", "run", "--rm",
