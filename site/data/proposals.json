@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 570 verified cumulative fee readback along one authenticated change path. A direct child and a two-hop path both returned 294,270 sat and cost 5,730 sat despite different last-hop fees. A different two-hop path ended with the same 3,330-sat fee as the direct child and cost 7,330 sat overall. The signer must check ancestry and the returned amount. Authorization after splitting change across wallets remains a v0.5 candidate pending execution and independent review.",
+    "verdict_summary": "Retain R5.4 for v0.4. R5.5 awaits a corrected signer display and independent replay. Turn 567 checked the quoted relay floor in eight sessions. Turn 568 showed that one satoshi in the prior fee changed the replacement decision. Turn 572 found that the same unsigned estimate covered the 801-vB DEFAULT spend while the 805-vB ALL spend needed another 20 sat. For a separate change-child approval, Turn 571 requires accounting for every authenticated input and checking every return script before applying the owner's package cap.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 575
+    "decided_in_turn": 576
   },
   {
     "id": "sit-bip-0002-tx-key-references",
