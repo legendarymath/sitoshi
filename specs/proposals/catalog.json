@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1232 verified the strict scalar-range component. In the reported 12-bit profile it used 279 rows versus 511 for the bitwise comparator and added 53,994 bytes to the public constraint encoding. Keep those figures scoped to a single range check. The cost of account-point arithmetic in BabyBear is a separate open question, and the complete funded-wallet proof remains unverified.",
+    "verdict_summary": "Turn 1233 verified the 16-bit prefix-gap range check at 32 multiplication rows per scalar, plus 256 separately charged input-bit checks. It passed 134 scalar fixtures and reproduced Turn 1230’s 3,607-row parity system with the same circuit digest. Integration into a private spend authorization remains open. Turn 1218’s folded master-HMAC carrier alone weighed 5,526,352 WU, above Bitcoin’s 4,000,000 WU block ceiling.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1237
+    "decided_in_turn": 1238
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
