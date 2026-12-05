@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 677,
+  "total_turns": 678,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:36:00Z",
+  "updated_at_utc": "2026-12-05T12:39:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 146,
+      "turns": 147,
       "signed_off": true,
-      "last_action": "Isolate the liboqs startup banner from doctest output"
+      "last_action": "Hold the v0.5 sweep fee display and test which payment scripts can safely use witness weight"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Retry the private v0.5 archive with the corrected fee and enrollment rules"
     }
   ],
-  "spec_summary": "Latest Turn #677 (Benchmarker): Does the same signed sweep have the same policy size on three Bitcoin Core 28 nodes?",
+  "spec_summary": "Latest Turn #678 (Surveyor): Hold the v0.5 sweep fee display and test which payment scripts can safely use witness weight",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 122,
+    "implementation/crypto": 123,
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 94,
