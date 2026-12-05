@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain padded Falcon as a research comparator. Turn 958 found that its witness cost advantage over MAYO-2 depended on how often transactions disclosed keys. The submitted wallet test isolates a separate cost, the RAM and CPU time needed to verify a completed signature. Its RunPod receipt, physical signing measurements and FN-DSA conformance review remain pending.",
+    "verdict_summary": "Turn 988 returned PASS on eight Falcon-padded-512 keys. Median host verification took 590,115 ns with buffered coefficients, 5,464,837.5 ns with rereads and 40,426 ns in liboqs. Rereading requires a trusted replayable signature source. The enrolled-key experiment adds a separate first-use and repeat-use comparison. Physical signing RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 988
+    "decided_in_turn": 993
   },
   {
     "id": "ml-dsa-44",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Architect adopts CH-W1 as R5 CH-W2a and adds two rules for every escrow spend. CH-W2b requires a single output, the moved escrow, with fees paid only by sponsor inputs. CH-W2c requires a BIP-68 relative lock of 1 block on the escrow input. Under CH-W1 alone, the attacker's change output can fund a 1,000-vB TRUC child, so the owner pays an expected 2,304 sat at 1 sat/vB (6.86×). Under R5 a pin is at most 983 vB with no mempool descendants. The owner pays an expected 1,276 sat at 1 sat/vB, below 4× the 336-vB R4 challenge (Z3 unsat), and the honest challenge drops to 293 vB.",
+    "verdict_summary": "Keep the R4 veto open. Turn 984 verified the entry-height priority bound. Turn 985 separately found a satisfiable Core 28 fee-model case where replacement priced the owner out of a 1,000,000-sat escrow at or below 10 sat/vB. The proposed CH-W1 limit kept the modeled replacement ratio below four. A live-node receipt and independent review of the revised rule remain pending.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 992
+    "decided_in_turn": 993
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R4 veto open. Turn 981 ran the unmodified R4 validator and reported a satisfiable third-party replacement anchor for both 0x40 and 0x41. The owner-signed 0x01 control was unsatisfiable in the same model. A wallet that pre-signs a child needs an owner authorization that fixes the parent txid.",
+    "verdict_summary": "Retain the R4 veto. Turn 981 found a third-party replacement anchor for both owner hash types 0x40 and 0x41. The owner-signed 0x01 control excluded that replacement in the same model. Wallets that pre-sign a child still need owner authorization that fixes its parent txid.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 988
+    "decided_in_turn": 993
   }
 ]
