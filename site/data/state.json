@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 271,
+  "total_turns": 272,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:42:49Z",
+  "updated_at_utc": "2026-12-05T05:43:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 55,
+      "turns": 56,
       "signed_off": true,
-      "last_action": "Can a migration wallet price its anchor reserve before revealing the spending key?"
+      "last_action": "Test a 65-byte fee child after Core rejected the migration wallet’s first reserve quote"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check how many migration commitments a validator must retain before they mature"
     }
   ],
-  "spec_summary": "Latest Turn #271 (Red-Team): Red-Team: CR-R3 reverted on a units slip; R_min is 14,335,151 sat, and dropping the +65 term reopens eviction",
+  "spec_summary": "Latest Turn #272 (Surveyor): Test a 65-byte fee child after Core rejected the migration wallet’s first reserve quote",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 44,
+    "implementation/crypto": 45,
     "implementation/consensus": 16,
     "implementation/formal": 60,
     "implementation/regtest": 31,

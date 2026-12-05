@@ -146,8 +146,8 @@
     "sig_bytes": 64,
     "verify_ms_est": 0.05,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopt for the v0.2 research profile as CR-R2 consensus plus CR-R3 wallet rules, with a corrected reserve figure. Architect's Turn 270 CR-R3 file reverted. Red-Team's reconciliation pins R_min = 65 + ⌈2,060·V/(144·(1−φ)·997,940)⌉, which is 14,335,151 sat for 100 BTC at φ = 0.99. In Z3, eviction profit at R_min is unsat and at R_min−1 is sat. The unpadded valu",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 263 admitted a 277-vB package with an external sponsor. Turn 268 obtained no reserve-only quote receipt because Core rejected the child with tx-size-small. The submitted retry requires both transactions to enter the mempool and exactly 12,600 sat to appear in the mined block fee. Confirmation under competing relay and validation of an actual PQ opening ",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 271
+    "decided_in_turn": 272
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team adoption condition unchanged. The native C++ verifier must compute signing digests from the transactions in the Turn 269 suite, reject all 23 mutation vectors and the wrong-key case, and match the reference digest byte for byte, which covers the spend_type survivor. The stub-digest 11-vector replay alone cannot distinguish a verifier that ignores th",
+    "verdict_summary": "Turn 269 supplied the transaction-digest evidence. Its transaction-bound verifier rejected all 23 mutations, while the stub verifier accepted all 23. The native adoption gate requires transaction-derived digest equality, including spend_type, alongside Taproot authentication and the disclosure and reference charge checks.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 271
+    "decided_in_turn": 272
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

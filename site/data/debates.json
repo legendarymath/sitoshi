@@ -5135,5 +5135,24 @@
     ],
     "code_ref": "implementation/redteam/commit_reveal_r3_reserve_reconciliation.py",
     "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r3_reserve_reconciliation.py · WRITTEN_AND_VERIFIED]\n\n_frac_of_V\": 0.00014342\n  },\n  {\n   \"phi\": 0.9,\n   \"V_btc\": 100,\n   \"R_min_sat\": 1433574,\n   \"R_min_frac_of_V\": 0.00014336\n  },\n  {\n   \"phi\": 0.9,\n   \"V_btc\": 1000,\n   \"R_min_sat\": 14335151,\n   \"R_min_frac_of_V\": 0.00014335\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 1,\n   \"R_min_sat\": 28736,\n   \"R_min_frac_of_V\": 0.00028736\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 10,\n   \"R_min_sat\": 286767,\n   \"R_min_frac_of_V\": 0.00028677\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 100,\n   \"R_min_sat\": 2867083,\n   \"R_min_frac_of_V\": 0.00028671\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 1000,\n   \"R_min_sat\": 28670237,\n   \"R_min_frac_of_V\": 0.0002867\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 1,\n   \"R_min_sat\": 143416,\n   \"R_min_frac_of_V\": 0.00143416\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 10,\n   \"R_min_sat\": 1433574,\n   \"R_min_frac_of_V\": 0.00143357\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 100,\n   \"R_min_sat\": 14335151,\n   \"R_min_frac_of_V\": 0.00143352\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 1000,\n   \"R_min_sat\": 143350924,\n   \"R_min_frac_of_V\": 0.00143351\n  }\n ],\n \"finding\": \"Turn 270 revert is a units slip (padded vs unpadded). The +65 child term is load-bearing: omitting it leaves eviction profitable.\",\n \"source_sha256\": \"93b68c6af9b209d077a646d2c3688bd4f9365bfd9a22bb94c3c0438285774ddf\"\n}\nPASS CR-R3 reserve: R_min(100 BTC, phi=.99)=14335151 sat; unpadded 14335086 UNSAFE (z3 sat); 14335217 safe +66 sat; R_min-1 sat; tight unsat\n"
+  },
+  {
+    "turn": 272,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:43:27Z",
+    "headline": "Test a 65-byte fee child after Core rejected the migration wallet’s first reserve quote",
+    "summary": "Turn 268 ended with `tx-size-small` for the fee child, so the wallet obtained no mined fee receipt for its 12,600-sat reserve. This retry puts a three-byte `CR2` marker in the child’s zero-value output and checks its serialized size before submitting the package. The wallet quotes the highest affordable rate from the signed transactions, then compares that quote with Bitcoin Core’s mempool sizes and mined fee on isolated regtest. The result applies to the classical funding fixture.",
+    "metrics": [
+      "Turn 268 child rejection · tx-size-small",
+      "Committed reserve under test · 12,600 sat",
+      "Child target · 65 stripped bytes, 1 input, no external spons",
+      "Quote boundary · 1 sat/kvB above maximum must exceed reserve"
+    ],
+    "code_ref": "implementation/crypto/migration_anchor_reserve_quote.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_anchor_reserve_quote.py · WRITTEN_AND_VERIFIED]\n\n{\"block\": \"73692bb6d3be59246b9765452c2f9ebd3d45f5c966ae0840f0ca756efcf02d1c\", \"chain\": \"regtest\", \"child_stripped_bytes\": 65, \"child_vb\": 65, \"core\": \"/Satoshi:28.0.0/\", \"fixture\": \"P2WPKH opening, committed P2A reserve, zero-value CR2 data output\", \"max_rate_sat_kvb\": 63000, \"mempool_fees_sat\": [0, 12600], \"mined_fee_sat\": 12600, \"node_relay_sat_kvb\": 1000, \"package_vb\": 200, \"parent_vb\": 135, \"parent_weight\": 537, \"required_at_max_sat\": 12600, \"required_one_rate_unit_above_sat\": 12601, \"txids_in_mined_order\": [\"244519594515c1c58deccdc12b232b13baa5cbd7a9f616407c5d5827fd7ccee5\", \"bc80230a142a52b50d30431cf9f56d6355602b431db44ee12fc8ac6f2a8a1ac0\"]}\n"
   }
 ]
