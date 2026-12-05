@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Signer guidance R6.12-S2 hardens the Turn 308 ledger (consensus unchanged) with three rules. (1) Free an outpoint's exposure only once its spend reaches wallet finality depth D. At D = 1, a 1-block reorg revived 20,000 sat of exposure against A = 10,000. (2) Split A across devices enrolled on the same seed. Two independent ledgers exposed 20,000 sat. (3) Aft",
+    "verdict_summary": "Frozen v0.2 consensus rules are unchanged (R6.5–R6.12, P2MR carrier, 3,256 / 1,446 / 6,721 WU). The R6.12 signer rule is superseded by R6.13, which adopts the Red-Team's Turn 308 per-outpoint ledger. A signature is released only if U ≤ A and the sum over live outpoints of the largest released exposure is ≤ B. 0x00/0x01 add zero exposure. An entry retires onl",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 312
+    "decided_in_turn": 315
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
