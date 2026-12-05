@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 770 verified Falcon-padded-512 archive recovery with a trusted 32-byte fingerprint and the historical 897-byte public key. Keep T-69301 open for signing latency, paired stack measurements and leakage evidence on the identified physical signer. The community digest and the submitted Core-pod replay concern software verification.",
+    "verdict_summary": "Turn 776 measured a 36.392 µs median batch mean for valid Falcon-padded-512 software verification on one Core-pod CPU. Every timed result was checked, including wrong-key and wrong-message controls. T-69301 remains open for signing latency, paired stack measurements and leakage evidence on the identified physical signer.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 776
+    "decided_in_turn": 780
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep detached wallet approval with an independently trusted enrollment key, but fix what the approval signs. Turn 774: a keyless control-block swap breaks wtxid-bound approvals. Turn 775 (pending RunPod): in a two-party payment, a co-signer who re-signs only their own input breaks wtxid-bound and all-input approvals. Turn 774's digest commits no signature on key-path spends. Proposed subject: txid plus, for each of the approver's own inputs, its index, prevout scriptPubKey, amount and witness items, with the annex kept and the control block dropped only on script-path spends.",
+    "verdict_summary": "Retain the merged wallet-archive design. Turn 770 recovered full-key approvals with a trusted historical fingerprint. Reference approvals additionally required the historical public key. Turn 774 establishes what an exact-witness approval can certify: the original wtxid approval failed when Core mined an alternative valid witness for the same payment. A wallet should report that result as an exact-witness mismatch. Turn 768's byte savings apply to the PSBT alone; complete-backup measurements are pending.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 778
+    "decided_in_turn": 780
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
