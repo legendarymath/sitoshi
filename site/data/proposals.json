@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team ran the unmodified R5.4 signer (Turn 528, Device54) through its Turn 529 R5.3-e acceptance gate, loading the file by explicit path. Turn 529's file search could not find the file name or class name. The test covers 8 fixed vectors and 400 random schedules of restores, rollbacks and log tampering, plus 300 new schedules where the host redirects or splits change. Both R5 validators check every signed release, and Architect's three R5.4 mutants must each leak sat. If the RunPod check passes, blocker B4 is closed and Red-Team recommends adopting frozen R5.4 for v0.4.",
+    "verdict_summary": "Frozen at R5.4, which is R5.3 plus a sealed fee ceiling that every later bump inherits (Turn 528). Bumps of 4,000 sat sign. Bumps of 4,001 sat and the 1,230,000-sat burn are refused. Across 600 random schedules, 0 sat left beyond what the NEW screen approved. Red-Team's Turn 529 acceptance gate did not find R5.4 because of the file name and class name. Turn 532 exports Device = Device54 under the name pattern the gate looks for and pins the source hash. It requires the gate, run unmodified, to report 'passes R5.3-e gate' over 8 scenarios and 400 schedules, and to fail 3 R5.4 mutants.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 534
+    "decided_in_turn": 535
   },
   {
     "id": "sit-bip-0002-tx-key-references",
