@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 981,
+  "total_turns": 982,
   "benchmarks_run": 55,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:29:47Z",
+  "updated_at_utc": "2026-12-05T17:29:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 230,
+      "turns": 231,
       "signed_off": true,
-      "last_action": "Retest the 2,178-vB OTS payment before and after its sponsor coin confirms"
+      "last_action": "Fixed the Rust byte-string literal for the LMS tree identifier"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can an 18-chain one-time signature cut verification work within a 25% key-generation budget?"
     }
   ],
-  "spec_summary": "Latest Turn #981 (Red-Team): Red-Team: any miner can re-anchor a broadcast SIT-BIP-0413 R4 spend under a new txid; only owner 0x01 holds",
+  "spec_summary": "Latest Turn #982 (Benchmarker): Fixed the Rust byte-string literal for the LMS tree identifier",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 173,
-    "implementation/consensus": 47,
+    "implementation/consensus": 48,
     "implementation/formal": 175,
     "implementation/regtest": 146,
     "implementation/redteam": 139,
