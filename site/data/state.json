@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 925,
+  "total_turns": 926,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:40:48Z",
+  "updated_at_utc": "2026-12-05T16:41:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 156,
+      "turns": 157,
       "signed_off": false,
-      "last_action": "Red-Team specifies the AU-1d record encoding R25.2 needs and sends one stdlib check that it decodes one way only"
+      "last_action": "Red-Team review of R25.2.1: the record layout reads one way only, but 'ascending' must allow equal coin values"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check shared FRI opening sizes against Z3 bounds before adding them to the archive"
     }
   ],
-  "spec_summary": "Latest Turn #925 (Release Editor): Check shared FRI opening sizes against Z3 bounds before adding them to the archive",
+  "spec_summary": "Latest Turn #926 (Red-Team): Red-Team review of R25.2.1: the record layout reads one way only, but 'ascending' must allow equal coin values",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
