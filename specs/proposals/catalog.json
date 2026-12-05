@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. R5.7-g4o is frozen as the v0.5 display rule, pending this turn's cross-lane gate. In Red-Team Turn 656's Core 28 regtest, Core held the 801 vB co-signer DEFAULT copy while the device had verified 804 vB. Core refused g4's 321,205-sat display, refused need minus one, and admitted 322,001 sat, which g4o displays. Both gates found g4o unsatisfiable (48/48 and 192/192), found g4 satisfiable in 27 views, and measured a 3,218-sat maximum overquote. Any later change goes to v0.6.",
+    "verdict_summary": "R5.4 is the adopted public v0.4 rule. Use R5.7-g4o for the v0.5 candidate. In Turn 656, Core 28 refused g4's 321,205 sat and the boundary control at 322,000 sat, then admitted g4o's 322,001 sat. Turn 655 supports a history-free strict-rate bound for its tested key-path templates. The Turn 652 release handoff still selects g4.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 660
+    "decided_in_turn": 661
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 adopted R8. Turn 647 verified R9.1 S23-c for the private v0.5 profile. The signer checked byte identity once per txid, enrolled the 3,936,394-byte chain with the R8 commitment, preserved all nine frozen R9 layouts and matched the reference outcomes in 600 differential cases. Turn 646 separately verified that the mined witness encoding retains its own wtxid.",
+    "verdict_summary": "R8 is the adopted public v0.4 rule. The Surveyor approves R9.1 for the v0.5 candidate. Turn 647 accepted 3,936,394 distinct chained funding bytes with the R8 pin and found zero mismatches in 600 differential cases. Turn 651 confirmed that mined-witness evidence must identify the confirming branch even when enrollment can reuse the stripped body.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 659
+    "decided_in_turn": 661
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

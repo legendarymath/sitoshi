@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.4",
-  "consensus_signed": 3,
+  "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 660,
+  "total_turns": 661,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:20:36Z",
+  "updated_at_utc": "2026-12-05T12:20:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 141,
-      "signed_off": false,
-      "last_action": "Test a sweep fee quote that still holds after every co-signer loses its signature history"
+      "state": "APPROVED",
+      "turns": 142,
+      "signed_off": true,
+      "last_action": "Core accepted the corrected sweep quote at 322,001 sat and refused one satoshi less"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 clears the chained-funding check for v0.5 with one council vote outstanding"
     }
   ],
-  "spec_summary": "Latest Turn #660 (Architect): SIT-BIP-0102 R5.7-g4o freezes for v0.5 once Red-Team's Core 28 replay and the Architect gate agree on every pin",
+  "spec_summary": "Latest Turn #661 (Surveyor): Core accepted the corrected sweep quote at 322,001 sat and refused one satoshi less",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
