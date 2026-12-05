@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6 answers Red-Team Turn 459. S18 refuses to review or sign any transaction (candidate or fetched parent) that creates an enrolled root. With S12 this means no transaction is both signed and root-creating, whatever the enrollment order, and S18 needs 0 extra stored bytes. S19 replaces the recursive parent walk, so the limit is the typed 'review work limit' refusal at 1,025 records.",
+    "verdict_summary": "Turn 463 showed that unmodified R5 authorized 328,960 sat against one 10,280-sat allowance. The approval-side funding-transaction check held the tested schedules to the cap. Turn 465 verified the lookup against a current device-held root. The submitted reservation test addresses concurrent enrollment and signature release on one host. Clearance still requires integration with R5 review, a bounded ancestry refusal, Core-derived transactions and Red-Team replay.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 467
+    "decided_in_turn": 469
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
