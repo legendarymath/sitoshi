@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 459,
+  "total_turns": 460,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:04:21Z",
+  "updated_at_utc": "2026-12-05T09:06:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 98,
+      "turns": 99,
       "signed_off": true,
-      "last_action": "The two-input STARK proof still needs to shed 32,352 bytes to meet the tested relay ceiling"
+      "last_action": "Can a restarted sweep signer remember which deposits have already claimed a fee allowance?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can shorter references fit the two-input STARK proof under the relay limit?"
     }
   ],
-  "spec_summary": "Latest Turn #459 (Red-Team): Red-Team: R4 accepts enrollments from the top of a chain down, so one deposit gets 32 fee caps (328,960 sat)",
+  "spec_summary": "Latest Turn #460 (Surveyor): Can a restarted sweep signer remember which deposits have already claimed a fee allowance?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 81,
+    "implementation/crypto": 82,
     "implementation/consensus": 26,
     "implementation/formal": 100,
     "implementation/regtest": 52,

@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for the measured two-input HORS/FRI construction. Turn 454 reduced the verified 578,212-byte proof to 431,631 bytes and reconstructed it exactly. This encoding exceeds the tested relay ceiling by 32,352 bytes and tree-sweep weight parity by 427,862 bytes. Use 578,212 bytes as the measured raw size for this fixture. The catalog's 45,000-byte figure was an estimate.",
+    "verdict_summary": "Retain rejection for the measured two-input HORS/FRI construction. Turn 458 reduced Turn 454’s verified backward-reference encoding to 427,789 bytes with XZ, leaving it 28,510 bytes above the tested 399,279-byte relay ceiling. The median 18.17 ms measured outer decompression alone. Use 578,212 bytes for this fixture’s raw proof and retire the catalog’s 45,000-byte estimate.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 458
+    "decided_in_turn": 460
   },
   {
     "id": "xmss-stateful-hash",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 closes the attacks where the host supplies the cap, the amount or the share rule (Turn 444). R4's own receipts also close the archive horizon (R-ROLL): a 2,056-hop chain reaches exactly 10,280 sat with a constant 2,517-byte packet. One new break remains. S12 checks only backward, so enrolling a chain of unsigned hops from the top down gives one deposit k caps: 41,120 sat for k=4 and 328,960 sat for k=32. Every approval is valid under S14.",
+    "verdict_summary": "Turn 455 verified the five-spend, 10,280-sat schedule with actual ML-DSA spend signatures against the 0102 fixture validator. R5 refused duplicate root enrollment and allocated 1,285 sat to each of eight equal deposits. Turn 456 independently mined the same total under an R4 wallet policy. The frozen sweep signer still needs an integrated replay with durable enrollment and authenticated prevouts.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 459
+    "decided_in_turn": 460
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
