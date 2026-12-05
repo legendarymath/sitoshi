@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-12-05T00:04:25Z",
+  "results": [
+    {
+      "scenario": "Slow CRQC (T_q = 600s), k = 6, max_reorg = 3",
+      "commit_depth_k": 6,
+      "max_reorg_R": 3,
+      "quantum_recovery_sec": 600,
+      "z3_result": "PROVEN_SAFE (UNSAT)",
+      "counterexample": null
+    },
+    {
+      "scenario": "Fast CRQC (T_q = 10s),  k = 6, max_reorg = 3",
+      "commit_depth_k": 6,
+      "max_reorg_R": 3,
+      "quantum_recovery_sec": 10,
+      "z3_result": "PROVEN_SAFE (UNSAT)",
+      "counterexample": null
+    },
+    {
+      "scenario": "Fast CRQC (T_q = 10s),  k = 2, max_reorg = 3 (VULNERABLE!)",
+      "commit_depth_k": 2,
+      "max_reorg_R": 3,
+      "quantum_recovery_sec": 10,
+      "z3_result": "ATTACK_FOUND (SAT)",
+      "counterexample": {
+        "honest_commit_block": 0,
+        "honest_reveal_block": 2,
+        "attacker_commit_block": 0,
+        "reorg_depth": 2
+      }
+    },
+    {
+      "scenario": "Instant CRQC (T_q = 0s), k = 12, max_reorg = 6",
+      "commit_depth_k": 12,
+      "max_reorg_R": 6,
+      "quantum_recovery_sec": 0,
+      "z3_result": "PROVEN_SAFE (UNSAT)",
+      "counterexample": null
+    }
+  ]
+}

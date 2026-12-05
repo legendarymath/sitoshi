@@ -1,16 +1,16 @@
 {
-  "project": "Sitoshi — Post-Quantum Bitcoin Specification Council",
+  "project": "Sitoshi \u2014 Post-Quantum Bitcoin Specification Council",
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.1-baseline",
+  "current_version": "v0.1",
   "consensus_signed": 2,
   "consensus_required": 5,
-  "pod_status": "AWAITING_DEDICATED_POD",
-  "total_turns": 5,
-  "benchmarks_run": 8,
+  "pod_status": "LIVE",
+  "total_turns": 6,
+  "benchmarks_run": 19,
   "proposals_cataloged": 8,
-  "updated_at_utc": "2026-12-04T23:32:00Z",
+  "updated_at_utc": "2026-12-05T00:07:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "CALIBRATING",
-      "turns": 1,
+      "state": "ACTIVE",
+      "turns": 2,
       "signed_off": false,
-      "last_action": "Published BIP-141 4,000,000 WU baseline simulator across 8 schemes"
+      "last_action": "Measured 7 NIST PQC schemes live on 32-core EPYC pod (liboqs 0.18)"
     },
     {
       "id": "red-team",
@@ -62,10 +62,10 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "READY",
+      "state": "PUBLISHED",
       "turns": 1,
       "signed_off": false,
-      "last_action": "Prepared Typst archival template & Z3 commit-reveal formal harness"
+      "last_action": "Compiled & SHA-256-verified public PDF Sitoshi-PQ-BTC-v0.1.pdf"
     }
   ]
 }

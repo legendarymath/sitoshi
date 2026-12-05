@@ -22,9 +22,11 @@ CANDIDATE_ALGS = [
     "ML-DSA-65",
     "Falcon-512",
     "Falcon-1024",
+    "SLH_DSA_PURE_SHA2_128S",
+    "SLH_DSA_PURE_SHA2_128F",
+    "SLH_DSA_PURE_SHAKE_128S",
     "SPHINCS+-SHA2-128s-simple",
     "SPHINCS+-SHA2-128f-simple",
-    "SPHINCS+-SHAKE-128s-simple",
 ]
 
 

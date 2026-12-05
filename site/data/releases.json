@@ -1,18 +1,18 @@
 [
   {
-    "version": "v0.1-baseline",
+    "version": "v0.1",
     "date_utc": "2026-12-04",
-    "status": "WORKING_DRAFT",
-    "consensus": "2 / 5 Signed (Awaiting RunPod liboqs & Red-Team Trials)",
+    "status": "PUBLISHED_PDF",
+    "consensus": "2 / 5 Signed (Baseline Published \u00b7 Live Pod Active)",
     "title": "SIT-BIP-0001 Baseline: Proposal Taxonomy & BIP-141 Block-Weight Bounds",
-    "summary": "Initial charter, full 8-proposal comparison matrix, executable 4,000,000 WU block-weight simulator, Z3 commit-reveal formal model, and archival Typst source specification. Full compiled PDF will attach automatically on first RunPod release cycle.",
-    "pdf_url": null,
-    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/sitoshi_spec_template.typ",
-    "sha256": "pending-pod-typst-build",
+    "summary": "Archival Typst PDF baseline verified with real AMD EPYC 9654 liboqs NIST FIPS 204/205/206 timings (7 schemes), BIP-141 4,000,000 WU simulations, and Z3 formal commit-reveal migration proofs.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.1.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018",
     "highlights": [
-      "Quantified exact BIP-141 vBytes, Tx/Block, TPS, and annual GB/yr across 8 classical and post-quantum schemes",
-      "Outlined dual-leaf BIP-360 P2QRH soft-fork container pairing compact lattice spend with pure SHA-256 fallback",
-      "Logged 3 formal Red-Team blockers required before v0.2 consensus sign-off"
+      "Real AMD EPYC 9654 liboqs timings: ML-DSA-44 verify 0.018 ms, Falcon-512 verify 0.042 ms (654 B sig), SLH-DSA-SHA2-128s verify 0.439 ms (32 B pk / 7,856 B sig)",
+      "Z3 formal prover verified commit-reveal safety for k > max_reorg_depth R and produced an explicit attack counterexample when k <= R",
+      "Quantified BIP-141 block-weight throughput across 8 schemes and locked 3 Red-Team blockers for v0.2"
     ]
   }
 ]

@@ -71,15 +71,15 @@ The table below reflects the baseline analytical model produced by `implementati
   fill: (x, y) => if y == 0 { rgb("#F2EFE9") } else { none },
   inset: 6pt,
   [*Scheme*], [*Pubkey*], [*Sig*], [*vBytes*], [*Tx/Blk*], [*GB/Yr*],
-  [Taproot Schnorr (Baseline)], [32 B], [64 B], [154.0], [6,490], [68.8],
-  [FN-DSA-512 (Falcon-512)], [897 B], [666 B], [530.0], [1,885], [169.1],
-  [Hybrid Schnorr + FN-DSA-512], [929 B], [730 B], [554.5], [1,802], [170.9],
+  [Taproot Schnorr (Baseline)], [32 B], [64 B], [154.0], [6,490], [69.9],
+  [FN-DSA-512 (Falcon-512)], [897 B], [666 B], [529.8], [1,886], [169.3],
+  [Hybrid Schnorr + FN-DSA-512], [929 B], [730 B], [554.2], [1,803], [171.1],
   [ML-DSA-44 (Dilithium2)], [1,312 B], [2,420 B], [1,072.0], [932], [189.9],
   [SLH-DSA-SHA2-128s], [32 B], [7,856 B], [2,111.0], [473], [199.7],
-  [STARK-Aggregated Hash], [32 B], [32 B*], [154.5], [6,392], [71.3],
+  [STARK-Aggregated Hash], [32 B], [32 B\*], [154.5], [6,391], [72.1],
 )
 
-#text(size: 8.5pt, fill: luma(100))[*For STARK aggregation, per-input witness carries a 32-byte commitment amortized over a 48 KB block-level proof.]
+#text(size: 8.5pt, fill: luma(100))[\*For STARK aggregation, per-input witness carries a 32-byte commitment amortized over a 48 KB block-level proof.]
 
 = Open Research Questions for v0.2
 

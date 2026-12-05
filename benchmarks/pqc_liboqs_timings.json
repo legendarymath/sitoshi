@@ -1,0 +1,91 @@
+{
+  "generated_at_utc": "2026-12-05T00:06:17Z",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.31",
+  "processor": "x86_64",
+  "results": [
+    {
+      "algorithm": "ML-DSA-44",
+      "iterations": 40,
+      "pubkey_bytes": 1312,
+      "sig_bytes": 2420,
+      "keygen_median_us": 17.58,
+      "sign_median_us": 49.62,
+      "verify_median_us": 18.3,
+      "verify_p99_us": 23.52,
+      "sample_sig_sha256_prefix": "5267f347b337d0e8",
+      "verified": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "iterations": 40,
+      "pubkey_bytes": 1952,
+      "sig_bytes": 3309,
+      "keygen_median_us": 28.73,
+      "sign_median_us": 80.2,
+      "verify_median_us": 28.53,
+      "verify_p99_us": 30.56,
+      "sample_sig_sha256_prefix": "48cfd51b2617f2c4",
+      "verified": true
+    },
+    {
+      "algorithm": "Falcon-512",
+      "iterations": 40,
+      "pubkey_bytes": 897,
+      "sig_bytes": 654,
+      "keygen_median_us": 5388.37,
+      "sign_median_us": 207.18,
+      "verify_median_us": 41.79,
+      "verify_p99_us": 72.07,
+      "sample_sig_sha256_prefix": "3230caaea6ab21d0",
+      "verified": true
+    },
+    {
+      "algorithm": "Falcon-1024",
+      "iterations": 40,
+      "pubkey_bytes": 1793,
+      "sig_bytes": 1272,
+      "keygen_median_us": 15771.39,
+      "sign_median_us": 411.79,
+      "verify_median_us": 79.09,
+      "verify_p99_us": 121.58,
+      "sample_sig_sha256_prefix": "3100add122dd5426",
+      "verified": true
+    },
+    {
+      "algorithm": "SLH_DSA_PURE_SHA2_128S",
+      "iterations": 40,
+      "pubkey_bytes": 32,
+      "sig_bytes": 7856,
+      "keygen_median_us": 56075.48,
+      "sign_median_us": 427641.01,
+      "verify_median_us": 438.65,
+      "verify_p99_us": 467.41,
+      "sample_sig_sha256_prefix": "72bf3e448559413c",
+      "verified": true
+    },
+    {
+      "algorithm": "SLH_DSA_PURE_SHA2_128F",
+      "iterations": 40,
+      "pubkey_bytes": 32,
+      "sig_bytes": 17088,
+      "keygen_median_us": 883.56,
+      "sign_median_us": 20568.91,
+      "verify_median_us": 1244.37,
+      "verify_p99_us": 1310.21,
+      "sample_sig_sha256_prefix": "8d09a64ab9baf980",
+      "verified": true
+    },
+    {
+      "algorithm": "SLH_DSA_PURE_SHAKE_128S",
+      "iterations": 40,
+      "pubkey_bytes": 32,
+      "sig_bytes": 7856,
+      "keygen_median_us": 94136.44,
+      "sign_median_us": 714620.8,
+      "verify_median_us": 721.69,
+      "verify_p99_us": 762.38,
+      "sample_sig_sha256_prefix": "e0e3cb1ddada8b94",
+      "verified": true
+    }
+  ]
+}

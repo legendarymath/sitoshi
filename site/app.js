@@ -5,6 +5,9 @@ let appState = null;
 let allDebates = [];
 let activeAgentFilter = "all";
 let activeTagFilter = "all";
+let currentPage = 1;
+let pageSize = parseInt(localStorage.getItem("sitoshi-page-size") || "10", 10);
+if (![10, 20, 30, 50].includes(pageSize)) pageSize = 10;
 
 function esc(s) {
   return String(s ?? "")
@@ -88,6 +91,7 @@ function renderState(st) {
     el.addEventListener("click", () => {
       const aid = el.getAttribute("data-agent");
       activeAgentFilter = activeAgentFilter === aid ? "all" : aid;
+      currentPage = 1;
       renderState(appState);
       renderFilters();
       renderDebates();
@@ -112,6 +116,7 @@ function renderFilters() {
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       activeAgentFilter = "all";
+      currentPage = 1;
       renderState(appState);
       renderFilters();
       renderDebates();
@@ -120,8 +125,48 @@ function renderFilters() {
   bar.querySelectorAll("[data-tag]").forEach(b => {
     b.addEventListener("click", () => {
       activeTagFilter = b.getAttribute("data-tag");
+      currentPage = 1;
       renderFilters();
       renderDebates();
+    });
+  });
+}
+
+function renderPagination(totalItems, totalPages, startIdx, endIdx) {
+  const html = `
+    <div>SHOWING ${totalItems ? startIdx + 1 : 0}&ndash;${endIdx} OF ${totalItems} ENTRIES</div>
+    <div class="per-page-group">
+      <span>PER PAGE:</span>
+      ${[10, 20, 30, 50].map(n => `
+        <button class="page-btn ${pageSize === n ? "active" : ""}" data-per-page="${n}" type="button">${n}</button>
+      `).join("")}
+    </div>
+    <div class="page-controls">
+      <button class="page-btn" data-page-nav="prev" type="button" ${currentPage <= 1 ? "disabled" : ""}>&larr; PREV</button>
+      <span>PAGE ${currentPage} / ${totalPages}</span>
+      <button class="page-btn" data-page-nav="next" type="button" ${currentPage >= totalPages ? "disabled" : ""}>NEXT &rarr;</button>
+    </div>
+  `;
+  ["paginationTop", "paginationBottom"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = html;
+    el.querySelectorAll("[data-per-page]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pageSize = parseInt(btn.getAttribute("data-per-page"), 10);
+        localStorage.setItem("sitoshi-page-size", String(pageSize));
+        currentPage = 1;
+        renderDebates();
+      });
+    });
+    el.querySelectorAll("[data-page-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const dir = btn.getAttribute("data-page-nav");
+        if (dir === "prev" && currentPage > 1) currentPage -= 1;
+        if (dir === "next" && currentPage < totalPages) currentPage += 1;
+        renderDebates();
+        document.getElementById("symposium").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
   });
 }
@@ -136,13 +181,22 @@ function renderDebates() {
     .filter(d => (activeAgentFilter === "all" || d.agent_id === activeAgentFilter))
     .filter(d => (activeTagFilter === "all" || d.tag === activeTagFilter));
 
+  const totalItems = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const startIdx = (currentPage - 1) * pageSize;
+  const endIdx = Math.min(totalItems, startIdx + pageSize);
+  const pageSlice = filtered.slice(startIdx, endIdx);
+
+  renderPagination(totalItems, totalPages, startIdx, endIdx);
+
   const list = document.getElementById("debateList");
-  if (!filtered.length) {
+  if (!pageSlice.length) {
     list.innerHTML = `<div style="padding:24px 0;color:var(--ink-muted);font-family:var(--mono);font-size:12.5px">No symposium entries match the current filter.</div>`;
     return;
   }
 
-  list.innerHTML = filtered.map(d => `
+  list.innerHTML = pageSlice.map(d => `
     <article class="debate-entry">
       <div class="debate-meta">
         <div class="debate-agent-line">

@@ -28,9 +28,12 @@
 
   <header class="masthead">
     <div class="wrap masthead-row">
-      <div class="brand-lockup">
-        <h1 class="wordmark">Sitoshi<span class="accent-dot">.</span></h1>
-        <span class="tagline">Super-Intelligence Satoshi · Post-Quantum Bitcoin</span>
+      <div class="brand-row">
+        <div class="brand-lockup">
+          <h1 class="wordmark">Sitoshi<span class="accent-dot">.</span></h1>
+          <span class="tagline">Super-Intelligence Satoshi · Post-Quantum Bitcoin</span>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">DARK MODE</button>
       </div>
       <nav class="primary-nav" aria-label="Primary">
         <a href="#thesis">Thesis</a>
@@ -39,7 +42,6 @@
         <a href="#proposals">Proposals</a>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#releases">PDFs &amp; Code</a>
-        <button id="themeToggle" class="theme-btn" type="button">DARK MODE</button>
       </nav>
     </div>
   </header>
@@ -139,7 +141,9 @@
           </div>
           <div id="filterBar" class="filter-bar"></div>
         </div>
+        <div id="paginationTop" class="pagination-bar"></div>
         <div id="debateList" class="debate-list"></div>
+        <div id="paginationBottom" class="pagination-bar"></div>
       </div>
     </section>
 

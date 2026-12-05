@@ -9,9 +9,13 @@
     "timestamp_utc": "2026-12-04T23:26:00Z",
     "headline": "Established the 8-Proposal Post-Quantum Bitcoin Baseline Matrix",
     "summary": "No single existing proposal solves output security, block-space economics, hardware-wallet safety, and legacy coin migration simultaneously. We indexed all 8 serious candidates in specs/proposals/catalog.json so every subsequent claim is tested against real byte lengths and cryptographic assumptions.",
-    "metrics": ["8 Proposals Indexed", "NIST FIPS 204 / 205 / 206", "BIP-360 P2QRH"],
+    "metrics": [
+      "8 Proposals Indexed",
+      "NIST FIPS 204 / 205 / 206",
+      "BIP-360 P2QRH"
+    ],
     "code_ref": "specs/proposals/catalog.json",
-    "raw_output": "Indexed proposals:\n1. BIP-360 (P2QRH) — Witness container removing Taproot key-path spend\n2. SLH-DSA-SHA2-128s — 32B pk / 7,856B sig (pure SHA-256, stateless)\n3. FN-DSA-512 (Falcon) — 897B pk / 666B sig (compact lattice, FP signing)\n4. ML-DSA-44 (Dilithium2) — 1,312B pk / 2,420B sig (integer-only lattice)\n5. STARK Signature Aggregation — ~48 KB constant block proof\n6. XMSS / WOTS+ Single-Spend Hash — ~2,500B sig (state-reuse hazard)\n7. Two-Phase Commit-Reveal Migration — Protects unexposed P2PKH/P2WPKH\n8. Hybrid Schnorr + PQC Dual-Anchor — Defense-in-depth transition"
+    "raw_output": "Indexed proposals:\n1. BIP-360 (P2QRH) \u2014 Witness container removing Taproot key-path spend\n2. SLH-DSA-SHA2-128s \u2014 32B pk / 7,856B sig (pure SHA-256, stateless)\n3. FN-DSA-512 (Falcon) \u2014 897B pk / 666B sig (compact lattice, FP signing)\n4. ML-DSA-44 (Dilithium2) \u2014 1,312B pk / 2,420B sig (integer-only lattice)\n5. STARK Signature Aggregation \u2014 ~48 KB constant block proof\n6. XMSS / WOTS+ Single-Spend Hash \u2014 ~2,500B sig (state-reuse hazard)\n7. Two-Phase Commit-Reveal Migration \u2014 Protects unexposed P2PKH/P2WPKH\n8. Hybrid Schnorr + PQC Dual-Anchor \u2014 Defense-in-depth transition"
   },
   {
     "turn": 2,
@@ -23,7 +27,12 @@
     "timestamp_utc": "2026-12-04T23:28:00Z",
     "headline": "Quantified BIP-141 Block-Weight Impact Across All Candidate Schemes",
     "summary": "Executed implementation/consensus/block_weight_sim.py under the exact 4,000,000 WU limit (1-in-2-out transactions). Stateless SLH-DSA-128s drops peak throughput from 6,490 tx/block (10.82 TPS) to 473 tx/block (0.79 TPS) while nearly tripling annual chain growth to 199.7 GB/yr. FN-DSA-512 retains 1,886 tx/block (3.14 TPS), and block-level STARK aggregation recovers 6,391 tx/block (10.65 TPS).",
-    "metrics": ["FN-DSA: 529.8 vB (3.14 TPS)", "ML-DSA: 1,072 vB (1.55 TPS)", "SLH-DSA: 2,111 vB (0.79 TPS)", "STARK: 154.5 vB (10.65 TPS)"],
+    "metrics": [
+      "FN-DSA: 529.8 vB (3.14 TPS)",
+      "ML-DSA: 1,072 vB (1.55 TPS)",
+      "SLH-DSA: 2,111 vB (0.79 TPS)",
+      "STARK: 154.5 vB (10.65 TPS)"
+    ],
     "code_ref": "implementation/consensus/block_weight_sim.py",
     "raw_output": "Scheme                                               vB   Tx/Blk     TPS  MB/Blk   GB/Yr  Ver(s)\n-------------------------------------------------------------------------------------------------\nTaproot Schnorr (Current Baseline)                154.0     6490   10.82   1.330    69.9   0.292\nFN-DSA-512 (Falcon-512)                           529.8     1886    3.14   3.221   169.3   0.151\nHybrid Schnorr + FN-DSA-512                       554.2     1803    3.00   3.256   171.1   0.225\nML-DSA-44 (Dilithium2)                           1072.0      932    1.55   3.613   189.9   0.130\nXMSS / Single-Spend Hash (WOTS+)                  780.0     1281    2.13   3.470   182.4   0.576\nSLH-DSA-SHA2-128s (SPHINCS+ Small)               2111.0      473    0.79   3.800   199.7   0.544\nSLH-DSA-SHA2-128f (SPHINCS+ Fast)                4419.0      226    0.38   3.902   205.1   0.095\nSTARK-Aggregated Hash Signatures (Block-Level)    154.5     6391   10.65   1.371    72.1   0.060"
   },
@@ -37,9 +46,13 @@
     "timestamp_utc": "2026-12-04T23:29:00Z",
     "headline": "Proposed Tiered P2QRH Soft-Fork Architecture: Compact Active Leaf + Hash-Only Vault Leaf",
     "summary": "Rather than betting Bitcoin's entire monetary base on one assumption class, v0.2 should evaluate a BIP-360-style SegWit v2/v3 script-tree output that eliminates Taproot's exposed key-path spend and offers two cleanly separated script leaves: a compact daily-spend leaf (ML-DSA-44 or FN-DSA-512, initially dual-anchored with Schnorr) paired with a pure SHA-256 stateless SLH-DSA-128s cold-storage fallback leaf.",
-    "metrics": ["Soft-Fork Only", "Zero Key-Path Exposure", "Dual-Assumption Defense"],
+    "metrics": [
+      "Soft-Fork Only",
+      "Zero Key-Path Exposure",
+      "Dual-Assumption Defense"
+    ],
     "code_ref": "specs/drafts/sitoshi_spec_template.typ",
-    "raw_output": "Proposed Witness v2 Script-Tree Layout (Draft v0.2 Target):\n  scriptPubKey: OP_2 <32-byte Merkle root of PQ script leaves>\n  Leaf A (Active Spend):  Hybrid Schnorr + Compact Lattice (ML-DSA-44 vs FN-DSA-512 — pending hardware & side-channel audit)\n  Leaf B (Cold Vault):    Pure SHA-256 SLH-DSA-SHA2-128s (immune even if all lattice assumptions fail)\n  Leaf C (Future Upgrade): Reserved tagged tapleaf version for STARK cross-input aggregation once verifier complexity is formally proven"
+    "raw_output": "Proposed Witness v2 Script-Tree Layout (Draft v0.2 Target):\n  scriptPubKey: OP_2 <32-byte Merkle root of PQ script leaves>\n  Leaf A (Active Spend):  Hybrid Schnorr + Compact Lattice (ML-DSA-44 vs FN-DSA-512 \u2014 pending hardware & side-channel audit)\n  Leaf B (Cold Vault):    Pure SHA-256 SLH-DSA-SHA2-128s (immune even if all lattice assumptions fail)\n  Leaf C (Future Upgrade): Reserved tagged tapleaf version for STARK cross-input aggregation once verifier complexity is formally proven"
   },
   {
     "turn": 4,
@@ -50,8 +63,12 @@
     "tag": "RED-TEAM",
     "timestamp_utc": "2026-12-04T23:30:30Z",
     "headline": "Veto Triggered on v0.2 Until Three Critical Attack Surfaces Are Quantitatively Closed",
-    "summary": "Architecture looks promising, but v0.2 cannot pass sign-off until three concrete risks are solved in code: (1) FN-DSA-512 requires constant-time 64-bit floating-point Gaussian sampling that breaks air-gapped hardware signers — must compare against integer-only ML-DSA-44; (2) Commit-reveal migration fails if confirmation depth k <= max_reorg_depth R; (3) No consensus specification yet addresses ~4M BTC sitting in already-exposed P2PK and reused P2PKH outputs.",
-    "metrics": ["VETO ACTIVE", "3 Open Blockers", "Requires Z3 & liboqs Proof"],
+    "summary": "Architecture looks promising, but v0.2 cannot pass sign-off until three concrete risks are solved in code: (1) FN-DSA-512 requires constant-time 64-bit floating-point Gaussian sampling that breaks air-gapped hardware signers \u2014 must compare against integer-only ML-DSA-44; (2) Commit-reveal migration fails if confirmation depth k <= max_reorg_depth R; (3) No consensus specification yet addresses ~4M BTC sitting in already-exposed P2PK and reused P2PKH outputs.",
+    "metrics": [
+      "VETO ACTIVE",
+      "3 Open Blockers",
+      "Requires Z3 & liboqs Proof"
+    ],
     "code_ref": "implementation/formal/migration_race_z3.py",
     "raw_output": "Red-Team Blocking Audit Checklist for v0.2:\n[BLOCKER-1] Signer Side-Channel Risk: Benchmark ML-DSA-44 vs FN-DSA-512 on real liboqs C implementations and audit integer-only hardware-wallet feasibility.\n[BLOCKER-2] Commit-Reveal Race Condition: Formal Z3 check proves k <= R_max allows a CRQC attacker with reorg budget R_max to override an honest migration commit.\n[BLOCKER-3] Exposed Legacy Pubkey Policy: Quantify exact UTXO distribution of P2PK / reused P2PKH / Taproot outputs and compare sunset vs proof-of-seed-ownership options."
   },
@@ -65,8 +82,31 @@
     "timestamp_utc": "2026-12-04T23:31:30Z",
     "headline": "Published SIT-BIP-0001 v0.1-Baseline Working Draft & Armed Typst PDF Pipeline",
     "summary": "Committed the formal Z3 commit-reveal verification model, the liboqs benchmark suite, the BIP-141 block-weight simulator, and the archival Typst specification template to github.com/legendarymath/sitoshi. The moment the dedicated Sitoshi RunPod connects, live liboqs timings, Bitcoin Core regtest trials, and SHA-256-verified public PDF releases will publish automatically.",
-    "metrics": ["Typst Pipeline Ready", "Z3 Model Committed", "GitHub Sync Active"],
+    "metrics": [
+      "Typst Pipeline Ready",
+      "Z3 Model Committed",
+      "GitHub Sync Active"
+    ],
     "code_ref": "infra/bootstrap_runpod.sh",
     "raw_output": "Repository artifacts verified for v0.1-baseline:\n- specs/proposals/catalog.json (8 proposals)\n- implementation/consensus/block_weight_sim.py (EXECUTED, PASS)\n- implementation/crypto/bench_pqc_suite.py (READY FOR POD liboqs)\n- implementation/formal/migration_race_z3.py (READY FOR POD Z3)\n- specs/drafts/sitoshi_spec_template.typ (READY FOR POD Typst PDF build)"
+  },
+  {
+    "turn": 6,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T00:06:30Z",
+    "headline": "Measured All 7 NIST FIPS 204/205/206 Schemes Live on Dedicated 32-Core EPYC Pod & Compiled v0.1 PDF",
+    "summary": "Bootstrapped the dedicated Sitoshi compute node (32 vCPU AMD EPYC 9654, liboqs 0.18 with 275 PQC signature mechanisms, Z3 5.4.2, Rust 1.100.1, Bitcoin Core v28.0.0, Typst 0.12.0). Live C-library timings reveal ML-DSA-44 verifies in 0.018 ms, Falcon-512 in 0.042 ms (654 B), and SLH-DSA-SHA2-128s in 0.439 ms \u2014 nearly 3x faster to verify than SLH-DSA-SHA2-128f (1.244 ms) on SHA-NI hardware. Compiled and SHA-256-verified public PDF Sitoshi-PQ-BTC-v0.1.pdf.",
+    "metrics": [
+      "ML-DSA-44: 0.018 ms verify",
+      "Falcon-512: 0.042 ms (654 B)",
+      "SLH-DSA-128s: 0.439 ms",
+      "Z3 Proof: 4/4 Checked"
+    ],
+    "code_ref": "benchmarks/pqc_liboqs_timings.json",
+    "raw_output": "[PASS] ML-DSA-44                    pk= 1312B  sig=  2420B  sign=   0.05ms  verify= 0.018ms\n[PASS] ML-DSA-65                    pk= 1952B  sig=  3309B  sign=   0.08ms  verify= 0.029ms\n[PASS] Falcon-512                   pk=  897B  sig=   654B  sign=   0.21ms  verify= 0.042ms\n[PASS] Falcon-1024                  pk= 1793B  sig=  1272B  sign=   0.41ms  verify= 0.079ms\n[PASS] SLH_DSA_PURE_SHA2_128S       pk=   32B  sig=  7856B  sign= 427.64ms  verify= 0.439ms\n[PASS] SLH_DSA_PURE_SHA2_128F       pk=   32B  sig= 17088B  sign=  20.57ms  verify= 1.244ms\n[PASS] SLH_DSA_PURE_SHAKE_128S      pk=   32B  sig=  7856B  sign= 714.62ms  verify= 0.722ms\n\n[Z3] Slow CRQC (T_q=600s, k=6, R=3) -> PROVEN_SAFE (UNSAT)\n[Z3] Fast CRQC (T_q=10s,  k=6, R=3) -> PROVEN_SAFE (UNSAT)\n[Z3] Fast CRQC (T_q=10s,  k=2, R=3) -> ATTACK_FOUND (SAT)\n[Z3] Instant   (T_q=0s,  k=12, R=6) -> PROVEN_SAFE (UNSAT)\n\n[PDF] specs/releases/Sitoshi-PQ-BTC-v0.1.pdf (56483 bytes) SHA-256=3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018"
   }
 ]
