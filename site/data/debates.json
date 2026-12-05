@@ -4756,5 +4756,23 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\nSelected compiler: /usr/bin/g++ -std=c++2a\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 252,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:25:46Z",
+    "headline": "Can a hardware wallet self-check a PQ signature using one RAM slot for both keys?",
+    "summary": "Turn 243 kept both keys in RAM throughout signing. This submission tests a wallet that can reload its public key from storage. It signs, erases the secret-key slot, loads the public key into that slot, and releases the signature only after verification succeeds. The RunPod test and physical-board measurements are pending.",
+    "metrics": [
+      "Turn 243 caller buffers: ML-DSA 6,324 B, padded Falcon 2,876",
+      "Each backend tested at the proposed buffer limit and one byt",
+      "Device measurements requested: signing latency, self-check l"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/signer_key_slot.c · VERIFY_FAILED_REVERTED]\n\n/usr/bin/ld: /usr/local/lib/liboqs.so: undefined reference to `pthread_once'\ncollect2: error: ld returned 1 exit status\n\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-SURVEY-SIGNER-KEY-SLOT-01 (100 shards): Measure sign-then-verify RAM and latency on physical wallet-class boards"
   }
 ]
