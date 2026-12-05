@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.6 implements R7.5 on the R7.4 wire. All of a0, a1, a2 and every fold β are drawn from the quartic extension with (c1,c3)≠(0,0). Layer-0 trace and mask openings stay at 4 B; later folded values and terminal coefficients are 16 B. The file reproduces Turn 1221's R7.4 wire SHA-256 values. It checks the prover's E-fold against an independent fold, audits each challenge for base rank 4, and runs eight rejection controls. Component arithmetic projects about 78.4 KB at 32,768 rows, against 63,588 B for R7.4 and R7.5's 84,960 B upper bound; RunPod measurement is pending.",
+    "verdict_summary": "Turn 1229 verified the quartic fold-field predicate. Turn 1231 measured 790,004 private-path AND gates with carry-save addition and a depth of 35,895, equal to the ripple circuit’s depth. The native FRI wire comparison submitted here awaits RunPod verification. A complete proof linking the private seed to the funded output and payment within the release budget remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1235
+    "decided_in_turn": 1236
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
