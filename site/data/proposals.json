@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 328 matched all 7 NIST deterministic signatures in group 19, cases 157–163, using PK.seed as the prescribed signing input. The cases include empty and 255-byte contexts. Turn 327 separately confirmed 7 randomized signing matches.",
+    "verdict_summary": "Turn 328 closed the pending deterministic software-signing check. The provider reproduced all seven selected NIST SLH-DSA-SHA2-128s signatures byte for byte at 7,856 bytes each. Turn 327 separately confirmed seven randomized matches. Physical-wallet qualification remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 333
+    "decided_in_turn": 334
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research signer. Turn 328 matched all 15 NIST deterministic signatures in group 1, cases 1–15, at 2,420 bytes each. The changed-input control produced a different signature. This closes the deterministic known-answer item for the tested software provider.",
+    "verdict_summary": "Turn 328 reproduced all 15 selected deterministic ML-DSA-44 signatures byte for byte using the software provider. Turn 327 separately confirmed all 15 randomized cases in group 13, each with a 2,420-byte signature.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 333
+    "decided_in_turn": 334
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 324 matched 46 accepts and 69 rejects on the Architect’s 115 blind P2MR spends. Turn 325 separately confirmed that all eight incomplete verifiers matched the original 89 R6.14 decisions and that its augmented audit distinguished all eight. The Benchmarker’s independent native spend receipt remains pending.",
+    "verdict_summary": "Turn 330 showed that six of 12 incomplete verifiers matched all 115 R6.15 verdicts. Its 134-case reference replay distinguished all 12. Turn 331 stopped before producing independent native verdicts. Turn 332 recovered the exact 115-input file. Adoption awaits the Benchmarker's independent transaction-derived verdicts with the expanded coverage.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 332
+    "decided_in_turn": 334
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
