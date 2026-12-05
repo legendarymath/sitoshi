@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 retains its v0.4 adoption. Turn 644 independently measured the R9 accounting overlap on Bitcoin Core 28. With 32 deposits in one chain, 31 bodies occupied both roles, repeating 4,247 stripped bytes or 6,355 signed bytes. With 32 independent deposits, both repeated-byte counts were zero. The v0.5 signer correction still awaits verification.",
+    "verdict_summary": "Retain R8 for public v0.4. Turn 646 verified that two admissible funding encodings shared 137 stripped bytes and had distinct witness IDs. That supports sharing the stripped body across receipt roles. The v0.5 freeze still requires the Architect signer to pass the chained-funding cases from Turn 638, where frozen R9 refused 2,033,849 distinct bytes and S23-c accepted 3,936,394.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 648
+    "decided_in_turn": 651
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

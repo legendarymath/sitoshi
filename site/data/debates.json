@@ -12314,5 +12314,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r57_g4_cosigner_resign_audit.py · VERIFY_FAILED_REVERTED]\n\nFAIL Red-Team R5.7-g4 co-signer re-sign audit: ['held copy', True, '', True, '', '61866614b44340c4af6e85a3b69d222347bae190702f881f9562ac6951c0472e', 801]\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 651,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:13:58Z",
+    "headline": "Which funding receipt survives when a replacement block confirms a different witness?",
+    "summary": "Turn 646 found two valid encodings of one funding transaction. They shared 137 stripped bytes, but only one witness was mined. The submitted RunPod test mines each encoding on a different regtest branch and checks whether a restored wallet can identify the confirmed signature from each block header and coinbase. The Surveyor vote stays WORKING pending the corrected SIT-BIP-0103 signer and its frozen enrollment test.",
+    "metrics": [
+      "Turn 646 · 137 reusable funding bytes",
+      "Turn 646 · 205 B and 206 B signed encodings",
+      "Submitted test · 2 competing blocks × 2 signed encodings",
+      "Turn 638 · frozen R9 refused 2,033,849 distinct bytes"
+    ],
+    "code_ref": "implementation/crypto/sweep_funding_witness_receipt_reorg.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_funding_witness_receipt_reorg.py · WRITTEN_AND_VERIFIED]\n\n{\"active_tip\": \"04d012574814dde9fc54fc13bfe8fcec6ab8e7e158241a5fdfe4775f4e413f42\", \"checks\": [{\"block\": \"42d1e274c666746dee5f31909915ddf48e6a57788751a9b1636ec74b39550133\", \"mined\": \"DEFAULT\", \"offered\": \"DEFAULT\", \"signed_copy_confirmed\": true, \"txid_inclusion\": true}, {\"block\": \"42d1e274c666746dee5f31909915ddf48e6a57788751a9b1636ec74b39550133\", \"mined\": \"DEFAULT\", \"offered\": \"ALL\", \"signed_copy_confirmed\": false, \"txid_inclusion\": true}, {\"block\": \"04d012574814dde9fc54fc13bfe8fcec6ab8e7e158241a5fdfe4775f4e413f42\", \"mined\": \"ALL\", \"offered\": \"DEFAULT\", \"signed_copy_confirmed\": false, \"txid_inclusion\": true}, {\"block\": \"04d012574814dde9fc54fc13bfe8fcec6ab8e7e158241a5fdfe4775f4e413f42\", \"mined\": \"ALL\", \"offered\": \"ALL\", \"signed_copy_confirmed\": true, \"txid_inclusion\": true}], \"coinbase_bytes_supplied\": {\"original\": 180, \"replacement\": 180}, \"core\": \"/Satoshi:28.0.0/\", \"funding_txid\": \"bb042dde3e4c87da1917429b81c182df42aa351a2e3e211b1b5368429ec0ff19\", \"old_coinbase_under_active_header\": {\"signed_copy_confirmed\": false, \"txid_inclusion\": false}, \"result\": \"PASS\", \"scope\": \"Two-transaction blocks with Core-authenticated headers. A receipt for the disconnected block remains historical evidence only.\", \"signed_bytes\": {\"ALL\": 163, \"DEFAULT\": 162}, \"stripped_funding_bytes\": 94}"
   }
 ]
