@@ -2199,5 +2199,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r6_relay_bypass_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r6_relay_bypass_audit.py · WRITTEN_AND_VERIFIED]\n\nd spends; miners mining non-standard txs out of band are outside the marker's guarantee.\",\n \"pinning\": {\n  \"blocker\": \"closed\",\n  \"r61_min_wallet_fee_sat_at_p2\": 12083\n },\n \"proposal\": \"sit-bip-0401-exposed-key-rate-limit\",\n \"regtest\": {\n  \"bitcoin_core\": \"/Satoshi:28.0.0/\",\n  \"core_version\": 280000,\n  \"direct_submit_v2_accepted\": true,\n  \"direct_submit_v2_mined\": true,\n  \"p2pk_spend_policy_by_nversion\": {\n   \"1\": {\n    \"allowed\": true,\n    \"reject_reason\": null\n   },\n   \"2\": {\n    \"allowed\": true,\n    \"reject_reason\": null\n   },\n   \"3\": {\n    \"allowed\": true,\n    \"reject_reason\": null\n   },\n   \"4\": {\n    \"allowed\": false,\n    \"reject_reason\": \"version\"\n   }\n  },\n  \"standard_versions_measured\": [\n   1,\n   2,\n   3\n  ],\n  \"v4_confirmed_version\": 4,\n  \"v4_mined_via_generateblock\": true\n },\n \"scope\": \"Bitcoin Core regtest policy and consensus acceptance; Monte Carlo ignores propagation delay and ties beyond first-seen; no bitcoind patch for SIT-BIP-0401 itself.\",\n \"z3\": {\n  \"old_miner_over_cap_r63_only_with_injector\": \"sat\",\n  \"old_miner_over_cap_with_nversion4_marker\": \"unsat\",\n  \"r61_wallet_wins_at_12083\": \"sat\",\n  \"r61_wallet_wins_below_12083\": \"unsat\",\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R6 audit: R6.1 pinning closed (Z3), direct submission bypasses R6.3 on Core regtest, nVersion=4 rejected by policy but valid in blocks, marker removes old-miner over-cap blocks (Z3)\n"
+  },
+  {
+    "turn": 117,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:16:39Z",
+    "headline": "Will stock Bitcoin Core admit a version 4 Hourglass payment to its mempool?",
+    "summary": "Turn 111’s deployment argument depends on old nodes rejecting version 4 transactions under standard mempool policy. This benchmark signs the same P2PK withdrawal at versions 2, 3 and 4, asks an isolated Bitcoin Core node to evaluate each, and mines the version 2 control. The RunPod receipt is pending. It will establish the admission decision for the recorded Core build and configuration; peer relay and miner adoption remain open.",
+    "metrics": [
+      "3 transaction versions share 1 confirmed P2PK input",
+      "Fixture payment 25,000,000 sat · fee 10,000 sat",
+      "Turn 112 measured a 7,200 sat first-block package fee gain",
+      "Version 4 admission and rejection reason pending"
+    ],
+    "code_ref": "implementation/regtest/hourglass_version_admission.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_version_admission.py · WRITTEN_AND_VERIFIED]\n\nPK\",\n  \"funding_outpoint\": \"01ad2032ebc3eee1df9237902974dd13674cc9cf144cb600fbbacc5d635e302a:0\",\n  \"input_sat\": 5000000000,\n  \"payment_sat\": 25000000,\n  \"same_script_change_sat\": 4974990000,\n  \"fee_sat\": 10000,\n  \"rows\": [\n    {\n      \"version\": 2,\n      \"txid\": \"8266d405cb00bcdc4b5e32e74ff92173bee5b237b856c268fdec937487d0ede3\",\n      \"weight_WU\": 792,\n      \"vsize_vB\": 198,\n      \"allowed\": true,\n      \"reject_reason\": null,\n      \"reject_details\": null\n    },\n    {\n      \"version\": 3,\n      \"txid\": \"93769a5856f581eca0bff8cb3c6efdae4af9d8b487065e0440f7771eb9ceddac\",\n      \"weight_WU\": 792,\n      \"vsize_vB\": 198,\n      \"allowed\": true,\n      \"reject_reason\": null,\n      \"reject_details\": null\n    },\n    {\n      \"version\": 4,\n      \"txid\": \"766d85bbf4fa22bb30e976c9081276f43dbf517b8f8bf21b7b8bb8e57e910597\",\n      \"weight_WU\": 792,\n      \"vsize_vB\": 198,\n      \"allowed\": false,\n      \"reject_reason\": \"version\",\n      \"reject_details\": null\n    }\n  ],\n  \"version_2_control_block\": \"1a587260c85a91c3e5a5f4f1ff6fd4ff648183a1e25a671b76b1a168b1f682e0\",\n  \"version_4_policy_finding\": \"version 4 rejected for transaction version on this build\",\n  \"scope\": \"Stock node local admission with -acceptnonstdtxn=0. Hourglass tags and activation are outside this fixture. Peer relay, other Core builds, and miner policy require separate observations.\"\n}\nPASS benchmarks/hourglass_version_admission.json\n"
   }
 ]

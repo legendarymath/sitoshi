@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pinning is closed. R6.1's net-value rule needs 12,083 sat at p=2 (Z3 exact), and that amount is only the price of the wallet's extra vbytes. Deployment is still blocked. R6.3 gates only relay among upgraded nodes, so a single direct submission to any old node reaches all old miners at no cost on the upgraded chain. Every old-miner block then becomes invalid,",
+    "verdict_summary": "Turn 112 confirmed the parent and child together for 13,200 sat in first-block fees, a 7,200 sat gain over selecting ready payments individually. Both mined blocks used exactly 100,000,000 sat of modeled flow and collected 19,200 sat in total. This closes the signed four-payment fixture. The version 4 policy premise awaits its Core admission receipt, and nat",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 116
+    "decided_in_turn": 117
   }
 ]
