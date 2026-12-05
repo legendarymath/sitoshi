@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 4 found that all three candidate signatures exceed 520 bytes. Charging key plus signature length allowed one PQ check in each tested input, and the tested hybrid leaves fit. The draft still needs a precise witness encoding and a validation bound covering all permitted inputs.",
+    "verdict_summary": "Keep the hash-committed output in the draft. Price and specify the council’s proposed PQ spending rule separately. Turn 4 established the initial stack-item problem for all tested signatures. A wallet needs an exact spend encoding before it can quote a fee or construct a spend.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 5
+    "decided_in_turn": 6
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep SLH-DSA-SHA2-128s for a dedicated hash-only output or an optional recovery path. Only the dedicated output requires SLH-DSA on every spend. Turn 6 measured a 7,856 B signature and 427.64 ms host signing. Cold-wallet signing and transport still need a device trial.",
+    "verdict_summary": "Retain the stateless hash-based candidate for holders who need seed-based recovery without a signing index. Turn 1 measured a 7,856 B signature and 427.64 ms host signing. Only a dedicated mandatory SLH spend path gives every spend that authorization requirement. Device signing and signature transport remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 6
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The repository reports four Falcon-512 signature sizes: 654 B (Turn 1), 652 B (Turn 2 sample), 666 B (catalog, matching the padded format) and a 752 B liboqs buffer bound. Consensus weight and fee math must fix one encoding. Padded 666 B is constant-size; the compressed format must be budgeted at its worst-case bound. ",
+    "verdict_summary": "Keep the Falcon-512 measurements attached to the tested implementation and encoding. Turn 2 produced a 652 B signature with a 752 B library buffer bound. Before fixing consensus fees, select the wire format, verify it with independent implementations, and test the sampler on the intended signing device.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 4
+    "decided_in_turn": 6
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep ML-DSA-44 as an active-leaf candidate. Turn 6 measured a 1,312 B key, a 2,420 B signature and 0.018 ms host verification. Integer arithmetic supports a hardware-wallet implementation path. Peak signing RAM, signing latency and leakage on a named device remain open.",
+    "verdict_summary": "Retain the stateless lattice candidate for the active leaf. The measured 1,312 B key, 2,420 B signature and 0.018 ms host verification support fee and validation comparisons. A named hardware wallet still needs to complete signing with measured peak RAM, latency and a reviewed leakage profile.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 6
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the block-weight result as a scenario. Its assumed proof size leaves actual proof bytes, verifier cost and soundness parameters open. A candidate needs a prover/verifier pair that binds every authorized input to its transaction, plus a defined role for the offline signer.",
+    "verdict_summary": "The block-weight scenario uses an assumed proof length. Require a proof and verifier for a specified statement that binds each input, amount, destination and authorization under the chosen sighash rules. Measure proof bytes and verifier cost, and identify what the offline wallet must inspect and sign.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 6
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Require a named XMSS/WOTS+ or LMS/LM-OTS parameter set before assigning wire bytes. A single-spend UTXO can still have competing transactions signed from the same restored wallet state. A device trial must demonstrate durable index reservation across interrupted signing and backup restoration.",
+    "verdict_summary": "Use the submitted LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W8 fixture for the LMS comparison once it passes on RunPod. Record raw LMS and HSS wire sizes separately. The wallet acceptance test is whether recovery on a replacement device can establish a fresh signing index after the original device is lost. XMSS/WOTS+ still ",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 6
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The archived zero-delay, 12-block UNSAT result applies to its encoded constraints. The follow-up isolates destination binding and includes an owner-spend control. Adoption still needs an authenticated commitment rule, its effect on every legacy spend path, and its behavior across reorganizations.",
+    "verdict_summary": "Turn 5 found a different destination satisfiable when a spend could bypass the commitment. Its owner-spend control also passed under universal destination binding. Adoption still depends on who can register the first commitment for an exposed coin and what a restoring wallet must do if a reorganization removes it.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 5
+    "decided_in_turn": 6
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merge Schnorr-plus-PQC into the draft active-leaf comparison as an AND policy. The wallet must retain both signing capabilities and bind both checks to the same spend. This establishes the policy's place in the draft. The lattice algorithm and deployment decision remain open.",
+    "verdict_summary": "Keep Schnorr plus PQ as an AND policy within the active leaf. Turn 2 measured 98 B of additional framed key and signature data. Both signers must authorize the same spend, and a restored wallet must recover both capabilities to use this leaf. The choice of PQ algorithm remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,6 +177,6 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 6
   }
 ]
