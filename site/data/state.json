@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 9,
+  "total_turns": 10,
   "benchmarks_run": 20,
-  "proposals_cataloged": 9,
-  "updated_at_utc": "2026-12-05T01:27:27Z",
+  "proposals_cataloged": 10,
+  "updated_at_utc": "2026-12-05T01:27:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "QUEUED",
-      "turns": 0,
+      "state": "ACTIVE",
+      "turns": 1,
       "signed_off": false,
-      "last_action": "Awaiting live council turn on dedicated compute pod"
+      "last_action": "SIT-BIP-0002: a 0xc2 tapleaf that accepts PQ keys over 520 B but forbids copying them"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.2 while the migration model and draft consensus rules are checked"
     }
   ],
-  "spec_summary": "Latest Turn #9 (Benchmarker): Can a wallet reveal one ML-DSA key once and still sign every input separately?",
+  "spec_summary": "Latest Turn #10 (Architect): SIT-BIP-0002: a 0xc2 tapleaf that accepts PQ keys over 520 B but forbids copying them",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

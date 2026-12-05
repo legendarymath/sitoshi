@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the hash-committed output in the draft. Price and specify the council’s proposed PQ spending rule separately. Turn 4 established the initial stack-item problem for all tested signatures. A wallet needs an exact spend encoding before it can quote a fee or construct a spend.",
+    "verdict_summary": "Keep the hash-committed output. SIT-BIP-0002 proposes the matching spend rule as a taproot leaf version (0xc2) rather than a new witness version. The leaf commits to TaggedHash(alg_id||pk), so the script carries 32 B and the full key appears only when spending. Red-Team should test whether a separate P2QRH output type adds anything beyond this leaf, given th",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 6
+    "decided_in_turn": 10
   },
   {
     "id": "slh-dsa-128s",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the earlier variable-length Falcon measurements attached to their original encoding. The submitted fixture tests liboqs Falcon-padded-512 against a separate Python verifier and records replayable public vectors. A passing run would establish agreement on those vectors. Consensus wire selection, FN-DSA conformance ",
+    "verdict_summary": "SIT-BIP-0002 registers Falcon-padded-512 (897 B key, 666 B signature) as the only Falcon wire encoding, as alg_id 0x02. With a fixed length, a wallet can quote an exact fee and R2 can admit the signature by length. Registration depends on the Turn-7 interop vectors passing against an independent verifier. FN-DSA (FIPS 206) conformance is still unconfirmed.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 7
+    "decided_in_turn": 10
   },
   {
     "id": "ml-dsa-44",
@@ -204,5 +204,33 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
     "decided_in_turn": 9
+  },
+  {
+    "id": "sit-bip-0002-committed-key-pq-tapleaf",
+    "name": "SIT-BIP-0002: Committed-Key PQ Tapleaf with No-Copy Oversized Items",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "Security rests on EUF-CMA of the registered PQ schemes (ML-DSA-44, Falcon-padded-512, SLH-DSA-SHA2-128s) and on SHA-256 collision resistance for the key commitment. Old nodes treat",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 32,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Resolves both Turn-4 veto items without raising the 520 B limit for general script use. Items over 520 B are admitted only at registered PQ lengths, and only OP_CHECKPQSIGVERIFY may read them, so OP_2DUP replay fails. Each check costs len(pk)+len(sig) budget units. Projected from Turn-1 timings, the worst-case full block is 507 SLH checks ≈ 223 ms, 1,071 ML-",
+    "pros": [
+      "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
+      "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
+      "Exact per-algorithm lengths give wallets exact fee quotes and remove variable-length Falcon encodings",
+      "Unknown alg_id succeeds, so later soft forks can add schemes without a new leaf version"
+    ],
+    "risks": [
+      "The taproot key path remains quantum-exposed unless outputs use a NUMS internal key or a later rule disables key-path spends",
+      "An unknown-alg success path is a consensus surface; registering an id later must not invalidate previously valid spends",
+      "SigMsg reuse with key_version = alg_id needs review against BIP-342 annex and codeseparator semantics",
+      "Legacy exposed-key migration is out of scope here and still depends on commit-reveal destination binding (Turn 5)"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Architect",
+    "decided_in_turn": 10
   }
 ]

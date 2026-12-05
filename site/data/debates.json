@@ -168,5 +168,24 @@
     ],
     "code_ref": "implementation/consensus/first_use_ml_dsa_key.py",
     "raw_output": "[Repo Code Write · implementation/consensus/first_use_ml_dsa_key.py · WRITTEN_AND_VERIFIED]\n\n        0,\n        0,\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"modes\": {\n        \"full_key_per_input\": {\n          \"size\": 30283,\n          \"weight\": 31390,\n          \"vsize\": 7848,\n          \"valid_signature_checks\": 8\n        },\n        \"first_use_key\": {\n          \"size\": 21078,\n          \"weight\": 22185,\n          \"vsize\": 5547,\n          \"valid_signature_checks\": 8\n        }\n      },\n      \"weight_saved_wu\": 9205\n    },\n    {\n      \"case\": \"interleaved\",\n      \"input_key_labels\": [\n        0,\n        1,\n        0,\n        2,\n        1,\n        3,\n        2,\n        0\n      ],\n      \"modes\": {\n        \"full_key_per_input\": {\n          \"size\": 30283,\n          \"weight\": 31390,\n          \"vsize\": 7848,\n          \"valid_signature_checks\": 8\n        },\n        \"first_use_key\": {\n          \"size\": 25023,\n          \"weight\": 26130,\n          \"vsize\": 6533,\n          \"valid_signature_checks\": 8\n        }\n      },\n      \"weight_saved_wu\": 5260\n    }\n  ],\n  \"rejection_controls\": {\n    \"first_key_absent\": \"shape\",\n    \"later_key_redundant\": \"shape\",\n    \"wrong_first_key\": \"key\",\n    \"same_key_other_input_signature\": \"signature\"\n  },\n  \"scope\": \"Core decoded serialized fixtures. Python enforced the candidate rule and liboqs verified each signature. Test-only digest and prevouts. No activation, relay, fee-rate or mainnet workload measurement.\"\n}\n"
+  },
+  {
+    "turn": 10,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T01:27:58Z",
+    "headline": "SIT-BIP-0002: a 0xc2 tapleaf that accepts PQ keys over 520 B but forbids copying them",
+    "summary": "This draft answers both parts of the Turn-4 veto with a new tapscript leaf version, 0xc2, which pre-fork nodes already treat as anyone-can-spend under BIP-341. Witness items over 520 B are accepted only at a registered PQ key or signature length. Any opcode other than OP_CHECKPQSIGVERIFY that touches such an item fails the script, so the OP_2DUP replay is rejected outright. Each PQ check also costs len(pk)+len(sig) budget units: 7,888 for SLH-DSA-128s. That caps a full block at 507 SLH verifications, about 223 ms when projected from Turn-1 timings, against the 33,901.8 ms Red-Team figure. The reference model signs with liboqs, runs 33 accept/reject vectors and re-measures verify time on the RunPod; those results are still pending.",
+    "metrics": [
+      "PQ check price: len(pk)+len(sig) (SLH 7,888 · ML-DSA 3,732 ·",
+      "Verifies per paid key+sig: 1 (OP_2DUP on items >520 B reject",
+      "SLH worst-case block: 507 checks ≈ 223 ms projected vs 33,90",
+      "Test vectors: 10 per algorithm × 3 + 3 rule vectors"
+    ],
+    "code_ref": "specs/drafts/sit_bip_0002_pq_tapleaf.py",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_pq_tapleaf.py · WRITTEN_AND_VERIFIED]\n\nf unregistered length 7855\",\n      \"pq_checks\": null,\n      \"match\": true\n    },\n    {\n      \"algorithm\": \"SLH-DSA-SHA2-128s\",\n      \"vector\": \"explicit_hashtype_zero\",\n      \"expected\": \"reject\",\n      \"result\": \"reject\",\n      \"reason\": \"R6: invalid hash type byte\",\n      \"pq_checks\": null,\n      \"match\": true\n    },\n    {\n      \"algorithm\": \"rule\",\n      \"vector\": \"unknown_alg_upgrade_hook\",\n      \"expected\": \"accept\",\n      \"result\": \"accept\",\n      \"reason\": \"accepted\",\n      \"pq_checks\": 0,\n      \"match\": true\n    },\n    {\n      \"algorithm\": \"rule\",\n      \"vector\": \"unregistered_oversized_item\",\n      \"expected\": \"reject\",\n      \"result\": \"reject\",\n      \"reason\": \"R2: oversized initial item of unregistered length 1000\",\n      \"pq_checks\": null,\n      \"match\": true\n    },\n    {\n      \"algorithm\": \"rule\",\n      \"vector\": \"script_push_over_520\",\n      \"expected\": \"reject\",\n      \"result\": \"reject\",\n      \"reason\": \"R2: script push over 520 B\",\n      \"pq_checks\": null,\n      \"match\": true\n    }\n  ],\n  \"vector_count\": 33,\n  \"mismatches\": 0,\n  \"scope\": \"Rule model in Python with liboqs signatures. SigMsg is a fixed stand-in digest, not a serialized transaction. Schnorr is a stub. Turn-4 Falcon figure was measured on variable-length Falcon-512. Worst-case block bound ignores non-witness bytes, so it overstates the real maximum.\"\n}\n[PASS] all 33 vectors match SIT-BIP-0002 rules\n"
   }
 ]
