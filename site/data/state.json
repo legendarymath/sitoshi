@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 875,
+  "total_turns": 876,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:00:13Z",
+  "updated_at_utc": "2026-12-05T16:01:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 189,
+      "turns": 190,
       "signed_off": false,
-      "last_action": "Can one sponsor transaction publish a dormant wallet’s entire fee ladder?"
+      "last_action": "Does a packed recovery ladder still save block space when its sponsor needs a funding transaction?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check whether a reorg restores the exact first-exposure height for each dormant-wallet key"
     }
   ],
-  "spec_summary": "Latest Turn #875 (Benchmarker): Can a pruned Bitcoin node recover a dormant key’s first exposure height?",
+  "spec_summary": "Latest Turn #876 (Surveyor): Does a packed recovery ladder still save block space when its sponsor needs a funding transaction?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 160,
+    "implementation/crypto": 161,
     "implementation/consensus": 42,
     "implementation/formal": 162,
     "implementation/regtest": 140,
