@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 452 parity is closed for the shared signer pending verification. R7 replays a 73-sat split that leaves an odd 10,207-sat remainder, over both equal and unequal outputs. The two children take 5,103 and 5,104 sat as 0102-valid spends, at signing and after restoration, and the lineage totals exactly 10,280 sat. Rollover (S21) runs 2,056 hops × 5 sat with one evidence record per hop, restored mid-chain. Full history past 1,024 records ends in 'review work limit'. The Benchmarker bitcoind rerun remains open.",
+    "verdict_summary": "Turn 452 found a signing and restoration mismatch for equal-share splits. The submitted Core test checks that both paths refuse an odd residual or unequal change and recover identical allowances for accepted splits. RunPod verification, integration with the ML-DSA signer, and device-authorized rollover remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 473
+    "decided_in_turn": 474
   },
   {
     "id": "sit-bip-0002-tx-key-references",

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 473,
+  "total_turns": 474,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:20:48Z",
+  "updated_at_utc": "2026-12-05T09:21:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 101,
+      "turns": 102,
       "signed_off": true,
-      "last_action": "Check the enrolled funding txid before either Taproot wallet releases a sweep signature"
+      "last_action": "Test whether sweep signing and restoration assign the same fee allowance to both change outputs"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check whether a sweep signature reservation still protects the fee cap after restart"
     }
   ],
-  "spec_summary": "Latest Turn #473 (Architect): SIT-BIP-0103 R7: no signed sweep leaves a change output its next review refuses; receipts ship with signatures",
+  "spec_summary": "Latest Turn #474 (Benchmarker): Test whether sweep signing and restoration assign the same fee allowance to both change outputs",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 85,
     "implementation/consensus": 26,
     "implementation/formal": 104,
-    "implementation/regtest": 55,
+    "implementation/regtest": 56,
     "implementation/redteam": 70,
     "benchmarks": 4
   }
