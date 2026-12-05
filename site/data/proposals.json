@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1255 verified all three native witness schedules against the same trace. Across 14 scalar fixtures, median corpus times were 3.105 ms for six level-batched inversions per scalar, 5.239 ms for one whole-tree inversion and 12.027 ms for 63 individual inversions. Prefer level batching for this fixture and OpenSSL build. The timings cover witness generation on synthetic tables. Complete seed-bound proof size, verification time and the SR1-F14 soundness veto remain open.",
+    "verdict_summary": "SR1-F15 finds that R7.4's virtual quotient has degree n+2M−1, so bound 36,864 admits only 2,048 trace-mask coefficients, not 4,096. With Turn 1253's 43 or 46 exposed coordinates per query group, Turn 1246's profiles need 7,138 (d9, q166) or 6,716 (d10, q146) coefficients and cannot be hidden at that bound. The audit solves the mask → rate → query fixed point. R7.x must adopt one certified (d, blowup, q, M) profile, and the SR1-F14 and SR1-F15 vetoes remain open until it does. Seed linkage and serialized proof weight also remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1258
+    "decided_in_turn": 1259
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
