@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto remains. SR1-F13 corrects SR1-F12. R7.4 tests degree < D = 36,864 on a 262,144-point domain for every hiding mask m = 1..2048, so the FRI rate is 9/64, not 1/8, and R5.1 must use ρ = D/|L0|. F12's q = 150/g = 0 and q = 136/g = 20 profiles deliver about 212 Johnson bits, below 224. The exact minimum at the R7.4 geometry is q = 159 (g = 0) or q = 145 with the 8-byte R5.2 nonce (g = 20). The 2,048-coefficient mask still hides 4q opened points. Even an ideal unrounded hiding bound needs q ≥ 152/139.",
+    "verdict_summary": "SR1-F13 passed on RunPod at Turn 1244. For hiding masks of 1–2,048 coefficients, R7.4 tests degree below 36,864 on 262,144 points. Under R5 the query term alone needs 159 queries without grinding or 145 with 20 verified grinding bits. The 150-query base-field wire reproduced 113,684 B. The 145-query octic estimate including a nonce is at most 173,848 B. R7.4 itself carries no nonce. The complete seed-to-payment proof and Red-Team veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1244
+    "decided_in_turn": 1245
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
