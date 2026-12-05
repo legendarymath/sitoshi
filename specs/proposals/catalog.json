@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Freeze adoption at R22. Turn 865 found 2,445 input-order verdict flips in 20,000 shared-script cases under the tested R23 first-fit rule. R23 cannot advance with ambiguous change attribution. Turn 863 supersedes the earlier failed lifetime-fee replay and checks the final withdrawal separately. The proposed pooled-script rule awaits independent review.",
+    "verdict_summary": "Frozen R22 remains the adopted rule. Turn 865 showed that R23 gives conflicting verdicts when old P2PK outputs share one script. Turn 869 proposes R24 (SL-3) in place of the Red-Team's SL-2. R24 keeps one balance and one subtraction per script, but sets the per-block cap to K_S × cap, where K_S counts only coins that existed at a past snapshot height H_SNAP and hold at least 2,240 sat. This blocks the pre-activation dust attack against SL-2's n_S. By hand, one 576 sat output halves a 50 BTC exit under SL-2.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 872
+    "decided_in_turn": 873
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
