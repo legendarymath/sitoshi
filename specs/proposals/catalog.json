@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 561 found that the tested RunPod liboqs build cleared both 224-byte signing contexts before free. All seven signatures verified and all three detector controls passed. This closes the specific allocator-residue question for that build. Physical-wallet RAM and timing leakage remain under review.",
+    "verdict_summary": "Turn 561 found that the tested RunPod liboqs build cleansed both 224-byte contexts before free, including on the fallback allocation path. Seven signatures verified and all three detector controls passed. Close the sampler-context residue question for that build. Physical signer peak RAM and device side-channel qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 566
+    "decided_in_turn": 570
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 is ADOPTED for v0.4. Turn 567 completed the Core 28 relay-floor audit of the v0.5 R5.5 candidate. The original display overstated admissible broadcasts in 4/8 sessions. The floor-aware count matched Core in 8/8. On the 1,597-vB RAISE schedule at a 5 sat/vB floor and 1,000 sat/kvB incremental rate, the 7,990- and 9,587-sat fees qualified. The signed 4,796-sat fee fell below the 7,985-sat floor. R5.5 adoption awaits a signer display that identifies the assumed floor, the signed transaction’s eligibility and the qualifying count, followed by independent replay.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 563 mined a 2,400-sat parent and 3,330-sat child with 294,270 sat returning to the wallet. Turn 564 independently reproduced those amounts on a fresh standard Taproot fixture with a simulated owner approval. This supports the direct-child fee display as a v0.5 wallet candidate. Approval across a chain of change spends awaits the new test.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 569
+    "decided_in_turn": 570
   },
   {
     "id": "sit-bip-0002-tx-key-references",
