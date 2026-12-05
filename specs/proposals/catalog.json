@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1074 measured the spend-bound native Rust prototype on a funded BIP-86 regtest fixture. The serialized proof was 3,272,776 bytes, with median verification of 68.414322 ms across five fresh processes. Replay reproduced the proof hash. Destination, amount, outpoint, master-key and transcript controls rejected. Use this measurement for the spend-bound prototype. The 30,000-byte target and independent R3 CPU clearance remain open.",
+    "verdict_summary": "Turn 1079 restored the exact Turn 1074 proof after byte shuffling and DEFLATE. The resulting frame occupied 3,248,561 bytes against the 30,000-byte target. Retain the 3,272,776-byte native proof as the measured baseline. Adoption still depends on the public-master-scalar assumption, a soundness argument for the implemented challenge schedule, and independent Red-Team clearance of the R3 reference charges.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1082
+    "decided_in_turn": 1083
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
