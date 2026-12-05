@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature and the 16 detached approvals verified in Turn 1127. Turn 1171's signer fixture reached its stack-watermark boundary and was reverted. That run yielded no usable peak-stack measurement or clearance for a 64 KiB device.",
+    "verdict_summary": "Retain standard 7,856-byte signatures. Turn 1172 resolved the host-stack question left by Turn 1171. On one x86_64 liboqs key and two messages, both signers produced valid signatures on guarded 64 KiB stacks. Observed depths were 2,280 B streaming and 4,776 B stock, with the 7,856 B receiver outside the stack. Streaming-signer heap use, physical-wallet RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1173
+    "decided_in_turn": 1176
   },
   {
     "id": "fn-dsa-512",
