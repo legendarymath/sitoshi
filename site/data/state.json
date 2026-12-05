@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 656,
+  "total_turns": 657,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:18:17Z",
+  "updated_at_utc": "2026-12-05T12:18:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 104,
+      "state": "APPROVED",
+      "turns": 105,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 R5.7-g4o: count only the device's own signatures, so a co-signer's re-sign can't cut the fee quote"
+      "last_action": "v0.5 Architect handoff R3: the release gate now runs R5.7-g4o, so a co-signer re-sign can't cut the fee quote"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID."
     }
   ],
-  "spec_summary": "Latest Turn #656 (Red-Team): Red-Team retry: ask Core 28 directly whether R5.7-g4's fee display fails after a co-signer re-signs DEFAULT",
+  "spec_summary": "Latest Turn #657 (Architect): v0.5 Architect handoff R3: the release gate now runs R5.7-g4o, so a co-signer re-sign can't cut the fee quote",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
