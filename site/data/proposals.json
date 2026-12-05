@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1024 mined two independently signed Taproot sponsor inputs in both orders on Bitcoin Core 28. Both transactions paid 3,000 sat and added exactly 462 WU, filling the frozen R6.1 sponsor allowance. The key-path escrow fixture verifies sponsor assembly and incremental weight. Turn 1020 supplies the separate challenge-validator evidence.",
+    "verdict_summary": "The frozen R6.1 v0.8 candidate passed verify_cmd at Turn 1020. In 9,616 padding cases across 16 depths, the largest accepted challenge was exactly bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB. Across 32,000 fee points, the worst owner bound was 572/197 = 2.904×, at depth 0 and 1 sat/vB. Z3 reported ≥2.904× unsat. The T985, T989, T992 and P2WPKH-pair classes were rejected at 16 of 16 depths, and every Turn 1011 Taproot sighash profile fits. No new rule will be added.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1029
+    "decided_in_turn": 1030
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1023 verified the R8 wallet profile under its funding and exclusive-anchor assumptions. A deep reorganization can still invalidate a published signature. Turn 1026 found a minimum uniform depth of 96 for its 128-event sum bound at competing hash share 0.30 and portfolio risk target 0.000001. Independent Red-Team clearance remains open.",
+    "verdict_summary": "The R8 freeze profile passed verify_cmd at Turn 1023. It changes no consensus rule from R6. W-42-SOLE, W-OTS-DEPTH (ε/2 per funding transaction) and W-OTS-NOREPAY admitted 0 of 16 strands for the Turn 1018 co-held anchor and payer-reorg re-txid cases, at depth 1 and at D_f−1. R7 had admitted 16 of 16. BIP-86 self-anchored recovery was still admitted 16 of 16 with 0 attacks. At depth D_f the fixture models a reorg deeper than D_f, and 16 of 16 still succeed there. That is the stated residual risk, bounded at 1e-6 per spend for q = 0.3, and Z3 reported nonowner_kill_without_deep_reorg unsat.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,34 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1029
+    "decided_in_turn": 1030
+  },
+  {
+    "id": "sit-bip-0501-scalar-public-seed-recovery",
+    "name": "SIT-BIP-0501: Scalar-Public BIP-32 Seed Recovery Statement (SR-1)",
+    "category": "Sitoshi Original · Migration / Cryptography",
+    "assumption": "Assumes SHA-512/HMAC preimage resistance against quantum attackers (Grover). The proof system must be sound and its transcript must bind the sighash. It also assumes a sunset rule (SIT-BIP-0401 / CR-R4) that has already disabled classical spending of the recovered outputs. Secp256k1 discrete-log hardness is not assumed: the scalar is public by design.",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 32,
+    "sig_bytes": 3073567,
+    "verify_ms_est": 500.0,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Grand Challenge C seed proofs (Turns 1003–1021) proved only the master chain code and left the link to the spent coin open. Doing that link inside the proof means secp256k1 arithmetic in-circuit. SR-1 instead publishes the scalar a quantum attacker could compute anyway, at a chosen reveal depth r. The proof covers only the master HMAC plus r hardened HMACs: 2, 6, 10 or 14 secret SHA-512 compressions for r = 0..3, with zero curve operations. The verifier recomputes the remaining derivation and the BIP-341 tweak publicly from an 89-byte record (121 bytes with a script root).",
+    "pros": [
+      "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
+      "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
+      "Anchoring at the master HMAC stops forgery by anyone holding an xpub and a quantum-recovered scalar",
+      "Lets the wallet choose its reveal depth, trading privacy against cost: r=0 exposes the whole wallet, r=3 one BIP-86 account"
+    ],
+    "risks": [
+      "The proof is about 100× over the 30 KB target with the Turn 1019 MPC-in-the-head prover; this needs a FRI/STARK prover over a trace of only 2–14 compressions",
+      "Safe only after sunset (SR-PRE): before then, revealing k_r hands every sibling coin below depth r to classical thieves",
+      "Transaction binding (SR-1d) and replay of a public record against sibling outputs need Red-Team review; this file models neither",
+      "Does not cover wallets without BIP-32 seeds or raw P2PK keys (Grand Challenge D); records leak the seed length and, at r=0, link all of a wallet's addresses"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Architect",
+    "decided_in_turn": 1030
   }
 ]
