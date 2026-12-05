@@ -350,7 +350,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 22 packed 992 ML-DSA checks in the fanout fixture. Turn 28 verified that a 4,000,000-unit meter charging 3,732, 1,563 and 7,888 units per ML-DSA, Falcon-padded and SLH-DSA check respectively stays below 1.11 normalized honest blocks for any modeled mixture. Mixed-scheme implementation and elapsed-time measurements remain open.",
+    "verdict_summary": "Turn 28 proved that mixtures admitted by the meter stay below 1.11 honest blocks under its check-count normalization. Turn 30 failed verification and supplied no timing receipt. The retry measures single-threaded signature verification under both accounting rules. End-to-end block validation remains open.",
     "pros": [
       "Preserves Turn 9's 5,260 WU wire saving on the eight-input interleaved fixture while accounting for all eight checks.",
       "A node can total the integer verification charges independently of whether its local key cache hits."
@@ -362,7 +362,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 31
+    "decided_in_turn": 33
   },
   {
     "id": "sit-bip-0103-distinct-schnorr-shared-mldsa",

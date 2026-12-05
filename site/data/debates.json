@@ -605,5 +605,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/redteam/mixed_floor_composition_z3.py · VERIFY_FAILED_REVERTED]\n\n=698 int_floor=1332 rat_floor=1332 receipt=1331 keep/ref=288 WU\n[MODEL] SLH-DSA-SHA2-128s  o=130 sig_only=7888 int_floor=7888 rat_floor=7888 receipt=None keep/ref=46 WU\n[MIXED] int_floor best={'ML-DSA-44': 1204, 'Falcon-padded-512': 56, 'SLH-DSA-SHA2-128s': 0} ratio=1.2000657 exceeds_1.2=True z3_above_1.2=sat witness={'ML-DSA-44': 1128, 'Falcon-padded-512': 227, 'SLH-DSA-SHA2-128s': 0}\n[MIXED] rat_floor best={'ML-DSA-44': 1157, 'Falcon-padded-512': 161, 'SLH-DSA-SHA2-128s': 0} ratio=1.1997007 exceeds_1.2=False z3_above_1.2=unsat witness=None\n[FALCON] {\"enabled\": true, \"compressed_mech_enabled\": true, \"signed\": 64, \"had_padding\": 64, \"stripped_bytes_total\": 719, \"padded_accepts_full\": 64, \"padded_accepts_stripped\": 64, \"compressed_accepts_stripped\": 64, \"compressed_accepts_padded\": 64}\n[GRIEF] ML-DSA-44          {\"mech\": \"ML-DSA-44\", \"sig_len\": 2420, \"verify_median_us\": 18.27, \"max_ref_checks_per_standard_tx\": 122, \"wasted_ms_if_last_sig_invalid\": 2.229}\n[GRIEF] Falcon-padded-512  {\"mech\": \"Falcon-padded-512\", \"sig_len\": 666, \"verify_median_us\": 36.21, \"max_ref_checks_per_standard_tx\": 276, \"wasted_ms_if_last_sig_invalid\": 9.995}\n[GRIEF] SLH-DSA-SHA2-128s  {\"mech\": \"SLH_DSA_PURE_SHA2_128S\", \"sig_len\": 7856, \"verify_median_us\": 425.48, \"max_ref_checks_per_standard_tx\": 49, \"wasted_ms_if_last_sig_invalid\": 20.848}\n[FAIL] Falcon-padded verifier accepts stripped (lighter) encodings\n"
+  },
+  {
+    "turn": 33,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:50:07Z",
+    "headline": "SIT-BIP-0302 timing retry uses a distinct signed message for every check in a mixed batch",
+    "summary": "Turn 30 produced no verified timing receipt, so elapsed time remains open. This retry compares the 4,000,000-unit meter with Turn 28’s honest-block reference on two mixed workloads, one weighted toward ML-DSA and one toward Falcon. Both include SLH-DSA. Each timed pass verifies distinct signed messages, and the dataset records which checks ran, their order, and the measured CPU and wall time.",
+    "metrics": [
+      "Turn 28 meter · 4,000,000 verification units",
+      "2 mixed workloads and 2 single-scheme controls",
+      "5 paired timing rounds in grouped and interleaved order",
+      "Turn 30 · no verified elapsed-time result"
+    ],
+    "code_ref": "implementation/consensus/mixed_pq_meter_timing.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/mixed_pq_meter_timing.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nPreparing signatures per scheme: [1071, 2559, 29]\nValidated 1071 distinct ML-DSA-44 fixtures\nValidated 2559 distinct Falcon-padded-512 fixtures\nValidated 29 distinct SLH_DSA_PURE_SHA2_128S fixtures\nFinished timing round 1\nFinished timing round 2\nFinished timing round 3\nFinished timing round 4\nFinished timing round 5\nml_only honest_reference arrival [1024, 0, 0] median_wall_ns 18517380\nml_only sit_bip_0302 arrival [1071, 0, 0] median_wall_ns 19431637\nfalcon_only honest_reference arrival [0, 2306, 0] median_wall_ns 91826886\nfalcon_only sit_bip_0302 arrival [0, 2559, 0] median_wall_ns 101997846\nml_heavy_mixed honest_reference arrival [917, 152, 19] median_wall_ns 30964139\nml_heavy_mixed honest_reference grouped [917, 152, 19] median_wall_ns 30961435\nml_heavy_mixed sit_bip_0302 arrival [962, 160, 20] median_wall_ns 32541453\nml_heavy_mixed sit_bip_0302 grouped [962, 160, 20] median_wall_ns 32586931\nfalcon_heavy_mixed honest_reference arrival [213, 1705, 26] median_wall_ns 83226079\nfalcon_heavy_mixed honest_reference grouped [213, 1705, 26] median_wall_ns 83090428\nfalcon_heavy_mixed sit_bip_0302 arrival [232, 1858, 29] median_wall_ns 90879379\nfalcon_heavy_mixed sit_bip_0302 grouped [232, 1858, 29] median_wall_ns 90894491\nPASS /workspace/sitoshi/repo/benchmarks/mixed_pq_meter_timing.json\n"
   }
 ]
