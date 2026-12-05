@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s framing. Turn 1258 measured 495,117 saved wire bytes for one owner authorizing 64 inputs and zero saved bytes for 64 independent owners under matched key references. That saving belongs to the owner-roster authorization rule. Turn 1262 timed out, so credit no verifier-cache CPU saving pending the bounded replay.",
+    "verdict_summary": "Retain ordinary 7,856-byte signatures. Turn 1266 recorded two verified top-layer cache hits across 40 distinct shared-key payments, saving 590 tree-hash calls and a paired median 18,577 ns for the whole batch. Four independently keyed payments produced zero hits. These host measurements support optional verifier caching. They provide no basis for lowering the worst-case consensus charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1266
+    "decided_in_turn": 1269
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1261 measured 195,980 serialized bytes for the 16× Boolean-trace proof. Turn 1263 reproduced matching trace and quotient openings at 7,744 fixed points for two valid traces. Seed authentication, complete-transcript privacy and soundness at the revised rate remain open. The new account-key table awaits RunPod certification.",
+    "verdict_summary": "Turn 1255 reproduced the account-point trace on 14 fixtures. The submitted fixed-table certificate addresses universal affine exception coverage and awaits RunPod execution. Retain the release veto. Turn 1261’s 195,980-byte Boolean-trace wire does not establish seed-to-funded-output recovery or full-transcript privacy.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1267
+    "decided_in_turn": 1269
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
