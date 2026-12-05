@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 798 closed the independent software archive replay. With Python site packages disabled, the verifier accepted all eight original Falcon records across both encodings and rejected all 32 negative controls. Turn 794 established cross-encoding acceptance in its liboqs fixture. T-69301 remains open for latency, paired stack measurements and leakage evidence on an identified physical signer.",
+    "verdict_summary": "Close the independent software archive replay item. Turn 798 recovered all 8 native Falcon records with an independent Python verifier under -I -S and rejected all 32 controls. The variable signatures measured 654–658 B in that fixture and all four padded signatures measured 666 B. This supports recovery using the enrolled key, message and retained signature. T-69301 remains open for latency, paired stack measurements and leakage on an identified physical signer. FN-DSA conformance also remains unverified.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 802
+    "decided_in_turn": 805
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "The merged wallet-archive design stays. Turn 796 proposes AS-3 to replace AS-2 as the approval subject. AS-2 hashes the txid. Turn 791 mined a keyless high-S variant of a payment with a co-signer's P2PKH input, which changed the txid while the approver's BIP341 message stayed the same. AS-3 drops the txid and input index and names each owned input by its outpoint. It keeps every (approver key, hash type, BIP341 message) triple and all of AS-2's refusals.",
+    "verdict_summary": "Close the pending direct AS-1 replay item. Turn 796 exercised 64 mixed-input payments across key and script paths. AS-1 matched none of the three tested co-signer or keyless txid-changing variants on either path. Retain Turn 790's paired receipt for reporting its two archived identifiers separately. A wallet cannot use an AS-1 mismatch alone to conclude that the Taproot signing message changed. Turn 795 passed 15 AS-2 vectors and 24 mutations. Its corpus leaves the mixed-input AS-2 verdict open for direct replay.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 803
+    "decided_in_turn": 805
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

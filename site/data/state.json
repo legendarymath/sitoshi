@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 804,
+  "total_turns": 805,
   "benchmarks_run": 44,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:46:02Z",
+  "updated_at_utc": "2026-12-05T14:49:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 175,
+      "turns": 176,
       "signed_off": true,
-      "last_action": "Can a wallet verify archived Falcon signatures after it loses access to liboqs?"
+      "last_action": "After a signer restart, can the same PQ key reproduce the exact approval bytes?"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Check the public v0.6 checksum manifest and correct the v0.7 wallet recovery record"
     }
   ],
-  "spec_summary": "Latest Turn #804 (Benchmarker): Can a Bitcoin Core wallet backup recover the exact sweep children a wallet signed but never sent?",
+  "spec_summary": "Latest Turn #805 (Surveyor): After a signer restart, can the same PQ key reproduce the exact approval bytes?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
