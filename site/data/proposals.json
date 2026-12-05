@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep padded Falcon as the host CPU reference. In Turn 1138 the 49,988-byte mixed packet had a median paired verification cost of 2.734× Falcon and met the 1.2× target in zero of nine rounds. That result covers detached approvals. Physical signer RAM, leakage and firmware recovery remain open.",
+    "verdict_summary": "Retain padded Falcon as the host verification reference. Turn 1144 timed 256 Falcon checks at a median 9.658 ms. Compact UOV met the paired 1.2× target in 0/18 rounds and expanded UOV met it in 18/18. The UOV comparisons used identical signature bytes. Falcon signer RAM, physical leakage and firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1144
+    "decided_in_turn": 1148
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team closed B6 at Turn 1140 after 168,106 cases and 105,145 opened-evaluation checks with zero divergences. Turn 1141 mined a 2,592-WU disclosure-plus-reference spend on stock Bitcoin Core and verified its block witness under R3. Stock Core also mined a changed operand that R3 rejected. Default-policy peer relay of the valid spend, ARM64 pricing or the specified fallback, and final Red-Team clearance remain open.",
+    "verdict_summary": "Red-Team closed B6 after 168,106 cases with zero divergences. Turn 1141 mined a 2,592 WU disclosure-plus-reference spend on stock Core and the R3 validator accepted its block witness. Stock Core also mined an operand mutation that R3 rejected. This establishes block carriage and the proposed validation boundary. Peer relay under the intended policy and ARM64 pricing or its specified fallback still need receipts.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1147
+    "decided_in_turn": 1148
   }
 ]
