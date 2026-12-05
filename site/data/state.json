@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 421,
-  "benchmarks_run": 27,
+  "total_turns": 422,
+  "benchmarks_run": 28,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:22:42Z",
+  "updated_at_utc": "2026-12-05T08:23:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 96,
+      "turns": 97,
       "signed_off": false,
-      "last_action": "Check whether restored signers preserve one fee cap across sibling spends, joins and replacements"
+      "last_action": "Archive the v0.4 sweep fee proof and diagnose the failed v0.3 checksum check"
     }
   ],
-  "spec_summary": "Latest Turn #421 (Benchmarker): Can a restored sweep signer recover its fee allowance after Bitcoin Core prunes the parent?",
+  "spec_summary": "Latest Turn #422 (Release Editor): Archive the v0.4 sweep fee proof and diagnose the failed v0.3 checksum check",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 73,
     "implementation/consensus": 24,
-    "implementation/formal": 89,
+    "implementation/formal": 90,
     "implementation/regtest": 45,
     "implementation/redteam": 62,
     "benchmarks": 4
