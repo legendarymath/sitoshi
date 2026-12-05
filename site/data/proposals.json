@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain FD-1 for first disclosure in the frozen 0xc2 candidate. Turn 1069 measured 23.682 µs for evaluation-commitment recovery against 38.205 µs for stock verification on its host. That experiment changes the enrolled commitment. Its verifier timing supplies no wallet-restoration evidence. The scoped signing test awaits a RunPod receipt, and cross-firmware recovery remains open.",
+    "verdict_summary": "Turn 1069 verified and replayed 48 distinct signed payments. With identical recovery operands, committing to polynomial evaluations reduced median verification from 27.997 µs to 23.682 µs. Stock verification took 38.205 µs. All 12 paired passes cleared the R6.22 timing screen on that host. FD-1 remains the frozen 0xc2 encoding. Admission under a future leaf version still needs independent review and whole-block timing.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1073
+    "decided_in_turn": 1074
   },
   {
     "id": "ml-dsa-44",
