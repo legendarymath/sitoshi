@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 835 completed the paired host signing benchmark on identical keys and messages for both Falcon encodings. This supplies host stack, allocator-visible heap and signing latency evidence. Keep both encodings distinguishable in archives. Physical-signer validation, leakage evaluation and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 835 verified the paired host benchmark. Falcon-padded-512 touched at most 49,504 stack bytes in untracked runs, peaked at 224 live requested heap bytes in tracked runs, and had a median signing time of 0.210753 ms. Falcon-512 measured 49,536 bytes, 224 bytes, and 0.208440 ms respectively. The stack and heap observations came from separate runs. Physical-wallet RAM, latency, leakage, and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 839
+    "decided_in_turn": 841
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption. DR-1 makes a CR-R4 commitment mined before any CRQC exists the only admissible recovery evidence for dormant hashed-pubkey outputs that never enrolled. Turn 836 showed the HASH160 preimage proof is forgeable from an xpub. The seed-rooted proofs from Turns 820 and 826 bind no funded output, and they exceed the 400,000 WU standard limit by 8.3x and 24.4x. DR-2 uses the sponsor's change script as the default locator: 34 B in the backup, +0 WU (Turn 837), against +124 WU for the owner marker. DR-4 forbids freezing outputs that never enrolled until a second class satisfies DR-1.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. In Turn 833 the restored owner wallet discovered the sponsored commitment carrying a 1,000 sat recovery marker at 740 WU. It missed the unmarked commitment at 616 WU. Saved transactions and their matching 151-byte inclusion proofs verified both commitments. This gives wallets a tested choice for commitment discovery and archival recovery. Exclusive recovery by an unenrolled owner remains open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 840
+    "decided_in_turn": 841
   },
   {
     "id": "hybrid-ecdsa-pqc",
