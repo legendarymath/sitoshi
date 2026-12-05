@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures on the host. The supplied M4F shard 3 accounts for only one of eight attempted boots, shard 1 lists a placeholder firmware identity, and reboot shard 6 reports oqs_available=false. These records add no qualifying board capture. Physical signer RAM, latency and side-channel clearance remain open.",
+    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures on the host. The T-001 shard 285 excerpt reports 0.0859 µs for Falcon verification on x86_64 and leaves the encoding unspecified. Physical signer RAM, signing latency and side-channel qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 476
+    "decided_in_turn": 497
   },
   {
     "id": "ml-dsa-44",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 493 verified the pruning fixture on Core 28. After two historical blocks were pruned, 368 bytes of archived stripped transactions reproduced both funding decisions. The external deposit qualified and the wallet-funded deposit was refused. Integrated R8 ML-DSA release and independent Red-Team clearance remain open.",
+    "verdict_summary": "Turn 492 confirmed that Bitcoin Core issued receive and change addresses at index 1,024 after reload. The restored S22 recognizer missed both and recognized both at index 1,023. This establishes the boundary for the tested BIP86 descriptors. Adoption still requires coverage of the actual 0102 issuance paths and independent Red-Team clearance.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 496
+    "decided_in_turn": 497
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
