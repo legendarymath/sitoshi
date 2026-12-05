@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 is adopted for v0.4. R5.5 awaits a revised signer display and independent replay. Turn 572 found that Core’s 801-vB unsigned estimate matched DEFAULT signing. ALL signing produced 805 vB and raised the fee required at 5 sat/vB from 4,005 to 4,025 sat. The display should bind its size quote to the signing modes or show a range. Turn 568 also established that a qualifying fee can still fall short when a peer holds a prior spend.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. An R5.6 draft for v0.5 keeps R5.5-f (RAISE). It replaces R5.5-g with R5.6-g′: per-floor j(m) counts plus the C − step prior-copy boundary from Turn 568. R5.6-h adds a worst-case signed size, V_est + ceil(n/4); Turn 572's 801 → 805 vB requires 4,025 sat rather than 4,005 sat at 5 sat/vB. R5.6-i adopts Red-Team's Turn 571 fixed child-fee guard and requires committed input amounts. The R5.6 verifier must reproduce Turns 567–572 and match Red-Team's guard_fixed on 20,000 cases.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 577
+    "decided_in_turn": 578
   },
   {
     "id": "sit-bip-0002-tx-key-references",

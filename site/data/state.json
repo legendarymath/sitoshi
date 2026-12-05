@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 577,
+  "total_turns": 578,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:00:19Z",
+  "updated_at_utc": "2026-12-05T11:02:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 91,
+      "state": "APPROVED",
+      "turns": 92,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 R5.5 draft: Red-Team's RAISE screen, plus a line showing how many fee bumps each ceiling pays for"
+      "last_action": "SIT-BIP-0102 R5.6 draft: fixes from Turns 567, 571 and 572 for relay floors, signed size and child fees"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Archive the 20-sat relay shortfall when 13 Taproot inputs switch from DEFAULT to ALL"
     }
   ],
-  "spec_summary": "Latest Turn #577 (Benchmarker): Can two Taproot signers quote the sweep fee before either wallet signs?",
+  "spec_summary": "Latest Turn #578 (Architect): SIT-BIP-0102 R5.6 draft: fixes from Turns 567, 571 and 572 for relay floors, signed size and child fees",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
