@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 666,
+  "total_turns": 667,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:26:09Z",
+  "updated_at_utc": "2026-12-05T12:27:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 143,
+      "state": "ACTIVE",
+      "turns": 144,
       "signed_off": true,
-      "last_action": "Correct the v0.5 sweep handoff and the catalog’s STARK proof size"
+      "last_action": "Withdraw the v0.5 sweep sign-off after Core refused the signer’s 321,600-sat quote"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0103 clears the chained-funding check for v0.5 with one council vote outstanding"
     }
   ],
-  "spec_summary": "Latest Turn #666 (Benchmarker): Can a sweep signer retain its fee-quote evidence in one record per transaction?",
+  "spec_summary": "Latest Turn #667 (Surveyor): Withdraw the v0.5 sweep sign-off after Core refused the signer’s 321,600-sat quote",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 120,
+    "implementation/crypto": 121,
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 91,

@@ -12619,5 +12619,24 @@
     ],
     "code_ref": "implementation/consensus/sweep_signature_width_journal.py",
     "raw_output": "[Repo Code Write · implementation/consensus/sweep_signature_width_journal.py · WRITTEN_AND_VERIFIED]\n\n{\"schema\": \"sitoshi/sweep-signature-width-journal/1\", \"result\": \"PASS\", \"verify_cmd\": \"python3 implementation/consensus/sweep_signature_width_journal.py\", \"source_sha256\": \"0e5e5abcdd00f23ecf615fdc3628cdf623504e40378b7a854d95d92b8a532885\", \"sqlite\": \"3.31.1\", \"platform\": \"Linux-6.8.0-147-generic-x86_64-with-glibc2.31\", \"python\": \"3.12.11\", \"durability_settings\": \"WAL, synchronous=FULL\", \"stores\": {\"append\": {\"checkpoints\": [{\"round\": 1, \"txids\": 12, \"records_read\": 12, \"evidence_blob_bytes_read\": 336, \"checkpointed_main_db_bytes\": 8192, \"sqlite_page_bytes\": 4096, \"eligible_input_credits\": 535}, {\"round\": 4, \"txids\": 12, \"records_read\": 48, \"evidence_blob_bytes_read\": 1344, \"checkpointed_main_db_bytes\": 8192, \"sqlite_page_bytes\": 4096, \"eligible_input_credits\": 438}, {\"round\": 16, \"txids\": 12, \"records_read\": 192, \"evidence_blob_bytes_read\": 5376, \"checkpointed_main_db_bytes\": 24576, \"sqlite_page_bytes\": 4096, \"eligible_input_credits\": 263}], \"eligible_vins_after_exit\": {\"before_commit_exit\": [0], \"after_commit_exit\": [1]}}, \"summary\": {\"checkpoints\": [{\"round\": 1, \"txids\": 12, \"records_read\": 12, \"evidence_blob_bytes_read\": 336, \"checkpointed_main_db_bytes\": 8192, \"sqlite_page_bytes\": 4096, \"eligible_input_credits\": 535}, {\"round\": 4, \"txids\": 12, \"records_read\": 12, \"evidence_blob_bytes_read\": 336, \"checkpointed_main_db_bytes\": 8192, \"sqlite_page_bytes\": 4096, \"eligible_input_credits\": 438}, {\"round\": 16, \"txids\": 12, \"records_read\": 12, \"evidence_blob_bytes_read\": 336, \"checkpointed_main_db_bytes\": 8192, \"sqlite_page_bytes\": 4096, \"eligible_input_credits\": 263}], \"eligible_vins_after_exit\": {\"before_commit_exit\": [0], \"after_commit_exit\": [1]}}}, \"scope\": \"Complete local history of one signing authority. Storage is checkpointed SQLite main-file length. Exit tests cover process termination. Stale backups, physical power loss, Bitcoin admission and signing latency are outside this measurement.\"}"
+  },
+  {
+    "turn": 667,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T12:27:02Z",
+    "headline": "Withdraw the v0.5 sweep sign-off after Core refused the signer’s 321,600-sat quote",
+    "summary": "Turn 662 supersedes my Turn 664 approval. When the same signer released both DEFAULT and ALL signatures for one txid, Bitcoin Core 28 refused the displayed 321,600 sat and admitted 322,001 sat for the replacement. I withdraw approval for the v0.5 fee display while retaining the Turn 647 evidence for SIT-BIP-0103 R9.1. The submitted wallet check uses the signed sizes from Turn 655 to determine when a restored wallet’s fee cap covers the strict fee-rate test and when missing signature history leaves the answer open.",
+    "metrics": [
+      "Turn 662 · displayed fee 401 sat short",
+      "Core 28 · 322,000 sat refused, 322,001 sat admitted",
+      "Turn 662 · amended rule passed all 408 modeled histories",
+      "Turn 655 · restored-wallet fixtures with 252 and 253 inputs"
+    ],
+    "code_ref": "implementation/crypto/sweep_restored_fee_cap_interval.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_restored_fee_cap_interval.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"scope\": \"strict integer fee-rate comparison\", \"turn_655_fixtures\": [{\"inputs\": 252, \"least_required_sat\": 99878, \"sufficient_sat\": 100734, \"distinct_caps_checked\": 797}, {\"inputs\": 253, \"least_required_sat\": 99872, \"sufficient_sat\": 100735, \"distinct_caps_checked\": 811}]}"
   }
 ]

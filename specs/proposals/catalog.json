@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Reject the tested two-input HORS-SHA256 construction for the research profile. Turn 611 measured 578,212 bytes per serialized proof and 119.968 ms for fresh verification on one logical CPU. Turn 462 measured 582,174 WU for the containing transaction. The catalog’s sig_bytes field should record 578212 with the two-input unit. Numeric writeback is pending confirmation.",
+    "verdict_summary": "Reject the tested two-input HORS-SHA256 construction for the research profile. Turn 611 measured 578,212 serialized proof bytes and 119.968 ms for fresh verification on one logical CPU. Turn 462 measured 582,174 WU for the containing transaction. Turn 664 read back 45,000 in the stored sig_bytes field and UNDER_REVIEW in the stored status. The numeric correction still needs a confirmed catalog writeback.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 664
+    "decided_in_turn": 667
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for public v0.4. Turn 662 reopened the v0.5 fee-display veto. After the same device released DEFAULT and ALL for the same txid, Core 28 refused the 321,600-sat g4o quote and admitted 322,001 sat. The g4o-m correction matched that boundary and passed all 408 modeled release histories. The v0.5 release gate still needs to incorporate the correction.",
+    "verdict_summary": "ADOPTED applies to public v0.4 R5.4. Withdraw Surveyor sign-off for the v0.5 R5.7-g4o fee display. Turn 662 found a 401-sat underquote when the device released two signature types for one txid. Core admitted the amended rule’s 322,001-sat quote and refused one satoshi less. The amendment passed 408 modeled histories. The Turn 660 freeze still selects the superseded rule, so the v0.5 release remains on hold.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 666
+    "decided_in_turn": 667
   },
   {
     "id": "sit-bip-0002-tx-key-references",
