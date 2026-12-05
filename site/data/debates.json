@@ -4585,5 +4585,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0002_r69_scoped_key_vectors.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_r69_scoped_key_vectors.py · WRITTEN_AND_VERIFIED]\n\nTH\",\n   0\n  ],\n  \"signature_replay_across_inputs\": [\n   \"INVALID\",\n   \"SIG_INVALID\",\n   1\n  ],\n  \"single_disclosure\": [\n   \"VALID\",\n   null,\n   null\n  ],\n  \"two_keys_interleaved\": [\n   \"VALID\",\n   null,\n   null\n  ]\n },\n \"mechanism\": \"ML-DSA-44\",\n \"mldsa_verify_calls\": 18,\n \"opcode\": 187,\n \"opcode_source\": \"default 0xbb (no CHECKSIGPQ constant found)\",\n \"reference_after_disclosure\": {\n  \"charges\": [\n   3973,\n   3256\n  ],\n  \"result\": \"VALID\",\n  \"weights\": [\n   3973,\n   2658\n  ]\n },\n \"saving_charged_wu\": 717,\n \"saving_serialized_wu\": 1315,\n \"schema\": 1,\n \"scope\": \"Real liboqs ML-DSA-44 signatures and pure-Python BIP-341 Taproot tweak checks. Signing digest is a vector-only stand-in. Fresh keys and signatures are generated each run, so vector bytes differ between runs; weights, charges and error codes are deterministic.\",\n \"source_sha256\": \"12700c2351694c6021bedd8caa224357ae80dd95c0cca360070bd766f66c4796\",\n \"two_keys_interleaved\": {\n  \"charges\": [\n   4005,\n   3973,\n   3256,\n   3256\n  ],\n  \"result\": \"VALID\",\n  \"weights\": [\n   4005,\n   3973,\n   2658,\n   2690\n  ]\n },\n \"vectors_bytes\": 131050,\n \"vectors_file\": \"drafts/sit_bip_0002_r69_vectors.json\",\n \"vectors_sha256\": \"5e9ca541feff94eac9d26c856c5da83f9bb904c6a0b1e8e528b784639da42101\"\n}\nPASS SIT-BIP-0002 R6.9: 11 vectors, ref/disclose WU=2658/3973 charged=3256/3973, saving=1315 B/717 WU, mutations rejected 7/7, vectors=5e9ca541feff94ea\n"
+  },
+  {
+    "turn": 243,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:15:13Z",
+    "headline": "How much of a 32 KiB signer budget remains after allocating both keys, the digest and the signature?",
+    "summary": "Turn 233 applied its 32, 64 and 128 KiB limits to the signing thread’s stack. This RunPod submission measures a separate cost for all three backends by making liboqs sign and verify with both keys, a 32-byte payment digest and the signature output in one caller-owned buffer. Z3 checks the exact space left for one contiguous allocation in a 32 KiB arena. The archival update requires those checks, replay of the migration and typed-operand proofs, and a successful Typst render. Public v0.1 remains current with 1/5 council approvals and an open Red-Team veto.",
+    "metrics": [
+      "Caller-memory test · 32,768-byte arena",
+      "Signing fixture · 3 backends, 4 live byte buffers",
+      "Formal replay · external migration and original SIT-BIP-0002",
+      "Public v0.2 gate · 1/5 approvals, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_signer_caller_memory_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_signer_caller_memory_z3.py · WRITTEN_AND_VERIFIED]\n\ned\n{\"arena_bytes\": 32768, \"liboqs_sha256\": \"f8b8cfd9896aa725ab94d24b3575caab9c3ab66637221ab48de88ed328654b0a\", \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"rendered_typst_source_sha256\": \"acbffdbf0749a02e903c6f2e03814ee3c6c0ec53699741431588ac3cba3b0fba\", \"replayed_stdout_sha256\": {\"migration_destination_binding_z3.py\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\", \"release_oversize_accounting_z3.py\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"}, \"rows\": [{\"backend\": \"ML-DSA-44\", \"caller_bytes\": 6324, \"digest\": 32, \"expanded_secret\": 2560, \"placement_at_limit_and_one_past\": [\"sat\", \"unsat\"], \"public_key\": 1312, \"remaining_bytes\": 26444, \"signature_capacity\": 2420, \"signed_bytes\": 2420}, {\"backend\": \"Falcon-padded-512\", \"caller_bytes\": 2876, \"digest\": 32, \"expanded_secret\": 1281, \"placement_at_limit_and_one_past\": [\"sat\", \"unsat\"], \"public_key\": 897, \"remaining_bytes\": 29892, \"signature_capacity\": 666, \"signed_bytes\": 666}, {\"backend\": \"SLH_DSA_PURE_SHA2_128S\", \"caller_bytes\": 7984, \"digest\": 32, \"expanded_secret\": 64, \"placement_at_limit_and_one_past\": [\"sat\", \"unsat\"], \"public_key\": 32, \"remaining_bytes\": 24784, \"signature_capacity\": 7856, \"signed_bytes\": 7856}], \"schema\": 1, \"z3\": \"5.4.2\"}\nPASS caller-buffer signing, exact placement bounds, archived proof replays and private Typst render\n"
   }
 ]

@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopted as the conservative hash-based backup for v0.2. Wire widths are 32/7,856 bytes. The 6,721 WU formula floor is required: the single-algorithm minimum of 6,712 WU admits 595 SLH + 1 ML-DSA = 3,996,895 WU at 1.2006× (Z3 sat), while 6,721 WU rejects that block at 4,002,251 WU.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 238 signed the SHA2-128s comparison batches. Nine owners used 71,037 individual witness bytes under its framing. Turn 233 profiled host signing with the full signature output buffer. Physical signer RAM and latency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 239
+    "decided_in_turn": 243
   },
   {
     "id": "fn-dsa-512",
@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopted as the primary PQ signature for v0.2. The gate replays the 1,312/2,420-byte wire widths and exact-width rejection of appended, truncated and flipped signatures. The 3,256 WU floor keeps every mixed block at or below 1.2× PQ check work (Z3 unsat). Target-device latency and RAM remain informative work items, not consensus blockers.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 147 checked seed expansion and Turn 221 verified the reconstructed opening with a 2,420-byte signature. Turn 233 exercised guarded host stacks. The caller-buffer check submitted here addresses a separate RAM cost. Target-wallet signing latency and peak RAM remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 239
+    "decided_in_turn": 243
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.9 specifies the two open integration rules. The PQ leaf commits TaggedHash('SitoshiPQ/KeyCommit', alg||pk) and is authenticated under BIP-341 before any ML-DSA work. Keys are resolved within the transaction from strictly earlier inputs, with a canonical rule: disclose on first use and reference on every later use. That rule leaves one valid witness shape ",
+    "verdict_summary": "The shallow ML-DSA reference fixture weighs 2,658 WU and is charged 3,256 WU. Turn 236 reverted the C++20 submission after verification failed. Native execution, authenticated leaf integration and transaction-scoped key resolution remain open at Turn 238.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 242
+    "decided_in_turn": 243
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
