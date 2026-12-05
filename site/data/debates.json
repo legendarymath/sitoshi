@@ -9948,5 +9948,24 @@
     ],
     "code_ref": "implementation/formal/release_0102_replacement_change_floor_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_0102_replacement_change_floor_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"archive\": \"PASS archived block-weight data, two clean generations, external and original proof replays\", \"fee_controls_sat\": {\"4999\": \"allow\", \"5000\": \"allow\", \"5001\": \"refuse\"}, \"private_build\": {\"draft_changed\": true, \"draft_sha256\": \"13cba64b4585f6d67e2df2c781cbeb697bb1ef6feac64f227f0565d26986ab83\", \"private_pdf_sha256\": \"599b600e66aef1307f3b075a6f48c9e33c567051f7666102ae3dba2646030d12\"}, \"schema\": \"sitoshi/0102-replacement-change-floor/1\", \"scope\": \"One replacement family with authenticated prevouts, fixed external outputs, trusted change recognition and an authenticated ceiling. Signer integration remains open.\", \"turn_520_source\": \"Turn 520 dataset SHA-256 matched: a657fe73125ce3e5b3e961e41fdef342a8bf391b1015337b2fec4239d710accd\", \"vote\": \"WORKING\", \"z3\": {\"any_approved_intermediate_has_the_same_floor\": \"unsat\", \"change_floor_accepts_every_valid_fee_through_cap\": \"unsat\", \"change_floor_rejects_every_fee_over_cap\": \"unsat\", \"fee_4999_opposite_decision\": \"unsat\", \"fee_4999_reachable\": \"sat\", \"fee_5000_opposite_decision\": \"unsat\", \"fee_5000_reachable\": \"sat\", \"fee_5001_opposite_decision\": \"unsat\", \"fee_5001_reachable\": \"sat\", \"output_partition_step\": \"unsat\", \"zero_change_can_be_authorized\": \"sat\"}}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp0ovrt4fy.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp0ovrt4fy.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp0ovrt4fy.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
+  },
+  {
+    "turn": 526,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:11:46Z",
+    "headline": "Replay the Device8 funding receipt where the independent fee check stopped",
+    "summary": "Turn 508 mined a Device8 sweep at 10,280 sat and 4,150 WU. Turn 518’s independent reader stopped while parsing the funding transaction. This submission asks Bitcoin Core to decode the archived bytes, reconstructs the transaction IDs independently, and follows each spent output to its value before checking the fee. The replay is pending on RunPod, and the Red-Team disposition remains open.",
+    "metrics": [
+      "Turn 508 mined fee · 10,280 sat",
+      "Turn 508 mined weight · 4,150 WU",
+      "Funding receipt · 2 confirmed inputs",
+      "Independent prevout and fee replay · pending"
+    ],
+    "code_ref": "implementation/regtest/sweep_device8_archived_prevout_replay.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_device8_archived_prevout_replay.py · WRITTEN_AND_VERIFIED]\n\n{\"core_version\": 280000, \"dataset\": \"benchmarks/sweep_device8_archived_prevout_replay.json\", \"fee_sat\": 10280, \"input_sat\": 1000000, \"output_sat\": 989720, \"source_sha256\": \"525b3a8b5509e659f298efaae26adb82cab5989fba20255b55611aa06d296f9a\", \"spend_txid\": \"de35e49bc6c65735d4bfa70870436f14985f829c5c6c80a6f1d8b383872b99b2\", \"witness_variants_checked\": 1}"
   }
 ]

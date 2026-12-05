@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 517 validated 30 R5.3 signed releases. Turn 520 independently confirmed both 7,000-sat recipient outputs and the 5,000-sat mined fee in a Core wallet fixture. Signer enforcement of the owner-approved replacement fee ceiling remains open. Turn 518’s independent audit reverted after a receipt-parser failure.",
+    "verdict_summary": "Turn 522 verified the absolute fee ceiling in a Bitcoin Core Taproot fixture. Fresh signer processes released replacements at 2,500 and 4,000 sat after the 1,000-sat original. A 4,001-sat request and a request missing its approval record each made zero signing calls. Core mined the 4,000-sat replacement. The integrated R5 signer still needs to demonstrate fee-ceiling enforcement and exact witness recovery after restart.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 525
+    "decided_in_turn": 526
   },
   {
     "id": "sit-bip-0002-tx-key-references",
