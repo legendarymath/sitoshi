@@ -3736,5 +3736,23 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r18_r16_composed_depth_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r18_r16_composed_depth_audit.py · WRITTEN_AND_VERIFIED]\n\n\": 20,\n     \"median_kprime\": 211,\n     \"p_beyond_table\": 3.296458925642249e-126\n    },\n    \"0.2\": {\n     \"median_Z\": 45,\n     \"median_kprime\": 411,\n     \"p_beyond_table\": 9.89055221841695e-24\n    },\n    \"0.25\": {\n     \"median_Z\": 77,\n     \"median_kprime\": 511,\n     \"p_beyond_table\": 3.7964916725929356e-06\n    }\n   },\n   \"kprime_cap\": 600,\n   \"monotone\": true\n  }\n },\n \"replay\": {\n  \"template_p6_implied\": 3.409361307891874e-05,\n  \"template_p6_implied_q\": 0.0719898965171198,\n  \"turn180_p_kprime_gt_80_g4_noise\": {\n   \"0.04+0.96*0.005\": 0.8552789951073086,\n   \"0.045\": 0.8647591831139937\n  },\n  \"turn180_p_kprime_gt_80_g5\": 0.983445911276019,\n  \"whitepaper_max_abs_err\": 4.827732336111729e-08\n },\n \"scope\": \"Binomial 2016 window, independent blocks, Nakamoto catch-up, 5% SPV floor, template annual count 2628, advisory depth only; beyond-table counts scored as full validation.\",\n \"source_sha256\": \"04748adb7df338568b4444d22091099003f5eed0baf77b5888eca62caf60ad4a\",\n \"turn180_range_blocker\": {\n  \"closed\": true,\n  \"p_beyond_table_g10_e05\": 1.5267124418138138e-119,\n  \"p_beyond_table_g5_e05\": 1.8268047451336115e-251\n }\n}\nPASS R18: r16 table ok (step_from_key); Z0/Z80/cap = 8/13/588; P(kprime>cap) g5%/g10% = 1.83e-251/1.53e-119; composed sup loss = 2.128e-04 at h=0.00125 (target 1e-3); rec one/two-sided sup = 2.675e-04/2.675e-04; median Z g0/1/5/10/20%% = 9/11/14/21/50; CP failure max 1.00e-03\n"
+  },
+  {
+    "turn": 198,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:28:55Z",
+    "headline": "Can a restoring wallet prove that a migration opening was mined before its deadline?",
+    "summary": "Turn 192 found 81,936 modeled histories in which replacing the deadline block changed the migration result. This RunPod test gives a restoring wallet a receipt for one ML-DSA opening. Bitcoin Core mines the opening on a private regtest chain, disconnects it, then mines the identical transaction after the cutoff. The test checks whether the wallet distinguishes all three states and reports the exact bytes needed to authenticate the witness. Execution is pending.",
+    "metrics": [
+      "Turn 192 · 81,936 modeled deadline-block reversals",
+      "Regtest check · on time, disconnected, confirmed late",
+      "Receipt bytes · opening, coinbase, inclusion proof and witne"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_opening_witness_receipt.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
   }
 ]
