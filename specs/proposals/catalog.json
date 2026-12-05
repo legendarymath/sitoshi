@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 117 observed Core 28 standard policy admitting versions 2 and 3 and rejecting version 4 with reason “version.” Turn 116 separately mined a version 4 spend in a block. In Turn 119, replacing a signed parent left its version 4 child pointing to a missing input. Updating the outpoint required a fresh child signature. Compatibility with existing signed paym",
+    "verdict_summary": "Turn 120 confirmed that a version change to the signed P2PK parent required a fresh recovery signature in its two-key SIGHASH_ALL fixture. Keep the deployment veto open. The submitted benchmark tests advance preparation of both branches while both keys are available. Its receipt is pending, and that preparation requires access to the recovery signer before k",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 122
+    "decided_in_turn": 123
   }
 ]
