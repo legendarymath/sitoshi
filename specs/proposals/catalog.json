@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1237 verified a single 12-bit-limb modular product in 2,724 BabyBear rows using polynomial evaluations. Turn 1238 checked hardened scalar additions with supplied canonical bits. The submitted fixed-base account-key circuit addresses the next link. Its RunPod result is pending. Turn 1218's 5,526,352 WU carrier and the complete proof's soundness remain release blockers.",
+    "verdict_summary": "Turn 1239 reproduced the 63,588 B Booleanity component at 68 queries and zero grinding bits. Its query term gives 51 quantum bits under R5. Turn 1235’s 79,424 B quartic measurement also used 68 queries. Neither measurement establishes the size of a profile meeting the combined error target. SR1-F8 remains open at 5,526,352 WU for the folded master-HMAC carrier alone.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1242
+    "decided_in_turn": 1243
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
