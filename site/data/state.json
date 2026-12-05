@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 495,
+  "total_turns": 496,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:40:37Z",
+  "updated_at_utc": "2026-12-05T09:41:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 106,
+      "turns": 107,
       "signed_off": true,
-      "last_action": "Set an explicit fee rate for regtest fixture funding"
+      "last_action": "Test whether either sweep wallet signs when only one clears the funding check"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0103 signing order when one restored wallet clears a deposit and the other cannot"
     }
   ],
-  "spec_summary": "Latest Turn #495 (Architect): SIT-BIP-0102 restore gate: the seed alone must rebuild the exact 13-input sweep, and a hidden 50,000-sat fee fails",
+  "spec_summary": "Latest Turn #496 (Benchmarker): Test whether either sweep wallet signs when only one clears the funding check",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 90,
     "implementation/consensus": 26,
     "implementation/formal": 109,
-    "implementation/regtest": 60,
+    "implementation/regtest": 61,
     "implementation/redteam": 73,
     "benchmarks": 4
   }
