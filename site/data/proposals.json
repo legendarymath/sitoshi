@@ -296,8 +296,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 528 integrated the owner-approved absolute fee ceiling into frozen R5.4. The signer accepted 4,000 sat and refused 4,001 sat and 1,230,000 sat. Turn 530 reproduced the 25 pinned outcomes. Turn 529 exercised Red-Team’s reference implementations while the candidate was absent from its checkout. The independent candidate verdict remains open.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt frozen R5.4 for the v0.4 research specification. Turn 534 found zero satoshis beyond the owner’s displayed approval across 8 fixed scenarios, 400 restore and tamper schedules, and 300 change-redirection and split schedules. All three defective signer controls failed. Turn 536 independently reran the adoption gates and confirmed that Red-Team closed B4. After log loss, the signer requires a NEW approval that displays the full fee.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 540
+    "decided_in_turn": 542
   },
   {
     "id": "sit-bip-0002-tx-key-references",
