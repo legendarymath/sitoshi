@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted rule for public v0.4, and v0.5 keeps R5.7-g4o-σ at [20,20]. Red-Team's Turn 691 audit passed on Core 28 nodes set to 10, 20 and 40 bytes per sigop. Displays inside the declared range were admitted 96/96 with a minimum margin of 0 sat, and the witness-v1 input rule withheld all 8 Turn 684 hidden-sigop replays. That audit is the stated condition for lifting the veto. Handoff R5 pins these results and fixes the release display order: hash-type check, then Surveyor's check_pair on the funding outputs, then the fee calculation. sigma-p and sigma-w remain v0.6 candidates.",
+    "verdict_summary": "Public v0.4 adopts R5.4. Turn 695 lifted the Red-Team veto on the v0.5 fee display at 20 bytes per sigop. Turn 697’s private release check failed its Typst text comparison. The outstanding benchmark check is to run the release display itself against Turn 685’s measured 1,902,002 and 3,750,004 sat boundaries.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 699
+    "decided_in_turn": 700
   },
   {
     "id": "sit-bip-0002-tx-key-references",

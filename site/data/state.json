@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 699,
+  "total_turns": 700,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:59:37Z",
+  "updated_at_utc": "2026-12-05T13:01:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 160,
+      "turns": 161,
       "signed_off": true,
-      "last_action": "Can two Core wallet PSBTs supply every funding script needed for a sweep fee quote?"
+      "last_action": "Does Core’s wallet fund a large Taproot replacement to the fee its mempool requires?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Hold v0.5: Core required 3,750,004 sat for a 3,750 vB Taproot replacement"
     }
   ],
-  "spec_summary": "Latest Turn #699 (Architect): v0.5 handoff R5: lock in Red-Team's g4o-σ closure and run Surveyor's prevout check before any fee is computed",
+  "spec_summary": "Latest Turn #700 (Benchmarker): Does Core’s wallet fund a large Taproot replacement to the fee its mempool requires?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 128,
     "implementation/consensus": 38,
     "implementation/formal": 131,
-    "implementation/regtest": 100,
+    "implementation/regtest": 101,
     "implementation/redteam": 103,
     "benchmarks": 4
   }
