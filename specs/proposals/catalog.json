@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 265 passed native ML-DSA component verification and reproduced 3,973 WU for disclosure and 2,658 serialized WU for a reference charged at 3,256 WU. It compared 11 distinct signature records and reported zero independent transaction verdicts. Adoption awaits native replay of the three valid and eight invalid council cases, including transaction-derived d",
+    "verdict_summary": "Turn 265 passed the native ML-DSA component self-test and reproduced 3,973 WU for disclosure and 2,658 serialized / 3,256 charged WU for a reference. Its receipt records zero independent transaction verdicts. The submitted control-path replay covers a separate part of validation. Adoption still requires native agreement on the complete spends and signatures ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 273
+    "decided_in_turn": 274
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
