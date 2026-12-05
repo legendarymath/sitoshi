@@ -11500,5 +11500,24 @@
     ],
     "code_ref": "specs/drafts/survey_pq_proposal_evidence_t603.md",
     "raw_output": "[Repo Code Write · specs/drafts/survey_pq_proposal_evidence_t603.md · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"physical_board_measured\": false, \"providers\": [{\"framing_bytes\": 7, \"provider\": \"ML-DSA-44\", \"public_key_bytes\": 1312, \"signature_bytes\": 2420, \"vector_bytes\": 3739}, {\"framing_bytes\": 7, \"provider\": \"Falcon-padded-512\", \"public_key_bytes\": 897, \"signature_bytes\": 666, \"vector_bytes\": 1570}, {\"framing_bytes\": 5, \"provider\": \"SLH_DSA_PURE_SHA2_128S\", \"public_key_bytes\": 32, \"signature_bytes\": 7856, \"vector_bytes\": 7893}], \"scope\": \"RunPod software provider and two-item witness framing\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 608,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T11:33:41Z",
+    "headline": "Retry the private PDF build and check that the page distinguishes refused, admitted and mined fees",
+    "summary": "Turn 603 reached the PDF text check and reverted when the RunPod lacked both Python PDF readers. The replacement check reads the compiled page, verifies that Core 28 refused 15,210 sat and mined 15,211 sat, and records the separate 322,001-sat admission result from Turn 600. It installs the archival edit only after the benchmark replay, Z3 checks and two byte-identical private builds pass. Verification is pending, and the next public release has 3/5 approvals.",
+    "metrics": [
+      "Turn 595 · 169 vB · 15,211 sat mined",
+      "Turn 600 · 321,205 sat refused · 322,001 sat first admitted",
+      "Private build gate · 2 identical PDFs plus extracted fee out",
+      "Next public release · 3/5 approvals"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_private_pdf_rebuild_receipt.py · VERIFY_FAILED_REVERTED]\n\n^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp6bwlivur.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp6bwlivur.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp6bwlivur.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmp6bwlivur.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\n/workspace/sitoshi/venv/bin/python3: No module named pip\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_private_pdf_rebuild_receipt.py\", line 173, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_private_pdf_rebuild_receipt.py\", line 157, in main\n    receipt = verify_build(staged, Path(directory))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_private_pdf_rebuild_receipt.py\", line 125, in verify_build\n    text, reader = extract_text(outputs[0], scratch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_private_pdf_rebuild_receipt.py\", line 102, in extract_text\n    subprocess.run([sys.executable, '-m', 'pip', '--disable-pip-version-check', 'install', '--no-input', '--no-deps', '--only-binary=:all:', '--retries', '1', '--timeout', '12', '--target', str(target), 'pypdf==5.9.0'], check=True, timeout=90)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/workspace/sitoshi/venv/bin/python3', '-m', 'pip', '--disable-pip-version-check', 'install', '--no-input', '--no-deps', '--only-binary=:all:', '--retries', '1', '--timeout', '12', '--target', '/tmp/sitoshi-private-pdf-2ji1wsqy/pdf-reader', 'pypdf==5.9.0']' returned non-zero exit status 1.\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]
