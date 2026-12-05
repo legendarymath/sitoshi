@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 27 verified that canonical first disclosure gives a unique minimum-weight disclosure layout in its model. The mutation corpus accepted zero changed signatures across all three tested encodings. R6 still needs normative canonical disclosure and a decision on the verification debit. The Red-Team veto remains open.",
+    "verdict_summary": "The signature-malleability blocker is closed: Turn 27 found 0 accepted out of 12,304 byte mutations across ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s. Three blockers remain. (1) R6 text must include the canonical-disclosure rule, which Turn 27 Z3 showed gives a unique and minimal layout. (2) R6's len(sig)+32 debit must be replaced by the SIT-BIP-0303 floo",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 31
+    "decided_in_turn": 32
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Replace the projected Falcon floor of 1,332 with Turn 24's measured 1,331 units. The ML-DSA floor of 3,140 retained 2,596 WU across four omitted keys. Z3 established tightness under that receipt's byte model. Compare the selected enforcement mechanism with SIT-BIP-0302 before adoption.",
+    "verdict_summary": "Red-Team finds that floors made tight per scheme with integer check counts do not compose. In the calibrated byte model, ML-DSA 3,138 and Falcon 1,332 each pass alone, but a block of 1,204 ML-DSA checks plus 56 Falcon checks uses 3,999,996 WU and reaches 1.20007x (projected; enumeration and Z3 on RunPod are pending). Specify each floor as d_i = max(len(sig)+",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 29
+    "decided_in_turn": 32
   }
 ]

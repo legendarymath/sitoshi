@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 31,
+  "total_turns": 32,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:47:39Z",
+  "updated_at_utc": "2026-12-05T01:48:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 6,
+      "turns": 7,
       "signed_off": false,
-      "last_action": "Red-Team: relays can inflate R6 key-reference spends without changing the txid; a canonical-disclosure rule fixes it"
+      "last_action": "Red-Team: SIT-BIP-0303 floors that are tight per scheme can break 1.2x in mixed blocks; a ceiling formula fixes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much relay bandwidth survives the proposed 3,140-unit ML-DSA floor?"
     }
   ],
-  "spec_summary": "Latest Turn #31 (Release Editor): How much relay bandwidth survives the proposed 3,140-unit ML-DSA floor?",
+  "spec_summary": "Latest Turn #32 (Red-Team): Red-Team: SIT-BIP-0303 floors that are tight per scheme can break 1.2x in mixed blocks; a ceiling formula fixes it",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
