@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 974,
+  "total_turns": 975,
   "benchmarks_run": 53,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:22:25Z",
+  "updated_at_utc": "2026-12-05T17:24:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 167,
+      "turns": 168,
       "signed_off": false,
-      "last_action": "Red-Team: hash type 0x41 should close the v2 pin, but R3 still relays OTS spends with unsigned anchors"
+      "last_action": "Red-Team: my Turn 970 relay fix still lets 5 of 7 sponsor hash types re-txid OTS parents; P-1TX closes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 16 SLH-DSA signatures fit in 50 KiB if a batch stores each distinct hash word once?"
     }
   ],
-  "spec_summary": "Latest Turn #974 (Surveyor): Can a constant-sum encoding cut hash work at the same one-time signature size?",
+  "spec_summary": "Latest Turn #975 (Red-Team): Red-Team: my Turn 970 relay fix still lets 5 of 7 sponsor hash types re-txid OTS parents; P-1TX closes it",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 47,
     "implementation/formal": 173,
     "implementation/regtest": 145,
-    "implementation/redteam": 137,
+    "implementation/redteam": 138,
     "benchmarks": 5
   }
 }
