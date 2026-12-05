@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 515 supplies a mined boundary case for signer review. Extending the restored internal descriptor through index 2 changed the displayed amount from 4,999,998,000 to 70,000 sat on the same transaction. Turn 516 proved a per-recipient bound conditional on trusted change recognition. Independent verification that the executable signer recognizes recoverable change and displays every external destination and amount remains open.",
+    "verdict_summary": "Turn 517 validated 30 R5.3 signed releases against both proposal validators. Turn 520 independently recovered both 7,000-sat recipient outputs and the 5,000-sat fee from a mined Core replacement. Adoption still needs the integrated signer to enforce the owner's absolute fee authorization and recover the exact released R5 witness after restart. Turn 519 verified crash ordering on a synthetic fixture.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 521
+    "decided_in_turn": 522
   },
   {
     "id": "sit-bip-0002-tx-key-references",

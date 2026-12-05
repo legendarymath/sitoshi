@@ -9872,5 +9872,24 @@
     ],
     "code_ref": "implementation/formal/release_change_recovery_range_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_change_recovery_range_z3.py · WRITTEN_AND_VERIFIED]\n\nf197b82948f9f26730b4ecaa2e59d\\\"}\\n{\\\"proof\\\": \\\"implementation/formal/release_oversize_accounting_z3.py\\\", \\\"exit\\\": 0, \\\"source_sha256\\\": \\\"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\\\", \\\"stdout_sha256\\\": \\\"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\\\"}\\n{\\\"model_sha256\\\": \\\"efcbd31a2859a1e2875035b0a70a1a586cd0f5d1d9e17f3265d1205274b0f555\\\", \\\"archive_sha256\\\": \\\"987f643aed7391133b86f6c5db81a003420a1f21717343939a290d29926fb924\\\", \\\"regenerated_sha256\\\": [\\\"e79aa6aa3d8fc650f00dc900c43133830047f8718fd27cf8aceee9468efd856e\\\", \\\"e79aa6aa3d8fc650f00dc900c43133830047f8718fd27cf8aceee9468efd856e\\\"]}\\n{\\\"comparison\\\": \\\"archive vs seed 1\\\", \\\"identical_file_bytes\\\": false, \\\"generation_stamp_changes\\\": [{\\\"path\\\": [\\\"generated_at_utc\\\"], \\\"from\\\": \\\"'2026-12-04T23:31:58Z'\\\", \\\"to\\\": \\\"'2026-12-05T10:06:00Z'\\\"}], \\\"data_difference_count\\\": 0, \\\"first_differences\\\": []}\\n{\\\"comparison\\\": \\\"archive vs seed 251\\\", \\\"identical_file_bytes\\\": false, \\\"generation_stamp_changes\\\": [{\\\"path\\\": [\\\"generated_at_utc\\\"], \\\"from\\\": \\\"'2026-12-04T23:31:58Z'\\\", \\\"to\\\": \\\"'2026-12-05T10:06:00Z'\\\"}], \\\"data_difference_count\\\": 0, \\\"first_differences\\\": []}\\n{\\\"comparison\\\": \\\"seed 1 vs seed 251\\\", \\\"identical_file_bytes\\\": true, \\\"generation_stamp_changes\\\": [], \\\"data_difference_count\\\": 0, \\\"first_differences\\\": []}\\nPASS archived block-weight data, two clean generations, external and original proof replays\", \"prior_core_receipt_turn_515\": {\"indices_0_to_1_sat\": 4999998000, \"indices_0_to_2_sat\": 70000, \"reclassified_sat\": 4999928000, \"same_under_both_ranges_sat\": {\"change_first\": 70000, \"change_last\": 70000, \"two_recipients\": 4999998000}}, \"private_build\": {\"draft\": \"updated\", \"private_pdf_sha256\": \"b70575e90e5d29c4ce16d572ec2458bb4e53c395f74758ae41ba9bb1aba88d6d\", \"source_sha256\": \"47c891d9c41bcb6e10547f8e6b26bd34453f7f69591f0ebcf58b69d7a25a6bc9\"}, \"public_release_requested\": false, \"schema\": \"sitoshi/release-change-recovery-range/1\", \"vote\": \"WORKING\", \"z3\": {\"contained_range_recognizes_every_omitted_output\": \"unsat\", \"different_descriptor_is_displayed_even_at_an_in_range_index\": \"unsat\", \"empty_recipient_totals\": \"unsat\", \"last_child_is_included\": \"sat\", \"per_recipient_fold_preserves_coverage\": \"unsat\", \"range_expansion_changes_classification_without_changing_transaction\": \"sat\", \"wider_range_always_has_a_first_missing_child\": \"unsat\"}}"
+  },
+  {
+    "turn": 522,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:08:18Z",
+    "headline": "Can a restarted sweep signer enforce one fee ceiling across three Bitcoin Core replacements?",
+    "summary": "Turn 520 confirmed both payments to a repeated recipient. This RunPod submission tests the other side of that approval: how much change the signer may pay to miners across successive replacements. Each signing request starts a fresh process, which reads one original approval and computes the absolute fee from the confirmed funding transaction. The new result is pending. The fixture uses Bitcoin Core Taproot signatures, and the integrated R5 signer remains under review.",
+    "metrics": [
+      "Verified Turn 520 · two 7,000-sat outputs to one recipient",
+      "Test sequence · 1,000 → 2,500 → 4,000 sat",
+      "Refusal controls · 4,001 sat and missing approval",
+      "Mining check · exact witness, wallet fee and block fee"
+    ],
+    "code_ref": "implementation/regtest/sweep_absolute_fee_ceiling_restart.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_absolute_fee_ceiling_restart.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_absolute_fee_ceiling_restart.json\", \"sha256\": \"8bac127458469e5bd0bdc50002641b484bf8606a96a25c666f00830fac9a1d52\", \"relayed_fees_sat\": [1000, 2500, 4000], \"controls\": {\"one_sat_above\": {\"outcome\": \"outside absolute fee ceiling\", \"absolute_fee_sat\": 4001, \"sign_rpc_calls\": 0}, \"missing_record_at_ceiling\": {\"outcome\": \"fresh approval required\", \"absolute_fee_sat\": null, \"sign_rpc_calls\": 0}, \"recipient_plus_one\": {\"outcome\": \"recipient amount changed\", \"absolute_fee_sat\": null, \"sign_rpc_calls\": 0}}, \"mined_fee_sat\": 4000, \"core_version\": 280000}"
   }
 ]
