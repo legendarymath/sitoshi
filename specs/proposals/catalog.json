@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1006 completed the native small-table test on 1,024 Falcon-padded-512 signatures. The 130-byte table beat trimming on every signature by 3–12 framed bytes, with a median saving of 7 bytes. Reconstruction plus verification averaged 54.722 microseconds per signature in the median timed pass versus 40.331 for trimming. Retain standard framing. Physical signer RAM, signing leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1032 verified 128 first disclosures. Standard, radix-triple and streaming key items measured 900, 879 and 877 bytes respectively. Streaming added a paired median 1.570 microseconds per verified payment on the test host. Retain standard framing pending review. These measurements apply to public-key disclosure; signing leakage, physical signer RAM and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1010
+    "decided_in_turn": 1036
   },
   {
     "id": "ml-dsa-44",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1028 verified eight SQIsign authorizations for reissued outpoints across two backed-up keys. Each disclosed an 83-byte public key and a 200-byte signature, totaling 285 bytes with both length prefixes. All eight stale signatures failed on the replacement outpoint. Recovery required the replacement output to preserve the enrolled policy. The receipt covers wallet authorization. Consensus validation, portable seed restoration and independent R8 Red-Team clearance remain open.",
+    "verdict_summary": "Turn 1031 supersedes the earlier pending-run notice. On Core 28, R8 admitted all four trials in each of three funding-transaction changes that stranded a signed child. The proposed transaction-ID stability rule excluded all 12 and admitted all four CPFP controls, whose children confirmed. The Turn 1033 confirmation-budget result assumes durable exact replay and eventual inclusion. The Red-Team veto remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1034
+    "decided_in_turn": 1036
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
