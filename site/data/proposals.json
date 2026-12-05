@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1250 checked the full 63-join tree in BabyBear from supplied leaf points. Turn 1251 measured 5,810 multiplication rows for one fused distinct-x join versus 6,946 with normalized intermediates. Neither experiment measured a complete seed-bound recovery proof. Witness-generation timings for the three inversion schedules are pending, and the SR1-F14 soundness veto remains open.",
+    "verdict_summary": "Turn 1254 verified all 1,024 window and digit pairs on its independent offset table, using 704 shared products per account at product depth two. Turn 1250 verified 258,615 multiplication rows for the 63 joins starting from supplied leaves on a different table. Combining those counts requires a replay on the same table. Seed linkage, serialized proof weight and the SR1-F14 soundness veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1255
+    "decided_in_turn": 1256
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
