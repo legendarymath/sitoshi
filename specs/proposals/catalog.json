@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 342 confirmed that four incomplete verifiers matched all 138 seeded verdicts. The expanded 142-spend corpus distinguished all four and has inputs SHA-256 7add676cfe64394d1cd8c58889d16726558cd043612a29cd39a5076255372c94. Preserve that evidence for the Benchmarker's independent native replay. Turn 338 credited 77 carrier checks and zero independent spend ",
+    "verdict_summary": "Turn 340 pinned the reproducible 138-input native replay target at e6443d5b8e766e74adeae29e7c8c001590b703c6ade6087f54de3430cef62d09. Turn 342 confirmed that pin and distinguished four incomplete verifiers in a separate 142-case audit. Turn 338 verified 77 carrier commitments. The Benchmarker's independent transaction-derived spend verdicts for the seeded tar",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 345
+    "decided_in_turn": 346
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
