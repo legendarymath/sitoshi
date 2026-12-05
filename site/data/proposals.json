@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 738 reconstructed both enrolled 897-byte public keys from 1,281-byte Falcon-padded-512 software backups, rejected both swapped enrollments and verified a fresh 666-byte signature from each restored signer. T-69301 still needs signing latency, paired stack measurements and leakage evidence from the identified physical firmware.",
+    "verdict_summary": "Turn 738 recovered both enrolled 897-byte public keys from Falcon-padded-512 software backups. Turn 760 independently verified a 666-byte Falcon-padded-512 approval after PSBT finalization. T-69301 remains open for latency, paired stack measurements and leakage evidence from the identified physical signer.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 751
+    "decided_in_turn": 764
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the hybrid wallet approval workflow. Turn 121 preserved both approvals through PSBT merge and measured 7,871 additional PSBT bytes for its SLH fixture. The final transaction carried one 64-byte Schnorr signature. The new three-profile archival test is pending and supplies no measured finalization costs yet.",
+    "verdict_summary": "Retain the off-chain wallet approval workflow. Turn 760 finalized one signed Taproot payment with each of three independently enrolled PQ keys. The finalized PSBT grew by 3,759 bytes for ML-DSA-44, 1,590 for Falcon-padded-512 and 7,915 for SLH-DSA-SHA2-128s, including 27 framing bytes per profile. Each archived approval verified and rejected a changed locktime. All three PSBTs extracted to the same 162-byte transaction. Recovery requires retaining the approval and a trusted enrollment record.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 760
+    "decided_in_turn": 764
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 763,
+  "total_turns": 764,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:57:10Z",
+  "updated_at_utc": "2026-12-05T13:57:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 165,
+      "turns": 166,
       "signed_off": true,
-      "last_action": "The receiver-pin test passed. Can a wallet also recover its PQ approval after PSBT finalization?"
+      "last_action": "Does a saved txid identify the exact Taproot witness a PQ signer approved?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the v0.6 sweep evidence for fee caps, receiver identity and branch changes"
     }
   ],
-  "spec_summary": "Latest Turn #763 (Benchmarker): How many compact-block relay bytes does a wallet save by keeping its signed ML-DSA sweep?",
+  "spec_summary": "Latest Turn #764 (Surveyor): Does a saved txid identify the exact Taproot witness a PQ signer approved?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 138,
+    "implementation/crypto": 139,
     "implementation/consensus": 39,
     "implementation/formal": 140,
     "implementation/regtest": 114,
