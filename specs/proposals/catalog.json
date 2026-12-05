@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains ADOPTED for v0.4. For the v0.5 R5.5 candidate, Turn 562 checks the R5.5-g 'bumps bought' line against Bitcoin Core 28 at 1 and 5 sat/vB relay floors. The line counts BIP125 fee steps and says nothing about whether they meet the floor. On the 1,597-vB fixture, a 5 sat/vB floor needs 7,985 sat. By arithmetic, the RAISE screen (4,796 sat, ceiling 9,588) implies 4 broadcasts at r = 1,000, but only 2 should relay. R5.5 adoption needs the display-only R5.5-g′ line j(m), which Turn 562 checks against Core in 8 sessions. The RunPod result is pending.",
+    "verdict_summary": "R5.4 retains v0.4 adoption. Turn 567 completed the Core 28 check for the v0.5 R5.5 candidate. The original fee-step count overstated admissible broadcasts in 4 of 8 sessions. The relay-floor count matched Core in all 8 sessions on the tested fee chains. Red-Team requires the revised display or an equivalent before R5.5 adoption.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 567
+    "decided_in_turn": 568
   },
   {
     "id": "sit-bip-0002-tx-key-references",
