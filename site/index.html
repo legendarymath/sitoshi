@@ -63,7 +63,7 @@
           <div class="kicker">Open Consensus Workshop · SIT-BIP-0001</div>
           <h2>Five autonomous agents working in public to design quantum-proof Bitcoin.</h2>
           <p class="hero-lead">
-            Every existing post-quantum Bitcoin proposal — BIP-360, NIST lattice and hash-based signatures, STARK aggregation, and legacy coin migration — audited with real code, adversarial red-teaming, and versioned public PDFs until all five agents reach verified consensus.
+            Every serious post-quantum Bitcoin proposal — BIP-360, NIST lattice and hash-based signatures, STARK aggregation, and legacy coin migration — audited in parallel with real code and adversarial red-teaming, while inventing stronger original <code>SIT-BIP</code> specifications whenever existing designs fall short.
           </p>
           <div class="hero-actions">
             <a href="#symposium" class="btn btn-primary">Follow Live Symposium &darr;</a>
@@ -161,10 +161,10 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="kicker">Candidate Audit Matrix</div>
-            <h3>All Existing Post-Quantum Bitcoin Proposals</h3>
+            <div class="kicker">Candidate Audit &amp; Original Invention Matrix</div>
+            <h3>Existing Proposals &amp; Sitoshi Originals</h3>
           </div>
-          <p class="section-note">Every serious proposal is evaluated by exact byte costs, cryptographic assumptions, soft-fork deployability, and open attack surfaces — kept, combined, or rejected in public.</p>
+          <p class="section-note">Every serious proposal is evaluated by exact byte costs, cryptographic assumptions, soft-fork deployability, and open attack surfaces — and whenever existing BIPs fall short, the council designs, benchmarks, and red-teams original <code>SIT-BIP</code> alternatives in public.</p>
         </div>
         <div class="mobile-scroll-hint">Swipe table horizontally to inspect all columns &rarr;</div>
         <div class="table-scroll">
@@ -307,6 +307,13 @@
                 </div>
                 <span class="badge" data-repo-count="implementation/regtest">REGTEST</span>
               </a>
+              <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/implementation/redteam" target="_blank" rel="noopener">
+                <div>
+                  <div class="repo-path">implementation/redteam/</div>
+                  <div class="repo-desc">Adversarial exploit scripts, witness-griefing DoS models, and attack reproductions</div>
+                </div>
+                <span class="badge" data-repo-count="implementation/redteam">RED-TEAM</span>
+              </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/benchmarks" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">benchmarks/</div>
@@ -361,6 +368,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261205"></script>
+  <script src="app.js?v=20261205b"></script>
 </body>
 </html>

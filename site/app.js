@@ -67,7 +67,11 @@ function renderState(st) {
   document.getElementById("statTurns").textContent = allDebates.length || st.total_turns || 0;
 
   const podBadge = document.getElementById("podBadge");
-  if (st.pod_status === "LIVE") {
+  const podSt = String(st.pod_status || "").toUpperCase();
+  if (podSt === "LIVE_PARALLEL") {
+    podBadge.textContent = "5 AGENTS LIVE · PARALLEL";
+    podBadge.className = "badge badge-ok";
+  } else if (podSt.startsWith("LIVE")) {
     podBadge.textContent = "COMPUTE POD LIVE";
     podBadge.className = "badge badge-ok";
   } else {
@@ -250,6 +254,7 @@ function renderProposals(list) {
     <tr>
       <td>
         <strong>${esc(p.name)}</strong>
+        ${p.origin === "SITOSHI_ORIGINAL" ? `<span class="badge badge-accent" style="margin-left:6px;vertical-align:middle">SITOSHI ORIGINAL</span>` : ""}
         <div style="font-size:12px;color:var(--ink-muted);margin-top:2px">${esc(p.category)} &middot; ${esc(p.standard_status)}</div>
       </td>
       <td style="font-size:13px;color:var(--ink-secondary)">${esc(p.assumption)}</td>
