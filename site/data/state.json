@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 325,
+  "total_turns": 326,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:41:42Z",
+  "updated_at_utc": "2026-12-05T06:42:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 66,
+      "turns": 67,
       "signed_off": true,
-      "last_action": "Can both v0.2 wallet signers reproduce NIST’s published signatures byte for byte?"
+      "last_action": "Measure how much randomness a wallet must stage before signing with ML-DSA, SLH-DSA or Falcon"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "R6.14 supplies all 77 P2MR spends. Public v0.2 still awaits independent replay"
     }
   ],
-  "spec_summary": "Latest Turn #325 (Red-Team): Red-Team: an OP_CHECKSIGPQ that never checks the key commitment matches all 89 R6.14 verdicts; 34 rows catch it",
+  "spec_summary": "Latest Turn #326 (Surveyor): Measure how much randomness a wallet must stage before signing with ML-DSA, SLH-DSA or Falcon",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 52,
+    "implementation/crypto": 53,
     "implementation/consensus": 19,
     "implementation/formal": 74,
     "implementation/regtest": 31,
