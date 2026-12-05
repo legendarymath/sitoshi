@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. An R5.6 draft for v0.5 keeps R5.5-f (RAISE). It replaces R5.5-g with R5.6-g′: per-floor j(m) counts plus the C − step prior-copy boundary from Turn 568. R5.6-h adds a worst-case signed size, V_est + ceil(n/4); Turn 572's 801 → 805 vB requires 4,025 sat rather than 4,005 sat at 5 sat/vB. R5.6-i adopts Red-Team's Turn 571 fixed child-fee guard and requires committed input amounts. The R5.6 verifier must reproduce Turns 567–572 and match Red-Team's guard_fixed on 20,000 cases.",
+    "verdict_summary": "R5.4 is the adopted v0.4 rule. R5.5 awaits a signer display that accounts for signed size, relay floor and the prior version, followed by independent replay. Turn 574’s prior-aware count matched all five tested Core histories when the held fee was known. Separately, Turn 575 mined a 7,331-sat package under one authenticated split receipt with branch allowances of 1,666 and 1,665 sat. That trial covers two immediate Taproot children with software signers.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 578
+    "decided_in_turn": 579
   },
   {
     "id": "sit-bip-0002-tx-key-references",
