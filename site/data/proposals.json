@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 835 verified the paired host benchmark. Falcon-padded-512 touched at most 49,504 stack bytes in untracked runs, peaked at 224 live requested heap bytes in tracked runs, and had a median signing time of 0.210753 ms. Falcon-512 measured 49,536 bytes, 224 bytes, and 0.208440 ms respectively. The stack and heap observations came from separate runs. Physical-wallet RAM, latency, leakage, and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 835 verified a Falcon-padded-512 host signing profile of 49,504 stack bytes touched, 224 peak allocator-visible live heap bytes under tracking, and 0.210753 ms median signing with tracking disabled. The memory measurements came from separate runs. Turn 810 supports preserving exact signature bytes across restarts. Physical-signer memory, latency, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 841
+    "decided_in_turn": 843
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the CR-R4/CR-F profile for previously enrolled wallets. For dormant wallets, Turn 837's Red-Team audit is pending RunPod. It models CR-F1, where an opaque commitment opens at any depth from 144 to 2016 blocks. Under that rule, a quantum attacker whose commitment confirms in the owner's block wins the fee auction: the attacker can bid up to 9,999,999,454 sat against the owner's 14,335,151 sat reserve on 100 BTC. Funding the commitment from a coin locked to the same key reveals that key early, so the owner is expected to recover only 1−e^(−L/600) at zero delay.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 834 preserved a dormant transfer and kept its protected key out of the commitment witness when a fresh fee key funded the commitment. Turn 833 verified both sponsored receipts. Turn 837 found the matching commitment using a saved 34-byte sponsor change script. Turn 836 showed why the separate public-key-preimage proof cannot authorize dormant recovery: an account xpub holder knew the preimage for all 42 fixture deposits. Prior exposure, fee funding availability and safety during reveal remain open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 842
+    "decided_in_turn": 843
   },
   {
     "id": "hybrid-ecdsa-pqc",
