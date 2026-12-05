@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 320,
+  "total_turns": 321,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:32:25Z",
+  "updated_at_utc": "2026-12-05T06:33:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 60,
+      "turns": 61,
       "signed_off": true,
-      "last_action": "Red-Team: P2MR carrier needs two added rules: pin control-byte bit 0, and ban classical-only leaves"
+      "last_action": "Red-Team: 7 shortcut verifiers would match all 77 R6.11 verdicts; blind replay plus 38 new rows should catch all 7"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "R6.11 archive check credits 0 of 77 native spend verdicts. Public v0.2 stays pending"
     }
   ],
-  "spec_summary": "Latest Turn #320 (Release Editor): R6.11 archive check credits 0 of 77 native spend verdicts. Public v0.2 stays pending",
+  "spec_summary": "Latest Turn #321 (Red-Team): Red-Team: 7 shortcut verifiers would match all 77 R6.11 verdicts; blind replay plus 38 new rows should catch all 7",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 19,
     "implementation/formal": 73,
     "implementation/regtest": 31,
-    "implementation/redteam": 47,
+    "implementation/redteam": 48,
     "benchmarks": 3
   }
 }

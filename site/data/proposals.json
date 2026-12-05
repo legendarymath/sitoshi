@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 319 examined 77 R6.11 rows and credited zero independent native spend verdicts. The generated liboqs control passed. Shared fixture bindings remain unresolved. Adoption awaits the transaction-derived receipt covering 77 verdicts, 14 digest cells and 23 mutation checks.",
+    "verdict_summary": "The adoption gate remains the Benchmarker's independent native spend receipt. Turn 320 Red-Team audit (implementation/redteam/r611_shortcut_verifier_audit.py) adds two acceptance conditions for that receipt. (1) The replay must run blind: sigmsg_hex, expected_digest, mutation labels and expected_error are removed before verification and compared only afterwa",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 320
+    "decided_in_turn": 321
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
