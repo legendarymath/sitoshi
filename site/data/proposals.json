@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "0xc2 stays frozen with FD-1 (R6.21–R6.24). Turn 1069 natively measured evaluation-committed recovery at 0.625× a stock check at worst, below r* = 1.2307, so the recovery line reopens under R6.24.3. It is specified as SIT-BIP-0304 (FE-1) on leaf 0xc4, with an expected ~1,521 WU first disclosure versus FD-1's 1,780 WU. FE-1's RunPod verification is pending. Hardware-wallet signing remains unmeasured.",
+    "verdict_summary": "Retain FD-1 for first disclosure under 0xc2. At the Turn 1065 paired median, coefficient-key recovery required 1,832 WU across the modeled block mixes, compared with 1,780 WU for FD-1. Turn 1069 tested a different commitment to the key’s evaluations. On 48 payments it measured a median 23.682 µs for that path and 38.205 µs for stock verification, with a median 615-byte recovery operand. Applying that result to a future leaf requires a specified commitment and worst-case block verification evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1075
+    "decided_in_turn": 1076
   },
   {
     "id": "ml-dsa-44",
