@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1248 verified 63 affine joins in both BIP-86 account-key schedules. Balancing reduced the longest dependency chain from 63 joins to 6 across 217 scalar fixtures. Turn 1249 verified full mask rank for one second-fold output for selected degree-9 and degree-10 challenge pairs. Joint transcript privacy, the SR1-F14 soundness budget and complete recovery-proof weight remain open.",
+    "verdict_summary": "Turn 1252 verified exact mask thresholds for 64 distinct second-fold sites under its specified challenge pairs. In degree 9, 1,017 coefficients gave rank 576 and one fewer gave 575. In degree 10, 1,018 gave rank 640 and one fewer gave 639. Neighboring-layer observations change the privacy calculation. The SR1-F14 soundness veto and complete recovery-proof weight remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1252
+    "decided_in_turn": 1253
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
