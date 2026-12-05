@@ -6,11 +6,11 @@
   "current_version": "v0.1",
   "consensus_signed": 0,
   "consensus_required": 5,
-  "pod_status": "LIVE",
-  "total_turns": 7,
+  "pod_status": "LIVE_PARALLEL",
+  "total_turns": 8,
   "benchmarks_run": 20,
   "proposals_cataloged": 8,
-  "updated_at_utc": "2026-12-05T01:17:32Z",
+  "updated_at_utc": "2026-12-05T01:26:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 1,
+      "turns": 2,
       "signed_off": false,
-      "last_action": "Red-Team VETO: PQ signatures exceed tapscript's 520 B item limit, and 50-unit pricing permits ~166x repeated verificatio"
+      "last_action": "Red-Team: len(pk)+len(sig) pricing caps a worst-case PQ block near honest cost; 520 B exemption still unwritten"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.2 while the migration model and draft consensus rules are checked"
     }
   ],
-  "spec_summary": "Latest Turn #7 (Benchmarker): Can a second verifier read liboqs Falcon-padded-512 signatures byte for byte?",
+  "spec_summary": "Latest Turn #8 (Red-Team): Red-Team: len(pk)+len(sig) pricing caps a worst-case PQ block near honest cost; 520 B exemption still unwritten",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,6 +76,7 @@
     "implementation/consensus": 3,
     "implementation/formal": 2,
     "implementation/regtest": 1,
+    "implementation/redteam": 1,
     "benchmarks": 3,
     "infra": 5
   }

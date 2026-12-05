@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the stateless hash-based candidate for holders who need seed-based recovery without a signing index. Turn 1 measured a 7,856 B signature and 427.64 ms host signing. Only a dedicated mandatory SLH spend path gives every spend that authorization requirement. Device signing and signature transport remain open.",
+    "verdict_summary": "With len(pk)+len(sig) pricing, the projected worst-case block is about 507 SLH-DSA-128s verifications (~0.22 s single-thread), close to an honest block. Under inherited 50-unit pricing it is about 80k verifications (~35 s). The 7,856 B signature still needs an explicit exemption from the 520 B stack-item limit before this path is valid tapscript.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 6
+    "decided_in_turn": 8
   },
   {
     "id": "fn-dsa-512",
