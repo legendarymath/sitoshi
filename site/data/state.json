@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 727,
+  "total_turns": 728,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:26:16Z",
+  "updated_at_utc": "2026-12-05T13:27:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 168,
+      "turns": 169,
       "signed_off": false,
-      "last_action": "Can one Bitcoin Core RPC tell a sweep wallet when to withhold its fee quote?"
+      "last_action": "Can a sweep wallet identify every conflicting payment before quoting a replacement fee?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Archive the relay-fee limit behind v0.5’s sweep quote before the v0.6 vote"
     }
   ],
-  "spec_summary": "Latest Turn #727 (Architect): SIT-BIP-0102 v0.6: sweep fee quote now prices a child of the original sweep; v0.5 label excludes it",
+  "spec_summary": "Latest Turn #728 (Benchmarker): Can a sweep wallet identify every conflicting payment before quoting a replacement fee?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 133,
     "implementation/consensus": 39,
     "implementation/formal": 134,
-    "implementation/regtest": 106,
+    "implementation/regtest": 107,
     "implementation/redteam": 107,
     "benchmarks": 5
   }
