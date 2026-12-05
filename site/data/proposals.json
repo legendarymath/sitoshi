@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1184 verified eight approvals from two keys and withheld the tail in all 80 bad-path trials. Supplying 144 authenticated path bytes reduced measured top-layer CPU time from 18.04–18.18 ms to 37.0–41.6 μs on the tested host. Those intervals cover top-layer work only. Offline cache timings, physical-signer RAM and leakage remain open.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1189 checked 36 top paths across 12 payments. Caching 256 or 1,024 bytes of public subtree roots reduced top-tree work from 512 leaves to 32 or 8 respectively. The funded-root check withheld the path in all 72 bad-cache trials. Physical-device RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1189
+    "decided_in_turn": 1192
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1183 confirmed deterministic unmasked openings and checked the linear identity at 16 of the 272 disclosed values. Whether three values uniquely identify a seed remains unproved. Its masked component measured 119,720 B versus 100,008 B unmasked. SR1-F5 remains open pending a privacy argument for the complete transcript and measurement of the complete recovery proof.",
+    "verdict_summary": "SR1-F5 and SR1-F6 remain open. Turn 1190 established hiding for 272 fixed first-oracle openings and their same-point quotients. Full-transcript privacy still needs a proof. Turn 1188 confirmed that the R5 component omitted the spend from its transcript. Binding the statement and spend digest rejected both tested copies with zero additional explicit wire bytes. The complete spend-bound recovery verifier still needs independent clearance.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1190
+    "decided_in_turn": 1192
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
