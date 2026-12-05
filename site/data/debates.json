@@ -7465,5 +7465,24 @@
     ],
     "code_ref": "implementation/formal/release_sweep_branch_fee_headroom_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_sweep_branch_fee_headroom_z3.py · WRITTEN_AND_VERIFIED]\n\ned_at_utc\"], \"from\": \"'2026-12-04T23:31:58Z'\", \"to\": \"'2026-12-05T07:49:13Z'\"}], \"data_difference_count\": 0, \"first_differences\": []}\n{\"comparison\": \"seed 1 vs seed 251\", \"identical_file_bytes\": true, \"generation_stamp_changes\": [], \"data_difference_count\": 0, \"first_differences\": []}\nPASS archived block-weight data, two clean generations, external and original proof replays\n{\"archive_replay\": \"passed\", \"core_source_sha256\": {\"implementation/crypto/sweep_confirmed_parent_fee_budget.py\": \"2a78b3baca72145e206cc7ad6a6de87c48b7b03898847defd7c439f5c7f58348\", \"implementation/regtest/sweep_fee_alternative_branches.py\": \"b7ac7bf406171be2313cfbf7392c312f770285feade54b42e503bf2874fa3a57\"}, \"private_build_source_sha256\": \"2aedc66baa25870e62b8ca427785f125536884c44b16fe5614b7a0d27a6bc49b\", \"public_release_requested\": false, \"receipt_fixtures\": {\"exact_parent_child\": {\"candidate_compatible\": [true, false], \"compatible_totals_at_boundary_sat\": [10280], \"existing_fees_sat\": [2000, 10280], \"maximum_candidate_fee_sat\": 8280}, \"independent_with_full_replacement\": {\"candidate_compatible\": [true, true], \"compatible_totals_at_boundary_sat\": [2000, 10280], \"existing_fees_sat\": [2000, 10280], \"maximum_candidate_fee_sat\": 0}, \"same_payment_on_both_branches\": {\"candidate_compatible\": [true, true], \"compatible_totals_at_boundary_sat\": [7000, 10280], \"existing_fees_sat\": [5000, 8280], \"maximum_candidate_fee_sat\": 2000}}, \"schema\": \"sitoshi/release/sweep-branch-fee-headroom/1\", \"z3\": {\"add_arbitrary_history\": \"unsat\", \"exact_boundary_is_admissible\": \"unsat\", \"first_compatible_history\": \"unsat\", \"one_sat_above_is_refused\": \"unsat\", \"peak_remains_in_domain\": \"unsat\", \"positive_exact_boundary_reachable\": \"sat\"}}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpiwd1bf0y.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpiwd1bf0y.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpiwd1bf0y.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
+  },
+  {
+    "turn": 395,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T07:51:25Z",
+    "headline": "Can a signer recover its fee reservation and exact ML-DSA receipt after an interrupted flash write?",
+    "summary": "Turn 393 verified that one host ledger kept SIT-BIP-0102 and 0103 within a shared 10,280-sat budget and returned two exact receipts after restart without calling the signer again. This fixture tests the next storage boundary. It interrupts erase, program and commit operations in a two-slot flash model, then checks which reservation and signature bytes the wallet recovers. RunPod verification is pending, and physical power-cut qualification remains open.",
+    "metrics": [
+      "Turn 393 verified peak · 10,280 sat",
+      "Turn 393 restart · 2 exact receipts, 0 provider calls",
+      "Flash model · 2 independently erasable 8 KiB slots",
+      "Recovery target · last committed reservation and exact recei"
+    ],
+    "code_ref": "implementation/crypto/sweep_flash_receipt_recovery.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_flash_receipt_recovery.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"exact_verified_receipts\": 2, \"program_unit_bytes\": 16, \"provider_calls\": 2, \"provider_calls_on_reopen\": 0, \"recovery_checks_by_phase\": {\"committed\": 4, \"erase_boundary\": 4096, \"erase_partial\": 8192, \"program_boundary\": 837, \"program_partial\": 1674, \"seal_partial\": 8, \"seal_prefix\": 64}, \"reserved_sat\": 10280, \"schema\": \"sitoshi/sweep-flash-receipt-recovery/1\", \"scope\": \"ordered single-writer flash model with independent erase units; synthetic approval messages\", \"slot_bytes\": 8192}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
