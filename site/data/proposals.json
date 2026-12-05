@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard 7,856-byte signatures. Turn 1045 reconstructed all 16 public roots and measured a median paired 1.695× WOTS+ kernel speedup for distinct keys. Whole-signature speedup and cross-key pooling remain unmeasured pending this submission. Consensus work pricing stays at its existing value.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1045 reconstructed 16 distinct public roots and reduced eight-lane SHA-256 calls from 7,790 to 4,475 by sorting WOTS+ chains. The median paired timing ratio was 1.695 for the measured chain kernel. Full-signature latency remains open. Turn 1025 separately verified capture of the 256-byte signing cache during key generation. Physical wallet latency, flash persistence cost and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1050
+    "decided_in_turn": 1052
   },
   {
     "id": "fn-dsa-512",
