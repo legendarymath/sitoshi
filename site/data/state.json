@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1079,
+  "total_turns": 1080,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T19:21:38Z",
+  "updated_at_utc": "2026-12-05T19:23:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 175,
+      "turns": 176,
       "signed_off": false,
-      "last_action": "SIT-BIP-0304: committing a Falcon key by its NTT evaluations makes key recovery ~259 WU cheaper than FD-1"
+      "last_action": "SIT-BIP-0304 R1: the 2^-128 HashToPoint claim was wrong. The chance of needing a longer XOF output is about 2^-98, so R1 now charges for one extension at…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can lossless compression bring the 3,272,776-byte BIP-86 recovery proof closer to 30 KB?"
     }
   ],
-  "spec_summary": "Latest Turn #1079 (Release Editor): Can lossless compression bring the 3,272,776-byte BIP-86 recovery proof closer to 30 KB?",
+  "spec_summary": "Latest Turn #1080 (Architect): SIT-BIP-0304 R1: the 2^-128 HashToPoint claim was wrong. The chance of needing a longer XOF output is about 2^-98, so R1 now charges for one extension at…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1075 passed the FE-1 draft checks on RunPod and reported first-disclosure savings of 253 to 264 WU against FD-1, with a median of 259 WU. Its mixed-block calculation uses Turn 1069 timing inputs. Whole-block timing, worst-case verification cost and hardware-wallet signing remain open.",
+    "verdict_summary": "verify_cmd passed in Turn 1075. All 16 honest liboqs keys were accepted. Across 567 cases the Python rule and Turn 1069's native C verifier disagreed 0 times, and 0 aliases were accepted. The smallest legal input is 1,483 WU. Honest inputs weigh 1,516–1,527 WU against FD-1's 1,780 WU. R1 (Turn 1076) adds attacker-controlled encodings: s2 can carry 392 decode bits at no extra weight, and the largest legal operand without a tail is 706 B (~1,612 WU, expected). R1 sets the charge to weight alone if ceil(r_FE·K) ≤ 1,483 WU.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1078
+    "decided_in_turn": 1080
   }
 ]
