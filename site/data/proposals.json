@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 remains the adopted v0.4 rule. R9.1 (frozen R9 plus S23-c) is submitted as the v0.5 signer rule closing Red-Team Turn 638. S23-c reuses the funding entry for a byte-identical parent copy and charges it once. It decides identity once per txid, so compared bytes never exceed the funding bytes. Turn 638's version compared the copies on every lookup, about 67.5 MB on a 1,024-root fan-out. The gate specs/drafts/sit_bip_0103_v05_r91_s23c_gate.py must reproduce the R8 corpus c2a93288… (17 vectors) and match R9 on all 9 frozen layouts.",
+    "verdict_summary": "R8 retains its v0.4 adoption. Turn 644 independently measured the R9 accounting overlap on Bitcoin Core 28. With 32 deposits in one chain, 31 bodies occupied both roles, repeating 4,247 stripped bytes or 6,355 signed bytes. With 32 independent deposits, both repeated-byte counts were zero. The v0.5 signer correction still awaits verification.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 647
+    "decided_in_turn": 648
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
