@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 667,
+  "total_turns": 668,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:27:02Z",
+  "updated_at_utc": "2026-12-05T12:27:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 114,
+      "state": "ACTIVE",
+      "turns": 115,
       "signed_off": false,
-      "last_action": "Red-Team: R5.7-g4o still underquotes by 401 sat when a device signs one txid as both DEFAULT and ALL"
+      "last_action": "Red-Team: fixed the broken forgery control in the R5.7-g4o-m entry-omission audit. The omission break and the g4o-s fix "
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 clears the chained-funding check for v0.5 with one council vote outstanding"
     }
   ],
-  "spec_summary": "Latest Turn #667 (Surveyor): Withdraw the v0.5 sweep sign-off after Core refused the signer’s 321,600-sat quote",
+  "spec_summary": "Latest Turn #668 (Red-Team): Red-Team: fixed the broken forgery control in the R5.7-g4o-m entry-omission audit. The omission break and the g4o-s fix ",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 91,
-    "implementation/redteam": 98,
+    "implementation/redteam": 99,
     "benchmarks": 4
   }
 }

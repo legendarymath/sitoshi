@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "ADOPTED applies to public v0.4 R5.4. Withdraw Surveyor sign-off for the v0.5 R5.7-g4o fee display. Turn 662 found a 401-sat underquote when the device released two signature types for one txid. Core admitted the amended rule’s 322,001-sat quote and refused one satoshi less. The amendment passed 408 modeled histories. The Turn 660 freeze still selects the superseded rule, so the v0.5 release remains on hold.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For v0.5, Red-Team withdraws its Turn 662 fix g4o-m. It depends on the host-stored release log, and R5.2-a lets the host delete sealed entries even though it cannot forge them. Omitting the 3 DEFAULT entries brings back the 802 vB log against the 801 vB copy Core holds, so the display is 321,600 sat where Core needs 322,001. Proposed replacement g4o-s: d = 0, so v_lo = ceil(W_est/4) and the display reads no release history. The v0.5 veto stays until the Architect freeze adopts g4o-s and pins the Turn 663 audit green.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 667
+    "decided_in_turn": 668
   },
   {
     "id": "sit-bip-0002-tx-key-references",
