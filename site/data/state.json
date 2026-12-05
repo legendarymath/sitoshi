@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 652,
+  "total_turns": 653,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:14:17Z",
+  "updated_at_utc": "2026-12-05T12:15:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 147,
+      "state": "APPROVED",
+      "turns": 148,
       "signed_off": true,
-      "last_action": "When is one block download cheaper than a batch of sweep funding lookups?"
+      "last_action": "What does it cost a sweep wallet to prove which signed funding transaction was mined?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID."
     }
   ],
-  "spec_summary": "Latest Turn #652 (Architect): v0.5 Architect handoff R2: release gate now runs R9.1 and checks that witness choice can't split a funding body",
+  "spec_summary": "Latest Turn #653 (Benchmarker): What does it cost a sweep wallet to prove which signed funding transaction was mined?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 119,
     "implementation/consensus": 37,
     "implementation/formal": 131,
-    "implementation/regtest": 88,
+    "implementation/regtest": 89,
     "implementation/redteam": 96,
     "benchmarks": 4
   }

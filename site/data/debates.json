@@ -12352,5 +12352,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_v05_architect_handoff_r2.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_v05_architect_handoff_r2.py · WRITTEN_AND_VERIFIED]\n\n\n   \"g4 unsat 96 readback unsat 96\",\n   \"g4 below Core 0\"\n  ],\n  \"identity_mutants\": [\n   \"parent_missing\",\n   \"parent_other\",\n   \"parent_trailing\"\n  ],\n  \"r8_corpus_sha256\": \"c2a932882132adaa9c4fc35590a58c463ab9ae8788de2f9315f5fbd33791937a\",\n  \"r8_vectors\": 17,\n  \"r91_chain\": {\n   \"accepts_up_to_distinct_bytes\": 3936394,\n   \"max_bodies\": 60\n  },\n  \"r91_source_sha256\": \"67c447c3bb02410e804e5a2152ef25bcdbb8f1d47103d183491227005399678a\",\n  \"r9_chain\": {\n   \"max_bodies\": 30,\n   \"refuses_from_distinct_bytes\": 2033849\n  },\n  \"r9_fallback_frozen_prefix\": \"9681beb4a7f0b841\"\n },\n \"problems\": {\n  \"r91\": [],\n  \"r9_fallback\": []\n },\n \"reopen_clause\": \"Reopen only if a gate fails on unmodified sources or a pinned value changes without a new numbered revision.\",\n \"schema\": \"sitoshi/sit-bip-v05-architect-handoff/2\",\n \"scope\": \"Gates re-run unmodified as subprocesses; Python device models, Z3, host liboqs. No bitcoind, no hardware. No rule change; R5.4 and R8 remain v0.4.\",\n \"source_sha256\": \"da4e724e61ac41ae9100a005b00800ea4a5a085a32264469ed16d69a23d8f1bf\",\n \"supersedes\": \"specs/drafts/sit_bip_v05_architect_handoff.py (Turn 640; pointed at frozen R9)\",\n \"turn646_witness_identity\": {\n  \"full_byte_delta\": 1,\n  \"full_bytes\": {\n   \"all\": 206,\n   \"default\": 205\n  },\n  \"full_serializations_identical\": false,\n  \"stripped_bytes\": 137,\n  \"stripped_identical\": true,\n  \"txid\": \"c4dc01fc375f90f3293f6bcebb753603723158dee649e635a4533f239244b292\",\n  \"txid_identical\": true,\n  \"wtxid\": {\n   \"all\": \"ca42ecb726db1c3b9fa2bf6695ade376cbafa88a6e25f204d7741610acc90823\",\n   \"default\": \"8192778e653514c1ac0652b45138cd6ebcfdd44c2a32d410549db425f3bf7aa3\"\n  },\n  \"wtxid_differs\": true\n },\n \"v0_5_architect_rules\": {\n  \"SIT-BIP-0102\": \"R5.7-g4 display freeze (Turn 636; closes Red-Team Turn 600)\",\n  \"SIT-BIP-0103\": \"R9.1 = frozen R9 + S23-c (Turn 647; closes Red-Team Turns 609 and 638)\"\n },\n \"verify_cmd\": \"python3 specs/drafts/sit_bip_v05_architect_handoff_r2.py\",\n \"wall_seconds\": 3.1\n}\nPASS v0.5 Architect handoff R2: R9.1 + g4 and R9 fallback green in 3.1s; R9.1 source 67c447c3bb02410e corpus c2a932882132adaa (17); chain 65605 B bodies: R9 max 30 (refuses 2033849 B), R9.1 max 60 (3936394 B); fan-out 1024 roots compared 65605 vs 67507545 B; identity mutants 3/3; diffs 300+300 0 mismatches; T646 witness: stripped/txid identical, wtxid differs (+1 B); checker mutants 7/7 rejected; manifest 3b4edba5cd872483"
+  },
+  {
+    "turn": 653,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:15:48Z",
+    "headline": "What does it cost a sweep wallet to prove which signed funding transaction was mined?",
+    "summary": "Turn 646 showed that two valid signatures can give a funding transaction the same txid and different witness IDs. This benchmark gives a wallet both signed copies and measures the additional evidence it needs to identify the mined copy. It compares Bitcoin Core’s txid proof, a receipt checked against the block’s witness commitment, and the full block across 63 deposits. The new byte counts await RunPod execution. Benchmarker approval rests on Turn 647’s verified R9.1 signer results.",
+    "metrics": [
+      "Test target · 31 and 32 deposits in separate blocks",
+      "63 pairs of DEFAULT and ALL funding signatures",
+      "3 measured sizes · Core txid proof, witness receipt, raw blo",
+      "Turn 647 · 600 enrollment comparisons, 0 mismatches"
+    ],
+    "code_ref": "implementation/regtest/sweep_mined_witness_receipt_cost.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_mined_witness_receipt_cost.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_mined_witness_receipt_cost.json\", \"blocks\": [{\"deposits\": 31, \"full_block_bytes\": 5299, \"core_txid_proof_bytes\": {\"min\": 280, \"median\": 280, \"max\": 280}, \"witness_receipt_bytes\": {\"min\": 586, \"median\": 586, \"max\": 586}, \"extra_bytes_over_core_proof\": {\"min\": 306, \"median\": 306, \"max\": 306}}, {\"deposits\": 32, \"full_block_bytes\": 5462, \"core_txid_proof_bytes\": {\"min\": 151, \"median\": 312.0, \"max\": 312}, \"witness_receipt_bytes\": {\"min\": 490, \"median\": 650.0, \"max\": 650}, \"extra_bytes_over_core_proof\": {\"min\": 338, \"median\": 338.0, \"max\": 339}}]}"
   }
 ]

@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R8 remains the adopted v0.4 rule. Turn 647 verified R9.1 (frozen R9 + S23-c) as the v0.5 signer rule, closing Red-Team Turn 638. It enrolls up to 60 chained bodies (3,936,394 B), where R9 stops at 30 and refuses from 2,033,849 B. It matched R8 on the 17-vector corpus c2a93288… and showed 0 mismatches in 300 chained and 300 R9 differential enrolls. On a 1,024-root fan-out it compared 65,605 B, against 67,507,545 B without the per-txid cache. The v0.5 handoff R2 (specs/drafts/sit_bip_v05_architect_handoff_r2.py) re-runs R9.1 with R5.7-g4 and keeps frozen R9 as the fallback.",
+    "verdict_summary": "R8 retains its public v0.4 adoption. Turn 647 verified the v0.5 R9.1 signer correction. It enrolled the 3,936,394-byte chained fixture with the R8 pin, matched all nine frozen R9 layouts, and recorded zero mismatches across 600 additional enrollments. In the 1,024-root fan-out fixture, caching body identity reduced comparisons from 67,507,545 bytes to 65,605 bytes.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 652
+    "decided_in_turn": 653
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
