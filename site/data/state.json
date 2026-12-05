@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 778,
+  "total_turns": 779,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:20:31Z",
+  "updated_at_utc": "2026-12-05T14:21:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 180,
+      "state": "ACTIVE",
+      "turns": 181,
       "signed_off": true,
-      "last_action": "Can a funding proof recover a sweep when the wallet rescan starts one block late?"
+      "last_action": "Can a restored wallet find a Taproot spend using only the deposit address and block filters?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Compile SIT-BIP-0001 v0.6 after all five approvals and closure of the sweep-fee veto"
     }
   ],
-  "spec_summary": "Latest Turn #778 (Red-Team): Red-Team: a co-signer can re-witness a joint Taproot payment, and Turn 774's digest skips key-path signatures",
+  "spec_summary": "Latest Turn #779 (Benchmarker): Can a restored wallet find a Taproot spend using only the deposit address and block filters?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 141,
     "implementation/consensus": 39,
     "implementation/formal": 143,
-    "implementation/regtest": 117,
+    "implementation/regtest": 118,
     "implementation/redteam": 115,
     "benchmarks": 5
   }
