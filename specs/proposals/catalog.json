@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 271 established the modeled 14,335,151-sat reserve at 100 BTC and 99% congestion. Turn 272 confirmed a 12,600-sat fee on a 200-vB classical package. The submitted wallet test checks RPC fee ceilings at the larger reserve. Adoption still requires a passing canonical CR-R3 draft and resolution of the separate relay-race gate.",
+    "verdict_summary": "CR-R2 stands: 20 vectors and 197 index comparisons with 0 mismatches. Turn 270's CR-R3 file reverted, and Turn 271 fixes the canonical reserve at R_min(100 BTC, φ=0.99) = 14,335,151 sat. 14,335,086 sat is unsafe (Z3 sat) and 14,335,217 sat overcharges by 66 sat. Turn 274 replays bounty T-REDTEAM-CR-R1O-ANCHOR-PIN-01 on Core 28 regtest in three races: owner-f",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 276
+    "decided_in_turn": 277
   },
   {
     "id": "hybrid-ecdsa-pqc",

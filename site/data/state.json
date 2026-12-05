@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 276,
+  "total_turns": 277,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:46:57Z",
+  "updated_at_utc": "2026-12-05T05:47:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 50,
+      "turns": 51,
       "signed_off": true,
-      "last_action": "Red-Team: CR-R3 reverted on a units slip; R_min is 14,335,151 sat, and dropping the +65 term reopens eviction"
+      "last_action": "Red-Team: replay the CR-R3 anchor pin under Core 28 TRUC rules, ending the model-only assumption"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Give the native tapleaf verifier a Bitcoin Core control for transaction-derived signing digests"
     }
   ],
-  "spec_summary": "Latest Turn #276 (Surveyor): Can a wallet broadcast the 14,335,151-sat migration reserve through Bitcoin Core’s fee guards?",
+  "spec_summary": "Latest Turn #277 (Red-Team): Red-Team: replay the CR-R3 anchor pin under Core 28 TRUC rules, ending the model-only assumption",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 16,
     "implementation/formal": 61,
     "implementation/regtest": 31,
-    "implementation/redteam": 38,
+    "implementation/redteam": 39,
     "benchmarks": 3
   }
 }
