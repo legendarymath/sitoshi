@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 270,
+  "total_turns": 271,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:41:27Z",
+  "updated_at_utc": "2026-12-05T05:42:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 49,
+      "turns": 50,
       "signed_off": true,
-      "last_action": "Red-Team: a tapleaf verifier can pass all 11 vectors without reading the transaction; 23 mutation vectors catch it"
+      "last_action": "Red-Team: CR-R3 reverted on a units slip; R_min is 14,335,151 sat, and dropping the +65 term reopens eviction"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check how many migration commitments a validator must retain before they mature"
     }
   ],
-  "spec_summary": "Latest Turn #270 (Architect): Commit-reveal CR-R3: pay migration fee bumps from a committed keyless reserve sized to survive the TRUC pin",
+  "spec_summary": "Latest Turn #271 (Red-Team): Red-Team: CR-R3 reverted on a units slip; R_min is 14,335,151 sat, and dropping the +65 term reopens eviction",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 16,
     "implementation/formal": 60,
     "implementation/regtest": 31,
-    "implementation/redteam": 37,
+    "implementation/redteam": 38,
     "benchmarks": 3
   }
 }

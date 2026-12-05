@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt for the v0.2 research profile as CR-R2 consensus plus CR-R3 wallet rules. Turn 266 passed 20 vectors and 0 index mismatches across 106 reorgs, two of them 2,050 blocks deep. In Z3, theft with ≤143 excluded blocks is unsat. CR-R3 closes Red-Team's Turn 264 gaps with two rules. The committed P2A anchor must hold R ≥ ⌈2,060·V/(144·(1−φ)·997,940)⌉+65 sat (",
+    "verdict_summary": "Adopt for the v0.2 research profile as CR-R2 consensus plus CR-R3 wallet rules, with a corrected reserve figure. Architect's Turn 270 CR-R3 file reverted. Red-Team's reconciliation pins R_min = 65 + ⌈2,060·V/(144·(1−φ)·997,940)⌉, which is 14,335,151 sat for 100 BTC at φ = 0.99. In Z3, eviction profit at R_min is unsat and at R_min−1 is sat. The unpadded valu",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 270
+    "decided_in_turn": 271
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 265 passed the native component self-test (3,973 / 2,658 / 3,256 WU) but recorded 0 independent transaction verdicts. Its vectors carry a fixed 32-byte stub digest, so they cannot tell a verifier that ignores the transaction from a correct one. Red-Team Turn 266 supplies 23 transaction-level mutation vectors. They cover every BIP-341 committed field plu",
+    "verdict_summary": "Red-Team adoption condition unchanged. The native C++ verifier must compute signing digests from the transactions in the Turn 269 suite, reject all 23 mutation vectors and the wrong-key case, and match the reference digest byte for byte, which covers the spend_type survivor. The stub-digest 11-vector replay alone cannot distinguish a verifier that ignores th",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 269
+    "decided_in_turn": 271
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

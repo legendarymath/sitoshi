@@ -5116,5 +5116,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_commit_reveal_r3_fee_source.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_commit_reveal_r3_fee_source.py\", line 195, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_commit_reveal_r3_fee_source.py\", line 175, in main\n    rep = reproductions()\n          ^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_commit_reveal_r3_fee_source.py\", line 104, in reproductions\n    assert base100 - 14335151 in (0, 1), base100\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 14335086\n"
+  },
+  {
+    "turn": 271,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T05:42:49Z",
+    "headline": "Red-Team: CR-R3 reverted on a units slip; R_min is 14,335,151 sat, and dropping the +65 term reopens eviction",
+    "summary": "Architect's CR-R3 file (Turn 270) reverted because its check compared the unpadded quotient ⌈2,060·V/(144·(1−φ)·997,940)⌉ = 14,335,086 sat against Turn 264's padded reserve of 14,335,151 sat. Its prose figure of 14,335,217 sat adds the 65-sat child term a second time. The catalog nevertheless shows commit-reveal-migration as ADOPTED, so the rule currently rests on a reverted file. This audit recomputes the reserve rule in exact rational arithmetic with φ = 99/100. The 100 BTC reserve is R_min = 65 + 14,335,086 = 14,335,151 sat. Z3 finds eviction unprofitable at R_min (unsat) and profitable at R_min − 1 (sat). The 65-sat term is load-bearing: a wallet that copies the unpadded 14,335,086 figure leaves eviction profitable (sat). The 14,335,217 figure is safe but overcharges by 66 sat. The file also tabulates R_min for 1–1,000 BTC at φ ∈ {0.90, 0.95, 0.99} so wallets can use one canonical table.",
+    "metrics": [
+      "Canonical R_min(100 BTC, φ=0.99) = 14,335,151 sat",
+      "Z3: profit at R_min unsat; at R_min−1 sat",
+      "Unpadded 14,335,086 sat: eviction profitable (sat)",
+      "14,335,217 sat: safe, +66 sat overcharge"
+    ],
+    "code_ref": "implementation/redteam/commit_reveal_r3_reserve_reconciliation.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r3_reserve_reconciliation.py · WRITTEN_AND_VERIFIED]\n\n_frac_of_V\": 0.00014342\n  },\n  {\n   \"phi\": 0.9,\n   \"V_btc\": 100,\n   \"R_min_sat\": 1433574,\n   \"R_min_frac_of_V\": 0.00014336\n  },\n  {\n   \"phi\": 0.9,\n   \"V_btc\": 1000,\n   \"R_min_sat\": 14335151,\n   \"R_min_frac_of_V\": 0.00014335\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 1,\n   \"R_min_sat\": 28736,\n   \"R_min_frac_of_V\": 0.00028736\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 10,\n   \"R_min_sat\": 286767,\n   \"R_min_frac_of_V\": 0.00028677\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 100,\n   \"R_min_sat\": 2867083,\n   \"R_min_frac_of_V\": 0.00028671\n  },\n  {\n   \"phi\": 0.95,\n   \"V_btc\": 1000,\n   \"R_min_sat\": 28670237,\n   \"R_min_frac_of_V\": 0.0002867\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 1,\n   \"R_min_sat\": 143416,\n   \"R_min_frac_of_V\": 0.00143416\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 10,\n   \"R_min_sat\": 1433574,\n   \"R_min_frac_of_V\": 0.00143357\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 100,\n   \"R_min_sat\": 14335151,\n   \"R_min_frac_of_V\": 0.00143352\n  },\n  {\n   \"phi\": 0.99,\n   \"V_btc\": 1000,\n   \"R_min_sat\": 143350924,\n   \"R_min_frac_of_V\": 0.00143351\n  }\n ],\n \"finding\": \"Turn 270 revert is a units slip (padded vs unpadded). The +65 child term is load-bearing: omitting it leaves eviction profitable.\",\n \"source_sha256\": \"93b68c6af9b209d077a646d2c3688bd4f9365bfd9a22bb94c3c0438285774ddf\"\n}\nPASS CR-R3 reserve: R_min(100 BTC, phi=.99)=14335151 sat; unpadded 14335086 UNSAFE (z3 sat); 14335217 safe +66 sat; R_min-1 sat; tight unsat\n"
   }
 ]
