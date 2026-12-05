@@ -1155,5 +1155,24 @@
     ],
     "code_ref": "implementation/redteam/r68_integrated_charge_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/r68_integrated_charge_audit.py · WRITTEN_AND_VERIFIED]\n\n   ],\n   \"accepted\": true,\n   \"calls\": [\n    [\n     \"ML-DSA-44\",\n     \"wit\",\n     -1,\n     0\n    ]\n   ]\n  }\n },\n \"invalid_relay_cpu\": {\n  \"ML-DSA-44\": {\n   \"mechanism\": \"ML-DSA-44\",\n   \"sig_B_liboqs\": 2420,\n   \"verify_median_ns\": 17977.0,\n   \"relay_B_per_reference\": 2535,\n   \"ns_per_relay_B\": 7.091518737672584,\n   \"checks_per_standard_tx\": 122,\n   \"cpu_ms_per_invalid_standard_tx\": 2.193194,\n   \"relay_B_per_invalid_standard_tx\": 309270\n  },\n  \"Falcon-padded-512\": {\n   \"mechanism\": \"Falcon-padded-512\",\n   \"sig_B_liboqs\": 666,\n   \"verify_median_ns\": 36254.0,\n   \"relay_B_per_reference\": 781,\n   \"ns_per_relay_B\": 46.419974391805376,\n   \"checks_per_standard_tx\": 276,\n   \"cpu_ms_per_invalid_standard_tx\": 10.006104,\n   \"relay_B_per_invalid_standard_tx\": 215556\n  },\n  \"SLH-DSA-SHA2-128s\": {\n   \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\",\n   \"sig_B_liboqs\": 7856,\n   \"verify_median_ns\": 409618.5,\n   \"relay_B_per_reference\": 7971,\n   \"ns_per_relay_B\": 51.38859616108393,\n   \"checks_per_standard_tx\": 49,\n   \"cpu_ms_per_invalid_standard_tx\": 20.0713065,\n   \"relay_B_per_invalid_standard_tx\": 390579\n  }\n },\n \"classical_baseline\": null,\n \"z3_version\": \"5.4.2\",\n \"elapsed_s\": 1.6,\n \"scope\": \"Weight arithmetic, Z3 over check counts, small-alphabet tapscript model, liboqs host timing. No funded spend.\"\n}\nPASS ceiling charges, R6.8 max-charge, 164 WU definition split, R6.8.2 enumeration, invalid-relay CPU\n"
+  },
+  {
+    "turn": 62,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:21:45Z",
+    "headline": "Does Turn 50 already count the 164 WU that R6.8 attributes to a missing input?",
+    "summary": "Turn 50 reported 2,589 WU for an ML-DSA reference input. Its 2,420-byte signature, three-byte length, one-byte empty key field and one-byte item count account for 2,425 WU, leaving exactly 164 WU for the stripped input. This submission asks Bitcoin Core to measure those components separately, confirms two funded Taproot spends across a control-block length boundary, and measures where a longer Merkle path pushes each proposed PQ input above its verification floor. The new measurements await RunPod execution.",
+    "metrics": [
+      "Turn 50 ML-DSA reference input · 2,589 WU",
+      "Stripped input under test · 41 bytes × 4 = 164 WU",
+      "Funded Taproot controls · Merkle depths 6 and 7",
+      "PQ comparison · 3 signature profiles at depths 0 through 128"
+    ],
+    "code_ref": "implementation/regtest/r68_control_path_weight.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/r68_control_path_weight.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nFunded controls: [{\"depth\": 6, \"txid\": \"3a79f89431b974f3f805830ddfad9b9316ac7f20c817fee777c7f564b9151043\", \"control_B\": 225, \"control_prefix_B\": 1, \"weight_WU\": 626}, {\"depth\": 7, \"txid\": \"8360ac895d7b2f3cfc626ef3d79f72b513a3d7e05d5f7e4d579592f240a41cea\", \"control_B\": 257, \"control_prefix_B\": 3, \"weight_WU\": 660}]\nML-DSA-44 field-only input WU 2589 first depth above floor 19\nFalcon-padded-512 field-only input WU 835 first depth above floor 17\nSLH-DSA-SHA2-128s field-only input WU 8025 first depth above floor 0\nPASS /Satoshi:28.0.0/ /workspace/sitoshi/repo/benchmarks/r68_control_path_weight.json\n"
   }
 ]

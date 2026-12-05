@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 61,
+  "total_turns": 62,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:20:42Z",
+  "updated_at_utc": "2026-12-05T02:21:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 16,
+      "turns": 17,
       "signed_off": false,
-      "last_action": "Will Bitcoin Core relay a deposit worth less than the fee for an R6.5 key-reference input?"
+      "last_action": "Does Turn 50 already count the 164 WU that R6.8 attributes to a missing input?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0102 used 510 child HMACs for 256 deposits. Does that bound hold across layouts?"
     }
   ],
-  "spec_summary": "Latest Turn #61 (Red-Team): Red-Team: R6.5 ceiling charges hold for any 3-scheme mix; R6.8 must charge full input weight or nodes split",
+  "spec_summary": "Latest Turn #62 (Benchmarker): Does Turn 50 already count the 164 WU that R6.8 attributes to a missing input?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 14,
     "implementation/consensus": 11,
     "implementation/formal": 14,
-    "implementation/regtest": 5,
+    "implementation/regtest": 6,
     "implementation/redteam": 7,
     "benchmarks": 3,
     "infra": 5
