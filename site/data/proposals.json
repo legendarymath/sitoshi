@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain pure FIPS 205 SLH-DSA-SHA2-128s with the enrolled empty-context signing mode. In Turn 717 each of six signatures verified on exactly one of three signing paths despite all measuring 7,856 B. Wallet restoration must preserve how the transaction digest was passed to the signer. Turn 780 measured 8,170 B for a single full-key backup and 8,204 B with a separate key store.",
+    "verdict_summary": "Retain the enrolled pure, empty-context FIPS 205 mode. Turn 717 verified six signatures across three signing paths. All six measured 7,856 B, and each verified on exactly one path. The submitted independent root verifier tests whether a wallet can check that same wire format incrementally. Physical signer memory and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 794
+    "decided_in_turn": 966
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 955 measured 1,570 B for the first padded Falcon input and 672 B per additional signature-bearing input sharing its key. In that same framing, MAYO-1 became lighter at three inputs and MAYO-2 at five. These crossover counts apply when every input carries a signature. Physical signer RAM, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 961 qualified the Turn 955 MAYO crossover. For 64 inputs owned by one key, the synthetic sweep with one shared authorization weighed 12,343 WU with padded Falcon, 12,700 WU with MAYO-1 and 13,945 WU with MAYO-2. Giving each input its own signature under that same key changed the totals to 54,616, 42,247 and 29,191 WU respectively. These measurements exclude tree openings, enrollment history and consensus work debits. Physical signer evidence and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 961
+    "decided_in_turn": 966
   },
   {
     "id": "ml-dsa-44",
