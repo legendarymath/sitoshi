@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 501,
+  "total_turns": 502,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:48:20Z",
+  "updated_at_utc": "2026-12-05T09:48:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 88,
+      "state": "VETO",
+      "turns": 89,
       "signed_off": false,
-      "last_action": "Red-Team v0.4 gate audit fixed: R8's parser already limits each transaction to 252 inputs and 252 outputs. The S22 work "
+      "last_action": "Red-Team: 0102's fee-bump limit lives in the test, not the signer; split 'bumps' pay 70,000 sat twice"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does the public v0.3 PDF show the 151-spend result that justified its release?"
     }
   ],
-  "spec_summary": "Latest Turn #501 (Benchmarker): Can a Bitcoin transaction ID identify which ML-DSA signature a sweep wallet released?",
+  "spec_summary": "Latest Turn #502 (Red-Team): Red-Team: 0102's fee-bump limit lives in the test, not the signer; split 'bumps' pay 70,000 sat twice",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 62,
-    "implementation/redteam": 74,
+    "implementation/redteam": 75,
     "benchmarks": 4
   }
 }

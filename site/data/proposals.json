@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 495 passed 17 frozen R5 restore and release outcomes. Within the tested scan window, the seed rebuilt the same txid and wtxid for a 6,340-WU sweep. Deterministic re-release reproduced the signature. Fresh hedged signing changed it. The compact retry receipt submitted here still requires RunPod verification.",
+    "verdict_summary": "Red-Team Turn 500 replays the Turn 495 restore/release gate. Seed-only restore (A rows) and fee display bound to prevouts (C rows) stand. Fee-bump integrity (B4) does not: the gate's Signer never reads its log, so a host can ask for disjoint-subset 'bumps' of a logged sweep. A 7 + 6 split pays the 70,000-sat payment twice with 4,000 sat in fees; 13 singletons pay 910,000 sat with 26,000 sat in fees. Both R5 validators accept every one of those spends.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 500
+    "decided_in_turn": 502
   },
   {
     "id": "sit-bip-0002-tx-key-references",
