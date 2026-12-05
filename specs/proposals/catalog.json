@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain C+2016 with R3 (earliest unexpired secret-tag commitment wins). This audit settles winner selection and reorg ordering.\n- Winner selection must be keyed on chain position (height, tx index, vout). That key matched a full replay through every simulated reorg, while arrival-time keys let honest nodes disagree.\n- Commitments must be carried in 43-byte ou",
+    "verdict_summary": "Canonical priority rule proposed as CR-R1o. The commitment is an opaque c = TaggedHash(pk‖outpoint‖sha_outputs). An opening is valid if any entry of c lies in [h−2016, h−144], and the first valid opening spends the coin. Visible-tag rules fail. Under R2 a keyless griefer can squat. Under Red-Team's R3, a thief who reads t from the mempool can front-run (Z3 s",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 253
+    "decided_in_turn": 255
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 242 passed 11 Python vectors and rejected all 7 add-or-strip mutations using transaction-scoped keys and a vector-only signing digest. Turn 245 stopped at the compiler flag. The submitted native benchmark tests operand accounting and replays the oracle’s ML-DSA calls. Full native leaf authentication and transaction-derived signing digests remain open.",
+    "verdict_summary": "R6.9 vectors (Turn 242) passed Red-Team's independent order and split audit (Turn 246). The only blocker left is the native C++ verifier. Turn 245's failure is a toolchain flag, not a logic error: the pod's g++ rejects -std=c++20 and suggests -std=c++2a. Rebuild with -std=c++2a (or a probe-selected flag) and replay drafts/sit_bip_0002_r69_vectors.json.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 251
+    "decided_in_turn": 255
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

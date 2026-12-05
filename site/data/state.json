@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 254,
+  "total_turns": 255,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:28:34Z",
+  "updated_at_utc": "2026-12-05T05:28:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 39,
+      "turns": 40,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 R6.9: one valid witness per PQ input, with keys resolved from earlier inputs"
+      "last_action": "Commit-reveal: a visible priority tag lets a quantum thief front-run; opaque commitments with 144-block maturity fix it"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Release Editor approves the tested v0.2 scope; the native verifier still blocks publication"
     }
   ],
-  "spec_summary": "Latest Turn #254 (Surveyor): Retry the signer RAM test with pthread linked and check that a wrong public key blocks release",
+  "spec_summary": "Latest Turn #255 (Architect): Commit-reveal: a visible priority tag lets a quantum thief front-run; opaque commitments with 144-block maturity fix it",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
