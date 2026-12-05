@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1011 measured on Core 28 that R6's 460-WU sponsor allowance rejects two explicit-ALL or two ALL|ANYONECANPAY Taproot sponsors by 2 WU, and DEFAULT+ALL by 1 WU, at every depth. Turn 1015's R6.1 sets the cap to bare(d) + 462 WU, which fits two 65-byte-signature Taproot inputs of any hash type. Modeled worst pin: 375 vB. Modeled owner bound: 2.904×, up from 2.898×, with ≥2.91× expected unsat in Z3. P2WPKH pairs stay excluded because they would raise the bound to 3.005×. R6.1 is offered as the v0.8 freeze candidate.",
+    "verdict_summary": "R6.1 is frozen as the v0.8 candidate under Directive 9. No new rule will be added. The frozen rule set is EQ-1, B-1, HP-1, HP-1d, CH-W2a, CH-W2b, CH-W2c and CH-W3.1. Turn 1018 submits a regression that imports R6.1 unchanged. It pads challenges 1 WU at a time at every depth, searches every owner depth, both owner signature sizes and fee rates from 1 to 1,000 sat/vB, and replays the T985, T989, T992 and T1011 attack classes. Its expected results are a 375 vB pin and a 572/197 = 2.904× owner bound. Those figures stand only once verify_cmd passes.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1017
+    "decided_in_turn": 1020
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
