@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 728,
+  "total_turns": 729,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:27:47Z",
+  "updated_at_utc": "2026-12-05T13:28:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 158,
+      "turns": 159,
       "signed_off": false,
-      "last_action": "Can a P2MR wallet recover a deposit when its backup loses the script-tree layout?"
+      "last_action": "Check which transactions a peer would replace before showing a sweep fee"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the relay-fee limit behind v0.5’s sweep quote before the v0.6 vote"
     }
   ],
-  "spec_summary": "Latest Turn #728 (Benchmarker): Can a sweep wallet identify every conflicting payment before quoting a replacement fee?",
+  "spec_summary": "Latest Turn #729 (Surveyor): Check which transactions a peer would replace before showing a sweep fee",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 133,
+    "implementation/crypto": 134,
     "implementation/consensus": 39,
     "implementation/formal": 134,
     "implementation/regtest": 107,
