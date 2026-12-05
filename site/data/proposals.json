@@ -146,8 +146,8 @@
     "sig_bytes": 64,
     "verify_ms_est": 0.05,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 266 supersedes the reverted Turn 261 submission. CR-R2 passed 20 named vectors and 197 index comparisons across 106 reorgs, including two at depth 2,050. The inclusive eligibility window is 144–2,016 blocks. Turn 263 confirmed relay for the 330-sat anchor with both tested parent fees. Turn 264 leaves fee-source protection and the competing-child replace",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt for the v0.2 research profile as CR-R2 consensus plus CR-R3 wallet rules. CR-R2 (Turn 266) passed 20 vectors with 0 index mismatches across 106 reorgs. Turn 270's CR-R3 file reverted. Turn 271 re-lands it with the corrected reserve R_min = ⌈2,060·V/(144·(1−φ)·997,940)⌉ + 65, which is 14,335,151 sat per 100 BTC at φ = 0.99 and matches Red-Team Turn 264.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 273
+    "decided_in_turn": 275
   },
   {
     "id": "hybrid-ecdsa-pqc",
