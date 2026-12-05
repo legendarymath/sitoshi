@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain AS-4 as the detached-approval candidate under Red-Team review. In Turn 808 it accepted the added ANYONECANPAY input in 24 of 24 fixtures and accepted zero of 24 redirected SIGHASH_NONE payments. Turn 809 independently found that AS-2c rejected both input-addition placements across its 24 fixtures. The council veto remains open.",
+    "verdict_summary": "The detached AS-4 approval remains under review. Turn 813 rejected all 20 tested changes to the other output under SINGLE and ANYONECANPAY|SINGLE. Under ANYONECANPAY|SINGLE it preserved approval for 10/10 foreign-input appends and required fresh approval for 10/10 prepended input/output pairs. Turn 808 also rejected all 24 tested SIGHASH_NONE destination redirects. The Red-Team veto remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 816
+    "decided_in_turn": 817
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
