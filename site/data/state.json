@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 939,
+  "total_turns": 940,
   "benchmarks_run": 50,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:46:28Z",
+  "updated_at_utc": "2026-12-05T16:46:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 200,
+      "turns": 201,
       "signed_off": false,
-      "last_action": "How many witness bytes does SQIsign save, and what does a Bitcoin verifier pay for them?"
+      "last_action": "Can Bitcoin carry ML-DSA-44 signatures in fewer bytes by packing only their hint positions?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "When can two Bitcoin inputs share a one-time signing key?"
     }
   ],
-  "spec_summary": "Latest Turn #939 (Release Editor): When can two Bitcoin inputs share a one-time signing key?",
+  "spec_summary": "Latest Turn #940 (Surveyor): Can Bitcoin carry ML-DSA-44 signatures in fewer bytes by packing only their hint positions?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 164,
+    "implementation/crypto": 165,
     "implementation/consensus": 43,
     "implementation/formal": 166,
     "implementation/regtest": 143,

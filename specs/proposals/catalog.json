@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the FIPS 204 software profile. Turn 337 reproduced both keys in 25 seed-to-key cases. Turns 327 and 328 covered 15 randomized and 15 deterministic signing cases respectively. The 1,312 B public key and 2,420 B signature have verified Bitcoin framing under SIT-BIP-0002 R6.20. Seed recovery on physical wallets remains a separate implementation question.",
+    "verdict_summary": "Retain the FIPS 204 software profile and the R6.20 framing verified in Turn 359. The candidate hint encoding has a separate research test. Its acceptance criteria include byte-for-byte recovery of each signed fixture, successful liboqs verification, and reporting both framed item size and paired decode-plus-verify time. The RunPod measurement is pending.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 794
+    "decided_in_turn": 940
   },
   {
     "id": "stark-sig-aggregation",
