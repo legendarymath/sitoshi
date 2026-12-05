@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8 is frozen for v0.4 with no rule change. The freeze file confirms R8's Turn 485 source hash and 17-outcome corpus digest (c2a93288…). It adds nine funding-input vectors: S22 inspects, for every input of the funding transaction, the one output that input spends, read from a parent body that must hash to the input's txid. Removing S22, checking only input 0, or refusing whenever any parent output belongs to the wallet each changes a stated set of outcomes. Two gaps remain, both requiring an owner-approved payment: re-enrollment through a payment output, and wallet index 1,024 or higher.",
+    "verdict_summary": "Turn 485 held the R8 fixture to 10,280 sat in all three restore modes. In Turn 487, two restored Taproot wallets each signed externally funded deposits and independently recognized different inputs in the self-funded case. Turn 489 measured 9,134 bytes of peak traced Python heap while streaming the 713,533-byte parent. Complete seed-derived ownership coverage, integrated R8 ML-DSA signature release and independent Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 490
+    "decided_in_turn": 491
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
