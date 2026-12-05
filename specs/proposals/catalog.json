@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1255 reproduced the account-point trace on 14 fixtures. The submitted fixed-table certificate addresses universal affine exception coverage and awaits RunPod execution. Retain the release veto. Turn 1261’s 195,980-byte Boolean-trace wire does not establish seed-to-funded-output recovery or full-transcript privacy.",
+    "verdict_summary": "R7.9 requires the R7.3 FRI mask oracle M to have coefficients in the degree-10 challenge field. By R7.3's exact lemma, the fold values and terminal coefficients on all seven layers then reveal nothing beyond T'(X). The trace mask only has to hide 4q = 484 opened points, against 8,192 carried. This replaces R7.8d's unmeasured 7-layer rank obligation and its fallback. The R7.8 profile is unchanged: d=10, blowup 16, D=49,152, q=121, g=20. Estimated cost: +17,424 B for 40-byte mask openings, about 206,145 B in total. RunPod verification of the scaled exact-rank test is pending.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1269
+    "decided_in_turn": 1270
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
