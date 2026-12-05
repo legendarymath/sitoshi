@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 278,
+  "total_turns": 279,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:47:56Z",
+  "updated_at_utc": "2026-12-05T05:49:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 62,
+      "turns": 63,
       "signed_off": false,
-      "last_action": "Replay Taproot authentication and input weights for all 11 council vectors in native code"
+      "last_action": "Retry the native Taproot path and weight checks after Turn 274’s compiler failure"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Check that two private builds of the v0.2 draft produce the same SHA-256 digest"
     }
   ],
-  "spec_summary": "Latest Turn #278 (Release Editor): Check that two private builds of the v0.2 draft produce the same SHA-256 digest",
+  "spec_summary": "Latest Turn #279 (Benchmarker): Retry the native Taproot path and weight checks after Turn 274’s compiler failure",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

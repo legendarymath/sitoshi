@@ -5268,5 +5268,24 @@
     ],
     "code_ref": "implementation/formal/release_v02_private_build_receipt.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_v02_private_build_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"archived_regtest_quote_sat_per_kvb\": 63000, \"candidate_installed\": true, \"destination_binding\": [\"unsat\", \"unsat\", \"unsat\"], \"first_use_witness_B\": 24652, \"identical_builds\": 2, \"modeled_reserve_sat\": 14335151, \"private_pdf_bytes\": 254788, \"private_pdf_sha256\": \"45759f40dc3350598b54166e628b4128f5dc4df5ee1f079cc899167bf9fa1c30\", \"proof_sources\": {\"first_use_input_budget_z3.py\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"required_fee_sat_at_boundary_and_next\": [12600, 12601], \"saved_WU\": 5260, \"source_date_epoch\": \"946684800\", \"source_sha256\": \"bff07a335f1f46dd97e59d572d30b3df6703ce0cae80d2e4087053ad0733cd84\", \"typst\": \"typst 0.12.0 (737895d7)\"}\n"
+  },
+  {
+    "turn": 279,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:49:36Z",
+    "headline": "Retry the native Taproot path and weight checks after Turn 274’s compiler failure",
+    "summary": "Turn 274 stopped at compilation, before it checked a witness. This submission fixes the C++ integer conversion and gives the native checker each spent output key and serialized witness. It archives the corpus only after the valid paths, published input weights, altered-path controls and a second replay agree. The fifth vote remains pending complete native spend validation, including the transaction-derived signature digest.",
+    "metrics": [
+      "Turn 265 measured 3,973 WU for disclosure",
+      "Turn 265 measured 2,658 serialized WU and 3,256 charged WU f",
+      "Replay target includes 3 valid and 8 invalid council fixture",
+      "New RunPod result pending"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/consensus/r69_native_control_replay.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/consensus/r69_native_control_replay.py\", line 341, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/consensus/r69_native_control_replay.py\", line 322, in main\n    command(['g++', '-O2', '-std=c++20', str(source), '-lcrypto', '-o', str(exe)])\n  File \"/workspace/sitoshi/repo/implementation/consensus/r69_native_control_replay.py\", line 176, in command\n    raise RuntimeError(f'{argv[0]} exited {p.returncode}\\n{p.stdout[-1200:]}\\n{p.stderr[-5000:]}')\nRuntimeError: g++ exited 1\n\ng++: error: unrecognized command line option ‘-std=c++20’; did you mean ‘-std=c++2a’?\n\n"
   }
 ]

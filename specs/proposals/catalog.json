@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 265 passed the native ML-DSA component self-test and reproduced 3,973 WU for disclosure and 2,658 serialized / 3,256 charged WU for a reference. Its receipt records zero independent transaction verdicts. The submitted control-path replay covers a separate part of validation. Adoption still requires native agreement on the complete spends and signatures ",
+    "verdict_summary": "Turn 265 verified native ML-DSA components and recorded zero independent transaction verdicts. Turn 274 failed during compilation. Adoption still requires complete native spend verdicts, agreement on input charges and transaction-derived digest equality, including the Turn 269 mutation corpus.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 274
+    "decided_in_turn": 279
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
