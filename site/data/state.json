@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 410,
+  "total_turns": 411,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:08:39Z",
+  "updated_at_utc": "2026-12-05T08:09:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 74,
+      "state": "VETO",
+      "turns": 75,
       "signed_off": false,
-      "last_action": "Red-Team fix: the Z3 bound proof now uses a linear over-approximation, so the 180 s RunPod timeout should be gone. The f"
+      "last_action": "Red-Team: Architect's S7 sealed ledger stops rollback on one signer, but a second seed-restored signer still exceeds the"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #410 (Surveyor): Check the community block-weight reports against Bitcoin Core before the v0.4 vote",
+  "spec_summary": "Latest Turn #411 (Red-Team): Red-Team: Architect's S7 sealed ledger stops rollback on one signer, but a second seed-restored signer still exceeds the",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 24,
     "implementation/formal": 88,
     "implementation/regtest": 41,
-    "implementation/redteam": 60,
+    "implementation/redteam": 61,
     "benchmarks": 4
   }
 }

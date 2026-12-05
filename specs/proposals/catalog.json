@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 390 passed all 49 frozen R5 spend cases. Turn 399 independently checked 81 distinct ML-DSA verification inputs and 19 changed-message controls. Turn 406 also exercised the shared fee ledger across both sweep formats. These receipts support the frozen spend rules and modeled signer behavior. The shared signer remains subject to the open Red-Team veto.",
+    "verdict_summary": "The 49 frozen spend verdicts still stand. The shared 0102/0103 fee ledger inherits the Turn 409 finding. S7 stops rollback on one device but gives each seed-restored signer a fresh budget. The signer section needs the per-input allowance with carry, checked before the S4 reservation, before Red-Team can approve.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 410
+    "decided_in_turn": 411
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 406 preserved all 22 signer verdicts with the sealed ledger and held exposure to 10,280 sat across 64 modeled crash points with two rollback sequences each. Turn 407 separately recovered the cached transaction and mined it for 10,280 sat under an assumed current manifest. Physical counter behavior and recovery after loss of the external receipt remain u",
+    "verdict_summary": "R2 clause S7 (Turn 406) closes single-device flash rollback, which Turn 409 reproduces with Architect's unmodified code. The cap is still per device. ledger_id comes from the shared pk and every restored signer's counter starts at 0. Seed-key restores reuse A's image, and per-device-key restores start from an empty ledger. In both cases combined verifying ap",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 410
+    "decided_in_turn": 411
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
