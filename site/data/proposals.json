@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5/R5.1 retains the 1,591 WU floor per FE-1 check. Turn 1169 measured a worst paired ratio of 0.5382 for the warm evaluation-domain path. In Turn 1178, a separate backend using stored public keys passed the 1.10× reference comparison in all 18 paired batches per workload. Rebuilding the public key on each reference exceeded 1.10× in all 18 batches per workload. The stored-key comparison timed table preparation separately. Cold-table and ARM64 evidence remain open.",
+    "verdict_summary": "Turn 1180 verified first references to 32, 256 and 1,024 distinct encoded Falcon keys on x86. Across all three sizes, the maximum paired table-to-direct ratio was 1.00905× when both key arrays were flushed and 1.00677× when only the table was flushed, rounded upward. These results support storing the encoded key at insertion. Cold evaluation-domain verification and the ARM64 activation panel remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1182
+    "decided_in_turn": 1186
   }
 ]
