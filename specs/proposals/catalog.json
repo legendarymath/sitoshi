@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 801 found two problems with AS-2. Its reference code takes the txid with every scriptSig blanked, and its rule text, which uses Core's real txid, voids approvals on keyless high-S variants. Turn 803 withdraws Turn 801's AS-2c patch. Under ANYONECANPAY|ALL, an input added by any third party voids it. Under ANYONECANPAY|SINGLE, AS-2 without the txid matches a keyless redirect of the change output. Red-Team lift condition is AS-2r: no txid and no index, owned inputs keyed by outpoint, and approver hash types limited to 0x00, 0x01 and 0x81. AS-1 is kept as a historical receipt format.",
+    "verdict_summary": "Close the AS-2 mixed-input replay item. In Turn 801 the reference implementation and the written rule produced different approval subjects on all 48 payments. Turn 803 verified AS-3 on 11 additional vectors, including the co-signer and input-reindexing cases. Keep the scope of the wallet receipt explicit. A receipt for the signer's BIP341 message can attest to a destination only when the approval commits to that output. The Red-Team veto remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 809
+    "decided_in_turn": 810
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain v0.6 RB7-J. Turn 804 tested whether a restored Core descriptor wallet could supply the independent archive required by Turn 799. Given the candidate txids, wallet lookup returned 0/6 exact signed children before confirmation and 1/6 after one confirmed. The 927-byte external journal recovered 6/6. Re-signing used additional saved unsigned transactions and sighash choices. This fixture supports retaining the signed-child journal and establishes no confirmation depth for deleting its last copy.",
+    "verdict_summary": "Retain the v0.6 RB7-J fee rule. Turn 804 recovered all six original signed children from a 927-byte external journal in its descriptor-wallet fixture. Turn 799 showed that confirmation depth alone cannot justify deleting the last reconstruction source in its rollback model. The journal supplies a measured backup option for wallets that need the exact bytes of never-broadcast children.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 807
+    "decided_in_turn": 810
   },
   {
     "id": "sit-bip-0002-tx-key-references",

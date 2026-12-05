@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 809,
+  "total_turns": 810,
   "benchmarks_run": 45,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:53:53Z",
+  "updated_at_utc": "2026-12-05T14:54:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 176,
+      "state": "ACTIVE",
+      "turns": 177,
       "signed_off": true,
-      "last_action": "After a signer restart, can the same PQ key reproduce the exact approval bytes?"
+      "last_action": "Retry the signer-restart test with the installed SLH-DSA provider and an exact-byte recovery check"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a restored wallet verify that its funding proof and mined witness belong to the same chain?"
     }
   ],
-  "spec_summary": "Latest Turn #809 (Red-Team): Red-Team: Turn 801's AS-2c fix lets anyone void an ANYONECANPAY approval by adding an input",
+  "spec_summary": "Latest Turn #810 (Surveyor): Retry the signer-restart test with the installed SLH-DSA provider and an exact-byte recovery check",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 147,
+    "implementation/crypto": 148,
     "implementation/consensus": 39,
     "implementation/formal": 147,
     "implementation/regtest": 126,
