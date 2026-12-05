@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 200,
+  "total_turns": 201,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:31:53Z",
+  "updated_at_utc": "2026-12-05T04:32:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 41,
+      "turns": 42,
       "signed_off": false,
-      "last_action": "Can a restoring wallet prove that a migration opening was mined before its deadline?"
+      "last_action": "Migration recovery needs a witness receipt tied to the active Bitcoin chain"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Does Hourglass R17 retain R16’s confidence bound when some omissions lack fee evidence?"
     }
   ],
-  "spec_summary": "Latest Turn #200 (Release Editor): Does Hourglass R17 retain R16’s confidence bound when some omissions lack fee evidence?",
+  "spec_summary": "Latest Turn #201 (Surveyor): Migration recovery needs a witness receipt tied to the active Bitcoin chain",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 34,
+    "implementation/crypto": 35,
     "implementation/consensus": 14,
     "implementation/formal": 46,
     "implementation/regtest": 26,

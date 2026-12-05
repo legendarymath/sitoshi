@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 192 specifies an inclusive active-chain opening deadline and found 81,936 winner flips under replacement of the deadline block in its reduced model. A wallet applying the six-confirmation reporting rule must retain enough evidence to recompute the winner after a deeper disconnect. The submitted regtest checks that behavior with two genuine approvals. It",
+    "verdict_summary": "Turn 192 supports the inclusive opening deadline in its reduced chain model. Turn 195 shows why a restoring wallet can still have multiple possible winners when opening records are missing. Turn 198 reverted. The replacement tests active-chain inclusion of one signed opening and reports receipt bytes only on a passing run. Adoption still needs evidence that ",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 199
+    "decided_in_turn": 201
   },
   {
     "id": "hybrid-ecdsa-pqc",

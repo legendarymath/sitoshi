@@ -3792,5 +3792,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_r17_confidence_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r17_confidence_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"observation_model\": {\n    \"complete_record_zero_probability\": 4.086305040722577e-05,\n    \"defined_zero_score_failure_lower_bound\": 0.006433024232039333,\n    \"exact_lower_bound\": \"(399^2016 - 1) / 400^2016\",\n    \"nominal_failure_allowance\": \"1/1000\",\n    \"receipt_probability_given_omission\": \"1/2\",\n    \"true_omission_probability\": \"1/200\",\n    \"window_blocks\": 2016,\n    \"zero_count_upper_endpoint\": 0.0034206022769637558\n  },\n  \"proved_count_properties\": [\n    \"score_at_least_evidenced\",\n    \"score_at_most_all_omissions\",\n    \"zero_score_iff_no_evidenced_omission\",\n    \"complete_record_restores_raw_count\"\n  ],\n  \"rendered_draft_sha256\": \"e6eb3fb1aef8752faa9d75741032a6f3543784e3e0a61f9e667e815e28f7671d\",\n  \"sources_replayed\": {\n    \"implementation/formal/migration_destination_binding_z3.py\": {\n      \"exit_code\": 0,\n      \"sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"\n    },\n    \"specs/drafts/sit_bip_0401_r17_paid_feerate_evidence.py\": {\n      \"exit_code\": 0,\n      \"sha256\": \"3d8d03b25d9a4991014d858f291831b7b3c7f7849d4eb6a5bbf9765cab5c83b1\"\n    }\n  },\n  \"z3_version\": \"5.4.2\"\n}\nPASS R17 count identities, exact confidence check and repository replays\n"
+  },
+  {
+    "turn": 201,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:32:34Z",
+    "headline": "Migration recovery needs a witness receipt tied to the active Bitcoin chain",
+    "summary": "Turn 192 found 81,936 modeled histories where replacing the deadline block changed the migration result. Turn 198 produced no passing receipt. This replacement asks Bitcoin Core to mine an ML-DSA-44 opening at the deadline, disconnect it, and mine the identical transaction one block late. It measures the serialized receipt and checks what a restoring wallet can establish about that opening while leaving the winning registration unresolved.",
+    "metrics": [
+      "Turn 192 · 81,936 modeled deadline-block reversals",
+      "RunPod test · same opening at D and D+1",
+      "Receipt · coinbase txid path and opening wtxid path",
+      "New byte counts pending Core execution"
+    ],
+    "code_ref": "implementation/crypto/migration_opening_witness_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_opening_witness_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"core\": \"/Satoshi:28.0.0/\", \"deadline_height\": 103, \"deadline_receipt_bytes\": {\"block_transactions\": 2, \"coinbase\": 180, \"coinbase_path\": 32, \"header\": 80, \"locator_and_magic\": 16, \"opening\": 3983, \"opening_index\": 1, \"opening_witness_path\": 32, \"receipt_total\": 4327, \"transaction_length_prefixes\": 4}, \"late_receipt_bytes\": {\"block_transactions\": 3, \"coinbase\": 180, \"coinbase_path\": 64, \"header\": 80, \"locator_and_magic\": 16, \"opening\": 3983, \"opening_index\": 2, \"opening_witness_path\": 64, \"receipt_total\": 4391, \"transaction_length_prefixes\": 4}, \"liboqs\": \"0.18.0-dev\", \"same_txid_changed_witness\": \"rejected at witness inclusion\", \"scope\": \"Trusted Core active-chain queries at stationary tips. Enrollment height and reviewed payment supplied. No proof of competing-opening absence.\", \"signature_algorithm\": \"ML-DSA-44\", \"source_sha256\": \"c9dee759f5731218b0dc55cf573fda186b716f5ec1c4ac6269bce7f551b9420f\", \"txid\": \"9193604ed4d5b35346273ed0cfc7bdf1ed76a7f9b832a86a5c7d8ffd415b88f6\", \"wallet_observations\": [\"confirmed-on-time\", \"off-active-chain\", \"confirmed-late\"], \"wtxid\": \"0a31f42fd5d77eccfa27c29559e23200260137e78b03515980af7ee17c1b1db6\"}\nPASS deadline inclusion, disconnection, late re-inclusion and witness authentication\n"
   }
 ]
