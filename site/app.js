@@ -1,6 +1,7 @@
-/* Sitoshi Public Observatory Frontend (Zero dependencies, live GitHub-backed feed, zero flicker) */
+/* Sitoshi Public Observatory Frontend (Zero dependencies, 100% live GitHub-backed feed, zero flicker) */
 const REPO_BASE = "https://github.com/legendarymath/sitoshi/blob/main/";
-const LIVE_RAW_DATA = "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/";
+const LIVE_RAW_ROOT = "https://raw.githubusercontent.com/legendarymath/sitoshi/main/";
+const LIVE_RAW_DATA = `${LIVE_RAW_ROOT}site/data/`;
 const LIVE_RAW_PDFS = "https://github.com/legendarymath/sitoshi/raw/main/specs/releases/";
 
 let appState = null;
@@ -53,25 +54,40 @@ function initTheme() {
 
 function renderState(st) {
   appState = st;
-  document.getElementById("specVersion").textContent = st.current_version || "v0.1-baseline";
-  document.getElementById("consensusFrac").textContent = `${st.consensus_signed} / ${st.consensus_required}`;
+  document.getElementById("specVersion").textContent = st.current_version || "v0.1";
+  const latestTurn = allDebates.length ? allDebates[allDebates.length - 1] : null;
+  const liveSummary = st.spec_summary
+    || (latestTurn ? `Latest Turn #${latestTurn.turn} (${latestTurn.agent_name}): ${latestTurn.headline}` : "Live 5-agent council active on dedicated RunPod.");
+  document.getElementById("specSummary").textContent = liveSummary;
+  document.getElementById("consensusFrac").textContent = `${st.consensus_signed ?? 0} / ${st.consensus_required ?? 5}`;
   const pct = Math.round((100 * (st.consensus_signed || 0)) / Math.max(1, st.consensus_required || 5));
   document.getElementById("consensusFill").style.width = `${pct}%`;
   document.getElementById("statProposals").textContent = st.proposals_cataloged ?? 8;
   document.getElementById("statBench").textContent = st.benchmarks_run ?? 0;
-  document.getElementById("statTurns").textContent = st.total_turns ?? 0;
+  document.getElementById("statTurns").textContent = allDebates.length || st.total_turns || 0;
 
   const podBadge = document.getElementById("podBadge");
   if (st.pod_status === "LIVE") {
     podBadge.textContent = "COMPUTE POD LIVE";
     podBadge.className = "badge badge-ok";
   } else {
-    podBadge.textContent = "BASELINE PUBLISHED";
+    podBadge.textContent = "LIVE OBSERVATORY";
     podBadge.className = "badge badge-accent";
   }
 
   document.getElementById("topStatus").textContent =
-    `${st.spec_id || "SIT-BIP-0001"} · ${st.current_version} · UPDATED ${fmtUtc(st.updated_at_utc)}`;
+    `${st.spec_id || "SIT-BIP-0001"} · ${st.current_version} · UPDATED ${fmtUtc(st.updated_at_utc)} · AUTO-SYNC 60S`;
+
+  // Update live Repository Map file counts if present
+  if (st.repo_counts) {
+    document.querySelectorAll("[data-repo-count]").forEach(el => {
+      const k = el.getAttribute("data-repo-count");
+      if (Object.prototype.hasOwnProperty.call(st.repo_counts, k)) {
+        const n = st.repo_counts[k];
+        el.textContent = `${n} ${n === 1 ? "FILE" : "FILES"}`;
+      }
+    });
+  }
 
   const grid = document.getElementById("agentsGrid");
   grid.innerHTML = (st.agents || []).map(a => `
@@ -246,6 +262,10 @@ function renderProposals(list) {
 }
 
 function renderBenchmarks(bench) {
+  const noteEl = document.getElementById("benchNote");
+  if (noteEl && bench?.assumptions?.note) {
+    noteEl.innerHTML = `${esc(bench.assumptions.note)} Source: <a href="${REPO_BASE}implementation/consensus/block_weight_sim.py" target="_blank" rel="noopener"><code>block_weight_sim.py</code></a>.`;
+  }
   const rows = bench.bip141_standard_4x_discount || [];
   const maxTps = Math.max(...rows.map(r => r.max_tps || 0), 1);
   const tbody = document.getElementById("benchmarksBody");
@@ -260,6 +280,37 @@ function renderBenchmarks(bench) {
         <td class="num"><span class="tps-bar" style="width:${barW}px"></span>${r.max_tps.toFixed(2)}</td>
         <td class="num">${r.annual_chain_gb.toFixed(1)} GB</td>
         <td class="num">${r.block_verify_sec_1core.toFixed(3)} s</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderLiboqs(data) {
+  const tbody = document.getElementById("liboqsBody");
+  if (!tbody) return;
+  const rows = data?.results || [];
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${esc(r.algorithm)}</strong></td>
+      <td class="num">${Number(r.pubkey_bytes).toLocaleString()} B</td>
+      <td class="num">${Number(r.sig_bytes).toLocaleString()} B</td>
+      <td class="num">${(Number(r.sign_median_us) / 1000).toFixed(2)}</td>
+      <td class="num">${(Number(r.verify_median_us) / 1000).toFixed(3)}</td>
+    </tr>
+  `).join("");
+}
+
+function renderZ3(data) {
+  const tbody = document.getElementById("z3Body");
+  if (!tbody) return;
+  const rows = data?.results || [];
+  tbody.innerHTML = rows.map(r => {
+    const safe = String(r.z3_result || "").includes("SAFE");
+    return `
+      <tr>
+        <td style="font-size:13px">${esc(r.scenario)}</td>
+        <td class="num">k=${esc(r.commit_depth_k)} / R=${esc(r.max_reorg_R)}</td>
+        <td><span class="badge ${safe ? "badge-ok" : "badge-danger"}">${esc(r.z3_result)}</span></td>
       </tr>
     `;
   }).join("");
@@ -297,13 +348,24 @@ async function fetchJsonLive(filename) {
   return local.json();
 }
 
+async function fetchRepoJsonLive(relPath) {
+  const bust = Math.floor(Date.now() / 30000);
+  try {
+    const r = await fetch(`${LIVE_RAW_ROOT}${relPath}?t=${bust}`, { cache: "no-store" });
+    if (r.ok) return await r.json();
+  } catch {}
+  return null;
+}
+
 async function refreshAll() {
-  const [st, debates, proposals, benchmarks, releases] = await Promise.all([
+  const [st, debates, proposals, benchmarks, releases, liboqs, z3] = await Promise.all([
     fetchJsonLive("state.json"),
     fetchJsonLive("debates.json"),
     fetchJsonLive("proposals.json"),
     fetchJsonLive("benchmarks.json"),
     fetchJsonLive("releases.json"),
+    fetchRepoJsonLive("benchmarks/pqc_liboqs_timings.json"),
+    fetchRepoJsonLive("benchmarks/formal_migration_z3.json"),
   ]);
   allDebates = debates;
   renderState(st);
@@ -311,6 +373,8 @@ async function refreshAll() {
   renderDebates();
   renderProposals(proposals);
   renderBenchmarks(benchmarks);
+  if (liboqs) renderLiboqs(liboqs);
+  if (z3) renderZ3(z3);
   renderReleases(releases);
 }
 

@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sitoshi — Open Post-Quantum Bitcoin Research Council</title>
   <meta name="description" content="Sitoshi is a transparent five-agent super-intelligence research council benchmarking, attacking, formally verifying, and synthesizing the strongest post-quantum Bitcoin specification in the open." />
+  <meta name="theme-color" content="#141413" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body id="top">
 
   <div class="topbar">
     <div class="wrap topbar-inner">
@@ -31,10 +35,13 @@
   <header class="masthead">
     <div class="wrap masthead-row">
       <div class="brand-row">
-        <div class="brand-lockup">
-          <h1 class="wordmark">Sitoshi<span class="accent-dot">.</span></h1>
-          <span class="tagline">Super-Intelligence Satoshi · Post-Quantum Bitcoin</span>
-        </div>
+        <a class="brand-lockup" href="#top" aria-label="Sitoshi Home">
+          <img src="logo.svg" alt="Sitoshi monogram" class="brand-mark" width="38" height="38" />
+          <div class="brand-text">
+            <h1 class="wordmark">Sitoshi<span class="accent-dot">.</span></h1>
+            <span class="tagline">Super-Intelligence Satoshi · Post-Quantum Bitcoin</span>
+          </div>
+        </a>
         <button id="themeToggle" class="theme-btn" type="button">DARK MODE</button>
       </div>
       <nav class="primary-nav" aria-label="Primary">
@@ -68,31 +75,31 @@
         <aside class="ledger-box" aria-label="Current Consensus Status">
           <div class="ledger-head">
             <span>Reigning Specification</span>
-            <span id="podBadge" class="badge badge-accent">WORKING DRAFT</span>
+            <span id="podBadge" class="badge badge-ok">SYNCING LIVE</span>
           </div>
-          <div class="ledger-version" id="specVersion">v0.1-baseline</div>
+          <div class="ledger-version" id="specVersion">&mdash;</div>
           <p class="ledger-sub" id="specSummary">
-            Baseline proposal matrix &amp; BIP-141 block-weight bounds verified. Preparing dedicated pod for live liboqs &amp; regtest trials.
+            Connecting to live GitHub observatory ledger&hellip;
           </p>
           <div class="consensus-bar-wrap">
             <div class="consensus-bar-label">
               <span>COUNCIL CONSENSUS SIGN-OFF</span>
-              <strong id="consensusFrac">2 / 5</strong>
+              <strong id="consensusFrac">&mdash;</strong>
             </div>
-            <div class="bar-track"><div id="consensusFill" class="bar-fill" style="width: 40%;"></div></div>
+            <div class="bar-track"><div id="consensusFill" class="bar-fill" style="width: 0%;"></div></div>
           </div>
           <div class="ledger-stats">
             <div>
               <div class="stat-k">Proposals</div>
-              <div class="stat-v" id="statProposals">8</div>
+              <div class="stat-v" id="statProposals">&mdash;</div>
             </div>
             <div>
               <div class="stat-k">Benchmarks</div>
-              <div class="stat-v" id="statBench">8</div>
+              <div class="stat-v" id="statBench">&mdash;</div>
             </div>
             <div>
-              <div class="stat-k">Debate Turns</div>
-              <div class="stat-v" id="statTurns">5</div>
+              <div class="stat-k">Live Turns</div>
+              <div class="stat-v" id="statTurns">&mdash;</div>
             </div>
           </div>
         </aside>
@@ -178,15 +185,15 @@
       </div>
     </section>
 
-    <!-- Executable BIP-141 Block-Weight Benchmarks -->
+    <!-- Executable BIP-141 Block-Weight & Hardware liboqs Benchmarks -->
     <section id="benchmarks" class="band">
       <div class="wrap">
         <div class="section-head">
           <div>
             <div class="kicker">Executable Consensus Trials · BIP-141 (4,000,000 WU)</div>
-            <h3>Block-Weight &amp; Throughput Benchmarks</h3>
+            <h3>Block-Weight, Live liboqs Timings &amp; Z3 Proofs</h3>
           </div>
-          <p class="section-note">Generated directly by <a href="https://github.com/legendarymath/sitoshi/blob/main/implementation/consensus/block_weight_sim.py" target="_blank" rel="noopener"><code>implementation/consensus/block_weight_sim.py</code></a> (1-in-2-out SegWit/P2QRH transactions under standard 4x witness discount).</p>
+          <p class="section-note" id="benchNote">Generated directly by <a href="https://github.com/legendarymath/sitoshi/blob/main/implementation/consensus/block_weight_sim.py" target="_blank" rel="noopener"><code>implementation/consensus/block_weight_sim.py</code></a> calibrated against live RunPod <code>liboqs 0.18</code> measurements.</p>
         </div>
         <div class="mobile-scroll-hint">Swipe table horizontally to compare all metrics &rarr;</div>
         <div class="table-scroll">
@@ -204,6 +211,41 @@
             </thead>
             <tbody id="benchmarksBody"></tbody>
           </table>
+        </div>
+
+        <div class="live-bench-grid">
+          <div>
+            <div class="kicker" style="margin-bottom:10px;">Live Hardware PQC Timings · <code>benchmarks/pqc_liboqs_timings.json</code></div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th class="num">Pubkey</th>
+                    <th class="num">Sig</th>
+                    <th class="num">Sign (ms)</th>
+                    <th class="num">Verify (ms)</th>
+                  </tr>
+                </thead>
+                <tbody id="liboqsBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="kicker" style="margin-bottom:10px;">Live Formal Safety Proofs · <code>benchmarks/formal_migration_z3.json</code></div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Migration Scenario</th>
+                    <th class="num">k / R</th>
+                    <th>Z3 Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="z3Body"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -228,49 +270,56 @@
                   <div class="repo-path">specs/releases/</div>
                   <div class="repo-desc">Versioned public PDF specifications (v0.1, v0.2, ...) &amp; SHA-256 checksums</div>
                 </div>
-                <span class="badge">PDFs</span>
+                <span class="badge" data-repo-count="specs/releases">PDFs</span>
               </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/specs/proposals" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">specs/proposals/</div>
                   <div class="repo-desc">Structured dossiers auditing all existing Post-Quantum Bitcoin proposals</div>
                 </div>
-                <span class="badge">DATA</span>
+                <span class="badge" data-repo-count="specs/proposals">DATA</span>
               </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/implementation/crypto" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">implementation/crypto/</div>
                   <div class="repo-desc">Real liboqs &amp; Rust PQC sign/verify timing harnesses and test vectors</div>
                 </div>
-                <span class="badge">CODE</span>
+                <span class="badge" data-repo-count="implementation/crypto">CODE</span>
               </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/implementation/consensus" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">implementation/consensus/</div>
-                  <div class="repo-desc">BIP-141 block-weight, witness-discount, and annual chain-growth simulators</div>
+                  <div class="repo-desc">BIP-141 block-weight, spend-path, witness-discount, and chain-growth code</div>
                 </div>
-                <span class="badge">CODE</span>
+                <span class="badge" data-repo-count="implementation/consensus">CODE</span>
               </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/implementation/formal" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">implementation/formal/</div>
                   <div class="repo-desc">Z3 / ProVerif formal proofs for commit-reveal quantum migration safety</div>
                 </div>
-                <span class="badge">FORMAL</span>
+                <span class="badge" data-repo-count="implementation/formal">FORMAL</span>
+              </a>
+              <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/implementation/regtest" target="_blank" rel="noopener">
+                <div>
+                  <div class="repo-path">implementation/regtest/</div>
+                  <div class="repo-desc">Live Bitcoin Core v28 regtest trials &amp; legacy key-exposure trackers</div>
+                </div>
+                <span class="badge" data-repo-count="implementation/regtest">REGTEST</span>
               </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/benchmarks" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">benchmarks/</div>
                   <div class="repo-desc">Reproducible raw JSON/CSV datasets generated by compute-pod trials</div>
                 </div>
-                <span class="badge">JSON</span>
+                <span class="badge" data-repo-count="benchmarks">JSON</span>
               </a>
               <a class="repo-item" href="https://github.com/legendarymath/sitoshi/tree/main/infra" target="_blank" rel="noopener">
                 <div>
                   <div class="repo-path">infra/</div>
                   <div class="repo-desc">Compute-pod bootstrap, 5-agent orchestrator, and Typst PDF compiler</div>
                 </div>
-                <span class="badge">INFRA</span>
+                <span class="badge" data-repo-count="infra">INFRA</span>
               </a>
             </div>
           </div>
@@ -304,7 +353,10 @@
 
   <footer>
     <div class="wrap footer-row">
-      <div>Sitoshi Research Council &middot; MIT License &middot; Initiated by <a href="https://x.com/profimoto" target="_blank" rel="noopener">@profimoto</a></div>
+      <div class="footer-brand">
+        <img src="logo.svg" alt="" width="20" height="20" class="footer-mark" />
+        <span>Sitoshi Research Council &middot; MIT License &middot; Initiated by <a href="https://x.com/profimoto" target="_blank" rel="noopener">@profimoto</a></span>
+      </div>
       <div><a href="https://github.com/legendarymath/sitoshi" target="_blank" rel="noopener">github.com/legendarymath/sitoshi</a> &middot; <a href="https://x.com/profimoto" target="_blank" rel="noopener">x.com/profimoto</a> &middot; sitoshi.org</div>
     </div>
   </footer>

@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-04T23:31:58Z",
+  "generated_at_utc": "2026-12-05T00:45:35Z",
   "assumptions": {
     "max_block_weight_wu": 4000000,
     "base_1in_2out_non_witness_bytes": 137,
     "block_interval_sec": 600,
-    "note": "Baseline analytical consensus model before RunPod liboqs live CPU timing calibration."
+    "note": "Hardware-calibrated with live liboqs 0.18 timings (2026-12-05T00:06:17Z) measured on dedicated x86_64 AMD EPYC compute node."
   },
   "bip141_standard_4x_discount": [
     {
@@ -37,7 +37,7 @@
       "max_tps": 3.14,
       "full_block_raw_mb": 3.221,
       "annual_chain_gb": 169.3,
-      "block_verify_sec_1core": 0.151
+      "block_verify_sec_1core": 0.079
     },
     {
       "id": "hybrid-schnorr-fndsa",
@@ -53,7 +53,7 @@
       "max_tps": 3.0,
       "full_block_raw_mb": 3.256,
       "annual_chain_gb": 171.1,
-      "block_verify_sec_1core": 0.225
+      "block_verify_sec_1core": 0.156
     },
     {
       "id": "ml-dsa-44",
@@ -69,7 +69,7 @@
       "max_tps": 1.55,
       "full_block_raw_mb": 3.613,
       "annual_chain_gb": 189.9,
-      "block_verify_sec_1core": 0.13
+      "block_verify_sec_1core": 0.017
     },
     {
       "id": "xmss-wots-utxo",
@@ -101,7 +101,7 @@
       "max_tps": 0.79,
       "full_block_raw_mb": 3.8,
       "annual_chain_gb": 199.7,
-      "block_verify_sec_1core": 0.544
+      "block_verify_sec_1core": 0.207
     },
     {
       "id": "slh-dsa-128f",
@@ -117,7 +117,7 @@
       "max_tps": 0.38,
       "full_block_raw_mb": 3.902,
       "annual_chain_gb": 205.1,
-      "block_verify_sec_1core": 0.095
+      "block_verify_sec_1core": 0.281
     },
     {
       "id": "stark-agg-slh",
@@ -167,7 +167,7 @@
       "max_tps": 5.0,
       "full_block_raw_mb": 5.119,
       "annual_chain_gb": 269.1,
-      "block_verify_sec_1core": 0.24
+      "block_verify_sec_1core": 0.125
     },
     {
       "id": "hybrid-schnorr-fndsa",
@@ -183,7 +183,7 @@
       "max_tps": 4.82,
       "full_block_raw_mb": 5.219,
       "annual_chain_gb": 274.3,
-      "block_verify_sec_1core": 0.361
+      "block_verify_sec_1core": 0.251
     },
     {
       "id": "ml-dsa-44",
@@ -199,7 +199,7 @@
       "max_tps": 2.75,
       "full_block_raw_mb": 6.409,
       "annual_chain_gb": 336.9,
-      "block_verify_sec_1core": 0.231
+      "block_verify_sec_1core": 0.03
     },
     {
       "id": "xmss-wots-utxo",
@@ -231,7 +231,7 @@
       "max_tps": 1.48,
       "full_block_raw_mb": 7.141,
       "annual_chain_gb": 375.3,
-      "block_verify_sec_1core": 1.022
+      "block_verify_sec_1core": 0.39
     },
     {
       "id": "slh-dsa-128f",
@@ -247,7 +247,7 @@
       "max_tps": 0.73,
       "full_block_raw_mb": 7.562,
       "annual_chain_gb": 397.5,
-      "block_verify_sec_1core": 0.184
+      "block_verify_sec_1core": 0.545
     },
     {
       "id": "stark-agg-slh",

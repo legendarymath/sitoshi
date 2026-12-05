@@ -19,11 +19,22 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Secrets & local runtime state (NEVER commit)
+# Secrets, SSH keys, tokens & local runtime state (NEVER commit)
 .env
 .env.*
 *.pem
 *.key
+*.ppk
+*.pfx
+*.p12
+.ssh/
 id_ed25519*
+id_rsa*
+id_ecdsa*
+id_dsa*
+*deploy_key*
+*secret*
+*token*
+*credential*
 infra/local_runtime/
 infra/pod_secrets.json

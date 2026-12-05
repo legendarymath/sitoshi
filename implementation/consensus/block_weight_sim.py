@@ -103,13 +103,46 @@ def simulate_scheme(s: SchemeSpec, witness_weight_multiplier: float = 1.0) -> di
     }
 
 
+def load_live_liboqs_verify_ms(root: Path) -> tuple[dict, str]:
+    """Loads measured liboqs verify median timings (ms) from benchmarks/pqc_liboqs_timings.json if available."""
+    p = root / "benchmarks" / "pqc_liboqs_timings.json"
+    if not p.exists():
+        return {}, "Analytical baseline (no hardware timing file found yet)."
+    data = json.loads(p.read_text(encoding="utf-8"))
+    by_alg = {r["algorithm"]: r for r in data.get("results", []) if r.get("verified")}
+    mapping = {}
+    if "Falcon-512" in by_alg:
+        mapping["fn-dsa-512"] = round(by_alg["Falcon-512"]["verify_median_us"] / 1000.0, 5)
+        mapping["hybrid-schnorr-fndsa"] = round(0.045 + by_alg["Falcon-512"]["verify_median_us"] / 1000.0, 5)
+    if "ML-DSA-44" in by_alg:
+        mapping["ml-dsa-44"] = round(by_alg["ML-DSA-44"]["verify_median_us"] / 1000.0, 5)
+    if "SLH_DSA_PURE_SHA2_128S" in by_alg:
+        mapping["slh-dsa-128s"] = round(by_alg["SLH_DSA_PURE_SHA2_128S"]["verify_median_us"] / 1000.0, 5)
+    if "SLH_DSA_PURE_SHA2_128F" in by_alg:
+        mapping["slh-dsa-128f"] = round(by_alg["SLH_DSA_PURE_SHA2_128F"]["verify_median_us"] / 1000.0, 5)
+    note = (
+        f"Hardware-calibrated with live liboqs 0.18 timings ({data.get('generated_at_utc', 'live')}) "
+        f"measured on dedicated x86_64 AMD EPYC compute node."
+    )
+    return mapping, note
+
+
 def main():
     root = Path(__file__).resolve().parents[2]
     out_dir = root / "benchmarks"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    results_bip141 = [simulate_scheme(s, witness_weight_multiplier=1.0) for s in SCHEMES]
-    results_pq_8x = [simulate_scheme(s, witness_weight_multiplier=0.5) for s in SCHEMES]  # 87.5% witness discount sensitivity
+    live_ms, cal_note = load_live_liboqs_verify_ms(root)
+    calibrated_schemes = [
+        SchemeSpec(
+            s.id, s.name, s.family, s.pubkey_bytes, s.sig_bytes, s.witness_overhead_bytes,
+            live_ms.get(s.id, s.verify_ms), s.aggregated_block_proof_bytes
+        )
+        for s in SCHEMES
+    ]
+
+    results_bip141 = [simulate_scheme(s, witness_weight_multiplier=1.0) for s in calibrated_schemes]
+    results_pq_8x = [simulate_scheme(s, witness_weight_multiplier=0.5) for s in calibrated_schemes]  # 87.5% witness discount sensitivity
 
     payload = {
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -117,7 +150,7 @@ def main():
             "max_block_weight_wu": MAX_BLOCK_WEIGHT_WU,
             "base_1in_2out_non_witness_bytes": BASE_TX_NON_WITNESS_BYTES,
             "block_interval_sec": BLOCK_INTERVAL_SEC,
-            "note": "Baseline analytical consensus model before RunPod liboqs live CPU timing calibration.",
+            "note": cal_note,
         },
         "bip141_standard_4x_discount": results_bip141,
         "experimental_8x_pq_discount": results_pq_8x,
@@ -125,6 +158,9 @@ def main():
 
     out_path = out_dir / "block_weight_baseline.json"
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    site_bench = root / "site" / "data" / "benchmarks.json"
+    if site_bench.parent.exists():
+        site_bench.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print("Sitoshi Consensus Block-Weight Baseline (BIP-141 4,000,000 WU):")
     print(f"{'Scheme':<46} {'vB':>8} {'Tx/Blk':>8} {'TPS':>7} {'MB/Blk':>7} {'GB/Yr':>7} {'Ver(s)':>7}")
