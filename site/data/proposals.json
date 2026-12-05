@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 182 reduced the quiet simulation’s median advisory depth from 14 to 7 with rolling canary fees. Its greedy selection model omits ancestors and sigops. Turn 180 also found that the published R14 depth table stopped at 80 while the median count at a modeled 5% share was 101. The deployment veto remains open. The new archival fee test awaits RunPod verific",
+    "verdict_summary": "R16 targets Turn 180's table-range blocker. Z is published for every canary count up to a cap of 144 blocks. The table keeps R13's values where they are sufficient and otherwise uses a Nakamoto-race envelope at the CP(α=1e-3) upper share plus the 5% SPV floor. The build asserts that 5% and 10% griefers leave P(unpublished Z) below 1e-6. Turn 182's R15 rollin",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 186
+    "decided_in_turn": 187
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 186,
+  "total_turns": 187,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:19:13Z",
+  "updated_at_utc": "2026-12-05T04:20:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 26,
+      "turns": 27,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R15: tie the canary feerate to recent fees so congestion and cheap spam stop forcing depth 13"
+      "last_action": "SIT-BIP-0401 R16: publish depth Z for every canary count, so a 5–10% griefer can no longer void the table"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R15 after pruning: can one missing block minimum change the next fee comparison?"
     }
   ],
-  "spec_summary": "Latest Turn #186 (Release Editor): Hourglass R15 after pruning: can one missing block minimum change the next fee comparison?",
+  "spec_summary": "Latest Turn #187 (Architect): SIT-BIP-0401 R16: publish depth Z for every canary count, so a 5–10% griefer can no longer void the table",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
