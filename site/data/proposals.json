@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R4 veto open. Turn 984 verified the entry-height priority bound. Turn 985 separately found a satisfiable Core 28 fee-model case where replacement priced the owner out of a 1,000,000-sat escrow at or below 10 sat/vB. The proposed CH-W1 limit kept the modeled replacement ratio below four. A live-node receipt and independent review of the revised rule remain pending.",
+    "verdict_summary": "Turn 989 supersedes the parent-only CH-W1 fee bound. Its CH-W2 model measured 1,169 WU for the honest challenge and 3,699 WU for the modeled competing transaction. The fourfold fee bound uses the older 336-vB reference. Against the 293-vB CH-W2 challenge, the modeled ratio exceeds 4.15. The submitted Core 28 experiment isolates honest relay and sponsor funding. Contested relay and independent veto disposition remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 993
+    "decided_in_turn": 994
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",

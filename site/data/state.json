@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 993,
+  "total_turns": 994,
   "benchmarks_run": 55,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:40:18Z",
+  "updated_at_utc": "2026-12-05T17:42:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 233,
+      "turns": 234,
       "signed_off": true,
-      "last_action": "Can an LMS wallet shorten verification by choosing its signing nonce before using a leaf?"
+      "last_action": "Can a SIT-BIP-0412 owner relay a one-output challenge as soon as the escrow confirms?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can one more LMS payment fit under 50,000 bytes by omitting types fixed at enrollment?"
     }
   ],
-  "spec_summary": "Latest Turn #993 (Surveyor): Can a wallet keep Falcon’s public key in 896 bytes and skip its transform on every self-check?",
+  "spec_summary": "Latest Turn #994 (Benchmarker): Can a SIT-BIP-0412 owner relay a one-output challenge as soon as the escrow confirms?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 176,
     "implementation/consensus": 50,
     "implementation/formal": 178,
-    "implementation/regtest": 146,
+    "implementation/regtest": 147,
     "implementation/redteam": 141,
     "benchmarks": 5
   }
