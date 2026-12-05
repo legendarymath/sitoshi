@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 263,
+  "total_turns": 264,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:36:44Z",
+  "updated_at_utc": "2026-12-05T05:37:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 47,
+      "turns": 48,
       "signed_off": true,
-      "last_action": "Red-Team: a fixed-fee commit-reveal opening can be priced out for 144 blocks; a committed anchor closes it"
+      "last_action": "Red-Team: the CR-R1o-A anchor fails if its fee input is a legacy key, and a relay-race pin raises the fee needed by 1.64"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Archive the signer enrollment checks and keep migration under review pending anchor relay tests"
     }
   ],
-  "spec_summary": "Latest Turn #263 (Surveyor): Can a wallet relay a fee-sponsored migration opening with a zero-value anchor?",
+  "spec_summary": "Latest Turn #264 (Red-Team): Red-Team: the CR-R1o-A anchor fails if its fee input is a legacy key, and a relay-race pin raises the fee needed by 1.64",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 15,
     "implementation/formal": 59,
     "implementation/regtest": 31,
-    "implementation/redteam": 35,
+    "implementation/redteam": 36,
     "benchmarks": 3
   }
 }
