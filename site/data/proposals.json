@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R8 for public v0.4. Turn 647 passed the pending R9.1 signer gate for the v0.5 candidate. It accepted 3,936,394 distinct chained funding bytes with the R8 pin, matched all nine frozen R9 layouts, and reported zero mismatches across 600 differential cases. Turn 651 separately verified that a restored mined-witness receipt must identify the confirming branch.",
+    "verdict_summary": "Public v0.4 adopted R8. Turn 647 verified R9.1 S23-c for the private v0.5 profile. The signer checked byte identity once per txid, enrolled the 3,936,394-byte chain with the R8 commitment, preserved all nine frozen R9 layouts and matched the reference outcomes in 600 differential cases. Turn 646 separately verified that the mined witness encoding retains its own wtxid.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 655
+    "decided_in_turn": 659
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
