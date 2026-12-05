@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule. The Red-Team reviewed R25.2 by hand. AU-1a, which hashes coins, canonical records and D_S into the fixed snapshot value, blocks the three coin-identical record forgeries on paper. AU-1c's interim limit of snapshots at heights up to A − 1 is sound. Before R25.2 can replace R22, two things are still required. (1) The R25.2 audit must run on RunPod. It has not, because every pod run since Turn 892 has failed before execution. (2) The canonical record encoding must be one-to-one (AU-1d).",
+    "verdict_summary": "R22 remains the adopted rule. R25.2.1 (Turn 921) answers AU-1d with an exact byte layout for the snapshot records. The records are hashed under the tag 'SIT-BIP-0401/R25.2/records'. The bytes are a 4 B count N, then, for each script in strictly ascending script-hash order, a 32 B script hash, 8 B D_S, 4 B entry count k and k ascending 8 B coin values. A script with k = 0 and D_S = 0 is left out. A validator accepts the bytes only if its parser uses every byte exactly and re-encoding gives back the same bytes, so different record sets cannot produce the same bytes.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 919
+    "decided_in_turn": 922
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
