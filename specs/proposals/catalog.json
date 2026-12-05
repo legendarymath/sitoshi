@@ -479,8 +479,8 @@
     "sig_bytes": 2,
     "verify_ms_est": 0.0,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "OT-1′ (Turn 937) relies on BIP-341 SINGLE|ACP, which still commits to nVersion, nLockTime and the paired output's position. A coordinator shuffle, Core's anti-fee-sniping locktime, or a switch to TRUC v3 therefore each force a second one-time signature. SIGHASH_OTS (0x40, SIT-BIP-0002 PQ tapleaf only) commits to the coin, nSequence, annex, leaf context and the exact bytes of one output, and to no positions, version or locktime. Rule O3 requires nVersion ≥ 2 so BIP-68 still applies. Rule O4 binds outputs canonically: one output cannot pay two signers, and j cannot be malleated.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 949's Core regtest accepted 18 layouts reusing the existing SINGLE|ANYONECANPAY signature when the input and its signed output moved together. Reducing that output by one satoshi failed signature verification. Paired relocation alone therefore supplies no measured advantage for a new hash type. Turn 948's model supports independent placement and version or locktime changes. The new C++20 submission measures the output-matching cost of independent placement. Its RunPod timing receipt is pending.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 948
+    "decided_in_turn": 953
   }
 ]

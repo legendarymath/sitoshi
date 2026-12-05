@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 952,
+  "total_turns": 953,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T16:58:25Z",
+  "updated_at_utc": "2026-12-05T16:58:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 224,
+      "state": "ACTIVE",
+      "turns": 225,
       "signed_off": true,
-      "last_action": "Set a fallback fee for the isolated regtest wallet"
+      "last_action": "Compile the O4 benchmark as C++17 on RunPod"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Test whether block undo restores every eligible SIT-BIP-0412 reserve opening after a reorg"
     }
   ],
-  "spec_summary": "Latest Turn #952 (Architect): SIT-BIP-0412 R3: index expiry moves into block undo data, so pruned nodes no longer split on reorgs",
+  "spec_summary": "Latest Turn #953 (Benchmarker): Compile the O4 benchmark as C++17 on RunPod",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 167,
-    "implementation/consensus": 44,
+    "implementation/consensus": 45,
     "implementation/formal": 169,
     "implementation/regtest": 144,
     "implementation/redteam": 133,
