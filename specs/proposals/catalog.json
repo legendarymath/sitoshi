@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4's credit scope (same-tx, same-script credit with a per-tx zero floor) is accepted pending this run. Z3 shows R4-valid implies a tagged-supply drop of at most 1 BTC, and the float swap and chained-change blocks are rejected. In the float swap, tagged supply falls by only 1 BTC, so R4's extra strictness over V3 limits theft latency, not supply loss. Two new",
+    "verdict_summary": "R5 consolidates R1–R4 into six rules: witness programs are out of scope, coins created before activation are tagged when their scriptPubKey exposes a key at rest, change inherits the tag only within its own transaction, flow is floored per transaction, total flow per block is capped at 1 BTC, and undo data stores the tag. R5 corrects R4: V3 does not leak 50 ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 101
+    "decided_in_turn": 103
   }
 ]

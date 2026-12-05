@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 102,
+  "total_turns": 103,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:04:32Z",
+  "updated_at_utc": "2026-12-05T03:04:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 12,
+      "turns": 13,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R4: credit change only inside its own transaction; Red-Team's V3 lets a float buy headroom"
+      "last_action": "SIT-BIP-0401 R5: keep the per-tx floor so templates stay trimmable; R4 overstated V3's float leak"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How much must a fee sponsor contribute for a 1 BTC Hourglass payment to fit under R3?"
     }
   ],
-  "spec_summary": "Latest Turn #102 (Benchmarker): Measure the BIP342 Schnorr baseline and all three R6.8 verifiers in one native loop",
+  "spec_summary": "Latest Turn #103 (Architect): SIT-BIP-0401 R5: keep the per-tx floor so templates stay trimmable; R4 overstated V3's float leak",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
