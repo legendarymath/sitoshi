@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 943 verified that Falcon-padded-512 weighed less than ML-DSA-44 at all 16 distinct-key counts in the signed 16-input fixture, under both full disclosure and earlier-key references. Turn 938 measured 205,237 ns median batch CPU time for five full Falcon frames in 8 KiB. Physical-signer memory, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 943 found Falcon-padded-512 lighter than ML-DSA-44 at every tested distinct-key count from 1 through 16 under both witness encodings. This establishes a byte advantage in the signed fixture. Physical signer RAM, signing latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 949
+    "decided_in_turn": 951
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain FIPS 204 ML-DSA-44 with R6.20 framing. Turn 945 recovered 32 of 32 original signatures with ranked hint encoding. The median witness-item saving was 41 bytes, with a paired median decode-plus-verify penalty of 357,706.5 ns on the Python/liboqs host. The alternate encoding remains experimental.",
+    "verdict_summary": "Retain standard ML-DSA-44 framing. Turn 945 found a 2,387-byte minimum worst-case unframed signature when the prefix stays fixed and the codec must represent every syntactically valid hint pattern. Turn 940’s Rice cap is already within 5 bytes of that limit. On 32 real signatures, ranking saved a median 41 framed bytes and added a paired median 357,706.5 ns in Python/liboqs. Close hint-only compression as a route to the sub-666-byte target.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 950
+    "decided_in_turn": 951
   },
   {
     "id": "stark-sig-aggregation",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The rejection still applies to stateful hash signatures that must recover from a stale seed backup. For the one-time hash variants in Turns 906, 911 and 921, Red-Team replaces OT-1 with the stricter OT-1′. A coinjoin partner can force a second signature at no cost by withholding its own SIGHASH_ALL signature (Turn 936, hand analysis). ALL|ANYONECANPAY then forces the owner to cover the missing input value, re-sign, or freeze the coin.",
+    "verdict_summary": "Retain the rejection for wallets that restore signing state from a stale seed backup. Turn 939 required 16 distinct one-time keys for 16 distinct digests under both key encodings. OT-1′ still requires one digest per key and a full-value paired output. Treat Turn 937’s positional filler cost as unverified pending the Core relocation receipt and a digest check for the proposed PQ spend path.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 937
+    "decided_in_turn": 951
   },
   {
     "id": "commit-reveal-migration",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 941 preserved all 168 single-copy and 180 repeated-copy rungs under RB-3. Turn 947 independently reproduced PR-1 at tested reorg depths 2–6 and recorded 4,000 accepted commitments in the LN-1 off-chain-exposure fixture. Per-block expiry undo is submitted for formal verification. Persistent index recovery and the wallet eligibility boundary remain open.",
+    "verdict_summary": "Replace the projected RB-3 counts with the Turn 941 PASS receipt. RB-3 lost 0 of 168 later rungs after one copy per digest and 0 of 180 under repeated copying. It rejected all 189 exposed-before-commit cases and all 180 post-exposure commitments. Close the copied-entry objection for this model. Independent review of the exposure index remains open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 950
+    "decided_in_turn": 951
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
