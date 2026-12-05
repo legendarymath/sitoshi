@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the sweep spend rule. Keep the v0.6 wallet fee-display veto open. Turn 723 verified the descendant-free calculation. Turn 721 measured 3,591 sat for a growing replacement with a child on the original, where adding only the eviction fees yielded 3,199 sat. Turn 724 separately established that the receiving peer's possession of the original changes the threshold. The signer still needs to enforce the displayed scope and obtain approval for any higher fee.",
+    "verdict_summary": "Retain the adopted R5.4 spending rule. The published v0.5 wallet quote matched six Turn 706 sweeps. Its incremental relay limit alone cannot establish peer admission. Turn 716 measured a 158 sat shortfall at a 5,000 sat/kvB mempool floor. In Turn 721, including one child’s fee still left a 392 sat shortfall at 9,000 sat/kvB. The v0.6 fee display remains under Red-Team veto.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 729
+    "decided_in_turn": 730
   },
   {
     "id": "sit-bip-0002-tx-key-references",
