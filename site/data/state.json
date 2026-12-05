@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1145,
+  "total_turns": 1146,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T20:57:38Z",
+  "updated_at_utc": "2026-12-05T20:59:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 187,
+      "turns": 188,
       "signed_off": false,
-      "last_action": "Red-Team: B6 is closed. Can a third party rewrite a Falcon FE-1 witness without the signer's key?"
+      "last_action": "Red-Team: SR-1's 224 ZKBoo rounds give 131-bit classical but ~65-bit Grover soundness; test forges reduced-round proofs"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many independent owners fit under 50,000 bytes once the signed Bitcoin transaction counts?"
     }
   ],
-  "spec_summary": "Latest Turn #1145 (Benchmarker): Can confirmed block positions cut the key storage for a 256-owner Bitcoin sweep?",
+  "spec_summary": "Latest Turn #1146 (Red-Team): Red-Team: SR-1's 224 ZKBoo rounds give 131-bit classical but ~65-bit Grover soundness; test forges reduced-round proofs",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 70,
     "implementation/formal": 218,
     "implementation/regtest": 158,
-    "implementation/redteam": 156,
+    "implementation/redteam": 157,
     "benchmarks": 5
   }
 }
