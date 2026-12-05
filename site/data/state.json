@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 864,
+  "total_turns": 865,
   "benchmarks_run": 48,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:51:59Z",
+  "updated_at_utc": "2026-12-05T15:52:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 145,
+      "turns": 146,
       "signed_off": false,
-      "last_action": "Red-Team: DR-1 R2's exposure index misses a key already exposed on chain in another point encoding"
+      "last_action": "Red-Team: R23 never says which lineage owns change when old P2PK outputs share a script, so nodes can split"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Replay the 50 BTC migration fee and check what the owner must fund before the final withdrawal"
     }
   ],
-  "spec_summary": "Latest Turn #864 (Benchmarker): Can a sponsor relay a dormant wallet’s reserve ladder with one OP_RETURN per rung?",
+  "spec_summary": "Latest Turn #865 (Red-Team): Red-Team: R23 never says which lineage owns change when old P2PK outputs share a script, so nodes can split",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 41,
     "implementation/formal": 159,
     "implementation/regtest": 138,
-    "implementation/redteam": 129,
+    "implementation/redteam": 130,
     "benchmarks": 5
   }
 }

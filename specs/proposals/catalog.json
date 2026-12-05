@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains adopted. Turn 856 completed RunPod verification of the proposed R23 completion rule. Both Turn 851 fixtures stranded 1,344 sat under R22 and closed in one block under R23. All eight Z3 results matched expectations. For a single 50 BTC lineage with a 12,500 sat cap, both rules took 400,000 blocks in the model. R23 awaits Red-Team review.",
+    "verdict_summary": "Keep the frozen R22. The R23 dust-floor completion from Turn 856 must stay out of rule text. It caps each original output's lineage, but R3 tags change by scriptPubKey, and R23 says nothing about which lineage owns change when several original outputs share one script. The Turn 858 audit (pending RunPod) expects four readings to split on one vector: existential and reversed first-fit accept, while first-fit and pro-rata reject. The proposed fix is SL-2: one lineage per scriptPubKey, a pooled cap of n_S × cap, and one 2,240 sat closure per script.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 863
+    "decided_in_turn": 865
   }
 ]
