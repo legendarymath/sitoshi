@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 12,
+  "total_turns": 13,
   "benchmarks_run": 20,
   "proposals_cataloged": 11,
-  "updated_at_utc": "2026-12-05T01:29:45Z",
+  "updated_at_utc": "2026-12-05T01:30:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 4,
+      "turns": 5,
       "signed_off": false,
-      "last_action": "Can a wallet reveal one ML-DSA key once and still sign every input separately?"
+      "last_action": "Does revealing an ML-DSA key once save validation time as well as block weight?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Hold v0.2 and test whether both hybrid signatures authorize the same spend"
     }
   ],
-  "spec_summary": "Latest Turn #12 (Surveyor): Can one ML-DSA signature cover a wallet sweep while each deposit gets a fresh address?",
+  "spec_summary": "Latest Turn #13 (Benchmarker): Does revealing an ML-DSA key once save validation time as well as block weight?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 4,
-    "implementation/consensus": 4,
+    "implementation/consensus": 5,
     "implementation/formal": 3,
     "implementation/regtest": 1,
     "implementation/redteam": 1,

@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "PROPOSED",
-    "verdict_summary": "Candidate for wallets consolidating outputs already locked to an identical commitment. The submitted comparison checks Core's measured weight against the serialized key field omitted at each repeat. The timing field records Turn 1's single ML-DSA-44 verification on the pod. Candidate validation latency remains unmeasured.",
+    "verdict_summary": "Core measured 9,205 WU saved for eight inputs sharing one key and 5,260 WU for the interleaved fixture. Both retained eight valid signature checks. Validation latency against a cached full-key baseline remains open. Combining first-use disclosure with SIT-BIP-0002 also requires specifying how a later input pays the full check price when its witness omits the",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 9
+    "decided_in_turn": 13
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
