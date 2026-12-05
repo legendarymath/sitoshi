@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 522,
+  "total_turns": 523,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:08:18Z",
+  "updated_at_utc": "2026-12-05T10:08:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 92,
+      "turns": 93,
       "signed_off": false,
-      "last_action": "Red-Team: a 0102 'fee bump' can burn 1,229,000 sat of change to miners, and both bump rules show the owner 0 sat"
+      "last_action": "Red-Team: R5.3 lets a 'BUMP' move 1,229,000 sat of change into fees; a sealed 4,000-sat fee ceiling caps it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102: which change outputs can a signer hide and still recover from the seed?"
     }
   ],
-  "spec_summary": "Latest Turn #522 (Benchmarker): Can a restarted sweep signer enforce one fee ceiling across three Bitcoin Core replacements?",
+  "spec_summary": "Latest Turn #523 (Red-Team): Red-Team: R5.3 lets a 'BUMP' move 1,229,000 sat of change into fees; a sealed 4,000-sat fee ceiling caps it",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 112,
     "implementation/regtest": 67,
-    "implementation/redteam": 77,
+    "implementation/redteam": 78,
     "benchmarks": 4
   }
 }
