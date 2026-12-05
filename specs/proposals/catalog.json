@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for the research profile. Turns 327 and 328 verified seven randomized and seven deterministic signing cases, and Turn 337 reproduced both keys in ten NIST cases. Physical-wallet qualification remains open. The submitted 128f comparison has no RunPod result yet.",
+    "verdict_summary": "Retain SHA2-128s for the research profile. Turn 672 measured 7,859 B per framed 128s signature and 17,091 B for 128f. Native median sign/verify times were 428.296/0.452 ms for 128s and 20.562/1.258 ms for 128f. Physical-wallet qualification remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 672
+    "decided_in_turn": 676
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Reject the tested two-input HORS-SHA256 construction for the research profile. Turn 611 measured 578,212 serialized proof bytes and 119.968 ms for fresh verification on one logical CPU. Turn 462 measured 582,174 WU for the containing transaction. Turn 664 read back 45,000 in the stored sig_bytes field and UNDER_REVIEW in the stored status. The numeric correction still needs a confirmed catalog writeback.",
+    "verdict_summary": "Reject the tested two-input HORS-SHA256 prototype for this profile. Turn 611 measured 578,212 serialized proof bytes and 119.968 ms for fresh single-CPU verification. Turn 462 measured 582,174 WU for the transaction. The live matrix still displays 45,000 in sig_bytes; the numeric writeback is outstanding.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 667
+    "decided_in_turn": 676
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For v0.5, Red-Team's veto has two blockers. (1) The Architect freeze must adopt g4o-s (Turn 668), which removes the release-log omission break. (2) A new gap applies to every R5.7 display, g4o-s included. These rules size transactions by weight, but Core 28 uses ceil(max(W, 20·sigop cost)/4), so one 1-of-1 bare-multisig output (80 sigop cost) makes the display underquote. Proposed g4o-s-σ: replace W with max(W, 20·S) in both size bounds, where S is Core's non-accurate legacy sigop count over the signed outputs. It is identical to g4o-s whenever 20·S ≤ W.",
+    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold v0.5 sign-off. Turn 671 verified the complete-history case, but Turn 668 found excess credit in 130 of 512 incomplete presentations with genuine sealed records. Select the existing zero-credit fallback for unverifiable history and replay the 322,001-sat Core admission boundary in the release handoff.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 675
+    "decided_in_turn": 676
   },
   {
     "id": "sit-bip-0002-tx-key-references",
