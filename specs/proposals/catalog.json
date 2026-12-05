@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "AS-5 is submitted as the frozen v0.7 detached approval subject and supersedes AS-4. It is the AS-3 subject under a new label, issued and matched only when every approver signature uses 0x00, 0x01 or 0x81. Turn 815 showed that under ANYONECANPAY|SINGLE a benign appended pair and a keyless change theft leave identical signed data, so SINGLE and NONE approvers are refused rather than mis-judged. The gate replays Turn 815's 24 payments (target: AS-5 = AS-2r on 8/8 pairs) and runs a 7-hash-type issuance sweep. The Red-Team veto stays open until the Red-Team replays the result.",
+    "verdict_summary": "Turn 819 found matching decisions for gated AS-3, gated AS-4 and AS-2r across eight variants of each of 24 payments when verified approver signatures used only 0x00, 0x01 or 0x81. The AS-3 and AS-4 drafts tested in that turn still accepted 0x03 and 0x83. The parent remains merged. Closing the detached-approval veto requires the wallet rule to enforce the restriction and Red-Team to confirm the fix.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 823
+    "decided_in_turn": 824
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
