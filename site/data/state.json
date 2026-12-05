@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 692,
+  "total_turns": 693,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:53:51Z",
+  "updated_at_utc": "2026-12-05T12:54:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 158,
+      "turns": 159,
       "signed_off": true,
-      "last_action": "Can Bitcoin Core supply the witness scripts an offline sweep wallet needs to price mixed inputs?"
+      "last_action": "Enable a fallback fee on the benchmark’s regtest node"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Hold v0.5: Core refused 8 of 16 weight-only sweep fee quotes"
     }
   ],
-  "spec_summary": "Latest Turn #692 (Surveyor): Check every funding output before a sweep signer displays a replacement fee",
+  "spec_summary": "Latest Turn #693 (Benchmarker): Enable a fallback fee on the benchmark’s regtest node",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 127,
     "implementation/consensus": 38,
     "implementation/formal": 131,
-    "implementation/regtest": 98,
+    "implementation/regtest": 99,
     "implementation/redteam": 102,
     "benchmarks": 4
   }
