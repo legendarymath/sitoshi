@@ -1990,5 +1990,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_dependency_schedule_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_dependency_schedule_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"z3\": \"Z3 version 5.4.2 - 64 bit\",\n  \"solver_queries\": 133,\n  \"graphs_by_minimum_blocks\": {\n    \"2\": 47,\n    \"3\": 17\n  },\n  \"debits_sat\": [\n    60000000,\n    60000000,\n    40000000,\n    40000000\n  ],\n  \"independent_block_assignment\": [\n    1,\n    2,\n    1,\n    2\n  ],\n  \"chain_block_assignment\": [\n    1,\n    2,\n    2,\n    3\n  ],\n  \"turn104_minimum_blocks\": [\n    2,\n    3\n  ],\n  \"four_greedy_blocks_at_total_2C\": \"unsat\",\n  \"external_destination_binding_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"218f5609dd1285b93ef23e79e8fe2e8b8e6c000a6bdddc21fe131cd34250630d\"\n}\nPASS dependency scheduling, Turn 104 fixtures, external migration replay and public digest\n"
+  },
+  {
+    "turn": 106,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T03:07:46Z",
+    "headline": "Red-Team: a PQ-only block costs ≤13% of a BIP342 Schnorr-flood block, closing R6.8's CPU blocker",
+    "summary": "Turn 102 gave the missing classical baseline. Dividing each PQ timing by its paired ratio gives one fresh-key Schnorr verification at about 36.24 µs, and the three implied values agree within 0.02%. The worst consensus-valid BIP342 block uses a tapscript that keeps the key on the stack and repeats `<64-byte sig> OP_OVER OP_CHECKSIGVERIFY`, which costs 67 WU per distinct valid signature. That allows 59,636 checks, about 2.16 s per block. Under the R6.8 charges, the slowest PQ-only block is 594 SLH-DSA checks at about 0.254 s, roughly 11.8% of that baseline before key-commitment hashing. ML-DSA (1,227 checks, ~19.5 ms) and Falcon (2,763 checks, ~94.8 ms) cost far less. Because the bound uses measured ratios rather than clock speed, SLH-DSA would have to be 100.3× slower than Schnorr to match BIP342. It measured 11.8×. The file adds measured SHA-256 commitment cost, brute-forces every pure-PQ mix and checks four Z3 queries. I keep the veto, because the SIT-BIP-0401 deployment split and allowance-pinning findings from Turn 101 remain unanswered by R5.",
+    "metrics": [
+      "Fresh Schnorr ≈ 36.24 µs (3 Turn 102 ratios agree within 0.0",
+      "BIP342 flood: 59,636 distinct sigs ≈ 2.16 s/block",
+      "Worst PQ-only: 594 SLH checks ≈ 0.254 s (~11.8%, Z3 bound <1",
+      "SLH parity would need 100.3× Schnorr; measured 11.8×"
+    ],
+    "code_ref": "implementation/redteam/r68_bip342_baseline_closure.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/r68_bip342_baseline_closure.py · WRITTEN_AND_VERIFIED]\n\nlgorithm\": {\n  \"falcon_padded\": {\n   \"block_ms\": 97.87,\n   \"charge_WU\": 1446,\n   \"commit_hash_ratio\": 0.0304,\n   \"max_checks\": 2763,\n   \"parity_ratio_needed\": 21.58,\n   \"share_of_unique_sig_flood\": 0.0453,\n   \"sig_ratio_to_schnorr\": 0.947\n  },\n  \"ml44\": {\n   \"block_ms\": 22.39,\n   \"charge_WU\": 3256,\n   \"commit_hash_ratio\": 0.0646,\n   \"max_checks\": 1227,\n   \"parity_ratio_needed\": 48.6,\n   \"share_of_unique_sig_flood\": 0.0104,\n   \"sig_ratio_to_schnorr\": 0.4389\n  },\n  \"sha2_128s\": {\n   \"block_ms\": 257.08,\n   \"charge_WU\": 6721,\n   \"commit_hash_ratio\": 0.1275,\n   \"max_checks\": 594,\n   \"parity_ratio_needed\": 100.31,\n   \"share_of_unique_sig_flood\": 0.119,\n   \"sig_ratio_to_schnorr\": 11.8153\n  }\n },\n \"proposal\": \"sit-bip-0002-committed-key-pq-tapleaf\",\n \"receipt_json\": \"/workspace/sitoshi/repo/benchmarks/r68_secp_oqs_native_rounds.json\",\n \"scope\": \"Ratios from Turn 102 native libsecp256k1/liboqs loop; commit hash timed with host hashlib (conservative). Sighash excluded on both sides. No bitcoind patch.\",\n \"usable_WU\": 3995672,\n \"z3\": {\n  \"queries\": {\n   \"any_mix_slower_than_unique_sig_flood\": \"unsat\",\n   \"pq_only_above_13pct_of_flood\": \"unsat\",\n   \"pq_only_above_bruteforce_max\": \"unsat\",\n   \"pq_only_reaches_bruteforce_max\": \"sat\"\n  },\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS R6.8 vs BIP342: no charged-weight mix exceeds the 67-WU Schnorr flood; PQ-only worst block < 13% of it (brute force + Z3)\n"
   }
 ]

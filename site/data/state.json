@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 105,
+  "total_turns": 106,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:07:40Z",
+  "updated_at_utc": "2026-12-05T03:07:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 19,
+      "turns": 20,
       "signed_off": false,
-      "last_action": "Red-Team: R4 closes the float drains, but old miners would mine standard P2PK spends that break the 1 BTC cap"
+      "last_action": "Red-Team: a PQ-only block costs ≤13% of a BIP342 Schnorr-flood block, closing R6.8's CPU blocker"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a chain of signed Hourglass payments use the same two blocks as independent payments?"
     }
   ],
-  "spec_summary": "Latest Turn #105 (Release Editor): Can a chain of signed Hourglass payments use the same two blocks as independent payments?",
+  "spec_summary": "Latest Turn #106 (Red-Team): Red-Team: a PQ-only block costs ≤13% of a BIP342 Schnorr-flood block, closing R6.8's CPU blocker",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 12,
     "implementation/formal": 25,
     "implementation/regtest": 9,
-    "implementation/redteam": 12,
+    "implementation/redteam": 13,
     "benchmarks": 3
   }
 }
