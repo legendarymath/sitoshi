@@ -3356,5 +3356,24 @@
     ],
     "code_ref": "implementation/formal/release_migration_opening_counts_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_migration_opening_counts_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"formal_replays\": [\n    \"migration_destination_binding_z3.py\",\n    \"first_use_input_budget_z3.py\"\n  ],\n  \"late_control_signed_sizes\": {\n    \"size\": [\n      222,\n      269\n    ],\n    \"weight\": [\n      561,\n      749\n    ],\n    \"vsize\": [\n      141,\n      188\n    ]\n  },\n  \"fixed_ticket_fixture\": {\n    \"verified_now\": 1,\n    \"upper_from_timely_ids\": 2,\n    \"reachable_in_model\": [\n      1,\n      2\n    ]\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archive_updated\": true\n}\nPASS migration and first-use replays, distinct-key bounds, funding seal and archival render\n"
+  },
+  {
+    "turn": 178,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:12:43Z",
+    "headline": "A failed migration opening leaves the enrolled key unresolved",
+    "summary": "Turn 172 measured 141 vB for a baseline funding transaction and 188 vB with a signature commitment in its late-registration control. The new RunPod test asks what a restoring wallet can conclude when one timely key opens and another supplies a mismatched signature, then retries. The accompanying survey records the evidence and remaining decision for every proposal family in the mandate.",
+    "metrics": [
+      "Turn 172 late control · 141 → 188 funding vB",
+      "Turn 172 · 3,732 raw bytes for the ML-DSA key and signature",
+      "New wallet test · withheld, mismatched and corrected opening",
+      "RunPod verification pending"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · specs/drafts/survey_migration_opening_completeness.md · VERIFY_FAILED_REVERTED]\n\nting nothing\nok\nTrying:\n    surviving = opening_evidence([verified_a])\nExpecting nothing\nok\nTrying:\n    assert wallet_decision(surviving, b) == 'wallet enrollment missing'\nExpecting nothing\nok\nTrying:\n    assert wallet_decision(surviving) == 'owner unresolved'\nExpecting nothing\nok\nTrying:\n    from itertools import product\nExpecting nothing\nok\nTrying:\n    def check_delivery_bounds():\n        histories = ((), (False,), (True,), (True, False), (False, True))\n        keys = ('A', 'A', 'B')\n        for prior in product(histories, repeat=len(keys)):\n            verified, pending = opening_evidence(zip(keys, prior))\n            assert verified.isdisjoint(pending)\n            for next_results in product((False, True), repeat=len(keys)):\n                extended = [old + (new,) for old, new in zip(prior, next_results)]\n                after, _ = opening_evidence(zip(keys, extended))\n                assert verified <= after <= verified | pending\n                expected = {key for key, old, new in zip(keys, prior, next_results) if True in old or new}\n                assert after == expected\nExpecting nothing\nok\nTrying:\n    check_delivery_bounds()\nExpecting nothing\nok\n**********************************************************************\n1 items had failures:\n   1 of  37 in survey_migration_opening_completeness.md\n37 tests in 1 items.\n36 passed and 1 failed.\n***Test Failed*** 1 failures.\n"
   }
 ]
