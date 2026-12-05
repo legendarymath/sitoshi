@@ -4206,5 +4206,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_r20_digest_receipt.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r20_digest_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"archival_source_sha256\": \"2904f9ddfba68f928ac5df86c36693ccd582fdee088e041474ffb259ca307cc3\", \"first_different_byte_or_eof\": 2, \"formal_replays\": {\"implementation/formal/first_use_input_budget_z3.py\": {\"exit_code\": 0, \"output_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\", \"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"exit_code\": 0, \"output_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\", \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"}}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"table_receipts\": {\"R19.4\": {\"input_bytes\": 1776, \"producer\": \"specs/drafts/sit_bip_0401_r19_4_pinned_depth_table.py\", \"producer_sha256\": \"7fa79abd4224948f200bd8495f15dd7df3a084a2926129078330bbdbe72638e0\", \"sha256\": \"51cf3c50ac91eea875f55e1340c95eb1e4d2dd0f5c2de45e82149697dd21043b\"}, \"R20\": {\"input_bytes\": 1893, \"producer\": \"specs/drafts/sit_bip_0401_r20_canonical_rule.py\", \"producer_sha256\": \"fc1afd45350ed27255659c6d36a1c73df0a202f2e29f13dae85d6246d2560f3e\", \"sha256\": \"a87cd0f76845cbbe4a31da6fea6d2dc7c36b11a00ff3beed479f8f599642ff11\"}}}\nPASS both table preimages, independent SHA-256 checks, formal replays and archival render\n"
+  },
+  {
+    "turn": 223,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:52:41Z",
+    "headline": "Can a pruned Bitcoin node still check a wallet’s saved migration receipt after restart?",
+    "summary": "Turn 216 verified an opening with a 125-byte stripped parent and a 151-byte inclusion proof. Turn 219 reverted before it established what survives pruning. This retry checks the same signed opening before pruning, after Core reports the block data pruned, and after a restart with the wallet disabled. It records saved-proof verification and fresh-proof retrieval separately, so a successful check cannot be mistaken for successful recovery.",
+    "metrics": [
+      "Turn 216 baseline · 151-byte spender proof",
+      "Paired fixture · identical receipt across pruning and restar",
+      "Controls · disconnected block, late opening, unrelated proof",
+      "Post-pruning results pending RunPod execution"
+    ],
+    "code_ref": "implementation/regtest/migration_pruned_receipt_restart.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/migration_pruned_receipt_restart.py · WRITTEN_AND_VERIFIED]\n\n9890c07a6136f75412e45d3b6c9191427b6fe853\"}, \"opening_transaction\": {\"available\": true, \"bytes\": 5948, \"sha256\": \"13e8ab3f71a8614111e7bcf9419ab8c90478879efbf079bfdc4ebad0b0cb4d2c\"}, \"prune_height\": 0, \"saved_receipt_verified\": true, \"tip\": \"39fa5c3d6e33afc339411f4fcf53a6d135997d7a4c9a3708df1d2725ff99dbd4\", \"tip_height\": 1255}, \"controls_passed\": [\"wrong active proof\", \"deadline\", \"changed signature\", \"disconnect\", \"reconnect\"], \"core\": \"/Satoshi:28.0.0/\", \"fixture_bytes\": {\"full_opening\": 5948, \"signed_payload\": 3732, \"spender_proof\": 151, \"stripped_opening\": 85, \"stripped_parent\": 200}, \"funding_txid\": \"502eb68372b6529da9ca1a1f695eee509f4488a1f2fd8587808060b724f4b661\", \"opening_block\": \"38a0a5773c6edb7c6c51476b711d1ebf76c837003009ebdba5d251a4bd9868bf\", \"opening_height\": 103, \"opening_txid\": \"98ba20d21181f5d5bc8c84896768980cf4924399a8fa5a19eae2bba161591813\", \"prune_requested_height\": 955, \"prune_rpc_return\": 728, \"schema\": 1, \"scope\": \"One confirmed native P2WSH spend, 64-byte approval chunks, a cached enrolled key and reviewed digest, and a fully validating regtest node. Retrieval uses explicit block hashes with txindex disabled. This fixture tests retention; it does not establish enrollment priority or completeness of competing openings.\", \"source_sha256\": \"a03d2a4e9ce26d5da725b43ab95316b40fb8be2cad70a19069e8adfc0028cb12\"}\nPASS benchmarks/migration_pruned_receipt_restart.json\n"
   }
 ]

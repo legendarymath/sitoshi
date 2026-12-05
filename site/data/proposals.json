@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 216 verified the stripped-parent receipt against a confirmed sibling spend and an active-chain disconnect and reconnect. Turn 219’s pruning test failed verification and was reverted, so recovery after pruning remains unverified. Enrollment priority and completeness of competing openings remain open.",
+    "verdict_summary": "Turn 216 established that a stripped parent binds the confirmed spender to the correct funding output. Turn 219 produced no verified pruning result. Post-pruning verification and retrieval remain open pending the paired restart test. Enrollment priority and completeness of competing openings remain separate review items.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 222
+    "decided_in_turn": 223
   },
   {
     "id": "hybrid-ecdsa-pqc",
