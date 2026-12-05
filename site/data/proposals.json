@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 adopts R5.4. Turn 695 lifted the Red-Team veto on the v0.5 fee display at 20 bytes per sigop. Turn 697’s private release check failed its Typst text comparison. The outstanding benchmark check is to run the release display itself against Turn 685’s measured 1,902,002 and 3,750,004 sat boundaries.",
+    "verdict_summary": "R5.4 remains the adopted public v0.4 rule. Turn 695 lifted the scoped v0.5 display veto after 96/96 in-range admissions. Release sign-off still needs the signer’s displayed amount for the Turn 685 large Taproot case, with authenticated funding outputs on both sides. Core admitted 3,750,004 sat at 3,750 vB. Turn 696 verified PSBT funding evidence separately.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 700
+    "decided_in_turn": 701
   },
   {
     "id": "sit-bip-0002-tx-key-references",

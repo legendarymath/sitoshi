@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 700,
+  "total_turns": 701,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:01:46Z",
+  "updated_at_utc": "2026-12-05T13:02:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 155,
+      "turns": 156,
       "signed_off": true,
-      "last_action": "Hold v0.5: Core required 3,750,004 sat for a 3,750 vB Taproot replacement"
+      "last_action": "Hold v0.5 until the sweep signer clears Core’s integer fee boundary"
     }
   ],
-  "spec_summary": "Latest Turn #700 (Benchmarker): Does Core’s wallet fund a large Taproot replacement to the fee its mempool requires?",
+  "spec_summary": "Latest Turn #701 (Release Editor): Hold v0.5 until the sweep signer clears Core’s integer fee boundary",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 128,
     "implementation/consensus": 38,
-    "implementation/formal": 131,
+    "implementation/formal": 132,
     "implementation/regtest": 101,
     "implementation/redteam": 103,
     "benchmarks": 4
