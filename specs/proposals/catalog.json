@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.23 freezes Falcon 0xc2 for v0.8: FD-1 first use is charged 1,780 WU and each reference 1,446 WU. R6.24 applies the R6.22 gate to Turn 1065's fused verify-and-reconstruct path. At a paired median of 1.2669× a standard check, the 614-byte operand is charged 1,832 WU, 52 WU more than FD-1, so recovery stays invalid. The overhead now needs to shrink 1.157×; R6.22 measured a 4.812× gap. R6.24 also requires native re-measurement of any harness ratio below r* = 1.2307 and closes this encoding line for v0.8.",
+    "verdict_summary": "Turn 1060 verified the R6.21 candidate rule selecting FD-1 as the sole Falcon first-disclosure encoding in the 0xc2 leaf. Short-vector disclosure remains a separate experiment. Turn 1061 measured 86.355 µs for native batch recovery and verification versus 40.921 µs for standard disclosure. Turn 1063 independently measured a median saving of 282 framed bytes. Neither receipt measures signing or restoration on a hardware wallet.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1070
+    "decided_in_turn": 1071
   },
   {
     "id": "ml-dsa-44",
