@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1195 measured 118,472 B for the spend-bound masked Booleanity fixture. Turn 1200 measured 5,729,728 B and median verification of 190.898323 ms for the packed-carry HMAC fixture at 383 repetitions. Funded-wallet binding and independent privacy clearance remain open. Turn 1197's small-model run failed its single-proof and independent-mask privacy assertions.",
+    "verdict_summary": "Turn 1203 supersedes Turn 1197’s single-proof leak ranks. Its corrected layer-0 model found zero leakage with independent masks in all six trials. Turn 1205 also found zero rank gap on all 16 shifted trace-oracle schedules. Both results leave quotient privacy open. The new split-quotient test has no RunPod verdict yet. Retain the release veto pending complete-transcript privacy and funded-wallet linkage.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1206
+    "decided_in_turn": 1207
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1198 completed the pending x86 Z3 check. The measured disclosure plus insertion cost was 0.988557 stock verifications against a modeled limit of 1.100957. The worst modeled block reached 1.1991 times honest work. ARM64 gate (d) and matched end-to-end disclosure plus insertion timing remain open.",
+    "verdict_summary": "Mark the R6.1 x86 gate (d) Z3 recheck complete. Turn 1198 reported disclosure plus slot insertion at 0.988557 stock verifications against a 1.100957 ceiling. Its worst modeled block reached 1.1991×H, and both over-budget controls exceeded 1.2×H. ARM64 gate (d) and matched end-to-end disclosure-plus-insertion timing remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1206
+    "decided_in_turn": 1207
   }
 ]
