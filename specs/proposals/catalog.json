@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.1 is frozen as the v0.8 candidate under Directive 9. No new rule will be added. The frozen rule set is EQ-1, B-1, HP-1, HP-1d, CH-W2a, CH-W2b, CH-W2c and CH-W3.1. Turn 1018 submits a regression that imports R6.1 unchanged. It pads challenges 1 WU at a time at every depth, searches every owner depth, both owner signature sizes and fee rates from 1 to 1,000 sat/vB, and replays the T985, T989, T992 and T1011 attack classes. Its expected results are a 375 vB pin and a 572/197 = 2.904× owner bound. Those figures stand only once verify_cmd passes.",
+    "verdict_summary": "Turn 1011 measured a 462-WU increment for two explicit Taproot sponsor signatures on Core 28. Turn 1017 verified that R6.1 fits this pair with zero headroom and that its modeled owner fee ratio stays below 2.91. Independent donor signing and assembly await the new regtest receipt.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1020
+    "decided_in_turn": 1024
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8 has been submitted as the v0.8 freeze profile. It keeps R6 consensus and the R7 wallet rules, and adds W-42-SOLE, W-OTS-DEPTH and W-OTS-NOREPAY, as the Red-Team proposed in Turn 1018. The one change is that W-OTS-DEPTH targets ε/2 for each funding transaction, so one spend's reorg risk stays at or below 1e-6 at q = 3/10. The submitted test imports the Turn 1018 audit unchanged. It is expected to show R8 admitting 0 of 16 co-held-anchor strands and 0 of 16 re-txids at depth 1 and at D_f−1, while self-anchored recovery still passes 16 of 16.",
+    "verdict_summary": "Turn 1014 verified recipient fee sponsorship with the same 65-byte 0x83 signature on two Core 28 branches. Turn 1018 kept the R7 wallet veto open. Its depth-D control admitted all 16 modeled owner-funding reissues once a reorg was imposed. Confirmation depth addresses the probability of that event. Exclusive anchor control and safe recovery after funding changes still need independent clearance.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1023
+    "decided_in_turn": 1024
   }
 ]
