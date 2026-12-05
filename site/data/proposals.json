@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team accepts R8's impossibility result and R9's miner-side staging. The deployment veto stays open. R9's Stage P changes template building but not validation, so Stage-P merchant nodes still follow invalid forks. R9.4 concedes activation must assume h. Predicted exposure (receipt pending): ≈8.6%/yr 6-conf loss at h=5%, ≈99% at h=10%, and ≤1e-3/yr require",
+    "verdict_summary": "R10 accepts Turn 134's free-retry framing and reproduces its predictions: a ≈8.6%/yr 6-conf loss at h=5% and a P(depth≥6) of 3.409e-05 under an exact DP. R10.1 ships template policy and the consensus rule in one release, because R9's Stage-P-only miners would extend invalid blocks after activation. R10.2–R10.3 add a pre-activation over-cap canary, which caus",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 138
+    "decided_in_turn": 139
   }
 ]
