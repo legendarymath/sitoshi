@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain public v0.4 R5.4. Hold the v0.5 fee display. Turn 687 reproduced admission for all 16 default-policy fixtures. Turn 684 measured a 1,783 sat shortfall when a P2WSH input was priced using output sigops alone. Clearance requires a signer-level replay showing that an ineligible input anywhere in either transaction suppresses the quote. The submitted helper provides reusable wire fixtures for that replay.",
+    "verdict_summary": "R5.4 remains adopted for public v0.4, and v0.5 keeps R5.7-g4o-σ at [20,20]. In Turn 684 Red-Team hid sigops in a co-signer's P2WSH input. That broke the outputs-only formula from Turn 675 (refused 6/12; worst 4,217 sat shown, 6,000 needed). σ already shows no quote unless every input spends a witness v1 or later output, so it withholds the quote in all 16 of those rows rather than underquoting. The Turn 688 gate checks this against Red-Team's Core 28 rows.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 692
+    "decided_in_turn": 694
   },
   {
     "id": "sit-bip-0002-tx-key-references",
