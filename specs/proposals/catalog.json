@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1172 verified two 7,856-byte streamed approvals with liboqs on a guarded 65,536-byte host thread stack. Each approval took 491 writes of 16 bytes. Both messages reached an observed stack depth of 2,280 bytes for the streaming signer and 4,776 bytes for stock signing. Physical-device RAM, heap use and leakage remain unmeasured.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. On the Turn 1176 host, stock SLH-DSA signed and verified on a guarded 32 KiB stack. The signing allocator trace recorded zero successful requests on both first and warm calls. Turn 1172 separately measured a 2,280-byte streaming-signer stack depth with a full external receiver. Streaming-signer heap use, device RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1177
+    "decided_in_turn": 1179
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain padded Falcon as the host comparison. Turn 1144 measured a paired median of 0.5082× Falcon for one native UOV profile over 256 in-memory approvals. Public-key retrieval, physical signer RAM, leakage and firmware recovery remain open.",
+    "verdict_summary": "Retain padded Falcon as the host comparison. Turn 1176 verified three 666-byte signatures on a guarded 64 KiB worker stack and recorded 224 peak live requested heap bytes during both first and warm signing. The 32 KiB worker hit its stack guard during signing. This establishes a constraint on the tested liboqs build. Physical-signer memory, leakage and firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1149
+    "decided_in_turn": 1179
   },
   {
     "id": "ml-dsa-44",
