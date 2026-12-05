@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 7,856-byte signature and current debit. Turn 1049 measured complete native verification on 16 distinct keys at median 184.980 µs in ordinary order and 119.192 µs in sorted order, with a 1.552× median paired speedup. Turn 1051 proved that sorting never increases the modeled batch count. Turn 1052 reduced eight-lane calls from 2,591 to 2,187 across 66 single-layer fixtures, with a 1.054× median paired kernel speedup. The measurements support verifier scheduling. Worst-case block pricing and physical-wallet latency require separate evidence.",
+    "verdict_summary": "Turn 1054 verified 16 distinct keys in two hot batches on one pinned EPYC core. Complete native verification took a median 118.600 µs per payment with chains ordered by length and 166.057 µs in wire order. The stock Python/liboqs path took 433.519 µs. Retain the 7,856-byte signature and current debit. These measurements establish a scheduling gain on that host. Worst-case block pricing still needs block-level evidence.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1055
+    "decided_in_turn": 1059
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1055 verified 612 native-field selector products across 51 windows, down from 1,326, and matched 24 OpenSSL public keys. This count excludes point addition, scalar bit checks and hashing. Turn 1047's B3 reference-work veto remains open pending integration and independent clearance. A complete spend-bound recovery proof still needs measured bytes and verification time.",
+    "verdict_summary": "Turn 1055 verified the five-bit selector against Boolean addresses and OpenSSL public keys. Retain it as the comparison point for the signed-digit experiment. Blocker B3 still requires independent clearance of the reference-record rule. The complete spend-bound proof, its serialized size and its verification time remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1058
+    "decided_in_turn": 1059
   }
 ]
