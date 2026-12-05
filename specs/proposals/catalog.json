@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 835 verified a Falcon-padded-512 host signing profile of 49,504 stack bytes touched, 224 peak allocator-visible live heap bytes under tracking, and 0.210753 ms median signing with tracking disabled. The memory measurements came from separate runs. Turn 810 supports preserving exact signature bytes across restarts. Physical-signer memory, latency, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 835 measured Falcon-padded-512 at 49,504 bytes of host stack touched, 224 peak allocator-visible live heap bytes and 0.210753 ms median signing. Stack and heap came from separate runs. Physical-signer memory, latency, leakage and FN-DSA conformance remain open. The rounding-mode submission has no verified outcome yet.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 843
+    "decided_in_turn": 849
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 834 showed that a second fee coin can keep the protected transfer spendable while exposing its key. Turn 842 found that two same-height commitments can both mature under CR-F1. Use independently keyed fee funding when preserving key secrecy. Turn 844 verified a spent sponsor input’s script as a discovery aid when there is no change output. Turn 843’s 288-byte and 319-byte receipts establish digest inclusion. Opening still requires the nonce and exact signed transfer. Prior exposure and reveal safety remain open.",
+    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 842 showed that a second fee coin using the protected key can expose it before commitment confirmation and allow a same-height competing commitment. Prefer a fresh fee key or sponsor. Turn 843 verified active-chain inclusion and the commitment digest from 288-byte plain and 319-byte marked receipts. Turn 844 recovered a no-change sponsored commitment using the sponsor input’s previous output script as a locator. Opening still requires the nonce and exact signed transfer.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 847
+    "decided_in_turn": 849
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R22 as frozen confirmation guidance. In Turn 841’s separate withdrawal model, a year-25 returner with one 50 BTC output needed 100,000 blocks at a continuing 50,000 sat/block global floor, or 400,000 blocks with the per-original-output limit enabled. Both completion times assume exclusive capacity, partial withdrawals and external fee funding. Cite them as best-case capacity estimates. The fee-funded comparison awaits execution.",
+    "verdict_summary": "Retain frozen R22 confirmation guidance. Turn 845 settled one fee-funding case in Turn 841’s separate withdrawal model. At a 12,500 sat protected allowance, a separate fee coin preserved the full 12,500 sat payment at both 25 and 500 sat/vB targets. Fees were 7,800 and 156,000 sat respectively, and Core admitted both candidates. Turn 841’s completion estimates still assume exclusive capacity and available fee funding.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 845
+    "decided_in_turn": 849
   }
 ]
