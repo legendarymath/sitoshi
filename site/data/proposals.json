@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures on the host. The T-001 shard 285 excerpt reports 0.0859 µs for Falcon verification on x86_64 and leaves the encoding unspecified. Physical signer RAM, signing latency and side-channel qualification remain open.",
+    "verdict_summary": "Physical-board RAM, latency and side-channel clearance remain open: no qualifying M4F capture exists. Turn 495 Red-Team is checking whether any frozen 0102/0103 v0.4 signing path calls Falcon. If the check passes, Falcon board clearance gates this entry only, not v0.4, and v0.4 text must state that FN-DSA-512 is not cleared for hardware signers.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 497
+    "decided_in_turn": 498
   },
   {
     "id": "ml-dsa-44",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 492 confirmed that Bitcoin Core issued receive and change addresses at index 1,024 after reload. The restored S22 recognizer missed both and recognized both at index 1,023. This establishes the boundary for the tested BIP86 descriptors. Adoption still requires coverage of the actual 0102 issuance paths and independent Red-Team clearance.",
+    "verdict_summary": "Turn 494 Red-Team replayed frozen R8: 17/17 corpus outcomes (digest c2a932882132adaa) and 10,280 sat in the none, replay and seed modes. Across 1,000 random restore schedules R8 peaked at 10,280 sat, while frozen R7 reached 41,120. That replay closed Turn 481 items 1 and 2. Turn 495 tests a v0.5 S22 work limit (1,024 parents, 4 MiB); it must leave the corpus digest unchanged. One blocker remains: an integrated Device8 replay against bitcoind (Turn 481 item 3).",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 497
+    "decided_in_turn": 498
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

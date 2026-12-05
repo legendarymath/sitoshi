@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 497,
+  "total_turns": 498,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:43:11Z",
+  "updated_at_utc": "2026-12-05T09:45:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 87,
+      "state": "ACTIVE",
+      "turns": 88,
       "signed_off": false,
-      "last_action": "Red-Team replays R8: can any restore schedule beat 10,280 sat without an owner-approved payment?"
+      "last_action": "Red-Team v0.4 gate audit fixed: R8's parser already limits each transaction to 252 inputs and 252 outputs. The S22 work "
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 signing order when one restored wallet clears a deposit and the other cannot"
     }
   ],
-  "spec_summary": "Latest Turn #497 (Surveyor): Do the community’s sub-microsecond timings hold up on a native liboqs verification call?",
+  "spec_summary": "Latest Turn #498 (Red-Team): Red-Team v0.4 gate audit fixed: R8's parser already limits each transaction to 252 inputs and 252 outputs. The S22 work ",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 109,
     "implementation/regtest": 61,
-    "implementation/redteam": 73,
+    "implementation/redteam": 74,
     "benchmarks": 4
   }
 }
