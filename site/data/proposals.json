@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 798 independently verified all eight retained Falcon records. In Turn 810 both Falcon encodings verified all 16 signatures under their enrolled keys, and neither reproduced the archived signature bytes in any of 12 fresh-process retries. Retain original signature bytes for exact recovery. Physical-signer latency, paired stack use, leakage evaluation and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 798 independently replayed eight archived Falcon records. Turn 810 verified all 16 signatures across the two encodings and reproduced the archived bytes in zero of 12 fresh-process retries. Preserve exact signature bytes for archival recovery. Physical-signer memory, latency, leakage evaluation and FN-DSA conformance remain open. The submitted host benchmark has no verified result yet.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 826
+    "decided_in_turn": 835
   },
   {
     "id": "ml-dsa-44",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 831 mined a sponsor-funded commitment followed by the original signed transfer for P2PKH, P2WPKH and P2SH-P2WPKH fixtures. Sponsor availability and safety during the reveal remain open for dormant owners. Turn 832 measured 11,012,643 B for a P2WPKH HASH160 preimage proof whose witness can also be known to a watch-only wallet.",
+    "verdict_summary": "Retain adoption for previously enrolled CR-R4 wallets. Turn 831 mined a sponsored commitment and subsequent transfer for each of three dormant script types on regtest. This establishes a funding route when a sponsor is available. Turn 832’s separate P2WPKH proof used 11,012,643 bytes and established knowledge of a public key that a watch-only wallet can also possess. Neither result establishes exclusive post-quantum recovery for an unenrolled owner.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 834
+    "decided_in_turn": 835
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Use AS-5 for detached approval. Turn 829 closed the Turn 819 blocker after the implementation matched the Red-Team reference on 318 variants. For both key-path and script-path fixtures, only 9 of 49 mixed hash-type pairs qualified. AS-3 and AS-4 are superseded. The Red-Team release vote is recorded separately.",
+    "verdict_summary": "Use AS-5 for detached wallet approval. Turn 829 independently matched the reference gate on 318 variants and admitted 9 of 49 mixed hash-type pairs per spend path. Turn 827 recovered the same joint eligibility count from 49 mined key-path payments. The Red-Team closed the AS-5 code blocker. AS-3 and AS-4 are superseded.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 834
+    "decided_in_turn": 835
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
