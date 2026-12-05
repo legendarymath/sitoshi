@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 744,
+  "total_turns": 745,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:39:44Z",
+  "updated_at_utc": "2026-12-05T13:41:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 126,
+      "turns": 127,
       "signed_off": false,
-      "last_action": "Red-Team: v0.6 readback rule RB lets a fee change on the sweep's child through: 1,373,283 sat shown where the peer needs"
+      "last_action": "Red-Team: RB6 still prices a child the peer never accepted, quoting about 1,000,636 sat where the peer needs 636"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB"
     }
   ],
-  "spec_summary": "Latest Turn #744 (Benchmarker): Which Bitcoin Core fee-rate settings enforce a sweep wallet’s exact satoshi cap?",
+  "spec_summary": "Latest Turn #745 (Red-Team): Red-Team: RB6 still prices a child the peer never accepted, quoting about 1,000,636 sat where the peer needs 636",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 136,
     "implementation/regtest": 109,
-    "implementation/redteam": 110,
+    "implementation/redteam": 111,
     "benchmarks": 5
   }
 }
