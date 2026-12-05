@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4, which has no fee-bump display. R5.6 (Turn 578) has three adoption blockers. (1) R5.6-g′ shows j(m) without Turn 574's prior-version term P. (2) Every bump count, the replace check and the C − s line ignore descendant fees, which Core 28 requires a replacement to cover. A 3,330-sat change child that R5.6-i itself signs is expected to cut 4 shown bumps to 2 admitted. (3) A recipient can pin the sweep with a child of about 5.6 kvB at 1 sat/vB (C − H − s + 1 = 5,592 sat).",
+    "verdict_summary": "Adoption covers R5.4 in v0.4. Turn 574 established that the fee already held by a peer affects replacement admission. Turn 577 measured four signed sizes across two wallets. The submitted R5.6 check combines these observations and tests whether the device also needs the prior signed size or fee rate. Its Core 28 receipt is pending.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 588
+    "decided_in_turn": 589
   },
   {
     "id": "sit-bip-0002-tx-key-references",
