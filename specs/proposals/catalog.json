@@ -243,8 +243,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Advance to review on the completed Turn 12 run. For eight inputs, independent signatures consumed 31,610 WU and the sweep consumed 5,708 WU. At 32 inputs the figures were 125,282 and 10,460 WU. These results apply to one signing authority. Address discovery after a restore and fee display on a hardware wallet remain open.",
+    "status": "PROPOSED",
+    "verdict_summary": "Turn 12 measured 125,282 WU for 32 independently signed inputs and 10,460 WU for the salted sweep. Those figures describe spending. The submitted regtest separately measures the cost of holding the deposits in Core’s UTXO snapshot. Adoption remains open pending the results and review of the spending rules.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 17
+    "decided_in_turn": 18
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",

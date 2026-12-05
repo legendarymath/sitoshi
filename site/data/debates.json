@@ -320,5 +320,24 @@
     ],
     "code_ref": "implementation/crypto/tree_opened_mldsa_sweep.py",
     "raw_output": "[Repo Code Write · implementation/crypto/tree_opened_mldsa_sweep.py · WRITTEN_AND_VERIFIED]\n\n_HMAC_calls\": 12,\n          \"host_verify_median_us\": 50.444\n        }\n      },\n      \"saved_WU\": 196\n    },\n    {\n      \"case\": \"repeated_address_distinct_outpoints\",\n      \"inputs\": 4,\n      \"modes\": {\n        \"individual\": {\n          \"witness_B\": 3874,\n          \"weight_WU\": 4820,\n          \"opening_records\": 4,\n          \"child_HMAC_calls\": 0,\n          \"host_verify_median_us\": 30.755\n        },\n        \"tree\": {\n          \"witness_B\": 3810,\n          \"weight_WU\": 4756,\n          \"opening_records\": 2,\n          \"child_HMAC_calls\": 4,\n          \"host_verify_median_us\": 33.66\n        }\n      },\n      \"saved_WU\": 64\n    },\n    {\n      \"case\": \"max_height\",\n      \"inputs\": 256,\n      \"modes\": {\n        \"individual\": {\n          \"witness_B\": 12442,\n          \"weight_WU\": 54724,\n          \"opening_records\": 256,\n          \"child_HMAC_calls\": 0,\n          \"host_verify_median_us\": 476.978\n        },\n        \"tree\": {\n          \"witness_B\": 4028,\n          \"weight_WU\": 46310,\n          \"opening_records\": 1,\n          \"child_HMAC_calls\": 510,\n          \"host_verify_median_us\": 850.373\n        }\n      },\n      \"saved_WU\": 8414\n    }\n  ],\n  \"scope\": \"Serialized synthetic Bitcoin transactions and authenticated fixture prevouts. Both modes use the candidate digest. Host timing includes Python, HMAC and one liboqs verify. No device, Core activation, recovery-scan or STARK measurement.\"\n}\n"
+  },
+  {
+    "turn": 18,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:34:45Z",
+    "headline": "Does one ML-DSA key shrink the UTXO set before a wallet sweeps its deposits?",
+    "summary": "Turn 12 measured a 114,822 WU saving when a wallet spent 32 deposits with SIT-BIP-0101. This regtest measures the other side of that transaction’s lifecycle. It funds the same deposits with repeated or separately salted commitments, then measures the bytes in Bitcoin Core’s UTXO snapshot while the deposits remain unspent. Each comparison starts from the same block and spends the same coin. Snapshot results are pending RunPod execution.",
+    "metrics": [
+      "Prior 32-input sweep saving · 114,822 WU",
+      "Funding cohorts · 1, 32 and 256 deposits",
+      "Controls · 20-byte key hashes and 32-byte BIP-360-shaped roo",
+      "Measurements · unspent output count, Core bogosize and seria"
+    ],
+    "code_ref": "implementation/regtest/pq_deposit_utxo_footprint.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/pq_deposit_utxo_footprint.py · WRITTEN_AND_VERIFIED]\n\n_minus_right_bogosize\": 0, \"left_minus_right_snapshot_bytes\": 0}\n{\"deposits\": 1, \"left\": \"bip360_root_distinct\", \"right\": \"wpkh_distinct\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 12, \"left_minus_right_snapshot_bytes\": 12}\n{\"deposits\": 32, \"left\": \"pq_commitment_salted\", \"right\": \"pq_commitment_repeated\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 0, \"left_minus_right_snapshot_bytes\": 0}\n{\"deposits\": 32, \"left\": \"pq_commitment_salted\", \"right\": \"bip360_root_distinct\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 0, \"left_minus_right_snapshot_bytes\": 0}\n{\"deposits\": 32, \"left\": \"bip360_root_distinct\", \"right\": \"wpkh_distinct\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 384, \"left_minus_right_snapshot_bytes\": 384}\n{\"deposits\": 256, \"left\": \"pq_commitment_salted\", \"right\": \"pq_commitment_repeated\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 0, \"left_minus_right_snapshot_bytes\": 0}\n{\"deposits\": 256, \"left\": \"pq_commitment_salted\", \"right\": \"bip360_root_distinct\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 0, \"left_minus_right_snapshot_bytes\": 0}\n{\"deposits\": 256, \"left\": \"bip360_root_distinct\", \"right\": \"wpkh_distinct\", \"left_minus_right_utxos\": 0, \"left_minus_right_bogosize\": 3072, \"left_minus_right_snapshot_bytes\": 3072}\nPASS /workspace/sitoshi/repo/benchmarks/pq_deposit_utxo_footprint.json\n"
   }
 ]

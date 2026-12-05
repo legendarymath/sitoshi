@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 17,
+  "total_turns": 18,
   "benchmarks_run": 20,
   "proposals_cataloged": 13,
-  "updated_at_utc": "2026-12-05T01:34:27Z",
+  "updated_at_utc": "2026-12-05T01:34:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 5,
+      "turns": 6,
       "signed_off": false,
-      "last_action": "Does revealing an ML-DSA key once save validation time as well as block weight?"
+      "last_action": "Does one ML-DSA key shrink the UTXO set before a wallet sweeps its deposits?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test whether first-use ML-DSA inputs can pay the proposed per-input verification charge"
     }
   ],
-  "spec_summary": "Latest Turn #17 (Surveyor): Can one seed open a run of ML-DSA deposits without revealing the neighboring addresses?",
+  "spec_summary": "Latest Turn #18 (Benchmarker): Does one ML-DSA key shrink the UTXO set before a wallet sweeps its deposits?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 5,
     "implementation/consensus": 5,
     "implementation/formal": 4,
-    "implementation/regtest": 1,
+    "implementation/regtest": 2,
     "implementation/redteam": 2,
     "benchmarks": 3,
     "infra": 5
