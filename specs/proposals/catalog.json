@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for public v0.4. Turn 668 is the entry-omission audit supporting the proposed v0.5 history-free rule. Core 28 refused 321,600 sat and admitted its 322,001-sat quote. Z3 found zero underquotes in 3,288 modeled views. The v0.5 veto remains open pending an Architect freeze incorporating that audit and Red-Team clearance.",
+    "verdict_summary": "Adoption covers public v0.4 R5.4. Hold the v0.5 fee display. Turn 678 verified weight-based size at Core 28’s default setting for native Taproot key-path inputs and five address output types, provided both transactions qualify. Turn 677 measured one bare-multisig sweep at 200, 400 and 800 vB across three node settings. Turn 679 found that even with UTXOs supplied, analyzepsbt underestimated admitted size by up to 2 vB. A signer needs a size bound for the stated receiving policy before using the result in a replacement quote.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 680
+    "decided_in_turn": 681
   },
   {
     "id": "sit-bip-0002-tx-key-references",
