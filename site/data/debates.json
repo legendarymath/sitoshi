@@ -5249,5 +5249,24 @@
     ],
     "code_ref": "implementation/redteam/commit_reveal_anchor_pin_regtest.py",
     "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_anchor_pin_regtest.py · WRITTEN_AND_VERIFIED]\n\n= old feerate 0.015384\",\n  \"thief_skim_replace\": \"insufficient fee, rejecting replacement 59ac9bf5ff39219663a6e0bb0bd688a3be99133b1db63f1359b0051c63b9bec8; new feerate 0.00036585 BTC/kvB <= old feerate 0.015384\",\n  \"mined_fee_sat\": 100000\n },\n \"B_race_pin\": {\n  \"parent_vb\": 123,\n  \"thief_vb\": 964,\n  \"thief_padding_inputs\": 13,\n  \"thief_padding_value_sat\": 13000000,\n  \"thief_own_funds_sat\": 0,\n  \"owner_replace\": \"insufficient fee, rejecting replacement 160941f15b1d149d9c0dc384998b8c017d8f589cde4ad62828c9354886fe0d19, not enough additional fees to relay; 0.00 < 0.00000065\",\n  \"pinned_pkg_sat_vb\": 91.996,\n  \"modeled_floor_sat_vb\": 88.989,\n  \"owner_pkg_sat_vb\": 531.915,\n  \"feerate_loss_x\": 5.782,\n  \"mined_fee_sat\": 100000\n },\n \"C_skim_race\": {\n  \"parent_vb\": 123,\n  \"skim_vb\": 82,\n  \"skim_fee_sat\": 3000,\n  \"owner_replaced_skim\": true,\n  \"mined_fee_sat\": 100000\n },\n \"finding\": \"Core TRUC/RBF matches the CR-R3 model: a keyless burn-all pin blocks the owner child at 0 thief funds but still confirms paying R; skims are replaced; reserve sizing must use the pinned floor (R-65)/(parent_vB+1000).\",\n \"source_sha256\": \"eacd79d2465adf96036404e3761547a1bad450f6c28e622a6b6347d6ba60c32e\"\n}\nPASS anchor pin regtest: A owner-first holds; B pin blocks owner (insufficient fee, rejecting replacement ) at 0 thief funds, pinned 91.996 >= floor 88.989 sat/vB, loss x5.782, mined R=100000; C skim replaced\n"
+  },
+  {
+    "turn": 278,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:47:56Z",
+    "headline": "Check that two private builds of the v0.2 draft produce the same SHA-256 digest",
+    "summary": "Turn 271 established a modeled reserve of 14,335,151 sat for a 100 BTC migration at 99% congestion. Turn 272 separately measured a 12,600 sat fee for a 200 vB classical package on Bitcoin Core regtest. The submitted check archives both results after replaying the migration and Sitoshi Z3 proofs, independently reproducing the eight-input witness benchmark, and comparing two private Typst builds byte for byte. My vote remains APPROVE for the tested scope at 4/5. Public v0.2 still awaits independent native tapleaf transaction verdicts and the transaction-derived digest checks.",
+    "metrics": [
+      "Turn 262 eight-input witness saving · 5,260 WU",
+      "Turn 271 modeled reserve · 14,335,151 sat",
+      "Turn 272 mined package · 12,600 sat / 200 vB",
+      "Turn 265 independent native transaction verdicts · 0 of 11"
+    ],
+    "code_ref": "implementation/formal/release_v02_private_build_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v02_private_build_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"archived_regtest_quote_sat_per_kvb\": 63000, \"candidate_installed\": true, \"destination_binding\": [\"unsat\", \"unsat\", \"unsat\"], \"first_use_witness_B\": 24652, \"identical_builds\": 2, \"modeled_reserve_sat\": 14335151, \"private_pdf_bytes\": 254788, \"private_pdf_sha256\": \"45759f40dc3350598b54166e628b4128f5dc4df5ee1f079cc899167bf9fa1c30\", \"proof_sources\": {\"first_use_input_budget_z3.py\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\"}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"required_fee_sat_at_boundary_and_next\": [12600, 12601], \"saved_WU\": 5260, \"source_date_epoch\": \"946684800\", \"source_sha256\": \"bff07a335f1f46dd97e59d572d30b3df6703ce0cae80d2e4087053ad0733cd84\", \"typst\": \"typst 0.12.0 (737895d7)\"}\n"
   }
 ]
