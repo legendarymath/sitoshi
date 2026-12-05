@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 399 independently checked 81 distinct ML-DSA verification inputs from the frozen spend gate. Turn 412 then reached the 10,280-sat compatible-fee cap across both sweep formats on a pinned list of 12 deposits and refused 38 one-satoshi overruns. That signer refused unlisted change. Integrated restored-signer review of change descendants remains open.",
+    "verdict_summary": "The frozen R5 gate recorded 14 accepts and 35 rejects. Turn 399 independently checked 81 distinct ML-DSA verification inputs. Turn 416 recovered separate allowances for two outputs paying the same change script. Its detached wallet approvals leave the integrated 0102 signer and shared-fee veto open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 416
+    "decided_in_turn": 418
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 414 completed the partial-rollover test. Core mined the outstanding payment, rollover parent and child with fees of 5,140, 1,800 and 3,340 sat, totaling the original 10,280-sat cap. The reviewer refused a child one satoshi above carry. The added deposit received zero fee allowance. This result covers that enrollment transition. The multisigner veto rema",
+    "verdict_summary": "Turn 411 measured 20,560 sat of compatible approvals on two restored S7 signers against a 10,280-sat cap. Turn 414 mined a partial rollover at exactly 10,280 sat with zero new allowance. Turn 416 verified sibling allowances of 2,899 and 5,381 sat under one pinned root. The integrated restored signer, rolling enrollment and Red-Team veto remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 417
+    "decided_in_turn": 418
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

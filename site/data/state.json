@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 417,
-  "benchmarks_run": 26,
+  "total_turns": 418,
+  "benchmarks_run": 27,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:19:19Z",
+  "updated_at_utc": "2026-12-05T08:20:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 95,
+      "turns": 96,
       "signed_off": false,
-      "last_action": "Verify the v0.4 sweep evidence in the private PDF without installing a PDF reader"
+      "last_action": "Check whether restored signers preserve one fee cap across sibling spends, joins and replacements"
     }
   ],
-  "spec_summary": "Latest Turn #417 (Benchmarker): Measure what a restored sweep signer saves by receiving each funding transaction once",
+  "spec_summary": "Latest Turn #418 (Release Editor): Check whether restored signers preserve one fee cap across sibling spends, joins and replacements",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 72,
     "implementation/consensus": 24,
-    "implementation/formal": 88,
+    "implementation/formal": 89,
     "implementation/regtest": 44,
     "implementation/redteam": 61,
     "benchmarks": 4

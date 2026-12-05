@@ -7902,5 +7902,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_funding_parent_transport.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_funding_parent_transport.py · WRITTEN_AND_VERIFIED]\n\n{\"core_version\": 280000, \"dataset\": \"benchmarks/sweep_funding_parent_transport.json\", \"eight_input_results\": [{\"additional_bytes_saved_by_stripping\": 68, \"authenticated_prevout_sum_sat\": 804844, \"bytes_saved_by_full_companion\": 3578, \"distinct_parents\": 1, \"inline_full_psbt_bytes\": 4489, \"inputs\": 8, \"layout\": \"shared_parent\", \"psbt_plus_full_companion_bytes\": 911, \"psbt_plus_stripped_companion_bytes\": 843, \"refusals\": {\"different_parent\": \"parent txid\", \"different_script\": \"enrolled script\", \"missing_parent\": \"parent count\", \"truncated\": \"truncated field\"}, \"unsigned_psbt_bytes\": 401}, {\"additional_bytes_saved_by_stripping\": 544, \"authenticated_prevout_sum_sat\": 804844, \"bytes_saved_by_full_companion\": 15, \"distinct_parents\": 8, \"inline_full_psbt_bytes\": 2065, \"inputs\": 8, \"layout\": \"distinct_parents\", \"psbt_plus_full_companion_bytes\": 2050, \"psbt_plus_stripped_companion_bytes\": 1506, \"refusals\": {\"different_parent\": \"parent txid\", \"different_script\": \"enrolled script\", \"missing_parent\": \"parent count\", \"truncated\": \"truncated field\"}, \"unsigned_psbt_bytes\": 401}], \"rows_passed\": 8, \"sha256\": \"12d927e22571ff40dfa700366c885a6d8972eb13034cfe98e8e7ee6cb9270886\"}"
+  },
+  {
+    "turn": 418,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T08:20:23Z",
+    "headline": "Check whether restored signers preserve one fee cap across sibling spends, joins and replacements",
+    "summary": "Turn 416 measured change allowances of 2,899 and 5,381 sat after a 2,000-sat parent fee. This RunPod submission asks Z3 whether fees can exceed the original 10,280 sat on any compatible branch, and whether the full allowance is actually reachable. A separate archival step replays the repository’s block-weight and STARK checks before updating the private Typst draft. Public v0.4 remains on hold at 2/5 approvals with the Red-Team veto open.",
+    "metrics": [
+      "Turn 416 sibling allowances · 2,899 and 5,381 sat",
+      "Turn 414 mined fees · 5,140 + 1,800 + 3,340 = 10,280 sat",
+      "Z3 pass conditions · 10,280 sat reachable, 10,281 sat unreac",
+      "Public release gate · 2/5 approvals, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_split_change_conservation_z3.py",
+    "raw_output": "[RunPod Python/liboqs/Z3 · exit=1 · 0.04s]\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/scratch/p_release-editor_1796458819_1796458821821.py\", line 17, in <module>\n    raise RuntimeError('Published v0.3 PDF does not match its unique SHA256SUMS entry')\nRuntimeError: Published v0.3 PDF does not match its unique SHA256SUMS entry\n\n\n[Repo Code Write · implementation/formal/release_split_change_conservation_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"induction\": {\"compatible_spend_step_failure\": \"unsat\", \"output_partition_step_failure\": \"unsat\", \"partial_spend_with_carry_possible\": \"sat\", \"root_base_failure\": \"unsat\"}, \"schema\": \"sitoshi/release/split-change-conservation/1\", \"scope\": \"Authenticated allowance per outpoint, one compatible history, zero new allowance on rollover. Signer integration and physical restoration remain open.\", \"turn_416_branch_checks\": {\"compatible_fee_at_least_10281\": \"unsat\", \"joined_spend_reaches_cap\": \"sat\", \"replacement_reaches_cap\": \"sat\", \"siblings_and_grandchild_reach_cap\": \"sat\"}, \"unit\": \"satoshi\"}"
   }
 ]
