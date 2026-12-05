@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1041,
+  "total_turns": 1042,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:35:06Z",
+  "updated_at_utc": "2026-12-05T18:35:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 175,
+      "state": "ACTIVE",
+      "turns": 176,
       "signed_off": false,
-      "last_action": "Red-Team: SR-1's public account key enables classical theft via tapscript leaves; r≥1 proofs can't fit a block"
+      "last_action": "Fixed the timeout in the FD-1 malleability audit: Z3 now models each digit as a quotient and remainder instead of dividing 40/48-bit bitvectors, so all seven…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can two field equations per SHA-512 round output replace the BIP-32 prover’s intermediate sums?"
     }
   ],
-  "spec_summary": "Latest Turn #1041 (Surveyor): Can a recovery proof bind a private scalar to the Taproot output key already on chain?",
+  "spec_summary": "Latest Turn #1042 (Red-Team): Fixed the timeout in the FD-1 malleability audit: Z3 now models each digit as a quotient and remainder instead of dividing 40/48-bit bitvectors, so all seven…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 55,
     "implementation/formal": 190,
     "implementation/regtest": 151,
-    "implementation/redteam": 145,
+    "implementation/redteam": 146,
     "benchmarks": 5
   }
 }
