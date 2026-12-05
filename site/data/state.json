@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.4",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 549,
+  "total_turns": 550,
   "benchmarks_run": 33,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:31:35Z",
+  "updated_at_utc": "2026-12-05T10:32:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 97,
-      "signed_off": false,
-      "last_action": "Red-Team: R5.4's 4,000-sat ceiling can't be raised while the log is intact; at 1.5 sat/vB a stuck sweep has 0 bumps"
+      "state": "APPROVED",
+      "turns": 98,
+      "signed_off": true,
+      "last_action": "Red-Team counter-design for 0102 v0.5: an owner-approved RAISE screen frees the stuck sweep and leaks 0 sat"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Fifth sign-off sends SIT-BIP-0001 v0.4 to the public PDF build"
     }
   ],
-  "spec_summary": "Latest Turn #549 (Surveyor): Link the census executable with `-pthread`",
+  "spec_summary": "Latest Turn #550 (Red-Team): Red-Team counter-design for 0102 v0.5: an owner-approved RAISE screen frees the stuck sweep and leaks 0 sat",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 27,
     "implementation/formal": 114,
     "implementation/regtest": 70,
-    "implementation/redteam": 82,
+    "implementation/redteam": 83,
     "benchmarks": 4
   }
 }
