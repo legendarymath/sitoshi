@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "CR-R1o (Turn 255) closes mempool front-running and keyless squatting. Turn 259's committed P2A anchor (CR-R1o-A) closes fixed-fee eviction only if the CPFP fee source cannot be forged. A P2WPKH or P2TR fee input lets a quantum thief strip the bump (Z3 sat). A PQ-locked input or a keyless reserve held in the committed anchor closes that path (unsat). A keyles",
+    "verdict_summary": "Canonical rule CR-R2 with the CR-R2a anchor (specs/drafts/sit_commit_reveal_r2_canonical.py) supersedes CR-R1o and R3's priority rule. A commitment is a 43-byte output: value 0, OP_RETURN PUSH32 c, with c = TaggedHash(K‖outpoint‖sha_outputs). A protected opening is valid only if (a) its committed outputs include a P2A anchor, which lets the owner raise the f",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 264
+    "decided_in_turn": 266
   },
   {
     "id": "hybrid-ecdsa-pqc",

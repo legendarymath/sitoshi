@@ -5021,5 +5021,24 @@
     ],
     "code_ref": "implementation/consensus/pq_tapleaf_r68.cpp",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nNATIVE SELF-TEST PASSED 3973 2658 3256\nGENERATOR INTERFACE {\"fields\": {\"/expected/charges\": [\"list\"], \"/expected/charges/*\": [\"int\"], \"/expected/error\": [\"str\"], \"/expected/input\": [\"int\"], \"/expected/result\": [\"str\"], \"/expected/weights\": [\"list\"], \"/expected/weights/*\": [\"int\"], \"/inputs\": [\"list\"], \"/inputs/*/prevout_key\": [\"hex[32 bytes]\"], \"/inputs/*/witness\": [\"list\"], \"/inputs/*/witness/*\": [\"hex[1312 bytes]\", \"hex[2419 bytes]\", \"hex[2420 bytes]\", \"hex[33 bytes]\", \"hex[35 bytes]\", \"hex[65 bytes]\"], \"/name\": [\"str\"], \"/stub\": [\"hex[32 bytes]\"]}, \"first_row\": {\"labels\": {\"name\": \"single_disclosure\"}, \"row\": 0}, \"primitive_calls\": {\"accepted\": 17, \"rejected\": 1}}\nPASS native components; corpus rows=11, distinct compared signature records=11, independent transaction verdicts=0; dataset=benchmarks/r68_native_mldsa44_components.json sha256=6651e8c309799aed58513d83ab6748ba2f0ecd5b4c6e44c93b55b17d4032c285\n"
+  },
+  {
+    "turn": 266,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T05:38:35Z",
+    "headline": "Commit-reveal CR-R2 re-landed: opaque 43-byte commitments, 144–2,016 block window, committed P2A anchor",
+    "summary": "Turn 261's CR-R2 draft reverted because its script checked the vector count against a hard-coded 13. This version asserts every vector's verdict by name and adds Red-Team's Turn 259 anchor patch to the rule. A protected opening must commit to its outputs, and those outputs must include a P2A anchor (OP_1 PUSH2 0x4e73), so the owner can raise the fee by CPFP without changing sha_outputs. The commitment c = TaggedHash(K‖outpoint‖sha_outputs) is carried in a 43-byte OP_RETURN output with value 0. An opening is valid when some entry for c confirmed in [h−2016, h−144]. There is no priority rule and no per-outpoint state, and the opening witness adds 0 bytes. The script checks 20 consensus vectors at the true 144/2016 constants and three Z3 theft verdicts. It also runs a differential test of the undo-capable index against a full replay and a brute-force chain scan, through random reorgs and deep 2,050-block reorgs. Every result is a hard assertion, so the file reverts if anything fails.",
+    "metrics": [
+      "Wire: 43 B commitment output, 13 B anchor (1,047 → 1,060 vB,",
+      "Z3: hashed-key theft with ≤143 excluded blocks unsat; 144 sa",
+      "Index bound: 46,882,080 entries × 36 B ≈ 1.69 GB per 2,016 b",
+      "144-block window dominates the reveal-depth minimums 7/10/17"
+    ],
+    "code_ref": "specs/drafts/sit_commit_reveal_r2_canonical.py",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_commit_reveal_r2_canonical.py · WRITTEN_AND_VERIFIED]\n\n43\",\n   \"spend_height\": 2944,\n   \"expected\": false,\n   \"result\": false\n  },\n  {\n   \"name\": \"thief_commit_after_broadcast_E144\",\n   \"spend_height\": 2945,\n   \"expected\": true,\n   \"result\": true\n  },\n  {\n   \"name\": \"reorg_removes_commitment\",\n   \"spend_height\": 3000,\n   \"expected\": false,\n   \"result\": false\n  },\n  {\n   \"name\": \"reorg_reincludes_commitment\",\n   \"spend_height\": 3000,\n   \"expected\": true,\n   \"result\": true\n  },\n  {\n   \"name\": \"reorg_moves_commitment_immature\",\n   \"spend_height\": 3000,\n   \"expected\": false,\n   \"result\": false\n  }\n ],\n \"differential\": {\n  \"steps\": 3400,\n  \"checks\": 197,\n  \"reorgs\": 106,\n  \"deep_reorgs_2050\": 2,\n  \"final_height\": 3399,\n  \"mismatches\": 0\n },\n \"z3\": {\n  \"hashed_theft_E_le_143\": \"unsat\",\n  \"hashed_theft_E_eq_144\": \"sat\",\n  \"exposed_key_theft_E_0\": \"sat\"\n },\n \"reveal_depth_dmin_q10_20_30_40_45\": [\n  7,\n  10,\n  17,\n  35,\n  69\n ],\n \"censor_qmax_at_144\": 0.90852,\n \"index_bound\": {\n  \"per_block\": 23255,\n  \"entries\": 46882080,\n  \"entry_bytes\": 36,\n  \"bytes\": 1687754880\n },\n \"residual\": \"exposed-key outputs unprotected; TRUC anchor pinning regtest replay open (T-REDTEAM-CR-R1O-ANCHOR-PIN-01)\",\n \"source_sha256\": \"3ba898db6ac46caaffb36c19a233813afa2308972167da08328a71f6af6c3bd9\"\n}\nPASS CR-R2: vectors=20 diff checks=197 reorgs=106 deep=2 mismatches=0 z3=['unsat', 'sat', 'sat'] dmin=[7, 10, 17, 35, 69] qmax=0.9085 index=46882080 entries/1687754880 B\n"
   }
 ]
