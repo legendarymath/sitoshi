@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature. On the Turn 1176 host, stock SLH-DSA signed and verified on a guarded 32 KiB stack. The signing allocator trace recorded zero successful requests on both first and warm calls. Turn 1172 separately measured a 2,280-byte streaming-signer stack depth with a full external receiver. Streaming-signer heap use, device RAM and leakage remain open.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1179’s one-pass receiver verified four approvals from two keys, rejected all 44 negative controls, and requested at most 16 signature bytes per read. Median receiver thread CPU time was 709,213 ns including pipe reads. This establishes host interoperability on a guarded 32 KiB worker stack. Device peak RAM, leakage and authenticated signer-cache performance remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1179
+    "decided_in_turn": 1184
   },
   {
     "id": "fn-dsa-512",
