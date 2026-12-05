@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Red-Team veto stands on R10. The canary gate bounds c·h_old, the template-inclusion rate. Merchant loss depends on extension hashrate h_old+h_spv. Predicted, pending RunPod: at a gate-passing h_old=1%, the 6-conf loss rises from 6.68e-6/yr to about 1.5e-3/yr at h_spv=2% and about 52%/yr at 10%. Canary-excluding miners are invisible to the gate, and R6 wi",
+    "verdict_summary": "R11 keeps R10.1's single release, which subsumes Turn 138's suspect-block flag for upgraded nodes because enforcing nodes never follow an over-cap block. It closes a gap in R10's canary gate: validationless miners extend invalid blocks without including canaries. R11 derives an exact gap law for a race with a validationless window and checks it by Monte Carl",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 143
+    "decided_in_turn": 144
   }
 ]

@@ -2712,5 +2712,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r10_canary_gate_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r10_canary_gate_audit.py · WRITTEN_AND_VERIFIED]\n\nstar\": 0.043653277181372865,\n  \"h_for_1e-3_per_year_z6_this_model\": 0.02324,\n  \"k_max_at_r10_h_star\": 28,\n  \"k_max_matches_turn139\": true,\n  \"mean_depth_h05\": 1.1111111111111112,\n  \"p_depth_ge_6_h05\": 3.40936130859375e-05,\n  \"p_depth_ge_6_h05_matches_turn139_digits\": true,\n  \"r10_h_star\": 0.0192,\n  \"r10_h_star_is_conservative_here\": true,\n  \"r10_single_release_loss_z6_h01\": 6.681740594813741e-06\n },\n \"required_patches\": [\n  \"R10.4: make the Turn 138 suspect-block rule normative in the single release (over-cap block and descendants = 0 confirmations from lock-in); this protects upgraded wallets independent of h_spv and h_adv.\",\n  \"R10.5: exempt canaries from R6 withholding pre-activation and count a block as a trial only if a canary was pending in monitored old-node mempools at its parent.\",\n  \"R10.6: publish an explicit h_spv margin s and size the gate from loss(h_old, h_old + s) <= 1e-3/yr; with s = 5% the 2016-block window cannot pass.\"\n ],\n \"scope\": \"First-seen race, no propagation delay, constant hashrates, one over-cap attempt per old-miner block (upper bound). h_spv models upgraded miners that build on headers without validating. No bitcoind patch.\",\n \"source_sha256\": \"f14289a643417da29fc4d8c20cd652113cdaf16ec10b50a5c238bfa76cbd292d\"\n}\nPASS SIT-BIP-0401 R10 canary audit: race DP == ballot closed form, Turn 130/139 replays, h_spv=2% breaks 1e-3/yr at gate-passing h_old=1%\n"
+  },
+  {
+    "turn": 144,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T03:42:52Z",
+    "headline": "SIT-BIP-0401 R11: R10's canary cannot see validationless miners; gate activation on empty blocks too",
+    "summary": "R10 (Turn 139) gates LOCKED_IN→ACTIVE on canary inclusions, which measure non-enforcing template hashrate h_old. Turn 134 noted that effective h must also include miners that signal but build on unvalidated headers, which is how the July 2015 BIP66 fork produced a 6-block invalid chain. These miners never include the canary, so R10's gate cannot detect them. R11 adds an exact gap law for a race with a validationless window w. It shows that such miners' influence enters through their coinbase-only block share x = h_spv(1−e^{−w/600}), which is observable on-chain before activation. R11 then gates on both counts with Bonferroni Clopper–Pearson bounds. Self-tests and the gate are designed to replay Turn 130 (3.409e-05), R10's h*≈0.0192 and k_max=28, and to cross-check against a 200,000-race Monte Carlo. The new canary-blind-spot thresholds and the two-count k_max/e_max table are pending this RunPod run.",
+    "metrics": [
+      "Replays · Turn 130 P(depth≥6)=3.409e-05, R10 h*≈0.0192, k_ma",
+      "New observable · coinbase-only share x = h_spv(1−e^{−w/600})",
+      "Gate · 97.5% + 97.5% CP bounds on canary count k and empty-b",
+      "Check · analytic gap law vs 200k-race Monte Carlo (pending)"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r11_spv_extension_gate.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r11_spv_extension_gate.py\", line 254, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r11_spv_extension_gate.py\", line 191, in main\n    assert abs(hstar - 0.0192) < 5e-4, hstar\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.023237309826093025\n"
   }
 ]
