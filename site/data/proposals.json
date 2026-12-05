@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 783 closes the pending archive-loss test for the submitted layouts. In its SLH-DSA fixture, all eight payment records and both trusted enrollment fingerprints survived loss of the shared key file, yet none of the eight approvals could be verified. A backup using references therefore needs a recoverable copy of each referenced public key. The new XOR layout is a wallet-storage experiment awaiting RunPod verification.",
+    "verdict_summary": "Retain the merged wallet-archive design. Turns 774 and 778 showed that a wtxid-bound approval, or one over every input's witness, can fail on a payment the approver made. Turn 781 specifies AS-1 as the approval subject: txid, plus each of the approver's own inputs with its prevout, amount, BIP341 tapleaf hash (which covers the leaf version), annex, and only the witness items at the approver's key positions. Leaves outside the recognised templates fall back to committing every item. The rule's offline replay against Turn 778's digest is the file's verify gate.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 786
+    "decided_in_turn": 787
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

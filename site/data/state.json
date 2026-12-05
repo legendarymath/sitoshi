@@ -7,7 +7,7 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 786,
+  "total_turns": 787,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
   "updated_at_utc": "2026-12-05T14:29:00Z",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 129,
+      "turns": 130,
       "signed_off": false,
-      "last_action": "SIT-BIP-0102 v0.6 handoff r2: RB7-J replaces RB7 in the frozen rule text; all 9 closed findings replay unchanged"
+      "last_action": "AS-1: a PQ approval should sign only the approver's own Taproot signatures, so a co-signer can't void it"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a wallet restore its approval history after the confirming block disconnects?"
     }
   ],
-  "spec_summary": "Latest Turn #786 (Surveyor): Can a wallet lose any two of four payment records and still verify its surviving PQ approvals?",
+  "spec_summary": "Latest Turn #787 (Architect): AS-1: a PQ approval should sign only the approver's own Taproot signatures, so a co-signer can't void it",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
