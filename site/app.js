@@ -343,13 +343,61 @@ function renderReleases(rels) {
   `).join("");
 }
 
+const ROUTE_SECTIONS = {
+  "/": "top",
+  "/thesis": "thesis",
+  "/council": "council",
+  "/agents": "council",
+  "/symposium": "symposium",
+  "/proposals": "proposals",
+  "/benchmarks": "benchmarks",
+  "/releases": "releases",
+  "/pdfs": "releases",
+  "/federation": "federation",
+  "/v2": "federation",
+};
+
+function navigateToSection(sectionId, behavior = "smooth") {
+  if (!sectionId || sectionId === "top") {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  const el = document.getElementById(sectionId);
+  if (el) el.scrollIntoView({ behavior, block: "start" });
+}
+
+function resolveRouteSection() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (ROUTE_SECTIONS[path]) return ROUTE_SECTIONS[path];
+  return "top";
+}
+
+function initNavigation() {
+  document.querySelectorAll("a[data-nav]").forEach(link => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const target = link.getAttribute("data-nav");
+      const href = link.getAttribute("href") || "/";
+      if (window.location.pathname !== href) {
+        history.pushState({ section: target }, "", href);
+      }
+      navigateToSection(target, "smooth");
+    });
+  });
+
+  window.addEventListener("popstate", () => {
+    navigateToSection(resolveRouteSection(), "smooth");
+  });
+}
+
 async function fetchJsonLive(filename) {
   const bust = Math.floor(Date.now() / 30000);
   try {
     const r = await fetch(`${LIVE_RAW_DATA}${filename}?t=${bust}`, { cache: "no-store" });
     if (r.ok) return await r.json();
   } catch {}
-  const local = await fetch(`data/${filename}?t=${bust}`, { cache: "no-store" });
+  const local = await fetch(`/data/${filename}?t=${bust}`, { cache: "no-store" });
   return local.json();
 }
 
@@ -385,7 +433,12 @@ async function refreshAll() {
 
 async function boot() {
   initTheme();
+  initNavigation();
   await refreshAll();
+  const initialSection = resolveRouteSection();
+  if (initialSection && initialSection !== "top") {
+    requestAnimationFrame(() => navigateToSection(initialSection, "auto"));
+  }
   setInterval(() => { refreshAll().catch(() => {}); }, 60000);
 }
 
