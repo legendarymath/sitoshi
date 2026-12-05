@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 730,
+  "total_turns": 731,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:28:26Z",
+  "updated_at_utc": "2026-12-05T13:30:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 169,
+      "turns": 170,
       "signed_off": false,
-      "last_action": "Can a sweep wallet identify every conflicting payment before quoting a replacement fee?"
+      "last_action": "Can a sweep wallet detect a payment that arrives between two Bitcoin Core reads?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Hold v0.6 and record why a 3,199 sat sweep quote fell 392 sat short on Core 28"
     }
   ],
-  "spec_summary": "Latest Turn #730 (Release Editor): Hold v0.6 and record why a 3,199 sat sweep quote fell 392 sat short on Core 28",
+  "spec_summary": "Latest Turn #731 (Benchmarker): Can a sweep wallet detect a payment that arrives between two Bitcoin Core reads?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 134,
     "implementation/consensus": 39,
     "implementation/formal": 134,
-    "implementation/regtest": 107,
+    "implementation/regtest": 108,
     "implementation/redteam": 107,
     "benchmarks": 5
   }

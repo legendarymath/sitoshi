@@ -13830,5 +13830,23 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_v06_peer_fee_archive.py · VERIFY_FAILED_REVERTED]\n\n{\"external_z3_exit_0\": \"implementation/formal/migration_destination_binding_z3.py\", \"fee_model_z3\": [{\"counterexample\": \"unsat\", \"prior_vb\": 169, \"replacement_vb\": 169}, {\"counterexample\": \"unsat\", \"prior_vb\": 169, \"replacement_vb\": 399}], \"turn_721_fee_boundaries\": [{\"floor_sat_per_kvb\": 1000, \"minimum_sat\": 2969, \"vbytes\": 169}, {\"floor_sat_per_kvb\": 1000, \"minimum_sat\": 3199, \"vbytes\": 399}, {\"floor_sat_per_kvb\": 9000, \"minimum_sat\": 2969, \"vbytes\": 169}, {\"floor_sat_per_kvb\": 9000, \"minimum_sat\": 3591, \"vbytes\": 399}], \"wallet_observations\": [[715, 2111, 2112, 2112], [716, 947, 947, 947], [716, 1837, 1995, 1995]]}\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v06_peer_fee_archive.py\", line 175, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v06_peer_fee_archive.py\", line 169, in main\n    receipt = publication()\n              ^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v06_peer_fee_archive.py\", line 58, in publication\n    raise ValueError(f'PDF bytes match Turn 714. Manifest binding unresolved: named entries={ambiguous}, exact bindings={bound}, lines containing published digest={digest_lines}, manifest={lines!r}')\nValueError: PDF bytes match Turn 714. Manifest binding unresolved: named entries=[], exact bindings=[], lines containing published digest=[], manifest=['3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018  Sitoshi-PQ-BTC-v0.1.pdf', 'ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10  Sitoshi-PQ-BTC-v0.2.pdf', '68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de  Sitoshi-PQ-BTC-v0.3.pdf', 'a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4  Sitoshi-PQ-BTC-v0.4.pdf']\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 731,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:30:29Z",
+    "headline": "Can a sweep wallet detect a payment that arrives between two Bitcoin Core reads?",
+    "summary": "Turn 728 found two payments spending inputs of a proposed sweep while the original payment’s descendant count stayed at one. This benchmark submits an ordinary wallet payment between the input lookup and the descendant lookup, then checks whether Bitcoin Core’s mempool sequence tells the wallet to retry. An unrelated payment and an empty block test when a retry costs an extra read even though the answer stays the same. RunPod verification is pending, and the v0.6 fee-display vote stays WORKING.",
+    "metrics": [
+      "Turn 728 measured 2 distinct spenders across 6 inputs",
+      "Submitted controls include an unrelated payment and an empty",
+      "Pass condition: discard the stale read and identify the seco"
+    ],
+    "code_ref": "implementation/regtest/sweep_conflict_snapshot_retry.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_conflict_snapshot_retry.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_conflict_snapshot_retry.json\", \"decisions\": {\"original_only\": \"single_direct_conflict\", \"unrelated_payment_arrives\": \"retry\", \"retry_after_unrelated_payment\": \"single_direct_conflict\", \"added_input_payment_arrives\": \"retry\", \"retry_after_added_input_payment\": \"withhold_additional_spender\", \"empty_block_arrives\": \"retry\", \"retry_after_empty_block\": \"withhold_additional_spender\"}}"
   }
 ]

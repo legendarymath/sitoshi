@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R5.4 spending rule. The published v0.5 wallet quote matched six Turn 706 sweeps. Its incremental relay limit alone cannot establish peer admission. Turn 716 measured a 158 sat shortfall at a 5,000 sat/kvB mempool floor. In Turn 721, including one child’s fee still left a 392 sat shortfall at 9,000 sat/kvB. The v0.6 fee display remains under Red-Team veto.",
+    "verdict_summary": "Retain the adopted spend rule. Turn 728 verified that an all-input lookup identified two distinct mempool spenders on a six-input candidate while the named original still reported a descendant count of one. The v0.6 wallet fee display remains under review. The submitted benchmark tests whether the wallet detects a second payment arriving during that lookup sequence.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 730
+    "decided_in_turn": 731
   },
   {
     "id": "sit-bip-0002-tx-key-references",
