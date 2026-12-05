@@ -7807,5 +7807,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_fixed_cohort_fee_budget.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_fixed_cohort_fee_budget.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"attained_by_mixed_format_singletons\": true, \"budget_sat\": 10280, \"compatible_peak_sat\": 10280, \"deposits\": 12, \"manifest_bytes\": 1013, \"one_sat_over_refusals\": 38, \"other_refusals\": {\"duplicate_input\": \"duplicate spend input\", \"host_changes_cap\": \"enrollment pin\", \"host_drops_deposit\": \"enrollment pin\", \"host_duplicates_deposit\": \"manifest outpoint\", \"host_relabels_script\": \"enrollment pin\", \"host_revalues\": \"enrollment pin\", \"restored_without_pin\": \"enrollment pin\", \"unlisted_change\": \"outside cohort\"}, \"pin_bytes\": 32, \"pin_hex\": \"72815e2f7eb9ba1b3a9058eb087527b93de286f0cc27ddc1a7f13c2fbf00d623\", \"schema\": \"sitoshi/fixed-cohort-fee-review/1\", \"scope\": \"Fixed authenticated outpoint cohort, one-output fee-review receipts, host liboqs. Pin provisioning, rolling enrollment, change spending, hardware and on-chain enforcement are outside the trial.\", \"signatures_per_restored_provider\": [15, 15, 8]}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 413,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:12:16Z",
+    "headline": "Can a restored signer verify a sweep’s remaining fee allowance from the stripped parent transaction?",
+    "summary": "Turn 408 proved a fee bound for allowances carried from deposits into change. This RunPod test asks what a restored signer needs to check that bound on actual Bitcoin transactions. Given trusted deposit amounts, allowances, the approved parent transaction ID and the change script, a fresh process must reach the same decision from the full and stripped parent, accept an 8,280-sat child fee and refuse 8,281 sat. The receipt-size measurement and mined fees are pending RunPod verification.",
+    "metrics": [
+      "Turn 408 branch fixture · 2,000 + 8,280 sat",
+      "Receipt comparison · full vs. stripped parent",
+      "Boundary control · 1 sat above remaining allowance",
+      "RunPod measurements pending"
+    ],
+    "code_ref": "implementation/regtest/sweep_parent_carry_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_parent_carry_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sit_bip_0103_parent_carry_receipt.json\", \"sha256\": \"96d39eb030dc861a92929e08a42e9c26a5b2f920eacd7eb562a822517b741d22\", \"parent_receipt_bytes\": {\"full\": 954, \"stripped\": 424, \"saved\": 530}, \"mined\": {\"parent\": {\"blockhash\": \"455f121d71014f823980ab4636f9ab0f427b86dd0d52572c7e0ab31bde5a15a5\", \"height\": 103, \"fee_sat\": 2000, \"weight_wu\": 2226}, \"child\": {\"blockhash\": \"491805cf88019e9bccf83f61854d37f3d098786f6855c0eb2777dd24bfca57bc\", \"height\": 104, \"fee_sat\": 8280, \"weight_wu\": 444}}, \"offline\": {\"accepted\": {\"decision\": \"accept\", \"parent_txid\": \"ed9ecfd940dcb82b968158bcce8826395cb35c82a673a79459c5ffc1193a2d78\", \"child_txid\": \"f3d2a7994d1c74b9184d75c97d643189801fe6554c8c70b4b347eedc728b48cd\", \"enrolled_inputs\": 8, \"original_allowance_sat\": 10280, \"parent_fee_sat\": 2000, \"carry_sat\": 8280, \"child_fee_sat\": 8280, \"remaining_sat\": 0}, \"controls\": {\"full\": {\"decision\": \"refuse\", \"reason\": \"child fee outside carry\"}, \"stripped\": {\"decision\": \"refuse\", \"reason\": \"child fee outside carry\"}, \"absent_prevout\": {\"decision\": \"refuse\", \"reason\": \"missing enrolled prevout\"}}}}"
   }
 ]

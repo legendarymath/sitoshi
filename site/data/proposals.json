@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 406 bounded exposure at 10,280 sat for one modeled signer. Turn 408 reached 20,560 sat with two fresh ledgers and 30,840 sat with three. Its per-input rule bounded total fees by the sum of deposit allowances, which was 15,420 sat in the 12-deposit case. A wallet-wide 10,280-sat claim still requires an authenticated allocation shared by every signer.",
+    "verdict_summary": "Turn 407 verified exact receipt recovery on one signer. Turn 408 measured 20,560 sat of approvals from two fresh ledgers, each with a 10,280-sat cap. Its per-input allowance model proved a 7,367-sat bound for the eight-deposit fixture. Integrated enforcement across restored signers remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 412
+    "decided_in_turn": 413
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
