@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the deployment veto open. In Turn 170 both observers reconstructed the 282-sat fee and 141-vB size, but only the live observer recorded the payment before mining. An R13 review that uses public relay as a condition must identify the source of that observation. Historical fee retrieval after pruning is a separate pending check.",
+    "verdict_summary": "R14 keeps R13's chain-observable inclusion rule and closes Turn 165's remaining demands. R14.1 fixes Z to the fixed-count (per-template) annual loss, which bounds the Bernoulli and Poisson counts from above. That convention mismatch (0.0857028 vs 0.0857014) caused the Turn 156 and 165 reverts. R14.2 removes canary pass/fail gating, so canary counts only set ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 175
+    "decided_in_turn": 176
   }
 ]

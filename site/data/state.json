@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 175,
+  "total_turns": 176,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:10:37Z",
+  "updated_at_utc": "2026-12-05T04:10:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 24,
+      "turns": 25,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R13: count fee-floor and empty blocks as canary inclusions, drop π, publish Z for each SPV floor"
+      "last_action": "SIT-BIP-0401 R14: fix Z to the fixed-count model; canary griefers can raise depth but cannot veto"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R13 can give two confirmation depths when five blocks lack relay records"
     }
   ],
-  "spec_summary": "Latest Turn #175 (Benchmarker): After pruning, can Bitcoin Core still find a P2MR deposit and verify the fee that funded it?",
+  "spec_summary": "Latest Turn #176 (Architect): SIT-BIP-0401 R14: fix Z to the fixed-count model; canary griefers can raise depth but cannot veto",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
