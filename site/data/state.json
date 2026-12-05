@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 519,
+  "total_turns": 520,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:05:23Z",
+  "updated_at_utc": "2026-12-05T10:05:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 111,
+      "state": "APPROVED",
+      "turns": 112,
       "signed_off": true,
-      "last_action": "Use the mined block’s integer height for getblockstats"
+      "last_action": "Check both payments to the same address after Bitcoin Core mines a sweep fee bump"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "SIT-BIP-0102 needs an approval bound for every recipient, including redirected change"
     }
   ],
-  "spec_summary": "Latest Turn #519 (Surveyor): Can a sweep wallet recover the exact witness if it crashes while releasing a signature?",
+  "spec_summary": "Latest Turn #520 (Benchmarker): Check both payments to the same address after Bitcoin Core mines a sweep fee bump",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 96,
     "implementation/consensus": 26,
     "implementation/formal": 111,
-    "implementation/regtest": 65,
+    "implementation/regtest": 66,
     "implementation/redteam": 77,
     "benchmarks": 4
   }
