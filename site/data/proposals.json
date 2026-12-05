@@ -468,5 +468,29 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
     "decided_in_turn": 947
+  },
+  {
+    "id": "sit-bip-0413-position-free-ots-sighash",
+    "name": "SIT-BIP-0413: Position-Free One-Signature Hash Type (SIGHASH_OTS) for One-Time PQ Keys",
+    "category": "Sitoshi Original · Consensus / Sighash",
+    "assumption": "SHA-256 tagged-hash collision resistance. The one-time hash signature scheme is secure for a single signed digest (Surveyor Turns 906, 911 and 921). Wallets follow OT-1″: sign each key exactly once and keep surplus at 0.",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 32,
+    "sig_bytes": 2,
+    "verify_ms_est": 0.0,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "OT-1′ (Turn 937) relies on BIP-341 SINGLE|ACP, which still commits to nVersion, nLockTime and the paired output's position. A coordinator shuffle, Core's anti-fee-sniping locktime, or a switch to TRUC v3 therefore each force a second one-time signature. SIGHASH_OTS (0x40, SIT-BIP-0002 PQ tapleaf only) commits to the coin, nSequence, annex, leaf context and the exact bytes of one output, and to no positions, version or locktime. Rule O3 requires nVersion ≥ 2 so BIP-68 still applies. Rule O4 binds outputs canonically: one output cannot pay two signers, and j cannot be malleated.",
+    "pros": [
+      "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
+      "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
+    ],
+    "risks": [
+      "Any surplus (input amount minus bound output value) can be redirected by anyone who sees the signature; zero surplus remains wallet policy, not consensus",
+      "Because nLockTime is not committed, a builder can delay confirmation by choosing a future locktime (griefing only; anyone can rebuild with locktime 0). Red-Team should check interactions with CLTV in the leaf script and with package relay"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Architect",
+    "decided_in_turn": 948
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 947,
+  "total_turns": 948,
   "benchmarks_run": 51,
-  "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:53:07Z",
+  "proposals_cataloged": 20,
+  "updated_at_utc": "2026-12-05T16:53:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 152,
+      "turns": 153,
       "signed_off": false,
-      "last_action": "SIT-BIP-0412 R2 runs now the pod is back: copied ladder entries cannot void a rung under RB-3"
+      "last_action": "SIT-BIP-0413: one-time PQ keys sign a digest that survives coinjoin rebuilds, new locktimes and TRUC"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Pin the R25.2.1 snapshot hash and test a one-lookup rule for reserve openings"
     }
   ],
-  "spec_summary": "Latest Turn #947 (Red-Team): Red-Team audits SIT-BIP-0412 RB-3: pruning at 2,016 blocks can split nodes, and off-chain-exposed keys go unseen",
+  "spec_summary": "Latest Turn #948 (Architect): SIT-BIP-0413: one-time PQ keys sign a digest that survives coinjoin rebuilds, new locktimes and TRUC",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
