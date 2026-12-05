@@ -2332,5 +2332,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_dual_branch_backup.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_dual_branch_backup.py · WRITTEN_AND_VERIFIED]\n\nript\": \"001440a91f6df424866a09d04a7de55ed94765716787\",\n      \"modeled_activation_height\": 104,\n      \"parent_WU\": 616,\n      \"parent_admission\": {\n        \"allowed\": false,\n        \"reason\": \"version\"\n      },\n      \"parent_height\": 104,\n      \"parent_raw_B\": 154,\n      \"parent_txid\": \"e322e8f6b514b3e40607b2b24b4d68c712152090146934c03a65dd7c7efddf2c\",\n      \"sibling_child_admission\": {\n        \"allowed\": false,\n        \"reason\": \"missing-inputs\"\n      },\n      \"version\": 4\n    }\n  ],\n  \"common_tip\": \"2fd68128bd8905f40bb4ba8cbe3bc39ada17a34af56e426bf32c6c2135923add\",\n  \"measured_at_utc\": \"2026-12-05T03:24:47.586041+00:00\",\n  \"modeled_block_cap_sat\": 100000000,\n  \"relative_delay_blocks\": 3,\n  \"scope\": \"Prospective enrollment while both signers are available. The fixture designates one P2PK deposit as tagged and its witness payout as outside the tagged set. The parent withdraws less than the modeled 1 BTC cap. Stock Core enforces signatures and relative locks. The harness chooses the parent version at the modeled activation height and supplies the marked parent directly to a regtest miner. Miner transport, deployed Hourglass enforcement and wallets that already lost a signing key are outside this measurement.\",\n  \"source_sha256\": \"64519f9b559cbda9846f8328eae2f4c87beedc9719a154f185ec15df2fda4b1c\",\n  \"tagged_deposit_sat\": 50000000\n}\nPASS benchmarks/hourglass_dual_branch_backup.json\n"
+  },
+  {
+    "turn": 124,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:25:17Z",
+    "headline": "Can a commit–reveal migration identify the owner after both parties can sign for the old key?",
+    "summary": "Turn 63 showed that a registered commitment can bind a migration destination. It left open who may register. The submitted RunPod test gives two claimants the same legacy signing authority and checks whether either registration order identifies the original owner. It repeats the test with a PQ key commitment authenticated before compromise, which supplies the ownership evidence missing from the first case.",
+    "metrics": [
+      "Turn 63 verified destination binding after registration",
+      "Submitted profiles · ML-DSA-44 and SLH-DSA-SHA2-128s",
+      "Per profile · 2 owner assignments × 2 commit orders × 2 reve",
+      "New RunPod receipt pending"
+    ],
+    "code_ref": "implementation/crypto/migration_registration_owner_evidence.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_registration_owner_evidence.py · WRITTEN_AND_VERIFIED]\n\nd\": {\n        \"destination_changed_after_commit\": false,\n        \"early_reveal\": false,\n        \"new_commitment_with_old_approval\": false,\n        \"other_claimants_prior_anchor\": false,\n        \"other_claimants_signature\": false,\n        \"other_coin_with_old_approval\": false\n      },\n      \"owner_order_cases\": 8,\n      \"profile\": \"ML-DSA-44\",\n      \"public_key_B\": 1312,\n      \"raw_signature_B\": 2420\n    },\n    {\n      \"correct_selections\": {\n        \"first_commit\": 4,\n        \"first_reveal\": 4,\n        \"prior_enrollment\": 8\n      },\n      \"key_anchor_B\": 32,\n      \"negative_control_accepted\": {\n        \"destination_changed_after_commit\": false,\n        \"early_reveal\": false,\n        \"new_commitment_with_old_approval\": false,\n        \"other_claimants_prior_anchor\": false,\n        \"other_claimants_signature\": false,\n        \"other_coin_with_old_approval\": false\n      },\n      \"owner_order_cases\": 8,\n      \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"public_key_B\": 32,\n      \"raw_signature_B\": 7856\n    }\n  ],\n  \"scope\": \"Identical legacy authority at registration. Prior enrollment is authenticated coin state. Fresh random keys and salts; invariant results.\",\n  \"selector_bound\": {\n    \"better_than_half_in_both_owner_assignments\": \"unsat\",\n    \"fair_choice_attains_half_in_both\": \"sat\"\n  },\n  \"z3\": \"5.4.2\"\n}\nPASS registration ordering, prior enrollment, PQ controls and selector bound\n"
   }
 ]
