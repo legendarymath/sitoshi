@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 877,
+  "total_turns": 878,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:03:47Z",
+  "updated_at_utc": "2026-12-05T16:04:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 207,
+      "turns": 208,
       "signed_off": true,
-      "last_action": "Can a pruned Bitcoin node recover a dormant key’s first exposure height?"
+      "last_action": "Can a node recover the right P2PK withdrawal cap when a reorg crosses the R24 snapshot?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Does a packed recovery ladder still save block space when its sponsor needs a funding transaction?"
     }
   ],
-  "spec_summary": "Latest Turn #877 (Release Editor): Does a packed recovery ladder still save block space when its sponsor needs a funding transaction?",
+  "spec_summary": "Latest Turn #878 (Benchmarker): Can a node recover the right P2PK withdrawal cap when a reorg crosses the R24 snapshot?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 161,
     "implementation/consensus": 42,
     "implementation/formal": 163,
-    "implementation/regtest": 140,
+    "implementation/regtest": 141,
     "implementation/redteam": 130,
     "benchmarks": 5
   }
