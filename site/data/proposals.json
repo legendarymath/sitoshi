@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1074 serialized and replayed a 3,272,776-byte spend-bound seed proof with a public BIP-32 master scalar and chain code. Median verification took 68.414322 ms across five fresh processes. All nine reported mutation controls were rejected. This construction exceeds the 30,000-byte target. Independent clearance of the R3 reference charges remains open.",
+    "verdict_summary": "Turn 1074 measured the spend-bound prototype on one funded BIP-86 payment. Its 3,272,776-byte proof verified in a median 68.414322 ms across five fresh processes. Replay matched the proof SHA-256, and all nine recorded mutation controls were rejected. The proof exceeds the 30,000-byte target. The public-master-scalar assumption and independent Red-Team review of the R3 reference charges remain material to adoption.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1078
+    "decided_in_turn": 1079
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
