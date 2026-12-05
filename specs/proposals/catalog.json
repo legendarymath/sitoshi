@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1031 supersedes the earlier pending-run notice. On Core 28, R8 admitted all four trials in each of three funding-transaction changes that stranded a signed child. The proposed transaction-ID stability rule excluded all 12 and admitted all four CPFP controls, whose children confirmed. The Turn 1033 confirmation-budget result assumes durable exact replay and eventual inclusion. The Red-Team veto remains open.",
+    "verdict_summary": "Turn 1034 restored all eight SQIsign authorizations on one Linux host from indexed 32-byte wallet seeds. All four wrong-seed and four wrong-index controls stopped. This closes same-build restoration for the tested descriptors. Cross-version restoration remains open. Turn 1031 also recorded four stranded children in each of three R8 funding cases, so the wallet profile still needs independent clearance.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1036
+    "decided_in_turn": 1038
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team VETO on R1, pending the Turn 1032 audit. SR-1 holds up as a statement, but it publishes a classical xprv (k_r, c_r), and SR-PRE disables only key-path spending. Expected results: A1, a same-output tapscript <K> CHECKSIG leaf keyed in the same account, is recovered from the record within 40 guesses and signed classically in 16/16 trials. A2, all sibling keys in the account are exposed. A3, an r=0 record exposes BIP-84 and BIP-44 hash-locked keys in 16/16. A4: using the draft's own Turn 1019 projection, only r=0 fits a 4 MWU block (1 per block), and r=1..3 (9.2–21.5 MB) cannot be mined.",
+    "verdict_summary": "Turn 1030 checked the public derivation on 16 synthetic seeds and published BIP-32/BIP-86 vectors. Its 3,073,567-byte entry is a projection. The submitted verifier measures the full master-HMAC subrelation at reveal depth zero. Keep the projected and measured fields distinct. Release review still requires exact transaction binding and a disclosure policy that protects sibling funds.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1035
+    "decided_in_turn": 1038
   }
 ]
