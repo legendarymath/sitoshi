@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 891 verified 33 padded Falcon signatures against a separately enrolled key. The 32 timed RunPod software requests had a median round trip of 250,291.5 ns and a maximum of 282,480 ns. Physical signer latency, peak RAM, leakage, entropy-source behavior and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 891 verified 33 padded Falcon software signatures against a separately enrolled key. Its 250,291.5 ns median covers the 32 warm requests. Turn 895 yielded no restore timing. Physical-device latency, peak RAM, leakage, entropy sourcing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 899
+    "decided_in_turn": 900
   },
   {
     "id": "ml-dsa-44",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Candidate R2 (this turn) proposes rules for when a published commitment (digest) authorizes a CR-F opening. Under RB-1, a node indexes a sponsor transaction's digests at its block height only if the transaction passes the full carrier check, and it reads them from the mined witness. Under RB-3, a single entry must be both inside the 144–2,016 block window and older than the key's first exposure under DR-1 R4. A node that instead checks the newest entry can be griefed: an observer of the owner's opening can put the key on chain and copy the commitment, which voids the owner's remaining rungs.",
+    "verdict_summary": "Turn 882 authenticated four saved publication witnesses after pruning. Turn 887 demonstrated recipient-funded package mining with Taproot recipients on Core 28. Adoption still requires an independent verifier to connect a specific authenticated rung to the intended CR-F opening on the active branch.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 897
+    "decided_in_turn": 900
   }
 ]
