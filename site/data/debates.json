@@ -13094,5 +13094,23 @@
     ],
     "code_ref": "implementation/redteam/sweep_0102_r57_sigma_scope_closure_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r57_sigma_scope_closure_audit.py · WRITTEN_AND_VERIFIED]\n\n },\n  {\n   \"bare_outputs\": 4,\n   \"beta\": 40,\n   \"core_need_sat\": 9600,\n   \"core_prior_vsize\": 3200,\n   \"core_replacement_vsize\": 3200,\n   \"g4o-s\": {\n    \"admitted\": false,\n    \"display_sat\": 7100,\n    \"margin_sat\": -2500\n   },\n   \"inputs\": 8,\n   \"mode\": \"ALL\",\n   \"prior_fee_sat\": 6400,\n   \"prior_weight_wu\": 2790,\n   \"rate\": 2,\n   \"replacement_weight_wu\": 2798,\n   \"sigma[10,40]\": {\n    \"admitted\": true,\n    \"display_sat\": 25604,\n    \"inside\": true,\n    \"margin_sat\": 16004\n   },\n   \"sigma[20,20]\": {\n    \"admitted\": false,\n    \"display_sat\": 8000,\n    \"inside\": false,\n    \"margin_sat\": -1600\n   },\n   \"sigop_cost\": 320\n  },\n  {\n   \"bare_outputs\": 4,\n   \"beta\": 40,\n   \"core_need_sat\": 83200,\n   \"core_prior_vsize\": 3200,\n   \"core_replacement_vsize\": 3200,\n   \"g4o-s\": {\n    \"admitted\": false,\n    \"display_sat\": 80700,\n    \"margin_sat\": -2500\n   },\n   \"inputs\": 8,\n   \"mode\": \"ALL\",\n   \"prior_fee_sat\": 80000,\n   \"prior_weight_wu\": 2790,\n   \"rate\": 25,\n   \"replacement_weight_wu\": 2798,\n   \"sigma[10,40]\": {\n    \"admitted\": true,\n    \"display_sat\": 320004,\n    \"inside\": true,\n    \"margin_sat\": 236804\n   },\n   \"sigma[20,20]\": {\n    \"admitted\": false,\n    \"display_sat\": 81600,\n    \"inside\": false,\n    \"margin_sat\": -1600\n   },\n   \"sigop_cost\": 320\n  }\n ],\n \"sigma_20_20_refused_on_beta10\": 0,\n \"target\": \"specs/drafts/sit_bip_0102_r57_g4o_sigma_v05_freeze.py (Architect Turn 683)\",\n \"unit_checks\": {\n  \"bare_1_of_1_sigop_cost\": 80,\n  \"hashtypes_refused\": 5,\n  \"v0_input_refused\": true\n },\n \"verdict\": \"g4o-sigma closes Turn 675 inside its declared interval on three Core 28 peer settings and closes Turn 684 through its witness-v1 input scope. Liveness cost: P2WPKH/P2WSH co-signer inputs get no quote; Turn 684 sigma-ws quotes them safely and is a v0.6 widening option.\",\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0102_r57_sigma_scope_closure_audit.py\",\n \"wall_seconds\": 24.6\n}\nPASS Red-Team g4o-sigma closure: /Satoshi:28.0.0/; classifier 9/9 match Core; 72 Core cases at bytespersigop 10/20/40: inside-interval displays admitted 96/96 (min margin 0 sat), [20,20] refused on the 40-byte node in 16/24 (worst short 1600 sat), g4o-s refused on the 20-byte node in 12/24; Turn 684 attack: scope refused 8/8 (unscoped arithmetic short in 6, worst 1783 sat), sigma-ws admitted 8/8; P2WPKH controls: sigma withheld 4/4, sigma-ws admitted 4/4; gate equivalence 88200 points 0 diffs; 24.6s"
+  },
+  {
+    "turn": 692,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:53:51Z",
+    "headline": "Check every funding output before a sweep signer displays a replacement fee",
+    "summary": "Turn 684 found that Core 28 required 6,000 sat for a mixed-input replacement the signer priced at 4,217 sat. Turn 683 excludes that input type from the v0.5 display. The submitted signer check reads both transactions and authenticates the funding script for each input by transaction ID and output index. The v0.5 vote stays WORKING pending RunPod execution and evidence that the release signer calls the check before displaying a fee.",
+    "metrics": [
+      "Turn 684 measured a 1,783 sat shortfall on the mixed-input f",
+      "Turn 687 admitted all 16 default-policy cases in the σ repla",
+      "Submitted controls cover each input position on both sides o"
+    ],
+    "code_ref": "implementation/crypto/sweep_pair_prevout_eligibility.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_pair_prevout_eligibility.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"scope\": \"Native witness-version predicate on authenticated prevouts of both stripped transactions. Synthetic wire fixtures. Release signer integration pending.\", \"verify_cmd\": \"python3 implementation/crypto/sweep_pair_prevout_eligibility.py\", \"withheld_by_case\": {\"duplicate\": 1, \"index\": 6, \"legacy\": 6, \"long_program\": 6, \"missing_parent\": 6, \"p2sh\": 6, \"p2wpkh\": 6, \"p2wsh\": 6, \"pushdata1\": 6, \"scriptSig\": 6, \"serialization\": 3, \"short_program\": 6, \"substituted_parent\": 1, \"trailing_opcode\": 6, \"unrelated\": 1}, \"withheld_total\": 72}"
   }
 ]

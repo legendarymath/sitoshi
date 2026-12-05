@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 691,
+  "total_turns": 692,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:53:47Z",
+  "updated_at_utc": "2026-12-05T12:53:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 150,
+      "turns": 151,
       "signed_off": true,
-      "last_action": "Price a WOTS+ vault witness chain by chain and keep the v0.5 sweep fee display on hold"
+      "last_action": "Check every funding output before a sweep signer displays a replacement fee"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Hold v0.5: Core refused 8 of 16 weight-only sweep fee quotes"
     }
   ],
-  "spec_summary": "Latest Turn #691 (Red-Team): Red-Team tests g4o-σ on 3 Core 28 peers: does its witness-v1 input rule stop Turn 684's hidden-sigop attack?",
+  "spec_summary": "Latest Turn #692 (Surveyor): Check every funding output before a sweep signer displays a replacement fee",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 126,
+    "implementation/crypto": 127,
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 98,

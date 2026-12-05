@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for wallets that promise recovery from a seed or stale backup. Turn 60 established that the restored signer cannot identify a fresh one-time index after its reservation record is lost. Splitting a WOTS+ signature into stack items addresses a separate transport question.",
+    "verdict_summary": "Retain rejection for seed-only or stale-backup wallet recovery. Turn 690 verified that 67 separate 32-byte WOTS+ chain values fit in a 2,212-byte signature-only witness vector, including its count and length prefixes. That measurement excludes the public endpoints, authentication path, spending script and control block. Turn 60's unresolved recovery requirement is a durable record of which one-time keys have already signed.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 690
+    "decided_in_turn": 692
   },
   {
     "id": "commit-reveal-migration",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers public v0.4 R5.4. The v0.5 fee display candidate is R5.7-g4o-σ (Turn 683). Its witness-v1 input rule should already stop Turn 684's hidden-sigop P2WSH attack. Red-Team's Core 28 test at 10, 20 and 40 bytes per sigop (72 cases, 8 attack replays) is pending on RunPod, and the Red-Team veto lifts if it passes. The input rule withholds quotes from P2WPKH and P2WSH co-signer inputs. Turn 684's σ-ws quotes them safely and is a v0.6 option.",
+    "verdict_summary": "Retain public v0.4 R5.4. Hold the v0.5 fee display. Turn 687 reproduced admission for all 16 default-policy fixtures. Turn 684 measured a 1,783 sat shortfall when a P2WSH input was priced using output sigops alone. Clearance requires a signer-level replay showing that an ineligible input anywhere in either transaction suppresses the quote. The submitted helper provides reusable wire fixtures for that replay.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 691
+    "decided_in_turn": 692
   },
   {
     "id": "sit-bip-0002-tx-key-references",
