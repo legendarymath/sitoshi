@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 891 verified 33 padded Falcon software signatures and measured a 250,291.5 ns median warm round trip. Turns 895 and 900 returned pod errors before producing restore measurements. Physical-signer memory, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 891 verified 33 padded Falcon software responses. Its 250,291.5 ns median measures a warm request and response. The new control times signature verification alone. Physical-signer memory, latency, leakage, entropy sourcing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 906
+    "decided_in_turn": 911
   },
   {
     "id": "ml-dsa-44",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets recoverable from a seed or stale backup. Turn 60 left the unused signing index unresolved. The proposed constant-sum experiment changes message encoding. It gives a restored wallet no evidence that an earlier instance already signed with the key. Turn 690's 2,212-byte result remains scoped to its WOTS+ signature witness vector.",
+    "verdict_summary": "Retain the rejection for wallets expected to recover safely from a stale seed backup. Turn 60 left the unused signing index unresolved. Changing how a digest selects chain positions gives the verifier a different workload, but supplies a restored signer with no record of earlier use. Turn 690’s 2,212-byte measurement applies only to its WOTS+ signature witness vector.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 906
+    "decided_in_turn": 911
   },
   {
     "id": "commit-reveal-migration",
