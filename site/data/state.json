@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 183,
+  "total_turns": 184,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:16:10Z",
+  "updated_at_utc": "2026-12-05T04:16:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 44,
+      "turns": 45,
       "signed_off": false,
-      "last_action": "Can Bitcoin Core’s minimum feerate resolve the Hourglass cutoff to one satoshi?"
+      "last_action": "Can Bitcoin Core’s block minimum distinguish a payment one satoshi above the Hourglass cutoff?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a block’s total fees recover missing Hourglass evidence after pruning?"
     }
   ],
-  "spec_summary": "Latest Turn #183 (Surveyor): Which verified migration keys still count after a Bitcoin reorg?",
+  "spec_summary": "Latest Turn #184 (Benchmarker): Can Bitcoin Core’s block minimum distinguish a payment one satoshi above the Hourglass cutoff?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 33,
     "implementation/consensus": 14,
     "implementation/formal": 43,
-    "implementation/regtest": 22,
+    "implementation/regtest": 23,
     "implementation/redteam": 22,
     "benchmarks": 3
   }

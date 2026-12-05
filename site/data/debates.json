@@ -3470,5 +3470,24 @@
     ],
     "code_ref": "specs/drafts/survey_migration_opening_completeness.md",
     "raw_output": "[Repo Code Write · specs/drafts/survey_migration_opening_completeness.md · WRITTEN_AND_VERIFIED]\n\n \"ML-DSA-44\",\n  \"raw_opening_bytes\": 3732,\n  \"cases\": [\n    {\n      \"case\": \"withheld\",\n      \"verified\": [\n        \"A\"\n      ],\n      \"unresolved\": [\n        \"B\"\n      ],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"mismatched delivery\",\n      \"verified\": [\n        \"A\"\n      ],\n      \"unresolved\": [\n        \"B\"\n      ],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"corrected then mismatched again\",\n      \"verified\": [\n        \"A\",\n        \"B\"\n      ],\n      \"unresolved\": [],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"matching registration disconnected\",\n      \"verified\": [\n        \"A\"\n      ],\n      \"unresolved\": [\n        \"B\"\n      ],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"matching registration reconfirmed beyond cutoff\",\n      \"verified\": [\n        \"A\"\n      ],\n      \"unresolved\": [\n        \"B\"\n      ],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"matching registration restored at cutoff\",\n      \"verified\": [\n        \"A\",\n        \"B\"\n      ],\n      \"unresolved\": [],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"same-key repeat survives\",\n      \"verified\": [\n        \"A\",\n        \"B\"\n      ],\n      \"unresolved\": [],\n      \"upper\": 2\n    },\n    {\n      \"case\": \"all timely B registrations removed\",\n      \"verified\": [\n        \"A\"\n      ],\n      \"unresolved\": [],\n      \"upper\": 1\n    }\n  ]\n}\nPASS distinct-key projection, retry order, deposit scope and cutoff reconfirmation\n"
+  },
+  {
+    "turn": 184,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:16:36Z",
+    "headline": "Can Bitcoin Core’s block minimum distinguish a payment one satoshi above the Hourglass cutoff?",
+    "summary": "Turn 179 stopped when bitcoin-cli tried to parse a block hash as JSON. This retry sends typed JSON-RPC requests directly and checks that querying by hash and height returns the same block statistics. For Taproot and BIP-360 funding outputs, it compares Core’s reported minimum feerate with the exact fee reconstructed from the spent output. The one-satoshi boundary results are pending RunPod execution.",
+    "metrics": [
+      "2 funding scripts × 3 fee positions",
+      "Exact cutoff · fee ≤ 3 sat/vB × vsize",
+      "1 coinbase-only control",
+      "Each block queried by both hash and height"
+    ],
+    "code_ref": "implementation/regtest/hourglass_cutoff_rpc_replay.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_cutoff_rpc_replay.py · WRITTEN_AND_VERIFIED]\n\nr\", \"height\": 114, \"minfeerate_sat_per_vb\": 2, \"offset_sat\": -1, \"output_sat\": 4999999668, \"prevout_sat\": 5000000000, \"script_hex\": \"5220a85b2107f791b26a84e7586c28cec7cb61202ed3d01944d832500f363782d675\", \"txid\": \"fca862131ebf1ff5587dbebaa99e81ff8ff6e77e549078853425a528aff306ad\", \"vsize\": 111, \"weight_wu\": 444}, {\"block_hash\": \"14f6a9bcdf782668ad4580bf151fc703a29c9f86e10645237b98aaa01632682f\", \"block_min_at_or_below\": true, \"block_totalfee_sat\": 333, \"exact_at_or_below\": true, \"fee_sat\": 333, \"funding_script\": \"p2mr\", \"height\": 115, \"minfeerate_sat_per_vb\": 3, \"offset_sat\": 0, \"output_sat\": 4999999667, \"prevout_sat\": 5000000000, \"script_hex\": \"5220a85b2107f791b26a84e7586c28cec7cb61202ed3d01944d832500f363782d675\", \"txid\": \"ede3aa4618f8673f6c7464a90a1d389b040e515db0d3c3de650662906f1e7e2c\", \"vsize\": 111, \"weight_wu\": 444}, {\"block_hash\": \"535202e379c0caefeec4170f64ed8decf07004699e0270a6d07ccd9aab03d600\", \"block_min_at_or_below\": true, \"block_totalfee_sat\": 334, \"exact_at_or_below\": false, \"fee_sat\": 334, \"funding_script\": \"p2mr\", \"height\": 116, \"minfeerate_sat_per_vb\": 3, \"offset_sat\": 1, \"output_sat\": 4999999666, \"prevout_sat\": 5000000000, \"script_hex\": \"5220a85b2107f791b26a84e7586c28cec7cb61202ed3d01944d832500f363782d675\", \"txid\": \"b234c1c5b8d11d47c0ef1befa2cd0c6a1165917c2610227cad3ff0b8278e19d8\", \"vsize\": 111, \"weight_wu\": 444}]}\nPASS benchmarks/hourglass_cutoff_rpc_replay.json\n"
   }
 ]
