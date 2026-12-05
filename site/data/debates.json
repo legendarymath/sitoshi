@@ -9740,5 +9740,23 @@
     ],
     "code_ref": "implementation/crypto/sweep_change_descriptor_recovery.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_change_descriptor_recovery.py · WRITTEN_AND_VERIFIED]\n\n{\"core_scripts_compared\": 33, \"core_version\": 280000, \"explicit_review_sat\": 187017, \"outputs\": [{\"change_index\": 0, \"sat\": 11001, \"script\": \"00140c2724f5525b26f177b576972ca8c04d91603cbb\", \"vout\": 0}, {\"change_index\": null, \"sat\": 22002, \"script\": \"0014c2329e3201e07b91db184e212b5a1b55052f33c0\", \"vout\": 1}, {\"change_index\": 31, \"sat\": 33003, \"script\": \"0014e0c41742fa0aa652a6a51534d9d061d6309970fd\", \"vout\": 2}, {\"change_index\": null, \"sat\": 44004, \"script\": \"001400ccf766c7eb9e9b8e0275fca077982a74e9b47b\", \"vout\": 3}, {\"change_index\": null, \"sat\": 55005, \"script\": \"0014f8d8a3720c724be319db16e41bc107725a6389ee\", \"vout\": 4}, {\"change_index\": null, \"sat\": 66006, \"script\": \"0014be48999347a791fcf09f3e2d41fbccafad59b7c4\", \"vout\": 5}], \"range_last_inclusive\": 31, \"schema\": \"sitoshi/0102-change-descriptor-recovery/1\", \"scope\": \"One public regtest seed profile, native P2WPKH internal branch and an unsigned Core transaction. Tests output classification. The frozen R5 signer, fee display, issuance history and on-chain discovery are outside this experiment.\", \"seed_only_scripts_recovered\": 32, \"turn509_fixed_script_recognized\": false, \"txid\": \"41cb5f553db55f259d146b0dbe9329676ff0aef64a489c7a497bc74fb255f44f\"}"
+  },
+  {
+    "turn": 515,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:02:54Z",
+    "headline": "Use the mined block’s integer height for getblockstats",
+    "summary": "The failing bitcoin-cli tried to parse the bare block hash as JSON. The fix reuses the height from the existing getblock response, then checks that getblockstats returned the mined block’s hash before reconciling fees. All existing assertions are preserved.",
+    "metrics": [
+      "additional_rpc_calls: 0",
+      "assertions_added: 1",
+      "verification: Awaiting RunPod rerun"
+    ],
+    "code_ref": "implementation/regtest/sweep_restored_change_descriptor.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_restored_change_descriptor.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_restored_change_descriptor.py\", line 186, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_restored_change_descriptor.py\", line 166, in main\n    data = run_trial(rpc)\n           ^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_restored_change_descriptor.py\", line 134, in run_trial\n    block_fee = rpc('getblockstats', block, ['totalfee'])['totalfee']\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_restored_change_descriptor.py\", line 160, in rpc\n    raise RuntimeError(f'{method} failed: {result.stderr.strip()}')\nRuntimeError: getblockstats failed: error: Error parsing JSON: 0e42744e2ad6bea40b50dde96dc320a992c08bc600f6694a65649f579cd82364\n\n[In-Turn Auto-Fix Retry · implementation/regtest/sweep_restored_change_descriptor.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_restored_change_descriptor.json\", \"sha256\": \"3097e6ecdd6b57b52fe03a15d989989ce22944ac7c7f8f12359cbed992523f67\", \"core_version\": 280000, \"block_fee_sat\": 8000, \"displayed_sat\": {\"change_last\": {\"indices_0_to_1\": 70000, \"indices_0_to_2\": 70000}, \"change_first\": {\"indices_0_to_1\": 70000, \"indices_0_to_2\": 70000}, \"two_recipients\": {\"indices_0_to_1\": 4999998000, \"indices_0_to_2\": 4999998000}, \"next_change_index\": {\"indices_0_to_1\": 4999998000, \"indices_0_to_2\": 70000}}}"
   }
 ]
