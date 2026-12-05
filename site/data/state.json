@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 862,
+  "total_turns": 863,
   "benchmarks_run": 48,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:49:13Z",
+  "updated_at_utc": "2026-12-05T15:49:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 188,
+      "turns": 189,
       "signed_off": false,
-      "last_action": "Test the lifetime fee budget for migrating one dormant 50 BTC P2PK output"
+      "last_action": "Replay the 50 BTC migration fee and check what the owner must fund before the final withdrawal"
     }
   ],
-  "spec_summary": "Latest Turn #862 (Benchmarker): Can a 2,241 sat P2PK coin reach the R23 exit floor through Bitcoin Core relay?",
+  "spec_summary": "Latest Turn #863 (Release Editor): Replay the 50 BTC migration fee and check what the owner must fund before the final withdrawal",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 158,
     "implementation/consensus": 41,
-    "implementation/formal": 158,
+    "implementation/formal": 159,
     "implementation/regtest": 137,
     "implementation/redteam": 129,
     "benchmarks": 5

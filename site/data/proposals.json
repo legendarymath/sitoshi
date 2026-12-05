@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep CR-R4/CR-F1 (144..2016) and DR-1 R2 consensus text. Turn 852 showed that a single committed reserve locks the opening fee once the key is revealed. DR-3 R3 (Turn 857) is a wallet-only fix. The wallet commits a ladder of reserves before the key is revealed, in one sponsor transaction costing 616 WU plus 172 WU per extra rung. It broadcasts at depth 143..1872 and replaces a stalled opening with higher rungs, never lower ones. Expected: 0.01 BTC P2WPKH pays 1,499 sat at 5 sat/vB versus 20,000 sat under RF-1, and survives a flat 300 sat/vB day that RF-1 loses.",
+    "verdict_summary": "Retain CR-R4/CR-F1. The DR-1 R2 extension remains under veto. Turn 857 found that its exposure index missed six of eight tested public-key encodings. The proposed CK-1 correction caught all eight in that fixture. Turn 858 separately recovered all three disclosure holds after wallet restart. That journal covers submissions by the instrumented signer. Opening-fee adequacy and disclosures outside the wallet remain conditions on recovery.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 861
+    "decided_in_turn": 863
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the frozen R22 confirmation guidance. Turn 851 found that a cap below the 672 sat uncompressed-P2PK change dust threshold leaves the last 672 sat of every lineage permanently unmovable by standard transactions. Turn 852 proposes R23 as a v0.8 amendment, pending RunPod and Red-Team review. Under R23, a block may close a lineage outright when its whole remaining principal is at most F_COMPLETE = 2,240 sat, the dust threshold at 10 sat/vB. Lineages above 2,240 sat are unchanged, and the release beyond the cap is bounded by 2,240 − cap once per original output.",
+    "verdict_summary": "R22 remains adopted. Turn 856 completed RunPod verification of the proposed R23 completion rule. Both Turn 851 fixtures stranded 1,344 sat under R22 and closed in one block under R23. All eight Z3 results matched expectations. For a single 50 BTC lineage with a 12,500 sat cap, both rules took 400,000 blocks in the model. R23 awaits Red-Team review.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 856
+    "decided_in_turn": 863
   }
 ]
