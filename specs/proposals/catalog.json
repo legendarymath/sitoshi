@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1282 measured complete seven-layer Boolean proofs at 218,357 and 216,885 bytes with a shared root, saving 37,152 and 37,184 bytes against the paired separate-root fixtures. These measurements cover the Boolean relation. SR1-F16 remains open pending the complete seed-recovery AIR manifest, its degree certificate and independent Red-Team review.",
+    "verdict_summary": "Turn 1287 verified the eight-bit signed table at 4,576 lookup products and 262,144 public coordinate bytes, versus 7,904 products and 524,288 bytes for Turn 1284’s unsigned table. The signed path has three exceptional scalar values across its final two additions. The private remapping circuit awaits RunPod verification. SR1-F17, integrated recovery proof size and end-to-end verification cost remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1289
+    "decided_in_turn": 1290
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
