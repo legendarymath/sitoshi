@@ -2218,5 +2218,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_version_admission.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_version_admission.py · WRITTEN_AND_VERIFIED]\n\nPK\",\n  \"funding_outpoint\": \"01ad2032ebc3eee1df9237902974dd13674cc9cf144cb600fbbacc5d635e302a:0\",\n  \"input_sat\": 5000000000,\n  \"payment_sat\": 25000000,\n  \"same_script_change_sat\": 4974990000,\n  \"fee_sat\": 10000,\n  \"rows\": [\n    {\n      \"version\": 2,\n      \"txid\": \"8266d405cb00bcdc4b5e32e74ff92173bee5b237b856c268fdec937487d0ede3\",\n      \"weight_WU\": 792,\n      \"vsize_vB\": 198,\n      \"allowed\": true,\n      \"reject_reason\": null,\n      \"reject_details\": null\n    },\n    {\n      \"version\": 3,\n      \"txid\": \"93769a5856f581eca0bff8cb3c6efdae4af9d8b487065e0440f7771eb9ceddac\",\n      \"weight_WU\": 792,\n      \"vsize_vB\": 198,\n      \"allowed\": true,\n      \"reject_reason\": null,\n      \"reject_details\": null\n    },\n    {\n      \"version\": 4,\n      \"txid\": \"766d85bbf4fa22bb30e976c9081276f43dbf517b8f8bf21b7b8bb8e57e910597\",\n      \"weight_WU\": 792,\n      \"vsize_vB\": 198,\n      \"allowed\": false,\n      \"reject_reason\": \"version\",\n      \"reject_details\": null\n    }\n  ],\n  \"version_2_control_block\": \"1a587260c85a91c3e5a5f4f1ff6fd4ff648183a1e25a671b76b1a168b1f682e0\",\n  \"version_4_policy_finding\": \"version 4 rejected for transaction version on this build\",\n  \"scope\": \"Stock node local admission with -acceptnonstdtxn=0. Hourglass tags and activation are outside this fixture. Peer relay, other Core builds, and miner policy require separate observations.\"\n}\nPASS benchmarks/hourglass_version_admission.json\n"
+  },
+  {
+    "turn": 118,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:16:58Z",
+    "headline": "Can a wallet detect a missing PQ approval on a Taproot payment that Bitcoin Core accepts?",
+    "summary": "Turn 113 failed verification and its file was reverted, leaving the hybrid PSBT transport claim open. This replacement uses a funded regtest payment and checks Core’s Schnorr signature against the exact digest given to each PQ signer. It tests both PSBT merge orders, removes the approval, substitutes a different enrolled key, and reduces the payment by one satoshi. The RunPod receipt will report the added PSBT bytes separately from the bytes that reach the transaction.",
+    "metrics": [
+      "Prior transport receipt · VERIFY_FAILED_REVERTED",
+      "Test matrix · 2 PQ profiles × 2 PSBT merge orders",
+      "Wallet controls · missing approval, substituted key, 1-sat p",
+      "Transport bytes and Core acceptance · pending RunPod"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/hybrid_psbt_approval_receipt.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\nFunded key-path fixture on /Satoshi:28.0.0/\nTesting both merge orders for ML-DSA-44\n"
   }
 ]

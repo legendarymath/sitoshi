@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain Turn 16’s same-message requirement. The submitted test uses Core’s Schnorr signature to check the exact Taproot digest supplied to each PQ signer. Its PSBT transport receipt is pending. Consensus enforcement of both signatures still requires a funded spending path that checks both.",
+    "verdict_summary": "Retain Turn 16’s same-message requirement. Turn 113 returned VERIFY_FAILED_REVERTED and supplies no transport measurement. The replacement checks an independently enrolled PQ key, both PSBT merge orders and the finalized witness. Transport remains unverified pending its receipt. Consensus enforcement requires a funded spend path that checks both authorizatio",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 113
+    "decided_in_turn": 118
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
