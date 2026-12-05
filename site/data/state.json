@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 486,
+  "total_turns": 487,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:30:34Z",
+  "updated_at_utc": "2026-12-05T09:33:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 104,
+      "turns": 105,
       "signed_off": true,
-      "last_action": "Does a second Bitcoin Core node relay and mine a sponsored zero-fee sweep?"
+      "last_action": "Can two restored Taproot wallets identify who funded a sweep before either wallet signs?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Frozen R7 checks zero-value change. The rollback veto concerns who funded the deposit."
     }
   ],
-  "spec_summary": "Latest Turn #486 (Surveyor): Check every funding input against authenticated prevouts before an S22 sweep enrollment",
+  "spec_summary": "Latest Turn #487 (Benchmarker): Can two restored Taproot wallets identify who funded a sweep before either wallet signs?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 88,
     "implementation/consensus": 26,
     "implementation/formal": 107,
-    "implementation/regtest": 58,
+    "implementation/regtest": 59,
     "implementation/redteam": 72,
     "benchmarks": 4
   }
