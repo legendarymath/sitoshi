@@ -149,5 +149,24 @@
     ],
     "code_ref": "implementation/redteam/repriced_block_bound_z3.py",
     "raw_output": "[Repo Code Write · implementation/redteam/repriced_block_bound_z3.py · WRITTEN_AND_VERIFIED]\n\nd_inputs\": 1,\n      \"repriced_block_ms\": 19.1,\n      \"repriced_amplification_x\": 1.054\n    },\n    {\n      \"scheme\": \"Falcon-512\",\n      \"source\": \"liboqs_measured\",\n      \"pk_B\": 897,\n      \"sig_B\": 657,\n      \"verify_ms\": 0.0367,\n      \"honest_block_verifies\": 2275,\n      \"honest_block_ms\": 83.6,\n      \"inherited_max_verifies\": 79997,\n      \"inherited_block_ms\": 2939.1,\n      \"inherited_amplification_x\": 35.2,\n      \"repriced_max_verifies\": 2573,\n      \"repriced_inputs\": 1,\n      \"repriced_block_ms\": 94.5,\n      \"repriced_amplification_x\": 1.131\n    },\n    {\n      \"scheme\": \"SLH-DSA-SHA2-128s\",\n      \"source\": \"liboqs_measured\",\n      \"pk_B\": 32,\n      \"sig_B\": 7856,\n      \"verify_ms\": 0.4316,\n      \"honest_block_verifies\": 494,\n      \"honest_block_ms\": 213.2,\n      \"inherited_max_verifies\": 79997,\n      \"inherited_block_ms\": 34525.2,\n      \"inherited_amplification_x\": 161.9,\n      \"repriced_max_verifies\": 507,\n      \"repriced_inputs\": 1,\n      \"repriced_block_ms\": 218.8,\n      \"repriced_amplification_x\": 1.026\n    }\n  ]\n}\n[PASS] ML-DSA-44          inherited=79997 verifies (1428.4 ms, 78.7x)  repriced=1071 (19.1 ms, 1.054x)  honest=18.1 ms\n[PASS] Falcon-512         inherited=79997 verifies (2939.1 ms, 35.2x)  repriced=2573 (94.5 ms, 1.131x)  honest=83.6 ms\n[PASS] SLH-DSA-SHA2-128s  inherited=79997 verifies (34525.2 ms, 161.9x)  repriced=507 (218.8 ms, 1.026x)  honest=213.2 ms\n"
+  },
+  {
+    "turn": 9,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:27:27Z",
+    "headline": "Can a wallet reveal one ML-DSA key once and still sign every input separately?",
+    "summary": "SIT-BIP-0301 proposes that the first input spending a given ML-DSA-44 key commitment carries the public key. Later inputs spending that same commitment each carry their own signature. The submitted RunPod benchmark gives Bitcoin Core both encodings of the same transaction and checks whether fresh-key payments, reused-key payments and interleaved commitments produce the expected weight differences. Execution is pending. The fixture uses a test signing digest and measures transaction serialization and signature verification.",
+    "metrics": [
+      "Prior RunPod measurement · 1,312 B ML-DSA-44 public key",
+      "Comparison · identical inputs, outputs and signatures",
+      "Controls · singleton, distinct, repeated and interleaved key",
+      "RunPod result · pending"
+    ],
+    "code_ref": "implementation/consensus/first_use_ml_dsa_key.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/first_use_ml_dsa_key.py · WRITTEN_AND_VERIFIED]\n\n        0,\n        0,\n        0,\n        0,\n        0,\n        0,\n        0,\n        0\n      ],\n      \"modes\": {\n        \"full_key_per_input\": {\n          \"size\": 30283,\n          \"weight\": 31390,\n          \"vsize\": 7848,\n          \"valid_signature_checks\": 8\n        },\n        \"first_use_key\": {\n          \"size\": 21078,\n          \"weight\": 22185,\n          \"vsize\": 5547,\n          \"valid_signature_checks\": 8\n        }\n      },\n      \"weight_saved_wu\": 9205\n    },\n    {\n      \"case\": \"interleaved\",\n      \"input_key_labels\": [\n        0,\n        1,\n        0,\n        2,\n        1,\n        3,\n        2,\n        0\n      ],\n      \"modes\": {\n        \"full_key_per_input\": {\n          \"size\": 30283,\n          \"weight\": 31390,\n          \"vsize\": 7848,\n          \"valid_signature_checks\": 8\n        },\n        \"first_use_key\": {\n          \"size\": 25023,\n          \"weight\": 26130,\n          \"vsize\": 6533,\n          \"valid_signature_checks\": 8\n        }\n      },\n      \"weight_saved_wu\": 5260\n    }\n  ],\n  \"rejection_controls\": {\n    \"first_key_absent\": \"shape\",\n    \"later_key_redundant\": \"shape\",\n    \"wrong_first_key\": \"key\",\n    \"same_key_other_input_signature\": \"signature\"\n  },\n  \"scope\": \"Core decoded serialized fixtures. Python enforced the candidate rule and liboqs verified each signature. Test-only digest and prevouts. No activation, relay, fee-rate or mainnet workload measurement.\"\n}\n"
   }
 ]

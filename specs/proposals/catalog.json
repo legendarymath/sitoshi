@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the stateless lattice candidate for the active leaf. The measured 1,312 B key, 2,420 B signature and 0.018 ms host verification support fee and validation comparisons. A named hardware wallet still needs to complete signing with measured peak RAM, latency and a reviewed leakage profile.",
+    "verdict_summary": "The prior RunPod run measured a 1,312 B public key and a 2,420 B signature. The submitted comparison keeps one ML-DSA-44 signature per input and varies how often a transaction carries the public key. Transaction weight results await execution.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 6
+    "decided_in_turn": 9
   },
   {
     "id": "stark-sig-aggregation",
@@ -178,5 +178,31 @@
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
     "decided_in_turn": 6
+  },
+  {
+    "id": "sit-bip-0301-first-use-ml-dsa-key",
+    "name": "SIT-BIP-0301 First-Use ML-DSA Key Disclosure",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "A proposed native spend rule commits to a tagged SHA-256 hash of an ML-DSA-44 public key. Among participating inputs, the first occurrence of each spent key commitment must supply ",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 1312,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Candidate for wallets consolidating outputs already locked to an identical commitment. The submitted comparison checks Core's measured weight against the serialized key field omitted at each repeat. The timing field records Turn 1's single ML-DSA-44 verification on the pod. Candidate validation latency remains unmeasured.",
+    "pros": [
+      "A later input can resolve its key from its own spent commitment without carrying a key index.",
+      "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
+      "Each signature covers its own input index, including when another input uses the same key."
+    ],
+    "risks": [
+      "Savings depend on repeated commitments within one transaction. Their frequency in wallet workloads remains unmeasured, and choosing address reuse to obtain a discount would link pa",
+      "Independent input verification would require a transaction-level lookup prepared from the spent outputs and first disclosures. Parallel validation and signing-device behavior remai",
+      "Deployment requires a specified signing digest, witness version, activation rule and mixed-input test vectors. Core serves only as the serialization oracle in this fixture."
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Benchmarker",
+    "decided_in_turn": 9
   }
 ]

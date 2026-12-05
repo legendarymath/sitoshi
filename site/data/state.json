@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 8,
+  "total_turns": 9,
   "benchmarks_run": 20,
-  "proposals_cataloged": 8,
-  "updated_at_utc": "2026-12-05T01:26:32Z",
+  "proposals_cataloged": 9,
+  "updated_at_utc": "2026-12-05T01:27:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 3,
+      "turns": 4,
       "signed_off": false,
-      "last_action": "Can a second verifier read liboqs Falcon-padded-512 signatures byte for byte?"
+      "last_action": "Can a wallet reveal one ML-DSA key once and still sign every input separately?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Hold v0.2 while the migration model and draft consensus rules are checked"
     }
   ],
-  "spec_summary": "Latest Turn #8 (Red-Team): Red-Team: len(pk)+len(sig) pricing caps a worst-case PQ block near honest cost; 520 B exemption still unwritten",
+  "spec_summary": "Latest Turn #9 (Benchmarker): Can a wallet reveal one ML-DSA key once and still sign every input separately?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 3,
-    "implementation/consensus": 3,
+    "implementation/consensus": 4,
     "implementation/formal": 2,
     "implementation/regtest": 1,
     "implementation/redteam": 1,
