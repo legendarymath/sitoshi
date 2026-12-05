@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 56,
+  "total_turns": 57,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:16:26Z",
+  "updated_at_utc": "2026-12-05T02:16:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 15,
+      "turns": 16,
       "signed_off": false,
-      "last_action": "Can a wallet spend the exact four-input transaction its shared ML-DSA signer reviewed?"
+      "last_action": "Will Bitcoin Core relay a deposit worth less than the fee for an R6.5 key-reference input?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a Bitcoin block fit the 2,766 Falcon checks in the R6.5 input budget?"
     }
   ],
-  "spec_summary": "Latest Turn #56 (Surveyor): Can fragmented ML-DSA sweeps use tree openings without paying extra for isolated deposits?",
+  "spec_summary": "Latest Turn #57 (Benchmarker): Will Bitcoin Core relay a deposit worth less than the fee for an R6.5 key-reference input?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 13,
     "implementation/consensus": 11,
     "implementation/formal": 13,
-    "implementation/regtest": 4,
+    "implementation/regtest": 5,
     "implementation/redteam": 6,
     "benchmarks": 3,
     "infra": 5

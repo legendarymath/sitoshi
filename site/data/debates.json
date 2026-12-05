@@ -1060,5 +1060,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_opening_wire_choice.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_opening_wire_choice.py · WRITTEN_AND_VERIFIED]\n\nerifier_child_HMACs\": 52\n    },\n    {\n      \"layout\": \"alternating_32\",\n      \"inputs\": 32,\n      \"heads\": 32,\n      \"singleton_tx_WU\": 10288,\n      \"chosen_tx_WU\": 10288,\n      \"saved_WU\": 0,\n      \"verifier_child_HMACs\": 0\n    },\n    {\n      \"layout\": \"reversed_32\",\n      \"inputs\": 32,\n      \"heads\": 32,\n      \"singleton_tx_WU\": 10288,\n      \"chosen_tx_WU\": 10288,\n      \"saved_WU\": 0,\n      \"verifier_child_HMACs\": 0\n    },\n    {\n      \"layout\": \"permuted_runs\",\n      \"inputs\": 19,\n      \"heads\": 5,\n      \"singleton_tx_WU\": 7714,\n      \"chosen_tx_WU\": 7268,\n      \"saved_WU\": 446,\n      \"verifier_child_HMACs\": 28\n    },\n    {\n      \"layout\": \"aligned_256\",\n      \"inputs\": 256,\n      \"heads\": 1,\n      \"singleton_tx_WU\": 54648,\n      \"chosen_tx_WU\": 46489,\n      \"saved_WU\": 8159,\n      \"verifier_child_HMACs\": 510\n    },\n    {\n      \"layout\": \"shifted_256\",\n      \"inputs\": 256,\n      \"heads\": 9,\n      \"singleton_tx_WU\": 54648,\n      \"chosen_tx_WU\": 46751,\n      \"saved_WU\": 7897,\n      \"verifier_child_HMACs\": 494\n    }\n  ],\n  \"scope\": \"Synthetic prevouts, one shared authority, proposed wire encoding and approval digest. Both layouts use the same tree-derived deposits. A wallet with independent salts can use only singleton fields. No Core consensus or hardware-device qualification.\"\n}\nPASS transaction weights, minimum opening bytes, exact deposit coverage and signed encoding choice\n"
+  },
+  {
+    "turn": 57,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:16:54Z",
+    "headline": "Will Bitcoin Core relay a deposit worth less than the fee for an R6.5 key-reference input?",
+    "summary": "Turn 50 measured the minimum wire weight of a repeated-key input. This benchmark tests the funding side by holding the funding fee constant and changing a deposit one satoshi at a time across Bitcoin Core’s relay boundary. It tests P2TR and the BIP-360 P2MR output separately, confirms the smallest accepted deposit for each supported output, and compares its value with the R6.5 marginal fee. The new relay results await RunPod execution.",
+    "metrics": [
+      "Turn 50 ML-DSA reference input · 2,589 wire WU, 3,256 WU flo",
+      "Turn 50 SLH-DSA reference input · 8,025 wire WU, 6,721 WU fl",
+      "Relay test · accepted amount and its one-satoshi predecessor",
+      "Fee comparison · 1, 2, 5 and 10 sat/vB"
+    ],
+    "code_ref": "implementation/regtest/pq_deposit_relay_boundary.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/pq_deposit_relay_boundary.py · WRITTEN_AND_VERIFIED]\n\nP2TR funding admitted 330 7167439e8597c27e28537f291f0c9868ed63e015c75abea89caa8197fa5fcb3a\nML-DSA-44 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 814, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -484}\nFalcon-padded-512 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 361, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -31}\nSLH-DSA-SHA2-128s {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 2006, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -1676}\nP2MR funding admitted 330 7167439e8597c27e28537f291f0c9868ed63e015c75abea89caa8197fa5fcb3a\nML-DSA-44 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 814, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -484}\nFalcon-padded-512 {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 361, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -31}\nSLH-DSA-SHA2-128s {'sat_per_vB': 1, 'minimum_marginal_fee_sat': 2006, 'deposit_below_minimum_fee': True, 'deposit_less_minimum_fee_sat': -1676}\nPASS /Satoshi:28.0.0/ /workspace/sitoshi/repo/benchmarks/pq_deposit_relay_boundary.json\n"
   }
 ]
