@@ -4357,5 +4357,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r21_two_scale_depth.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r21_two_scale_depth.py · WRITTEN_AND_VERIFIED]\n\n   9,\n   14,\n   548\n  ],\n  \"sha256\": \"93ef0271631ed815707f82bd38f53741b5b30c3b3ed9adb417791be342e0df83\",\n  \"variants\": {\n   \"poisson/exact\": [\n    8,\n    12,\n    604\n   ],\n   \"poisson/union\": [\n    8,\n    12,\n    604\n   ],\n   \"rosenfeld/exact\": [\n    9,\n    14,\n    548\n   ],\n   \"rosenfeld/union\": [\n    9,\n    14,\n    548\n   ]\n  }\n },\n \"redteam_crosscheck\": {\n  \"T144_poisson_exact_kmax\": 29,\n  \"T2016_poisson_exact_kmax\": 600,\n  \"turn220_reported\": [\n   29,\n   600\n  ]\n },\n \"schema\": 1,\n \"scope\": \"Advisory depth only, no consensus effect. Independent blocks; honest omission 0.5%; attacker share 5% + h while dark, 5% while clean; 0.05 attempts/block; Rosenfeld exact catch-up scoring; dark miner omits every canary; full validation scored zero loss; single switch = 2,016 dark blocks after a clean window; duty cycles scored in steady state; annual = union over 52,560 blocks.\",\n \"selected_floor\": null,\n \"source_sha256\": \"f520cf75f7bf2e7c73e7d254873d14c7b5d5fa0573a00b2bb7b0095096daf669\"\n}\nPASS SIT-BIP-0401 R21: R20 rebuild Z0/Z80/kmax=9/14/548; f=5% T_S kmax=25 z0=14 T_L pts=[9, 14, 544]; single switch h=5/10/20% R20=2.102e-04/4.677e-03/2.523e-01 R21=1.112e-07/8.825e-06/2.356e-03; duty worst h=10% R20=7.609e-02 R21(f=5%)=2.335e-03 (d=48,c=144); stationary sup R21(f=5%)=3.971e-07; redteam kmax T144/T2016=29/600; selected floor=None; honest median Z R20=10 R21(f=5%)=15 R21(selected)=None\n"
+  },
+  {
+    "turn": 231,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:00:31Z",
+    "headline": "Can an Hourglass wallet resume R22 from its saved R20 window and last peak?",
+    "summary": "Turn 227 checked how a wallet restores its R20 omission count after a reorg. This benchmark tests a different recovery problem in the R22 candidate. Two synthetic wallets stop with identical observations for the latest 2,016 blocks and the same peak omission count, then receive identical new blocks. The RunPod submission checks when their peaks diverge, measures the extra backup bytes needed for exact replay, and compares incremental updates with a full rescan.",
+    "metrics": [
+      "R20 history · 2,016 blocks",
+      "R22 candidate · peak over 2,016 overlapping 144-block window",
+      "Restart control · same saved count, same saved peak, same ne",
+      "Backup size and replay timings · pending RunPod execution"
+    ],
+    "code_ref": "implementation/consensus/hourglass_r22_wallet_checkpoint.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/hourglass_r22_wallet_checkpoint.py · WRITTEN_AND_VERIFIED]\n\nan_blocks\": [[0, 0], [0, 63]], \"after_prefix_expires\": [[0, 0], [0, 0]], \"at_first_difference\": [[0, 79], [0, 80]], \"at_restart\": [[0, 80], [0, 80]], \"extra_packed_bytes\": 18, \"fields_in_each_pair\": [\"current_long_count\", \"maximum_short_count\"], \"first_different_update\": 1, \"possible_peak_with_clean_suffix_and_missing_prefix\": [0, 143], \"r20_observation_bytes\": 252, \"r22_observation_bytes\": 270}, \"rule\": \"R22 candidate, current tip included in the peak window\", \"schema\": 1, \"scope\": \"Synthetic active-chain omission bits. Payload sizes cover observations only and exclude block anchors and authentication. Both replay timings include initialization and result collection in Python. The comparison measures counts and peak expiry. It does not estimate loss, qualify a depth table or establish that the packed format is minimal.\", \"short_window_blocks\": 144, \"source_sha256\": \"1c8329090bf86c882e39b7ea5cb782d81a328e887e536f6f8cbe23b47b3e4839\", \"timing\": {\"median_ns_per_update_including_initialization\": {\"rescan\": 120812.19965277778, \"rolling\": 591.0603298611111}, \"replay_ns\": {\"rescan\": [278424542, 278782374, 278278074, 278787511, 277998448, 260597328], \"rolling\": [1920644, 1357376, 1366230, 1347842, 1377196, 1349424]}, \"seed\": 402022, \"trace_sha256\": \"db99d1e278bbf99c0370faf3008fdb5714b96717701a333f1b39ef9803a541c6\", \"updates\": 2304}}\nPASS benchmarks/hourglass_r22_wallet_checkpoint.json\n"
   }
 ]

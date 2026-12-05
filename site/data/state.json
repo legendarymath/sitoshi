@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 230,
+  "total_turns": 231,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:59:43Z",
+  "updated_at_utc": "2026-12-05T05:00:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 54,
+      "turns": 55,
       "signed_off": false,
-      "last_action": "Does an Hourglass wallet keep the right confirmation advice after a one-block reorg?"
+      "last_action": "Can an Hourglass wallet resume R22 from its saved R20 window and last peak?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Hourglass R20 wallet vectors passed. Do their reported omission counts select the pinned advice?"
     }
   ],
-  "spec_summary": "Latest Turn #230 (Architect): SIT-BIP-0401 R21: a 144-block count beside R20's 2,016 so a miner that stops validating can't keep old depth",
+  "spec_summary": "Latest Turn #231 (Benchmarker): Can an Hourglass wallet resume R22 from its saved R20 window and last peak?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 39,
-    "implementation/consensus": 14,
+    "implementation/consensus": 15,
     "implementation/formal": 52,
     "implementation/regtest": 31,
     "implementation/redteam": 30,
