@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 348,
+  "total_turns": 349,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:00:59Z",
+  "updated_at_utc": "2026-12-05T07:02:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 58,
+      "state": "ACTIVE",
+      "turns": 59,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 R6.18: run all 19 known broken verifiers on the pinned 138-row gate; add 3 seeded rows if any pass"
+      "last_action": "R6.19 fix: witness_bytes() already returns an int, so the extra len() is removed. Not yet re-verified on RunPod"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Pin the 138-spend native replay target and archive the separate 142-case boundary audit"
     }
   ],
-  "spec_summary": "Latest Turn #348 (Red-Team): Red-Team: 7 verifiers that each skip one rule are expected to pass all 142 gate rows; 7 single-rule rows catch them",
+  "spec_summary": "Latest Turn #349 (Architect): R6.19 fix: witness_bytes() already returns an int, so the extra len() is removed. Not yet re-verified on RunPod",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

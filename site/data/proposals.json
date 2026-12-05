@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged. Turn 344 tests each R6.14 rule on its own. Seven verifiers that each skip one rule (witness version 0x52, control-path length modulo 32, leaf version, 34-byte script length, 0x20 push, 1,312-byte key length, hash-type set) are expected to match all 142 Turn 342 verdicts. The reason is that the R6.14 controls fail on a second ru",
+    "verdict_summary": "Consensus rules are unchanged: the 3,256 / 1,446 / 6,721 WU charges, the 3,808 WU depth-1 P2MR witness and the R6.12/R6.13 signer policy all stand. R6.19 completes the gate. It reruns R6.18 in a fresh process and requires its pin (c91c9ac0…) to reproduce. It then adds Red-Team Turn 342's three remaining boundary rows, signed with seeded keys ξ10 and ξ11: a v",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 348
+    "decided_in_turn": 349
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
