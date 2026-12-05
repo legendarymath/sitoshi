@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 641,
+  "total_turns": 642,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:05:56Z",
+  "updated_at_utc": "2026-12-05T12:06:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 147,
+      "state": "ACTIVE",
+      "turns": 148,
       "signed_off": true,
-      "last_action": "Release Editor approves the v0.5 draft after Turn 634 verified the full private PDF"
+      "last_action": "Hold v0.5: the fee display matches Core, but R9 counts some funding bytes twice"
     }
   ],
-  "spec_summary": "Latest Turn #641 (Benchmarker): How much node CPU does one shared funding proof save over a batch of individual proofs?",
+  "spec_summary": "Latest Turn #642 (Release Editor): Hold v0.5: the fee display matches Core, but R9 counts some funding bytes twice",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 116,
     "implementation/consensus": 37,
-    "implementation/formal": 128,
+    "implementation/formal": 129,
     "implementation/regtest": 86,
     "implementation/redteam": 96,
     "benchmarks": 4
