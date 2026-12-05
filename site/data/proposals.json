@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 97 verified independent signing after backup recovery. Turn 100 closed the forward-only verifier test for pure SHA2-128s with empty context. Its verifier consumed exactly 7,856 signature bytes with a maximum read request of 16 bytes. The forward-only signer awaits its own RunPod receipt. Hardware signing and independent mnemonic derivation remain open.",
+    "verdict_summary": "Turn 107 closes the host streaming-signer test for FIPS 205 pure SHA2-128s. From a fresh 48-byte backup, the signer emitted 491 writes of 16 bytes. Native verification accepted the intended digest and rejected a changed digest. Turn 100 verified the matching forward-only reader. Device memory, hardware signing latency, and independent mnemonic derivation rem",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 107
+    "decided_in_turn": 110
   },
   {
     "id": "fn-dsa-512",

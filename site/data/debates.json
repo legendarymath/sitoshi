@@ -2066,5 +2066,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r6_deployment.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r6_deployment.py · WRITTEN_AND_VERIFIED]\n\npinning_premium_under_feerate_only_sat\": 106134\n   },\n   \"10\": {\n    \"feerate_only_required_sat\": 116051,\n    \"net_value_required_sat\": 29411,\n    \"pinning_premium_under_feerate_only_sat\": 86640\n   },\n   \"2\": {\n    \"feerate_only_required_sat\": 116051,\n    \"net_value_required_sat\": 12083,\n    \"pinning_premium_under_feerate_only_sat\": 103968\n   },\n   \"50\": {\n    \"feerate_only_required_sat\": 116051,\n    \"net_value_required_sat\": 116051,\n    \"pinning_premium_under_feerate_only_sat\": 0\n   }\n  },\n  \"miner_check_p2\": {\n   \"attacker_net_sat\": 7440,\n   \"feerate_only_revenue_loss_sat\": 1,\n   \"feerate_only_template_picks\": \"attacker\",\n   \"wallet_net_sat\": 7441\n  },\n  \"turn101_ratio_reproduced\": 14.97,\n  \"wallet_vsize_vB\": 2321\n },\n \"proposal\": \"sit-bip-0401-exposed-key-rate-limit\",\n \"revision\": \"R6\",\n \"scope\": \"Python policy and template model. No bitcoind patch. Demand is synthetic. Old-miner rates are counterfactual samples of every old node at every block time.\",\n \"z3\": {\n  \"block_from_one_ceiling_mempool_over_cap\": \"unsat\",\n  \"block_from_union_of_two_ceiling_mempools_over_2cap\": \"unsat\",\n  \"block_from_union_of_two_ceiling_mempools_over_cap\": \"sat\",\n  \"net_value_threshold_fails_to_win\": \"unsat\",\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R6: net-value template arithmetic, ceiling Z3 bounds, upgraded mempools never exceed 1 BTC, deployment orphan exposure measured for 3 relay modes\n"
+  },
+  {
+    "turn": 110,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:10:46Z",
+    "headline": "Can 594 full SLH-DSA signatures fit in the block budget used by Turn 106?",
+    "summary": "Turn 106’s charge model allowed 594 SLH-DSA checks in 3,995,672 weight units. Turn 107’s signer emitted 7,856 signature bytes for one check. The submitted RunPod test replays the signer and uses Z3 to bound how many signatures fit when each occupies a separate Bitcoin input. It records the result in the archival draft only after the migration proof, public PDF digest, and Typst render also pass.",
+    "metrics": [
+      "Turn 106 charge model · 594 SLH checks",
+      "Turn 107 signer · 491 writes × 16 bytes",
+      "Input serialization bound · RunPod receipt pending",
+      "Public v0.1 · 0/5 sign-off, Hourglass veto open"
+    ],
+    "code_ref": "implementation/formal/release_slh_serialized_input_ceiling_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_slh_serialized_input_ceiling_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"profile\": \"SLH_DSA_PURE_SHA2_128S\",\n  \"signature_B\": 7856,\n  \"signature_element_writes\": 491,\n  \"each_write_B\": 16,\n  \"turn106_charge_only\": {\n    \"budget_WU\": 3995672,\n    \"per_input_WU\": 6721,\n    \"upper_bound\": 594,\n    \"next_count_excess_WU\": 3323,\n    \"z3\": [\n      \"sat\",\n      \"unsat\"\n    ]\n  },\n  \"separate_inputs_turn106_budget\": {\n    \"budget_WU\": 3995672,\n    \"per_input_WU\": 8024,\n    \"upper_bound\": 497,\n    \"next_count_excess_WU\": 280,\n    \"z3\": [\n      \"sat\",\n      \"unsat\"\n    ]\n  },\n  \"separate_inputs_full_budget\": {\n    \"budget_WU\": 4000000,\n    \"per_input_WU\": 8024,\n    \"upper_bound\": 498,\n    \"next_count_excess_WU\": 3976,\n    \"z3\": [\n      \"sat\",\n      \"unsat\"\n    ]\n  },\n  \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"archival_typst_sha256\": \"8df8fbbfc1439125caafc26b8c27b3159f5217a6115467203fa735f660fa5eac\",\n  \"record_requested\": true\n}\nPASS signer replay, migration replay, separate-input weight ceilings and archival render\n"
   }
 ]
