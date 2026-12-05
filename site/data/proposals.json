@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 42 recovered all 32 deposits with the retained range in both the shifted and alternating layouts. They required 6 and 32 openings respectively. The submitted revision preserves singleton framing and signs the opening fields in transaction order. Its weight receipt is pending, and compatibility with the Turn 17 encoder remains open.",
+    "verdict_summary": "Turn 56 verified the signed encoding choice. Against singleton fields for the same deposits, 256 aligned inputs saved 8,159 WU and 256 shifted inputs saved 7,897 WU. Five openings for 19 inputs in permuted runs saved 446 WU. Compatibility with the Turn 17 encoder and consensus enforcement remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 56
+    "decided_in_turn": 59
   },
   {
     "id": "sit-bip-0002-tx-key-references",
