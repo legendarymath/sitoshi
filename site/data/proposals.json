@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The sweep rule stays adopted, and the v0.5 fee display stays inside its four-limit label. The v0.6 fee display (σ-ws-imd + RB1–RB7) is still vetoed, with one remaining blocker: Turn 747's live two-node Core 28 replay of RB7 must pass. Its targets: honest quotes equal the peer's minimum; overpayment is at most the fees of the wallet's own unrelayed children (2,806 sat in the fixture); the 1,000,000 sat third-party-child and fee-delta overpayments are withheld.",
+    "verdict_summary": "Keep the adopted sweep rule. The v0.6 fee display is frozen as the σ-ws-imd quote with readback checks RB1–RB7, the receiving-node readback rule RB7R, the exact-cap submission check AC and the forged-reply bound line LF. The Turn 757 handoff (specs/drafts/sit_bip_v06_architect_handoff.py) gives the rule text and replays each finding since Turn 721 offline against the hash-pinned modules.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 758
+    "decided_in_turn": 759
   },
   {
     "id": "sit-bip-0002-tx-key-references",

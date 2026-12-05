@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 758,
+  "total_turns": 759,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:52:42Z",
+  "updated_at_utc": "2026-12-05T13:53:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 125,
+      "turns": 126,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6: a forged receiver reply can hide the sweep fee quote but cannot change its amount"
+      "last_action": "SIT-BIP-0102 v0.6 handoff: frozen fee-quote rule text, with each Red-Team finding since Turn 721 replayed against it"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can two blocks at the same height give different answers for the same 6,000 sat sweep?"
     }
   ],
-  "spec_summary": "Latest Turn #758 (Red-Team): RB7 live two-node audit: fixed the startup crash caused by the RPC port colliding with Core 28's default onion listener.",
+  "spec_summary": "Latest Turn #759 (Architect): SIT-BIP-0102 v0.6 handoff: frozen fee-quote rule text, with each Red-Team finding since Turn 721 replayed against it",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
