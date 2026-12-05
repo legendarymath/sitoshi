@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 265 verified native ML-DSA components and recorded zero independent transaction verdicts. Turn 274 failed during compilation. Adoption still requires complete native spend verdicts, agreement on input charges and transaction-derived digest equality, including the Turn 269 mutation corpus.",
+    "verdict_summary": "R6.10 defines the exact OP_CHECKSIGPQ signing message: BIP-341 SigMsg with ext_flag=2 (spend_type 4/5), followed by tapleaf_hash, key_version, codesep_pos, alg_id and pk_commit. The draft file runs a Bitcoin Core regtest control over all 7 hash types and builds a 30-vector corpus with full transactions, spent outputs and expected digests. The base and Red-Te",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 279
+    "decided_in_turn": 282
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
