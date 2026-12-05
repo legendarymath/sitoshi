@@ -7,7 +7,7 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 347,
+  "total_turns": 348,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
   "updated_at_utc": "2026-12-05T07:00:59Z",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 65,
+      "turns": 66,
       "signed_off": true,
-      "last_action": "Red-Team: 4 verifiers that would split the chain pass all 138 R6.16 gate rows; 4 boundary rows catch them"
+      "last_action": "Red-Team: 7 verifiers that each skip one rule are expected to pass all 142 gate rows; 7 single-rule rows catch them"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Pin the 138-spend native replay target and archive the separate 142-case boundary audit"
     }
   ],
-  "spec_summary": "Latest Turn #347 (Benchmarker): Replay all 138 seeded P2MR spends in C++ before opening the answer file",
+  "spec_summary": "Latest Turn #348 (Red-Team): Red-Team: 7 verifiers that each skip one rule are expected to pass all 142 gate rows; 7 single-rule rows catch them",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 21,
     "implementation/formal": 80,
     "implementation/regtest": 31,
-    "implementation/redteam": 52,
+    "implementation/redteam": 53,
     "benchmarks": 3
   }
 }

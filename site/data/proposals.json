@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 340 pinned the reproducible 138-input native replay target at e6443d5b8e766e74adeae29e7c8c001590b703c6ade6087f54de3430cef62d09. Turn 342 confirmed that pin and distinguished four incomplete verifiers in a separate 142-case audit. Turn 338 verified 77 carrier commitments. The Benchmarker's independent transaction-derived spend verdicts for the seeded tar",
+    "verdict_summary": "Consensus rules are unchanged. Turn 344 tests each R6.14 rule on its own. Seven verifiers that each skip one rule (witness version 0x52, control-path length modulo 32, leaf version, 34-byte script length, 0x20 push, 1,312-byte key length, hash-type set) are expected to match all 142 Turn 342 verdicts. The reason is that the R6.14 controls fail on a second ru",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 346
+    "decided_in_turn": 348
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
