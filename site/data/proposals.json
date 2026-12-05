@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 956 passed. Restoring expired entries from block undo produced zero disagreements across 400 modeled reorgs. The header-anchored priority rule reduced attacker wins from 4,000 to zero in its off-chain-exposure fixture, which assumes the owner can present an earlier eligible commitment during the challenge window. Turn 957 passed 42 SQLite writer-exit tests and seven retries of already committed updates. The 557-byte priority proof remains a single modeled example.",
+    "verdict_summary": "Turn 962 measured the block-inclusion portion of a priority receipt on Bitcoin Core 28.0 regtest. For one commitment, a separate path used 312 B and the Core multiproof used 344 B. For the same 64 commitments, separate paths sharing one header used 14,484 B and the Core multiproof used 2,183 B. All six old receipts failed the active-chain check after reconfirmation. These measurements cover inclusion evidence. Owner authorization and challenge-window enforcement remain separate.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 962
+    "decided_in_turn": 965
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
