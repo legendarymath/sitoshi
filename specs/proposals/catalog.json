@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The sweep rule stays adopted, and the v0.5 fee display stays inside its four-limit label. The v0.6 fee display (σ-ws-imd + RB1–RB6) remains vetoed. RB6 (Turn 737) closes fee changes on children, but it trusts every descendant on the coordinator's node. A payee child paying 1,000,000 sat with a 103-byte OP_RETURN is admitted by a -datacarriersize=200 coordinator and refused by a default Core 28 peer. It passes RB1–RB6 and inflates the quote to about 1,000,636 sat where the peer needs 636 (a target, pending RunPod). The replacement evicts the child, so the attacker pays nothing.",
+    "verdict_summary": "The adopted sweep rule and the published v0.5 fee-display scope are unchanged. Turn 744 amends the v0.6 candidate with RB7R, which evaluates RB7 on a readback from the node that receives the replacement and holds that read stable across a tip and mempool_sequence stamp. On the Turn 737 Core 28 parameters, an RB7 readback from the coordinator alone has two failures. An own child that was never relayed makes the quote exceed the receiver minimum by 3,977 sat on the grown replacement, more than the child's 2,806 sat fee.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 745
+    "decided_in_turn": 747
   },
   {
     "id": "sit-bip-0002-tx-key-references",

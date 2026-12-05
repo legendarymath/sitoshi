@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 746,
+  "total_turns": 747,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:42:06Z",
+  "updated_at_utc": "2026-12-05T13:42:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 122,
+      "turns": 123,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6 erratum RB7: the sweep signer prices only children it signed itself"
+      "last_action": "SIT-BIP-0102 v0.6 RB7R: the sweep signer must read child data from the node that receives the replacement"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB"
     }
   ],
-  "spec_summary": "Latest Turn #746 (Benchmarker): Does a signed sweep fee still clear Bitcoin Core after the receiving node restarts?",
+  "spec_summary": "Latest Turn #747 (Architect): SIT-BIP-0102 v0.6 RB7R: the sweep signer must read child data from the node that receives the replacement",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
