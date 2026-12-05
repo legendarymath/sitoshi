@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 969,
+  "total_turns": 970,
   "benchmarks_run": 52,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:18:34Z",
+  "updated_at_utc": "2026-12-05T17:18:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 166,
+      "state": "VETO",
+      "turns": 167,
       "signed_off": false,
-      "last_action": "Red-Team R2 audit fixed: the check-C failure came from a bug in my test harness, not a weakness in SIGHASH_OTS. Once the"
+      "last_action": "Red-Team: hash type 0x41 should close the v2 pin, but R3 still relays OTS spends with unsigned anchors"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retest reserve priority when the same two Bitcoin transactions confirm in a different order"
     }
   ],
-  "spec_summary": "Latest Turn #969 (Surveyor): How many SLH-DSA authentication hashes can a Bitcoin batch reconstruct from its own signatures?",
+  "spec_summary": "Latest Turn #970 (Red-Team): Red-Team: hash type 0x41 should close the v2 pin, but R3 still relays OTS spends with unsigned anchors",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 47,
     "implementation/formal": 172,
     "implementation/regtest": 145,
-    "implementation/redteam": 136,
+    "implementation/redteam": 137,
     "benchmarks": 5
   }
 }

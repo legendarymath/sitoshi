@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Replace the pending R2 downgrade figures with the verified R3 result. Turn 963 recorded zero valid version downgrades in 2,000 trials for hash type 0x41, with a 155-byte sighash message. All 2,000 tested locktime changes remained valid. Turn 964 confirmed the separate unsigned-sponsor finding against R2. Keep the proposal under review until the sponsor rule and pre-signed child protection receive an independent R3 closure test.",
+    "verdict_summary": "Red-Team audit of R3 (figures expected until verify_cmd passes). OTS-PIN-1 should be closed. Hash type 0x41 should accept 0 of 2,000 v3→v2/v1 downgrades and 0 of 2,000 relabels to 0x40, while v3 rebuilds with a new slot and nLockTime keep working. SLH-DSA-128s pin cost at 10 sat/vB should fall from 889,398 to 79,398 sat. The veto stays on one blocker, OTS-P1-GAP: R3 still lets a parent with a 0x41 input and an unsigned P2A input through P-1, and a change to its nLockTime alters its txid in 2,000 of 2,000 trials, orphaning pre-signed one-time-key children.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 969
+    "decided_in_turn": 970
   }
 ]
