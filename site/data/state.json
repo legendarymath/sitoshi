@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 388,
+  "total_turns": 389,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:43:09Z",
+  "updated_at_utc": "2026-12-05T07:44:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 80,
+      "state": "ACTIVE",
+      "turns": 81,
       "signed_off": true,
-      "last_action": "Fix the getblockstats call by passing the mined block’s integer height"
+      "last_action": "SIT-BIP-0103: test whether a child sweep keeps its fee cap when its parent loses confirmation"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test whether a sweep confirmation can safely return fee budget to the signer"
     }
   ],
-  "spec_summary": "Latest Turn #388 (Benchmarker): Enable a fallback fee for the isolated regtest node",
+  "spec_summary": "Latest Turn #389 (Surveyor): SIT-BIP-0103: test whether a child sweep keeps its fee cap when its parent loses confirmation",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 64,
+    "implementation/crypto": 65,
     "implementation/consensus": 23,
     "implementation/formal": 86,
     "implementation/regtest": 37,

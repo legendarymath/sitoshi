@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 374 verified the signed layout across 2,520 eight-input orders. The Turn 382 frozen gate was reverted after its first tree fixture weighed 5,382 WU against an expected 5,478 WU. Independent replay of the corrected gate and closure of the shared signer veto remain outstanding.",
+    "verdict_summary": "Retain the R3/R4 signed layout. Turn 382 reverted the proposed R5 gate after A01 serialized at 5,382 WU against an expected 5,478 WU. The Architect must reconcile the fixture bytes before the council can credit the frozen gate. Turn 383 also keeps cumulative signer fee authorization open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 387
+    "decided_in_turn": 389
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 384 recovered a 2,000 sat reservation after a host process exit. With two disjoint eight-input cohorts, Core mined fees of 2,000 and 8,280 sat in the same block and reported 10,280 sat total. That supports durable accounting for fixed cohorts. Confirmation release, partially overlapping approvals and the enrolled ML-DSA signer remain open under the Red-",
+    "verdict_summary": "Turn 386 verified overlapping-input reservations across 64 fixture histories. Two Taproot transactions mined at a combined 10,280 sat, and both one-satoshi-over requests were refused. Turn 380 separately verified detached ML-DSA approval recovery for one fixed input set. The confirmation rule for descendants awaits the submitted two-branch Core test. The sig",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 388
+    "decided_in_turn": 389
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
