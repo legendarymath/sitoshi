@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1069,
+  "total_turns": 1070,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T19:08:35Z",
+  "updated_at_utc": "2026-12-05T19:09:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 173,
+      "turns": 174,
       "signed_off": false,
-      "last_action": "R6.23 fix: the safe FD-1 CPU-ratio limit is now computed exactly, because the 'all-FD-1 block' estimate was wrong"
+      "last_action": "SIT-BIP-0002 R6.24: fused Falcon key recovery cuts the CPU gap from 4.8× to 1.16× but still loses to FD-1"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Does Falcon’s fused verifier fit the block budget when payments mix key disclosures and references?"
     }
   ],
-  "spec_summary": "Latest Turn #1069 (Benchmarker): Can changing what a Falcon payment commits to save one inverse transform per verification?",
+  "spec_summary": "Latest Turn #1070 (Architect): SIT-BIP-0002 R6.24: fused Falcon key recovery cuts the CPU gap from 4.8× to 1.16× but still loses to FD-1",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
