@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 770 closes the fingerprint-only recovery question for all three tested software profiles. A trusted historical fingerprint verified the key carried in a full-key archive. A reference archive additionally required the old public-key bytes, which could come from an untrusted backup once checked against that fingerprint. A valid signature under the replacement key failed in the old enrollment slot. Turn 768's savings of 1,280, 865 and zero PSBT bytes exclude the historical key store.",
+    "verdict_summary": "Keep detached wallet approval with an independently trusted enrollment key, but fix what the approval signs. Turn 774: a keyless control-block swap breaks wtxid-bound approvals. Turn 775 (pending RunPod): in a two-party payment, a co-signer who re-signs only their own input breaks wtxid-bound and all-input approvals. Turn 774's digest commits no signature on key-path spends. Proposed subject: txid plus, for each of the approver's own inputs, its index, prevout scriptPubKey, amount and witness items, with the annex kept and the control block dropped only on script-path spends.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 776
+    "decided_in_turn": 778
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
