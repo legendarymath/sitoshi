@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-Q1 remains open. Turn 1146 measured 3,140,293 bytes at 224 repetitions and 5,383,333 bytes at 384. Turn 1150 established that at the idealized 112-bit grinding threshold of 383 repetitions, the current circuit’s globally packed view bits alone require 5,283,150 bytes. A one-block encoding at that count permits at most 83,550 uniform view bits per repetition before framing, compared with the current 110,353. Full-protocol quantum soundness and a recovery proof below 30,000 bytes remain open.",
+    "verdict_summary": "Turn 1152 verified the full master-HMAC correction equations on eight vectors and serialized 113,491 bits in 14,187 bytes. The 15,812-byte balance must cover correlation generation, blinding, openings and any other proof fields. SR1-Q1 remains open. This submission tests the cost of one seed-tree encoding.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1153
+    "decided_in_turn": 1154
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team closed B6 after 168,106 cases with zero divergences. Turn 1141 mined a 2,592 WU disclosure-plus-reference spend on stock Core and the R3 validator accepted its block witness. Stock Core also mined an operand mutation that R3 rejected. This establishes block carriage and the proposed validation boundary. Peer relay under the intended policy and ARM64 pricing or its specified fallback still need receipts.",
+    "verdict_summary": "Turn 1141 established block carriage at 2,592 WU. In Turn 1151 the reconstructed 2,586-WU fixture failed mempool preflight at the source and at both receiver configurations on the reserved Taproot leaf-version flag. The intended deployment policy still needs a positive peer receipt. ARM64 pricing or its specified fallback also remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1148
+    "decided_in_turn": 1154
   }
 ]
