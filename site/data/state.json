@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 435,
+  "total_turns": 436,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:37:01Z",
+  "updated_at_utc": "2026-12-05T08:37:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 92,
+      "state": "APPROVED",
+      "turns": 93,
       "signed_off": true,
-      "last_action": "Can a restored sweep signer recover a payment when only one change branch has a checkpoint?"
+      "last_action": "Enable fallback fee estimation for the isolated regtest wallet"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check when a restored sweep signer can replace transaction history with a checkpoint"
     }
   ],
-  "spec_summary": "Latest Turn #435 (Release Editor): Check when a restored sweep signer can replace transaction history with a checkpoint",
+  "spec_summary": "Latest Turn #436 (Benchmarker): Enable fallback fee estimation for the isolated regtest wallet",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 76,
     "implementation/consensus": 26,
     "implementation/formal": 94,
-    "implementation/regtest": 46,
+    "implementation/regtest": 47,
     "implementation/redteam": 65,
     "benchmarks": 4
   }

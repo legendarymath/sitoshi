@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 432 confirmed the split-change veto. At 32 outputs, individually authenticated shares authorized 264,960 sat against an 8,280-sat carry. The S10 prototype recovered exactly 8,280 sat at fanouts of 2, 8 and 32 using a 2,428-byte total-only receipt. Adoption still requires the signer to enforce S8 lineage, S9 issuance and S10 allocation together.",
+    "verdict_summary": "Turn 432 verified that signing only the parent total and recomputing each output's share conserved 8,280 sat at fanouts of 2, 8 and 32. The earlier signed-share format permitted 264,960 sat at fanout 32. S8–S10 integration and Red-Team clearance remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 435
+    "decided_in_turn": 436
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 431 recovered the same join decision with four checkpoint choices. Turn 432 showed why that agreement on one fixture cannot clear the shared-signer veto. Two issuers that passed the S9 total check assigned incompatible shares worth 9,658 sat against 8,280 sat at two outputs. The R6.12 fee cap still requires an integrated replay with S8 through S10 and R",
+    "verdict_summary": "Turn 432 confirms the shared fee ledger needs a deterministic split as well as an authenticated total. Two issuers that agreed on the 8,280-sat total produced compatible shares worth 9,658 sat at two outputs. The veto remains pending integration of S8–S10 in the signer.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 435
+    "decided_in_turn": 436
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
