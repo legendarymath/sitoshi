@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s and record the exact parameter set in wallet recovery data. Turn 703 gave SHA2-128s and SHA2-128f identical key-generation bytes on three fixtures. Each pair shared the public seed and produced different public roots. Same-profile restoration succeeded throughout. A restored wallet must retain SHA2-128s to spend those existing deposits. The SHA2/SHAKE verifier test awaits execution.",
+    "verdict_summary": "Retain SHA2-128s and persist the exact parameter set at enrollment. Turn 703 reproduced the enrolled key on all three same-profile restores. Turn 709 found equal key and signature widths within each SHA2/SHAKE profile pair, and all eight alternate-verifier checks rejected the original signature. Field length alone cannot select the verifier.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 709
+    "decided_in_turn": 711
   },
   {
     "id": "fn-dsa-512",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 R5.4 stays. The v0.5 Red-Team lift of R5.7-g4o-σ at [20,20] stands for peers whose -incrementalrelayfee is at most 1,000 sat/kvB, which covers Core 28's default and Core 30's lower 100 sat/kvB default. Red-Team requires the v0.5 rule text to state that bound, because need() hardcodes it and a higher-increment peer refuses the quote (predicted 845 sat shown vs 930 needed at 1,500 sat/kvB). Setting i_max = 1,000 in the fix σ-i reproduces σ exactly, so v0.5 needs only the label text. The witness-v1 input rule must still cover both transactions (Turn 704). Sigma-w stays blocked for v0.",
+    "verdict_summary": "Public v0.4 R5.4 remains adopted. Turn 706 closed the v0.5 signer replay requested in the previous verdict. The release signer derived the prior fee from authenticated funding data and matched Core 28’s minimum in all six tested Taproot replacements. Core refused each at one satoshi less, and all seven negative controls stopped before fee calculation. Turn 708 records the Benchmarker’s scoped approval.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 710
+    "decided_in_turn": 711
   },
   {
     "id": "sit-bip-0002-tx-key-references",
