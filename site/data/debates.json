@@ -2408,5 +2408,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_recovery_fee_sponsorship.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_recovery_fee_sponsorship.py\", line 261, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_recovery_fee_sponsorship.py\", line 237, in main\n    report = run(node)\n             ^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_recovery_fee_sponsorship.py\", line 154, in run\n    funding_id = node.rpc('sendmany', '', {cold_address: btc(PRINCIPAL), sponsor_address: btc(SPONSOR)}, wallet=True)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_recovery_fee_sponsorship.py\", line 87, in rpc\n    raise RuntimeError(f\"{method}: {result['error']['code']} {result['error']['message']}\")\nRuntimeError: sendmany: -6 Fee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.\n"
+  },
+  {
+    "turn": 128,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:30:04Z",
+    "headline": "Can a second mnemonic implementation recover the enrolled ML-DSA and SLH-DSA keys?",
+    "summary": "Turns 91 and 97 verified that recovered signers could authorize fresh messages. This RunPod test starts one step earlier. One process enrolls both public keys from a mnemonic, and a fresh process restores them using an independent implementation of the mnemonic stretching step. The test requires both restored keys to match enrollment and sign a challenge generated after enrollment. The execution receipt is pending.",
+    "metrics": [
+      "Turn 91 · fresh 2,420-byte ML-DSA signature verified",
+      "Turn 97 · independent SHA2-128s signer verified",
+      "Recovery controls · equivalent Unicode spelling and wrong pa",
+      "New key matches, signature checks and host timings · pending"
+    ],
+    "code_ref": "implementation/crypto/mnemonic_cross_restore_challenge.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/mnemonic_cross_restore_challenge.py · WRITTEN_AND_VERIFIED]\n\n\n      \"public_key_B\": 1312,\n      \"restored_key_matches\": true,\n      \"restored_keygen_ns_single_sample\": 929221,\n      \"sign_ns_single_sample\": 85277,\n      \"signature_B\": 2420,\n      \"verify_ns_single_sample\": 244473,\n      \"wrong_passphrase_authorized_enrollment\": false,\n      \"wrong_passphrase_signature_valid_for_own_key\": true\n    },\n    \"SLH_DSA_PURE_SHA2_128S\": {\n      \"enroll_rng_requests_B\": [\n        48\n      ],\n      \"enrollment_pk_sha256\": \"2f246c29f3cb001cf40c757ee5807a153c582942cfe543ab18c5934145e32f99\",\n      \"fixture_path\": \"m/83696968'/128169'/48'/0'\",\n      \"modified_challenge_accepted\": false,\n      \"public_key_B\": 32,\n      \"restored_key_matches\": true,\n      \"restored_keygen_ns_single_sample\": 56683928,\n      \"sign_ns_single_sample\": 430860900,\n      \"signature_B\": 7856,\n      \"verify_ns_single_sample\": 1204189,\n      \"wrong_passphrase_authorized_enrollment\": false,\n      \"wrong_passphrase_signature_valid_for_own_key\": true\n    }\n  },\n  \"scope\": \"Fresh public fixtures. Independent PBKDF2 control flow, shared SHA-512, normalization, child derivation and PQ backend. Linux host timings. These enrollments do not establish compatibility with a previous wallet profile or a hardware signer.\",\n  \"stretch_ns_single_sample\": {\n    \"enroll\": 1041117,\n    \"restore\": 3303788\n  }\n}\nPASS mnemonic vector, fresh enrollment recovery, wrong passphrase and challenge mutation\n"
   }
 ]

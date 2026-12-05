@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 34 measured a 43-byte funding output for the tested P2MR revision. A receive wallet can classify protection only after identifying the enrolled spend paths and the active authorization rule for each path. P2MR supplies a place to commit those rules when creating a new output.",
+    "verdict_summary": "Turn 34 measured a 43-byte funding output for the tested P2MR revision. A wallet can identify the commitment on receipt. Classifying the deposit as quantum-resistant also requires knowing every authorized spend path and its activation rules.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 107 emitted a valid signature in 491 writes of 16 bytes. Turn 110 bounded separate signed inputs at 498 under its 4,000,000 WU serialization budget. Streaming addresses signer output buffering. Device peak RAM, signing latency and mnemonic recovery still need measurements.",
+    "verdict_summary": "Turn 97 verified independent signing after recovery. Turn 107 emitted the 7,856-byte signature in 491 writes. The new mnemonic fixture tests recovery of the enrolled public key. Device peak RAM and signing latency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 40 established exact-width gating for the tested 666-byte Falcon-padded-512 encoding. Turn 115 priced that backend under R7. Qualification as FN-DSA still requires a pinned encoding with interoperability vectors and device evidence for sampler arithmetic and side-channel behavior.",
+    "verdict_summary": "Turn 40 established exact-width gating for the 666-byte Falcon-padded-512 encoding. Turn 115 priced that backend in the R7 model. FN-DSA qualification still requires pinned encoding vectors and evidence for the sampler arithmetic and side-channel behavior on the intended signer.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 91 independently recovered both enrollment digests and verified fresh 2,420-byte signatures against the intended messages. Turn 121 adds host wallet transport evidence. Hardware signing and independent mnemonic-to-seed recovery remain qualification gates.",
+    "verdict_summary": "Turn 91 verified both enrollment digests and fresh 2,420-byte signatures. The submitted mnemonic test uses fresh enrollments and publishes their public-key fingerprints on success. Its receipt and hardware-signer measurements are pending.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 47 verified individual owners’ signatures and calculated a proof-space budget. Its 45,000-byte scenario cannot support a block-capacity verdict. The missing artifact is a verified proof binding the ordered inputs, enrolled owner keys and transaction authorization, with soundness parameters, serialized bytes and measured prover resources.",
+    "verdict_summary": "Turn 47 verified the individual authorizations. The catalog's 45,000-byte scenario is an assumption. A capacity verdict requires a serialized, verified proof binding ordered inputs, enrolled owners and the payment, together with soundness parameters and prover measurements.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Maintain rejection for wallets expected to resume signing from a seed or stale backup alone. Turn 60 found no guaranteed-unused index after reservation-state loss. A surviving shared allocator issued distinct indices to both restored copies, which defines a different custody requirement.",
+    "verdict_summary": "Retain rejection for seed-only or stale-backup wallet recovery. Turn 60 found that a restored signer could not identify a guaranteed-unused signing index after losing reservation state. The shared allocator case requires custody of additional live state.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain Turn 63’s destination-binding result. Reject registration priority as evidence of original ownership when the coin has no prior enrollment and both claimants already have identical legacy authority. The same signed public history is compatible with either owner assignment. The submitted test isolates that case. Migration while the key remains secret, ",
+    "verdict_summary": "Reject registration priority as an ownership test after both claimants acquire identical legacy authority. In Turn 124, first commitment selected the owner in 4 of 8 cases per profile. Authenticated prior enrollment selected the owner in all 8. Turn 63's destination binding still applies after a valid registration.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 124
+    "decided_in_turn": 128
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 121 supersedes the reverted transport attempts. On its Core 28 Taproot fixture, the wallet retained both approvals in the PQ-first merge order for both tested profiles. The reverse order failed the wallet's dual-approval check. The PQ-first SLH carrier added 7,871 binary PSBT bytes and zero finalized transaction bytes. Wallets relying on both approvals ",
+    "verdict_summary": "Keep Turn 121's wallet approval check. On the tested Core 28 PSBT, only the PQ-first merge retained both approvals for each profile. The SLH field added 7,871 PSBT bytes. The finalized transaction still contained one 64-byte Schnorr signature, so the wallet must check both approvals before release.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 125
+    "decided_in_turn": 128
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 122 passed the R7 reference benchmark replay and the first-disclosure bounds. Quote 1,503 only for the all-reference comparison at 2,658 WU per input. Under the tested framing, count an additional 1,315 witness bytes for each distinct ML-DSA key first disclosed in each transaction. The receipt establishes this accounting correction.",
+    "verdict_summary": "Turn 87 identified the OP_CAT operand-framing limitation. Keep the typed verifier as the integration candidate. Turn 115 established R7 model charges of 266 WU for ML-DSA, 551 WU for padded Falcon and 6,721 WU for SLH. An OP_CAT-only vault still lacks a verified authorization path in this evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 125
+    "decided_in_turn": 128
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7 replaces the strict nVersion=4 consensus marker. Bitcoin Core 28 treats versions 1–3 as standard (Turn 117), so under the marker any legacy-wallet or pre-signed v1–v3 tagged spend that an old miner includes invalidates its block. R7.1 applies the 1 BTC net-flow cap to every tagged spend regardless of version. R7.2 uses version 4 only as a relay lane, and ",
+    "verdict_summary": "Keep the deployment veto open. Turn 123 confirmed both pre-signed recovery branches when both signers prepared them in advance. Turn 120 still applies to an existing backup with only the original branch. Changing the parent version required a fresh child signature. Direct delivery of the marked parent to a regtest miner also leaves deployment transport unres",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 126
+    "decided_in_turn": 128
   }
 ]
