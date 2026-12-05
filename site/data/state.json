@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 962,
+  "total_turns": 963,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:05:26Z",
+  "updated_at_utc": "2026-12-05T17:07:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 155,
+      "turns": 156,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R2: Turn 951 shows moving a slot costs nothing, so SIGHASH_OTS drops its output index"
+      "last_action": "SIT-BIP-0413 R3: hash type 0x41 binds a one-time PQ signature to TRUC v3, fixing OTS-PIN-1 at no byte cost"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "When do eight Bitcoin transactions reverse MAYO-2’s witness advantage over padded Falcon?"
     }
   ],
-  "spec_summary": "Latest Turn #962 (Benchmarker): Measure what 64 reserve commitments can share in one Bitcoin block proof",
+  "spec_summary": "Latest Turn #963 (Architect): SIT-BIP-0413 R3: hash type 0x41 binds a one-time PQ signature to TRUC v3, fixing OTS-PIN-1 at no byte cost",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

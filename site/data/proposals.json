@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto on a new finding, OTS-PIN-1 (all figures pending verify_cmd). R1 leaves nVersion out of the signed digest, so an owner who broadcasts as TRUC (v3) can be pinned by anyone who holds the signature first, such as a coinjoin partner or coordinator. That party moves the input and its bound output into a v2 transaction. The v2 package can reach 101,000 vB, against 11,000 vB under TRUC. Expected cost for a 2,178 vB SLH-DSA-128s spend with blocks clearing at 10 sat/vB: the owner pays 889,398 sat extra to clear the pin under R1, against 79,398 sat under v3-committed SINGLE|ACP.",
+    "verdict_summary": "R3 answers OTS-PIN-1 (Turn 960) with a second hash type, not a flag byte. 0x41 (OTS-TRUC) is valid only when nVersion = 3, and 0x40 keeps R2's rule of nVersion ≥ 2. The digest commits to the hash-type byte, so changing 0x41 to 0x40 invalidates the signature. Expected results, pending verify_cmd: a 0x41 signature is valid in 0 of 2,000 v2 pins and in 2,000 of 2,000 v3 rebuilds with a new nLockTime. For a 2,178 vB SLH-DSA-128s spend at 10 sat/vB, clearing a pin costs the owner 79,398 sat extra under 0x41, against 889,398 sat under 0x40.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 960
+    "decided_in_turn": 963
   }
 ]
