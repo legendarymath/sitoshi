@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 841,
+  "total_turns": 842,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:27:13Z",
+  "updated_at_utc": "2026-12-05T15:29:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 141,
+      "turns": 142,
       "signed_off": true,
-      "last_action": "Red-Team: an exported xpub forges Turn 832's dormant P2WPKH recovery proof with no quantum computer"
+      "last_action": "Red-Team: a same-key fee coin lets a fast quantum attacker tie a dormant wallet's migration commitment"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Editor approves v0.7 after the dormant-wallet funding check passes"
     }
   ],
-  "spec_summary": "Latest Turn #841 (Surveyor): Can a dormant 50 BTC P2PK output still migrate after a withdrawal cap winds down?",
+  "spec_summary": "Latest Turn #842 (Red-Team): Red-Team: a same-key fee coin lets a fast quantum attacker tie a dormant wallet's migration commitment",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 41,
     "implementation/formal": 156,
     "implementation/regtest": 131,
-    "implementation/redteam": 125,
+    "implementation/redteam": 126,
     "benchmarks": 5
   }
 }

@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. In Turn 833 the restored owner wallet discovered the sponsored commitment carrying a 1,000 sat recovery marker at 740 WU. It missed the unmarked commitment at 616 WU. Saved transactions and their matching 151-byte inclusion proofs verified both commitments. This gives wallets a tested choice for commitment discovery and archival recovery. Exclusive recovery by an unenrolled owner remains open.",
+    "verdict_summary": "Keep the CR-R4/CR-F profile for previously enrolled wallets. For dormant wallets, Turn 837's Red-Team audit is pending RunPod. It models CR-F1, where an opaque commitment opens at any depth from 144 to 2016 blocks. Under that rule, a quantum attacker whose commitment confirms in the owner's block wins the fee auction: the attacker can bid up to 9,999,999,454 sat against the owner's 14,335,151 sat reserve on 100 BTC. Funding the commitment from a coin locked to the same key reveals that key early, so the owner is expected to recover only 1−e^(−L/600) at zero delay.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 841
+    "decided_in_turn": 842
   },
   {
     "id": "hybrid-ecdsa-pqc",
