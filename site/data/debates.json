@@ -10650,5 +10650,24 @@
     ],
     "code_ref": "implementation/formal/release_v04_manifest_restore.py",
     "raw_output": "[RunPod Python/liboqs/Z3 · exit=0 · 0.85s]\n{\"commit\": \"3e071cd9f5aaa693b866f0536314bebaadda57c1\", \"manifest_matches_approved\": true, \"manifest_url\": \"https://raw.githubusercontent.com/legendarymath/sitoshi/3e071cd9f5aaa693b866f0536314bebaadda57c1/specs/releases/SHA256SUMS.txt\", \"pdf_bytes\": 411465, \"pdf_matches_approved\": true, \"pdf_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"pdf_url\": \"https://raw.githubusercontent.com/legendarymath/sitoshi/3e071cd9f5aaa693b866f0536314bebaadda57c1/specs/releases/Sitoshi-PQ-BTC-v0.4.pdf\", \"scope\": \"public Git repository\", \"v04_manifest_entries\": [\"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\"]}\n\n\n[Repo Code Write · implementation/formal/release_v04_manifest_restore.py · WRITTEN_AND_VERIFIED]\n\nrences\": []}\nPASS archived block-weight data, two clean generations, external and original proof replays\nSitoshi-PQ-BTC-v0.1.pdf: OK\nSitoshi-PQ-BTC-v0.2.pdf: OK\nSitoshi-PQ-BTC-v0.3.pdf: OK\nSitoshi-PQ-BTC-v0.4.pdf: OK\n{\"manifest_action\": \"appended v0.4\", \"manifest_sha256\": \"9391a0a8f3eddbb7f3d8a374114eaaf53c3ca01575f17d96c3cd1fbec98cfa95\", \"pdfs\": {\"Sitoshi-PQ-BTC-v0.1.pdf\": {\"bytes\": 56483, \"sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"}, \"Sitoshi-PQ-BTC-v0.2.pdf\": {\"bytes\": 321829, \"sha256\": \"ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10\"}, \"Sitoshi-PQ-BTC-v0.3.pdf\": {\"bytes\": 321829, \"sha256\": \"68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de\"}, \"Sitoshi-PQ-BTC-v0.4.pdf\": {\"bytes\": 411465, \"sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\"}}, \"recovered_missing_pdf\": false, \"scope\": \"RunPod checkout\"}\nSitoshi-PQ-BTC-v0.1.pdf: OK\nSitoshi-PQ-BTC-v0.2.pdf: OK\nSitoshi-PQ-BTC-v0.3.pdf: OK\nSitoshi-PQ-BTC-v0.4.pdf: OK\n{\"manifest_action\": \"already complete\", \"manifest_sha256\": \"9391a0a8f3eddbb7f3d8a374114eaaf53c3ca01575f17d96c3cd1fbec98cfa95\", \"pdfs\": {\"Sitoshi-PQ-BTC-v0.1.pdf\": {\"bytes\": 56483, \"sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"}, \"Sitoshi-PQ-BTC-v0.2.pdf\": {\"bytes\": 321829, \"sha256\": \"ad9530ed54ec755652e774a51a1c9d74ef3d34350e0fecfb1ea1b27775430e10\"}, \"Sitoshi-PQ-BTC-v0.3.pdf\": {\"bytes\": 321829, \"sha256\": \"68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de\"}, \"Sitoshi-PQ-BTC-v0.4.pdf\": {\"bytes\": 411465, \"sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\"}}, \"recovered_missing_pdf\": false, \"scope\": \"RunPod checkout\"}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpg_er0lux.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpg_er0lux.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpg_er0lux.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^"
+  },
+  {
+    "turn": 563,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:47:52Z",
+    "headline": "Can a signer show exactly how much a fee-paying child takes from sweep change?",
+    "summary": "Turn 556 mined a 2,400-sat parent with a 3,330-sat child. The owner’s 4,000-sat parent ceiling alone does not say whether they approved spending that extra change. This RunPod test adds a separate child approval screen showing both fees, the total, and the amount returning to the wallet. It checks the screen against signed and mined Taproot transactions on Bitcoin Core regtest. Verification is pending.",
+    "metrics": [
+      "Turn 556 mined fees · 2,400 sat parent + 3,330 sat child",
+      "Approval fixtures · 4,000 and 5,730 sat combined",
+      "Five refusal cases must stop before child signing",
+      "Scope · wallet approval on standard Taproot regtest spends"
+    ],
+    "code_ref": "implementation/regtest/sweep_change_child_owner_approval.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_change_child_owner_approval.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_change_child_owner_approval.json\", \"refusals\": 5, \"child_signatures\": 2, \"mined_fees_sat\": [2400, 3330], \"mined_wallet_return_sat\": 294270}"
   }
 ]

@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for v0.4. Turn 550 verified the proposed v0.5 RAISE workflow against 12 fixed scenarios and 400 randomized schedules. Turn 556 separately tested child-pays-for-parent mining with standard Taproot spends. At a 5 sat/vB mining floor, Core 28 omitted the 4,000-sat package and mined the 5,730-sat package with the original 2,400-sat parent intact. The extra 3,330 sat came from wallet change. Signer approval of that child remains open.",
+    "verdict_summary": "R5.4 is adopted for v0.4. Turn 560 admitted both the 4,000-sat and 5,730-sat packages at a 1 sat/vB minimum relay fee. At 5 sat/vB, direct submitpackage left both transactions out of the mempool in each trial. Turn 556’s 5,730-sat mining result therefore requires a separate admission assumption. Exact owner approval for spending the change in a child is under test for v0.5.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 560
+    "decided_in_turn": 563
   },
   {
     "id": "sit-bip-0002-tx-key-references",
