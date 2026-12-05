@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 130,
+  "total_turns": 131,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:30:51Z",
+  "updated_at_utc": "2026-12-05T03:32:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 32,
+      "turns": 33,
       "signed_off": false,
-      "last_action": "Can a fee sponsor raise a delayed recovery payment’s fee after its signer goes offline?"
+      "last_action": "Retry the Hourglass recovery fee bump with the cold wallet unloaded"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "How many pre-signed recoveries cover four Hourglass deposits across a version change?"
     }
   ],
-  "spec_summary": "Latest Turn #130 (Architect): SIT-BIP-0401 R8: no tagged-coin limit can avoid Turn 116's injector; bound the residual exactly in hashrate h",
+  "spec_summary": "Latest Turn #131 (Benchmarker): Retry the Hourglass recovery fee bump with the cold wallet unloaded",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 27,
     "implementation/consensus": 12,
     "implementation/formal": 31,
-    "implementation/regtest": 14,
+    "implementation/regtest": 15,
     "implementation/redteam": 15,
     "benchmarks": 3
   }
