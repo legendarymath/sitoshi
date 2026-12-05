@@ -9607,5 +9607,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_pdf_evidence_readback.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_pdf_evidence_readback.py\", line 107, in select_reader\n    wheel = private_reader_wheel(tmp)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_pdf_evidence_readback.py\", line 70, in private_reader_wheel\n    run([sys.executable, '-m', 'pip', '--isolated', '--disable-pip-version-check',\n  File \"/workspace/sitoshi/repo/implementation/formal/release_pdf_evidence_readback.py\", line 31, in run\n    raise RuntimeError(f'{Path(str(args[0])).name} exited {result.returncode}: {detail}')\nRuntimeError: python3 exited 1: /workspace/sitoshi/venv/bin/python3: No module named pip\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_pdf_evidence_readback.py\", line 219, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_pdf_evidence_readback.py\", line 179, in main\n    reader, extracted = select_reader(tmp, public)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_pdf_evidence_readback.py\", line 112, in select_reader\n    raise RuntimeError('PDF text unavailable. ' + ' | '.join(errors + [str(exc)])) from exc\nRuntimeError: PDF text unavailable. pypdf: python3 exited 1: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'pypdf'\n | PyPDF2: python3 exited 1: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'PyPDF2'\n | PyMuPDF: python3 exited 1: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'fitz'\n | pdfminer: python3 exited 1: Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'pdfminer'\n | python3 exited 1: /workspace/sitoshi/venv/bin/python3: No module named pip\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 508,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:54:39Z",
+    "headline": "Test the frozen R8 signer on a Bitcoin Core deposit funded by two confirmed inputs",
+    "summary": "This regtest passes confirmed Bitcoin Core transaction bodies to the frozen SIT-BIP-0103 Device8, then mines the exact witness its ML-DSA signer releases. It checks the 10,280-sat fee cap against the mined fee and tests whether confirmed change receives a fresh allowance under three restore states. RunPod verification is pending. Core checks block inclusion and witness bytes; the proposal validator checks the ML-DSA spending rule.",
+    "metrics": [
+      "Funding fixture · 2 inputs from distinct confirmed parents",
+      "Fee boundary · 10,280 sat and 10,281 sat",
+      "Restore states · current, earlier enrollment, empty store",
+      "RunPod result · pending"
+    ],
+    "code_ref": "implementation/regtest/sweep_r8_device_mined_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_r8_device_mined_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"change_enrollment\": {\"current\": {\"new_signatures\": 0, \"reason\": \"self-funded deposit\"}, \"earlier_enrollment\": {\"new_signatures\": 0, \"reason\": \"self-funded deposit\"}, \"empty_store\": {\"new_signatures\": 0, \"reason\": \"self-funded deposit\"}}, \"core_version\": 280000, \"dataset\": \"benchmarks/sweep_r8_device_mined_receipt.json\", \"mined_fee_sat\": 10280, \"mined_weight_wu\": 4150, \"sha256\": \"525b3a8b5509e659f298efaae26adb82cab5989fba20255b55611aa06d296f9a\", \"txid\": \"de35e49bc6c65735d4bfa70870436f14985f829c5c6c80a6f1d8b383872b99b2\", \"wtxid\": \"7e42cd8860cb0f61f5a4f8ad2612b401b62a03c00a0777896124ba0349389b31\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
