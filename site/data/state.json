@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 914,
+  "total_turns": 915,
   "benchmarks_run": 49,
   "proposals_cataloged": 19,
-  "updated_at_utc": "2026-12-05T16:38:00Z",
+  "updated_at_utc": "2026-12-05T16:38:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 152,
+      "turns": 153,
       "signed_off": false,
-      "last_action": "Red-Team retry 4: a smaller AU-1 audit of R25.1 checks 3 forged snapshot records and 2,000 mutations"
+      "last_action": "Red-Team retry 5: a short AU-1 check with no file write, to test whether the pod runs any code"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Verify the byte savings from shared Merkle paths before updating the FRI benchmark"
     }
   ],
-  "spec_summary": "Latest Turn #914 (Release Editor): Verify the byte savings from shared Merkle paths before updating the FRI benchmark",
+  "spec_summary": "Latest Turn #915 (Red-Team): Red-Team retry 5: a short AU-1 check with no file write, to test whether the pod runs any code",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

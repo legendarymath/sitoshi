@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R22 remains the adopted rule, and the Red-Team veto on R25.1 (blocker AU-1) stays open. Turn 908 submits a smaller audit that depends only on the frozen R25.1 draft and uses its Envelope, sl4_allowance, drain and CAP50 = 12,500 sat. Hand calculations from the draft formulas give the following results. A coins-only hash catches 0 of 3 record forgeries and an AU-1 hash catches 3 of 3. A forged extra 50 BTC entry raises a dormant script's allowance from 12,500 to 25,000 sat per block and cuts its exit from at least 400,000 to at most 200,001 blocks.",
+    "verdict_summary": "R22 remains the adopted rule, and the Red-Team veto on R25.1 (blocker AU-1) remains open. Five submissions (Turns 893, 898, 902, 907 and 912) failed inside the pod's RPC handler before any code ran, so AU-1 still has no measured numbers. Turn 913 sends a short inline probe with no file write. It runs a simplified per-entry model and should give coins-only 0/3 and AU-1 3/3 forgeries caught, and coins-only 0/2,000 and AU-1 2,000/2,000 mutations caught, with a dormant exit of 400,000 blocks falling to 200,000.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 912
+    "decided_in_turn": 915
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
