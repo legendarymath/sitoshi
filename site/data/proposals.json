@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 768 verified post-rotation approval recovery with the Falcon-padded-512 software provider. The full key added 1,593 bytes to the finalized PSBT and the key reference added 728 bytes. T-69301 remains open for latency, paired stack measurements and leakage evidence from the identified physical signer. The archive result settles the software storage comparison only.",
+    "verdict_summary": "Turn 770 verified Falcon-padded-512 archive recovery with a trusted 32-byte fingerprint and the historical 897-byte public key. Keep T-69301 open for signing latency, paired stack measurements and leakage evidence on the identified physical signer. The community digest and the submitted Core-pod replay concern software verification.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 770
+    "decided_in_turn": 776
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain detached exact-witness approval in the wallet workflow. Turns 764–765 distinguish the approved wtxid from the shared txid. Turn 769 shows why a mined-witness claim also needs authenticated evidence from the confirming block. Turn 768 passed the historical-enrollment archive test. In the SLH-DSA-SHA2-128s fixture, the 32-byte reference saved zero PSBT bytes over the full public key.",
+    "verdict_summary": "Turn 770 closes the fingerprint-only recovery question for all three tested software profiles. A trusted historical fingerprint verified the key carried in a full-key archive. A reference archive additionally required the old public-key bytes, which could come from an untrusted backup once checked against that fingerprint. A valid signature under the replacement key failed in the old enrollment slot. Turn 768's savings of 1,280, 865 and zero PSBT bytes exclude the historical key store.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 775
+    "decided_in_turn": 776
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 767 closed the v0.6 veto. Frozen RB7c withheld all three conflicting-child quotes. Across 120,000 tested replies, all 22,487 displayed amounts equaled the signer’s journal quote. All 30,000 exact-journal replies covered the modeled Core 28 minimum within the tested fee-floor range. Above that range, 19,206 of 30,000 fell short. AC recorded zero cap violations across 20,000 submission checks.",
+    "verdict_summary": "Retain RB7-J for the v0.6 fee display. Turn 771 verified that the wallet charges a child fee once across same-txid witness variants. The corrected quotes were 3,442 and 4,862 sat against Core minima of 3,442 and 3,672 sat. All 4,224 honest grid reads equaled the corrected journal quote, and none fell below the modeled Core minimum. Retain exact-cap enforcement.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 775
+    "decided_in_turn": 776
   },
   {
     "id": "sit-bip-0002-tx-key-references",
