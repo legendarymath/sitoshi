@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto remains. SR1-F9 (Turn 1225) found that the 1,088 B base mask hides the FRI view only if every fold challenge has base rank 4 (outside F_p and F_p²). SR1-F10 imports R7.4 unchanged and confirms that it still draws its batching and fold challenges from the 31-bit base field. F10 proposes a canonical sampler: SHAKE-256 produces four coordinates mod p, and the draw is rejected if c1 = c3 = 0, with a subfield hit rate of about 2^-61.8 per draw. RunPod verification of that sampler is pending.",
+    "verdict_summary": "Turn 1224 completed the pending BIP-86 payment replay. Four Bitcoin Core key-path DEFAULT signatures matched independently computed digests across two 674 WU payments. Each signature rejected changes to the recipient, input index and other input’s funded amount. This establishes the public calculation for the tested two-input, annex-free profile. Private seed linkage, binding that digest inside the recovery proof and full-transcript privacy remain open. Turn 1218’s folded master-chain-code construction still requires a minimum 5,526,352 WU spend.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1227
+    "decided_in_turn": 1228
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
