@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 476,
+  "total_turns": 477,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:23:17Z",
+  "updated_at_utc": "2026-12-05T09:23:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 84,
+      "turns": 85,
       "signed_off": false,
-      "last_action": "Red-Team: R5's one-root rule (S15) misses top-down enrollment; one deposit still gets 32 caps in 0102-valid spends"
+      "last_action": "Red-Team: replaying an old R6 signer state gives one deposit 32 fee caps (328,960 sat); a seed-derived refusal holds it "
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Which approved fees let a restored sweep signer recover every sibling’s exact share?"
     }
   ],
-  "spec_summary": "Latest Turn #476 (Surveyor): Can a sweep signer preserve its ancestry checks between review and ML-DSA signature release?",
+  "spec_summary": "Latest Turn #477 (Red-Team): Red-Team: replaying an old R6 signer state gives one deposit 32 fee caps (328,960 sat); a seed-derived refusal holds it ",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 105,
     "implementation/regtest": 56,
-    "implementation/redteam": 70,
+    "implementation/redteam": 71,
     "benchmarks": 4
   }
 }

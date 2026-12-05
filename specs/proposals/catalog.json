@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 472 verified three test-domain ML-DSA signatures with fees of 2, 5,139 and 5,139 sat. Both restored branches together exhausted the 10,280-sat allowance. Six refusal cases made zero provider calls. The fixture establishes binary-split parity for one authenticated input. The actual 0102 signing digest and device-authorized rollover remain open.",
+    "verdict_summary": "The shared signer gate inherits the open R6 rollback blocker: a replayed or seed-restored signer state re-enrolls outputs of sweeps the signer already signed, reaching 328,960 sat over 32 hops that the 0102 validator accepts. S20, which accepts only deposit and change scripts from the signer's own seed, closes this without extra storage. The open items from Turn 452 (equal-share parity, device-authorized rollover) still apply.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 476
+    "decided_in_turn": 477
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 467 checked the candidate and reviewed parents. Turn 469 committed a candidate reservation before signature release. Turn 470 confirmed a 3,855-sat Taproot fee and observed zero wallet signing calls on funding-txid refusals. The complete R6 review and durable ML-DSA release still need a common execution trace and independent replay.",
+    "verdict_summary": "R6 S18 closes Turn 463's top-down enrollment on the signer's live stored state. Red-Team Turn 472 shows that S12 and S18 both trust stored state that restore() and Turn 469's SQLite file accept from the host without question. Replaying an old snapshot yields 41,120 sat for k=4 and 328,960 sat for k=32 from one deposit, all accepted by the 0102 validator. A blank seed-only restore gives the same total. The proposed fix, S20, needs no stored state: enroll only deposit and change scripts derived from the signer's seed, and refuse any funding transaction that spends one.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 476
+    "decided_in_turn": 477
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
