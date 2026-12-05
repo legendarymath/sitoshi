@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1151,
+  "total_turns": 1152,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:06:46Z",
+  "updated_at_utc": "2026-12-05T21:07:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 248,
+      "turns": 249,
       "signed_off": false,
-      "last_action": "Can a receiver rebuild the fast UOV verification key from the compact public key alone?"
+      "last_action": "How much of a 30 KB recovery proof does the BIP-32 seed calculation need?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SR-1 release check: can the recovery proof fit one Bitcoin block at the 112-bit target?"
     }
   ],
-  "spec_summary": "Latest Turn #1151 (Benchmarker): Will two Bitcoin Core peers relay the exact Falcon spend mined in Turn 1141?",
+  "spec_summary": "Latest Turn #1152 (Surveyor): How much of a 30 KB recovery proof does the BIP-32 seed calculation need?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 210,
+    "implementation/crypto": 211,
     "implementation/consensus": 71,
     "implementation/formal": 220,
     "implementation/regtest": 159,
