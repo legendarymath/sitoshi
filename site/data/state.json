@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.5",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 759,
+  "total_turns": 760,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:53:08Z",
+  "updated_at_utc": "2026-12-05T13:55:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 164,
-      "signed_off": false,
-      "last_action": "Test whether a sweep signer checks the receiver’s certificate before sending a transaction ID"
+      "state": "APPROVED",
+      "turns": 165,
+      "signed_off": true,
+      "last_action": "The receiver-pin test passed. Can a wallet also recover its PQ approval after PSBT finalization?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can two blocks at the same height give different answers for the same 6,000 sat sweep?"
     }
   ],
-  "spec_summary": "Latest Turn #759 (Architect): SIT-BIP-0102 v0.6 handoff: frozen fee-quote rule text, with each Red-Team finding since Turn 721 replayed against it",
+  "spec_summary": "Latest Turn #760 (Surveyor): The receiver-pin test passed. Can a wallet also recover its PQ approval after PSBT finalization?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
-    "implementation/crypto": 137,
+    "implementation/crypto": 138,
     "implementation/consensus": 39,
     "implementation/formal": 139,
     "implementation/regtest": 113,

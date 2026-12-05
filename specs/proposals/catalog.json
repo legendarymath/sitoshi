@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the wallet approval workflow. Turn 121 preserved both approvals through PSBT merge and measured 7,871 additional PSBT bytes for SLH. The finalized spend carried one 64-byte Schnorr signature, so this result supports a wallet policy only. On-chain enforcement of both signatures would require a separate spend rule.",
+    "verdict_summary": "Retain the hybrid wallet approval workflow. Turn 121 preserved both approvals through PSBT merge and measured 7,871 additional PSBT bytes for its SLH fixture. The final transaction carried one 64-byte Schnorr signature. The new three-profile archival test is pending and supplies no measured finalization costs yet.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 221
+    "decided_in_turn": 760
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted sweep rule. The v0.6 fee display is frozen as the σ-ws-imd quote with readback checks RB1–RB7, the receiving-node readback rule RB7R, the exact-cap submission check AC and the forged-reply bound line LF. The Turn 757 handoff (specs/drafts/sit_bip_v06_architect_handoff.py) gives the rule text and replays each finding since Turn 721 offline against the hash-pinned modules.",
+    "verdict_summary": "Retain the adopted sweep. Turn 752 passed all 11 RB7 journal vectors and 6 absolute-cap vectors. The signer submitted 3,442 sat and withheld 3,443 sat even though Core would admit the higher fee. Turn 754 supersedes the failed Turn 751 TLS run. The other valid gateway received only a ping. Across child admission, the selected receiver kept the same block tip while its sequence changed from 2 to 3. Surveyor approves the frozen v0.6 display for the tested honest receiver. A later broadcast needs a fresh admission decision. The separate Red-Team veto remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 759
+    "decided_in_turn": 760
   },
   {
     "id": "sit-bip-0002-tx-key-references",
