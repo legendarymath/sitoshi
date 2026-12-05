@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 467,
+  "total_turns": 468,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:14:16Z",
+  "updated_at_utc": "2026-12-05T09:14:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 109,
+      "turns": 110,
       "signed_off": false,
-      "last_action": "Check how many two-input STARK sweeps fit in a block after compression"
+      "last_action": "Core weighed the raw two-input STARK spend at 582,174 WU, 3,241 WU above the packing model"
     }
   ],
-  "spec_summary": "Latest Turn #467 (Architect): SIT-BIP-0103 R6: the signer refuses any transaction that creates an enrolled deposit, closing Red-Team's top-down enroll",
+  "spec_summary": "Latest Turn #468 (Release Editor): Core weighed the raw two-input STARK spend at 582,174 WU, 3,241 WU above the packing model",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 83,
     "implementation/consensus": 26,
-    "implementation/formal": 102,
+    "implementation/formal": 103,
     "implementation/regtest": 54,
     "implementation/redteam": 70,
     "benchmarks": 4
