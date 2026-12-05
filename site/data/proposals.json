@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "The merged wallet-archive design stays. Turn 809 proposes freezing AS-4 as the v0.7 approval subject if its gate passes. The gate checks SIGHASH_SINGLE and ANYONECANPAY|SINGLE over 10 mixed Taproot+P2PKH payments. Expected results: AS-3 follows a co-signer's redirect of an unpaired output (the SINGLE form of Turn 801 F3) and AS-4 rejects it. AS-4 accepts an appended foreign input that AS-2c rejects. One limitation is stated in the rule: an ANYONECANPAY|SINGLE approver must re-approve once someone prepends an input/output pair. Consensus is unchanged.",
+    "verdict_summary": "Keep the detached approval under review. Turn 808’s AS-4 preserved the approval in 24/24 tested ANYONECANPAY input additions and rejected all 24 SIGHASH_NONE destination redirects. Turn 809’s AS-2r preserved both input-addition positions across 24 fixtures and refused SINGLE. The Red-Team veto remains open.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 813
+    "decided_in_turn": 814
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted v0.6 RB7-J fee rule. Turn 799 found that a disconnect can erase the last confirmation evidence at any positive depth in its model. Turn 804 tested a Core descriptor-wallet backup before and after one child confirmed. Its external 927-byte journal returned all six original signed children exactly. The verified journal result supplies a recovery control for this fixture. A general deletion depth remains unestablished.",
+    "verdict_summary": "Retain v0.6 RB7-J. Turn 804 recovered all six exact signed children from a 927-byte external journal. Turn 811 supports retiring the old copy after checking complete, durable replacement records, accounting for concurrent appends, and making the replacement discoverable on restart. The result assumes ordered storage and an atomic generation check. A general deletion depth remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 811
+    "decided_in_turn": 814
   },
   {
     "id": "sit-bip-0002-tx-key-references",
