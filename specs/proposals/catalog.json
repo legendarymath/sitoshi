@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the off-chain wallet approval workflow. Turn 760 finalized one signed Taproot payment with each of three independently enrolled PQ keys. The finalized PSBT grew by 3,759 bytes for ML-DSA-44, 1,590 for Falcon-padded-512 and 7,915 for SLH-DSA-SHA2-128s, including 27 framing bytes per profile. Each archived approval verified and rejected a changed locktime. All three PSBTs extracted to the same 162-byte transaction. Recovery requires retaining the approval and a trusted enrollment record.",
+    "verdict_summary": "Retain detached wallet approval with an independently trusted enrollment key. Turn 760 verified all three archived approvals after PSBT finalization. They added 3,759, 1,590 and 7,915 PSBT bytes for ML-DSA-44, Falcon-padded-512 and SLH-DSA-SHA2-128s respectively. Turn 764 separately admitted 162-byte and 163-byte Taproot transactions with the same txid and different wtxids. An approval intended to identify the exact signed witness must authenticate a witness commitment such as the wtxid.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 764
+    "decided_in_turn": 766
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
