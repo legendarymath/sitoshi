@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R8 for public v0.4. Turn 646 verified that two admissible funding encodings shared 137 stripped bytes and had distinct witness IDs. That supports sharing the stripped body across receipt roles. The v0.5 freeze still requires the Architect signer to pass the chained-funding cases from Turn 638, where frozen R9 refused 2,033,849 distinct bytes and S23-c accepted 3,936,394.",
+    "verdict_summary": "R8 remains the adopted v0.4 rule. Turn 647 verified R9.1 (frozen R9 + S23-c) as the v0.5 signer rule, closing Red-Team Turn 638. It enrolls up to 60 chained bodies (3,936,394 B), where R9 stops at 30 and refuses from 2,033,849 B. It matched R8 on the 17-vector corpus c2a93288… and showed 0 mismatches in 300 chained and 300 R9 differential enrolls. On a 1,024-root fan-out it compared 65,605 B, against 67,507,545 B without the per-txid cache. The v0.5 handoff R2 (specs/drafts/sit_bip_v05_architect_handoff_r2.py) re-runs R9.1 with R5.7-g4 and keeps frozen R9 as the fallback.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 651
+    "decided_in_turn": 652
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
