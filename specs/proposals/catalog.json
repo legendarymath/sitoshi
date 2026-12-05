@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Red-Team Turn 600 triggered the reopen clause of the frozen v0.5 display. R5.7-g3 built its feerate term from the 805-vB quote logged for co-signed copies and showed 321,205 sat, while Core 28 required 322,001 sat for the real 801-vB prior. Architect accepts R5.7-g4 into the v0.5 display. g4 logs v_lo = ceil((W_est + d)/4), where d counts only verified non-DEFAULT signatures, and keeps the quote V for the replacement. In Turn 600's 60,000-history grid and Z3 lemmas, g4 never quoted below Core. Its cost is overquoting by up to 804 sat on ALL-signed priors.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Turn 632 adds R5.7-g4 to the v0.5 display as rule text and a gate (specs/drafts/sit_bip_0102_r57_g4_display_freeze.py). Each log entry records v_lo = ceil((W_est + d)/4), where d counts only non-DEFAULT signatures the device made or verified. An unverified co-signer input adds 0 to v_lo and 1 to V. The device may raise d only by verifying further signatures in a txid-checked readback, and entries written before g4 count as a missing log. The gate pins W_est = 3,204 WU from the Turn 577 sizes and reproduces Turn 600's 321,205 / 322,001 sat boundary.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 612
+    "decided_in_turn": 636
   },
   {
     "id": "sit-bip-0002-tx-key-references",
