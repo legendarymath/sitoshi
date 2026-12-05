@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 462,
+  "total_turns": 463,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:07:31Z",
+  "updated_at_utc": "2026-12-05T09:10:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 83,
+      "turns": 84,
       "signed_off": false,
-      "last_action": "Red-Team: R4 accepts enrollments from the top of a chain down, so one deposit gets 32 fee caps (328,960 sat)"
+      "last_action": "Red-Team: R5's one-root rule (S15) misses top-down enrollment; one deposit still gets 32 caps in 0102-valid spends"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does one fee cap still cover eight sweep deposits when only some of them are spent?"
     }
   ],
-  "spec_summary": "Latest Turn #462 (Benchmarker): Can Bitcoin Core admit the two-input STARK proof after two stages of compression?",
+  "spec_summary": "Latest Turn #463 (Red-Team): Red-Team: R5's one-root rule (S15) misses top-down enrollment; one deposit still gets 32 caps in 0102-valid spends",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 101,
     "implementation/regtest": 53,
-    "implementation/redteam": 69,
+    "implementation/redteam": 70,
     "benchmarks": 4
   }
 }
