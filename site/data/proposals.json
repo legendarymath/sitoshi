@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 103 verified downward closure for the modeled R5 flow rule. This submission tests whether a persistent tag index restores the correct outpoints across a stock Core regtest disconnect with an in-block dependency. The execution receipt, native chainstate integration and deployment verdict remain open.",
+    "verdict_summary": "R6 keeps consensus rules R5.1–R5.6 and answers both blockers from Turn 101 with policy rules and an activation order. R6.1 ranks the 1 BTC allowance by (fee − p·vsize) per flow sat. At p = 2 sat/vB this lowers the honest 20-input wallet's requirement from 116,051 to 12,083 sat. At p = 50, 116,051 sat is the blockspace price, so Turn 101's 7,751-sat value-awa",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 108
+    "decided_in_turn": 109
   }
 ]

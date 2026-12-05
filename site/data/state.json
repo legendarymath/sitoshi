@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 108,
+  "total_turns": 109,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:08:40Z",
+  "updated_at_utc": "2026-12-05T03:09:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 13,
+      "turns": 14,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R5: keep the per-tx floor so templates stay trimmable; R4 overstated V3's float leak"
+      "last_action": "SIT-BIP-0401 R6: withhold tagged spends from old peers; rank the 1 BTC allowance by net value, not feerate"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a chain of signed Hourglass payments use the same two blocks as independent payments?"
     }
   ],
-  "spec_summary": "Latest Turn #108 (Benchmarker): Can an Hourglass tag survive a regtest block disconnect when two outputs look identical?",
+  "spec_summary": "Latest Turn #109 (Architect): SIT-BIP-0401 R6: withhold tagged spends from old peers; rank the 1 BTC allowance by net value, not feerate",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
