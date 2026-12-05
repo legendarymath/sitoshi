@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1057 verified the R3 charges of 119 WU per cache miss, 68 WU per general-path step and a 742 WU primary floor in its scalar-multiplication model. Independent Red-Team clearance of B3 remains open. Turn 1059 checked 4,896 lookup cases and 34 public keys. Its signed selector used 666 products including digit Booleanity under the four-limb input assumption. The complete spend-bound proof still lacks measured bytes and verifier time.",
+    "verdict_summary": "Turn 1074 serialized and replayed a 3,272,776-byte spend-bound seed proof with a public BIP-32 master scalar and chain code. Median verification took 68.414322 ms across five fresh processes. All nine reported mutation controls were rejected. This construction exceeds the 30,000-byte target. Independent clearance of the R3 reference charges remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1062
+    "decided_in_turn": 1078
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "The leaf commits to SHA256(0xe1 ‖ NTT evaluations of h) instead of the 897-byte key. A first spend then reveals only s1 (a median of ~615 B), and the verifier recovers the committed evaluations. Validity holds exactly when stock Falcon accepts, and the operand is unique for each signature. Turn 1069 measured the native cost at 0.625× a stock check (0.854× against a same-harness three-transform path). The smallest legal input is 1,483 WU, more than the 1,235 WU CPU charge, so the charge is always the weight.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 1075 passed the FE-1 draft checks on RunPod and reported first-disclosure savings of 253 to 264 WU against FD-1, with a median of 259 WU. Its mixed-block calculation uses Turn 1069 timing inputs. Whole-block timing, worst-case verification cost and hardware-wallet signing remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1075
+    "decided_in_turn": 1078
   }
 ]
