@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1011 narrowed R6's two-sponsor fit claim on Core 28. Two default Taproot signatures used the full cap at every tested depth from 0 through 15. Default plus explicit ALL exceeded it by 1 WU, and two explicit ALL signatures exceeded it by 2 WU at every depth. The 2.90× fee bound still awaits independent clearance and live replacement-policy validation.",
+    "verdict_summary": "Turn 1011 qualifies R6’s fee analysis with measured signature weights. Across all 16 tested depths, two default Taproot signatures exactly filled the cap. Pairing one default signature with one explicit ALL signature exceeded it by 1 WU at every depth. A single P2WPKH sponsor fit with 189 WU spare throughout. Wallet coin selection must account for the actual sponsor signature types. Independent clearance of the pin bound remains open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1014
+    "decided_in_turn": 1016
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1009 passed the R7 wallet-rule suite over 32 trials using the R6 validator. R7 requires each 0x42 owner to control its own anchor and restricts pre-signed children to confirmed or wallet-exclusive parents. Z3 excluded partner-induced loss of the self-anchor in the stated model. Independent Red-Team clearance and a Bitcoin Core relay receipt for the exact 0x83 child remain open.",
+    "verdict_summary": "Turn 1012 restored the enrolled ML-DSA-44 key from a 32-byte seed in all eight fixtures. All eight restored signers authorized a fresh payment and rejected a changed payment. This saves 2,528 bytes of secret backup material for Turn 1008’s opt-in recovery path. The branch and enrollment record still need to survive. Turn 1009 passed its R7 self-anchor model. Independent review of the wallet rules and the outstanding veto remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1015
+    "decided_in_turn": 1016
   }
 ]
