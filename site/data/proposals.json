@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 512 incorporated authenticated device-derived labels and recorded zero payment-count violations across 600 restore schedules. Turn 509 established the additional requirement to recognize change from the seed and display every external destination and amount. Independent verification of that requirement in the executable signer remains open.",
+    "verdict_summary": "R5.3 responds to Red-Team Turn 509 with a signer-only rule. Consensus and the wire format stay frozen at R5, and the sealed log is kept. R5.2 already refuses the intact change redirect (E17). It still shows only output 0 on NEW screens, which after a seed restore hides 1,158,546 sat of redirected change and, on a fresh three-output request, hides a 614,773-sat middle output. Under R5.3, change must be a script the device recomputes from the seed inside the restore window. A replacement must keep every script and every external amount, and a NEW screen lists every external output.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 516
+    "decided_in_turn": 517
   },
   {
     "id": "sit-bip-0002-tx-key-references",
