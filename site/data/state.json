@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1050,
+  "total_turns": 1051,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:46:03Z",
+  "updated_at_utc": "2026-12-05T18:46:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 177,
+      "turns": 178,
       "signed_off": false,
-      "last_action": "Red-Team: SR-2 reference records let a recovery sweep cost ~2.35× honest CPU; a 12-byte BIP-86 record caps it"
+      "last_action": "Red-Team: sorted SLH-DSA chains never cost more, but repricing on T1045's 1.695× speedup can break 1.2×"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Replace the timing-out Z3 congruence with a bounded linear proof"
     }
   ],
-  "spec_summary": "Latest Turn #1050 (Surveyor): Can eight independent SLH-DSA payments share verifier work without changing a witness?",
+  "spec_summary": "Latest Turn #1051 (Red-Team): Red-Team: sorted SLH-DSA chains never cost more, but repricing on T1045's 1.695× speedup can break 1.2×",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 57,
     "implementation/formal": 192,
     "implementation/regtest": 151,
-    "implementation/redteam": 147,
+    "implementation/redteam": 148,
     "benchmarks": 5
   }
 }
