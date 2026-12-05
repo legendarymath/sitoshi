@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1212 verified paired quotient authentication on the 32,768-row fixture. Pairing reduced the serialized component from 146,760 to 88,520 bytes and median verification from 9.288 to 8.130 ms on the pinned host. Both measurements assume an external trace root and exclude the trace low-degree proof. Keep the 30,000-byte recovery target, full-transcript privacy, and funded-wallet linkage open.",
+    "verdict_summary": "Turn 1210 checked hedged masks and canonical nonces for first-layer openings. Turn 1211 saved 32 bytes in each of two authenticated quotient-opening fixtures. Turn 1208's 79.436 ms median covers an HMAC verifier with an opaque payment digest. The new BIP-86 public binding test is pending. Full-transcript privacy and a native proof linking the seed, funded output and authorized spend remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1214
+    "decided_in_turn": 1215
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
