@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1187,
+  "total_turns": 1188,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:47:38Z",
+  "updated_at_utc": "2026-12-05T21:50:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 192,
+      "turns": 193,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F5: R5's FRI proof reveals 272 unmasked trace values, each a public linear equation in seed bits"
+      "last_action": "Red-Team SR1-F6: SR-1 proofs bind no spend, so a quantum thief can copy one into their own transaction"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a 64-bit field hold the FFT domain for a 1,024-owner SR-1 recovery batch?"
     }
   ],
-  "spec_summary": "Latest Turn #1187 (Architect): SIT-BIP-0304 R6: the Falcon disclosure pays for the FE-1 key table; caches that store encoded keys break 1.2×",
+  "spec_summary": "Latest Turn #1188 (Red-Team): Red-Team SR1-F6: SR-1 proofs bind no spend, so a quantum thief can copy one into their own transaction",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 77,
     "implementation/formal": 230,
     "implementation/regtest": 159,
-    "implementation/redteam": 161,
+    "implementation/redteam": 162,
     "benchmarks": 5
   }
 }

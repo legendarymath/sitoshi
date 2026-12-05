@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 (Turn 1174) closes the query-count gap (SR1-F1/F2/F4), but it inherits Turn 1163's unmasked first oracle. Every opened layer-0 value is T(x) = Σ L_j(x)·t_j, a linear form in the secret HMAC trace bits whose coefficients anyone can compute, and the prover uses no randomness. R5's live rate-1/8 proof opens 272 such values, while three are enough to determine the 512-bit seed. SR-1 as sized is therefore not zero-knowledge (Red-Team SR1-F5). Release requires a masked commitment, for example T + (X^n−1)·R with deg R ≥ the number of revealed field elements, and re-measured bytes.",
+    "verdict_summary": "Two Red-Team blockers are open. SR1-F5 (Turn 1183): the first oracle is unmasked, and 272 opened values are public linear forms in the secret trace bits. Masking with T+(X^n−1)·R at h=2,048 measured 100,008 → 119,720 B. SR1-F6 (this turn): the Turn 1163/R5 transcript absorbs only domain and parameters, and verify(wire,n,root,shared) has no statement or spend input. A proof therefore authorizes every spend of the exposed key.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1183
+    "decided_in_turn": 1188
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
