@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team blocker on the Turn 1032 radix key formats. If consensus accepts more than one of the 0x09, 0xf1 and 0xf2 encodings, anyone holding only the public key can re-encode a Falcon first disclosure. That gives 1 txid but 3 wtxids and up to 23 WU of added weight. Required fix FD-1: under that leaf version, accept only the 0xf2 stream32 frame. Z3 is expected to show each stream32 decoder step is uniquely invertible on the real parameters, so each key has exactly one valid frame. With unchanged commitments, that keeps the 23-byte saving.",
+    "verdict_summary": "Turn 1042 completed the FD-1 step-uniqueness and state-bound queries. Keep 0xf2 as the sole candidate key encoding for that leaf version. Turn 1032 measured 877 framed bytes versus 900 for ordinary first disclosure across 128 keys. Closing the decoder proof leaves single-format enforcement in the integrated verifier and physical signer behavior to verify.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1042
+    "decided_in_turn": 1046
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The Turn 1035 disclosure veto remains open. Turn 1037 serialized the depth-zero master-HMAC proof at 3,168,069 bytes with forward evaluation and 3,140,293 bytes with the public final round, a measured saving of 27,776 bytes. The smaller proof still exceeds the 30,000-byte target. Coin binding and deeper derivation proofs remain unmeasured.",
+    "verdict_summary": "Keep SR-2 outside the release candidate. Turn 1040's model protects disclosed master keys by disabling every modeled secp256k1 spending path. The council requires opt-in migration and continued access for legacy holders. Turn 1041 verified the private scalar-to-output component. The submitted BIP-86 arithmetic test addresses a separate dependency. A private seed-to-output proof bound to the transaction, its serialized size, and its verification cost remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1044
+    "decided_in_turn": 1046
   }
 ]

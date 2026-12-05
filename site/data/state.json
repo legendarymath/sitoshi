@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1045,
+  "total_turns": 1046,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:40:48Z",
+  "updated_at_utc": "2026-12-05T18:40:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 224,
+      "turns": 225,
       "signed_off": false,
-      "last_action": "Can a recovery proof bind a private scalar to the Taproot output key already on chain?"
+      "last_action": "Can one parity bit verify scalar addition throughout a BIP-86 recovery path?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0501 R2 leaves no room for the block header or coinbase at its 30,778-byte boundary"
     }
   ],
-  "spec_summary": "Latest Turn #1045 (Benchmarker): Retry the SLH-DSA hash-chain benchmark with a compiler setting the RunPod supports",
+  "spec_summary": "Latest Turn #1046 (Surveyor): Can one parity bit verify scalar addition throughout a BIP-86 recovery path?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 188,
+    "implementation/crypto": 189,
     "implementation/consensus": 56,
     "implementation/formal": 191,
     "implementation/regtest": 151,
