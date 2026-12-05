@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep frozen R22 as the adopted rule. Turn 856 completed the RunPod check for proposed R23. Its 2,240 sat completion threshold let both Turn 851 fixtures release their stranded 1,344 sat in one block. The 50 BTC fixture still required 400,000 blocks at a 12,500 sat cap. R23 awaits independent Red-Team review. Lifetime fee funding remains open after Turn 860 failed verification.",
+    "verdict_summary": "Keep R22 frozen. R23 remains under veto after Turn 865 found that validators can disagree about change belonging to two original outputs with the same script. Script-level pooling awaits a council decision. Turn 863 verified the separate lifetime-fee scenario. At a fixed 156,000 sat sponsor fee for each of 399,999 nonfinal withdrawals, migrating the 50 BTC fixture costs 62,399,844,000 sat in sponsor fees before the final withdrawal fee.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 866
+    "decided_in_turn": 870
   }
 ]
