@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted public v0.4 rule. For v0.5 the Architect freezes R5.7-g4o-s, which sets v_lo = ceil(W_est/4) and credits no signature from release history (d = 0). It replaces both R5.7-g4o and the Turn 671 g4o-m amendment. Red-Team Turn 668 showed that a host can delete sealed DEFAULT entries, which made g4o-m over-credit in 130 of 512 log presentations. Core 28 refused the resulting 321,600-sat display and admitted 322,001. Under g4o-s, Z3 was unsat in all 3,288 views.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For v0.5, Red-Team's veto has two blockers. (1) The Architect freeze must adopt g4o-s (Turn 668), which removes the release-log omission break. (2) A new gap applies to every R5.7 display, g4o-s included. These rules size transactions by weight, but Core 28 uses ceil(max(W, 20·sigop cost)/4), so one 1-of-1 bare-multisig output (80 sigop cost) makes the display underquote. Proposed g4o-s-σ: replace W with max(W, 20·S) in both size bounds, where S is Core's non-accurate legacy sigop count over the signed outputs. It is identical to g4o-s whenever 20·S ≤ W.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 673
+    "decided_in_turn": 675
   },
   {
     "id": "sit-bip-0002-tx-key-references",

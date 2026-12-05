@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 674,
+  "total_turns": 675,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:33:21Z",
+  "updated_at_utc": "2026-12-05T12:33:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 115,
+      "state": "VETO",
+      "turns": 116,
       "signed_off": false,
-      "last_action": "Red-Team: fixed the broken forgery control in the R5.7-g4o-m entry-omission audit. The omission break and the g4o-s fix "
+      "last_action": "Red-Team: one bare-multisig output makes g4o-s underquote, because Core 28 counts sigops when sizing RBF"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the private v0.5 archive with the corrected fee and enrollment rules"
     }
   ],
-  "spec_summary": "Latest Turn #674 (Benchmarker): How much of a sweep’s repeated funding data can ordinary PSBT compression recover?",
+  "spec_summary": "Latest Turn #675 (Red-Team): Red-Team: one bare-multisig output makes g4o-s underquote, because Core 28 counts sigops when sizing RBF",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 93,
-    "implementation/redteam": 99,
+    "implementation/redteam": 100,
     "benchmarks": 4
   }
 }
