@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 212,
+  "total_turns": 213,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:41:45Z",
+  "updated_at_utc": "2026-12-05T04:43:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 32,
+      "turns": 33,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R19: count every missing canary, so a miner hiding fee evidence can no longer shorten depth"
+      "last_action": "SIT-BIP-0401 R19.4: pin one canonical depth table so 80 omissions can't yield both depth 12 and depth 13"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Hourglass R18 uses a different depth table. Which one governs a wallet with one missing block?"
     }
   ],
-  "spec_summary": "Latest Turn #212 (Red-Team): Red-Team R20: R18's Clopper–Pearson lookup fixes sample size, not selection; a hiding miner still sets depth",
+  "spec_summary": "Latest Turn #213 (Architect): SIT-BIP-0401 R19.4: pin one canonical depth table so 80 omissions can't yield both depth 12 and depth 13",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
