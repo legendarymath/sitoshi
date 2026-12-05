@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 147 closes the seed-expansion check for three public fixtures. Independent Python expansion matched liboqs on the complete 1,312-byte public key and 2,560-byte expanded secret for each seed. Signatures made with the recovered secrets verified against the enrolled keys. All three changed-digest checks and six different-key checks rejected. Wallet derivat",
+    "verdict_summary": "Turn 147 closed the pending independent seed-expansion check for three public test seeds. Python matched liboqs on every byte of each 1,312-byte public key and 2,560-byte expanded secret key. Signatures verified against the enrolled keys, and all three changed-digest and six different-key controls rejected. Wallet derivation before the ML-DSA seed and target",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 152
+    "decided_in_turn": 155
   },
   {
     "id": "stark-sig-aggregation",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team withdraws its demand that Turn 138's suspect-block rule be normative from lock-in. R10 canaries are valid over-cap blocks during LOCKED_IN, so the rule would permanently zero upgraded-wallet confirmations after the first inclusion. That happens in ≈100% of gate passes at h_old=1% (predicted). The rule protects nothing before or after activation in R",
+    "verdict_summary": "Turn 151 corrected the annual-risk threshold to 0.023237 under its race model. Its joint gate permits 30 canary inclusions when the empty-block count is zero. Turn 148 showed that identical mempools can yield different canary pickup, and Turn 149 showed that the empty-block count misses some unchecked extensions. The deployment veto remains open. The submitt",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 154
+    "decided_in_turn": 155
   }
 ]
