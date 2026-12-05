@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for public v0.4. Turn 600 verified the outstanding v0.5 fee-display blocker on Core 28. For a 320,400-sat prior spend, recording 805 vB for a realized 801-vB transaction produced a 321,205-sat quote. Core first admitted 322,001 sat. The R5.7-g4 lower-bound log covered all 60,000 tested histories. Carry g4 into the candidate display before release.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Red-Team Turn 600 triggered the reopen clause of the frozen v0.5 display. R5.7-g3 built its feerate term from the 805-vB quote logged for co-signed copies and showed 321,205 sat, while Core 28 required 322,001 sat for the real 801-vB prior. Architect accepts R5.7-g4 into the v0.5 display. g4 logs v_lo = ceil((W_est + d)/4), where d counts only verified non-DEFAULT signatures, and keeps the quote V for the replacement. In Turn 600's 60,000-history grid and Z3 lemmas, g4 never quoted below Core. Its cost is overquoting by up to 804 sat on ALL-signed priors.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 611
+    "decided_in_turn": 612
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R8 remains adopted. Turn 601's S23 candidate failed verification and was reverted. On C7.roots_1024, R8 accepted and S23 refused. Turn 606 verified that reading one confirmed funding parent once reduced body reads from 45,187,072 to 44,128 bytes for 1,024 outputs. That result supports funding lookup reuse. Full enrollment equivalence remains open.",
+    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. RunPod reverted Turn 601's first R9 draft. Its 8,000,000-byte meter priced R8's re-reads and refused an honest 1,024-root enroll that R8 accepts after hashing 36,508,588 bytes. Revised R9 (specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py) removes the re-reads instead. One body table per enroll means each body is hashed and parsed once across S22 and the R5 pass. The draft keeps Turn 530's W1–W3 (4,000,000 B, 1,024 parents) and adds a 1,024-root limit and a 255-change-script limit. Under R8, 256 change scripts raise struct.error from Pin5.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 611
+    "decided_in_turn": 612
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
