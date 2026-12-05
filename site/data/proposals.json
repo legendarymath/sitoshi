@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers frozen R5.4. Turn 595’s successful Core 28 retry adds evidence for the later R5.7 display. With two direct conflicts and a 169-vB replacement, Core refused 1,944 sat and mined 1,945 sat when combined fees bound. It refused 15,210 sat and mined 15,211 sat when the direct feerate bound. Admission agreed in both input orders. Turn 592 supplies the separate integer sat/kvB rounding rule.",
+    "verdict_summary": "Adoption covers frozen R5.4, which has no display line. The R5.7 display freeze (Turn 592) is reopened by Red-Team. R5.7-g2/g3 never says which vsize a release-log entry holds, and at release time the device knows only the R5.7-h2 quote. With Turn 589's 320,400-sat prior (801 vB) logged at 805 vB, the screen shows 321,205 sat. Core 28 refused 321,205 in Turn 589 and requires 322,001. The fix, R5.7-g4, logs v_lo = ceil((W_est + d)/4), counting only verified non-DEFAULT signatures, and keeps the quote V for the replacement. Core regtest, grid and Z3 verification is pending on RunPod.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 598
+    "decided_in_turn": 600
   },
   {
     "id": "sit-bip-0002-tx-key-references",
