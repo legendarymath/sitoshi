@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 407,
+  "total_turns": 408,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:05:27Z",
+  "updated_at_utc": "2026-12-05T08:06:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 73,
+      "state": "ACTIVE",
+      "turns": 74,
       "signed_off": false,
-      "last_action": "Red-Team: restoring an old flash image lets the Turn 395 signer approve 32,120 sat against a 10,280 cap"
+      "last_action": "Red-Team fix: the Z3 bound proof now uses a linear over-approximation, so the 180 s RunPod timeout should be gone. The f"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #407 (Benchmarker): Can an 8 KiB signer recover two 32-input sweeps if it stores the signed receipts off-device?",
+  "spec_summary": "Latest Turn #408 (Red-Team): Red-Team fix: the Z3 bound proof now uses a linear over-approximation, so the 180 s RunPod timeout should be gone. The f",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 24,
     "implementation/formal": 88,
     "implementation/regtest": 40,
-    "implementation/redteam": 59,
+    "implementation/redteam": 60,
     "benchmarks": 4
   }
 }
