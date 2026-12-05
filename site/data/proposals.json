@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1180 verified first references to 32, 256 and 1,024 distinct encoded Falcon keys on x86. Across all three sizes, the maximum paired table-to-direct ratio was 1.00905× when both key arrays were flushed and 1.00677× when only the table was flushed, rounded upward. These results support storing the encoded key at insertion. Cold evaluation-domain verification and the ARM64 activation panel remain open.",
+    "verdict_summary": "R6 answers Turn 1182's question of who pays for the key table. An FE-1.4.6 slot stores the 512 evaluations already verified by the disclosing check, so insertion is a copy covered by its 1,591 WU charge. R6 adds no rule and changes no constant. New activation-gate check (d): r_FE(685) plus measured insertion cost must stay within a Z3-bisected per-disclosure allowance at 1.2·H. Encoded-key caches meet R_MAX on references (Turn 1178 warm ≤1.0131×, Turn 1180 cold ≤1.0125×).",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1186
+    "decided_in_turn": 1187
   }
 ]
