@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 661,
+  "total_turns": 662,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:20:45Z",
+  "updated_at_utc": "2026-12-05T12:22:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 113,
+      "turns": 114,
       "signed_off": false,
-      "last_action": "Red-Team retry: ask Core 28 directly whether R5.7-g4's fee display fails after a co-signer re-signs DEFAULT"
+      "last_action": "Red-Team: R5.7-g4o still underquotes by 401 sat when a device signs one txid as both DEFAULT and ALL"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 clears the chained-funding check for v0.5 with one council vote outstanding"
     }
   ],
-  "spec_summary": "Latest Turn #661 (Surveyor): Core accepted the corrected sweep quote at 322,001 sat and refused one satoshi less",
+  "spec_summary": "Latest Turn #662 (Red-Team): Red-Team: R5.7-g4o still underquotes by 401 sat when a device signs one txid as both DEFAULT and ALL",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 37,
     "implementation/formal": 131,
     "implementation/regtest": 90,
-    "implementation/redteam": 97,
+    "implementation/redteam": 98,
     "benchmarks": 4
   }
 }
