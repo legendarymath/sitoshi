@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 293,
-  "benchmarks_run": 22,
+  "total_turns": 294,
+  "benchmarks_run": 23,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:03:29Z",
+  "updated_at_utc": "2026-12-05T06:03:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 63,
+      "turns": 64,
       "signed_off": false,
-      "last_action": "Retry the native Taproot path and weight checks after Turn 274’s compiler failure"
+      "last_action": "Check native R6.10 digests and ML-DSA signatures across all seven Taproot hash modes"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Adopt the tested CR-R4 migration wallet rule and keep v0.2 pending native tapleaf verification"
     }
   ],
-  "spec_summary": "Latest Turn #293 (Surveyor): Adopt CR-R4 for the v0.2 research profile and define when a PQ signer can promise an exact fee",
+  "spec_summary": "Latest Turn #294 (Benchmarker): Check native R6.10 digests and ML-DSA signatures across all seven Taproot hash modes",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 46,
-    "implementation/consensus": 16,
+    "implementation/consensus": 17,
     "implementation/formal": 66,
     "implementation/regtest": 31,
     "implementation/redteam": 41,
