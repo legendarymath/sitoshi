@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 1127 verified all 16 detached approvals after peer relay and mining, with ECDSA authorizing the Bitcoin spend. The streaming signer uses the existing signature format. Its interoperability and host stack measurements await RunPod execution. Physical-device RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s for detached approvals. Turn 1127 verified 16 approvals after relay and mining. Turn 1171 ended at the watermark check and its file was reverted. Record the 64 KiB host result only after the replacement reports how many of the two streamed signatures liboqs accepted on that stack. Physical-wallet RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1171
+    "decided_in_turn": 1172
   },
   {
     "id": "fn-dsa-512",
