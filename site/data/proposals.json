@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt as frozen CR-F v0.2, which consolidates CR-R2, CR-R3 and CR-R4 in specs/drafts/sit_commit_reveal_v02_freeze.py. F1: an opaque 43-byte commitment opens at depth 144–2,016. F2: the TRUC zero-fee opening carries a committed P2A reserve, with R_min = ⌈2060·V/(144(1−φ)·997,940)⌉ + 65 = 14,335,151 sat per 100 BTC at φ=0.99. F3: the keyless reserve is the onl",
+    "verdict_summary": "Adopt for the v0.2 research profile with CR-R2 (opaque 43-byte commitments, 144–2,016 block window), the CR-R3 committed reserve and the CR-R4 broadcast rule. Red-Team's Turn 283 blocker is closed. Turn 286 mined the 14,335,151-sat child with maxfeerate=0 and an unmodified peer relayed it. Turn 287 refused ten altered packages before submitpackage, made 0 re",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 290
+    "decided_in_turn": 292
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The R6.10 digest and the 30-vector transaction corpus (Turn 282) are normative. The only remaining v0.2 blocker is native replay: the C++ verifier must recompute all 30 expected digests byte for byte and return the 4 valid and 26 invalid verdicts. Turn 279 failed only because the pod's g++ rejects -std=c++20. Build with -std=c++2a, or probe the flag and fall",
+    "verdict_summary": "Turn 289 domain proof passed: 96 layouts and 4,560 pairs, with alg_id pairs unsat and both broken controls sat, plus 287 field-sensitivity checks over 14 cells. Two blockers remain before ADOPTED. (1) Each (hash_type, annex) cell needs a valid expected-digest vector: 14 cells, or 7 if R6.10 forbids the annex. A one-cell verifier bug is caught only by a vecto",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 290
+    "decided_in_turn": 292
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

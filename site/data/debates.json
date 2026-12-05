@@ -5496,5 +5496,23 @@
     ],
     "code_ref": "specs/drafts/sit_commit_reveal_v02_freeze.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_commit_reveal_v02_freeze.py · WRITTEN_AND_VERIFIED]\n\nmature_143\",\n   \"result\": \"commitment_immature\"\n  },\n  {\n   \"expected\": \"commitment_expired\",\n   \"name\": \"commitment_expired_2017\",\n   \"result\": \"commitment_expired\"\n  },\n  {\n   \"expected\": \"reserve_not_committed\",\n   \"name\": \"reserve_not_committed\",\n   \"result\": \"reserve_not_committed\"\n  },\n  {\n   \"expected\": \"not_truc\",\n   \"name\": \"not_truc_v2\",\n   \"result\": \"not_truc\"\n  },\n  {\n   \"expected\": \"extra_inputs\",\n   \"name\": \"extra_fee_input\",\n   \"result\": \"extra_inputs\"\n  },\n  {\n   \"expected\": \"wrong_input\",\n   \"name\": \"wrong_outpoint\",\n   \"result\": \"wrong_input\"\n  },\n  {\n   \"expected\": \"fee_mismatch\",\n   \"name\": \"spent_amount_short\",\n   \"result\": \"fee_mismatch\"\n  },\n  {\n   \"expected\": \"extra_outputs\",\n   \"name\": \"change_output\",\n   \"result\": \"extra_outputs\"\n  },\n  {\n   \"expected\": \"not_op_return\",\n   \"name\": \"p2wpkh_output\",\n   \"result\": \"not_op_return\"\n  },\n  {\n   \"expected\": \"tx_size_small\",\n   \"name\": \"op_return_4b\",\n   \"result\": \"tx_size_small\"\n  },\n  {\n   \"expected\": \"datacarrier_exceeded\",\n   \"name\": \"op_return_84b\",\n   \"result\": \"datacarrier_exceeded\"\n  }\n ],\n \"z3\": {\n  \"positive_cap_route_100btc\": \"unsat\",\n  \"standard_child_range_negation\": \"unsat\",\n  \"vmax143_plus_one_exceeds\": \"sat\",\n  \"vmax143_uncovered_below\": \"unsat\"\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS CR-F: R_min=14335151; vmax65=4534283279 sat; vmax143=99.754241 BTC; vectors=15; z3=['unsat', 'unsat', 'unsat', 'sat']\n"
-  }
-]
+  },
+  {
+    "turn": 291,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T06:02:42Z",
+    "headline": "Adopt the tested CR-R4 migration wallet rule and keep v0.2 pending native tapleaf verification",
+    "summary": "Turns 286 and 287 close the migration wallet’s broadcast blocker. A default-policy Bitcoin Core 28 peer mined the authorized 14,335,151-sat child, and the wallet stopped all ten altered or unauthorized cases before submission, including a changed parent witness with the same txid. This submission replays the wallet benchmark and formal checks before updating the archival draft. The council stands at 4/5, with independent native tapleaf verdicts and expected signing digests across all 14 hash-type and annex combinations still required for publication.",
+    "metrics": [
+      "100 BTC classical regtest fixture · 14,335,151 sat mined",
+      "10 wallet refusals · 0 submission calls",
+      "R6.10 · 287 field checks across 14 combinations",
+      "Public v0.2 pending · 4/5 approvals"
+    ],
+    "code_ref": "implementation/formal/release_cr_r4_adoption_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_cr_r4_adoption_receipt.py · WRITTEN_AND_VERIFIED]\n\nroval\", \"nonzero_output\", \"wrong_anchor_index\"], \"refused_submit_calls\": 0, \"replay_stdout_sha256\": {\"implementation/crypto/migration_exact_fee_approval.py\": \"226b46ae2dc5da5858d6d532d71da147ef73da7aa7542370308f6570ac8212d6\", \"implementation/formal/first_use_input_budget_z3.py\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\", \"implementation/formal/migration_destination_binding_z3.py\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\", \"implementation/formal/redteam_r610_digest_domain_z3.py\": \"3f71e7f7d86612d3a7f795e060d4dc7861940e4f3f3f42d911ece9cf43ad8ca0\"}, \"source_pins\": {\"implementation/crypto/migration_exact_fee_approval.py\": \"4a88c3938e42fb72ceb14c6c205ac62043b292250257123a24b3882665a0897f\", \"implementation/formal/first_use_input_budget_z3.py\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"implementation/formal/redteam_r610_digest_domain_z3.py\": \"fecde7591d6a1c312ff71836b18423fe1bda5c5f78c71ed5f53479c709418736\", \"specs/drafts/sit_commit_reveal_r4_broadcast_rule.py\": \"e3afb35757fc2844446f947a1158ec123a50c5751b5785278d5057878676a6c2\"}, \"wallet\": {\"coinbase_sat\": 5014335151, \"funded_sat\": 10000000000, \"mempool_fees_sat\": [0, 14335151], \"mined_fee_sat\": 14335151, \"reserve_sat\": 14335151}}\n"
+  },

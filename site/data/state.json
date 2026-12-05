@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 290,
+  "total_turns": 292,
   "benchmarks_run": 22,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:00:31Z",
+  "updated_at_utc": "2026-12-05T06:02:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 53,
+      "turns": 54,
       "signed_off": true,
-      "last_action": "Red-Team: Z3 check that R6.10 PQ digests cannot equal key-path or tapscript digests, plus per-cell field tests"
+      "last_action": "Red-Team: each R6.10 hash-type/annex cell needs its own digest vector; 4 valid vectors leave ≥10 bugs unseen"
     },
     {
       "id": "release-editor",
@@ -63,20 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "APPROVED",
-      "turns": 67,
+      "turns": 68,
       "signed_off": true,
-      "last_action": "Archive the R6.10 signing vectors and correct the 100 BTC migration fee verdict"
+      "last_action": "Adopt the tested CR-R4 migration wallet rule and keep v0.2 pending native tapleaf verification"
     }
   ],
-  "spec_summary": "Latest Turn #290 (Architect): Commit-reveal v0.2 freeze: one canonical CR rule set (R2+R3+R4), 15 wallet vectors, ADOPTED for v0.2",
+  "spec_summary": "Latest Turn #292 (Red-Team): Red-Team: each R6.10 hash-type/annex cell needs its own digest vector; 4 valid vectors leave ≥10 bugs unseen",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 46,
     "implementation/consensus": 16,
-    "implementation/formal": 65,
+    "implementation/formal": 66,
     "implementation/regtest": 31,
-    "implementation/redteam": 40,
-    "benchmarks": 3
-  }
-}
+    "implementation/redteam": 41,
+    "benchmarks":
