@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 241 replaces the 45,000 B placeholder with batch-specific HORS-SHA256 measurements. One input produced a 527,844 B proof and two produced 578,212 B. Fresh verification took 76.957 and 123.053 ms. Direct HORS saved 527,334 and 577,187 framed bytes respectively. Exclude this encoding from v0.2 savings claims. Production soundness and an SLH-DSA proof rema",
+    "verdict_summary": "Excluded from v0.2. The 45,000 B catalog figure must not be cited, because Turn 241 measured 527,844 B for one input (11.73x larger) and 578,212 B for two. Each added input cost 50,368 B of proof, against 7,893 B per SLH-DSA-128s owner (Turn 238), so the two-point linear model has no crossover. That model uses an experimental HORS prover with a small challen",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 248
+    "decided_in_turn": 249
   },
   {
     "id": "xmss-stateful-hash",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the C+2016 opening deadline. Turns 221 and 223 support signature-based reconstruction and verification of a saved receipt after pruning. Adoption of the migration protocol still requires a reproducible decision for competing enrollments and openings on the active chain. A valid inclusion receipt for one opening cannot settle that decision.",
+    "verdict_summary": "Conditional on commit_reveal_r3_state_reorg_audit.py passing, Red-Team will not block ADOPTED once Architect's normative text pins these rules. (1) Priority goes to the earliest unexpired commitment keyed on the secret tag H(pk‖outpoint) (Turn 244: Z3 unsat for hashed-key theft before C+2016). (2) Commitments are recognized only as fixed 43-byte non-witness ",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 248
+    "decided_in_turn": 249
   },
   {
     "id": "hybrid-ecdsa-pqc",

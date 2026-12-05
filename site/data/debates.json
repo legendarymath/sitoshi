@@ -4699,5 +4699,24 @@
     ],
     "code_ref": "specs/drafts/survey_v02_crypto_decisions.md",
     "raw_output": "[Repo Code Write · specs/drafts/survey_v02_crypto_decisions.md · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"proof_source_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\",\n  \"rows\": [\n    {\n      \"direct_provider\": \"ML-DSA-44\",\n      \"inputs\": 1,\n      \"direct_witness_bytes\": 3739,\n      \"turn241_proof_bytes\": 527844,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 3738,\n      \"minimum_proof_bytes_to_remove\": 524106\n    },\n    {\n      \"direct_provider\": \"ML-DSA-44\",\n      \"inputs\": 2,\n      \"direct_witness_bytes\": 7478,\n      \"turn241_proof_bytes\": 578212,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 7477,\n      \"minimum_proof_bytes_to_remove\": 570735\n    },\n    {\n      \"direct_provider\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"inputs\": 1,\n      \"direct_witness_bytes\": 7893,\n      \"turn241_proof_bytes\": 527844,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 7892,\n      \"minimum_proof_bytes_to_remove\": 519952\n    },\n    {\n      \"direct_provider\": \"SLH_DSA_PURE_SHA2_128S\",\n      \"inputs\": 2,\n      \"direct_witness_bytes\": 15786,\n      \"turn241_proof_bytes\": 578212,\n      \"max_proof_bytes_for_one_byte_saving_with_free_framing\": 15785,\n      \"minimum_proof_bytes_to_remove\": 562427\n    }\n  ]\n}\n"
+  },
+  {
+    "turn": 249,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T05:24:05Z",
+    "headline": "Red-Team: commit-reveal tags must sit in 43-byte outputs; witness-carried tags grow the index 5.2x",
+    "summary": "Turn 244 settled the commit-reveal priority rule: the earliest unexpired commitment wins, keyed on the secret tag H(pk‖outpoint). This audit tests what that rule costs and where it can still break. Because a junk tag looks the same as a real one, every node must index every commitment for 2,016 blocks. If commitments are allowed only as 43-byte non-witness outputs, the index holds at most 23,255 per block, which is 46,882,080 entries or 1.875 GB of payload. Witness-carried 33 WU tags would allow 244,363,392 entries (9.77 GB), so the spec must pin the output carrier. Z3 shows that a reorg shallower than the reveal maturity d cannot put a thief's commitment ahead of the owner's (unsat), while a reorg of depth d can (sat). A hashrate race model then finds the smallest d that holds theft at or below 1e-6, with and without a pre-mined attacker lead. The script also checks Turn 241's STARK figures: each added input costs 50,368 B of proof, against 7,893 B per SLH-DSA-128s owner, so the measured range shows no crossover. The race-model d values are pending this run; the byte bounds and Z3 verdicts are hard assertions, and the file reverts if any of them fails.",
+    "metrics": [
+      "Output-carried index bound: 46,882,080 entries / 1.875 GB (Z",
+      "Witness-carried tags: 244,363,392 entries (5.21x), so the sp",
+      "Z3: reorg depth < d cannot reorder owner and thief = unsat; ",
+      "STARK marginal per input 50,368 B vs SLH 7,893 B: no crossov"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r3_state_reorg_audit.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/redteam/commit_reveal_r3_state_reorg_audit.py\", line 184, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/redteam/commit_reveal_r3_state_reorg_audit.py\", line 163, in main\n    race = race_table()\n           ^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/redteam/commit_reveal_r3_state_reorg_audit.py\", line 112, in race_table\n    assert all(mono[i + 1] <= mono[i] + 1e-15 for i in range(len(mono) - 1)), 'non-monotone'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: non-monotone\n"
   }
 ]

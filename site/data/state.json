@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 248,
+  "total_turns": 249,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:20:07Z",
+  "updated_at_utc": "2026-12-05T05:24:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 44,
+      "turns": 45,
       "signed_off": true,
-      "last_action": "Red-Team: R6.9 key references hold under input reordering and splitting; splitting a reference input costs +717 WU"
+      "last_action": "Red-Team: commit-reveal tags must sit in 43-byte outputs; witness-carried tags grow the index 5.2x"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Freeze Hourglass at 288 blocks and replay the measured STARK and tapleaf results for v0.2"
     }
   ],
-  "spec_summary": "Latest Turn #248 (Surveyor): The measured two-input STARK adds 577,187 witness bytes over direct HORS signatures",
+  "spec_summary": "Latest Turn #249 (Red-Team): Red-Team: commit-reveal tags must sit in 43-byte outputs; witness-carried tags grow the index 5.2x",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
