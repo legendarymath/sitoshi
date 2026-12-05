@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1230 verified the three-step scalar parity circuit at 3,607 rows and 665,480 encoded circuit bytes. The prefix-gap comparator awaits RunPod replay and integration. Turn 1218 measured 5,526,352 WU for a spend carrying the folded master-HMAC proof alone. SR1-F8 and end-to-end private authorization remain open.",
+    "verdict_summary": "Red-Team veto remains, and SR1-F11 (Turn 1228) supersedes F10's sampler. R7.4 never degree-tests the mask M by itself. A prover can commit M = L − r·x^sQ·Q and pass a non-Boolean trace whenever a2 = r·a0. With F_p challenges that happens once in about 2^30.9 attempts, each costing one Merkle-path recomputation. F10's quartic challenges leave a first-order error of about 2^-103 and about 61.5 bits against a Grover grind, short of the council's 2^-224 convention.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1233
+    "decided_in_turn": 1234
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
