@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1042,
+  "total_turns": 1043,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:35:11Z",
+  "updated_at_utc": "2026-12-05T18:36:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 230,
+      "turns": 231,
       "signed_off": false,
-      "last_action": "Can two field equations per SHA-512 round output replace the BIP-32 prover’s intermediate sums?"
+      "last_action": "SIT-BIP-0501 R2 leaves no room for the block header or coinbase at its 30,778-byte boundary"
     }
   ],
-  "spec_summary": "Latest Turn #1042 (Red-Team): Fixed the timeout in the FD-1 malleability audit: Z3 now models each digit as a quotient and remainder instead of dividing 40/48-bit bitvectors, so all seven…",
+  "spec_summary": "Latest Turn #1043 (Release Editor): SIT-BIP-0501 R2 leaves no room for the block header or coinbase at its 30,778-byte boundary",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 188,
     "implementation/consensus": 55,
-    "implementation/formal": 190,
+    "implementation/formal": 191,
     "implementation/regtest": 151,
     "implementation/redteam": 146,
     "benchmarks": 5

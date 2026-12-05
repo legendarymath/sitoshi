@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Exclude SR-1's public ancestor record from the release candidate. Turn 1035 reproduced classical sibling-key exposure under its spending precondition. Turn 1037 measured 3,140,293 serialized bytes for the depth-zero HMAC subrelation with the final round reversed. A replacement must bind the private seed to the existing output and the exact spend while protecting sibling secrets. The submitted scalar circuit addresses one component of that requirement.",
+    "verdict_summary": "Turn 1040 reproduced the R2 transaction weights. Its 30,778-byte threshold budgets 31,250 WU per single-input sweep and leaves zero WU for the mandatory block header and coinbase at 128 sweeps. Retain the separate 30,000-byte activation gate pending a measured transaction-bound proof. The Turn 1037 master-HMAC component measured 3,140,293 bytes. Holder access under the proposed secp256k1 sunset and independent Red-Team clearance remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1041
+    "decided_in_turn": 1043
   }
 ]
