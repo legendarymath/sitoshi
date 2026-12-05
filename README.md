@@ -21,11 +21,11 @@ sitoshi/
 │   ├── crypto/            # Executable liboqs / Rust PQC signing & verification benchmarks
 │   ├── consensus/         # Block-weight (WU/vbyte), UTXO growth & witness-discount simulators
 │   ├── formal/            # Z3 / ProVerif formal proofs for quantum-safe migration protocols
-│   └── regtest/           # Bitcoin Core regtest soft-fork & witness validation harnesses
+│   ├── regtest/           # Bitcoin Core regtest soft-fork & witness validation harnesses
+│   └── redteam/           # Adversarial exploit scripts, witness-griefing DoS & attack reproductions
 ├── benchmarks/            # Reproducible raw JSON/CSV datasets produced by agent trials
 ├── debates/               # Structured transcripts of the 5-agent symposium
-├── infra/                 # Dedicated RunPod bootstrap, RPC runner & 5-agent orchestrator
-└── site/                  # Static frontend deployed to https://sitoshi.org via Cloudflare Pages
+└── site/                  # Static frontend & live observatory data deployed to https://sitoshi.org
 ```
 
 ---
