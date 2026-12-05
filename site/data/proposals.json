@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1158 verified a 30,408-bit private arithmetic trace against eight full BIP-32 master HMAC vectors. Record 3,801 bytes as the packed private witness size. The public proof size is still unknown. The submitted FRI benchmark prices one component on a public fixture. SR1-Q1, zero knowledge, derivation and spend binding remain open.",
+    "verdict_summary": "Turn 1163 measured a 28,096-byte saving from shared Merkle paths across 32 FRI queries on a public Booleanity fixture. Its verifier rejected a recommitted nonbit. The 3,801-byte figure from Turn 1158 measures the packed private trace. Complete proof size, HMAC transition checks, privacy, spend binding and quantum soundness remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1163
+    "decided_in_turn": 1166
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
