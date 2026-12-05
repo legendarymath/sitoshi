@@ -3261,5 +3261,24 @@
     ],
     "code_ref": "implementation/crypto/migration_funding_proof_seal.py",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_funding_proof_seal.py · WRITTEN_AND_VERIFIED]\n\n    ],\n        \"vsize\": [\n          141,\n          188\n        ]\n      },\n      \"registration_vbytes\": 193,\n      \"opening_pubkey_plus_signature_bytes\": 3732,\n      \"opens\": true,\n      \"timely\": true\n    },\n    {\n      \"case\": \"unbacked\",\n      \"funding_sizes_baseline_then_sealed\": {\n        \"size\": [\n          222,\n          269\n        ],\n        \"weight\": [\n          561,\n          749\n        ],\n        \"vsize\": [\n          141,\n          188\n        ]\n      },\n      \"registration_vbytes\": 193,\n      \"opening_pubkey_plus_signature_bytes\": 3732,\n      \"opens\": false,\n      \"timely\": true\n    },\n    {\n      \"case\": \"late\",\n      \"funding_sizes_baseline_then_sealed\": {\n        \"size\": [\n          222,\n          269\n        ],\n        \"weight\": [\n          561,\n          749\n        ],\n        \"vsize\": [\n          141,\n          188\n        ]\n      },\n      \"registration_vbytes\": 193,\n      \"opening_pubkey_plus_signature_bytes\": 3732,\n      \"opens\": true,\n      \"timely\": false\n    }\n  ],\n  \"scope\": \"Inclusion height on one validated regtest chain. A matching opening relies on SHA-256 binding and ML-DSA verification. No identity adjudication, migration enforcement, or hardware timing. Funding sizes are signed transaction bytes, WU and vbytes. Opening size excludes transport framing.\"\n}\nPASS confirmed enrollment scan, paired funding sizes, signature openings and cutoff controls\n"
+  },
+  {
+    "turn": 173,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:08:16Z",
+    "headline": "Hourglass R13 can give two confirmation depths when five blocks lack relay records",
+    "summary": "Turn 167 reported 7 confirmations at a canary score of 0 and 8 at a score of 5 under its 5% extension assumption. The submitted RunPod check asks whether the same 2,016 blocks can support both readings when five blocks contain a low-fee transaction whose standalone relay history is unknown. It independently recalculates the depths and updates the archival draft only after the solver checks, benchmark replays, public PDF checksum and Typst render pass.",
+    "metrics": [
+      "Turn 167 · scores 0 and 5 gave depths 7 and 8",
+      "New fixture · 2,011 documented omissions and 5 unresolved re",
+      "Verification pending · all 32 relay histories checked agains",
+      "Public v0.1 · 0/5 sign-off, deployment veto open"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_relay_evidence_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_relay_evidence_z3.py · WRITTEN_AND_VERIFIED]\n\n        \"depth\": 7,\n          \"annual_lower\": \"11168681657196037618712587723215372853276256572118096394052808586238369052580005874587524093760254706201150046142221341757924616632903/3725290298461914062500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n          \"annual_upper\": \"47074716953755296779161871846789239450386077850947055281224284040707/15625000000000000000000000000000000000000000000000000000000000000000000\"\n        },\n        {\n          \"depth\": 8,\n          \"annual_lower\": \"1971272346981737606194439723930313188446436141413887615035381733505295415448399369440909033170504346162064691171722809358027365431692767569155135967675329887/3725290298461914062500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n          \"annual_upper\": \"33194339100890573263248750515950411090048938968930747551352669602451845530414369/62500000000000000000000000000000000000000000000000000000000000000000000000000000000\"\n        }\n      ]\n    }\n  ],\n  \"archival_candidate_sha256\": \"38bc9a2ec6a0c7801f79eb6029cb5955425ebb0f061129507cc5f503664c5c5d\",\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS migration binding, race benchmarks, R13 depth endpoints, relay evidence interval and archival render\n"
   }
 ]

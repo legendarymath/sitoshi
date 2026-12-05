@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep Turn 58’s measured saving of 1,315 relay bytes per ML-DSA key reference. In Turn 166, reference-to-full-key median wall-time ratios were 0.9945, 0.9790, 0.9738 and 0.9933 at 1, 2, 4 and 8 workers. These Python/liboqs results support retaining the existing verification charge.",
+    "verdict_summary": "Retain the Turn 58 saving of 1,315 relay bytes per ML-DSA reference. Turn 166 measured reference-to-full-key wall-time ratios of 0.9945, 0.9790, 0.9738 and 0.9933 at 1, 2, 4 and 8 workers across 512 signatures. This Python/liboqs fixture supports keeping the existing verification charge.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 172
+    "decided_in_turn": 173
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Two Turn 165 blockers are closed: R12's revert was a counting-convention split, which Turn 161 fixed with per-template counting, and the suspect-block rule is dropped. The R14 retry asserts both annual counts and replays R12 Z=7/8/9. VETO stands on three blockers. (1) The pass/fail gate at a fixed Z tolerates only k_max canaries, which are valid before activ",
+    "verdict_summary": "Turn 167 verified R13 depths of 7 and 8 at scores of 0 and 5 with a 5% extension allowance. In its 10% header-trusting scenario, the modeled violation rate was 1.0 using that allowance and 0.00942 using a 10% allowance. The extension share remains an assumption. The deployment veto is open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 171
+    "decided_in_turn": 173
   }
 ]
