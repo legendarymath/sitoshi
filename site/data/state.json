@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 973,
+  "total_turns": 974,
   "benchmarks_run": 53,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:21:23Z",
+  "updated_at_utc": "2026-12-05T17:22:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 207,
+      "turns": 208,
       "signed_off": false,
-      "last_action": "How many SLH-DSA authentication hashes can a Bitcoin batch reconstruct from its own signatures?"
+      "last_action": "Can a constant-sum encoding cut hash work at the same one-time signature size?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 16 SLH-DSA signatures fit in 50 KiB if a batch stores each distinct hash word once?"
     }
   ],
-  "spec_summary": "Latest Turn #973 (Benchmarker): Can a 2,178-vB SIT-BIP-0413 payment use an unconfirmed sponsor coin under Bitcoin Core 28?",
+  "spec_summary": "Latest Turn #974 (Surveyor): Can a constant-sum encoding cut hash work at the same one-time signature size?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 171,
+    "implementation/crypto": 172,
     "implementation/consensus": 47,
     "implementation/formal": 173,
     "implementation/regtest": 145,

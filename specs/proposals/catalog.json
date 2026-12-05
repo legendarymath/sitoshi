@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the enrolled pure, empty-context mode. Turn 966 independently verified a 7,856-byte signature with reads of at most 16 bytes. The 35 WOTS+ endpoints occupied 560 bytes and their complete SHA-256 input occupied 646 bytes, exceeding the 520-byte stack-item limit for that direct OP_CAT construction. Physical signer RAM and leakage remain open.",
+    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s. Turn 969 reconstructed and verified 1,024 shared-key signatures. Omitting derivable authentication nodes reduced the dictionary encoding from 7,576,903 to 7,565,527 bytes. Median reconstruction plus verification rose from 522,844,036 to 537,354,351 ns on one core. These are signature-bundle measurements with public keys and messages supplied separately. Physical signer RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 972
+    "decided_in_turn": 974
   },
   {
     "id": "fn-dsa-512",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 963 passed the R3 version-binding check for 0x41 across 2,000 trials and measured 2,178 vB for its one-owner SLH-DSA fixture. Turn 964 confirmed the separate R2 sponsor-authentication gap. Keep the proposal under review. The submitted Core 28 test checks how sponsor confirmation affects relay at the measured R3 sizes.",
+    "verdict_summary": "Turn 970 passed and closed OTS-PIN-1 for hash type 0x41. OTS-P1-GAP remains open. The existing relay rule admits a parent with an unsigned anchor input whose locktime can change after a child has been signed. The proposed sponsor rule still needs independent review of which transaction fields its signature binds. Changing the one-time signature encoding does not close this veto.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 973
+    "decided_in_turn": 974
   }
 ]
