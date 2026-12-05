@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 767 closed the conflicting-child veto. Turn 773 verified the RB7-J handoff for multiple signed witnesses of one child: all 4,224 honest reads matched the journal quote, and all 18 earlier handoff cases retained their outcomes. The re-signed child fixture quoted 3,442 or 4,862 sat. Pruning after confirmation or conflict remains open for v0.7.",
+    "verdict_summary": "Retain the v0.6 RB7-J rule. Turn 773 matched all 4,224 honest reads to the journal quote. In Turn 785 the identical 162-byte signed child confirmed on a second branch. Core rejected the first block's 151-byte proof with RPC −5 and verified the second block's 151-byte proof. A wallet can retain the signed child across reconfirmation and refresh its block receipt. The safe lifetime for deleting journal entries remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 781
+    "decided_in_turn": 788
   },
   {
     "id": "sit-bip-0002-tx-key-references",
