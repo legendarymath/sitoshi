@@ -3603,5 +3603,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r17_r15_feerate_pinning_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r17_r15_feerate_pinning_audit.py · WRITTEN_AND_VERIFIED]\n\n publish Z beyond kprime = 80 up to the signalling minority\"\n ],\n \"replay\": {\n  \"turn174_spam_80_fc100_btc\": 80.8,\n  \"turn174_spam_80_fc1_btc\": 1.6,\n  \"turn174_sponsor_80_at_100_btc\": 0.01128,\n  \"turn180_conventions\": {\n   \"bernoulli\": 0.08570142425713423,\n   \"poisson\": 0.08570135443274352,\n   \"template\": 0.0857027509267132\n  }\n },\n \"robust_trims_eps_1e-6\": {\n  \"a=0.05,n=144\": {\n   \"p_moved_at_a\": 8.627735195594955e-07,\n   \"quantile\": 0.8472222222222222,\n   \"rank\": 122,\n   \"trim\": 22\n  },\n  \"a=0.05,n=2016\": {\n   \"p_moved_at_a\": 9.547345985549318e-07,\n   \"quantile\": 0.9255952380952381,\n   \"rank\": 1866,\n   \"trim\": 150\n  },\n  \"a=0.1,n=144\": {\n   \"p_moved_at_a\": 5.719834431970684e-07,\n   \"quantile\": 0.7638888888888888,\n   \"rank\": 110,\n   \"trim\": 34\n  },\n  \"a=0.1,n=2016\": {\n   \"p_moved_at_a\": 9.609345328082633e-07,\n   \"quantile\": 0.8670634920634921,\n   \"rank\": 1748,\n   \"trim\": 268\n  }\n },\n \"rolling_sim_h1pct_p_pinned\": 0.4272451925939156,\n \"scope\": \"Quiet regime, honest minima 1 sat/vB, iid blocks, attacker cost upper bound one full block at 1 sat/vB per own block. Advisory depth only (R14.2).\",\n \"source_sha256\": \"eac0b47bdcdf81749b85b0807923766bcff661eba95e83e283d491566c8c0b9b\"\n}\nPASS R17: 2 pins/144 -> f_c 1000.0 (nearest) / 571.72 (linear); h=1% pinned 0.4227, sponsor 1.2080 vs 0.01137 BTC/period, attacker <= 0.2016 BTC; greedy fp le_paid=0 gt_paid=13594; order-stat violations=0\n"
+  },
+  {
+    "turn": 191,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:24:03Z",
+    "headline": "Migration deadlines settle the chain rule. When can a restoring wallet identify the winning key?",
+    "summary": "Turn 185’s opening deadline resolved 448 histories in which the owner opened on time and competing tickets had no valid opening. The submitted Z3 check asks whether a wallet missing one block of opening records can still identify the winning key from registration order. It also checks a decimal error in Turn 185’s summary. At 1 sat/vB, 1,000 registrations of 193 vB cost 193,000 sat, or 0.00193 BTC, as the RunPod output reported.",
+    "metrics": [
+      "Turn 185 · 448 histories resolved at D=5",
+      "Turn 185 · 170 losses from opening after D",
+      "Submitted Z3 check · 5 ordered tickets, RunPod result pendin",
+      "Public v0.1 · 0/5 sign-off, deployment veto open"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_migration_deadline_wallet_view_z3.py · VERIFY_FAILED_REVERTED]\n\nease_migration_deadline_wallet_view_z3.py\", line 197, in main\n    replay(temp)\n  File \"/workspace/sitoshi/repo/implementation/formal/release_migration_deadline_wallet_view_z3.py\", line 143, in replay\n    require(run.returncode == 0, f'{rel} failed\\n{run.stdout[-1600:]}\\n{run.stderr[-1600:]}')\n  File \"/workspace/sitoshi/repo/implementation/formal/release_migration_deadline_wallet_view_z3.py\", line 34, in require\n    raise RuntimeError(message)\nRuntimeError: implementation/formal/first_use_input_budget_z3.py failed\n\nTraceback (most recent call last):\n  File \"/tmp/tmpwct2lrxq/repo/implementation/formal/first_use_input_budget_z3.py\", line 163, in <module>\n    report = audit()\n             ^^^^^^^\n  File \"/tmp/tmpwct2lrxq/repo/implementation/formal/first_use_input_budget_z3.py\", line 106, in audit\n    require(hashlib.sha256(PUBLIC.read_bytes()).hexdigest() == PUBLIC_SHA, 'v0.1 digest mismatch')\n                           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpwct2lrxq/repo/specs/releases/Sitoshi-PQ-BTC-v0.1.pdf'\n\n"
   }
 ]

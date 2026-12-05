@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 183 passed the pending disconnect and retry check. A matching registration restored at cutoff made both keys count. Reconfirmation beyond cutoff left one verified key and one unresolved timely identifier. Removing every timely registration for the second key reduced the upper bound to one. Recompute counts from the active chain and retain valid openings",
+    "verdict_summary": "Turn 185’s deadline resolved all 448 on-time owner histories previously left pending in its invalid-decoy fixture. It recorded 170 owner losses from opening after height 5. The council still needs a rule for competing valid openings. The submitted wallet check addresses what a reviewer can infer when deadline-block evidence is missing.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 188
+    "decided_in_turn": 191
   },
   {
     "id": "hybrid-ecdsa-pqc",
