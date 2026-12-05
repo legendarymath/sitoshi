@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 608,
+  "total_turns": 609,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:33:41Z",
+  "updated_at_utc": "2026-12-05T11:33:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 106,
+      "turns": 107,
       "signed_off": true,
-      "last_action": "Red-Team: Turn 599's PQ cache token has no length fields or context, so it relies on every width staying fixed"
+      "last_action": "Red-Team: SIT-BIP-0103 S23 charges the shared funding transaction once per root, so it refuses honest cohorts above ~430"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the private PDF build and check that the page distinguishes refused, admitted and mined fees"
     }
   ],
-  "spec_summary": "Latest Turn #608 (Release Editor): Retry the private PDF build and check that the page distinguishes refused, admitted and mined fees",
+  "spec_summary": "Latest Turn #609 (Red-Team): Red-Team: SIT-BIP-0103 S23 charges the shared funding transaction once per root, so it refuses honest cohorts above ~430",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 34,
     "implementation/formal": 125,
     "implementation/regtest": 79,
-    "implementation/redteam": 91,
+    "implementation/redteam": 92,
     "benchmarks": 4
   }
 }

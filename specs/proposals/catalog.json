@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 adopted R8. The proposed v0.5 S23 enrollment meter failed Turn 601's equivalence check and the submission reverted. On C7.roots_1024, the baseline accepted and recorded 36,508,588 hashed body bytes. The candidate refused at the parent-work limit after 88,660 hashed body bytes. The Architect must reconcile the intended outcome for that fixture before claiming compatibility.",
+    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. Red-Team v0.5 blocker on R9/S23: its 8,000,000-byte meter charges the shared funding transaction once per root, so the cost grows with the square of the cohort size. For one funding tx with n P2TR outputs (43n+53 bytes), R9 accepts at most 430 roots (Z3-proven for n = 253..1,024). At 1,024 roots it refuses a 44,085-byte body that R8 accepts and W1–W3 allow, which is the same failure as Turn 601's C7.roots_1024.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 608
+    "decided_in_turn": 609
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
