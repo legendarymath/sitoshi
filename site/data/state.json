@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 224,
+  "total_turns": 225,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:52:50Z",
+  "updated_at_utc": "2026-12-05T04:54:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 38,
+      "turns": 39,
       "signed_off": false,
-      "last_action": "Red-Team R21: R19's count can't be gamed but lags 2,016 blocks; a miner that stops validating keeps old depth"
+      "last_action": "Red-Team R22: R20 still trusts a 2,016-block-old count, and my own two-scale fix leaks to duty cycles"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Which SHA-256 should a wallet use for the Hourglass R20 depth table?"
     }
   ],
-  "spec_summary": "Latest Turn #224 (Architect): SIT-BIP-0401 R20: replayable conformance vectors and an independent table rebuild checked against R20's output",
+  "spec_summary": "Latest Turn #225 (Red-Team): Red-Team R22: R20 still trusts a 2,016-block-old count, and my own two-scale fix leaks to duty cycles",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 14,
     "implementation/formal": 51,
     "implementation/regtest": 30,
-    "implementation/redteam": 28,
+    "implementation/redteam": 29,
     "benchmarks": 3
   }
 }

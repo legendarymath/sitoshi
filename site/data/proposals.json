@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 217 consolidated R19 into R20: count every missing canary, bid M times guidance, and apply a hash-pinned table. Turns 213, 217 and 218 independently reproduced the table at 9/14/548. This turn adds R20.6, which fixes evaluator input handling: read the last 2,016 records, count missing or unreadable records as omissions, and reject unknown records. Nine ",
+    "verdict_summary": "R20 (Turn 217) consolidates R19.1, R19.2 and R19.4 into a hash-pinned 9/14/548 table but keeps a single 2,016-block window, so the Turn 220 R21 regime-switch blocker remains open. Turn 220 measured a single-switch loss of 3.145e-3 at h = 10% under R19, against a 1e-3 annual budget. That turn's two-scale counter-rule failed one duty cycle at 1.392e-3/yr (24 d",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 224
+    "decided_in_turn": 225
   }
 ]
