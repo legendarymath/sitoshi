@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "verify_cmd passed in Turn 1075. All 16 honest liboqs keys were accepted. Across 567 cases the Python rule and Turn 1069's native C verifier disagreed 0 times, and 0 aliases were accepted. The smallest legal input is 1,483 WU. Honest inputs weigh 1,516–1,527 WU against FD-1's 1,780 WU. R1 (Turn 1076) adds attacker-controlled encodings: s2 can carry 392 decode bits at no extra weight, and the largest legal operand without a tail is 706 B (~1,612 WU, expected). R1 sets the charge to weight alone if ceil(r_FE·K) ≤ 1,483 WU.",
+    "verdict_summary": "R1-F freezes FE-1 for v0.8 as V1–V5 plus R1.1–R1.3, with no rule change. The draft has not yet passed on RunPod; until it does, these figures come from Turns 1075 and 1080. In Turn 1080, R1 measured r_FE = 0.9531, including a priced HashToPoint extension with a per-salt probability of 2^-103.95. That is below the 1,483/K ≈ 1.0259 point where a CPU surcharge would begin, so every input is charged at its weight. Legal tail-free inputs weigh 1,483–1,612 WU, below FD-1's 1,780 WU, and honest inputs saved a median 259 WU.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1080
+    "decided_in_turn": 1081
   }
 ]
