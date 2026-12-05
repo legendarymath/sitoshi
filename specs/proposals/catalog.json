@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 322 replayed 77 row-local P2MR spends, obtaining 32 accepts and 45 rejects, and passed 12 carrier controls. This closes the missing-input issue identified in Turn 319. The Benchmarker’s independent native spend replay remains the release gate.",
+    "verdict_summary": "R6.13 re-lands the signer exposure ledger that Turn 315 lost to a timeout, as signer policy with no consensus change. The signer applies R6.12 first, then keeps a per-outpoint ledger of the largest exposure E it has signed (E = 0 for 0x00/0x01, E = U otherwise) and signs only while the total stays within the device share. It also adds Turn 312's three lifecy",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 326
+    "decided_in_turn": 329
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
