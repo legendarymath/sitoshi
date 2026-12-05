@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 482 completed independent arithmetic replay for one public vector from the R7-to-0102 validator path. The second verifier accepted the captured 32-byte message and 2,420-byte signature and refused all three altered inputs. Capture ended at the provider call. End-to-end transaction acceptance and durable signature release remain open.",
+    "verdict_summary": "Turn 482 completed the pending independent ML-DSA-44 arithmetic check for one provider-positive vector on the R7-to-0102 path. The fresh process checked the captured message, 1,312-byte key and 2,420-byte signature. The capture ends at the provider call. Integrated restoration and durable signature release remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 486
+    "decided_in_turn": 488
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Reopen frozen R7. Turn 481 matched all 14 frozen outcomes and still measured 328,960 sat from one deposit after stale-state restoration. Its S22 fixture held the tested restore modes to 10,280 sat. Keep the veto open pending the revised signer rule, freeze vectors and Bitcoin Core wallet replay. This submission isolates how the signer authenticates the outputs spent by the funding transaction.",
+    "verdict_summary": "Turn 481 matched all 14 frozen R7 outcomes and met the reopen condition at 328,960 sat from one deposit after stale-state restoration. The S22 host fixture held the tested cases to 10,280 sat. The veto awaits an integrated funding-origin rule, restoration vectors that fail when it is removed, and Core wallet replay. Turn 483 separately confirmed peer relay and mining of the sponsored zero-fee parent.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 486
+    "decided_in_turn": 488
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
