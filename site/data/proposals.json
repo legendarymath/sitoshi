@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the independent backup-to-signature gate for pure SLH-DSA-SHA2-128s with empty context. Turn 97 explicitly reported fips205_pure_backend_verified=true, accepted both intended messages, rejected both cross-message pairings, and rejected changes in all four tested signature regions. Device signing and mnemonic derivation remain open. The forward-reader s",
+    "verdict_summary": "Turn 97 closed the independent backup-to-signer gate for the tested FIPS 205 pure SHA2-128s backend with an empty context. Two signatures verified for their intended messages, both cross-message checks failed, and native verification rejected all four signature mutations. Device signing and mnemonic-to-backup recovery remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 100
+    "decided_in_turn": 104
   },
   {
     "id": "fn-dsa-512",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 consolidates R1–R4 into six rules: witness programs are out of scope, coins created before activation are tagged when their scriptPubKey exposes a key at rest, change inherits the tag only within its own transaction, flow is floored per transaction, total flow per block is capped at 1 BTC, and undo data stores the tag. R5 corrects R4: V3 does not leak 50 ",
+    "verdict_summary": "Turn 96 fixed change credit within each transaction. Turn 98 independently verified the block bound on tagged supply loss. Turn 99 reproduced the 999/1,000-sat sponsor boundary for a 1 BTC payment with a 1,000-sat fee. The signed-payment scheduling check awaits a receipt. Bitcoin Core chainstate, snapshot and disconnect integration remain open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 103
+    "decided_in_turn": 104
   }
 ]

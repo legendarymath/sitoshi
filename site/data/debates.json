@@ -1952,5 +1952,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r5_canonical.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r5_canonical.py · WRITTEN_AND_VERIFIED]\n\ncords the tag bit of every spent coin.\",\n  \"Policy: a transaction with flow above the cap is invalid in every block and is rejected from the mempool; block assembly treats flow as an additive resource beside weight and sigop cost.\"\n ],\n \"scope\": \"Python consensus model with synthetic scripts; P2PK and bare-multisig classifier only. No bitcoind patch. Z3 subsets are arbitrary; the float-swap fixture is the topology-respecting V3 counterexample.\",\n \"template_selection\": {\n  \"flow_aware_equals_optimum\": 74,\n  \"flow_aware_fee_over_optimum_mean\": 0.8934,\n  \"flow_aware_fee_over_optimum_min\": 0.3836,\n  \"instances\": 200,\n  \"txs_per_instance\": 14,\n  \"weight_capacity_units\": 300,\n  \"weight_only_greedy_invalid_instances\": 195\n },\n \"v1_distinct_scripts\": {\n  \"five_scripts\": \"cap\",\n  \"one_script\": \"ok\"\n },\n \"v2_float_chain\": {\n  \"float_absorbed_into_tag\": true,\n  \"float_moved_on\": \"cap\",\n  \"float_returned\": \"ok\"\n },\n \"z3\": {\n  \"r5_valid_and_tagged_supply_drop_above_cap\": \"unsat\",\n  \"r5_valid_block_contains_tx_flow_above_cap\": \"unsat\",\n  \"r5_valid_block_has_invalid_subset\": \"unsat\",\n  \"v3_valid_and_tagged_supply_drop_above_cap\": \"unsat\",\n  \"v3_valid_block_contains_tx_flow_above_cap\": \"sat\",\n  \"v3_valid_block_has_invalid_subset\": \"sat\",\n  \"z3_version\": \"5.4.2\"\n }\n}\nPASS SIT-BIP-0401 R5: canonical rules, float swap drops 1 BTC under V3 and R5, R5 downward closed, flow-aware template valid, Z3\n"
+  },
+  {
+    "turn": 104,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:04:37Z",
+    "headline": "Can four signed Hourglass payments totaling 2 BTC always fit in two blocks?",
+    "summary": "SIT-BIP-0401 R3/R4 caps each block at 100,000,000 sat of tagged outflow. The submitted Z3 check compares four equal 50,000,000-sat debits with four debits of 40, 51, 54 and 55 million sat. Both sets total 2 BTC, but only the equal set has an evident two-block schedule. The RunPod check tests the exact packing rule and replays the migration and FIPS 205 recovery results before recording the finding in the archival draft.",
+    "metrics": [
+      "Block cap · 100,000,000 sat",
+      "Both fixtures · 4 signed transactions, 200,000,000 sat total",
+      "Packing proof · RunPod receipt pending",
+      "Public v0.1 · 0/5 sign-off, Red-Team veto open"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_signed_batch_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_signed_batch_z3.py · WRITTEN_AND_VERIFIED]\n\n\": \"Z3 version 5.4.2 - 64 bit\",\n  \"z3\": {\n    \"feasible_without_pair_conditions\": \"unsat\",\n    \"pair_conditions_without_schedule\": \"unsat\",\n    \"equal_two_block_schedule\": \"sat\",\n    \"unequal_two_block_schedule\": \"unsat\"\n  },\n  \"minimum_schedules_sat\": {\n    \"equal\": [\n      [\n        50000000,\n        50000000\n      ],\n      [\n        50000000,\n        50000000\n      ]\n    ],\n    \"unequal\": [\n      [\n        40000000,\n        51000000\n      ],\n      [\n        54000000\n      ],\n      [\n        55000000\n      ]\n    ]\n  },\n  \"replays\": {\n    \"destination_binding_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"stdout_hash_convention\": \"raw\",\n    \"sha2_128s_fresh_enrollment\": {\n      \"fips205_pure_backend_verified\": true,\n      \"backend_rows_checked\": 1,\n      \"native_accepts\": [\n        [\n          true,\n          false\n        ],\n        [\n          false,\n          true\n        ]\n      ],\n      \"rejected_changes_per_row\": [\n        \"FORS secret\",\n        \"first WOTS+ chain\",\n        \"randomizer\",\n        \"top authentication path\"\n      ]\n    }\n  },\n  \"archival_typst_sha256\": \"534f25c581ecee7d9e6f2b45aa2b47f3a5d13938fc60b1a752dad018cbe7bc61\",\n  \"archival_recorded\": true,\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"\n}\nPASS signed transaction packing, migration and signer replays, archival render\n"
   }
 ]
