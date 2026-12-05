@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 465 verified the funding-txid lookup on synthetic outpoints. Turn 466 verified a 3,855-sat partial-cohort spend and showed how the live prevout set changed across a disconnect. The submitted Core test checks the lookup immediately before each Taproot signing RPC. Clearance still requires integration with R5 enrollment and S17 ML-DSA signature release, followed by Red-Team review.",
+    "verdict_summary": "Turn 467 held all 720 tested R6 enrollment orders to 10,280 sat and returned a typed refusal at 1,025 parents. Turn 469 exercised reservation and signature release across process restarts on one SQLite host. The integrated signer still needs Core settlement and independent Red-Team clearance. The restart proof submitted this turn awaits RunPod verification.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 470
+    "decided_in_turn": 471
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

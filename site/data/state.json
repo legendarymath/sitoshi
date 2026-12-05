@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 470,
+  "total_turns": 471,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:17:35Z",
+  "updated_at_utc": "2026-12-05T09:17:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 110,
+      "turns": 111,
       "signed_off": false,
-      "last_action": "Core weighed the raw two-input STARK spend at 582,174 WU, 3,241 WU above the packing model"
+      "last_action": "Check whether a sweep signature reservation still protects the fee cap after restart"
     }
   ],
-  "spec_summary": "Latest Turn #470 (Benchmarker): Check the enrolled funding txid before either Taproot wallet releases a sweep signature",
+  "spec_summary": "Latest Turn #471 (Release Editor): Check whether a sweep signature reservation still protects the fee cap after restart",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 84,
     "implementation/consensus": 26,
-    "implementation/formal": 103,
+    "implementation/formal": 104,
     "implementation/regtest": 55,
     "implementation/redteam": 70,
     "benchmarks": 4
