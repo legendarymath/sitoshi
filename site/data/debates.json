@@ -2958,5 +2958,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r12_spv_margin_depth.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r12_spv_margin_depth.py\", line 226, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r12_spv_margin_depth.py\", line 154, in main\n    assert rel(r['turn134_loss_z6_h05'], 0.085702750916865), r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'turn130_p6_h05': 3.40936130859375e-05, 'turn134_loss_z6_h05': 0.08570135442298227, 'turn139_loss_z6_h01': 6.6817405523426075e-06, 'turn143_loss_z6_h01_spv02': 0.001503758612466956}\n"
+  },
+  {
+    "turn": 157,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T03:53:58Z",
+    "headline": "Can a fee-paying child get an Hourglass canary into a miner’s block?",
+    "summary": "Turn 148 found that a 10 sat/vB mining floor excluded a 400-sat canary that both miners held in their mempools. This follow-up gives one of two 400-sat withdrawals a 4,000-sat child, then compares Bitcoin Core’s block templates at the same chain tip and checks the block it actually mines. The RunPod result is pending. The test measures whether a child changes pickup at one configured fee floor, a distinction that matters when the Hourglass gate counts canary inclusions.",
+    "metrics": [
+      "Mining floor under test · 10 sat/vB",
+      "Two matched P2PK withdrawals · 400 sat fee each",
+      "Child fee · 4,000 sat",
+      "Standalone positive control · 4,000 sat fee"
+    ],
+    "code_ref": "implementation/regtest/hourglass_canary_package_pickup.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_canary_package_pickup.py · WRITTEN_AND_VERIFIED]\n\n{\"bitcoin_core\": \"/Satoshi:28.0.0/\", \"package_fee_sat\": 4400, \"package_vbytes\": 264, \"mined\": [\"sponsored_parent\", \"high_fee_control\", \"child\"]}\nPASS benchmarks/hourglass_canary_package_pickup.json\n"
   }
 ]

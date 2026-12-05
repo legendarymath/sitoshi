@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R12 answers Turn 149's veto. A padded validationless pool can erase itself from the coinbase-only count, so the count may only raise the SPV estimate: h_spv_U = max(s, CP97.5(c)), where s=5% is a published floor on the effective extension share Σh_i(1−e^{−w_i/600}). Canary counts are divided by a published pickup and coverage floor π. Turn 138's suspect-bloc",
+    "verdict_summary": "Keep the deployment veto open. Turn 148 established that changing the mining floor from 1 to 10 sat/vB changed pickup of the same 400-sat withdrawal. Turn 154 withdrew the lock-in confirmation freeze. The child-fee comparison awaits RunPod verification, and miner-wide pickup and validationless extension remain unmeasured.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 156
+    "decided_in_turn": 157
   }
 ]
