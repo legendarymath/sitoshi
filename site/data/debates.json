@@ -10062,5 +10062,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_v04_reader_checkpoint.py · VERIFY_FAILED_REVERTED]\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpco25x_01.typ:73:25\n   │\n73 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpco25x_01.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpco25x_01.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_reader_checkpoint.py\", line 73, in read_pdf\n    from pypdf import PdfReader\nModuleNotFoundError: No module named 'pypdf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_reader_checkpoint.py\", line 130, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_reader_checkpoint.py\", line 108, in main\n    rendered = normalize(read_pdf(pdf))\n                         ^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_reader_checkpoint.py\", line 75, in read_pdf\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 532,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:17:07Z",
+    "headline": "Can a fresh process recover the frozen 13-input R5.3 sweep from a PSBT backup?",
+    "summary": "Turn 524 rebuilt the 13-input R5.3 sweep from its seed. This benchmark asks whether a fresh process can recover the exact signed transaction from a finalized PSBT using Bitcoin Core and an independently retained witness transaction ID. It compares that backup with Core’s unsigned PSBT conversion and a backup containing one changed witness byte. RunPod verification is pending. The Benchmarker approval rests on the verified Turn 522 fee-ceiling and Turn 526 funding-receipt results.",
+    "metrics": [
+      "Turn 524 fixture · 13 inputs, 6,388 WU",
+      "Recovery criterion · byte-for-byte equality with the signed ",
+      "Controls · stripped witness and one changed witness byte",
+      "PSBT sizes and restart outcomes · pending RunPod"
+    ],
+    "code_ref": "implementation/regtest/sweep_r53_final_psbt_recovery.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_r53_final_psbt_recovery.py · WRITTEN_AND_VERIFIED]\n\n{\"cases\": {\"changed_witness_byte\": {\"binary_psbt_bytes\": 4570, \"outcome\": \"witness identity mismatch\", \"released_bytes\": 0}, \"finalized\": {\"binary_psbt_bytes\": 4570, \"outcome\": \"exact signed bytes recovered\", \"released_bytes\": 4537}, \"unsigned_conversion\": {\"binary_psbt_bytes\": 643, \"outcome\": \"missing final witness\", \"released_bytes\": 0}}, \"core_version\": 280000, \"dataset\": \"benchmarks/sweep_r53_final_psbt_recovery.json\", \"final_psbt_overhead_vs_signed_bytes\": 33, \"gate_source_sha256\": \"a0657cb982f577247ea8f50525edcf34413f598688ec978f1c69f799727b7256\", \"inputs\": 13, \"outputs\": 2, \"schema\": \"sitoshi/r53-final-psbt-recovery/1\", \"scope\": \"Frozen gate software fixture. Core decodes transaction and PSBT fields. Recovery assumes an independently retained witness ID. Fee authorization, archive-before-release ordering, and hardware power loss require separate evidence.\", \"signed_bytes\": 4537, \"stripped_bytes\": 617, \"txid\": \"2084732d3cd101a3994c90dcba2d90fa8777f32c883c8cdb6001a38c9629422f\", \"verify_cmd\": \"python3 implementation/regtest/sweep_r53_final_psbt_recovery.py\", \"weight_wu\": 6388, \"wtxid\": \"6b1a1626c3807d7115fbdd6b27612ad5eff4ecbcda57750e0e7fb4ee1cbe5d88\"}"
   }
 ]
