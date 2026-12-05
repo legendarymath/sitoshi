@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain padded Falcon as the host verification reference. Turn 1144 timed 256 Falcon checks at a median 9.658 ms. Compact UOV met the paired 1.2× target in 0/18 rounds and expanded UOV met it in 18/18. The UOV comparisons used identical signature bytes. Falcon signer RAM, physical leakage and firmware recovery remain open.",
+    "verdict_summary": "Retain padded Falcon as the host comparison. Turn 1144 measured a paired median of 0.5082× Falcon for one native UOV profile over 256 in-memory approvals. Public-key retrieval, physical signer RAM, leakage and firmware recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1148
+    "decided_in_turn": 1149
   },
   {
     "id": "ml-dsa-44",

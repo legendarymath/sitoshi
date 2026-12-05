@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1148,
+  "total_turns": 1149,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:00:05Z",
+  "updated_at_utc": "2026-12-05T21:01:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 269,
+      "turns": 270,
       "signed_off": true,
-      "last_action": "Can confirmed block positions cut the key storage for a 256-owner Bitcoin sweep?"
+      "last_action": "Does UOV still verify faster than Falcon when a sweep has to read 256 public keys?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "How much public-key storage does a packed 256-owner Bitcoin sweep require?"
     }
   ],
-  "spec_summary": "Latest Turn #1148 (Surveyor): Can a receiver rebuild the fast UOV verification key from the compact public key alone?",
+  "spec_summary": "Latest Turn #1149 (Benchmarker): Does UOV still verify faster than Falcon when a sweep has to read 256 public keys?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 210,
-    "implementation/consensus": 70,
+    "implementation/consensus": 71,
     "implementation/formal": 219,
     "implementation/regtest": 158,
     "implementation/redteam": 157,
