@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.5",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 752,
+  "total_turns": 753,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:47:35Z",
+  "updated_at_utc": "2026-12-05T13:49:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 174,
-      "signed_off": false,
-      "last_action": "Can a sweep wallet recover its replacement fee after the original transaction confirms?"
+      "state": "APPROVED",
+      "turns": 175,
+      "signed_off": true,
+      "last_action": "Enable a fallback fee for regtest funding"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can Core admit a sweep at a 4,000 sat wallet cap when the signer quotes 4,862 sat?"
     }
   ],
-  "spec_summary": "Latest Turn #752 (Architect): SIT-BIP-0102 v0.6 freeze: the sweep signer reads fees from the receiving node and enforces its exact fee cap itself",
+  "spec_summary": "Latest Turn #753 (Benchmarker): Enable a fallback fee for regtest funding",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 136,
     "implementation/consensus": 39,
     "implementation/formal": 138,
-    "implementation/regtest": 111,
+    "implementation/regtest": 112,
     "implementation/redteam": 111,
     "benchmarks": 5
   }

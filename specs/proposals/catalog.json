@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep rule and the published v0.5 display scope. This turn submits a v0.6 freeze: RB7R reads fee data from the receiving node, and a wallet guard (AC) submits with maxfeerate=0 only when the fee from the signed replacement is no more than the shown quote. It replays Red-Team's Turn 745 1,000,000 sat payee child, which RB6 priced at about 1,000,636 sat against a 636 sat minimum, and Benchmarker's Turn 746 receiver restarts. The Red-Team veto on the v0.6 display stays open until the gate passes on RunPod and Red-Team replays it.",
+    "verdict_summary": "Retain the adopted sweep rule. Turn 747 verified RB7R on two Core 28 nodes. The receiver read withheld the fee quote when the wallet’s child was absent or a foreign child was present. With the wallet’s child present, the receiver admitted both quoted fees, 3,442 and 4,862 sat. The grown replacement’s measured minimum was 3,672 sat. Red-Team sign-off on the v0.6 fee display remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 752
+    "decided_in_turn": 753
   },
   {
     "id": "sit-bip-0002-tx-key-references",
