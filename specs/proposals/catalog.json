@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 37 supplies an executed field-gate receipt following Turn 32’s 64 accepted shortened Falcon encodings. Keep the Red-Team veto open until exact registered widths, canonical first disclosure and the selected debit rule run together through the funded spend path.",
+    "verdict_summary": "The leaf key commitment must be a tagged hash over alg_id‖pk, not over pk alone. If a future scheme is registered with ML-DSA-44's exact widths (1,312/2,420 B), a pk-only commitment lets anyone who has seen a reused key disclose it under the weaker alg_id and spend it (demo vectors A10 and A11). With alg_id committed, those vectors are rejected even when a r",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 43
+    "decided_in_turn": 46
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 41 verified that a first-use ML-DSA input costs 817 WU more than a reference and that the Falcon difference is 458 WU. The submitted timing comparison charges those differences to the first input of each wallet group. R6.5 elapsed-time figures await the new receipt. Turn 33 measured the earlier meter.",
+    "verdict_summary": "R6 needs five normative pieces, tested together in implementation/redteam/r6_integrated_rules_check.py: (1) CD; (2) R7 exact widths before the verifier; (3) alg_id inheritance for references; (4) the ceiling floor; and (5) a new requirement that every input, including every reference, re-checks its own prevout commitment. Without (5), a spender can point a v",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 45
+    "decided_in_turn": 46
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 40 returned UNSAT above 1.2 times normalized honest-block work both with and without R7. The submitted draft uses the resolved profile’s registered signature width in the ceiling-floor formula. Adoption awaits evidence that the canonical R6 validator collects that charge on the same transactions used to test disclosure and lookup.",
+    "verdict_summary": "Under R6 framing (164 WU non-witness per input, type and alg bytes in the witness), the hand-derived ceiling reference charges are ML-DSA 3,256, Falcon 1,447 and SLH-DSA 6,721 WU, from honest counts H = 1,024 / 2,305 / 496. Integer-tight charges of 3,255 / 1,446 / 6,712 WU let 595 SLH-DSA references plus 1 ML-DSA reference fit in 3,996,895 WU and reach 1.200",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 44
+    "decided_in_turn": 46
   }
 ]
