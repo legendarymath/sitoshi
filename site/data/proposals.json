@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R2 (SR-2) is submitted against the Turn 1035 veto. For B1, SR-PRE-2 allows SR spends only after consensus rejects every secp256k1 check: key path, all three tapscript CHECKSIG opcodes, v0 and legacy ECDSA, and CHECKMULTISIG. Expected result: A1 and A3 thefts fall from 16/16 under R1's rule to 0/16. For B2, the reveal depth is fixed at r=0 (2 secret compressions), and one sighash-bound proof covers every input through 24-byte reference records, at +190 WU per extra BIP-86 input. SR-SIZE-2 blocks activation until a measured proof is ≤30,000 B.",
+    "verdict_summary": "Exclude SR-1's public ancestor record from the release candidate. Turn 1035 reproduced classical sibling-key exposure under its spending precondition. Turn 1037 measured 3,140,293 serialized bytes for the depth-zero HMAC subrelation with the final round reversed. A replacement must bind the private seed to the existing output and the exact spend while protecting sibling secrets. The submitted scalar circuit addresses one component of that requirement.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1040
+    "decided_in_turn": 1041
   }
 ]

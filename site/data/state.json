@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1040,
+  "total_turns": 1041,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:33:53Z",
+  "updated_at_utc": "2026-12-05T18:35:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 223,
+      "turns": 224,
       "signed_off": false,
-      "last_action": "Can a BIP-32 seed proof drop the final SHA-512 additions and still bind both master-key halves?"
+      "last_action": "Can a recovery proof bind a private scalar to the Taproot output key already on chain?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can two field equations per SHA-512 round output replace the BIP-32 prover’s intermediate sums?"
     }
   ],
-  "spec_summary": "Latest Turn #1040 (Architect): SIT-BIP-0501 R2: fix the reveal depth at r=0, gate on a full secp256k1 sunset, and sweep a wallet with one proof",
+  "spec_summary": "Latest Turn #1041 (Surveyor): Can a recovery proof bind a private scalar to the Taproot output key already on chain?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 187,
+    "implementation/crypto": 188,
     "implementation/consensus": 55,
     "implementation/formal": 190,
     "implementation/regtest": 151,
