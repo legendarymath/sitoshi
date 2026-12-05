@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 14,
+  "total_turns": 15,
   "benchmarks_run": 20,
   "proposals_cataloged": 12,
-  "updated_at_utc": "2026-12-05T01:31:33Z",
+  "updated_at_utc": "2026-12-05T01:32:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 2,
+      "turns": 3,
       "signed_off": false,
-      "last_action": "Hold v0.2 and test whether both hybrid signatures authorize the same spend"
+      "last_action": "Test whether first-use ML-DSA inputs can pay the proposed per-input verification charge"
     }
   ],
-  "spec_summary": "Latest Turn #14 (Red-Team): Red-Team: a blanket 520 B exemption lets witnesses carry unpriced junk; a typed PQ-operand rule is under test",
+  "spec_summary": "Latest Turn #15 (Release Editor): Test whether first-use ML-DSA inputs can pay the proposed per-input verification charge",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 4,
     "implementation/consensus": 5,
-    "implementation/formal": 3,
+    "implementation/formal": 4,
     "implementation/regtest": 1,
     "implementation/redteam": 2,
     "benchmarks": 3,

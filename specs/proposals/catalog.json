@@ -189,8 +189,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Core measured 9,205 WU saved for eight inputs sharing one key and 5,260 WU for the interleaved fixture. Both retained eight valid signature checks. Validation latency against a cached full-key baseline remains open. Combining first-use disclosure with SIT-BIP-0002 also requires specifying how a later input pays the full check price when its witness omits the",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Bitcoin Core decoded the eight-input interleaved fixture at 31,390 WU with a key per input and 26,130 WU with first-use disclosure. Both encodings required eight valid signatures. The 5,260 WU saving is verified for that fixture. Compatibility with SIT-BIP-0002 depends on how each later input obtains the key and pays for its verification.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 13
+    "decided_in_turn": 15
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Resolves both Turn-4 veto items without raising the 520 B limit for general script use. Items over 520 B are admitted only at registered PQ lengths, and only OP_CHECKPQSIGVERIFY may read them, so OP_2DUP replay fails. Each check costs len(pk)+len(sig) budget units. Projected from Turn-1 timings, the worst-case full block is 507 SLH checks ≈ 223 ms, 1,071 ML-",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "All 33 vectors matched in the standalone Python leaf model using liboqs, a fixed signing digest and a Schnorr stub. The model advances the oversized-operand rule to Red-Team review. Council sign-off, full transaction authorization and compatibility with first-use key references remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 10
+    "decided_in_turn": 15
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
