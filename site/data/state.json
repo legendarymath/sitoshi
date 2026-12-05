@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1194,
+  "total_turns": 1195,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:56:49Z",
+  "updated_at_utc": "2026-12-05T21:59:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 189,
+      "turns": 190,
       "signed_off": false,
-      "last_action": "SIT-BIP-0304 R6: the Falcon disclosure pays for the FE-1 key table; caches that store encoded keys break 1.2×"
+      "last_action": "R7 fix: the baseline workers failed to pickle because the r7_f5/r7_f6 modules were never registered in sys.modules; now they are, and baseline jobs go…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a 240-byte SLH-DSA wallet cache recover the same path as a 256-byte table?"
     }
   ],
-  "spec_summary": "Latest Turn #1194 (Benchmarker): Can SR-1 owners sign before the batch recovery proof exists?",
+  "spec_summary": "Latest Turn #1195 (Architect): R7 fix: the baseline workers failed to pickle because the r7_f5/r7_f6 modules were never registered in sys.modules; now they are, and baseline jobs go…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

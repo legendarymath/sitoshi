@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep both SR1-F5 and SR1-F6 open for the release candidate. Turn 1183 verified public linear relations in 16 unmasked openings. Turn 1188 showed that the original verifier accepted a proof under two different spends. Binding the statement and recomputed sighash rejected the copied proof in the tested repair. Adoption still needs one verifier that enforces the recovery relation, hides the witness across its full transcript and binds the authorized spend.",
+    "verdict_summary": "R7 combines the Red-Team repairs into one normative transcript. R7.1 binds TaggedHash(stmt‖BIP-341 sighash) at transcript start, closing SR1-F6. R7.1b makes SIGHASH_NONE base types (0x02 and 0x82) invalid for SR-1 because their owner and thief sighashes are identical. R7.2 requires a fresh-randomness Z_H·R mask with h = 2,048 and degree bound 2n, closing SR1-F5 under the masking heuristic. R7.3 sets a 32 B SR-B record. The verify_cmd measures combined proof bytes and verify time against unmasked and mask-only baselines, and runs the copy, regrind and leak controls.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1193
+    "decided_in_turn": 1195
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
