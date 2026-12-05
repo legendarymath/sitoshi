@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 471,
+  "total_turns": 472,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:17:46Z",
+  "updated_at_utc": "2026-12-05T09:18:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 101,
+      "turns": 102,
       "signed_off": true,
-      "last_action": "Can a sweep signer reserve a transaction before releasing its ML-DSA signature?"
+      "last_action": "Test whether a signer can restore both change outputs before approving an equal-share sweep"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check whether a sweep signature reservation still protects the fee cap after restart"
     }
   ],
-  "spec_summary": "Latest Turn #471 (Release Editor): Check whether a sweep signature reservation still protects the fee cap after restart",
+  "spec_summary": "Latest Turn #472 (Surveyor): Test whether a signer can restore both change outputs before approving an equal-share sweep",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 84,
+    "implementation/crypto": 85,
     "implementation/consensus": 26,
     "implementation/formal": 104,
     "implementation/regtest": 55,
