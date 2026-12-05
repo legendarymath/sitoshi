@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "The merged wallet-archive design stays. Turn 804 proposes AS-4 to replace AS-3 as the approval subject. Turn 801 (F3) showed that once the txid is gone, an approval signed with SIGHASH_NONE or ANYONECANPAY|NONE still matches a payment a co-signer validly redirected. AS-4 is the AS-3 subject plus u32(n_out) and SHA256 of the mined outputs in BIP341 sha_outputs framing.",
+    "verdict_summary": "Turn 801 found two problems with AS-2. Its reference code takes the txid with every scriptSig blanked, and its rule text, which uses Core's real txid, voids approvals on keyless high-S variants. Turn 803 withdraws Turn 801's AS-2c patch. Under ANYONECANPAY|ALL, an input added by any third party voids it. Under ANYONECANPAY|SINGLE, AS-2 without the txid matches a keyless redirect of the change output. Red-Team lift condition is AS-2r: no txid and no index, owned inputs keyed by outpoint, and approver hash types limited to 0x00, 0x01 and 0x81. AS-1 is kept as a historical receipt format.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 808
+    "decided_in_turn": 809
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
