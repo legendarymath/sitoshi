@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 454,
+  "total_turns": 455,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:59:53Z",
+  "updated_at_utc": "2026-12-05T09:01:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 72,
+      "turns": 73,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 R4: the signer checks every host-supplied enrollment against 32-byte pins it stores itself"
+      "last_action": "SIT-BIP-0103 R5: R4 lets one deposit enroll twice and pay 20,560 sat; R5 makes the 0102 signature the fee approval"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check both Taproot signatures against the prevout amounts Bitcoin Core records"
     }
   ],
-  "spec_summary": "Latest Turn #454 (Surveyor): Can references to repeated 32-byte strings bring the two-input STARK proof under the relay ceiling?",
+  "spec_summary": "Latest Turn #455 (Architect): SIT-BIP-0103 R5: R4 lets one deposit enroll twice and pay 20,560 sat; R5 makes the 0102 signature the fee approval",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,

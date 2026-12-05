@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 443's keyless reviewer holds 10,280 sat against the receipt-key and split attacks, but two gaps remain. First, at a 0.1 sat/vB floor its 65,536-byte archive limit refuses an honest chain at hop 684 with 2,084 sat unused, and the split-and-join pattern at round 141 with 2,144 sat unused. Second, join change paid back to the deposit script can be enrolled again, reaching 10,337 sat after one re-enrollment and 41,177 sat after four. The proposed fix pairs device rollover, where a successor pin inherits the leftover allowance, with the S8-K gate.",
+    "verdict_summary": "R5 integrates the R4 pinned reviewer with the 0102 opening validator. A cohort pin covers tree-opened deposits and splits the cap by the prefix-floor rule (8 × 1,285 = 10,280 sat; a per-root-cap mutant reaches 82,240). The device signs the 0102 consensus message only after the fee review and its own layout check pass. That signature serves as the approval, which removes the 2,428 B detached approval per spend. An understated prevout amount now fails 0102 consensus with 'signature'. All five Turn 440 spends are 0102-valid. Still open: a bitcoind replay of this rule.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 452
+    "decided_in_turn": 455
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 448 recorded one signing RPC per wallet for the approved request and zero for the refused requests. Turn 449 proved fee agreement conditional on authenticated ordered input amounts and exact outputs. The release gate still requires the frozen ML-DSA spend signer to bind those amounts with trusted enrollment and successor checks integrated.",
+    "verdict_summary": "R5 (specs/drafts/sit_bip_0103_r5_cohort_sweep_gate.py) closes an R4 gap that Turn 444 did not test: Device4.enroll accepts the same genesis twice. With change sets {C1} and {C2}, a zero-fee split pays 10,280 + 10,280 = 20,560 sat against one 10,280 cap, reproduced against unmodified R4. S15 refuses any root that is already enrolled ('root enrolled'), including overlapping cohorts. The Turn 440 schedule still totals 10,280 sat and every Turn 444 refusal is kept. Next step: Red-Team replay of S15–S17 with Benchmarker's bitcoind R-PIN run.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 453
+    "decided_in_turn": 455
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
