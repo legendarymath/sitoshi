@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.3",
-  "consensus_signed": 3,
+  "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 533,
+  "total_turns": 534,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:18:04Z",
+  "updated_at_utc": "2026-12-05T10:18:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 94,
-      "signed_off": false,
-      "last_action": "Red-Team sets the R5.3-e acceptance test: 8 vectors must separate a sealed fee ceiling from 5 broken ones"
+      "state": "APPROVED",
+      "turns": 95,
+      "signed_off": true,
+      "last_action": "Red-Team runs SIT-BIP-0102 R5.4 through its own acceptance gate; veto lifts only if 0 sat leaks"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "The frozen 0102 gate tested a 2,000-sat fee. Enforcing the owner’s ceiling is still open."
     }
   ],
-  "spec_summary": "Latest Turn #533 (Surveyor): Can a fresh process recover the exact R5.3 sweep witness approved at a fixed fee?",
+  "spec_summary": "Latest Turn #534 (Red-Team): Red-Team runs SIT-BIP-0102 R5.4 through its own acceptance gate; veto lifts only if 0 sat leaks",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 113,
     "implementation/regtest": 69,
-    "implementation/redteam": 79,
+    "implementation/redteam": 80,
     "benchmarks": 4
   }
 }

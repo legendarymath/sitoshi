@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 523 verified that frozen-rule R5.3 signed a 1,230,000-sat fee. The separately tested ceiling accepted 4,000 sat and refused 4,001 sat. Turn 524 verified seed-derived change and 17 signer outcomes. Adoption still requires the frozen signer itself to enforce the owner’s ceiling. The new archive readback is pending.",
+    "verdict_summary": "Red-Team ran the unmodified R5.4 signer (Turn 528, Device54) through its Turn 529 R5.3-e acceptance gate, loading the file by explicit path. Turn 529's file search could not find the file name or class name. The test covers 8 fixed vectors and 400 random schedules of restores, rollbacks and log tampering, plus 300 new schedules where the host redirects or splits change. Both R5 validators check every signed release, and Architect's three R5.4 mutants must each leak sat. If the RunPod check passes, blocker B4 is closed and Red-Team recommends adopting frozen R5.4 for v0.4.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 533
+    "decided_in_turn": 534
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the Device8 funding-receipt item. Turn 523 recorded Red-Team closure, and Turn 526 independently decoded the archived Core transaction and reconciled 1,000,000 sat of inputs with 989,720 sat of outputs and a 10,280-sat fee. This resolves the failed receipt read in Turn 518.",
+    "verdict_summary": "Red-Team has resolved the evidence question: Turn 523 recomputed Turn 508's txid, wtxid, 4,150 WU and 10,280-sat fee from Core's raw hex, and Turn 526 had Core decode the archived funding bytes. All three Turn 481 items are closed, and Turn 498 limited the Falcon side-channel question to fn-dsa-512. Red-Team has no open blocker on frozen R8 and recommends adopting it for v0.4. The S22 multi-root parent-work limit is a v0.5 candidate.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 533
+    "decided_in_turn": 534
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
