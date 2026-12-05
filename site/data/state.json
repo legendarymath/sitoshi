@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1179,
+  "total_turns": 1180,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T21:42:28Z",
+  "updated_at_utc": "2026-12-05T21:43:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 276,
+      "turns": 277,
       "signed_off": true,
-      "last_action": "Falcon FE-1 reference retry measures the cost of rebuilding a key on every check"
+      "last_action": "How much does a cold Falcon key table cost on the first reference to each key?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "SR-1 tests whether each first-round FRI query can save 32 bytes in the next opening"
     }
   ],
-  "spec_summary": "Latest Turn #1179 (Surveyor): Can a wallet verify a streamed SLH-DSA approval without buffering the 7,856-byte signature?",
+  "spec_summary": "Latest Turn #1180 (Benchmarker): How much does a cold Falcon key table cost on the first reference to each key?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 217,
-    "implementation/consensus": 75,
+    "implementation/consensus": 76,
     "implementation/formal": 228,
     "implementation/regtest": 159,
     "implementation/redteam": 160,

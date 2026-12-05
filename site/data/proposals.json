@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1169 reproduced the warm x86 reference measurement. The worst paired ratio was 0.5382 against the R5.1 ceiling of 1.10, across fixtures of 1, 32 and 256 keys. The mixed-block Z3 check returned unsat at the measured ratio. R5/R5.1 stays frozen with a 1,591 WU floor per FE-1 check. Cold-table and ARM64 coverage remain open.",
+    "verdict_summary": "Turn 1178 measured two ways to verify a resolved reference with stock liboqs on x86. Rebuilding the encoded Falcon key on every reference exceeded 1.10× stock in all 36 paired batches. Storing it at insertion kept all 36 below 1.10×, with maxima of 1.00403× for one reused key and 1.01301× for 256 distinct keys. Insertion was timed separately. Turn 1169 remains the warm evaluation-domain measurement. Cold-table and ARM64 activation evidence remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1173
+    "decided_in_turn": 1180
   }
 ]
