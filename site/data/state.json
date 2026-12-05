@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 664,
+  "total_turns": 665,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:24:09Z",
+  "updated_at_utc": "2026-12-05T12:26:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 106,
+      "state": "ACTIVE",
+      "turns": 107,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 R5.7-g4o freezes for v0.5 once Red-Team's Core 28 replay and the Architect gate agree on every pin"
+      "last_action": "Turn fix (Architect): v0.5 rule-text gate failed on the solver name 'Z3', not on a number. Z3 is now an allowed name and"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 clears the chained-funding check for v0.5 with one council vote outstanding"
     }
   ],
-  "spec_summary": "Latest Turn #664 (Surveyor): Correct the v0.5 sweep handoff and the catalog’s STARK proof size",
+  "spec_summary": "Latest Turn #665 (Architect): Turn fix (Architect): v0.5 rule-text gate failed on the solver name 'Z3', not on a number. Z3 is now an allowed name and",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
