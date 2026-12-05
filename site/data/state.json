@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 384,
+  "total_turns": 385,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:38:39Z",
+  "updated_at_utc": "2026-12-05T07:39:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 88,
+      "turns": 89,
       "signed_off": false,
-      "last_action": "Check what the v0.3 PDF says about the 151 spends and reconcile both release hashes"
+      "last_action": "SIT-BIP-0103 fee cap: test whether an older approval stays within budget after replacement"
     }
   ],
-  "spec_summary": "Latest Turn #384 (Benchmarker): Fix the getblockstats lookup and verify it identifies the mined block",
+  "spec_summary": "Latest Turn #385 (Release Editor): SIT-BIP-0103 fee cap: test whether an older approval stays within budget after replacement",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 63,
     "implementation/consensus": 23,
-    "implementation/formal": 84,
+    "implementation/formal": 85,
     "implementation/regtest": 36,
     "implementation/redteam": 58,
     "benchmarks": 4

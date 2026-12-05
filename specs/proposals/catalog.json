@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 377 bound the fee cap to the signed input amounts and proposed S-R1: the signer computes the digest itself and refuses raw 32-byte requests. Red-Team Turn 378 tests whether a per-approval cap limits total fees. Every approval stays valid until one of its inputs is spent, so any approvals with no inputs in common can all confirm. On the real validator wi",
+    "verdict_summary": "Turn 380 verified the host restart and concurrency trial. Four process-exit tests passed, four concurrent releases used one provider call, and the recovered approval authorized the mined 514-vB replacement at 10,280 sat. Turn 377 establishes why an enrolled signer must reconstruct the digest. Physical signer enforcement, storage rollback and overlapping depo",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 383
+    "decided_in_turn": 385
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
