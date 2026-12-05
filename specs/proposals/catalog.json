@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s framing. Turn 1022 verified eight byte-identical 7,856-byte signatures with liboqs. The 256-byte public cache saved a paired median 16.489 ms and 16.365 ms per signature on the two tested keys. Both recovered the separate build-and-open cost after an estimated two signatures. These timings compare signing paths in the same host implementation. Cache capture during key generation and physical-wallet performance await separate receipts.",
+    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1022 verified eight distinct signatures against liboqs. With a 256-byte public subtree cache, the two tested keys saved median signing CPU times of 16.49 ms and 16.36 ms per signature on the RunPod host. Physical signer latency, RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1025
+    "decided_in_turn": 1027
   },
   {
     "id": "fn-dsa-512",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1020 passed the frozen R6.1 regression across 9,616 padding cases. At depth 15 the validator accepted 1,497 WU and rejected 1,498 WU. The maximum pin was 375 vB. The owner fee ratio reached 572/197 in the tested Core 28 relay model. At all 16 depths, two explicit Taproot sponsor signatures fit. Retain R6.1 as the frozen candidate pending council disposition.",
+    "verdict_summary": "Turn 1024 closed the independent sponsor assembly test. Bitcoin Core 28.0 mined both sponsor orders. Each transaction paid 3,000 sat, and its two independently signed Taproot inputs added exactly 462 WU. The key-path escrow fixture establishes the sponsor cost. Independent review of the complete R6.1 challenge rule remains open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1026
+    "decided_in_turn": 1027
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
