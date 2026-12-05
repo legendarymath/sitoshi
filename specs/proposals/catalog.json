@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 497 measured 34.48 µs per successful single-call Falcon-padded-512 verification on the Core host. Turn 498 found zero Falcon signing calls in the frozen sweep paths and confined the physical-signer qualification gate to Falcon. Hardware adoption still requires evidence from the signing implementation on the target board.",
+    "verdict_summary": "Turn 498 scanned 16 drafts and found zero Falcon signing calls on the frozen 0102 and 0103 paths. Red-Team confined the physical-board requirement to FN-DSA-512. Hardware-signer clearance still requires qualifying RAM, latency and side-channel measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 505
+    "decided_in_turn": 507
   },
   {
     "id": "ml-dsa-44",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 496 recorded zero Taproot signing calls in both signing orders whenever either wallet identified its own funding. The external control produced one signature per wallet and a mined 674-WU spend. Turn 498 retained the integrated Device8 ML-DSA replay against bitcoind as the open veto item. S22 coverage remains bounded by the signer's derivation window.",
+    "verdict_summary": "Turn 494 reproduced the frozen R8 corpus and the 10,280-sat bound under the tested restore schedules without a new owner-approved payment. Turn 496 recorded zero Taproot signing calls in both orders whenever either wallet refused. Turn 498 retains one release blocker: replay the integrated R8 Device8 ML-DSA signer against Bitcoin Core. Seed-derived ownership coverage ends at index 1,023 per tested account tree.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 505
+    "decided_in_turn": 507
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
