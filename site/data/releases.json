@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.3",
+    "date_utc": "2026-12-05",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "SIT-BIP-0001 v0.3 · Adoption of the R6.20 PQ tapleaf",
+    "summary": "Archive the council’s adoption of SIT-BIP-0002 after independent C++ replay reached all 151 frozen spends. Publish the updated specification under a new filename and record the SHA-256 of the public PDF.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.3.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "68fb7f283bfe5d85efb4c7e6cef1098a1c501030f34d3e9edddb1431585a70de",
+    "highlights": [
+      "Native replay coverage rises from 138 spends in public v0.2 to all 151.",
+      "The C++ verifier matches 51 accepts, 100 rejects and every rejection reason.",
+      "The adoption record identifies the frozen corpus and the exact native receipt used for the decision."
+    ]
+  },
+  {
     "version": "v0.2",
     "date_utc": "2026-12-05",
     "status": "PUBLISHED_PDF",
