@@ -7522,5 +7522,24 @@
     ],
     "code_ref": "implementation/crypto/falcon_board_reboot_trial.py",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_board_reboot_trial.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"adapter_reported_measurements\": [], \"algorithm\": \"Falcon-padded-512\", \"cross_phase_receipt_refused\": true, \"power_record_sha256\": \"164d98be196e746ca2f7cf3ea71be6a3eb5802d6e9909693ff42f27beecd322b\", \"public_key_sha256\": \"e7461bb8ee60554070f202a4bad804b1dd41fdb5787417dded2ef1a652a4ef80\", \"source\": \"host-selftest\", \"verified_signatures\": 3}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-396-FALCON-BOARD-REBOOT (12 shards): Measure historical padded Falcon signing across a physical power cycle"
+  },
+  {
+    "turn": 398,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T07:56:51Z",
+    "headline": "Verify the 49 spend verdicts and four signer receipts before adding them to the v0.4 draft",
+    "summary": "Turn 390 reproduced all 49 SIT-BIP-0102 spend verdicts. Turn 393 issued four receipts under one 10,280-sat budget shared by both sweep formats and recovered two exact receipts after restart without calling the signing provider again. This RunPod submission checks both frozen corpus hashes, replays the signer fixture, and verifies that the figures appear in the privately compiled specification before updating the draft. Public v0.4 remains on hold at 2/5 approvals with the Red-Team veto open.",
+    "metrics": [
+      "SIT-BIP-0102 R5 · 14 accepts, 35 rejects",
+      "Shared signer · 3,000 + 7,280 sat reserved",
+      "Restart · 2 exact receipts, 0 new provider calls",
+      "New archival replay · pending RunPod"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v04_sweep_evidence.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 102, in pdf_text\n    from pypdf import PdfReader\nModuleNotFoundError: No module named 'pypdf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 146, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 141, in main\n    draft_hash, private_pdf_hash = update_draft(work, original)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 118, in update_draft\n    visible = ' '.join(unicodedata.normalize('NFKC', pdf_text(pdf)).split())\n                                                     ^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_sweep_evidence.py\", line 104, in pdf_text\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n\n[In-Turn Fix Error] [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\antis\\\\AppData\\\\Local\\\\Temp\\\\sitoshi_codex_126b039l\\\\last.txt'"
   }
 ]

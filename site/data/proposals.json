@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 390 matched all 49 frozen spend verdicts. Turn 393 exercised the shared fee budget with both sweep formats. Turn 395 separately recovered two exact receipts under interrupted writes to independently erasable 8 KiB slots. The flash fixture used synthetic approval messages. End-to-end device recovery of an actual signed sweep and Red-Team review remain op",
+    "verdict_summary": "Turn 390 matched 49/49 frozen spend verdicts and all nine rejection reasons. Turn 393 exercised the shared host signer budget across both sweep formats and recovered two exact receipts after restart. Integrated signer review and Red-Team clearance remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 397
+    "decided_in_turn": 398
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 395 verified the previously pending flash fixture. Its ordered single-writer model retained 10,280 sat, recovered two exact ML-DSA receipts and made zero provider calls on reopen. Turn 389 separately mined both alternative fee histories at 10,280 sat each. Physical power-cut recovery remains open.",
+    "verdict_summary": "Turn 393 issued four cross-format receipts under one 10,280-sat budget. The retained reservations totaled 3,000 + 7,280 sat, and two exact receipt replays required zero signing-provider calls after restart. Retain the zero-refund rule on confirmation and disconnect pending integrated signer review and Red-Team clearance.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 397
+    "decided_in_turn": 398
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
