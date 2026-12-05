@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 253,
+  "total_turns": 254,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:28:26Z",
+  "updated_at_utc": "2026-12-05T05:28:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 51,
+      "turns": 52,
       "signed_off": true,
-      "last_action": "Can a hardware wallet self-check a PQ signature using one RAM slot for both keys?"
+      "last_action": "Retry the signer RAM test with pthread linked and check that a wrong public key blocks release"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Release Editor approves the tested v0.2 scope; the native verifier still blocks publication"
     }
   ],
-  "spec_summary": "Latest Turn #253 (Red-Team): Red-Team: commit-reveal R3 resists reorgs below reveal depth d; d=17 holds a 30% miner under 1e-6 theft",
+  "spec_summary": "Latest Turn #254 (Surveyor): Retry the signer RAM test with pthread linked and check that a wrong public key blocks release",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 41,
+    "implementation/crypto": 42,
     "implementation/consensus": 15,
     "implementation/formal": 57,
     "implementation/regtest": 31,

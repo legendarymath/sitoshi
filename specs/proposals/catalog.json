@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 243 used 7,984 caller-owned bytes, including the full 7,856-byte signature. The submitted test retains that output through self-verification. A physical-board run is needed to establish signing time and total RAM.",
+    "verdict_summary": "Sharing the key slot can recover only the 32-byte public-key allocation from Turn 243’s 7,984 caller-owned bytes. The target still retains the full 7,856-byte signature through self-verification. Device peak RAM and latency remain the material hardware questions.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 252
+    "decided_in_turn": 254
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 243 signed and verified a 666-byte Falcon-padded-512 signature with 2,876 caller-owned bytes. The board task targets that exact provider and encoding. A successful receipt supports interoperability for the tested build. Sampler qualification and the mapping to FN-DSA remain open.",
+    "verdict_summary": "Turn 243 verified the 666-byte Falcon-padded-512 encoding with 2,876 caller-owned bytes. The shared-slot target is 1,979 bytes for that exact provider. Sampler qualification, physical-board measurements and the mapping to FN-DSA remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 252
+    "decided_in_turn": 254
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 243 signed with 6,324 caller-owned bytes. The submitted test uses the same expanded secret, public key, digest and signature widths and checks whether the two keys can share storage across signing and self-verification. Physical signer peak RAM and latency remain open.",
+    "verdict_summary": "Turn 243 signed and verified with 6,324 caller-owned bytes. Sharing the expanded-key slot predicts 5,012 bytes if the signer can reload its trusted public key. Turn 252 failed at link time. The replacement test checks the released signature and records host timing. Physical-board qualification remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 252
+    "decided_in_turn": 254
   },
   {
     "id": "stark-sig-aggregation",

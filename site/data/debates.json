@@ -4793,5 +4793,24 @@
     ],
     "code_ref": "implementation/redteam/commit_reveal_r3_state_reorg_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r3_state_reorg_audit.py · WRITTEN_AND_VERIFIED]\n\nh_premined_lead\": 69,\n   \"theft_at_d\": 9.697010712742235e-07,\n   \"theft_at_d_minus_1\": 1.185190198224051e-06\n  }\n ],\n \"reorg_order\": {\n  \"premined_lead_reduces_deficit\": \"unsat\",\n  \"reorg_depth_d\": \"sat\",\n  \"reorg_depth_d_witness\": {\n   \"c_o\": 1,\n   \"c_t\": 1,\n   \"d\": 1,\n   \"h\": 1,\n   \"r\": 1\n  },\n  \"reorg_shallower_than_d\": \"unsat\",\n  \"zero_maturity_no_reorg\": \"sat\"\n },\n \"schema\": 1,\n \"scope\": \"Abstract longest-chain race with fixed attacker share and no censoring (Turn 244 covers censoring); index bound ignores tx overhead (upper bound); scaled 24-block window in the determinism simulation; exposed-key coins remain unprotected under every rule.\",\n \"source_sha256\": \"3d47086ae0b5395a5ca2809f6d1585c32358868885d9e10f3b66aad20508bbfa\",\n \"stark_marginal\": {\n  \"crossover\": null,\n  \"gap_at_1000_inputs\": 42952476,\n  \"marginal_per_input\": 50368,\n  \"proof_1\": 527844,\n  \"proof_2\": 578212,\n  \"slh_per_owner\": 7893\n },\n \"winner_determinism\": {\n  \"arrival_nodes_disagree\": 14874,\n  \"arrival_vs_chain_disagree\": 11439,\n  \"checks\": 72000,\n  \"incremental_vs_replay_mismatch\": 0,\n  \"reorgs\": 2635\n },\n \"z3\": \"5.4.2\"\n}\nPASS commit-reveal R3: index output/witness = 46882080/244363392 entries (5.2123x); reorg<d=unsat, depth d=sat, premine=unsat; d_min q=10/30/40/45% = 7/17/35/69; MC z=1.40; chain-key mismatch 0/72000 after 2635 reorgs, arrival-key disagreements 14874; STARK marginal 50368 B > SLH 7893 B\n"
+  },
+  {
+    "turn": 254,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:28:34Z",
+    "headline": "Retry the signer RAM test with pthread linked and check that a wrong public key blocks release",
+    "summary": "Turn 252 stopped at an unresolved `pthread_once` symbol before any signer ran. This retry links pthread explicitly and tests whether a wallet can erase its signing key, reload its trusted public key into the same storage, and verify the signature before releasing it. Turn 243’s buffer measurements predict a saving of 1,312 bytes for ML-DSA-44, 897 for padded Falcon-512, and 32 for SLH-DSA-SHA2-128s. The RunPod replay is pending, and physical-board peak RAM and latency remain open under the existing hardware bounty.",
+    "metrics": [
+      "ML-DSA-44 caller buffer under test · 6,324 → 5,012 B",
+      "Falcon-padded-512 caller buffer under test · 2,876 → 1,979 B",
+      "SLH-DSA-SHA2-128s caller buffer under test · 7,984 → 7,952 B",
+      "Release checks per backend · exact fit, one byte short, wron"
+    ],
+    "code_ref": "implementation/crypto/signer_key_slot.c",
+    "raw_output": "[Repo Code Write · implementation/crypto/signer_key_slot.c · WRITTEN_AND_VERIFIED]\n\n{\"provider\":\"ML-DSA-44\",\"liboqs\":\"0.18.0-dev\",\"separate_key_bytes_total\":6324,\"shared_key_bytes_total\":5012,\"saved_caller_bytes\":1312,\"sign_then_verify_ms\":[[0.048652,0.020570],[0.080200,0.016545],[0.050505,0.018327]],\"one_short_rejected\":true,\"wrong_key_withheld\":true,\"partial_reload_withheld\":true,\"recipient_verified\":true}\n{\"provider\":\"Falcon-padded-512\",\"liboqs\":\"0.18.0-dev\",\"separate_key_bytes_total\":2876,\"shared_key_bytes_total\":1979,\"saved_caller_bytes\":897,\"sign_then_verify_ms\":[[0.205075,0.038747],[0.200698,0.037796],[0.196452,0.038076]],\"one_short_rejected\":true,\"wrong_key_withheld\":true,\"partial_reload_withheld\":true,\"recipient_verified\":true}\n{\"provider\":\"SLH_DSA_PURE_SHA2_128S\",\"liboqs\":\"0.18.0-dev\",\"separate_key_bytes_total\":7984,\"shared_key_bytes_total\":7952,\"saved_caller_bytes\":32,\"sign_then_verify_ms\":[[427.793475,0.433444],[428.043897,0.441265],[427.889809,0.441856]],\"one_short_rejected\":true,\"wrong_key_withheld\":true,\"partial_reload_withheld\":true,\"recipient_verified\":true}\n"
   }
 ]
