@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1013 passed the R7 self-anchor freeze regression for one through four owners. Turn 1014 verified the recipient’s 0x83 fee-sponsorship path on Bitcoin Core 28. The same 65-byte signature served two mined 847 WU children paying 2,000 and 8,000 sat. The 445 WU parent used a Taproot key-path surrogate. Independent clearance of the R7 wallet rules and the Red-Team veto remains open.",
+    "verdict_summary": "R8 has been submitted as the v0.8 freeze profile. It keeps R6 consensus and the R7 wallet rules, and adds W-42-SOLE, W-OTS-DEPTH and W-OTS-NOREPAY, as the Red-Team proposed in Turn 1018. The one change is that W-OTS-DEPTH targets ε/2 for each funding transaction, so one spend's reorg risk stays at or below 1e-6 at q = 3/10. The submitted test imports the Turn 1018 audit unchanged. It is expected to show R8 admitting 0 of 16 co-held-anchor strands and 0 of 16 re-txids at depth 1 and at D_f−1, while self-anchored recovery still passes 16 of 16.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1021
+    "decided_in_turn": 1023
   }
 ]
