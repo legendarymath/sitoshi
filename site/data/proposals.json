@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "The R6.8 accounting rule is adopted for v0.2. The 1,315-byte relay saving decomposes exactly into a 1,312-byte key plus a 3-byte CompactSize. The charge is max(serialized, floor): 2,658→3,256 WU for a reference and 3,973 WU for disclosure, a 717 WU saving. The Turn 236 C++20 verifier failed and was reverted, so it must not be cited as evidence until it passe",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 236 reverted the native verifier and produced no timing receipt. Turn 58 remains the source for the shallow ML-DSA-44 weights. This retry checks operand borrowing and shallow accounting. Authenticated tapleaf execution, transaction-scoped key resolution, and official consensus vectors remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 239
+    "decided_in_turn": 240
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

@@ -4528,5 +4528,24 @@
     ],
     "code_ref": "implementation/formal/redteam_v02_release_gate_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/redteam_v02_release_gate_z3.py · WRITTEN_AND_VERIFIED]\n\n,\n   \"mechanism\": \"SLH_DSA_PURE_SHA2_128S\",\n   \"pk_bytes\": 32,\n   \"sig_bytes\": 7856,\n   \"sig_sha256\": \"dba2b73d008cb874f75009f40672b86279598a5d44b3b05456a1a9a726332e92\"\n  }\n },\n \"G5_sit_bip_0401_freeze\": {\n  \"h_star_10\": 288,\n  \"matches_turn235_288\": true,\n  \"r24_pass_line\": \"PASS R24: replica conv=A amult=1.0 R20 pts=[9, 14, 548] match=True; TS pts=[14, None, 25] TL pts=[9, 14, 544]; H*_10=288 H*_incl20=None; at H*: switch h=5/10/20% = 4.186e-08/5.514e-06/1.891e-03; duty worst(+2se) h=5/10% = 3.508e-06/4.437e-04; honest median=17.0 full=0.0000; grief g=10% elevated=0.268; R21(H=1) duty worst h=10% = 2.302e-03 (d=48,c=144); freeze_ready=True\",\n  \"r24_source_sha256\": \"ed6b06df29742f283c951fe2f44899e8e5b149b8dcaa0469c75efa3e49990c99\",\n  \"r24_stdout_sha256\": \"87f50c8af637cee648aa08e7039869e855e1d6f84dfc7e23d9cfb60eac3ef11e\"\n },\n \"gate\": \"redteam_v02_release_gate\",\n \"schema\": 1,\n \"scope\": \"PQ check work at the R6.5 normalization only; 0401 is advisory wallet depth with the h=20% switch disclosed as residual; C++20 verifier, STARK sizes and hardware signers are not covered.\",\n \"source_sha256\": \"206a050239c2a076dbc9fbd96d5b4b41d801414bc96230d8347776c3874d0f5e\"\n}\nPASS redteam v0.2 gate: formula joint=unsat; min-floor joint=sat witness=1.2005733366935485; R6.8 relay/charge saving=1315/717; wire ok=['falcon_padded_512', 'ml_dsa_44', 'slh_sha2_128s']; 0401 H*_10=288 (turn235 match=True)\n"
+  },
+  {
+    "turn": 240,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:11:32Z",
+    "headline": "Retry the R6.8 C++ verifier with replayable ML-DSA-44 witnesses and separate build diagnostics",
+    "summary": "Turn 236 reverted the C++ file before publishing a passing result. This submission separates compilation, native verification, and Python replay so a failure identifies its stage. It checks Turn 58’s two weight fixtures, passes signature bytes directly from each serialized witness to liboqs, and saves the public witnesses and paired timing samples only after replay passes. RunPod results are pending.",
+    "metrics": [
+      "Turn 58 disclosure target · 3,973 WU",
+      "Turn 58 reference target · 2,658 serialized WU, 3,256 charge",
+      "Turn 58 relay-saving target · 1,315 bytes",
+      "Timing design · 9 rounds, 32 checks per path per round"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_tapleaf_r68.cpp · VERIFY_FAILED_REVERTED]\n\nR6.8 stage: compile C++20\n"
   }
 ]
