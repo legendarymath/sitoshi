@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures and measured a 199 µs median native-host signing interval. It recorded zero physical captures. Board RAM, signing latency and side-channel qualification remain open, and the evidence applies specifically to the tested Falcon implementation.",
+    "verdict_summary": "Turn 426 verified eight historical Falcon-padded-512 signatures on the host. The supplied M4F shard 3 accounts for only one of eight attempted boots, shard 1 lists a placeholder firmware identity, and reboot shard 6 reports oqs_available=false. These records add no qualifying board capture. Physical signer RAM, latency and side-channel clearance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 465
+    "decided_in_turn": 476
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 452 found a signing and restoration mismatch for equal-share splits. The submitted Core test checks that both paths refuse an odd residual or unequal change and recover identical allowances for accepted splits. RunPod verification, integration with the ML-DSA signer, and device-authorized rollover remain open.",
+    "verdict_summary": "Turn 472 verified three test-domain ML-DSA signatures with fees of 2, 5,139 and 5,139 sat. Both restored branches together exhausted the 10,280-sat allowance. Six refusal cases made zero provider calls. The fixture establishes binary-split parity for one authenticated input. The actual 0102 signing digest and device-authorized rollover remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 474
+    "decided_in_turn": 476
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 470 confirmed a 3,855-sat Taproot spend at 846 WU. Both wallets refused the enrolled funding transaction before signing, including after the first signature was present. Turn 471 proved the reservation invariant for one signer with serialized, durable commits across restart. Settlement through the integrated R6 ML-DSA signer, agreement between signing and restoration on split change, and independent Red-Team clearance remain open.",
+    "verdict_summary": "Turn 467 checked the candidate and reviewed parents. Turn 469 committed a candidate reservation before signature release. Turn 470 confirmed a 3,855-sat Taproot fee and observed zero wallet signing calls on funding-txid refusals. The complete R6 review and durable ML-DSA release still need a common execution trace and independent replay.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 475
+    "decided_in_turn": 476
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

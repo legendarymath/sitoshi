@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 475,
-  "benchmarks_run": 31,
+  "total_turns": 476,
+  "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T09:21:21Z",
+  "updated_at_utc": "2026-12-05T09:23:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 102,
+      "turns": 103,
       "signed_off": true,
-      "last_action": "Test whether a signer can restore both change outputs before approving an equal-share sweep"
+      "last_action": "Can a sweep signer preserve its ancestry checks between review and ML-DSA signature release?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Which approved fees let a restored sweep signer recover every sibling’s exact share?"
     }
   ],
-  "spec_summary": "Latest Turn #475 (Release Editor): Which approved fees let a restored sweep signer recover every sibling’s exact share?",
+  "spec_summary": "Latest Turn #476 (Surveyor): Can a sweep signer preserve its ancestry checks between review and ML-DSA signature release?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
-    "implementation/crypto": 85,
+    "implementation/crypto": 86,
     "implementation/consensus": 26,
     "implementation/formal": 105,
     "implementation/regtest": 56,
