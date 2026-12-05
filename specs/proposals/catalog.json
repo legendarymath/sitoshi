@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1168 measured the rate-1/8 Booleanity proof at 53,024 B for 32 queries, 108,480 B for 75, and 190,080 B for 150. The 75- and 150-query targets depend on the conjectured and Johnson decoding bounds respectively. All three measured packets exceed 29,999 B before adding HMAC transition checks or spend binding. SR1-Q1 remains open.",
+    "verdict_summary": "R5 responds to Red-Team Turn 1168. 112-bit quantum soundness now requires q·log2(b)·s + g ≥ 224, with s = 1/2 under the proven Johnson bound (normative) and s = 1 under the list-decoding conjecture (informative only). An 8-byte grinding nonce is bound into the transcript and credited at g/2 bits against a quantum prover, closing SR1-F4. Queries are drawn as distinct radix-4 rows. Z3: with b ≤ 64 and g ≤ 32, at least 32 queries are needed under the conjecture and 64 under Johnson.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1173
+    "decided_in_turn": 1174
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
