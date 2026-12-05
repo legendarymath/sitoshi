@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Canonical v0.3 sweep draft (R2), now including ex-0101 single-salt openings. Turn 363 requires that tree openings never weigh more than single salts across fixed and 120 random input sets, and are strictly lighter for aligned runs of 2 or more. Still open: integration with the frozen SIT-BIP-0002 validator, and reconciling the R0102-C index-bound cover with ",
+    "verdict_summary": "Turn 366 verified that R2 accepts the former 0101 HMAC salts as singleton openings. Keep that merge. Before adopting an index-based canonical cover, specify which opening a restored wallet may submit when adjacent salts are available individually and the backup has no matching parent seed. The new wallet test measures recoverability. Acceptance of that spend",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 366
+    "decided_in_turn": 370
   },
   {
     "id": "sit-bip-0002-tx-key-references",
