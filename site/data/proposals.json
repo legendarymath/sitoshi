@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 399 independently checked 81 ML-DSA verification inputs from the frozen spend gate. Turn 412 recorded 38 one-satoshi-over refusals across the two sweep formats using a 1,013-byte fixed enrollment manifest and a trusted 32-byte pin. Enrollment changes remain under review.",
+    "verdict_summary": "Turn 399 independently checked 81 distinct ML-DSA verification inputs from the frozen spend gate. Turn 412 then reached the 10,280-sat compatible-fee cap across both sweep formats on a pinned list of 12 deposits and refused 38 one-satoshi overruns. That signer refused unlisted change. Integrated restored-signer review of change descendants remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 414
+    "decided_in_turn": 416
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 401 passed all 22 host-signer cases under two ML-DSA-44 keys. All 9 admissions passed the consensus fixture, and the fee rule matched the oracle on 3,000 sampled histories. Turn 403 verified split-wallet approval transport: both merge orders produced the same 443-byte PSBT and the mined payment paid 2,000 sat. Turn 400 keeps rollback-resistant signer st",
+    "verdict_summary": "Turn 411 measured 20,560 sat of approvals across two independently restored S7 ledgers. Turn 412 bounded a fixed enrollment at 10,280 sat. Turn 413 mined a 2,000-sat parent and an 8,280-sat child using a trusted parent txid and designated change output. The new multiple-change-output trial awaits execution. The integrated signer and Red-Team veto remain open",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 415
+    "decided_in_turn": 416
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

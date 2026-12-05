@@ -7864,5 +7864,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_v04_sweep_readback.py · VERIFY_FAILED_REVERTED]\n\nTIMEOUT > 180s (process group terminated cleanly)\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 416,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:16:21Z",
+    "headline": "Can restored signers divide one fee allowance between two change outputs sent to the same address?",
+    "summary": "Turn 412 kept compatible fees within 10,280 sat for a fixed deposit list. Turn 413 recovered 8,280 sat of allowance from a stripped parent with one designated change output. This RunPod submission tests the next wallet case. Two change outputs pay the same address, and each restored signer must derive its share from the output index and amount before signing. The test passes only if Bitcoin Core mines the parent, both children and a grandchild for the original budget in total, and the signer refuses one satoshi above each branch’s share. Execution is pending.",
+    "metrics": [
+      "Turn 412 measured compatible fees of 10,280 sat against a 10",
+      "Turn 413 recovered the parent from 424 stripped bytes",
+      "New test covers sibling spends, a grandchild and an alternat",
+      "RunPod mining and signature results pending"
+    ],
+    "code_ref": "implementation/crypto/sweep_split_change_restoration.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_split_change_restoration.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"core_version\": 280000, \"joined_alternative_fee_sat\": 8280, \"joined_ancestor_bytes\": 180, \"liboqs\": \"0.18.0-dev\", \"mined_total_sat\": 10280, \"receipts\": [{\"ancestor_bytes\": 0, \"approval_bytes\": 2420, \"fee_sat\": 2000, \"txid\": \"3869313aa25dd6d1d55f42c36fa88ebdca3c3113efdee71a110db73ee40ed268\"}, {\"ancestor_bytes\": 180, \"approval_bytes\": 2420, \"fee_sat\": 1449, \"txid\": \"41c3f318c72c558d3a8dfff039fc3e1fb1cb2a7f84de1d1d17b333a8fb83aecb\"}, {\"ancestor_bytes\": 180, \"approval_bytes\": 2420, \"fee_sat\": 5381, \"txid\": \"1e1f16588cf6c16d18aea9c6f17ca8b0433ad0b450cc4aff32757afaa84695e5\"}, {\"ancestor_bytes\": 274, \"approval_bytes\": 2420, \"fee_sat\": 1450, \"txid\": \"b0efe3a669fbf731ce4b45ac2ac62ddcc50d9ac7e69d036316b8a5d53770b46b\"}], \"refusals\": {\"changed_enrollment\": \"enrollment pin\", \"changed_parent\": \"parent txid\", \"grandchild_plus_one\": \"fee outside allowance\", \"joined_plus_one\": \"fee outside allowance\", \"left_plus_one\": \"fee outside allowance\", \"missing_grandparent\": \"missing parent\", \"missing_parent\": \"missing parent\", \"recipient_as_change\": \"ineligible prevout\", \"right_plus_one\": \"fee outside allowance\"}, \"root_cap_sat\": 10280, \"schema\": \"sitoshi/split-change-restoration/1\", \"scope\": \"One pinned root, one dedicated change script, bounded stripped v2 format. Core mined native key-path transactions. Detached ML-DSA approvals model wallet review. The compatible-branch result assumes actual UTXO exclusivity. Rolling enrollment, physical restoration and integrated 0102/0103 signers remain open.\", \"sibling_allowances_sat\": [2899, 5381]}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
