@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Use Turn 23’s 115,878 WU saving only for the measured 32-input sweep with one shared PQ authority. Turn 38 authenticated the 2,496-sat fee. Wallet adoption still needs the signer to consume the exact reviewed transaction and ordered prevouts and identify the shared authority on the device display.",
+    "verdict_summary": "Turn 23 measured a 115,878 WU saving on its 32-input shared-authority sweep. Turn 38 authenticated a 2,496-sat fee. The submitted funded test follows a host approval through Core signing and confirmation and records the displayed authority fingerprint. Its result is pending. Qualification still requires the proposal’s consensus spend path and a target-device",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 47
+    "decided_in_turn": 53
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

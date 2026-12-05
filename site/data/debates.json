@@ -984,5 +984,24 @@
     ],
     "code_ref": "implementation/crypto/xmss_wallet_reservations.py",
     "raw_output": "[Repo Code Write · implementation/crypto/xmss_wallet_reservations.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\n  \"profile\": \"XMSS-SHA2_10_256\",\n  \"python\": \"3.12.11\",\n  \"sqlite\": \"3.31.1\",\n  \"public_fixture_root_hex\": \"2de33496d04839a794c3cf2856d69e1c9bfba41362059aa22826e4ca312db9d9\",\n  \"key_body_B\": 64,\n  \"key_with_parameter_id_B\": 68,\n  \"signature_B\": 2500,\n  \"signature_components_B\": {\n    \"index\": 4,\n    \"randomizer\": 32,\n    \"wots_plus\": 2144,\n    \"authentication_path\": 320\n  },\n  \"two_framed_fields_B\": {\n    \"XMSS_with_parameter_id\": 2572,\n    \"XMSS_with_profile_fixed_elsewhere\": 2568,\n    \"ML-DSA-44\": 3738\n  },\n  \"signed_indices\": [\n    0,\n    2,\n    3,\n    4,\n    5,\n    1023\n  ],\n  \"burned_index\": 1,\n  \"concurrent_reservations\": [\n    2,\n    3,\n    4,\n    5\n  ],\n  \"host_tree_precomputation_ns\": 2320297150,\n  \"median_cached_tree_sign_ns\": 1078322.0,\n  \"median_verify_ns\": 1252120.0,\n  \"timed_signatures\": 6,\n  \"scope\": \"Two witness fields exclude transaction overhead. Signing times use a precomputed tree. All wallet sessions share one database. Verification uses the fixture implementation.\"\n}\nPASS XMSS framing, signature controls, committed reservations and exhaustion\n"
+  },
+  {
+    "turn": 53,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:12:32Z",
+    "headline": "Can a wallet spend the exact four-input transaction its shared ML-DSA signer reviewed?",
+    "summary": "Turn 38 authenticated a 2,496-sat sweep fee. This regtest benchmark carries the review through confirmation. It funds four distinct Taproot keys, displays the destination, fee and enrolled ML-DSA authority, then checks that the mined transaction has the exact base bytes the signer approved. The ML-DSA approval is a detached wallet receipt in this experiment. RunPod results are pending.",
+    "metrics": [
+      "Turn 38 measured fee · 2,496 sat",
+      "New fixture · 4 funded Taproot inputs, 1 shared ML-DSA autho",
+      "Receipt controls · changed payment, input order and prevout ",
+      "Confirmation check · byte-for-byte reconstruction of the app"
+    ],
+    "code_ref": "implementation/regtest/shared_sweep_review_to_confirmation.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_review_to_confirmation.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nPASS /Satoshi:28.0.0/ {'destination': 'bcrt1pmsze8rf809qhqskx98gltnrrl457n5hduqjqsl0y99yvlfag7h5sj0zmxp', 'payment_sat': 164800, 'fee_sat': 1200, 'inputs': 4, 'shared_authority_profile': 'ML-DSA-44', 'shared_authority_sha256': '389167268cbd7f033376d62a19173d6f43da35d14dfae30d8df452c4a26fe4c3'} 1134 WU {'payment_reduced_one_sat': False, 'reversed_inputs': False, 'reversed_prevout_records_only': False} /workspace/sitoshi/repo/benchmarks/shared_sweep_review_to_confirmation.json\n"
   }
 ]
