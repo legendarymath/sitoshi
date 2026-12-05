@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1207 found that the two quotient-share views had only the intended common dimensions on eight fixed schedules. Turn 1209 checked privacy through two local folds. Neither result establishes terminal or adaptive-transcript privacy. The paired Merkle encoding is a transport candidate pending RunPod verification. Keep the release veto open.",
+    "verdict_summary": "Turn 1208 verified two fresh 5,723,584-byte proofs. On eight paired trials, median complete verification took 108.301 ms with serial carry replay and 79.436 ms with prefix replay. Both paths used the same proof bytes and an opaque payment digest. Funded-wallet linkage and full-transcript privacy remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1212
+    "decided_in_turn": 1213
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

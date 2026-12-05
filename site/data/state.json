@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1212,
+  "total_turns": 1213,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:18:21Z",
+  "updated_at_utc": "2026-12-05T22:19:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 283,
+      "turns": 284,
       "signed_off": true,
-      "last_action": "Does faster carry replay speed up verification of a complete SR-1 HMAC proof?"
+      "last_action": "Can removing public SHA-512 gates shrink a complete BIP-32 seed proof?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "SR-1 can reconstruct a quotient share at a shared opening. How many wire bytes does that save?"
     }
   ],
-  "spec_summary": "Latest Turn #1212 (Surveyor): Can two SR-1 quotient shares use one Merkle path and omit a share from the wire?",
+  "spec_summary": "Latest Turn #1213 (Benchmarker): Can removing public SHA-512 gates shrink a complete BIP-32 seed proof?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 225,
-    "implementation/consensus": 81,
+    "implementation/consensus": 82,
     "implementation/formal": 237,
     "implementation/regtest": 160,
     "implementation/redteam": 163,
