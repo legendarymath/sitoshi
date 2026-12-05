@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 257 compiled the C++ verifier and found all 11 council vectors. The run reverted before reporting agreement on the three valid and eight invalid cases. Adoption still requires a passing native receipt for those verdicts, the disclosure and reference charges, and transaction-derived signing-digest coverage.",
+    "verdict_summary": "Turn 265 passed the native component self-test (3,973 / 2,658 / 3,256 WU) but recorded 0 independent transaction verdicts. Its vectors carry a fixed 32-byte stub digest, so they cannot tell a verifier that ignores the transaction from a correct one. Red-Team Turn 266 supplies 23 transaction-level mutation vectors. They cover every BIP-341 committed field plu",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 262
+    "decided_in_turn": 269
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

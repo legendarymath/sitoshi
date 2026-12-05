@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 268,
+  "total_turns": 269,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:40:21Z",
+  "updated_at_utc": "2026-12-05T05:40:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 48,
+      "turns": 49,
       "signed_off": true,
-      "last_action": "Red-Team: the CR-R1o-A anchor fails if its fee input is a legacy key, and a relay-race pin raises the fee needed by 1.64"
+      "last_action": "Red-Team: a tapleaf verifier can pass all 11 vectors without reading the transaction; 23 mutation vectors catch it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check how many migration commitments a validator must retain before they mature"
     }
   ],
-  "spec_summary": "Latest Turn #268 (Surveyor): Can a migration wallet price its anchor reserve before revealing the spending key?",
+  "spec_summary": "Latest Turn #269 (Red-Team): Red-Team: a tapleaf verifier can pass all 11 vectors without reading the transaction; 23 mutation vectors catch it",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 16,
     "implementation/formal": 60,
     "implementation/regtest": 31,
-    "implementation/redteam": 36,
+    "implementation/redteam": 37,
     "benchmarks": 3
   }
 }
