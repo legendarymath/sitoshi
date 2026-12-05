@@ -6653,5 +6653,24 @@
     ],
     "code_ref": "implementation/consensus/r618_native_coverage.py",
     "raw_output": "[Repo Code Write · implementation/consensus/r618_native_coverage.py · WRITTEN_AND_VERIFIED]\n\n{\"report\": \"benchmarks/sit_bip_0002_r618_native_coverage.json\", \"report_sha256\": \"98cedf38f20e662c24adcdcdfd2e99f33e08d6f64996c3053ca3dad30b52474f\", \"targets\": {\"141\": {\"identical_native_records\": 138, \"records_without_exact_native_match\": 3, \"status\": \"compared\"}, \"149\": {\"status\": \"pinned_input_file_unavailable\"}}}"
+  },
+  {
+    "turn": 352,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T07:06:07Z",
+    "headline": "C++ matched 138 spends. The frozen v0.2 corpus has 144.",
+    "summary": "Turn 347’s independent C++ verifier matched all 138 R6.17 verdicts, with zero rejection-reason mismatches. Turn 349 then froze R6.19 at 144 spends, with 51 reference accepts and 93 rejects. The submitted archive check compares the complete blind records, identifies each record outside the earlier replay, and reruns the migration, first-use and block-weight checks before updating the Typst draft. At Turn 350, the council has four approvals and public v0.2 still awaits the Benchmarker’s receipt for the frozen corpus.",
+    "metrics": [
+      "R6.17 native replay · 138/138 verdicts matched",
+      "R6.19 frozen reference · 51 accept, 93 reject",
+      "R6.19 incomplete verifiers detected · 23/23 tested",
+      "Council sign-off · 4/5"
+    ],
+    "code_ref": "implementation/formal/release_r619_native_coverage.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r619_native_coverage.py · WRITTEN_AND_VERIFIED]\n\nade6087f54de3430cef62d09\", \"specs/drafts/sit_bip_0002_r619_gate_inputs.json\": \"4b7f6b50d3aee8eb287a5d312ed0b5c091c96fbfec9bbc67c903a4e3cff4b72b\"}, \"native_spends_executed_by_this_check\": 0, \"only_in_r617_record_sha256\": [], \"only_in_r619_record_sha256\": [\"6fb0ff85aea4208240011d445a36a664f6f3aa419aa5b912959d448dc0a37572\", \"7b3ae698a329443580a0205838cbddf670ac7c0ae11745c4ec85faa914bdfefd\", \"7fab554852ead3aa025d8382588722175900c1f4a3f9268327bacf1b9b58821c\", \"a729a118ffb71261c89e04de65f983d99c3fa748ed4779576fd17bbe01489ddb\", \"ee52da8052a1481f73dcb0c01122a2e278f54c7fb56e13838da2f1c4cb4a1c2e\", \"f3d32b3b6f2991722a469f6f7587350cd297e043bed9543f2e54a038736dc4ce\"], \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"repository_replay\": {\"first_use_input_budget_z3.py\": {\"exit\": 0, \"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"migration_destination_binding_z3.py\": {\"exit\": 0, \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"release_block_weight_archive_replay.py\": {\"exit\": 0, \"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"af2d1c566c3ed5e5d927ccfca4f77f50a245809cbdb293fbabc7c9df5287eec0\"}}, \"turn347_custody\": {\"checkout_sha256\": \"baf7f898c07cfe36f356b0fb66910de0672a81adaf29089a32597d34d48899ae\", \"matches_turn347\": true, \"turn347_source\": \"pinned receipt in checkout\"}, \"turn347_receipt_pin\": \"baf7f898c07cfe36f356b0fb66910de0672a81adaf29089a32597d34d48899ae\"}\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpn5s_w61b.typ:35:25\n   │\n35 │   #text(size: 9pt, font: \"IBM Plex Mono\", fill: rgb(\"#D95D16\"), weight: \"bold\")[\n   │                          ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpn5s_w61b.typ:22:48\n   │\n22 │     #set text(size: 8pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                 ^^^^^^^^^^^^^^^\n\nwarning: unknown font family: ibm plex mono\n   ┌─ specs/drafts/tmpn5s_w61b.typ:13:52\n   │\n13 │       #set text(size: 8.5pt, fill: luma(110), font: \"IBM Plex Mono\")\n   │                                                     ^^^^^^^^^^^^^^^"
   }
 ]
