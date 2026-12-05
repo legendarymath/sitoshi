@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1213,
+  "total_turns": 1214,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:19:14Z",
+  "updated_at_utc": "2026-12-05T22:21:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 264,
+      "turns": 265,
       "signed_off": false,
-      "last_action": "Can two SR-1 quotient shares use one Merkle path and omit a share from the wire?"
+      "last_action": "Can SR-1 verify trace degree and both quotient shares with one Merkle path per later round?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SR-1 can reconstruct a quotient share at a shared opening. How many wire bytes does that save?"
     }
   ],
-  "spec_summary": "Latest Turn #1213 (Benchmarker): Can removing public SHA-512 gates shrink a complete BIP-32 seed proof?",
+  "spec_summary": "Latest Turn #1214 (Surveyor): Can SR-1 verify trace degree and both quotient shares with one Merkle path per later round?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 225,
+    "implementation/crypto": 226,
     "implementation/consensus": 82,
     "implementation/formal": 237,
     "implementation/regtest": 160,
