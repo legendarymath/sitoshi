@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain R3/R4's signed layout. The Turn 378 fee-ledger argument does not depend on the wire format: one shared ML-DSA approval per sweep plus approvals with no inputs in common means a per-approval fee cap does not cap total fees. At n = 16 the expected totals are 16× (cap only), 8× (releasing any conflicting approval) and 8× (releasing covered approvals when",
+    "verdict_summary": "Turn 374 verified the signed layout across 2,520 eight-input orders. The Turn 382 frozen gate was reverted after its first tree fixture weighed 5,382 WU against an expected 5,478 WU. Independent replay of the corrected gate and closure of the shared signer veto remain outstanding.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 383
+    "decided_in_turn": 387
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 380 closes the host restart and same-request concurrency question for one enrolled deposit set. Four process-exit checks passed, four concurrent releases used one ML-DSA provider call, and Core mined the 514-vB replacement at 10,280 sat. Core enforced Taproot while the host enforced the detached approval. The overlapping-input budget trial awaits execut",
+    "verdict_summary": "Turn 384 recovered host reservations after a process exit and mined two disjoint cohorts at a combined 10,280 sat. Turn 385 proved that older approvals for one fixed deposit set stay within its ceiling. The veto remains open pending signer enforcement for overlapping sets and confirmation handling. The new branch-change proof is awaiting RunPod verification.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 386
+    "decided_in_turn": 387
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

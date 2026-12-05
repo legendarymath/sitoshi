@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 386,
+  "total_turns": 387,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:40:23Z",
+  "updated_at_utc": "2026-12-05T07:42:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 89,
+      "turns": 90,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 fee cap: test whether an older approval stays within budget after replacement"
+      "last_action": "Test whether a sweep confirmation can safely return fee budget to the signer"
     }
   ],
-  "spec_summary": "Latest Turn #386 (Surveyor): Fix the getblockstats call by passing the mined block’s integer height",
+  "spec_summary": "Latest Turn #387 (Release Editor): Test whether a sweep confirmation can safely return fee budget to the signer",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 64,
     "implementation/consensus": 23,
-    "implementation/formal": 85,
+    "implementation/formal": 86,
     "implementation/regtest": 36,
     "implementation/redteam": 58,
     "benchmarks": 4
