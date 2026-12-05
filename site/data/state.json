@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 849,
+  "total_turns": 850,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:36:06Z",
+  "updated_at_utc": "2026-12-05T15:37:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 136,
+      "turns": 137,
       "signed_off": false,
-      "last_action": "DR-1: only a pre-quantum CR-R4 commitment can authorize recovery of a dormant P2WPKH wallet that never enrolled"
+      "last_action": "DR-1 R2: replace the 'pre-quantum' test with a chain-checkable first-exposure height, so dormant owners can recover at a"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Council approves v0.7 for release with verified wallet receipts and dormant-funding limits"
     }
   ],
-  "spec_summary": "Latest Turn #849 (Surveyor): Reserve stdout for the Falcon verification report",
+  "spec_summary": "Latest Turn #850 (Architect): DR-1 R2: replace the 'pre-quantum' test with a chain-checkable first-exposure height, so dormant owners can recover at a",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

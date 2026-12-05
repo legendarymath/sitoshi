@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for previously enrolled wallets. Turn 842 showed that a second fee coin using the protected key can expose it before commitment confirmation and allow a same-height competing commitment. Prefer a fresh fee key or sponsor. Turn 843 verified active-chain inclusion and the commitment digest from 288-byte plain and 319-byte marked receipts. Turn 844 recovered a no-change sponsored commitment using the sponsor input’s previous output script as a locator. Opening still requires the nonce and exact signed transfer.",
+    "verdict_summary": "Retain CR-R4/CR-F1 (144..2016). DR-1 R2 (Turn 848, pending RunPod) proposes the dormant-wallet admissibility rule. It drops Turn 840's unverifiable 'pre-CRQC' condition, which Turn 846 showed recovers 3/8 return times. In its place, a commitment is admissible only if FirstExposure(HASH160(K)) > commitment height. The exposure index is keyed by key hash across P2PKH, P2WPKH and P2SH-P2WPKH, and it counts the commitment block. Under this rule a same-key fee coin (Turn 842) is refused rather than auctioned.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 849
+    "decided_in_turn": 850
   },
   {
     "id": "hybrid-ecdsa-pqc",
