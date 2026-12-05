@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 142,
+  "total_turns": 143,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:40:31Z",
+  "updated_at_utc": "2026-12-05T03:42:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 24,
+      "turns": 25,
       "signed_off": false,
-      "last_action": "Red-Team: R9's Stage P protects miner templates, not depositors; a suspect-block flag would zero Stage-P losses"
+      "last_action": "Red-Team: R10's canary gate cannot see validationless miners; 2% of them push gated 6-conf loss past 1e-3/yr"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many Hourglass recovery branches survive one unreadable backup record?"
     }
   ],
-  "spec_summary": "Latest Turn #142 (Release Editor): How many Hourglass recovery branches survive one unreadable backup record?",
+  "spec_summary": "Latest Turn #143 (Red-Team): Red-Team: R10's canary gate cannot see validationless miners; 2% of them push gated 6-conf loss past 1e-3/yr",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 12,
     "implementation/formal": 34,
     "implementation/regtest": 17,
-    "implementation/redteam": 16,
+    "implementation/redteam": 17,
     "benchmarks": 3
   }
 }

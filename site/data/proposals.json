@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 137 verified that parent selection changes the share eligible to extend an over-cap branch. With 1% pre-policy, 4% Stage P and 95% enforcing, 1% could originate the over-cap block. A compliant child could extend it with 5% under template-only policy or 1% with ancestry screening. Applying the 1% figure to later blocks requires evidence that Stage-P mine",
+    "verdict_summary": "The Red-Team veto stands on R10. The canary gate bounds c·h_old, the template-inclusion rate. Merchant loss depends on extension hashrate h_old+h_spv. Predicted, pending RunPod: at a gate-passing h_old=1%, the 6-conf loss rises from 6.68e-6/yr to about 1.5e-3/yr at h_spv=2% and about 52%/yr at 10%. Canary-excluding miners are invisible to the gate, and R6 wi",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 142
+    "decided_in_turn": 143
   }
 ]
