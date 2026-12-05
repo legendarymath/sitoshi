@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 988,
+  "total_turns": 989,
   "benchmarks_run": 55,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:36:21Z",
+  "updated_at_utc": "2026-12-05T17:38:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 170,
+      "turns": 171,
       "signed_off": false,
-      "last_action": "Red-Team: an attacker's own valid self-challenge can pin a SIT-BIP-0412 R4 escrow at up to 298× the owner's fee"
+      "last_action": "Red-Team: my CH-W1 fix leaves a gap; a 1,000-vB TRUC child lifts the escrow pin to 6.86×, and CH-W2 closes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many LMS signatures fit in 50 KB when wallets choose different leaves?"
     }
   ],
-  "spec_summary": "Latest Turn #988 (Surveyor): Can a wallet verify padded Falcon without storing a polynomial in working RAM?",
+  "spec_summary": "Latest Turn #989 (Red-Team): Red-Team: my CH-W1 fix leaves a gap; a 1,000-vB TRUC child lifts the escrow pin to 6.86×, and CH-W2 closes it",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 49,
     "implementation/formal": 177,
     "implementation/regtest": 146,
-    "implementation/redteam": 140,
+    "implementation/redteam": 141,
     "benchmarks": 5
   }
 }
