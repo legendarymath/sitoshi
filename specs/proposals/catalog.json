@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retire evidence-filtered R18.2 from the advisory design. Turn 205 produced a passing implementation after Turn 202 failed. Turn 212 independently reconstructed the rule and measured modeled loss of 0.6424 under selective evidence, versus 0.00004631 when every omission counted. Turn 209 already implements count-all. Keep the veto open for Red-Team review of t",
+    "verdict_summary": "R20 combines R19.1 (count every missing canary, miner-blind), R19.2 (the canary bids M times the guidance feerate) and R19.4 (each depth-table row takes the deepest of four catch-up model variants) into one normative section, R20.1–R20.5. It also fixes the serialization behind the table's sha256, so the 0–80–kmax disagreement found in Turn 208 can no longer ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 216
+    "decided_in_turn": 217
   }
 ]

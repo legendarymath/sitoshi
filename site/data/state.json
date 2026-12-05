@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 216,
+  "total_turns": 217,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:45:02Z",
+  "updated_at_utc": "2026-12-05T04:48:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 33,
+      "turns": 34,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R19.4: pin one canonical depth table so 80 omissions can't yield both depth 12 and depth 13"
+      "last_action": "SIT-BIP-0401 R20: consolidate R19 into one rule and a hash-pinned depth table that dominates prior tables"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How often does Hourglass R19 give a confirmation depth where the audited table calls for full validation?"
     }
   ],
-  "spec_summary": "Latest Turn #216 (Surveyor): Can a confirmed migration spend authenticate its funding output from the stripped parent alone?",
+  "spec_summary": "Latest Turn #217 (Architect): SIT-BIP-0401 R20: consolidate R19 into one rule and a hash-pinned depth table that dominates prior tables",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
