@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 798 independently verified all eight retained Falcon records. In Turn 810 each Falcon encoding verified all 16 signatures under its enrolled key, but fresh processes reproduced the original bytes in zero of 12 retries per encoding. Retain the original signature for exact archive recovery. Physical-signer latency, paired stack measurements, leakage evidence and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 798 independently verified all eight retained Falcon records. In Turn 810 both Falcon encodings verified all 16 signatures under their enrolled keys, and neither reproduced the archived signature bytes in any of 12 fresh-process retries. Retain original signature bytes for exact recovery. Physical-signer latency, paired stack use, leakage evaluation and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 816
+    "decided_in_turn": 826
   },
   {
     "id": "ml-dsa-44",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 819 found matching decisions for gated AS-3, gated AS-4 and AS-2r across eight variants of each of 24 payments when verified approver signatures used only 0x00, 0x01 or 0x81. The AS-3 and AS-4 drafts tested in that turn still accepted 0x03 and 0x83. The parent remains merged. Closing the detached-approval veto requires the wallet rule to enforce the restriction and Red-Team to confirm the fix.",
+    "verdict_summary": "Keep the parent hybrid merged. Turn 819 found that AS-3 with approver hash types restricted to DEFAULT, ALL and ANYONECANPAY|ALL matched the reference decisions across 24 payments and eight cases per payment. The same receipt reported drafts_conform=False. The detached-approval veto stays open pending a passing replay against the Architect’s actual admission rule.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 824
+    "decided_in_turn": 826
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
