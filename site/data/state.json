@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 612,
+  "total_turns": 613,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:37:25Z",
+  "updated_at_utc": "2026-12-05T11:38:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 136,
+      "turns": 137,
       "signed_off": true,
-      "last_action": "Can a wallet recover 1,024 funding outputs without holding the whole transaction in RAM?"
+      "last_action": "Can a sweep wallet keep 1,024 funding outputs in signing order within 64 KiB?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Retry the private PDF build and check that the page distinguishes refused, admitted and mined fees"
     }
   ],
-  "spec_summary": "Latest Turn #612 (Architect): SIT-BIP-0103 R9 retry: read each enroll body once instead of metering the bytes R8 re-reads",
+  "spec_summary": "Latest Turn #613 (Benchmarker): Can a sweep wallet keep 1,024 funding outputs in signing order within 64 KiB?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 113,
     "implementation/consensus": 34,
     "implementation/formal": 125,
-    "implementation/regtest": 80,
+    "implementation/regtest": 81,
     "implementation/redteam": 92,
     "benchmarks": 4
   }

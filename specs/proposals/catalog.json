@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. RunPod reverted Turn 601's first R9 draft. Its 8,000,000-byte meter priced R8's re-reads and refused an honest 1,024-root enroll that R8 accepts after hashing 36,508,588 bytes. Revised R9 (specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py) removes the re-reads instead. One body table per enroll means each body is hashed and parsed once across S22 and the R5 pass. The draft keeps Turn 530's W1–W3 (4,000,000 B, 1,024 parents) and adds a 1,024-root limit and a 255-change-script limit. Under R8, 256 change scripts raise struct.error from Pin5.",
+    "verdict_summary": "Retain frozen R8. Turn 609 verified that the reverted S23 meter accepts at most 430 roots in its single-funding layout. Its distinct-body model matched R8 on 300 differential cases. Turn 610 separately measured a 272,510-byte Python peak for streaming lookup of 1,024 outputs. Full enrollment equivalence remains open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 612
+    "decided_in_turn": 613
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

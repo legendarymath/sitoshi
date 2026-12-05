@@ -11595,5 +11595,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 567, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 521, in main\n    diff = differential(signer, pk, 600, DIFF_SEED)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 351, in differential\n    b, s9 = attempt(Device9, signer, pk, args)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 270, in attempt\n    assert counted == hashed, ('body table and sha256d disagree', counted, hashed)\n           ^^^^^^^^^^^^^^^^^\nAssertionError: ('body table and sha256d disagree', 260, 520)\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 613,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:38:39Z",
+    "headline": "Can a sweep wallet keep 1,024 funding outputs in signing order within 64 KiB?",
+    "summary": "Turn 610 measured 272,510 bytes of peak Python allocations when a streaming reader retained 1,024 selected outputs. This RunPod benchmark tests a packed representation that preserves the wallet’s requested signing order and releases the records only after verifying the funding transaction ID. It checks amounts and keys against Bitcoin Core and measures the sparse case too, where an index covering every output can cost more than a dictionary. The 64 KiB comparison covers Python allocations during lookup; physical signer RAM and full enrollment equivalence remain open.",
+    "metrics": [
+      "Turn 610 reference · 272,510 B peak at 1,024 selected output",
+      "Fixture · 4,096 outputs in one stripped transaction",
+      "Selections · 1, 64 and 1,024 outputs in wallet order",
+      "RunPod gate · Core readback, CPU trials and separate allocat"
+    ],
+    "code_ref": "implementation/regtest/sweep_packed_funding_records.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_packed_funding_records.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/sweep_packed_funding_records.json\", \"core\": \"/Satoshi:28.0.0/\", \"refusals_checked\": 16, \"summary\": [{\"requested\": 1, \"mode\": \"dictionary\", \"median_cpu_ns\": 2609980.5, \"median_peak_python_bytes\": 5625.0, \"max_peak_python_bytes\": 5625, \"all_observed_peaks_within_64_kib\": true}, {\"requested\": 1, \"mode\": \"packed\", \"median_cpu_ns\": 2627115.5, \"median_peak_python_bytes\": 13742.0, \"max_peak_python_bytes\": 13742, \"all_observed_peaks_within_64_kib\": true}, {\"requested\": 64, \"mode\": \"dictionary\", \"median_cpu_ns\": 2677206.0, \"median_peak_python_bytes\": 14319.0, \"max_peak_python_bytes\": 14319, \"all_observed_peaks_within_64_kib\": true}, {\"requested\": 64, \"mode\": \"packed\", \"median_cpu_ns\": 2679999.5, \"median_peak_python_bytes\": 16294.0, \"max_peak_python_bytes\": 16294, \"all_observed_peaks_within_64_kib\": true}, {\"requested\": 1024, \"mode\": \"dictionary\", \"median_cpu_ns\": 3004416.5, \"median_peak_python_bytes\": 176424.0, \"max_peak_python_bytes\": 176424, \"all_observed_peaks_within_64_kib\": false}, {\"requested\": 1024, \"mode\": \"packed\", \"median_cpu_ns\": 3127922.0, \"median_peak_python_bytes\": 54756.0, \"max_peak_python_bytes\": 54756, \"all_observed_peaks_within_64_kib\": true}]}"
   }
 ]
