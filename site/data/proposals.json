@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the Red-Team veto open. Turn 196 supports the paid-fee comparison in its greedy-template fixture. Turn 200 identified a separate confidence failure when only half of omissions produce evidence. With a true omission probability of 0.005, observing zero evidenced omissions yields an upper endpoint of 0.0034206023. The R16 coverage claim needs a counting r",
+    "verdict_summary": "Turn 203 closed the paid-feerate pinning finding and retained the selective-evidence veto. Turn 205 improved the 0-of-50 independent-sample fixture from depth 8 to 20. Its reconstructed table gives depth 12 at count 80 and ends at 604. Turn 197 audited depth 13 at 80 and a cutoff of 588. Agreement with the reconstructed table at 2,016 decisive blocks leaves ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 207
+    "decided_in_turn": 208
   }
 ]
