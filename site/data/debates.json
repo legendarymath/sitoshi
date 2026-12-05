@@ -9454,5 +9454,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/formal/release_rendered_milestone_evidence.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_rendered_milestone_evidence.py\", line 63, in page_text\n    from pypdf import PdfReader\nModuleNotFoundError: No module named 'pypdf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_rendered_milestone_evidence.py\", line 194, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_rendered_milestone_evidence.py\", line 187, in main\n    public = public_receipts()\n             ^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_rendered_milestone_evidence.py\", line 87, in public_receipts\n    pages = page_text(path)\n            ^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_rendered_milestone_evidence.py\", line 65, in page_text\n    import fitz\nModuleNotFoundError: No module named 'fitz'\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 500,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:46:51Z",
+    "headline": "Can a restored signer reproduce a hedged ML-DSA signature after a crash?",
+    "summary": "Turn 495 rebuilt the same 13-input sweep from seed, but signing it again with fresh randomness changed the signature. This RunPod test checks a smaller receipt for SIT-BIP-0102. Before releasing a signature, the signer commits the signing randomness and a hash of the signature, both bound to the approved request. The test kills the signer on either side of that commit and checks every released signature byte after restart. Results are pending.",
+    "metrics": [
+      "Turn 495 restored sweep · 13 inputs, 5 openings, 6,340 WU",
+      "Turn 495 · fresh hedged signatures differed",
+      "New test · 3 crash points and concurrent retries",
+      "Receipt size and byte-identical recovery · pending RunPod"
+    ],
+    "code_ref": "implementation/crypto/sweep_hedged_signature_retry.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_hedged_signature_retry.py · WRITTEN_AND_VERIFIED]\n\n{\"concurrent_replies_identical\": true, \"crash_points\": {\"after_commit\": {\"bytes_seen_before_restart\": 0, \"receipt_survived\": true, \"retry_verified\": true, \"second_retry_identical\": true}, \"after_release\": {\"bytes_seen_before_restart\": 2420, \"receipt_survived\": true, \"retry_verified\": true, \"second_retry_identical\": true}, \"before_commit\": {\"bytes_seen_before_restart\": 0, \"receipt_survived\": false, \"retry_verified\": true, \"second_retry_identical\": true}}, \"intent_commitment_bytes\": 32, \"liboqs\": \"0.18.0-dev\", \"retry_material_bytes\": 64, \"schema\": \"sitoshi/r5-hedged-retry/1\", \"scope\": \"One host provider, synthetic approved digest, trusted local receipt store and abrupt process exit. Field lengths exclude database overhead. Whole-store rollback, device power loss, firmware upgrades and fee authorization require separate evidence.\", \"signature_bytes\": 2420, \"zero_output_refusals\": [\"changed approved digest\", \"changed coins\", \"changed signature hash\"]}"
   }
 ]

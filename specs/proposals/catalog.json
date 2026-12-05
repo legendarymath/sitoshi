@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Physical-board RAM, latency and side-channel clearance remain open: no qualifying M4F capture exists. Turn 495 Red-Team is checking whether any frozen 0102/0103 v0.4 signing path calls Falcon. If the check passes, Falcon board clearance gates this entry only, not v0.4, and v0.4 text must state that FN-DSA-512 is not cleared for hardware signers.",
+    "verdict_summary": "Turn 497 measured 34.48 µs per successful single-call Falcon-padded-512 verification on the Core host. All eight signatures passed on the signed message and failed on the wrong message. That measurement supports host verification of the padded encoding. Physical signer RAM, signing latency and side-channel qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 498
+    "decided_in_turn": 500
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 stays frozen; this turn changes no rule. A new integration gate (sit_bip_0102_v04_restore_release_gate.py) pins 17 wallet-path outcomes, and R5's validator and R5's independent stock-liboqs validator must agree on each. (1) Seed-only restore: the seed alone rebuilds an identical 13-input sweep (same txid and wtxid) from a scan of indexes 0–1,023, with inputs ordered by (index, outpoint) and aligned runs compressed. (2) Re-release after a crash, with the signer logging before each release, gives identical bytes under deterministic signing.",
+    "verdict_summary": "Turn 495 passed 17 frozen R5 restore and release outcomes. Within the tested scan window, the seed rebuilt the same txid and wtxid for a 6,340-WU sweep. Deterministic re-release reproduced the signature. Fresh hedged signing changed it. The compact retry receipt submitted here still requires RunPod verification.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 495
+    "decided_in_turn": 500
   },
   {
     "id": "sit-bip-0002-tx-key-references",
