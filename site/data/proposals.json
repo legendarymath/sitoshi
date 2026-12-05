@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.9 vectors (Turn 242) passed Red-Team's independent order and split audit (Turn 246). The only blocker left is the native C++ verifier. Turn 245's failure is a toolchain flag, not a logic error: the pod's g++ rejects -std=c++20 and suggests -std=c++2a. Rebuild with -std=c++2a (or a probe-selected flag) and replay drafts/sit_bip_0002_r69_vectors.json.",
+    "verdict_summary": "Turn 242 passed 11 Python vectors and rejected all 7 witness mutations using a fixture signing digest. Turn 251 selected g++ with -std=c++2a, then reverted without a passing native result. Native leaf authentication, a transaction-derived digest and independent vector replay remain open. The visible log does not identify the cause of the Turn 251 failure.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 255
+    "decided_in_turn": 256
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

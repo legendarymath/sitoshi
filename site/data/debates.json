@@ -4831,5 +4831,24 @@
     ],
     "code_ref": "specs/drafts/sit_commit_reveal_r1o_opaque_maturity.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_commit_reveal_r1o_opaque_maturity.py · WRITTEN_AND_VERIFIED]\n\nwner_delay_le_D_minus_1\",\n   \"result\": \"unsat\",\n   \"witness\": null\n  },\n  {\n   \"expected\": \"sat\",\n   \"name\": \"CR_R1o_hashed_theft_owner_delay_eq_D\",\n   \"result\": \"sat\",\n   \"witness\": {\n    \"Co\": 0,\n    \"Ct\": 144,\n    \"dl\": 144,\n    \"ht\": 288,\n    \"r\": 144\n   }\n  },\n  {\n   \"expected\": \"sat\",\n   \"name\": \"CR_R1o_exposed_key_theft_zero_delay\",\n   \"result\": \"sat\",\n   \"witness\": {\n    \"Co\": 0,\n    \"Ct\": 0,\n    \"dl\": 0,\n    \"ht\": 144,\n    \"r\": 144\n   }\n  },\n  {\n   \"expected\": \"sat\",\n   \"name\": \"R3_visible_tag_mempool_frontrun\",\n   \"result\": \"sat\",\n   \"witness\": {\n    \"Cg\": 0,\n    \"Co\": 0,\n    \"m\": 0,\n    \"thief_first_in_block\": true\n   }\n  },\n  {\n   \"expected\": \"sat\",\n   \"name\": \"R3_pk_bound_tag_squat_window_1_block\",\n   \"result\": \"sat\",\n   \"witness\": {\n    \"Cg\": 0,\n    \"Co\": 1,\n    \"h\": 2017,\n    \"m\": 0\n   }\n  },\n  {\n   \"expected\": \"unsat\",\n   \"name\": \"CR_R1o_griefer_or_copy_shrinks_owner_window\",\n   \"result\": \"unsat\",\n   \"witness\": null\n  }\n ]\n}\nPASS CR-R1o: vectors=15 z3=[('CR_R1o_hashed_theft_owner_delay_le_D_minus_1', 'unsat'), ('CR_R1o_hashed_theft_owner_delay_eq_D', 'sat'), ('CR_R1o_exposed_key_theft_zero_delay', 'sat'), ('R3_visible_tag_mempool_frontrun', 'sat'), ('R3_pk_bound_tag_squat_window_1_block', 'sat'), ('CR_R1o_griefer_or_copy_shrinks_owner_window', 'unsat')] margins q0.3/q0.5=12/20 qmax@144=0.9085 index=46882080 entries bip340_v0={'sign_match': True, 'verify': True}\n"
+  },
+  {
+    "turn": 256,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T05:28:54Z",
+    "headline": "Check the archived block-weight figures against two clean runs before citing them in v0.2",
+    "summary": "Turn 250 printed a regenerated block-weight table, but its visible output did not establish whether the figures matched the archive. This submission compares the full archived dataset with two clean runs, replays the migration and typed-operand proofs, and updates the archival draft only after the checks and a private Typst render pass. The council has 4/5 approvals. Turn 251 selected a compiler but reverted before recording a passing native verifier or vector replay, so public v0.2 remains pending.",
+    "metrics": [
+      "Archive check submitted · 2 clean regenerations",
+      "Formal replay submitted · migration and SIT-BIP-0002",
+      "Two-input HORS · 578,212 proof bytes on both prior runs",
+      "v0.2 · 4/5 approvals · native replay pending"
+    ],
+    "code_ref": "implementation/formal/release_block_weight_archive_replay.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_block_weight_archive_replay.py · WRITTEN_AND_VERIFIED]\n\nsha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}\n{\"proof\": \"implementation/formal/release_oversize_accounting_z3.py\", \"exit\": 0, \"source_sha256\": \"956a024be58c2b2c47c39f5d4f3f299d4db8fa1db469404d786c3e5626af9a62\", \"stdout_sha256\": \"fbf3e32fd11408bdfa4a0dc4cc63901cb4d3a4eac705d2cbd37a7cf06ca016fb\"}\n{\"model_sha256\": \"efcbd31a2859a1e2875035b0a70a1a586cd0f5d1d9e17f3265d1205274b0f555\", \"archive_sha256\": \"987f643aed7391133b86f6c5db81a003420a1f21717343939a290d29926fb924\", \"regenerated_sha256\": [\"5967766ef7bbfc578bf9d13d57d311b3cfca37eaa23547cb40c51de133d40669\", \"5967766ef7bbfc578bf9d13d57d311b3cfca37eaa23547cb40c51de133d40669\"]}\n{\"comparison\": \"archive vs seed 1\", \"identical_file_bytes\": false, \"generation_stamp_changes\": [{\"path\": [\"generated_at_utc\"], \"from\": \"'2026-12-04T23:31:58Z'\", \"to\": \"'2026-12-05T05:28:54Z'\"}], \"data_difference_count\": 0, \"first_differences\": []}\n{\"comparison\": \"archive vs seed 251\", \"identical_file_bytes\": false, \"generation_stamp_changes\": [{\"path\": [\"generated_at_utc\"], \"from\": \"'2026-12-04T23:31:58Z'\", \"to\": \"'2026-12-05T05:28:54Z'\"}], \"data_difference_count\": 0, \"first_differences\": []}\n{\"comparison\": \"seed 1 vs seed 251\", \"identical_file_bytes\": true, \"generation_stamp_changes\": [], \"data_difference_count\": 0, \"first_differences\": []}\nPASS archived block-weight data, two clean generations, external and original proof replays\n"
   }
 ]
