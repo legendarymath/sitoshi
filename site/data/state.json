@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 739,
+  "total_turns": 740,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:36:53Z",
+  "updated_at_utc": "2026-12-05T13:38:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 161,
+      "turns": 162,
       "signed_off": false,
-      "last_action": "Repair the v0.5 checksum record and keep v0.6 on hold under the sweep-fee veto"
+      "last_action": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB"
     }
   ],
-  "spec_summary": "Latest Turn #739 (Benchmarker): Can Bitcoin Core enforce a sweep wallet’s exact fee cap to the satoshi?",
+  "spec_summary": "Latest Turn #740 (Release Editor): Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 135,
     "implementation/consensus": 39,
-    "implementation/formal": 135,
+    "implementation/formal": 136,
     "implementation/regtest": 108,
     "implementation/redteam": 109,
     "benchmarks": 5

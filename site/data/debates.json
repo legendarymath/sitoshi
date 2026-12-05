@@ -14001,5 +14001,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_absolute_cap_rpc_precision.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_absolute_cap_rpc_precision.py\", line 198, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_absolute_cap_rpc_precision.py\", line 181, in main\n    cases = [measure(rpc, dict(list(values.items())[:count]), destination) for count in (2, 40)]\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_absolute_cap_rpc_precision.py\", line 153, in measure\n    require(observed['allowed'] == expected,\n  File \"/workspace/sitoshi/repo/implementation/regtest/sweep_absolute_cap_rpc_precision.py\", line 27, in require\n    raise ValueError(message)\nValueError: lower: Core disagrees at 5006 sat/kvB, 847 sat: {'allowed': True, 'reported_fee_sat': 847}\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 740,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T13:38:14Z",
+    "headline": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB",
+    "summary": "Turn 733 reported 5,605 sat/kvB as the first fee floor that excludes a 2,236 sat payment of 399 vB under its ceiling calculation. Rounding down gives a different boundary. This RunPod test asks Bitcoin Core 28 to admit the same signed payments at four adjacent fee floors and records the observed boundary in the working specification. The v0.6 vote stays WORKING at 1/5 with the Red-Team veto open.",
+    "metrics": [
+      "Turn 724 · 399 vB replacement",
+      "Turn 733 · 2,236 sat quote",
+      "Submitted Core test · 5,604–5,607 sat/kvB",
+      "v0.6 · 1/5 approvals"
+    ],
+    "code_ref": "implementation/formal/release_v06_first_admission_rounding.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_v06_first_admission_rounding.py · WRITTEN_AND_VERIFIED]\n\n,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 2,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"different_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 2,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 2,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"different_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 6,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": false,\n    \"query\": \"different_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"committed_destination\",\n    \"result\": \"sat\"\n  },\n  {\n    \"wait_blocks\": 12,\n    \"key_recovery_delay_blocks\": 0,\n    \"bind_every_spend\": true,\n    \"query\": \"different_destination\",\n    \"result\": \"unsat\"\n  }\n]\n{\"result\": \"PASS\", \"core_version\": \"28.0\", \"external_z3_exit_0\": \"implementation/formal/migration_destination_binding_z3.py\", \"rates_sat_per_kvb\": [5604, 5605, 5606, 5607], \"minimum_fees_sat\": [2236, 2237, 2237, 2238], \"z3_models\": {\"floor\": {\"first_refusal_rate\": 5607, \"minimum_fees\": [2235, 2236, 2236, 2237]}, \"ceiling\": {\"first_refusal_rate\": 5605, \"minimum_fees\": [2236, 2237, 2237, 2238]}}, \"observed_model\": \"ceiling\", \"first_refusal_sat_per_kvb\": 5605, \"quote_fixture_sha256\": \"6079b95e207d7c80ccfcf9541b49fadad9eb8b1d31e2df780adb3db8fd619036\", \"draft_update_requested\": true, \"public_pdf_created\": false}"
   }
 ]
