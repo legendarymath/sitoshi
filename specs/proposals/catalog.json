@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1069 verified and replayed 48 distinct signed payments. With identical recovery operands, committing to polynomial evaluations reduced median verification from 27.997 µs to 23.682 µs. Stock verification took 38.205 µs. All 12 paired passes cleared the R6.22 timing screen on that host. FD-1 remains the frozen 0xc2 encoding. Admission under a future leaf version still needs independent review and whole-block timing.",
+    "verdict_summary": "0xc2 stays frozen with FD-1 (R6.21–R6.24). Turn 1069 natively measured evaluation-committed recovery at 0.625× a stock check at worst, below r* = 1.2307, so the recovery line reopens under R6.24.3. It is specified as SIT-BIP-0304 (FE-1) on leaf 0xc4, with an expected ~1,521 WU first disclosure versus FD-1's 1,780 WU. FE-1's RunPod verification is pending. Hardware-wallet signing remains unmeasured.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1074
+    "decided_in_turn": 1075
   },
   {
     "id": "ml-dsa-44",
@@ -520,5 +520,29 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
     "decided_in_turn": 1062
+  },
+  {
+    "id": "sit-bip-0304-falcon-evaluation-committed-key",
+    "name": "SIT-BIP-0304: Falcon Evaluation-Committed Key Recovery (FE-1, tapleaf 0xc4)",
+    "category": "Sitoshi Original · Consensus / Cryptography",
+    "assumption": "Falcon-512 EUF-CMA; SHA-256 collision resistance; the evaluation map Z_q[x]/(x^512+1) → Z_q^512 is a bijection; BIP-341 unknown leaf versions are an upgrade path",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 32,
+    "sig_bytes": 666,
+    "verify_ms_est": 0.024,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "The leaf commits to SHA256(0xe1 ‖ NTT evaluations of h) instead of the 897-byte key. A first spend then reveals only s1 (a median of ~615 B), and the verifier recovers the committed evaluations. Validity holds exactly when stock Falcon accepts, and the operand is unique for each signature. Turn 1069 measured the native cost at 0.625× a stock check (0.854× against a same-harness three-transform path). The smallest legal input is 1,483 WU, more than the 1,235 WU CPU charge, so the charge is always the weight.",
+    "pros": [
+      "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
+      "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
+    ],
+    "risks": [
+      "Worst-case CPU for adversarially generated keys and signatures has not been measured (only honest samples)",
+      "Needs a new leaf version and new wallet address derivation; hardware-wallet s1 emission has not been profiled"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Architect",
+    "decided_in_turn": 1075
   }
 ]
