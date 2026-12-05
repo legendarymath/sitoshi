@@ -11386,5 +11386,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 426, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 388, in main\n    eq, over = equivalence(signer, pk)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 271, in equivalence\n    assert a['outcome'] == b['outcome'], (name, a, b)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('C7.roots_1024', {'outcome': 'accepted', 'hashed_body_bytes': 36508588, 'ns': 304571971}, {'outcome': 'refused: parent work limit', 'hashed_body_bytes': 88660, 'ns': 1183038})\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 602,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:26:27Z",
+    "headline": "Does the Falcon board’s flash readback match the firmware used for its RAM estimate?",
+    "summary": "Turn 598 showed why firmware identity matters. Its linked fixture had 58,368 uncovered bytes in one RAM bank, but the largest aligned gap was only 33,792 bytes. The submitted checker lets the existing board bounty compare a flash capture with the exact ELF used for that calculation, including initializers copied from flash into RAM at startup. RunPod verification is pending, and physical peak RAM and leakage remain open.",
+    "metrics": [
+      "Turn 581 · Falcon signed on a 65,536-byte Linux stack",
+      "Turn 598 · largest aligned gap in the fixture’s main bank wa",
+      "RunPod gate · independently exported ELF32 and ELF64 images",
+      "Physical-board receipt · awaiting flash capture and matching"
+    ],
+    "code_ref": "implementation/crypto/falcon_firmware_flash_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_firmware_flash_receipt.py · WRITTEN_AND_VERIFIED]\n\n{\"evidence\": \"synthetic linked fixtures\", \"fixtures\": [{\"elf_bits\": 32, \"receipt\": {\"capture_base\": 134217728, \"capture_bytes\": 260, \"capture_bytes_outside_elf_loads\": 252, \"capture_sha256\": \"19f5a6167bbcdc248691ac678945079ae2b89354e03d17baab6e45b6a52935db\", \"elf_sha256\": \"520a3cb1d055aa40cd987ebd41b96efb553c3fe94d55b163ff8f2126864c33ee\", \"file_backed_bytes_matched\": 8, \"flat_image_sha256\": \"19f5a6167bbcdc248691ac678945079ae2b89354e03d17baab6e45b6a52935db\", \"matched_loads\": [{\"file_bytes\": 4, \"flash_start\": 134217728, \"matched_sha256\": \"1a835ed8734f86355ca5b835d824d486993aabf1913cd3a011b7446c0514b7c9\", \"runtime_memory_bytes\": 4, \"runtime_start\": 134217728}, {\"file_bytes\": 4, \"flash_start\": 134217984, \"matched_sha256\": \"8d70d691c822d55638b6e7fd54cd94170c87d19eb1f628b757506ede5688d297\", \"runtime_memory_bytes\": 36, \"runtime_start\": 536870912}], \"schema\": \"sitoshi/firmware-flash-readback/1\"}}, {\"elf_bits\": 64, \"receipt\": {\"capture_base\": 134217728, \"capture_bytes\": 260, \"capture_bytes_outside_elf_loads\": 252, \"capture_sha256\": \"19f5a6167bbcdc248691ac678945079ae2b89354e03d17baab6e45b6a52935db\", \"elf_sha256\": \"3cf80348fe5788b50264b979ede6f0d277a294cfbe5bd446a6404fffddd48496\", \"file_backed_bytes_matched\": 8, \"flat_image_sha256\": \"19f5a6167bbcdc248691ac678945079ae2b89354e03d17baab6e45b6a52935db\", \"matched_loads\": [{\"file_bytes\": 4, \"flash_start\": 134217728, \"matched_sha256\": \"1a835ed8734f86355ca5b835d824d486993aabf1913cd3a011b7446c0514b7c9\", \"runtime_memory_bytes\": 4, \"runtime_start\": 134217728}, {\"file_bytes\": 4, \"flash_start\": 134217984, \"matched_sha256\": \"8d70d691c822d55638b6e7fd54cd94170c87d19eb1f628b757506ede5688d297\", \"runtime_memory_bytes\": 36, \"runtime_start\": 536870912}], \"schema\": \"sitoshi/firmware-flash-readback/1\"}}], \"physical_board_measured\": false, \"result\": \"PASS\"}"
   }
 ]

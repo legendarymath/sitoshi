@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 581 verified padded Falcon signing with a provisioned key and with on-worker key generation at a 65,536-byte Linux stack mapping. Turn 584 excluded firmware and provider heap from its shared budget. Qualification still requires a named physical signer, its firmware build, measured peak RAM and leakage evidence.",
+    "verdict_summary": "Turn 581 verified padded Falcon signing with a 65,536-byte Linux stack allocation. Turn 598 verified static placement accounting on linked ELF32 and ELF64 fixtures. The physical-wallet verdict still needs a named board and firmware build, a signing run with measured peak RAM, and leakage evidence. The submitted flash comparison addresses firmware identity only.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 598
+    "decided_in_turn": 602
   },
   {
     "id": "ml-dsa-44",
