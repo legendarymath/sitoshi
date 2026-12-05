@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1079 restored the exact Turn 1074 proof after byte shuffling and DEFLATE. The resulting frame occupied 3,248,561 bytes against the 30,000-byte target. Retain the 3,272,776-byte native proof as the measured baseline. Adoption still depends on the public-master-scalar assumption, a soundness argument for the implemented challenge schedule, and independent Red-Team clearance of the R3 reference charges.",
+    "verdict_summary": "R4 fixes SR-1 as two SHA-512 compressions over secret data. The HMAC midstates for \"Bitcoin seed\" are public, and the outer feed-forward is replaced by a public check that the final state equals H minus the outer midstate. The script must first reproduce Turn 1074's layout: 3,272,776 bytes from 219 repetitions of 1,840 word gates, or 116,240 bit-level ANDs. Only then does it count R4's constant-folded total. Under 30,000 bytes, any argument that sends at least one bit per AND gate per repetition fits only about 2 repetitions.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1083
+    "decided_in_turn": 1086
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
