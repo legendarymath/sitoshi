@@ -296,8 +296,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R5.4 for v0.4. Turn 534 ran Red-Team's own checks on the unchanged Device54: 8 fixed scenarios, 400 gate schedules and 300 redirect/split schedules. R5.4 released 0 sat beyond what its NEW screens showed, and all 3 broken signers leaked 1,226,000 sat and were caught. Red-Team closed B4 with 0 open blockers. Turn 535's export made the Turn 529 gate report 'passes R5.3-e gate'. Limits that remain: the signer limits what the owner approves, not what they spend, and a genuine bump after a seed restore shows as NEW.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 528 integrated the owner-approved fee ceiling into frozen R5.4. It signed at 4,000 sat, refused 4,001 sat and 1,230,000 sat, and recorded zero violations across 600 tested schedules. Turn 530 reproduced the 25 pinned outcomes. Red-Team’s independent disposition remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 536
+    "decided_in_turn": 537
   },
   {
     "id": "sit-bip-0002-tx-key-references",

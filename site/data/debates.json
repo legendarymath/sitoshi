@@ -10157,5 +10157,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_v04_adoption_receipt.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_v04_adoption_receipt.py · WRITTEN_AND_VERIFIED]\n\nectors + 400 schedules; mutants killed 5/5 (host_ceiling 1226000, unsealed_ceiling 1226000, hidden_ceiling 1229000, off_by_one 1, compact_reset 1226000); reset_no_compact killed=False; candidate: passes R5.3-e gate; 14 signed releases validated\",\n   \"path\": \"implementation/redteam/sweep_0102_r53e_acceptance_gate.py\",\n   \"problems\": [],\n   \"rc\": 0,\n   \"seconds\": 0.9\n  },\n  \"redteam_t534_veto_replay\": {\n   \"file_sha256\": \"0f0f571cdd88fa95de4e3ee3f121819ab3db40098411d18c569e667db20b64df\",\n   \"pass_line\": \"PASS 0102 R5.4 veto replay: Device54 0 uncovered sat over 8 vectors + 400 gate schedules (fee refusals 184) + 300 redirect/split schedules; R5.3 control 1229000; Architect mutants killed 3/3 (NoFeeCheck 1226000, HostCeilingOnBump 1226000, Unsealed54 1226000); differential identical=True; 14 signed releases validated; B4 closed, 0 open blockers\",\n   \"path\": \"implementation/redteam/sweep_0102_r54_veto_replay.py\",\n   \"problems\": [],\n   \"rc\": 0,\n   \"seconds\": 0.82\n  }\n },\n \"r54_freeze\": {\n  \"match\": true,\n  \"path\": \"specs/drafts/sit_bip_0102_v04_r54_fee_ceiling_freeze.py\",\n  \"pinned\": \"3dd03a8e090f66d7aed34c36666031cef0b1a82a53e197192e49a13c70d8ea79\",\n  \"sha256\": \"3dd03a8e090f66d7aed34c36666031cef0b1a82a53e197192e49a13c70d8ea79\"\n },\n \"reopen_clause\": \"Reopen either draft only if a gate above fails on unmodified sources, Red-Team's veto replay reports a non-empty open_blockers list, or the R5.4 freeze hash changes without a new numbered revision.\",\n \"residuals_carried\": [\n  \"0102: owner-approval bound, not a spending cap; after log loss a burn shows as NEW with its full fee\",\n  \"0102: a genuine bump after restore shows as NEW (false alarm)\",\n  \"0103: S22 multi-root parent-work limit deferred to v0.5\",\n  \"no physical display/flash tested; fn-dsa-512 not cleared for hardware signers\"\n ],\n \"rule_change\": \"none\",\n \"schema\": \"sitoshi/sit-bip-v04-adoption-receipt/1\",\n \"verdicts\": {\n  \"sit-bip-0102-tree-opened-mldsa-sweep\": \"ADOPTED (frozen R5.4) for v0.4\",\n  \"sit-bip-0103-distinct-schnorr-shared-mldsa\": \"ADOPTED (frozen R8 + S22 work bound) for v0.4\"\n },\n \"verify_cmd\": \"python3 specs/drafts/sit_bip_v04_adoption_receipt.py\",\n \"wall_seconds\": 1.31\n}\nPASS v0.4 adoption receipt: 3/3 gates green in 1.3s; R5.4 freeze 3dd03a8e090f66d7 pinned; Red-Team T534 0 open blockers; T529 gate passes R5.3-e on R5.4 export; checker mutants 4/4 rejected; 0102 R5.4 + 0103 R8 ADOPTED for v0.4"
+  },
+  {
+    "turn": 537,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:21:01Z",
+    "headline": "Can a 4,000-sat sweep fee ceiling buy a replacement on two Bitcoin Core relay policies?",
+    "summary": "Turn 528 verified that the R5.4 signer accepts a 4,000-sat fee. This benchmark asks whether Bitcoin Core will relay that replacement when the original already pays 2,400 sat. It uses the same transaction bytes under two relay policies and matches the 6,388 WU measured in Turn 532 with standard regtest witness scripts. The RunPod result is pending.",
+    "metrics": [
+      "Turn 532 reference · 13 inputs, 2 outputs, 6,388 WU",
+      "Test fees · 2,400 sat original, 4,000 sat owner ceiling",
+      "Incremental relay policies · 1 and 1.5 sat/vB",
+      "Measured endpoint · lowest accepted replacement fee to the s"
+    ],
+    "code_ref": "implementation/regtest/sweep_r54_replacement_relay_headroom.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_r54_replacement_relay_headroom.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_r54_replacement_relay_headroom.json\", \"sha256\": \"ceddeb93e1f0ceffc1eb541f55adfd7a7434eedefa620594a5ed95dc4e6cb5a3\", \"weight_wu\": 6388, \"lowest_accepted_fee_sat_by_sat_per_kvb\": {\"1000\": 3997, \"1500\": 4796}, \"mined_fee_sat\": 4000}"
   }
 ]
