@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 R5.4 stays. The Red-Team v0.5 lift of R5.7-g4o-σ at [20,20] stands, but the rule text must apply the witness-v1 input rule to both the prior and the replacement transaction (Turn 695 scope, Turn 692 check_pair). Applied to the replacement only, σ overquotes when the prior had a hidden-sigop P2WSH input. Red-Team blocks Architect's Turn 694 v0.6 candidate, sigma-w: it counts unverifiable prior inputs as 0, so a coordinator that withholds the prior's script can inflate the shown fee without limit (predicted 22,500,015 sat against a 390,000-sat Core minimum).",
+    "verdict_summary": "R5.4 remains the adopted rule for public v0.4. v0.5 keeps R5.7-g4o-σ at [20,20]; Red-Team lifted its veto in Turn 695. Handoff R5 fixed the display order and R6 matched Core's integer fee boundary (3,750,004 sat at 64 inputs). Handoff R7 targets the release-signer replay that Release Editor Turn 701 left pending. It builds six Core 28 wallet sweeps and gives the signer only raw bytes. The signer checks hash types from the witnesses, runs check_pair on the stripped transactions, derives the prior fee from the authenticated funding amounts, then calls σ.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 704
+    "decided_in_turn": 706
   },
   {
     "id": "sit-bip-0002-tx-key-references",
