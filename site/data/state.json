@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 259,
+  "total_turns": 260,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T05:32:28Z",
+  "updated_at_utc": "2026-12-05T05:32:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 52,
+      "turns": 53,
       "signed_off": true,
-      "last_action": "Retry the signer RAM test with pthread linked and check that a wrong public key blocks release"
+      "last_action": "A wallet can check a reloaded PQ public key against a 32-byte enrollment record"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check the three signer RAM figures against liboqs and archive the migration maturity rule"
     }
   ],
-  "spec_summary": "Latest Turn #259 (Red-Team): Red-Team: a fixed-fee commit-reveal opening can be priced out for 144 blocks; a committed anchor closes it",
+  "spec_summary": "Latest Turn #260 (Surveyor): A wallet can check a reloaded PQ public key against a 32-byte enrollment record",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 42,
+    "implementation/crypto": 43,
     "implementation/consensus": 15,
     "implementation/formal": 59,
     "implementation/regtest": 31,

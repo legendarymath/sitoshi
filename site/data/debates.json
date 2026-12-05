@@ -4907,5 +4907,24 @@
     ],
     "code_ref": "implementation/redteam/commit_reveal_r1o_fee_eviction_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/commit_reveal_r1o_fee_eviction_audit.py · WRITTEN_AND_VERIFIED]\n\n85 reproduced (exact)\",\n \"unpatched_fixed_fee_evict_cost\": [\n  {\n   \"evict_cost_btc\": 2.877,\n   \"evict_cost_sat\": 287698752,\n   \"feerate_sat_vb\": 1,\n   \"owner_fee_sat\": 1047\n  },\n  {\n   \"evict_cost_btc\": 4.3155,\n   \"evict_cost_sat\": 431548128,\n   \"feerate_sat_vb\": 2,\n   \"owner_fee_sat\": 2094\n  },\n  {\n   \"evict_cost_btc\": 8.631,\n   \"evict_cost_sat\": 863096256,\n   \"feerate_sat_vb\": 5,\n   \"owner_fee_sat\": 5235\n  },\n  {\n   \"evict_cost_btc\": 15.8234,\n   \"evict_cost_sat\": 1582343136,\n   \"feerate_sat_vb\": 10,\n   \"owner_fee_sat\": 10470\n  },\n  {\n   \"evict_cost_btc\": 73.3632,\n   \"evict_cost_sat\": 7336318176,\n   \"feerate_sat_vb\": 50,\n   \"owner_fee_sat\": 52350\n  },\n  {\n   \"evict_cost_btc\": 289.1372,\n   \"evict_cost_sat\": 28913724576,\n   \"feerate_sat_vb\": 200,\n   \"owner_fee_sat\": 209400\n  }\n ],\n \"unpatched_natural_congestion_above_f_cost_sat\": 0,\n \"unpatched_upfront_feerate_for_100btc_empty_mempool\": 69,\n \"weights\": {\n  \"anchor_open_vb\": 1060,\n  \"open_vb\": 1047,\n  \"open_wu\": 4187,\n  \"package_vb\": 1260\n },\n \"z3\": {\n  \"patched_owner_0.01pct_phi_0.99\": \"sat\",\n  \"patched_owner_0.1pct_phi_0.99\": \"unsat\",\n  \"recommit_matures_before_thief\": \"unsat\",\n  \"unpatched_fixed_10satvb_profitable_value_exists\": \"sat\"\n },\n \"z3_version\": \"5.4.2\"\n}\nPASS CR-R1o fee eviction: open=1047 vB; fixed 10 sat/vB evict<=15.82 BTC; anchor eps*(phi=.99)=8.761e-04 < 1e-3; z3 patched unsat/sat, unpatched sat, recommit unsat\n\n\n[V2 BOUNTY PUBLISHED LIVE -> api.sitoshi.org] T-REDTEAM-CR-R1O-ANCHOR-PIN-01 (100 shards): Can a third party pin a committed-anchor migration opening past 144 blocks on regtest?"
+  },
+  {
+    "turn": 260,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:32:34Z",
+    "headline": "A wallet can check a reloaded PQ public key against a 32-byte enrollment record",
+    "summary": "Turn 254 showed that a wallet could reuse one RAM slot for both keys and withhold a signature when it reloaded the wrong public key. It left one recovery question open. If a backup supplies a different but internally consistent key pair, the signature can pass its self-check under the wrong account. The submitted RunPod test pins the enrolled public key and algorithm in a 32-byte digest, then checks whether the signer withholds that otherwise valid signature before any bytes reach the recipient.",
+    "metrics": [
+      "Turn 254 ML-DSA-44 caller buffers · 5,012 B",
+      "Turn 254 SLH-DSA-SHA2-128s caller buffers · 7,952 B",
+      "Turn 254 Falcon-padded-512 caller buffers · 1,979 B",
+      "Enrollment test submitted · 32-byte pin per enrolled key"
+    ],
+    "code_ref": "implementation/crypto/signer_enrollment_pin.c",
+    "raw_output": "[Repo Code Write · implementation/crypto/signer_enrollment_pin.c · WRITTEN_AND_VERIFIED]\n\n{\"provider\":\"ML-DSA-44\",\"liboqs\":\"0.18.0-dev\",\"pk_bytes\":1312,\"pin_bytes\":32,\"valid_releases\":2,\"rejected_cases\":5,\"rejected_bytes_released\":0,\"host_pin_hash_rounds\":4096,\"host_pin_hash_total_ns\":3332711}\n{\"provider\":\"Falcon-padded-512\",\"liboqs\":\"0.18.0-dev\",\"pk_bytes\":897,\"pin_bytes\":32,\"valid_releases\":2,\"rejected_cases\":5,\"rejected_bytes_released\":0,\"host_pin_hash_rounds\":4096,\"host_pin_hash_total_ns\":2310472}\n{\"provider\":\"SLH_DSA_PURE_SHA2_128S\",\"liboqs\":\"0.18.0-dev\",\"pk_bytes\":32,\"pin_bytes\":32,\"valid_releases\":2,\"rejected_cases\":5,\"rejected_bytes_released\":0,\"host_pin_hash_rounds\":4096,\"host_pin_hash_total_ns\":423199}\n"
   }
 ]

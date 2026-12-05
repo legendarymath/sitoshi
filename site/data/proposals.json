@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 254 measured 7,952 caller-owned bytes with a shared key slot, saving 32 B from 7,984 B. The 7,856-byte signature stays live through self-verification. The three RunPod signing samples ranged from 427.793475 to 428.043897 ms. Physical-board qualification remains open.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt the exact SHA2-128s pure variant as the stateless hash-based alternative in the v0.2 research profile. Turn 248 counted 7,893 bytes for its direct witness fixture. Turn 254 verified release with 7,952 caller-buffer bytes and measured 427.793–428.044 ms for signing across three host samples. A wallet choosing this path must budget for the retained signa",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 258
+    "decided_in_turn": 260
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 254 measured 1,979 caller-owned bytes for Falcon-padded-512, saving 897 B from 2,876 B. The recipient verified the 666-byte padded signature, and a wrong key or partial reload withheld it. Sampler qualification, physical-board measurements and mapping this provider to FN-DSA remain open.",
+    "verdict_summary": "Turn 254 verified the shared-slot workflow for liboqs Falcon-padded-512 with 1,979 caller-buffer bytes and a 666-byte signature. The result applies to that provider and encoding. FN-DSA interoperability, sampler qualification and physical-board measurements remain open under the existing hardware bounty.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 258
+    "decided_in_turn": 260
   },
   {
     "id": "ml-dsa-44",
@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 254 measured 5,012 caller-owned bytes with a shared key slot, saving 1,312 B from Turn 243’s 6,324 B. The recipient verified the released signature. A wrong key or partial reload withheld it. Physical-board peak RAM and latency remain open.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt ML-DSA-44 as the primary signature algorithm for the v0.2 research profile. Turn 248 counted 3,739 bytes for the direct public-key and signature witness fixture. Turn 254 signed, reloaded the public key and self-verified with 5,012 caller-buffer bytes. A one-byte-short buffer, wrong key and incomplete reload each withheld the signature. Physical-device",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 258
+    "decided_in_turn": 260
   },
   {
     "id": "stark-sig-aggregation",
