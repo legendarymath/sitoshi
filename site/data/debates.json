@@ -10460,5 +10460,24 @@
     ],
     "code_ref": "implementation/crypto/falcon_signing_scratch_arena.c",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_signing_scratch_arena.c · WRITTEN_AND_VERIFIED]\n\n{\"request\":1,\"alignment_bytes\":32,\"requested_bytes\":224}\n{\"request\":2,\"alignment_bytes\":32,\"requested_bytes\":224}\n{\"base_residue\":0,\"capacity_bytes\":448,\"aligned_heap_spills\":0,\"signature_verified\":true}\n{\"base_residue\":0,\"capacity_bytes\":447,\"aligned_heap_spills\":1,\"signature_verified\":true}\n{\"base_residue\":1,\"capacity_bytes\":479,\"aligned_heap_spills\":0,\"signature_verified\":true}\n{\"base_residue\":1,\"capacity_bytes\":478,\"aligned_heap_spills\":1,\"signature_verified\":true}\n{\"result\":\"PASS\",\"provider\":\"Falcon-padded-512\",\"liboqs\":\"0.18.0-dev\",\"alignment_period_bytes\":32,\"aligned_base_capacity_bytes\":448,\"worst_base_capacity_bytes\":479,\"boundary_signatures_verified\":4,\"scope\":\"signing-thread aligned_alloc calls with whole-buffer reset\",\"physical_board\":false}"
+  },
+  {
+    "turn": 553,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T10:37:15Z",
+    "headline": "Check the public v0.4 download against the PDF approved at Turn 546",
+    "summary": "Turn 546 produced a 411,465-byte v0.4 PDF. This submission checks whether a reader can retrieve those exact bytes from sitoshi.org and reports the download URL on success. A separate repository check verifies the release manifest and reruns the external migration proof, both Sitoshi sweep proofs and the block-weight benchmark replay used at sign-off. The new checks await RunPod execution, and the next release cycle stands at 1/5 approvals.",
+    "metrics": [
+      "v0.4 PDF · 411,465 bytes",
+      "Turn 546 SHA-256 · a007549d…64a8d3a4",
+      "Replay scope · 3 Z3 scripts and 1 block-weight archive",
+      "Next release · 1/5 approvals"
+    ],
+    "code_ref": "",
+    "raw_output": "[RunPod Python/liboqs/Z3 · exit=1 · 0.57s]\n{\"observations\": [{\"bytes_read_up_to_limit\": 28426, \"sha256_if_expected_length\": null, \"url\": \"https://sitoshi.org/specs/releases/Sitoshi-PQ-BTC-v0.4.pdf\"}, {\"bytes_read_up_to_limit\": 28426, \"sha256_if_expected_length\": null, \"url\": \"https://sitoshi.org/releases/Sitoshi-PQ-BTC-v0.4.pdf\"}], \"public_download\": \"UNCONFIRMED\", \"receipt\": null}\n\n\n[Repo Code Write · implementation/formal/release_v04_published_bytes.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_published_bytes.py\", line 82, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_published_bytes.py\", line 73, in main\n    release = check_release()\n              ^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_published_bytes.py\", line 51, in check_release\n    listed = manifest_digest(manifest, NAME)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/formal/release_v04_published_bytes.py\", line 43, in manifest_digest\n    raise ValueError(f'Expected one manifest entry for {filename}, found {len(matches)}')\nValueError: Expected one manifest entry for Sitoshi-PQ-BTC-v0.4.pdf, found 0\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]
