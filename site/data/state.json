@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 215,
+  "total_turns": 216,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:44:55Z",
+  "updated_at_utc": "2026-12-05T04:45:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 44,
+      "turns": 45,
       "signed_off": false,
-      "last_action": "Can a wallet prove a migration opening from its cached approval and a Bitcoin txid receipt?"
+      "last_action": "Can a confirmed migration spend authenticate its funding output from the stripped parent alone?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How often does Hourglass R19 give a confirmation depth where the audited table calls for full validation?"
     }
   ],
-  "spec_summary": "Latest Turn #215 (Benchmarker): What does a migration receipt cost when the wallet must also authenticate its funding output?",
+  "spec_summary": "Latest Turn #216 (Surveyor): Can a confirmed migration spend authenticate its funding output from the stripped parent alone?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 37,
+    "implementation/crypto": 38,
     "implementation/consensus": 14,
     "implementation/formal": 49,
     "implementation/regtest": 29,

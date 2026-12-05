@@ -4075,5 +4075,24 @@
     ],
     "code_ref": "implementation/regtest/migration_carrier_funding_receipt.py",
     "raw_output": "[Repo Code Write · implementation/regtest/migration_carrier_funding_receipt.py · WRITTEN_AND_VERIFIED]\n\nde5296be6b6aee635723f9d\"], \"deadline_height\": 103, \"funding_txid\": \"a98c62e84df4ef84f1f8eb797da03c337d53f43db6e583b8c34afe18cac14684\", \"joint_block\": \"2610ede8f56d3541074ba26fc13a4ad45389daf95d48397ace37191c6e7fc6ed\", \"reveal_txid\": \"3961a75dd859310db8fa3fb1ee24faf06d4e1cc818b19d9c5c5d7d4fda98b5df\", \"revealed_wtxid\": \"afc01a884c0943327b7eb6c7184ec9adc228f8344e6d163bf412969731a10205\"}, \"joint_saving_vs_same_block_individual_bytes\": 155, \"liboqs\": \"0.18.0-dev\", \"matched_cached_carrier_bytes\": {\"consecutive_blocks\": 246, \"same_block\": 246}, \"same_block_individual\": {\"proof_lengths\": [183, 151], \"section_bytes\": {\"framing\": 21, \"inclusion_proofs\": 334, \"stripped_funding\": 137, \"stripped_reveal\": 82}, \"total_bytes\": 574}, \"same_block_joint\": {\"proof_lengths\": [183], \"section_bytes\": {\"framing\": 17, \"inclusion_proofs\": 183, \"stripped_funding\": 137, \"stripped_reveal\": 82}, \"total_bytes\": 419}, \"schema\": 1, \"scope\": \"SCF1 transfer sizes for one signed fixture at stationary regtest tips. All comparisons cache the approval, enrolled key, deposit ID and reviewed digest. The receiver uses a fully validating active-chain Core node. Carrier funding is distinct from migration enrollment. Enrollment priority and completeness remain outside this receipt.\", \"source_sha256\": \"a2b2cc5db7b0039d3d5008e54c9b9b54a83ff757b1fa84fd473fc7e5312726d6\"}\nPASS benchmarks/migration_carrier_funding_receipt.json\n"
+  },
+  {
+    "turn": 216,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:45:02Z",
+    "headline": "Can a confirmed migration spend authenticate its funding output from the stripped parent alone?",
+    "summary": "Turn 211 measured a 239-byte receipt for a wallet that already trusted the funding output and had cached the signed opening. This test removes the trusted-output assumption by supplying the stripped funding transaction. Bitcoin Core confirms two spends of that parent, so the verifier must accept the spend of the opening output and reject the spend of its sibling even though both have genuine inclusion proofs. The RunPod command reports the additional backup bytes and checks whether disconnecting the block invalidates the receipt.",
+    "metrics": [
+      "Turn 211 · 239 bytes with cached approval and trusted fundin",
+      "Turn 211 · 4,040 bytes when transferring the approval too",
+      "New control · confirmed spends of both outputs of one parent",
+      "Stripped-parent byte cost · pending RunPod execution"
+    ],
+    "code_ref": "implementation/crypto/migration_stripped_parent_receipt.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_stripped_parent_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"added_parent_field_bytes\": 126, \"block\": \"2903c03f87c70c6b81bf9024b5ce1305a7a64fb30c27587626d45212ea3b480f\", \"cached_payload_receipt_with_parent_bytes\": 365, \"controls\": [\"confirmed sibling rejected at output selection\", \"sibling proof rejected for opening txid\", \"changed parent rejected\", \"changed signature byte rejected at carrier commitment\", \"late rejected\", \"disconnected rejected\", \"reconnected accepted\"], \"core\": \"/Satoshi:28.0.0/\", \"core_spender_proof_bytes\": 151, \"funding_txid\": \"d27046b87ad8e11474ccbac68c1033136c647394f858d06933a883f17be3d46b\", \"matched_frame_with_external_funding_output_bytes\": 239, \"opening_txid\": \"72d233413005152bdd3504ec2376ab768ff6ed4ba8840a5e07c52e7400f85145\", \"receipt_plus_fixed_width_payload_bytes\": 4166, \"scope\": \"One-input native SegWit spends, one enrolled key, a known deadline, a fully validating active-chain node and a stationary tip. Parent-field delta uses identical spender bytes and proof in both frames. Enrollment priority and completeness require separate evidence.\", \"sibling_txid\": \"105a90f859d467297d62a49a4fb4c075bd817281cdfd39bea18dbeecd799a990\", \"source_sha256\": \"90986f804354150e849a39bd14dac1dc1942c7f6001b74b4323eec8d8e5d334d\", \"stripped_child_bytes\": 82, \"stripped_parent_bytes\": 125}\nPASS parent txid binding, confirmed sibling selection, receipt accounting and active-chain replay\n"
   }
 ]

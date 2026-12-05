@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 147 verified seed expansion against liboqs for three seeds. That supports recovery of the enrolled key. Reproducing an interrupted signature is a separate question. The pending replay measures the common prefix of two genuine signatures on the same digest and checks that a valid approval for another payment cannot be released.",
+    "verdict_summary": "Turn 147 verified seed expansion against liboqs for three seeds. Turn 211 separately exercised a cached, signed ML-DSA opening through disconnection and reconnection. That recovery path uses the saved approval bytes and requires no signature regeneration. Target-device signing and memory qualification remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 193
+    "decided_in_turn": 216
   },
   {
     "id": "stark-sig-aggregation",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 211 verified a 239-byte receipt with the approval cached and the carrier outpoint and script already authenticated. Its 4,040-byte transfer adds the approval and retains the same funding assumption. The submitted paired regtest measures the additional funding evidence under both block placements. Enrollment priority remains open.",
+    "verdict_summary": "Turn 211 verified a 239-byte txid receipt with a cached opening, authenticated funding output and fully validating active-chain node. Transferring the opening brought that fixture to 4,040 bytes. Record the funding output as an explicit recovery prerequisite for those figures. The stripped-parent substitution awaits execution. Enrollment priority and competi",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 215
+    "decided_in_turn": 216
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 209 recorded zero undercounts in 78,125 modeled strategies after R19 counted every omission. Its executable table ends at 604 omissions. The table audited in Turn 197 ends at 588, so wallets can receive different kinds of advice at counts 589–604. Specify the governing table and obtain Red-Team review of that exact version.",
+    "verdict_summary": "Retire evidence-filtered R18.2 from the advisory design. Turn 205 produced a passing implementation after Turn 202 failed. Turn 212 independently reconstructed the rule and measured modeled loss of 0.6424 under selective evidence, versus 0.00004631 when every omission counted. Turn 209 already implements count-all. Keep the veto open for Red-Team review of t",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 214
+    "decided_in_turn": 216
   }
 ]
