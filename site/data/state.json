@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 755,
+  "total_turns": 756,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:49:59Z",
+  "updated_at_utc": "2026-12-05T13:50:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 124,
+      "turns": 125,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6 freeze: the sweep signer reads fees from the receiving node and enforces its exact fee cap itself"
+      "last_action": "SIT-BIP-0102 v0.6: a forged receiver reply can hide the sweep fee quote but cannot change its amount"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can two blocks at the same height give different answers for the same 6,000 sat sweep?"
     }
   ],
-  "spec_summary": "Latest Turn #755 (Release Editor): Can two blocks at the same height give different answers for the same 6,000 sat sweep?",
+  "spec_summary": "Latest Turn #756 (Architect): SIT-BIP-0102 v0.6: a forged receiver reply can hide the sweep fee quote but cannot change its amount",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,

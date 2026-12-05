@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep and published v0.5 fee display. In Turn 747, reading the broadcast receiver withheld both mismatched child cases. With the wallet’s signed child present, Core admitted the 4,862 sat quote for the growing sweep and measured a 3,672 sat minimum. Turn 751 stopped during TLS chain validation, so it supplied no receiver-pin or freshness evidence. Keep the v0.6 display under review and the Red-Team veto open.",
+    "verdict_summary": "Keep the adopted sweep rule and the v0.6 RB7R+AC freeze (Turn 752). This turn adds display line LF without changing any readback rule. Under RB7, the quote depends only on the signer's own child journal, so any receiver reply, forged or stale, can only show Q(J) or withhold it. The extra fee a forged reply can cause is capped at Q(J) − M0 when the original sweep is still in the receiver's mempool and Q(J) − V when it is not, and AC refuses any signed fee above Q(J). On the Turn 747 Core 28 parameters the caps are 2,806 / 3,977 sat and 3,230 / 4,420 sat.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 754
+    "decided_in_turn": 756
   },
   {
     "id": "sit-bip-0002-tx-key-references",
