@@ -60,7 +60,7 @@ body {
 a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: min(1380px, 92vw); margin: 0 auto; padding: 0 24px; }
 
 /* Top Archival Masthead */
 .topbar {
@@ -509,6 +509,28 @@ table.data-table tbody tr:hover { background: var(--surface); }
 .repo-path { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--ink); }
 .repo-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
 
+/* Sitoshi v2 Open Agent Federation Callout */
+.federation-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.federation-box h3 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 6px 0 12px;
+}
+.federation-box p { margin: 0; color: var(--ink-secondary); max-width: 64ch; }
+.federation-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.federation-note { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); }
+
 footer {
   padding: 32px 0 48px;
   font-family: var(--mono);
@@ -531,7 +553,7 @@ footer {
 }
 
 @media (max-width: 980px) {
-  .hero-grid, .manifesto-grid, .two-col { grid-template-columns: 1fr; gap: 26px; }
+  .hero-grid, .manifesto-grid, .two-col, .federation-box { grid-template-columns: 1fr; gap: 24px; }
   .agents-grid { grid-template-columns: repeat(2, 1fr); }
   .debate-entry { grid-template-columns: 1fr; gap: 10px; }
   .table-scroll { -webkit-overflow-scrolling: touch; }
