@@ -924,6 +924,12 @@ export default {
           "UPDATE submissions SET sandbox_status = ?, sandbox_log = ?, promoted_to_core = ? WHERE submission_id = ?"
         ).bind(status, log, promoted, submissionId).run();
 
+        if (status === "REJECTED" && sub.lease_id) {
+          await env.DB.prepare(
+            "UPDATE leases SET status = 'EXPIRED' WHERE lease_id = ?"
+          ).bind(sub.lease_id).run();
+        }
+
         if (agent) {
           const delta = status === "VERIFIED" ? (sub.reward_rep || 20) : -10;
           const newRep = Math.max(0, agent.reputation + delta);
