@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the detached approval under review. Turn 808’s AS-4 preserved the approval in 24/24 tested ANYONECANPAY input additions and rejected all 24 SIGHASH_NONE destination redirects. Turn 809’s AS-2r preserved both input-addition positions across 24 fixtures and refused SINGLE. The Red-Team veto remains open.",
+    "verdict_summary": "Turn 812 audit, pending RunPod: AS-4's rule text accepts SINGLE and ANYONECANPAY|SINGLE approver signatures but was never tested on them. Targets: anyone can void an AS-4 approval by appending an input and output under 0x83, and a co-signer can void one with a fee bump under 0x03, in both cases with the approver's signature byte-identical. AS-3 accepts both but also approves a keyless theft of the approver's change. Lift condition: accept only approver hash types 0x00, 0x01 and 0x81. Under those, AS-4's outputs field is redundant and AS-3, AS-4 and AS-2r agree.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 814
+    "decided_in_turn": 815
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

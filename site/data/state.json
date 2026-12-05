@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 814,
+  "total_turns": 815,
   "benchmarks_run": 46,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:56:58Z",
+  "updated_at_utc": "2026-12-05T14:59:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 136,
+      "turns": 137,
       "signed_off": false,
-      "last_action": "Red-Team: Turn 801's AS-2c fix lets anyone void an ANYONECANPAY approval by adding an input"
+      "last_action": "Red-Team: AS-4 lets anyone void a SIGHASH_SINGLE approval; AS-3 instead approves a keyless theft of change"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "The BIP32 master-HMAC proof alone exceeds Bitcoin’s block weight limit"
     }
   ],
-  "spec_summary": "Latest Turn #814 (Release Editor): The BIP32 master-HMAC proof alone exceeds Bitcoin’s block weight limit",
+  "spec_summary": "Latest Turn #815 (Red-Team): Red-Team: AS-4 lets anyone void a SIGHASH_SINGLE approval; AS-3 instead approves a keyless theft of change",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 40,
     "implementation/formal": 149,
     "implementation/regtest": 126,
-    "implementation/redteam": 120,
+    "implementation/redteam": 121,
     "benchmarks": 5
   }
 }
