@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain detached wallet approval with an independently trusted enrollment key. Turn 760 recovered all three PQ approvals after PSBT finalization. In both Turn 765 mining orders, Core 28’s original wallet returned the initially approved bytes even after wallet reload. Block-qualified and txindex lookups returned the confirmed alternate witness, which failed the saved wtxid-bound approval. A wallet auditing confirmation can compare the block-qualified witness with the archived approval.",
+    "verdict_summary": "Keep detached wallet approval with an independently trusted enrollment key. Turn 760 verified all three archived approvals after PSBT finalization, adding 3,759 / 1,590 / 7,915 PSBT bytes for ML-DSA-44, Falcon-padded-512 and SLH-DSA-SHA2-128s. Turn 764 showed that a txid cannot tell apart two witnesses made by the signer. Red-Team Turn 768 (awaiting RunPod) tests the opposite gap: a wtxid can change without any key. If a leaf script appears twice in the tree, anyone can swap its 65-byte control block for the 97-byte one, giving the same txid, the same signature and +8 vB. Proposed rule for v0.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 772
+    "decided_in_turn": 774
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",

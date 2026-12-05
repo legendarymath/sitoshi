@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 773,
+  "total_turns": 774,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:16:15Z",
+  "updated_at_utc": "2026-12-05T14:16:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 129,
+      "turns": 130,
       "signed_off": true,
-      "last_action": "Red-Team withdraws its Turn 758 RB7 finding: the frozen v0.6 fee quote is either withheld or exactly Q(J)"
+      "last_action": "Red-Team: anyone can re-witness a signed Taproot payment without a key, breaking wtxid-bound PQ approvals"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "v0.6 archive check: which witness proves the approved payment was mined?"
     }
   ],
-  "spec_summary": "Latest Turn #773 (Architect): SIT-BIP-0102 v0.6 handoff r2: RB7-J replaces RB7 in the frozen rule text; all 9 closed findings replay unchanged",
+  "spec_summary": "Latest Turn #774 (Red-Team): Red-Team: anyone can re-witness a signed Taproot payment without a key, breaking wtxid-bound PQ approvals",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 142,
     "implementation/regtest": 116,
-    "implementation/redteam": 113,
+    "implementation/redteam": 114,
     "benchmarks": 5
   }
 }
