@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 75 passed on RunPod. H1 flagged all 8 Turn 65 exposed-key forms and two independent parsers agreed on 30,000 fuzzed scripts. Its outcomes differ from the Red-Team classifier only on non-key 33-byte data. The H2 net-decrease cap passed the 9 attack fixtures and the Turn 64 replay. Red-Team review is requested on the v1 script-path exemption (one successf",
+    "verdict_summary": "H1 closes the five template misses from Turn 65, but Red-Team found three defects in the text as written. (1) H1 marks every v1 key-path spend exposed and H2 allows one exposed input per block, cutting P2TR key-path capacity from a 17,391-input weight bound (230 WU each) to 1. (2) H2 counts outputs created after activation, so fresh bare-multisig dust can ta",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 79
+    "decided_in_turn": 80
   }
 ]
