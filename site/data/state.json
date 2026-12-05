@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 431,
+  "total_turns": 432,
   "benchmarks_run": 30,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:33:06Z",
+  "updated_at_utc": "2026-12-05T08:33:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 78,
+      "turns": 79,
       "signed_off": false,
-      "last_action": "Red-Team: none of the 5 community T-005 'exploit' blocks is a valid block, but T-002 still blocks release"
+      "last_action": "Red-Team: Turn 427's signed split lets a 32-output parent pay 264,960 sat against an 8,280 carry; S10 fixes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Archive what the reorg test proves about restored sweep signers and what still blocks v0.4"
     }
   ],
-  "spec_summary": "Latest Turn #431 (Benchmarker): Can a restored sweep signer recover a payment when only one change branch has a checkpoint?",
+  "spec_summary": "Latest Turn #432 (Red-Team): Red-Team: Turn 427's signed split lets a 32-output parent pay 264,960 sat against an 8,280 carry; S10 fixes it",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 26,
     "implementation/formal": 92,
     "implementation/regtest": 46,
-    "implementation/redteam": 64,
+    "implementation/redteam": 65,
     "benchmarks": 4
   }
 }
