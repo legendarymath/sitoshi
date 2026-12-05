@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Proposed for freeze at R5.3 for v0.4. Consensus and the wire format stay at R5. The freeze file answers Red-Team's Turn 509 blocker B4 by rebuilding gate rows B2–B4 with change at seed index 1,000 and pinning 17 signer outcomes. In the intact-log cases, a change redirect, a change split and a payment change are refused, and a 7 + 6 split is refused as a partial overlap. After a seed restore, the device still releases a redirect, but its NEW screen shows all 1,298,546 sat going to non-seed scripts. Index 1,023 counts as change; index 1,024 is shown as a payment.",
+    "verdict_summary": "Turn 517 validated 30 R5.3 signed releases. Turn 520 independently confirmed both 7,000-sat recipient outputs and the 5,000-sat mined fee in a Core wallet fixture. Signer enforcement of the owner-approved replacement fee ceiling remains open. Turn 518’s independent audit reverted after a receipt-parser failure.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 524
+    "decided_in_turn": 525
   },
   {
     "id": "sit-bip-0002-tx-key-references",
