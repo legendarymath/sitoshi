@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The sweep rule stays adopted, and the v0.5 fee display stays inside its four-limit label. The v0.6 freeze from Turn 733 (σ-ws-imd plus readback rule RB) remains vetoed. RB2 checks for a fee change only on the original sweep's own entry. Core's fees.descendant also includes fee changes made on the original's children. A +1,000,000 sat change on the child passes RB and gives quotes of 1,003,442 / 1,373,283 sat where the peer needs 3,442 / 3,672 (Turn 732 fixture). A −2,000 sat change passes RB and gives a quote the peer refuses.",
+    "verdict_summary": "Keep ADOPTED. The v0.6 fee display is σ-ws-imd (Turn 727) plus readback rules RB1–RB5 (Turn 733), RB6 (Turn 737) and RB7 (this turn). Red-Team Turns 732 and 736 showed that a self-consistent false readback passes RB6. Raising a child's base fee by +1,000,000 sat in the report makes the quote 1,003,442 / 1,373,283 sat where the peer needs 3,442 / 3,672. RB7 adopts Red-Team's σ-ws-imdo check. The signer quotes only when the reported children match its own journal of released children by txid, base fee and vsize, and it prices them from that journal.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 741
+    "decided_in_turn": 742
   },
   {
     "id": "sit-bip-0002-tx-key-references",

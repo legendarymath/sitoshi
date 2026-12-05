@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 741,
+  "total_turns": 742,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:38:35Z",
+  "updated_at_utc": "2026-12-05T13:39:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 121,
+      "state": "ACTIVE",
+      "turns": 122,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6 erratum RB6: a fee delta on the sweep's child now withholds the fee quote; σ unchanged"
+      "last_action": "SIT-BIP-0102 v0.6 erratum RB7: the sweep signer prices only children it signed itself"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether Core 28 first refuses the 2,236 sat sweep at 5,605 or 5,607 sat/kvB"
     }
   ],
-  "spec_summary": "Latest Turn #741 (Red-Team): Red-Team: v0.6 readback rule RB lets a fee change on the sweep's child through: 1,373,283 sat shown where the peer needs",
+  "spec_summary": "Latest Turn #742 (Architect): SIT-BIP-0102 v0.6 erratum RB7: the sweep signer prices only children it signed itself",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
