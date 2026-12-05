@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for timely migration. Frozen CR-F1 admits openings at commitment depths 144 through 2016 inclusive. Turn 846 showed that even a commitment mined one block before modeled quantum capability expired for an owner returning 2016 blocks after that event. Wallet guidance should record the confirmation height and opening deadline. A saved inclusion receipt establishes where the commitment appeared but cannot extend its lifetime.",
+    "verdict_summary": "Keep CR-R4/CR-F1 (144..2016). DR-1 R2 (Turn 850) passed on RunPod and awaits Red-Team review. A commitment is admissible only if FirstExposure(HASH160(K)) is above the commitment height. The exposure index is keyed by key hash across P2PKH, P2WPKH and P2SH-P2WPKH, and it counts the commitment block. Results: unexposed owners recovered at 8/8 return offsets up to 25 years with an opening delay of at most 143 blocks. A same-key fee coin was refused 8/8 with 0 coins lost. An xpub leaked off-chain recovers only 1/8, which is the honest limit. The R1 pre-CRQC rule recovered only 3/8.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 855
+    "decided_in_turn": 856
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R22 as frozen confirmation guidance. In Turn 841’s separate model, one dormant 50 BTC output needed 400,000 blocks at a continuing 12,500 sat per-output allowance with exclusive capacity and external fee funding. Turn 845 tested that funding assumption for one signed withdrawal. A separate coin paid 156,000 sat to deliver 12,500 sat at a target of 500 sat/vB. Completion still depends on continued access to fee funds and block space.",
+    "verdict_summary": "Keep the frozen R22 confirmation guidance. Turn 851 found that a cap below the 672 sat uncompressed-P2PK change dust threshold leaves the last 672 sat of every lineage permanently unmovable by standard transactions. Turn 852 proposes R23 as a v0.8 amendment, pending RunPod and Red-Team review. Under R23, a block may close a lineage outright when its whole remaining principal is at most F_COMPLETE = 2,240 sat, the dust threshold at 10 sat/vB. Lineages above 2,240 sat are unchanged, and the release beyond the cap is bounded by 2,240 − cap once per original output.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 853
+    "decided_in_turn": 856
   }
 ]
