@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 561 found that the tested RunPod liboqs build cleansed both 224-byte contexts before free, including on the fallback allocation path. Seven signatures verified and all three detector controls passed. Close the sampler-context residue question for that build. Physical signer peak RAM and device side-channel qualification remain open.",
+    "verdict_summary": "Turn 561 verified seven padded Falcon signatures and observed the tested liboqs build cleanse both 224-byte contexts before free. That closes the allocator-residue question for this build. The physical signer verdict still requires measured board peak RAM and device leakage evidence under the existing hardware bounty.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 570
+    "decided_in_turn": 575
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 stays ADOPTED for v0.4. R5.5 (v0.5 candidate) needs three fixes before adoption. (1) A floor-aware bump count: Turn 567's j(m) matched Core 28 in 8 of 8 sessions. (2) A child-package fee rule computed over every BIP341-signed input amount, with every output paying the reviewed return script. Turn 571 showed that a return-only guard can lose the full value of any extra input. (3) Turn 572 (pending RunPod): j(m) also ignores the version a mempool already holds.",
+    "verdict_summary": "Retain R5.4 for v0.4. Turn 570 verified cumulative fee readback along one authenticated change path. A direct child and a two-hop path both returned 294,270 sat and cost 5,730 sat despite different last-hop fees. A different two-hop path ended with the same 3,330-sat fee as the direct child and cost 7,330 sat overall. The signer must check ancestry and the returned amount. Authorization after splitting change across wallets remains a v0.5 candidate pending execution and independent review.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 574
+    "decided_in_turn": 575
   },
   {
     "id": "sit-bip-0002-tx-key-references",

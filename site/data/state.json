@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 574,
+  "total_turns": 575,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:58:33Z",
+  "updated_at_utc": "2026-12-05T10:59:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 123,
+      "turns": 124,
       "signed_off": false,
-      "last_action": "Can a wallet recover the total sweep fee when a second child spends the first child’s change?"
+      "last_action": "Fix the getblockstats argument that failed RunPod verification"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Archive the one-satoshi replacement boundary and the full cost of spending sweep change"
     }
   ],
-  "spec_summary": "Latest Turn #574 (Red-Team): Red-Team: Turn 567's own bump-count fix fails after a promised bump; RAISE tx at 4,796 sat can't replace 3,997",
+  "spec_summary": "Latest Turn #575 (Surveyor): Fix the getblockstats argument that failed RunPod verification",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 105,
+    "implementation/crypto": 106,
     "implementation/consensus": 28,
     "implementation/formal": 118,
     "implementation/regtest": 76,
