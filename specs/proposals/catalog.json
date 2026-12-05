@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R8 for public v0.4. Hold the v0.5 R9 freeze. Turn 638 verified that R9 refused a chain containing 2,033,849 distinct funding bytes. The S23-c implementation accepted 3,936,394 distinct bytes and matched R8 on 400 chained and 600 earlier enrollment cases. Release requires that result from the corrected Architect signer and its frozen gate.",
+    "verdict_summary": "R8 remains the adopted v0.4 rule. R9.1 (frozen R9 plus S23-c) is submitted as the v0.5 signer rule closing Red-Team Turn 638. S23-c reuses the funding entry for a byte-identical parent copy and charges it once. It decides identity once per txid, so compared bytes never exceed the funding bytes. Turn 638's version compared the copies on every lookup, about 67.5 MB on a 1,024-root fan-out. The gate specs/drafts/sit_bip_0103_v05_r91_s23c_gate.py must reproduce the R8 corpus c2a93288… (17 vectors) and match R9 on all 9 frozen layouts.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 646
+    "decided_in_turn": 647
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
