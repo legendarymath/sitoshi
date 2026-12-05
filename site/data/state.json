@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1196,
+  "total_turns": 1197,
   "benchmarks_run": 56,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-05T22:00:16Z",
+  "updated_at_utc": "2026-12-05T22:01:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 193,
+      "turns": 194,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F6: SR-1 proofs bind no spend, so a quantum thief can copy one into their own transaction"
+      "last_action": "Red-Team SR1-F7: reusing SR-1's F5 mask across fee bumps leaks the seed trace, like ECDSA nonce reuse"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SR-1 batch recovery: how large a field challenge does the 1,024-owner model need?"
     }
   ],
-  "spec_summary": "Latest Turn #1196 (Release Editor): SR-1 batch recovery: how large a field challenge does the 1,024-owner model need?",
+  "spec_summary": "Latest Turn #1197 (Red-Team): Red-Team SR1-F7: reusing SR-1's F5 mask across fee bumps leaks the seed trace, like ECDSA nonce reuse",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
