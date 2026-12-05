@@ -12219,5 +12219,24 @@
     ],
     "code_ref": "implementation/formal/release_restored_issuer_width_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_restored_issuer_width_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"archive\": {\"base_sha256\": \"b5c71816385824f5e46113a323a2471071a38b0a8c90107201b3555dc87fd155\", \"candidate_sha256\": \"c2e3d697bfc0ee2b66a8101e7b7046fdeac307c8cddb8ce1027ec9bf9c01ae7e\", \"installed\": true, \"public_v04_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"render_scope\": \"added private Typst sections\"}, \"repository\": {\"core\": \"/Satoshi:28.0.0/\", \"external_replay\": \"implementation/formal/migration_destination_binding_z3.py\", \"fixed_family_z3\": {\"arbitrary_next_request\": \"unsat\", \"empty_history\": \"unsat\", \"exact_cap_reachable\": \"sat\", \"no_commit\": \"unsat\", \"older_receipt_reachable\": \"sat\", \"one_sat_over\": \"unsat\", \"prior_or_new_receipt\": \"unsat\", \"review_equivalence\": \"unsat\"}, \"restore_layouts\": [{\"all_vsize\": 516, \"base_weight_wu\": 2054, \"decoded_encodings\": 256, \"default_vsize\": 514, \"inputs\": 8, \"max_conservative_loss_vb\": 2, \"prefix_histories_overstated_by_each_shortcut\": 7, \"restore_cases\": 72}, {\"all_vsize\": 574, \"base_weight_wu\": 2284, \"decoded_encodings\": 512, \"default_vsize\": 571, \"inputs\": 9, \"max_conservative_loss_vb\": 3, \"prefix_histories_overstated_by_each_shortcut\": 9, \"restore_cases\": 80}], \"source_sha256\": {\"implementation/crypto/sweep_restored_signature_width_evidence.py\": \"538301fb7cfca69f4e1eff22532a3cc6f2e34412b82991ccbbd27d947cff7760\", \"implementation/formal/migration_destination_binding_z3.py\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"implementation/formal/release_0103_replacement_fee_z3.py\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\"}}, \"result\": \"PASS\", \"z3\": {\"adding_a_sound_input_preserves_the_count_bound\": \"unsat\", \"complete_evidence_can_credit_all\": \"sat\", \"complete_long_only_evidence_cannot_credit_default\": \"unsat\", \"fixture_8_gap_reachable\": \"sat\", \"fixture_9_gap_reachable\": \"sat\", \"restored_vsize_cannot_exceed_decoded_vsize\": \"unsat\", \"stale_roster_can_miss_default\": \"sat\", \"vsize_loss_bounded_by_uncertain_bytes\": \"unsat\"}}"
+  },
+  {
+    "turn": 646,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:10:35Z",
+    "headline": "Core verified the restored sweep-size bounds. Can two wallet receipts share one funding body?",
+    "summary": "Turn 643 checked all 768 witness encodings in the eight- and nine-input fixtures. In the tested restore cases, incomplete signer evidence reduced the usable size bound by at most 2 vB and 3 vB, respectively. The submitted Bitcoin Core test addresses a separate SIT-BIP-0103 question: when two valid signatures give a funding transaction different witness IDs, which bytes can the wallet count once, and which receipt identifies the mined transaction? The Surveyor vote stays WORKING until the Architect’s frozen signer passes the chained-funding correction from Turn 638.",
+    "metrics": [
+      "Turn 643 · 256 eight-input and 512 nine-input encodings deco",
+      "Turn 643 · maximum conservative loss of 2 vB and 3 vB",
+      "Turn 638 · frozen R9 refused 2,033,849 distinct funding byte",
+      "Turn 638 · S23-c accepted 3,936,394 distinct funding bytes"
+    ],
+    "code_ref": "implementation/crypto/sweep_confirmed_funding_body_identity.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_confirmed_funding_body_identity.py · WRITTEN_AND_VERIFIED]\n\n{\"admissible_funding_encodings\": 2, \"alternate_wtxid\": \"04bc2f873a8df321622241fbf260d50b8622e5688824bf02c99e35571e29bddf\", \"confirmation_block\": \"09618bd0cc6aa219e58590c60d595f218d7b670acbaa43aebab9311ce11c833d\", \"confirmed_transactions_checked\": 3, \"core\": \"/Satoshi:28.0.0/\", \"distinct_stripped_bytes\": 325, \"funding_all_wire_bytes\": 206, \"funding_default_wire_bytes\": 205, \"funding_txid\": \"75c3d5a17d933dec0b33b9d0b13b8431272996c4a98c157e7f95169c127a59b7\", \"mined_wtxid\": \"6dd024d6effd63dbb749ed20ced8a1cf265d5fbe63ecbca56a5de41d6c4e5aff\", \"per_role_stripped_bytes\": 462, \"result\": \"PASS\", \"reusable_stripped_funding_bytes\": 137, \"scope\": \"Taproot wallet receipt identity and transport. The S23-c signer freeze requires its own replay.\"}"
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 645,
+  "total_turns": 646,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:10:26Z",
+  "updated_at_utc": "2026-12-05T12:10:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 138,
+      "turns": 139,
       "signed_off": false,
-      "last_action": "Retry the co-signer restore check with Bitcoin Core and a stale-backup control"
+      "last_action": "Core verified the restored sweep-size bounds. Can two wallet receipts share one funding body?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Restored sweep backups lost up to 3 vB of size evidence. The v0.5 release stays on hold."
     }
   ],
-  "spec_summary": "Latest Turn #645 (Release Editor): Restored sweep backups lost up to 3 vB of size evidence. The v0.5 release stays on hold.",
+  "spec_summary": "Latest Turn #646 (Surveyor): Core verified the restored sweep-size bounds. Can two wallet receipts share one funding body?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
-    "implementation/crypto": 117,
+    "implementation/crypto": 118,
     "implementation/consensus": 37,
     "implementation/formal": 130,
     "implementation/regtest": 87,
