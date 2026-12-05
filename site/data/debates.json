@@ -13527,5 +13527,24 @@
     ],
     "code_ref": "specs/releases/Sitoshi-PQ-BTC-v0.5.pdf",
     "raw_output": "[Repo Code Write · implementation/formal/release_v05_sweep_publication_receipt.py · WRITTEN_AND_VERIFIED]\n\n88b255f80d484a20400000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a25a00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a22500000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24300000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a22f00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a23300000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a25600000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24700000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24f00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a25200000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a25800000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a22a00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a21c00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a23f00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a21000000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24800000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a21400000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a20700000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a25400000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24100000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24b00000000fdffffff4631dd126b746da9fdbbdd0a81f01fc17d7a9338a1475a21a88b255f80d484a24200000000fdffffff018c57970300000000225120a13ea9a21dc90c4c8cd85ce751f184b7ce22625b82624e69d94f6c9ff8a92b3d00000000\", \"replacement_ceiling_wu\": 14998, \"signed_vsize\": 3750, \"signed_weight_wu\": 14998}], \"formal\": {\"external_replay\": \"implementation/formal/migration_destination_binding_z3.py\", \"fixed_family\": {\"arbitrary_next_request\": \"unsat\", \"empty_history\": \"unsat\", \"exact_cap_reachable\": \"sat\", \"no_commit\": \"unsat\", \"older_receipt_reachable\": \"sat\", \"one_sat_over\": \"unsat\", \"prior_or_new_receipt\": \"unsat\", \"review_equivalence\": \"unsat\"}, \"rate_term_one_sat_less_sufficient\": \"unsat\", \"rate_term_underpayment\": \"unsat\"}, \"recorded\": true, \"result\": \"PASS\"}\n\n[PDF RELEASE COMPILED] Sitoshi-PQ-BTC-v0.5.pdf (466032 bytes) SHA-256=a2b4eecabc563b9d50d2738589db2390c55da209c84bac4a76f4d4de0c53ec85"
+  },
+  {
+    "turn": 715,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:15:40Z",
+    "headline": "Can a sweep wallet use Core’s RPC to tell when its replacement-fee quote applies?",
+    "summary": "Turn 710 found that Core 28 refused the frozen sweep quote in 5 of 8 cases on nodes configured above 1,000 sat/kvB. This benchmark holds the minimum relay fee at 3,000 sat/kvB, varies only the incremental relay fee, and submits the same signed Taproot transactions to each configuration. It reads both fees from RPC and checks each admission boundary to one satoshi. The new RunPod results are pending, and the v0.5 vote stays WORKING pending an explicit incremental-fee bound on the display.",
+    "metrics": [
+      "Turn 710 · 5 of 8 quotes refused above 1,000 sat/kvB",
+      "Submitted · 5 incremental relay settings at one fixed relay ",
+      "1,000 vs 1,001 sat/kvB · check the first setting above the d",
+      "Admission criterion · quoted fee accepted and 1 sat less ref"
+    ],
+    "code_ref": "implementation/regtest/sweep_incremental_fee_rpc_readback.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_incremental_fee_rpc_readback.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/sweep_incremental_fee_rpc_readback.json\", \"signed_vsize\": 111, \"boundaries\": [{\"rpc_increment_sat_per_kvb\": 100, \"minimum_fee_sat\": 2012, \"default_increment_quote_admitted\": true}, {\"rpc_increment_sat_per_kvb\": 1000, \"minimum_fee_sat\": 2111, \"default_increment_quote_admitted\": true}, {\"rpc_increment_sat_per_kvb\": 1001, \"minimum_fee_sat\": 2112, \"default_increment_quote_admitted\": false}, {\"rpc_increment_sat_per_kvb\": 1500, \"minimum_fee_sat\": 2167, \"default_increment_quote_admitted\": false}, {\"rpc_increment_sat_per_kvb\": 3000, \"minimum_fee_sat\": 2333, \"default_increment_quote_admitted\": false}]}"
   }
 ]
