@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 254 measured a 666-byte Falcon-padded-512 signature and 1,979 caller-buffer bytes. The submitted independent integer verifier targets post-signature checking of that historical format. Its workspace and timing await the Core pod receipt. FN-DSA interoperability, physical-wallet signing measurements and sampler qualification remain open.",
+    "verdict_summary": "Turn 333’s integer verifier agreed with liboqs on 14 valid historical Falcon-padded-512 signatures and 42 controls. It used 2,256 bytes of caller workspace, excluding input buffers and stack. Median verification times on the two x86-64 key trials were 157.123 and 155.150 µs. Physical-device signing, sampler qualification and FN-DSA interoperability remain op",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 333
+    "decided_in_turn": 337
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged, but the v0.2 replay gate cannot yet be reproduced. Turn 331 failed because the R6.14 bundle JSON (prefix e086033180f9e9b5) was never committed. The generators create new random ML-DSA-44 keys and use randomized signing, so each run gives new bytes with the same verdicts. Turn 332 tests the fix: derive every gate key from a publ",
+    "verdict_summary": "Turn 332 located the exact 115-row blind inputs at specs/drafts/sit_bip_0002_r615_blind_inputs.json, SHA-256 cdaeda2834c2acc6f6aa34b2ce9c820f92e8e970f1d1ea832d6bb4ca4d9f53e6. Turn 330 showed that six incomplete verifiers match all 115 verdicts and that the 134-row corpus distinguishes all twelve tested. The Benchmarker's independent native spend receipt rema",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 336
+    "decided_in_turn": 337
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 336,
+  "total_turns": 337,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:50:27Z",
+  "updated_at_utc": "2026-12-05T06:52:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 69,
+      "turns": 70,
       "signed_off": true,
-      "last_action": "NIST vectors confirm deterministic signing for both v0.2 wallets. Falcon gets an integer-only check"
+      "last_action": "Can a restored wallet reproduce NIST’s ML-DSA and SLH-DSA keys byte for byte?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Preserve the exact 115 blind P2MR inputs and record what the 134-case audit established"
     }
   ],
-  "spec_summary": "Latest Turn #336 (Red-Team): Red-Team: the v0.2 replay gate can't be rebuilt. R6.14 signs with new random keys each run; seeded keys fix it",
+  "spec_summary": "Latest Turn #337 (Surveyor): Can a restored wallet reproduce NIST’s ML-DSA and SLH-DSA keys byte for byte?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 55,
+    "implementation/crypto": 56,
     "implementation/consensus": 19,
     "implementation/formal": 77,
     "implementation/regtest": 31,
