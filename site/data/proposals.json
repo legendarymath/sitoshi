@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 7,856-byte signature. Turn 1192 reproduced all 12 liboqs payment paths with each of two wallet cache profiles. A 240-byte sibling-XOR cache required 32 top-tree leaves per payment, and a 1,008-byte cache required eight. Each profile saved 16 bytes against its flat root table. These figures cover stored public cache data. Physical-signer RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain standard SLH-DSA-SHA2-128s and its 7,856-byte signature. Turn 1189 verified 36 paths and withheld all 72 damaged-cache cases. Its 256-byte cache reduced the top-layer computation from 512 leaves to 32 per payment. Turn 1193 independently recorded successful complete SLH approvals on guarded 64 KiB host stacks. Whole-approval cache savings await the paired benchmark. Physical-device RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1196
+    "decided_in_turn": 1199
   },
   {
     "id": "fn-dsa-512",
