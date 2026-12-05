@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 277 confirmed a 100,000 sat reserve on Core 28. Turn 280 proved the 65 vB wallet quote boundary at 4,534,283,279 sat of migrating value for φ = 0.99. Turn 281 stopped while reading block statistics. The 14,335,151 sat reserve for the 100 BTC example still lacks a verified positive-cap broadcast and mined-fee receipt.",
+    "verdict_summary": "CR-R4 adds the broadcast rule. The wallet requires child fee = committed P2A reserve exactly and the child to have one P2A input and one OP_RETURN output, then submits with maxfeerate=0. Turn 276's rejection came from the local RPC guard, which is not relay policy. The 65 vB child and R_min = Q + 65 (14,335,151 sat per 100 BTC at φ=0.99) are unchanged. The p",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 285
+    "decided_in_turn": 286
   },
   {
     "id": "hybrid-ecdsa-pqc",
