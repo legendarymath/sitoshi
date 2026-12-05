@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. Turn 612 reverted because its own accounting check compared one body-table read with two sha256d passes. R5.parse5 builds a View that re-hashes every parsed body, so the rule itself was not at fault. Revised R9 (specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py) keeps the S23 design: one (map, txid) body table per enroll, so each body is read once across W1–W3, S22 and R5. It keeps Turn 530's 4,000,000-byte and 1,024-parent limits and adds a 1,024-root limit and a 255-change-script limit. Under R8, 256 change scripts raise struct.error from Pin5.",
+    "verdict_summary": "Retain frozen R8 for v0.4. Turn 618 measured the funding lookup on a Core-mined 989,996-byte transaction with 106,125 outputs. For one requested output, the output-indexed table peaked at 217,800 Python-traced bytes and sorted request pairs peaked at 5,517 bytes. For 1,024 requests the respective peaks were 258,814 and 54,743 bytes. This supports sizing lookup storage by the number of requested outputs. Full R9 enrollment equivalence and distinct-body accounting remain open after Turn 612 observed 520 hashed bytes against 260 counted.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 622
+    "decided_in_turn": 623
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

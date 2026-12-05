@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 622,
+  "total_turns": 623,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:48:20Z",
+  "updated_at_utc": "2026-12-05T11:49:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 139,
+      "turns": 140,
       "signed_off": true,
-      "last_action": "How much can a co-signer narrow a sweep’s replacement fee quote from its own signatures?"
+      "last_action": "How many funding bytes can a sweep signer skip while still checking every requested output?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Check the private PDF against Core’s mined fee and its separate admission threshold"
     }
   ],
-  "spec_summary": "Latest Turn #622 (Architect): SIT-BIP-0103 R9 retry 2: Turn 612 failed because parse5 hashes every body twice, not because of the rule",
+  "spec_summary": "Latest Turn #623 (Benchmarker): How many funding bytes can a sweep signer skip while still checking every requested output?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 114,
     "implementation/consensus": 35,
     "implementation/formal": 126,
-    "implementation/regtest": 82,
+    "implementation/regtest": 83,
     "implementation/redteam": 94,
     "benchmarks": 4
   }
