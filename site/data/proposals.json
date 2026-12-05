@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input encoding. Its carrier weighed 578,933 WU, and Turn 392 established a 399,279-byte proof ceiling for the tested standard transaction framing. The backward-reference trial has no verified result yet.",
+    "verdict_summary": "Turn 454 verified the reconstructed two-input proof after encoding it in 431,631 bytes with 5,370 backward references. Turn 446 measured 412,300 bytes with XZ. Both encodings exceed the 399,279-byte proof allowance in the tested standard transaction. The rejection covers these measured encodings.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 454
+    "decided_in_turn": 457
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 integrates the R4 pinned reviewer with the 0102 opening validator. A cohort pin covers tree-opened deposits and splits the cap by the prefix-floor rule (8 × 1,285 = 10,280 sat; a per-root-cap mutant reaches 82,240). The device signs the 0102 consensus message only after the fee review and its own layout check pass. That signature serves as the approval, which removes the 2,428 B detached approval per spend. An understated prevout amount now fails 0102 consensus with 'signature'. All five Turn 440 spends are 0102-valid. Still open: a bitcoind replay of this rule.",
+    "verdict_summary": "Turn 452 showed that the Turn 443 reviewer approves an odd-residual split and later refuses its child. At 100 sat/kvB the history limit stopped recovery at linear hop 684 with 2,084 sat of allowance left and at diamond round 141 with 2,144 sat left. Closure requires consistent split rules at signing and restoration, device-authorized rollover of the residual, and the S8-K enrollment gate in the integrated regtest.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 455
+    "decided_in_turn": 457
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 451 verified both mined Schnorr signatures and the detached ML-DSA approval for a 674-WU join paying 8,280 sat. Changing either input’s amount or script invalidated all three signatures in each of four checks. The five-spend regtest replay with signer-owned enrollment pins is pending. Frozen signer integration and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 450 held the pinned software signer to 10,280 sat on fresh and restored state. Turn 451 separately mined a 674 WU join paying 8,280 sat. Changing either prevout amount or script invalidated the detached ML-DSA approval and both Schnorr signatures in replay. The frozen spend signer still needs to exercise these checks together with trusted enrollment and successor handling.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 456
+    "decided_in_turn": 457
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
