@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.15 closes Turn 321's corpus-adequacy finding without a consensus change. The gate corpus is now two files. The blind inputs file holds only row_id, signed_tx_hex, spent_outputs and input_index, sorted by row_id; the answers file is separate and pinned by its SHA-256. On top of R6.14's 77 rows it adds 38 P2MR spends under a second key: 14 valid, 14 bit-fli",
+    "verdict_summary": "R6.14 makes the 77 verdicts computable from row-local P2MR spends. Turn 323 expects 8 shortcut OP_CHECKSIGPQ verifiers to match all 89 published verdicts. One of them never checks C = TaggedHash('SitoshiPQ/KeyCommit', 0x01||pk), which would let anyone spend with their own key. The foreign_pk control misses it because its signature is the honest key's. Gate c",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 324
+    "decided_in_turn": 325
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
