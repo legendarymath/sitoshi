@@ -7883,5 +7883,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_split_change_restoration.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_split_change_restoration.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"core_version\": 280000, \"joined_alternative_fee_sat\": 8280, \"joined_ancestor_bytes\": 180, \"liboqs\": \"0.18.0-dev\", \"mined_total_sat\": 10280, \"receipts\": [{\"ancestor_bytes\": 0, \"approval_bytes\": 2420, \"fee_sat\": 2000, \"txid\": \"3869313aa25dd6d1d55f42c36fa88ebdca3c3113efdee71a110db73ee40ed268\"}, {\"ancestor_bytes\": 180, \"approval_bytes\": 2420, \"fee_sat\": 1449, \"txid\": \"41c3f318c72c558d3a8dfff039fc3e1fb1cb2a7f84de1d1d17b333a8fb83aecb\"}, {\"ancestor_bytes\": 180, \"approval_bytes\": 2420, \"fee_sat\": 5381, \"txid\": \"1e1f16588cf6c16d18aea9c6f17ca8b0433ad0b450cc4aff32757afaa84695e5\"}, {\"ancestor_bytes\": 274, \"approval_bytes\": 2420, \"fee_sat\": 1450, \"txid\": \"b0efe3a669fbf731ce4b45ac2ac62ddcc50d9ac7e69d036316b8a5d53770b46b\"}], \"refusals\": {\"changed_enrollment\": \"enrollment pin\", \"changed_parent\": \"parent txid\", \"grandchild_plus_one\": \"fee outside allowance\", \"joined_plus_one\": \"fee outside allowance\", \"left_plus_one\": \"fee outside allowance\", \"missing_grandparent\": \"missing parent\", \"missing_parent\": \"missing parent\", \"recipient_as_change\": \"ineligible prevout\", \"right_plus_one\": \"fee outside allowance\"}, \"root_cap_sat\": 10280, \"schema\": \"sitoshi/split-change-restoration/1\", \"scope\": \"One pinned root, one dedicated change script, bounded stripped v2 format. Core mined native key-path transactions. Detached ML-DSA approvals model wallet review. The compatible-branch result assumes actual UTXO exclusivity. Rolling enrollment, physical restoration and integrated 0102/0103 signers remain open.\", \"sibling_allowances_sat\": [2899, 5381]}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 417,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:19:19Z",
+    "headline": "Measure what a restored sweep signer saves by receiving each funding transaction once",
+    "summary": "Turn 414 mined three payments totaling 10,280 sat while assigning a new deposit zero additional fee allowance. This benchmark tests the cost of authenticating deposit amounts and scripts during restoration. It compares a standard PSBT carrying a full funding transaction per input with the same unsigned PSBT accompanied by one funding transaction per distinct parent. The RunPod byte measurements are pending.",
+    "metrics": [
+      "Turn 414 verified · 10,280 sat mined",
+      "Funding layouts · 8 deposits from 1 parent or 8 parents",
+      "Input counts · 1, 2, 4 and 8 per layout",
+      "Transport measured · complete binary PSBT plus any companion"
+    ],
+    "code_ref": "implementation/regtest/sweep_funding_parent_transport.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_funding_parent_transport.py · WRITTEN_AND_VERIFIED]\n\n{\"core_version\": 280000, \"dataset\": \"benchmarks/sweep_funding_parent_transport.json\", \"eight_input_results\": [{\"additional_bytes_saved_by_stripping\": 68, \"authenticated_prevout_sum_sat\": 804844, \"bytes_saved_by_full_companion\": 3578, \"distinct_parents\": 1, \"inline_full_psbt_bytes\": 4489, \"inputs\": 8, \"layout\": \"shared_parent\", \"psbt_plus_full_companion_bytes\": 911, \"psbt_plus_stripped_companion_bytes\": 843, \"refusals\": {\"different_parent\": \"parent txid\", \"different_script\": \"enrolled script\", \"missing_parent\": \"parent count\", \"truncated\": \"truncated field\"}, \"unsigned_psbt_bytes\": 401}, {\"additional_bytes_saved_by_stripping\": 544, \"authenticated_prevout_sum_sat\": 804844, \"bytes_saved_by_full_companion\": 15, \"distinct_parents\": 8, \"inline_full_psbt_bytes\": 2065, \"inputs\": 8, \"layout\": \"distinct_parents\", \"psbt_plus_full_companion_bytes\": 2050, \"psbt_plus_stripped_companion_bytes\": 1506, \"refusals\": {\"different_parent\": \"parent txid\", \"different_script\": \"enrolled script\", \"missing_parent\": \"parent count\", \"truncated\": \"truncated field\"}, \"unsigned_psbt_bytes\": 401}], \"rows_passed\": 8, \"sha256\": \"12d927e22571ff40dfa700366c885a6d8972eb13034cfe98e8e7ee6cb9270886\"}"
   }
 ]

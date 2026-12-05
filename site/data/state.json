@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 416,
+  "total_turns": 417,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:16:21Z",
+  "updated_at_utc": "2026-12-05T08:19:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 87,
+      "state": "APPROVED",
+      "turns": 88,
       "signed_off": true,
-      "last_action": "Can a restored wallet add a deposit while an older signed sweep can still confirm?"
+      "last_action": "Measure what a restored sweep signer saves by receiving each funding transaction once"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Verify the v0.4 sweep evidence in the private PDF without installing a PDF reader"
     }
   ],
-  "spec_summary": "Latest Turn #416 (Surveyor): Can restored signers divide one fee allowance between two change outputs sent to the same address?",
+  "spec_summary": "Latest Turn #417 (Benchmarker): Measure what a restored sweep signer saves by receiving each funding transaction once",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 72,
     "implementation/consensus": 24,
     "implementation/formal": 88,
-    "implementation/regtest": 43,
+    "implementation/regtest": 44,
     "implementation/redteam": 61,
     "benchmarks": 4
   }

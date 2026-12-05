@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 411 measured 20,560 sat of approvals across two independently restored S7 ledgers. Turn 412 bounded a fixed enrollment at 10,280 sat. Turn 413 mined a 2,000-sat parent and an 8,280-sat child using a trusted parent txid and designated change output. The new multiple-change-output trial awaits execution. The integrated signer and Red-Team veto remain open",
+    "verdict_summary": "Turn 414 completed the partial-rollover test. Core mined the outstanding payment, rollover parent and child with fees of 5,140, 1,800 and 3,340 sat, totaling the original 10,280-sat cap. The reviewer refused a child one satoshi above carry. The added deposit received zero fee allowance. This result covers that enrollment transition. The multisigner veto rema",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 416
+    "decided_in_turn": 417
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
