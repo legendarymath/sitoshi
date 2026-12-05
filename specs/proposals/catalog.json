@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 790 passed the paired wallet-receipt gate. Using one enrolled key, the wallet can sign the original wtxid and AS-1 digest together and report a separate match, difference or unavailable result for each. The paired receipt measured 2,491 B for ML-DSA-44 and 737 B for Falcon-padded-512. Each profile rejected all ten framing, substitution and enrollment controls. Turn 787 supplies the AS-1 construction. Turn 790 used supplied digests and establishes neither chain inclusion nor consensus enforcement.",
+    "verdict_summary": "Keep the merged wallet-archive design. Turn 788 replaces AS-1 with AS-2 as the approval subject. AS-2 commits to the txid and, for each input the approver owns, to the prevout script, the amount and every (approver key, hash type, BIP341 signature message) triple whose signature appears in the witness. It needs no list of leaf templates. If the approver re-signs with a fresh nonce, or any co-signer re-signs or is swapped, the subject is unchanged. A changed hash type or added annex changes the subject.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 794
+    "decided_in_turn": 795
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
