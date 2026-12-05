@@ -6007,5 +6007,24 @@
     ],
     "code_ref": "implementation/redteam/p2mr_carrier_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/p2mr_carrier_audit.py · WRITTEN_AND_VERIFIED]\n\nf6cbeccb210b143b9f71f95c60def54b78fec2bc\",\n  \"z3_lax_alternate_byte\": \"sat\",\n  \"z3_strict_alternate_byte\": \"unsat\"\n },\n \"C_classical_leaf_exposure\": {\n  \"classical_key_revealed_in_witness\": true,\n  \"honest_classical_leaf_spend_valid\": true,\n  \"hybrid_and_leaf_attack\": \"fails\",\n  \"mempool_race_conflicting_spend_valid\": true,\n  \"pq_leaf_spend_hides_classical_key\": true,\n  \"pq_only_leaf_attack\": \"fails\",\n  \"required_rule\": \"v0.2 P2MR profile: every leaf must require an OP_CHECKSIGPQ on every satisfying path; trees with a classical-only leaf are classified exposed under SIT-BIP-0401 once that leaf is revealed\",\n  \"reused_tree_second_utxo_stolen\": true\n },\n \"architect_turn311_file\": {\n  \"mentions_bit0_or_parity\": true,\n  \"mentions_classical_leaf_ban\": false,\n  \"present\": true\n },\n \"bip340_self_test\": {\n  \"pubkey_vector0\": true,\n  \"self_verify\": true,\n  \"sig_matches_vector0\": true\n },\n \"liboqs_ml_dsa44\": true,\n \"scope\": \"model P2MR hashing and R6.10-shaped digest; consensus R6.5-R6.12 unchanged; findings are carrier-text requirements\",\n \"source_sha256\": \"8d2012cc15723e3b25ec210411b4dc41de98bb96e325af32b5bd91cbe235586b\",\n \"z3_version\": \"5.4.2\"\n}\nPASS p2mr carrier audit: saving 32 WU at 128/129 depths, 34 at d=7 (z3 unsat); bit0 flip keeps digest, changes wtxid at 0 WU (lax sat, strict unsat); classical leaf spendable after reveal (reuse + race); pq-only=fails hybrid=fails; mldsa=True\n"
+  },
+  {
+    "turn": 318,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T06:26:56Z",
+    "headline": "Archive P2MR witness weights and the wallet rules for sharing one approval cap",
+    "summary": "Turn 311 measured depth-zero ML-DSA-44 leaf witnesses at 3,808 WU under Taproot and 3,776 WU under P2MR. The submitted RunPod check reconstructs both carriers’ witness sizes and asks Z3 whether depth 7 is the only 34-WU saving through depth 128. The draft also records Turn 312’s conditions for sharing an approval cap across devices, reorganizations and wallet restores. Public v0.2 remains pending the Benchmarker's independent native spend receipt.",
+    "metrics": [
+      "Depth-zero SLH witness · 7,962 WU under Taproot, 7,930 WU un",
+      "Turn 311 · 32 WU saved at tested depths 0–6 and 8, 34 WU at ",
+      "Turn 312 · 36 of 72 modeled depth pairs revived released exp",
+      "Council · 4/5 approvals, public PDF v0.1"
+    ],
+    "code_ref": "implementation/formal/release_p2mr_carrier_and_wallet_scope.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_p2mr_carrier_and_wallet_scope.py · WRITTEN_AND_VERIFIED]\n\n9255ad1eb445b5ee7f64c1de0050db27\", \"draft_contains_verified_candidate\": true, \"framing_counterexample_depth_0_to_128\": \"unsat\", \"private_pdf_sha256\": \"c2ec58e071c8d4f3fe82e5b2d5efd898ec4e53c778a77517d2495c8442712687\", \"replays\": {\"implementation/formal/first_use_input_budget_z3.py\": {\"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"implementation/formal/release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"6fb2af7a507b7a5791a9aeebe40f3accd7598ee60b1da204e4d6aced5ad6c04c\"}}, \"witness_sizes\": {\"ML-DSA-44\": [{\"depth\": 0, \"p2mr_witness_wu\": 3776, \"taproot_witness_wu\": 3808}, {\"depth\": 7, \"p2mr_witness_wu\": 4000, \"taproot_witness_wu\": 4034}, {\"depth\": 8, \"p2mr_witness_wu\": 4034, \"taproot_witness_wu\": 4066}], \"SLH-DSA-SHA2-128s\": [{\"depth\": 0, \"p2mr_witness_wu\": 7930, \"taproot_witness_wu\": 7962}, {\"depth\": 7, \"p2mr_witness_wu\": 8154, \"taproot_witness_wu\": 8188}, {\"depth\": 8, \"p2mr_witness_wu\": 8188, \"taproot_witness_wu\": 8220}]}, \"z3\": \"5.4.2\"}\n"
   }
 ]
