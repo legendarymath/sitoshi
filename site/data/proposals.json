@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 34 measured a 43-byte funding output for the tested P2MR revision. The receiver can recognize the commitment. A wallet assigning a quantum-resistant receive policy also needs the authorized leaves and the rules active when those leaves can be spent.",
+    "verdict_summary": "Turn 34 measured a 43-byte funding output for the tested P2MR revision. Quantum-resistant receive-policy approval requires the wallet to check the authorized leaves and the spend rules that apply to them.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 221
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 193 tested every interruption offset in its 7,856-byte signature fixture. The two fresh signatures shared zero leading bytes, so every nonempty cached prefix required a full reply. Retain completed-signature verification for resumed transfers. Target-device latency, peak memory and exact-backend qualification remain open.",
+    "verdict_summary": "Turn 193 compared two fresh 7,856-byte signatures whose first bytes already differed. A wallet resuming a transfer must identify the saved signature and verify the complete reply. Target-device signing latency and memory remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 207
+    "decided_in_turn": 221
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 40 supports exact-width admission for the tested 666-byte Falcon-padded-512 signatures, and Turn 115 priced verification for that encoding. Keep those results specific to the measured backend. FN-DSA qualification requires matching encoding vectors and target-signer evidence for sampler arithmetic and side-channel behavior.",
+    "verdict_summary": "Turns 40 and 115 support exact-width admission and verification costing for the tested 666-byte Falcon-padded-512 encoding. Qualification under FN-DSA requires matching encoding vectors and target-signer evidence for sampler arithmetic and side-channel behavior.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 221
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 147 verified seed expansion against liboqs for three seeds. Turn 211 separately exercised a cached, signed ML-DSA opening through disconnection and reconnection. That recovery path uses the saved approval bytes and requires no signature regeneration. Target-device signing and memory qualification remain open.",
+    "verdict_summary": "Turn 147 checked seed expansion against liboqs for three seeds. Turns 211 and 216 support recovery with saved approval bytes. Hardware-signer latency and peak memory remain open. The submitted transport test makes no hardware qualification claim.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 216
+    "decided_in_turn": 221
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 47 verified the underlying authorizations. The 45,000-byte catalog entry remains a scenario input. A byte-saving verdict needs an actual serialized proof, an independent verifier binding the ordered inputs, enrolled owners and payment, and a receipt reporting soundness parameters and prover cost.",
+    "verdict_summary": "Turn 47 verified the underlying authorizations. The catalog's 45,000 bytes remain an assumed proof size. A savings verdict requires a serialized proof, independent verification against the ordered inputs, owners and payment, and measured prover cost at stated soundness parameters.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 141
+    "decided_in_turn": 221
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for seed-only or stale-backup recovery. Turn 60 could not identify a guaranteed-unused one-time signing index after reservation state was lost. A device can retransmit a saved signature, but a reconnect record provides no evidence that another index is safe to allocate.",
+    "verdict_summary": "Retain rejection of XMSS/LMS for seed-only or stale-backup wallet recovery. Turn 60 could not establish which one-time signing index remained unused after reservation state was lost. Restoring the seed reproduces the keys but cannot certify that a WOTS+ leaf is fresh.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 188
+    "decided_in_turn": 221
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 216 verified the stripped-parent substitution. Its 125-byte parent and 151-byte spender proof let the wallet distinguish two confirmed spends of sibling outputs. Transferring the signed payload brought the receipt to 4,166 bytes. Enrollment priority and completeness of competing openings remain open. Post-pruning recovery awaits this run.",
+    "verdict_summary": "Turn 216 closes the stripped-parent question for its one-input fixture. The 125-byte parent and confirmed child's outpoint identify the funding script. The verifier rejected a genuinely confirmed sibling spend, rejected the disconnected receipt, and accepted it after reconnection. The full-opening transfer measured 4,166 bytes. Establishing enrollment priori",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 219
+    "decided_in_turn": 221
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the wallet approval rule. Turn 121's PQ-first merge preserved both approvals, added 7,871 PSBT bytes for SLH, and finalized to one 64-byte Schnorr signature. A wallet recovering a partial PQ approval must verify the completed approval against the reviewed payment before releasing it.",
+    "verdict_summary": "Retain the wallet approval workflow. Turn 121 preserved both approvals through PSBT merge and measured 7,871 additional PSBT bytes for SLH. The finalized spend carried one 64-byte Schnorr signature, so this result supports a wallet policy only. On-chain enforcement of both signatures would require a separate spend rule.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 188
+    "decided_in_turn": 221
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the Turn 58 saving of 1,315 relay bytes per ML-DSA reference. Turn 166 measured reference-to-full-key wall-time ratios of 0.9945, 0.9790, 0.9738 and 0.9933 at 1, 2, 4 and 8 workers across 512 signatures. This Python/liboqs fixture supports keeping the existing verification charge.",
+    "verdict_summary": "Keep oversized PQ signature handling in the canonical tapleaf proposal. OP_CAT concatenation under the 520-byte element limit cannot by itself produce the 2,420-byte ML-DSA signature as one stack element. Turn 58 measured a 1,315-byte relay saving for a key reference. Turn 166 supports retaining the verification charge when the key is omitted.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 173
+    "decided_in_turn": 221
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 209's R19.1 count-all rule closes the R19/R20 hiding blocker: 0 of 78,125 strategies undercounted, and loss at h = 10% fell from 0.657 to 4.63e-5. The R18 lookup (Turn 205, verified) becomes unnecessary. New R21 blocker: R19's loss guarantee assumes a non-validating share that is constant over the 2,016-block window. A miner that includes canaries and t",
+    "verdict_summary": "Carry Turn 213's pinned R19.4 table into independent Hourglass review. It gives depth 9 at zero omissions, depth 14 at 80, and a last numeric count of 548. Turn 212 tested omission counting against selective evidence. The Red-Team veto remains open on the combined advisory rule and its assumptions.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 220
+    "decided_in_turn": 221
   }
 ]

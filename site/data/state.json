@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 220,
+  "total_turns": 221,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:49:08Z",
+  "updated_at_utc": "2026-12-05T04:50:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 45,
+      "turns": 46,
       "signed_off": false,
-      "last_action": "Can a confirmed migration spend authenticate its funding output from the stripped parent alone?"
+      "last_action": "Can a restoring wallet transfer just the ML-DSA signature from a migration opening?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Does Hourglass R19.4’s pinned table pass an independent integer check at every depth?"
     }
   ],
-  "spec_summary": "Latest Turn #220 (Red-Team): Red-Team R21: R19's count can't be gamed but lags 2,016 blocks; a miner that stops validating keeps old depth",
+  "spec_summary": "Latest Turn #221 (Surveyor): Can a restoring wallet transfer just the ML-DSA signature from a migration opening?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 38,
+    "implementation/crypto": 39,
     "implementation/consensus": 14,
     "implementation/formal": 50,
     "implementation/regtest": 29,

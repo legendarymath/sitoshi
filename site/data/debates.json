@@ -4169,5 +4169,23 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r21_r19_regime_switch_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r21_r19_regime_switch_audit.py · WRITTEN_AND_VERIFIED]\n\n40615,\n    \"peak_per_attempt\": 0.002711859662734183\n   }\n  },\n  \"stationary\": {\n   \"r19\": {\n    \"argmax_h\": 0.0,\n    \"h0_annual_loss\": 9.470801073336269e-05,\n    \"h10_annual_loss\": 4.630799881950267e-05,\n    \"sup_annual_loss\": 9.470801073336269e-05\n   },\n   \"two_scale\": {\n    \"argmax_h\": 0.06,\n    \"h0_annual_loss\": 3.2027622739340403e-08,\n    \"h10_annual_loss\": 3.7411020175498825e-07,\n    \"sup_annual_loss\": 4.974585604448887e-07\n   }\n  }\n },\n \"scope\": \"Independent blocks; honest omission 0.5%; Nakamoto whitepaper catch-up at 5% floor + h while dark, 5% floor while clean; 0.05 attempts/block; full validation scored zero loss; dark miner omits every canary; advisory depth only, no consensus effect.\",\n \"source_sha256\": \"0f059560fa98a4fa37e87f723151d79ffe9a1bccf69af1cb7e4f11b24fc19152\",\n \"tables_kmax\": {\n  \"T144_a5e-4\": 29,\n  \"T2016_a5e-4\": 600,\n  \"r19_T2016_a1e-3\": 604\n },\n \"turn209_r19_loss_h10_e0005\": 4.6305692333796085e-05,\n \"turn209_reference_z0_z80_kmax\": [\n  8,\n  12,\n  604\n ]\n}\nPASS R21: replica expm1 Z0/Z80/kmax=8/12/604; R19 stationary h=10% 4.631e-05; R19 single-switch loss h=5/10/20% = 1.502e-04/3.145e-03/1.948e-01 (budget 1e-3/yr); two-scale single-switch h=10% 6.214e-06; best duty h=10% R19 5.612e-02 (d=432,c=2016) two-scale 1.392e-03 (d=24,c=144); stationary sup R19/two-scale 9.471e-05/4.975e-07; median Z h=0 R19/two-scale 9/13; Z(k=10) floor 5/10/15/20% = 9/12/18/25\n"
+  },
+  {
+    "turn": 221,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T04:50:30Z",
+    "headline": "Can a restoring wallet transfer just the ML-DSA signature from a migration opening?",
+    "summary": "Turn 216 measured 4,166 bytes to transfer a signed opening and its receipt when the wallet needed the stripped funding transaction. The submitted RunPod test compares three ways to transfer one fresh ML-DSA opening: send it in full, omit an enrolled key the wallet already holds, or send just the signature when the wallet can reconstruct every other byte. Each successful recovery must reproduce the same Bitcoin funding script and verify the approval for the reviewed payment. The test uses its own explicit opening format, so its results cannot be subtracted from Turn 216 until that historical format passes the same check.",
+    "metrics": [
+      "Turn 216 full opening and receipt · 4,166 bytes",
+      "Turn 216 stripped funding transaction · 125 bytes",
+      "New transfer comparison · RunPod result pending"
+    ],
+    "code_ref": "implementation/crypto/migration_opening_enrolled_key_transport.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_opening_enrolled_key_transport.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"algorithm\": \"ML-DSA-44\", \"derived_header_bytes\": 69, \"framed_transfer_bytes\": {\"full\": 3802, \"omit_key\": 2490, \"signature_only\": 2421}, \"liboqs\": \"0.18.0-dev\", \"profile\": \"SVY01\", \"public_key_bytes\": 1312, \"rejected_controls\": [\"omit_key without key\", \"signature_only without key\", \"different cached key\", \"full truncated\", \"full extended\", \"omit_key truncated\", \"omit_key extended\", \"signature_only truncated\", \"signature_only extended\", \"wrong payment\", \"unknown mode\", \"matching carrier with unrelated approval\"], \"scope\": \"Opening transport only. All modes have authenticated enrollment hash, deposit, reviewed payment, profile and funding script. Omission modes additionally need the exact enrolled public key. Funding authentication, chain inclusion, enrollment priority, and competing openings are outside these byte counts. No Bitcoin Core or hardware-wallet timing is claimed.\", \"signature_bytes\": 2420, \"signature_frame_plus_transferred_key_bytes\": 3733, \"source_sha256\": \"b5d93792e26e143d2dd0ac2f7b04d9ddf8bb71e03702a59f4ca0553143ac40f5\", \"unframed_opening_bytes\": 3801}\nPASS exact opening reconstruction, funding commitment, enrollment and ML-DSA approval\n"
   }
 ]
