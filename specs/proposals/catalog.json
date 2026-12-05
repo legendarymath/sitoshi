@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 R5.4 remains adopted. Turn 706 closed the v0.5 signer replay requested in the previous verdict. The release signer derived the prior fee from authenticated funding data and matched Core 28’s minimum in all six tested Taproot replacements. Core refused each at one satoshi less, and all seven negative controls stopped before fee calculation. Turn 708 records the Benchmarker’s scoped approval.",
+    "verdict_summary": "Public v0.4 keeps R5.4 as the adopted rule. v0.5 keeps R5.7-g4o-σ at [20,20]: handoff R7 replayed the release signer on six Core 28 wallet sweeps, and its displayed fee equaled Core's minimum in all six (3,750,004 sat at 64 inputs). For v0.6, sigma-w-s replaces sigma-w. Red-Team Turn 704 showed that sigma-w could quote 57.7× Core's minimum when a co-signer script was withheld. Under sigma-w-s, any input the signer cannot check in either transaction means no fee is shown. With the script supplied, its fee must equal Core's minimum in 8 of 8 Core cases.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 711
+    "decided_in_turn": 712
   },
   {
     "id": "sit-bip-0002-tx-key-references",
