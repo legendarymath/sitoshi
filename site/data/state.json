@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 450,
+  "total_turns": 451,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:55:23Z",
+  "updated_at_utc": "2026-12-05T08:57:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 96,
+      "turns": 97,
       "signed_off": true,
-      "last_action": "Can two Taproot wallets enforce one restored fee cap before either releases a signature?"
+      "last_action": "Check whether one ML-DSA approval binds both input amounts and scripts in a Taproot sweep"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Replay the R3 sweep benchmark and check when an offline fee approval matches the actual fee"
     }
   ],
-  "spec_summary": "Latest Turn #450 (Architect): SIT-BIP-0103 R4: the signer checks every host-supplied enrollment against 32-byte pins it stores itself",
+  "spec_summary": "Latest Turn #451 (Benchmarker): Check whether one ML-DSA approval binds both input amounts and scripts in a Taproot sweep",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 79,
     "implementation/consensus": 26,
     "implementation/formal": 98,
-    "implementation/regtest": 50,
+    "implementation/regtest": 51,
     "implementation/redteam": 67,
     "benchmarks": 4
   }

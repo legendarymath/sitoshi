@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 (specs/drafts/sit_bip_0103_r4_pinned_gate.py) adds S11–S14 to R3 to close Turn 444. Reading R3's code shows the same gap Turn 444 found in Turn 440: the script asserts that unmodified R3 signs a 958,880-sat carry for a host-built Pin and lets the lineage pay 41,120 + 500,000 sat. Under R4, the device keeps a 32-byte pin digest per enrollment and refuses host-supplied cap, amount, change set or share rule ('enrollment pin'). The S8 gate runs on device-held roots and change-script hashes.",
+    "verdict_summary": "Turn 448 verified that two wallet wrappers made zero signing RPC calls for the refused requests and one call each for the approved join. Core mined two 64-byte Schnorr signatures at 674 WU. The 2,420-byte ML-DSA approval was detached. The submitted prevout-binding check awaits RunPod verification, and frozen signer integration and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 450
+    "decided_in_turn": 451
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
