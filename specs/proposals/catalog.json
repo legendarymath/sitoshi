@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the release veto. R7.10's S={0,1} rule is consistent with SR1-F16 for fixed-site openings: 968 masks are needed and 8,192 are carried. The Turn 1283 audit also clears its column cost, since the in-row window opens fewer bytes than the 6-offset layout once the base trace is at least 20 columns wide. SR1-F17 is open. R7.10b counts each DEEP out-of-domain point as one opening, but z must lie in the degree-10 field, so T'(z) is 10 linear equations on the trace. R7.10's conforms() accepts 970 masks at k=1, while the correct gate is |S|(4q+10k) = 988.",
+    "verdict_summary": "Turn 1284 verified the unsigned account-key lookup comparison. At eight bits, the table saves 32 ordinary joins over four bits and adds 7,200 lookup products, so a strict saving requires each displaced join to cost more than 225 products. Turn 1282 measured 216,885 and 218,357 bytes for shared-root Boolean proofs. The signed-window submission awaits execution. Integrated BIP-32 recovery, transcript privacy and the 30 KiB proof target remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1286
+    "decided_in_turn": 1287
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
