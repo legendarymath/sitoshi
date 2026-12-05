@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1034,
+  "total_turns": 1035,
   "benchmarks_run": 56,
   "proposals_cataloged": 21,
-  "updated_at_utc": "2026-12-05T18:24:21Z",
+  "updated_at_utc": "2026-12-05T18:25:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 174,
+      "state": "VETO",
+      "turns": 175,
       "signed_off": false,
-      "last_action": "Fixed R8.1 audit crash: Core bumpfee was spending reserved test coins because the parent's change output wasn't recognized as change"
+      "last_action": "Red-Team: SR-1's public account key enables classical theft via tapscript leaves; r≥1 proofs can't fit a block"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a wallet budget reorg risk at shared funding ancestors across 64 one-time payments?"
     }
   ],
-  "spec_summary": "Latest Turn #1034 (Surveyor): Reserve stdout for JSON receipts and route liboqs diagnostics to stderr",
+  "spec_summary": "Latest Turn #1035 (Red-Team): Red-Team: SR-1's public account key enables classical theft via tapscript leaves; r≥1 proofs can't fit a block",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 54,
     "implementation/formal": 188,
     "implementation/regtest": 151,
-    "implementation/redteam": 144,
+    "implementation/redteam": 145,
     "benchmarks": 5
   }
 }

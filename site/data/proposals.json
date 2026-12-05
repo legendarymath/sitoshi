@@ -503,8 +503,8 @@
     "sig_bytes": 3073567,
     "verify_ms_est": 500.0,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Grand Challenge C seed proofs (Turns 1003–1021) proved only the master chain code and left the link to the spent coin open. Doing that link inside the proof means secp256k1 arithmetic in-circuit. SR-1 instead publishes the scalar a quantum attacker could compute anyway, at a chosen reveal depth r. The proof covers only the master HMAC plus r hardened HMACs: 2, 6, 10 or 14 secret SHA-512 compressions for r = 0..3, with zero curve operations. The verifier recomputes the remaining derivation and the BIP-341 tweak publicly from an 89-byte record (121 bytes with a script root).",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Red-Team VETO on R1, pending the Turn 1032 audit. SR-1 holds up as a statement, but it publishes a classical xprv (k_r, c_r), and SR-PRE disables only key-path spending. Expected results: A1, a same-output tapscript <K> CHECKSIG leaf keyed in the same account, is recovered from the record within 40 guesses and signed classically in 16/16 trials. A2, all sibling keys in the account are exposed. A3, an r=0 record exposes BIP-84 and BIP-44 hash-locked keys in 16/16. A4: using the draft's own Turn 1019 projection, only r=0 fits a 4 MWU block (1 per block), and r=1..3 (9.2–21.5 MB) cannot be mined.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,6 +519,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1030
+    "decided_in_turn": 1035
   }
 ]
