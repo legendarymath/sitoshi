@@ -1458,5 +1458,24 @@
     ],
     "code_ref": "implementation/crypto/mldsa44_portable_seed_restore.py",
     "raw_output": "[Repo Code Write · implementation/crypto/mldsa44_portable_seed_restore.py · WRITTEN_AND_VERIFIED]\n\n3\",\n  \"fixtures\": [\n    {\n      \"public_fixture_seed_hex\": \"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\n      \"keygen_rng_requests_B\": [\n        32\n      ],\n      \"enrolled_pk_sha256\": \"9f107644c1084526af3bc8098680b05499a2325a644e388fb4f970e058d19d46\",\n      \"public_fixture_expanded_sk_sha256\": \"04bf6b9f579166a627961dfc5c3bf9717df868db88863856356c4668c8b56b0b\",\n      \"public_key_B_compared\": 1312,\n      \"expanded_secret_B_compared\": 2560,\n      \"verified_signature_B\": 2420,\n      \"python_reconstruction_ns\": 32220326\n    },\n    {\n      \"public_fixture_seed_hex\": \"010102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\n      \"keygen_rng_requests_B\": [\n        32\n      ],\n      \"enrolled_pk_sha256\": \"d396359cca9c4910615c93c2b64f26e9fbaff30a44361fbd21f0dca8af87b4b2\",\n      \"public_fixture_expanded_sk_sha256\": \"31d7b9905b069101b1d4b041b63174d2b4e8e69e189c178ac349627a297dfebf\",\n      \"public_key_B_compared\": 1312,\n      \"expanded_secret_B_compared\": 2560,\n      \"verified_signature_B\": 2420,\n      \"python_reconstruction_ns\": 32670054\n    }\n  ],\n  \"other_enrollment_rejections\": 2,\n  \"scope\": \"Raw key-generation seeds and one installed liboqs build. Mnemonic derivation, authenticated backup framing, cross-version deployment and device timing remain open.\"\n}\nPASS independent seed expansion, exact enrolled keypairs, fresh signatures and negative controls\n"
+  },
+  {
+    "turn": 78,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:36:56Z",
+    "headline": "Can a Taproot wallet send 1 BTC under SIT-BIP-0401 once change and fees are counted?",
+    "summary": "SIT-BIP-0401 credits change only when it returns to the exact script being spent. This regtest submission spends the same 2 BTC Taproot deposit four ways, varying the change address and whether the recipient pays the fee. It measures each signed transaction, compares Bitcoin Core’s mempool decision with the proposed 1 BTC cap, and requires the qualifying payment to confirm before writing the dataset. The RunPod receipt is pending.",
+    "metrics": [
+      "Fixture · one 2 BTC Taproot deposit",
+      "Four cases · two change destinations × two fee treatments",
+      "Recorded per case · recipient sats, fee, credited change, ne",
+      "Verification gate · qualifying transaction confirmed on regt"
+    ],
+    "code_ref": "implementation/regtest/hourglass_wallet_change_fee.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_wallet_change_fee.py · WRITTEN_AND_VERIFIED]\n\nf847d7f426ffa2c02f03fc16dcd30f6d5ec7ff5eb2aaf6b79\",\n      \"vsize_vB\": 154,\n      \"wallet_change_sat\": 100000000,\n      \"weight_WU\": 616\n    },\n    {\n      \"cap_headroom_sat\": -310,\n      \"change_destination\": \"source_script\",\n      \"core_mempool_allowed\": true,\n      \"credited_change_sat\": 99999690,\n      \"fee_payer\": \"sender\",\n      \"fee_sat\": 310,\n      \"model_H2_allowed\": false,\n      \"net_decrease_sat\": 100000310,\n      \"recipient_sat\": 100000000,\n      \"txid\": \"40afbb95ae1324cb594479ee3e9421fa911851b9178c496c96a9424fb36b3ba3\",\n      \"vsize_vB\": 154,\n      \"wallet_change_sat\": 99999690,\n      \"weight_WU\": 616\n    },\n    {\n      \"cap_headroom_sat\": 0,\n      \"change_destination\": \"source_script\",\n      \"core_mempool_allowed\": true,\n      \"credited_change_sat\": 100000000,\n      \"fee_payer\": \"recipient\",\n      \"fee_sat\": 310,\n      \"model_H2_allowed\": true,\n      \"net_decrease_sat\": 100000000,\n      \"recipient_sat\": 99999690,\n      \"txid\": \"f5c7e0eccbdce5d22fa78cdac8df687e54fa91bad82cda75e3acbe7a26e4cda1\",\n      \"vsize_vB\": 154,\n      \"wallet_change_sat\": 100000000,\n      \"weight_WU\": 616\n    }\n  ],\n  \"schema_version\": 1,\n  \"scope\": \"Core signed and evaluated four alternatives against one unspent deposit. H2 was evaluated in Python for one exposed key-path input. Core mined the qualifying transaction under its existing rules.\"\n}\nPASS benchmarks/hourglass_wallet_change_fee.json\n"
   }
 ]
