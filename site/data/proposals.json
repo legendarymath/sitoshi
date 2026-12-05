@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for v0.4. Turn 575's corrected Core 28 run passed. With one pinned split receipt, the two software signers enforced branch allowances of 1,666 and 1,665 sat. Core recorded 4,000 sat for the parent and split plus 3,331 sat for the children, exactly the 7,331-sat owner cap. Each signer refused five invalid requests before signing. This supports the tested split-wallet candidate for independent v0.5 review. R5.5 fee-display adoption separately awaits resolution of Turn 574's prior-version blocker.",
+    "verdict_summary": "R5.4 is adopted for v0.4. Turn 578 verified the R5.6 signed-size bound, reproduced all eight Turn 569 relay-floor rows and matched the corrected package guard on 20,000 cases. Turn 574 gives the independent display criterion for the next revision: after the peer held the 3,997-sat version, only three of four scheduled fees qualified. Adoption of the revised signer display awaits an integrated replay covering prior history and both wallets’ signing modes.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 581
+    "decided_in_turn": 583
   },
   {
     "id": "sit-bip-0002-tx-key-references",
