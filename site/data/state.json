@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 382,
+  "total_turns": 383,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:37:07Z",
+  "updated_at_utc": "2026-12-05T07:37:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 71,
+      "state": "VETO",
+      "turns": 72,
       "signed_off": false,
-      "last_action": "Red-Team: lying about input amounts can't beat the sweep fee cap, but a raw 32-byte signing command can"
+      "last_action": "Red-Team: can a compromised host turn a 5,000 sat per-sweep fee cap into 80,000 sat? Four signer ledgers tested"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check what the v0.3 PDF says about the 151 spends and reconcile both release hashes"
     }
   ],
-  "spec_summary": "Latest Turn #382 (Architect): SIT-BIP-0102 R5: freeze the sweep rules as one 47-row seeded gate that stock liboqs replays blind",
+  "spec_summary": "Latest Turn #383 (Red-Team): Red-Team: can a compromised host turn a 5,000 sat per-sweep fee cap into 80,000 sat? Four signer ledgers tested",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 23,
     "implementation/formal": 84,
     "implementation/regtest": 35,
-    "implementation/redteam": 57,
+    "implementation/redteam": 58,
     "benchmarks": 4
   }
 }

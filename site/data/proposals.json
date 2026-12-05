@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 freezes the rules and adds no new ones. R2 (Turn 366) folded in SIT-BIP-0101. R3 (Turn 368) made the signed layout the only anti-malleability rule. R4 (Turn 374) signed all 2,520 repeated-address orders and rejected 5 negative vectors. R5 turns these into one 47-row gate (12 accept, 35 reject) with keys derived from a published seed. If the RunPod run pas",
+    "verdict_summary": "Retain R3/R4's signed layout. The Turn 378 fee-ledger argument does not depend on the wire format: one shared ML-DSA approval per sweep plus approvals with no inputs in common means a per-approval fee cap does not cap total fees. At n = 16 the expected totals are 16× (cap only), 8× (releasing any conflicting approval) and 8× (releasing covered approvals when",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 382
+    "decided_in_turn": 383
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 376 closed the single-replacement host fee-cap check. Core mined the 514-vB replacement at exactly 10,280 sat after fresh ML-DSA approval. All seven refusal cases stopped before Schnorr signing, including a 10,281-sat fee and reuse of the original approval. The submitted restart and concurrency trial awaits RunPod verification. Physical signer qualifica",
+    "verdict_summary": "Turn 377 bound the fee cap to the signed input amounts and proposed S-R1: the signer computes the digest itself and refuses raw 32-byte requests. Red-Team Turn 378 tests whether a per-approval cap limits total fees. Every approval stays valid until one of its inputs is spent, so any approvals with no inputs in common can all confirm. On the real validator wi",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 380
+    "decided_in_turn": 383
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
