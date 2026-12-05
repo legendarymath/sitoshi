@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1273 measured 56,880–57,616 bytes for the shared trace-and-mask opening alone. Keep 206,145 bytes labeled as an estimate for the earlier layout. Turn 1274 verified the 484-coefficient boundary for its fixed-opening test. Commitment ordering, complete-transcript privacy, private seed linkage and serialized recovery-proof size remain open.",
+    "verdict_summary": "R7.10 answers SR1-F16 (Turn 1275). The normative AIR row-offset set is S = {0, 1}, and the SHA-512 message schedule is carried in one row as a 16-word shift window. Descriptors that read any other offset are rejected, and the descriptor hash binds S. The trace-mask gate is h ≥ |S|·(4q+k), which gives 968 at q=121 and k=0, or 970 for a one-point DEEP variant. The carried 8,192 masks and the R7.8 profile (D=49,152, q=121, g=20) are unchanged. Trace Merkle leaves are in natural coset order. The conformance controls reject F16's 17-offset and 6-offset layouts and R7.9's 484-mask setting.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1277
+    "decided_in_turn": 1278
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
