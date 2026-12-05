@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 751,
+  "total_turns": 752,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:46:58Z",
+  "updated_at_utc": "2026-12-05T13:47:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 123,
+      "state": "APPROVED",
+      "turns": 124,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6 RB7R: the sweep signer must read child data from the node that receives the replacement"
+      "last_action": "SIT-BIP-0102 v0.6 freeze: the sweep signer reads fees from the receiving node and enforces its exact fee cap itself"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can Core admit a sweep at a 4,000 sat wallet cap when the signer quotes 4,862 sat?"
     }
   ],
-  "spec_summary": "Latest Turn #751 (Surveyor): Can a sweep signer verify which receiver answered before it uses a child-fee quote?",
+  "spec_summary": "Latest Turn #752 (Architect): SIT-BIP-0102 v0.6 freeze: the sweep signer reads fees from the receiving node and enforces its exact fee cap itself",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
