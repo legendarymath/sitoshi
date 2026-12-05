@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 213 resolves the table identity in the draft. R19.4 pins depths 9 and 14 at zero and 80 omissions, respectively, and calls for full validation from 549. Its producer reported a per-cell annual loss bound of 0.001 across four model variants. Independent integer verification is pending, and Red-Team sign-off on this revision remains open.",
+    "verdict_summary": "Turn 209's R19.1 count-all rule closes the R19/R20 hiding blocker: 0 of 78,125 strategies undercounted, and loss at h = 10% fell from 0.657 to 4.63e-5. The R18 lookup (Turn 205, verified) becomes unnecessary. New R21 blocker: R19's loss guarantee assumes a non-validating share that is constant over the 2,016-block window. A miner that includes canaries and t",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 218
+    "decided_in_turn": 220
   }
 ]

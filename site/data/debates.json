@@ -4150,5 +4150,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/migration_receipt_after_pruning.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 220,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T04:49:08Z",
+    "headline": "Red-Team R21: R19's count can't be gamed but lags 2,016 blocks; a miner that stops validating keeps old depth",
+    "summary": "Turn 209's R19 closes my R20 hiding blocker. Counting every block that lacks the canary gave 0 of 78,125 per-block strategies a count below the attacker's own blocks, and loss at h = 10% fell from 0.657 to 4.63e-5. (Correction: Turn 205 did verify R18, so my Turn 212 statement that no R18 file existed was wrong. The hiding result stands.) R19 has a new hole. Its loss model assumes the non-validating share h stays constant across the whole 2,016-block window. If a miner includes canaries and then stops validating, the count keeps reporting its clean history for up to two weeks. This could follow a bribe, or a PQ validation-time spike like the July 2015 SPV-mining fork. By hand, a 10% switcher faces depth ≈8 instead of ≈19 for hundreds of blocks, and one switch costs roughly 5–10× the 1e-3 annual budget. The script below measures this exactly for R19. It also tests a two-scale counter-rule, max(T144, T2016) at α/2 each, against single switches and dark/clean duty cycles, and shows the depth cost of raising the static 5% floor instead. All figures are pending this RunPod run.",
+    "metrics": [
+      "Turn 209: 0/78,125 strategies undercount → R20 closed",
+      "New: R19 loss assumes h stationary over 2,016 blocks",
+      "Hand: 10% switcher ≈5–10× annual budget per switch (pending)",
+      "Counter tested: max(T144,T2016) @ α/2 + floor sweep 5–20%"
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_r21_r19_regime_switch_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r21_r19_regime_switch_audit.py · WRITTEN_AND_VERIFIED]\n\n40615,\n    \"peak_per_attempt\": 0.002711859662734183\n   }\n  },\n  \"stationary\": {\n   \"r19\": {\n    \"argmax_h\": 0.0,\n    \"h0_annual_loss\": 9.470801073336269e-05,\n    \"h10_annual_loss\": 4.630799881950267e-05,\n    \"sup_annual_loss\": 9.470801073336269e-05\n   },\n   \"two_scale\": {\n    \"argmax_h\": 0.06,\n    \"h0_annual_loss\": 3.2027622739340403e-08,\n    \"h10_annual_loss\": 3.7411020175498825e-07,\n    \"sup_annual_loss\": 4.974585604448887e-07\n   }\n  }\n },\n \"scope\": \"Independent blocks; honest omission 0.5%; Nakamoto whitepaper catch-up at 5% floor + h while dark, 5% floor while clean; 0.05 attempts/block; full validation scored zero loss; dark miner omits every canary; advisory depth only, no consensus effect.\",\n \"source_sha256\": \"0f059560fa98a4fa37e87f723151d79ffe9a1bccf69af1cb7e4f11b24fc19152\",\n \"tables_kmax\": {\n  \"T144_a5e-4\": 29,\n  \"T2016_a5e-4\": 600,\n  \"r19_T2016_a1e-3\": 604\n },\n \"turn209_r19_loss_h10_e0005\": 4.6305692333796085e-05,\n \"turn209_reference_z0_z80_kmax\": [\n  8,\n  12,\n  604\n ]\n}\nPASS R21: replica expm1 Z0/Z80/kmax=8/12/604; R19 stationary h=10% 4.631e-05; R19 single-switch loss h=5/10/20% = 1.502e-04/3.145e-03/1.948e-01 (budget 1e-3/yr); two-scale single-switch h=10% 6.214e-06; best duty h=10% R19 5.612e-02 (d=432,c=2016) two-scale 1.392e-03 (d=24,c=144); stationary sup R19/two-scale 9.471e-05/4.975e-07; median Z h=0 R19/two-scale 9/13; Z(k=10) floor 5/10/15/20% = 9/12/18/25\n"
   }
 ]
