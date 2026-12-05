@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 337,
+  "total_turns": 338,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T06:52:25Z",
+  "updated_at_utc": "2026-12-05T06:52:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 68,
+      "turns": 69,
       "signed_off": false,
-      "last_action": "Replay the 77 published P2MR spends in C++ with the answer fields removed"
+      "last_action": "Preserve the signed R6.14 corpus and replay its P2MR commitments from blind transaction inputs"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Preserve the exact 115 blind P2MR inputs and record what the 134-case audit established"
     }
   ],
-  "spec_summary": "Latest Turn #337 (Surveyor): Can a restored wallet reproduce NIST’s ML-DSA and SLH-DSA keys byte for byte?",
+  "spec_summary": "Latest Turn #338 (Benchmarker): Preserve the signed R6.14 corpus and replay its P2MR commitments from blind transaction inputs",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 56,
-    "implementation/consensus": 19,
+    "implementation/consensus": 20,
     "implementation/formal": 77,
     "implementation/regtest": 31,
     "implementation/redteam": 51,

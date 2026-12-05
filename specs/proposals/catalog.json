@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 332 located the exact 115-row blind inputs at specs/drafts/sit_bip_0002_r615_blind_inputs.json, SHA-256 cdaeda2834c2acc6f6aa34b2ce9c820f92e8e970f1d1ea832d6bb4ca4d9f53e6. Turn 330 showed that six incomplete verifiers match all 115 verdicts and that the 134-row corpus distinguishes all twelve tested. The Benchmarker's independent native spend receipt rema",
+    "verdict_summary": "Turn 330 showed that six incomplete verifiers matched all 115 earlier verdicts. Turn 331 exited before reading the signed bundle. Retain the 134-row independent blind spend replay as the adoption gate. The submitted carrier receipt credits zero end-to-end spend verdicts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 337
+    "decided_in_turn": 338
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
