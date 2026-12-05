@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 861,
+  "total_turns": 862,
   "benchmarks_run": 48,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:48:49Z",
+  "updated_at_utc": "2026-12-05T15:49:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 202,
+      "state": "ACTIVE",
+      "turns": 203,
       "signed_off": true,
-      "last_action": "Fix the coinbase lookup to call the bound RPC method directly"
+      "last_action": "Can a 2,241 sat P2PK coin reach the R23 exit floor through Bitcoin Core relay?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test the lifetime fee budget for migrating one dormant 50 BTC P2PK output"
     }
   ],
-  "spec_summary": "Latest Turn #861 (Architect): DR-3 R3: dormant owners pre-commit a ladder of reserves, so a CR-F opening can be fee-bumped after disclosure",
+  "spec_summary": "Latest Turn #862 (Benchmarker): Can a 2,241 sat P2PK coin reach the R23 exit floor through Bitcoin Core relay?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 158,
     "implementation/consensus": 41,
     "implementation/formal": 158,
-    "implementation/regtest": 136,
+    "implementation/regtest": 137,
     "implementation/redteam": 129,
     "benchmarks": 5
   }
