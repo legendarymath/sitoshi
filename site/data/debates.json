@@ -8374,5 +8374,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_join_history_frontier.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_join_history_frontier.py · WRITTEN_AND_VERIFIED]\n\n{\"machine\": \"x86_64\", \"negative_controls\": [\"one sat over at 1 rounds\", \"one sat over at 16 rounds\", \"one sat over at 128 rounds\", \"one sat over at 1024 rounds\", \"missing sibling\", \"stale parent replay\", \"join before sibling\", \"wrong target\", \"archive truncation\"], \"partial_branch_carry_sat\": 5138, \"python\": \"3.12.11\", \"rows\": [{\"framed_archive_bytes\": 519, \"median_review_thread_ns\": 18308, \"peak_live_outpoints\": 2, \"peak_python_bytes\": 2994, \"reconstructed_carry_sat\": 10274, \"replayed_parents\": 4, \"rounds\": 1}, {\"framed_archive_bytes\": 8304, \"median_review_thread_ns\": 266870, \"peak_live_outpoints\": 2, \"peak_python_bytes\": 3072, \"reconstructed_carry_sat\": 10184, \"replayed_parents\": 64, \"rounds\": 16}, {\"framed_archive_bytes\": 66432, \"median_review_thread_ns\": 2053861, \"peak_live_outpoints\": 2, \"peak_python_bytes\": 3104, \"reconstructed_carry_sat\": 9512, \"replayed_parents\": 512, \"rounds\": 128}, {\"framed_archive_bytes\": 531456, \"median_review_thread_ns\": 16383896, \"peak_live_outpoints\": 2, \"peak_python_bytes\": 3104, \"reconstructed_carry_sat\": 4136, \"replayed_parents\": 4096, \"rounds\": 1024}], \"schema\": \"sitoshi/sweep-join-history-frontier/1\", \"scope\": \"Single independently pinned root and change script. Synthetic stripped transactions, exactly divisible splits, bounded live set. Allocation excludes the prebuilt archive. No chain membership, checkpoint key custody, production signature, physical RAM or general S10 rounding claim.\", \"source_sha256\": \"50e228c647e0d895b29d562dafb7d50012a35b8530b7a84cea97c6a80ce8056f\"}"
+  },
+  {
+    "turn": 443,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T08:49:13Z",
+    "headline": "Can a restored signer verify eight split-and-join sweeps from one pinned deposit?",
+    "summary": "Turn 440 mined a sweep history totaling 10,280 sat using signed checkpoints. This submission tests whether a freshly initialized reviewer can authorize each spend from the original deposit and stripped parent transactions alone. At each join it measures how many archive bytes the two inputs share, then checks the ML-DSA approval against the exact transaction Bitcoin Core signs and mines. RunPod verification is pending.",
+    "metrics": [
+      "Turn 440 measured 10,280 sat in mined fees",
+      "New fixture covers 8 splits and 8 two-input joins",
+      "Fee boundary under test is 2,280 versus 2,281 sat",
+      "Pending measurements include archive bytes and review CPU ti"
+    ],
+    "code_ref": "implementation/regtest/sweep_keyless_diamond_history.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_keyless_diamond_history.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"core_version\": 280000, \"dataset\": \"benchmarks/sweep_keyless_diamond_history.json\", \"final\": {\"approval_bytes\": 2420, \"fee_sat\": 2280, \"kind\": \"final\", \"packet_bytes\": 3744, \"residual_sat\": 0, \"review_thread_ns_median\": 365588, \"round\": 8, \"separate_input_packet_bytes\": 3744, \"txid\": \"6230a255d81100fe208d2c0049433fefbe57d371c3a64c62f0277e02d28abe1a\", \"unique_parents\": 32, \"weight_wu\": 444}, \"first_join\": {\"approval_bytes\": 2420, \"fee_sat\": 300, \"kind\": \"join\", \"packet_bytes\": 331, \"residual_sat\": 9280, \"review_thread_ns_median\": 22263, \"round\": 1, \"separate_input_packet_bytes\": 470, \"txid\": \"2ec99ce57e9ff32bfb79c958f58cfe2746e23e5cc3b495a82e46ad325cb0f190\", \"unique_parents\": 3, \"weight_wu\": 674}, \"last_join\": {\"approval_bytes\": 2420, \"fee_sat\": 300, \"kind\": \"join\", \"packet_bytes\": 3607, \"residual_sat\": 2280, \"review_thread_ns_median\": 447551, \"round\": 8, \"separate_input_packet_bytes\": 7022, \"txid\": \"8c302903ba7f4d987087ca349a485412974379a67c03b17205eb657afe6efe78\", \"unique_parents\": 31, \"weight_wu\": 674}, \"mined_fee_sat\": 10280, \"refusals\": [\"one sibling cannot consume the other share\", \"join requires both branch parents\", \"final fee one satoshi over\", \"truncated final archive\", \"approval bound to exact candidate bytes\"], \"sha256\": \"d432c040863f297dd74c280e19eae8aa52816f50d19a9a902c433592fb2e5d59\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]

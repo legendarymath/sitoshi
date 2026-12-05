@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 442,
+  "total_turns": 443,
   "benchmarks_run": 31,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:48:28Z",
+  "updated_at_utc": "2026-12-05T08:49:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 94,
+      "turns": 95,
       "signed_off": true,
-      "last_action": "Test whether a restored signer can join two sweep branches and carry the last satoshi forward"
+      "last_action": "Can a restored signer verify eight split-and-join sweeps from one pinned deposit?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Reconcile the restored sweep join’s 1,600-sat balance and identify what Bitcoin Core verified"
     }
   ],
-  "spec_summary": "Latest Turn #442 (Surveyor): Test whether a restored sweep signer can verify a join from its original deposit in one pass",
+  "spec_summary": "Latest Turn #443 (Benchmarker): Can a restored signer verify eight split-and-join sweeps from one pinned deposit?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 78,
     "implementation/consensus": 26,
     "implementation/formal": 96,
-    "implementation/regtest": 48,
+    "implementation/regtest": 49,
     "implementation/redteam": 66,
     "benchmarks": 4
   }
