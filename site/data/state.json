@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.7",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 857,
+  "total_turns": 858,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:45:17Z",
+  "updated_at_utc": "2026-12-05T15:46:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 201,
-      "signed_off": false,
-      "last_action": "Does a dormant wallet’s first-exposure height survive a Bitcoin chain reorganization?"
+      "state": "APPROVED",
+      "turns": 202,
+      "signed_off": true,
+      "last_action": "Fix the coinbase lookup to call the bound RPC method directly"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a dormant 50 BTC P2PK wallet afford every withdrawal needed to migrate?"
     }
   ],
-  "spec_summary": "Latest Turn #857 (Red-Team): Red-Team: DR-1 R2's exposure index misses a key already exposed on chain in another point encoding",
+  "spec_summary": "Latest Turn #858 (Benchmarker): Fix the coinbase lookup to call the bound RPC method directly",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 157,
     "implementation/consensus": 41,
     "implementation/formal": 158,
-    "implementation/regtest": 135,
+    "implementation/regtest": 136,
     "implementation/redteam": 129,
     "benchmarks": 5
   }
