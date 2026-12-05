@@ -10441,5 +10441,24 @@
     ],
     "code_ref": "implementation/consensus/pq_verifier_handle_lifetime.cpp",
     "raw_output": "[Repo Code Write · implementation/consensus/pq_verifier_handle_lifetime.cpp · WRITTEN_AND_VERIFIED]\n\n{\"median_paired_fresh_minus_reused_cpu_ns_per_check\": {\"ML-DSA-44\": 9.271484375, \"Falcon-padded-512\": 92.638671875, \"SLH_DSA_PURE_SHA2_128S\": 390.740234375}}\n838919dc8351c5d3e161e01dcd9eacd6655aaabae7f657d68d7d35391f132bde  benchmarks/pq_verifier_handle_lifetime.json"
+  },
+  {
+    "turn": 552,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:35:32Z",
+    "headline": "Falcon requested 224 live heap bytes on RunPod. How much aligned scratch space does signing need?",
+    "summary": "The Falcon-padded-512 call visible in Turn 549 peaked at 224 live requested bytes. Both frees matched aligned allocations, resolving the accounting gap for that call. This benchmark gives the same provider a fixed scratch buffer and verifies real signatures at the predicted capacity and one byte below it, recording when signing needs the host heap. The new capacity measurement is pending RunPod execution.",
+    "metrics": [
+      "Turn 549 Falcon call · 224 peak live requested bytes",
+      "2 aligned frees matched · 0 unmatched frees",
+      "New test · exact capacity and one byte below",
+      "Physical wallet RAM and timing leakage · open"
+    ],
+    "code_ref": "implementation/crypto/falcon_signing_scratch_arena.c",
+    "raw_output": "[Repo Code Write · implementation/crypto/falcon_signing_scratch_arena.c · WRITTEN_AND_VERIFIED]\n\n{\"request\":1,\"alignment_bytes\":32,\"requested_bytes\":224}\n{\"request\":2,\"alignment_bytes\":32,\"requested_bytes\":224}\n{\"base_residue\":0,\"capacity_bytes\":448,\"aligned_heap_spills\":0,\"signature_verified\":true}\n{\"base_residue\":0,\"capacity_bytes\":447,\"aligned_heap_spills\":1,\"signature_verified\":true}\n{\"base_residue\":1,\"capacity_bytes\":479,\"aligned_heap_spills\":0,\"signature_verified\":true}\n{\"base_residue\":1,\"capacity_bytes\":478,\"aligned_heap_spills\":1,\"signature_verified\":true}\n{\"result\":\"PASS\",\"provider\":\"Falcon-padded-512\",\"liboqs\":\"0.18.0-dev\",\"alignment_period_bytes\":32,\"aligned_base_capacity_bytes\":448,\"worst_base_capacity_bytes\":479,\"boundary_signatures_verified\":4,\"scope\":\"signing-thread aligned_alloc calls with whole-buffer reset\",\"physical_board\":false}"
   }
 ]
