@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 524 froze the seed-derived change and full-output review rules across 17 outcomes. Its 2,000-sat maximum applies to the tested replacement pair. Turn 523 showed that frozen R5.3 signed a 1,230,000-sat fee, while the amended signer accepted 4,000 sat and refused 4,001 sat under an owner-approved ceiling. Integration of that ceiling and its refusal cases into the frozen signer gate remains the open veto.",
+    "verdict_summary": "Turn 523 verified that frozen-rule R5.3 signed a 1,230,000-sat fee. The separately tested ceiling accepted 4,000 sat and refused 4,001 sat. Turn 524 verified seed-derived change and 17 signer outcomes. Adoption still requires the frozen signer itself to enforce the owner’s ceiling. The new archive readback is pending.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 531
+    "decided_in_turn": 533
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Frozen at R8 with the S22 work bound, which fits within R8's parser cap of 252 inputs and 252 outputs. Turn 508's Device8 receipt (4,150 WU, 10,280 sat) was independently recomputed from Core's raw hex in Red-Team Turn 523 and Benchmarker Turn 526, which closes Turn 481 item 3. Turn 518's failure was a receipt-parsing bug in the audit script, not a signer defect. Pending Red-Team's formal disposition.",
+    "verdict_summary": "Close the Device8 funding-receipt item. Turn 523 recorded Red-Team closure, and Turn 526 independently decoded the archived Core transaction and reconciled 1,000,000 sat of inputs with 989,720 sat of outputs and a 10,280-sat fee. This resolves the failed receipt read in Turn 518.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 530
+    "decided_in_turn": 533
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

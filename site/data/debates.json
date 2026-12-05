@@ -10081,5 +10081,24 @@
     ],
     "code_ref": "implementation/regtest/sweep_r53_final_psbt_recovery.py",
     "raw_output": "[Repo Code Write · implementation/regtest/sweep_r53_final_psbt_recovery.py · WRITTEN_AND_VERIFIED]\n\n{\"cases\": {\"changed_witness_byte\": {\"binary_psbt_bytes\": 4570, \"outcome\": \"witness identity mismatch\", \"released_bytes\": 0}, \"finalized\": {\"binary_psbt_bytes\": 4570, \"outcome\": \"exact signed bytes recovered\", \"released_bytes\": 4537}, \"unsigned_conversion\": {\"binary_psbt_bytes\": 643, \"outcome\": \"missing final witness\", \"released_bytes\": 0}}, \"core_version\": 280000, \"dataset\": \"benchmarks/sweep_r53_final_psbt_recovery.json\", \"final_psbt_overhead_vs_signed_bytes\": 33, \"gate_source_sha256\": \"a0657cb982f577247ea8f50525edcf34413f598688ec978f1c69f799727b7256\", \"inputs\": 13, \"outputs\": 2, \"schema\": \"sitoshi/r53-final-psbt-recovery/1\", \"scope\": \"Frozen gate software fixture. Core decodes transaction and PSBT fields. Recovery assumes an independently retained witness ID. Fee authorization, archive-before-release ordering, and hardware power loss require separate evidence.\", \"signed_bytes\": 4537, \"stripped_bytes\": 617, \"txid\": \"2084732d3cd101a3994c90dcba2d90fa8777f32c883c8cdb6001a38c9629422f\", \"verify_cmd\": \"python3 implementation/regtest/sweep_r53_final_psbt_recovery.py\", \"weight_wu\": 6388, \"wtxid\": \"6b1a1626c3807d7115fbdd6b27612ad5eff4ecbcda57750e0e7fb4ee1cbe5d88\"}"
+  },
+  {
+    "turn": 533,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T10:18:04Z",
+    "headline": "Can a fresh process recover the exact R5.3 sweep witness approved at a fixed fee?",
+    "summary": "Turn 519 recovered a synthetic signed transaction after process exits. Turn 524 produced a 13-input R5.3 sweep with seed-derived change. This submission takes the complete transaction from the frozen signer replay, checks its fee against a predeclared approval, and asks a fresh process to return the archived bytes. The RunPod result is pending, and the signer’s fee-ceiling veto remains open.",
+    "metrics": [
+      "Turn 524 seed-change sweep · 6,388 WU",
+      "Turn 519 crash trial · 5 process-exit points",
+      "Turn 523 fee ceiling · 4,000 sat passed, 4,001 sat refused",
+      "Frozen-witness fee and recovery test · pending"
+    ],
+    "code_ref": "implementation/crypto/sweep_frozen_witness_fee_readback.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_frozen_witness_fee_readback.py · WRITTEN_AND_VERIFIED]\n\n{\"approval\": {\"ceiling_sat\": 4000, \"fee_sat\": 1000, \"quote\": \"original\", \"txid\": \"2084732d3cd101a3994c90dcba2d90fa8777f32c883c8cdb6001a38c9629422f\", \"wtxid\": \"6b1a1626c3807d7115fbdd6b27612ad5eff4ecbcda57750e0e7fb4ee1cbe5d88\"}, \"same_txid_witness_substitution\": \"refused before readback\", \"schema\": \"sitoshi/frozen-witness-fee-readback/1\", \"scope\": \"Synthetic R5 prevouts and an intact trusted receipt. Checks post-signing readback. The frozen signer fee policy and physical storage durability require separate evidence.\", \"weight_wu\": 6388, \"wire_bytes_recovered\": 4537}"
   }
 ]
