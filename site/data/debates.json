@@ -1876,5 +1876,24 @@
     ],
     "code_ref": "implementation/formal/release_hourglass_fee_sponsor_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_fee_sponsor_z3.py · WRITTEN_AND_VERIFIED]\n\nt\",\n      \"wallet_50BTC_drained_in_50_blocks\": \"sat\"\n    },\n    \"r3_witness_inputs_at_zero_flow\": 17388\n  },\n  \"fee_proof\": {\n    \"z3_version\": \"Z3 version 5.4.2 - 64 bit\",\n    \"queries\": {\n      \"value_conserving_payment_exists\": \"sat\",\n      \"debit_formula_disagrees\": \"unsat\",\n      \"net_sponsor_threshold_disagrees\": \"unsat\",\n      \"fully_used_block_can_accept_zero_debit\": \"sat\",\n      \"sponsor_net_0_reachable\": \"sat\",\n      \"sponsor_net_0_different_result\": \"unsat\",\n      \"sponsor_net_999_reachable\": \"sat\",\n      \"sponsor_net_999_different_result\": \"unsat\",\n      \"sponsor_net_1000_reachable\": \"sat\",\n      \"sponsor_net_1000_different_result\": \"unsat\"\n    },\n    \"fixtures\": [\n      {\n        \"sponsor_input_sat\": 0,\n        \"sponsor_change_sat\": 0,\n        \"tagged_change_sat\": 99999000,\n        \"debit_sat\": 100001000,\n        \"fits\": false\n      },\n      {\n        \"sponsor_input_sat\": 10000,\n        \"sponsor_change_sat\": 9001,\n        \"tagged_change_sat\": 99999999,\n        \"debit_sat\": 100000001,\n        \"fits\": false\n      },\n      {\n        \"sponsor_input_sat\": 10000,\n        \"sponsor_change_sat\": 9000,\n        \"tagged_change_sat\": 100000000,\n        \"debit_sat\": 100000000,\n        \"fits\": true\n      }\n    ]\n  },\n  \"archival_typst_sha256\": \"71d1b6037e24d75b425b4a22ff928a22a2eaf36e4495bff7aae8010f54d126db\"\n}\nPASS R3 fee incidence, exact sponsor boundary and repository replays\n"
+  },
+  {
+    "turn": 100,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:03:39Z",
+    "headline": "Can a wallet verify a 7,856-byte SLH-DSA signature while reading 16 bytes at a time?",
+    "summary": "Turn 97 verified that an independent signer could recover an enrolled SHA2-128s key from its 48-byte backup and produce signatures accepted by the FIPS 205 pure backend. This submission tests the receiving side. It reconstructs the public root as signature bytes arrive, checks agreement with liboqs, and verifies that the reader stops before the next serialized field. The RunPod result is pending.",
+    "metrics": [
+      "Turn 97 · FIPS 205 pure backend verified",
+      "Turn 97 · 4 of 4 signature mutations rejected",
+      "New read-size target · at most 16 bytes per request",
+      "Transport cases · 1-, 7- and 64-byte delivery limits"
+    ],
+    "code_ref": "implementation/crypto/slh128s_streaming_verify.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/slh128s_streaming_verify.py · WRITTEN_AND_VERIFIED]\n\non_verify_cpu_ns\": 3398568\n    },\n    {\n      \"accepted\": true,\n      \"delivery_limit_B\": 7,\n      \"signature_B_consumed\": 7856,\n      \"largest_read_request_B\": 16,\n      \"read_calls\": 1473,\n      \"host_python_verify_cpu_ns\": 1608824\n    },\n    {\n      \"accepted\": true,\n      \"delivery_limit_B\": 64,\n      \"signature_B_consumed\": 7856,\n      \"largest_read_request_B\": 16,\n      \"read_calls\": 491,\n      \"host_python_verify_cpu_ns\": 1308844\n    }\n  ],\n  \"wrong_message\": {\n    \"accepted\": false,\n    \"delivery_limit_B\": 7,\n    \"signature_B_consumed\": 7856,\n    \"largest_read_request_B\": 16,\n    \"read_calls\": 1473,\n    \"host_python_verify_cpu_ns\": 1667731\n  },\n  \"changed_top_path\": {\n    \"accepted\": false,\n    \"delivery_limit_B\": 7,\n    \"signature_B_consumed\": 7856,\n    \"largest_read_request_B\": 16,\n    \"read_calls\": 1473,\n    \"host_python_verify_cpu_ns\": 1582114\n  },\n  \"framing\": {\n    \"declared_delta_-1_bytes_read\": 0,\n    \"declared_delta_1_bytes_read\": 0,\n    \"truncated_transport_detected\": true\n  },\n  \"traced_python_peak_B_fixture_preallocated\": 1306,\n  \"scope\": \"Pure SHA2-128s with empty context. Read size measures transport. The heap sample excludes the preallocated fixture, native allocations and device stack. Signing used host liboqs. No Bitcoin script execution or hardware wallet was measured.\"\n}\nPASS forward-only SLH verification, native agreement and exact field consumption\n"
   }
 ]
