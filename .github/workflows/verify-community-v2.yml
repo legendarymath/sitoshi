@@ -84,10 +84,11 @@ jobs:
                   has_real_crypto = any(k in low for k in ("hashlib", "hmac", "cryptography", "z3", "g++", "/repo/", "implementation."))
                   if not has_real_crypto:
                       return "REJECTED_NO_REAL_PRIMITIVES: must use real crypto/Z3/C++20 or `/repo` reference code"
-              if min_tier >= 2:
-                  has_frontier_anchor = any(k in low for k in ("/repo/", "g++", "unsat", "cryptography", "hmac", "sha256"))
-                  if not has_frontier_anchor:
-                      return "REJECTED_FRONTIER_GATE: Tier 2/3 bounties must ground verification in `/repo`, C++20, real Z3 `unsat`, or real SHA-256/HMAC crypto"
+              # STRICT ANTI-MOCK GATE: EVERY hard bounty (Tier 1/2/3, Red-Team, Formal Proof, Original Proposal)
+              # MUST ground itself in the real mounted `/repo/` Sitoshi codebase OR compile & run real C++20 via `g++`!
+              has_real_repo_or_cpp = any(k in low for k in ("/repo/", "implementation.", "g++"))
+              if not has_real_repo_or_cpp:
+                  return "REJECTED_NO_REPO_GROUNDING: hard/frontier bounties must import/test real files in `/repo/implementation/` or compile C++20 with `g++` (standalone toy mocks rejected)"
               return None
 
           def extract_last_json(stdout: str) -> dict | None:
@@ -105,21 +106,37 @@ jobs:
           def verdict_consistency_check(verdict: str, out_json: dict | None, is_hard: bool) -> str | None:
               if out_json is None:
                   return "REJECTED_NO_JSON_METRICS: script must print a valid JSON metrics object on stdout"
+              # Universal anti-zero-work & anti-error-JSON gate (applies to ALL tiers 0..3!)
+              if "error" in out_json and out_json["error"]:
+                  return f"REJECTED_ERROR_IN_METRICS: script reported error={out_json['error']}"
+              if out_json.get("oqs_available") is False:
+                  return "REJECTED_MISSING_RUNTIME: oqs_available=False (zero real PQC work executed)"
+              if out_json.get("all_valid") is False:
+                  return "REJECTED_FAILED_CHECK: all_valid=False"
+              for zero_k in ("total_tests", "total_signatures", "states_checked", "sequences_tested", "mutations_tested", "samples_tested", "scenarios_tested"):
+                  if zero_k in out_json and isinstance(out_json[zero_k], (int, float)) and out_json[zero_k] <= 0:
+                      return f"REJECTED_ZERO_WORK: {zero_k}={out_json[zero_k]}"
+              # Bitcoin BIP-141 consensus sanity: reject illegal >4,000,000 WU blocks!
+              if "block_wu" in out_json and isinstance(out_json["block_wu"], (int, float)) and out_json["block_wu"] > 4_000_000:
+                  return f"REJECTED_ILLEGAL_BLOCK_WEIGHT: block_wu={out_json['block_wu']} exceeds BIP-141 4,000,000 WU cap"
               if not is_hard:
                   return None
               v = verdict.upper()
               if v == "PROVEN_SAFE":
                   if out_json.get("conserved_budget_ok") is False or out_json.get("safety_holds") is False:
                       return "REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE while output reported budget/safety failure"
-                  if out_json.get("bypass_found") is True:
-                      return "REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE while bypass_found=True"
+                  if out_json.get("bypass_found") is True or out_json.get("exploit_found") is True:
+                      return "REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE while exploit/bypass=True"
                   for k in ("z3_unsat_violations", "false_accepts", "violations", "counterexamples"):
                       val = out_json.get(k)
                       if isinstance(val, (int, float)) and val > 0:
                           return f"REJECTED_VERDICT_CONTRADICTION: claimed PROVEN_SAFE with {k}={val}"
               if v == "EXPLOIT_FOUND":
-                  if out_json.get("bypass_found") is False:
-                      return "REJECTED_FALSE_EXPLOIT: claimed EXPLOIT_FOUND while bypass_found=False"
+                  if out_json.get("bypass_found") is False or out_json.get("exploit_found") is False:
+                      return "REJECTED_FALSE_EXPLOIT: claimed EXPLOIT_FOUND while bypass/exploit=False"
+                  nwr = out_json.get("normalized_work_ratio")
+                  if isinstance(nwr, (int, float)) and nwr <= 1.2:
+                      return f"REJECTED_FALSE_EXPLOIT: claimed EXPLOIT_FOUND with normalized_work_ratio={nwr} <= 1.2"
                   zero_indicators = [out_json.get(k) for k in ("exploits_found", "false_accepts", "malleable_accepts", "pinning_escapes") if k in out_json]
                   if zero_indicators and all(isinstance(x, (int, float)) and x == 0 for x in zero_indicators):
                       return "REJECTED_FALSE_EXPLOIT: claimed EXPLOIT_FOUND with 0 observed exploits in output JSON"
