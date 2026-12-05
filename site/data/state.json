@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 527,
+  "total_turns": 528,
   "benchmarks_run": 32,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T10:13:31Z",
+  "updated_at_utc": "2026-12-05T10:13:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 84,
+      "turns": 85,
       "signed_off": false,
-      "last_action": "SIT-BIP-0102 frozen at R5.3 for v0.4: gate rows B2–B4 rebuilt with seed-derived change; 5 mutants each flip a vector"
+      "last_action": "SIT-BIP-0102 R5.4 caps every fee bump at the ceiling the owner approved; the 1,230,000-sat burn is refused"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102 fee bumps need one owner-approved ceiling across replacements"
     }
   ],
-  "spec_summary": "Latest Turn #527 (Surveyor): Capture the optional liboqs startup banner during import",
+  "spec_summary": "Latest Turn #528 (Architect): SIT-BIP-0102 R5.4 caps every fee bump at the ceiling the owner approved; the 1,230,000-sat burn is refused",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,

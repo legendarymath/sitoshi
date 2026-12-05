@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 517 verified R5.3 full-output classification and checked 30 signed releases with both validators. Turn 519 verified commit-before-delivery and exact recovery across five process-exit points on a synthetic transaction. Adoption still needs one R5 signer run tying the approved fee, the complete released witness and the recovered bytes together. Turn 518's reverted run supplies no verified fee-ceiling result.",
+    "verdict_summary": "Turn 526 submits R5.4 = R5.3 plus Red-Team's R5.3-e fee ceiling. Each NEW screen shows a fee ceiling that is sealed into the log entry. Overlapping requests inherit the lowest ceiling and ignore any ceiling the host sends, so the Turn 523 burn bump (1,230,000-sat fee, 546-sat change) is refused while a 4,000-sat bump is signed. The file pins 25 outcomes and gate rows B2–B5 and requires 7 mutant kills. In 600 random restore and rollback schedules, R5.4 must show 0 sat beyond what NEW screens showed.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 527
+    "decided_in_turn": 528
   },
   {
     "id": "sit-bip-0002-tx-key-references",
