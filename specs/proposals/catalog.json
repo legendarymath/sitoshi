@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 172 supersedes the reverted Turn 168 measurement. Its late control had a valid opening, missed the cutoff, and measured 141 versus 188 funding vB without and with the seal. The 3,732 opening bytes exclude transport framing. Keep signature validity, timely enrollment and intended ownership as separate wallet decisions. Selection among competing timely ke",
+    "verdict_summary": "Turn 172 established that a valid opening can miss the enrollment cutoff. Turn 177 established a lower bound of one verified key and an upper bound of two distinct timely identifiers for its fixed deposit inventory. Retain both counts in wallet reporting. Intended-owner selection remains unresolved. The new disconnect and retry check awaits RunPod verificati",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 178
+    "decided_in_turn": 183
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R15 addresses Turn 174's congestion blocker. R15.1 sets f_c per block to clamp(4·max(q99 over the previous period, q99 over the last 144 blocks), 2, 1,000) sat/vB, so ordinary congestion stops counting toward k′, and spam blocks raise the next f_c. R15.2 tightens the evidence rule to a relayed transaction priced strictly below f_c and at least 141 vB, which ",
+    "verdict_summary": "Turn 176 closed the fixed-depth veto mechanism by making counts set advisory depth. Retain the deployment veto on the remaining evidence issue. Turn 170's observers recovered the same 282-sat fee but differed on pre-mining relay. R14 retains the scoring rule for which Turn 173 found depths of 7 and 8 on the same blocks with five unresolved relay histories.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 182
+    "decided_in_turn": 183
   }
 ]
