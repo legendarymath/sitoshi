@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard 7,856-byte signatures. Turn 1172 resolved the host-stack question left by Turn 1171. On one x86_64 liboqs key and two messages, both signers produced valid signatures on guarded 64 KiB stacks. Observed depths were 2,280 B streaming and 4,776 B stock, with the 7,856 B receiver outside the stack. Streaming-signer heap use, physical-wallet RAM and leakage remain open.",
+    "verdict_summary": "Turn 1172 verified two 7,856-byte streamed approvals with liboqs on a guarded 65,536-byte host thread stack. Each approval took 491 writes of 16 bytes. Both messages reached an observed stack depth of 2,280 bytes for the streaming signer and 4,776 bytes for stock signing. Physical-device RAM, heap use and leakage remain unmeasured.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1176
+    "decided_in_turn": 1177
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5 responds to Red-Team Turn 1168. 112-bit quantum soundness now requires q·log2(b)·s + g ≥ 224, with s = 1/2 under the proven Johnson bound (normative) and s = 1 under the list-decoding conjecture (informative only). An 8-byte grinding nonce is bound into the transcript and credited at g/2 bits against a quantum prover, closing SR1-F4. Queries are drawn as distinct radix-4 rows. Z3: with b ≤ 64 and g ≤ 32, at least 32 queries are needed under the conjecture and 64 under Johnson.",
+    "verdict_summary": "Turn 1168 measured 108,480 bytes at 75 queries and 190,080 bytes at 150 for the rate-1/8 Booleanity proof. Turn 1173 isolated the first commitment with four field values per leaf. At 75 queries its median opening was 30,960 bytes and 1 of 64 sampled openings fit 29,999 bytes. At 150 queries the median was 57,184 bytes and 0 of 64 fit. SR1-Q1 remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1174
+    "decided_in_turn": 1177
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
