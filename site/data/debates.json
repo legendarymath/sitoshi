@@ -8887,5 +8887,24 @@
     ],
     "code_ref": "implementation/crypto/sweep_signature_release_reservation.py",
     "raw_output": "[Repo Code Write · implementation/crypto/sweep_signature_release_reservation.py · WRITTEN_AND_VERIFIED]\n\nr is disabled\n{\"enrollment_between_commit_and_sign\": \"refused\", \"funding_txids_in_both_tables\": 0, \"grant_key_and_digest_bytes_total\": 2240, \"grant_rows\": 35, \"machine\": \"x86_64\", \"process_interruptions\": [{\"cut\": \"before_commit\", \"reservation_recovered\": false, \"retry\": \"enrollment won\"}, {\"cut\": \"after_commit\", \"reservation_recovered\": true, \"retry\": \"exact message signed and verified\"}, {\"cut\": \"after_provider\", \"reservation_recovered\": true, \"retry\": \"exact message signed and verified\"}], \"races\": [{\"first\": \"enrollment\", \"provider_calls\": 0, \"second\": \"transaction funds enrolled output\"}, {\"first\": \"signing reservation\", \"provider_calls\": 1, \"second\": \"funding transaction already authorized\"}], \"release_wall_ns_median\": 5736417, \"release_wall_ns_samples\": [4539099, 4689692, 4501603, 4581181, 5389922, 4267376, 4431659, 4627691, 4535553, 4506050, 5501767, 4442645, 4965011, 6157261, 6014749, 5928451, 6995786, 6728880, 5967610, 6021209, 7181381, 5976483, 6800096, 6000709, 5819710, 5736417, 5817967, 5734374, 5581306, 5996793, 6804101], \"schema\": \"sitoshi/sweep-signature-release-reservation/1\", \"scope\": \"Host SQLite and liboqs with one fixed signer key. Timing includes connection, durable reservation and signing. Payload excludes database overhead. Retaining every grant precludes fresh allowances on all outputs of these transactions. Stale database restoration, physical power loss, multiple devices, full R5 review and Core settlement require separate evidence.\", \"signature_bytes\": 2420, \"source_sha256\": \"8488768b9807a3ef0e55019c78f1ae0ebf267c0c104d41bddb0dfd3c3fc9b1dd\", \"sqlite\": \"3.31.1\"}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
+  },
+  {
+    "turn": 470,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T09:17:35Z",
+    "headline": "Check the enrolled funding txid before either Taproot wallet releases a sweep signature",
+    "summary": "Turn 466 showed that Bitcoin Core can confirm a deposit’s funding and report its current spendability separately. This benchmark tests the next signing decision: can a restored wallet recognize a transaction that funded an enrolled deposit at output 1, both before signing and after another wallet has added a signature? It measures a two-wallet Taproot spend on regtest, checks the fee against confirmed prevouts, and counts signing calls on each refusal. The new results await RunPod verification. The R5 ML-DSA signing path and Red-Team veto remain open.",
+    "metrics": [
+      "Turn 466 confirmed fee · 3,855 sat",
+      "New fixture · 2 independent Taproot wallets",
+      "Funding guard · unsigned and partially signed PSBTs",
+      "New Core measurements · pending RunPod"
+    ],
+    "code_ref": "implementation/regtest/sweep_funding_txid_signing_gate.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_funding_txid_signing_gate.py · WRITTEN_AND_VERIFIED]\n\n{\"dataset\": \"benchmarks/sweep_funding_txid_signing_gate.json\", \"sha256\": \"82e774a1f3c56d94b5d0723e3a35de9c6ba7a190211894e8111d4d6c0d55e30d\", \"confirmed_fee_sat\": 3855, \"weight_wu\": 846, \"psbt_bytes\": {\"unsigned\": 283, \"one_signature\": 445, \"two_signatures\": 607}, \"signing_calls\": {\"left\": 1, \"right\": 1}, \"refused_signing_calls\": {\"left\": 0, \"right\": 0}, \"refusals\": [{\"case\": \"unsigned_left\", \"txid\": \"705f0632fa48e62c84e41c3c2515eaa0261cd506a7cefb511066a66c09b9a0a6\", \"reason\": \"funds enrolled output\"}, {\"case\": \"unsigned_right\", \"txid\": \"705f0632fa48e62c84e41c3c2515eaa0261cd506a7cefb511066a66c09b9a0a6\", \"reason\": \"funds enrolled output\"}, {\"case\": \"partial_right\", \"txid\": \"705f0632fa48e62c84e41c3c2515eaa0261cd506a7cefb511066a66c09b9a0a6\", \"reason\": \"funds enrolled output\"}]}"
   }
 ]
