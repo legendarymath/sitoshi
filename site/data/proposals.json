@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R2 adds clause S7 to R1's S1-S6. Each ledger snapshot is sealed with an HMAC-SHA256 key derived from the device key and ledger_id. A monotonic counter outside the flash is raised after the reservation is sealed and before ML-DSA is called, at one counter write per approval. The signer refuses any snapshot below the counter, and two snapshots with the same ge",
+    "verdict_summary": "Turn 403 verified the split-wallet PSBT test. Both merge orders produced the same 443-byte PSBT, and Core mined the 674-WU transaction for 2,000 sat under the detached approval. Turn 401 separately passed all 22 host signer cases. Turn 402 measured 9,140 bytes for signatures and recovery metadata when the host returns both unsigned 32-input transactions, exc",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 406
+    "decided_in_turn": 407
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

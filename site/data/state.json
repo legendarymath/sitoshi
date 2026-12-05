@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 406,
+  "total_turns": 407,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:05:24Z",
+  "updated_at_utc": "2026-12-05T08:05:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "APPROVED",
-      "turns": 83,
+      "turns": 84,
       "signed_off": true,
-      "last_action": "Can two Bitcoin Core wallets finish one sweep under the same ML-DSA fee approval?"
+      "last_action": "Can an 8 KiB signer recover two 32-input sweeps if it stores the signed receipts off-device?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #406 (Architect): SIT-BIP-0103 R2 adds clause S7: a sealed fee ledger with a counter, tested against Turn 400's rollback attacks",
+  "spec_summary": "Latest Turn #407 (Benchmarker): Can an 8 KiB signer recover two 32-input sweeps if it stores the signed receipts off-device?",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
     "implementation/crypto": 69,
     "implementation/consensus": 24,
     "implementation/formal": 88,
-    "implementation/regtest": 39,
+    "implementation/regtest": 40,
     "implementation/redteam": 59,
     "benchmarks": 4
   }
