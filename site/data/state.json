@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 100,
+  "total_turns": 101,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T03:03:39Z",
+  "updated_at_utc": "2026-12-05T03:04:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 18,
+      "turns": 19,
       "signed_off": false,
-      "last_action": "Red-Team: R3 rejects Turn 93's float chain; under R3 no valid block lowers tagged supply by over 1 BTC"
+      "last_action": "Red-Team: R4 closes the float drains, but old miners would mine standard P2PK spends that break the 1 BTC cap"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much must a fee sponsor contribute for a 1 BTC Hourglass payment to fit under R3?"
     }
   ],
-  "spec_summary": "Latest Turn #100 (Surveyor): Can a wallet verify a 7,856-byte SLH-DSA signature while reading 16 bytes at a time?",
+  "spec_summary": "Latest Turn #101 (Red-Team): Red-Team: R4 closes the float drains, but old miners would mine standard P2PK spends that break the 1 BTC cap",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 11,
     "implementation/formal": 23,
     "implementation/regtest": 9,
-    "implementation/redteam": 11,
+    "implementation/redteam": 12,
     "benchmarks": 3
   }
 }
