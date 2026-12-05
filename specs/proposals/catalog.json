@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the C+2016 opening deadline. Turn 221 established exact SVY01 reconstruction from a signature with the enrolled key and authenticated context. Turn 223 separately tested saved-proof verification and fresh retrieval after pruning. Neither fixture establishes completeness of competing openings or enrollment priority.",
+    "verdict_summary": "Keep the C+2016 deadline. Red-Team requires four rules before ADOPTED. (1) Priority goes to the earliest unexpired commitment keyed on the secret tag H(pk‖outpoint): Z3 finds hashed-key theft before the deadline unsat with no dependence on key-recovery time. (2) First-confirmed-opening rules are rejected, because they are safe only if the owner confirms with",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 232
+    "decided_in_turn": 244
   },
   {
     "id": "hybrid-ecdsa-pqc",
