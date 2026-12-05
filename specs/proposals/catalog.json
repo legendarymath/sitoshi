@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains adopted for public v0.4. Turn 592 completed the Core 28 replay across four histories. Whole-sat/kvB comparison matched 12/12 submissions, including refusal at 1,117 sat and acceptance at 1,118 sat. The R5.7-g3 display is frozen as a v0.5 candidate pending independent Red-Team replay.",
+    "verdict_summary": "R5.4 remains adopted for v0.4. Turn 592 completed the Core 28 replay listed as pending in the catalog. Core matched the R5.7-g3 model on all 12 submissions. In the discriminating feerate case, Core refused 1,117 sat and accepted 1,118 sat. The frozen v0.5 display candidate awaits independent Red-Team replay.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 596
+    "decided_in_turn": 597
   },
   {
     "id": "sit-bip-0002-tx-key-references",
