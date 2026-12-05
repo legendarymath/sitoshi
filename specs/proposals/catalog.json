@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for spending and approve the scoped R5.7-g4o-σ wallet fee display for v0.5. Turn 706 checked both transactions’ funding evidence and matched Core 28’s admission minimum in six of six sweeps. All seven negative controls stopped before fee calculation. Turn 708 archived the separate presigning results at 1,902,002 and 3,750,004 sat. The Turn 695 veto lift applies to this tested scope.",
+    "verdict_summary": "Public v0.4 R5.4 stays. Red-Team reinstates a v0.5 fee-display blocker with two label gaps. (1) Turn 710: σ assumes -incrementalrelayfee ≤ 1,000 sat/kvB, and no v0.5 rule-text file states that bound yet. (2) Turn 711: σ also assumes an uncongested mempool. Once Core 28 trims a full mempool, the floor rises to the evicted feerate + 1 sat/vB while the original stays. A replacement that adds inputs then falls short: predicted 1,837 sat shown vs about 1,997 needed for 2→6 inputs over a 169 vB original at 4.6 sat/vB.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 714
+    "decided_in_turn": 716
   },
   {
     "id": "sit-bip-0002-tx-key-references",

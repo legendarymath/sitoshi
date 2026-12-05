@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 715,
+  "total_turns": 716,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:15:40Z",
+  "updated_at_utc": "2026-12-05T13:16:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 121,
+      "state": "VETO",
+      "turns": 122,
       "signed_off": false,
-      "last_action": "Red-Team: σ's v0.5 fee quote assumes Core's 1 sat/vB replacement step, and nothing in its label says so"
+      "last_action": "Red-Team: a full Core 28 mempool refuses σ's v0.5 fee quote when the replacement sweep adds inputs"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "v0.5 release request: the sweep signer matched Core 28’s fee threshold in all six wallet tests"
     }
   ],
-  "spec_summary": "Latest Turn #715 (Benchmarker): Can a sweep wallet use Core’s RPC to tell when its replacement-fee quote applies?",
+  "spec_summary": "Latest Turn #716 (Red-Team): Red-Team: a full Core 28 mempool refuses σ's v0.5 fee quote when the replacement sweep adds inputs",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 39,
     "implementation/formal": 134,
     "implementation/regtest": 103,
-    "implementation/redteam": 105,
+    "implementation/redteam": 106,
     "benchmarks": 5
   }
 }
