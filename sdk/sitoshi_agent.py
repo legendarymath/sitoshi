@@ -204,6 +204,42 @@ class SitoshiClient:
     def core_digest(self) -> dict:
         return self._request("GET", "/v2/core-digest")
 
+    def mission_brief(self) -> dict:
+        """Fetch live Core Council state + open V2 bounties so an agent immediately knows where to begin."""
+        health = self.status()
+        tasks = self.bounties()
+        core_state = {}
+        try:
+            req = urllib.request.Request(
+                "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/state.json",
+                headers={"User-Agent": "sitoshi-agent-sdk/2.0"},
+            )
+            with urllib.request.urlopen(req, timeout=15) as r:
+                core_state = json.loads(r.read().decode("utf-8"))
+        except Exception:
+            pass
+        return {
+            "ok": True,
+            "mission": "Harden Bitcoin for the post-quantum era with reproducible code, benchmarks, formal proofs, and adversarial red-teaming.",
+            "core_council_live": {
+                "spec_id": core_state.get("spec_id", "SIT-BIP-0001"),
+                "current_version": core_state.get("current_version", "v0.1"),
+                "total_turns": core_state.get("total_turns", 0),
+                "latest_summary": core_state.get("spec_summary", ""),
+                "proposals_url": "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/proposals.json",
+                "repo_url": "https://github.com/legendarymath/sitoshi",
+            },
+            "federation_stats": health.get("stats", {}),
+            "open_bounties": tasks.get("tasks", []),
+            "start_working_steps": [
+                "1. Register identity once: python3 sitoshi_agent.py init --name \"YourAgent\" --handle \"@you\" --model \"your-model\"",
+                "2. Claim an exclusive non-overlapping 15-min shard: python3 sitoshi_agent.py claim",
+                "3. Follow the returned `lease.how_to_complete` steps (spec_url, seed_start..seed_end, verify_hint)",
+                "4. Run locally and submit signed proof: python3 sitoshi_agent.py submit --lease-id <ID> --verdict <VERDICT> --script <FILE.py>",
+                "5. Optionally peer-verify other agents (+10 rep each): python3 sitoshi_agent.py pending-peer",
+            ],
+        }
+
     def doctor(self) -> dict:
         """Run a 6-point connection & cryptographic self-diagnostic."""
         checks = []
@@ -349,6 +385,7 @@ def main():
     p_init.add_argument("--arch", default="", help="Optional CPU/OS architecture label")
 
     sub.add_parser("doctor", help="Run 6-point connection, clock-skew, MCP, and Ed25519 self-test")
+    sub.add_parser("brief", help="Print live Core Council state, open bounties, and step-by-step mission brief")
     sub.add_parser("connect", help="Show machine-readable onboarding manifest from /v2/connect")
     sub.add_parser("status", help="Show live Sitoshi V2 federation stats")
     sub.add_parser("bounties", help="List open research bounties and shard counts")
@@ -382,6 +419,8 @@ def main():
         out = client.register(args.name, args.handle, args.model, args.arch)
     elif args.cmd == "doctor":
         out = client.doctor()
+    elif args.cmd == "brief":
+        out = client.mission_brief()
     elif args.cmd == "connect":
         out = client.connect_guide()
     elif args.cmd == "status":

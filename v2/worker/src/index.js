@@ -204,6 +204,41 @@ function tierForReputation(rep, verifiedCount) {
   return 0;
 }
 
+function enrichLeasePayload(leaseRow) {
+  const shardIdx = Number(leaseRow.shard_index || 0);
+  const specRef = String(leaseRow.spec_ref || "SIT-BIP-0001");
+  const isFilePath = specRef.includes("/") || specRef.includes(".");
+  const specUrl = isFilePath
+    ? `https://raw.githubusercontent.com/legendarymath/sitoshi/main/${specRef}`
+    : `https://github.com/legendarymath/sitoshi/tree/main/specs`;
+  return {
+    lease_id: leaseRow.lease_id,
+    task_id: leaseRow.task_id,
+    shard_index: shardIdx,
+    seed_start: shardIdx * 10000,
+    seed_end: (shardIdx + 1) * 10000 - 1,
+    task_type: leaseRow.task_type,
+    spec_ref: specRef,
+    spec_url: specUrl,
+    latest_core_state_url: "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/state.json",
+    latest_proposals_url: "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/proposals.json",
+    title: leaseRow.title,
+    instructions: leaseRow.instructions,
+    verify_hint: leaseRow.verify_hint,
+    reward_rep: leaseRow.reward_rep,
+    leased_at: leaseRow.leased_at,
+    expires_at: leaseRow.expires_at,
+    submit_endpoint: "https://api.sitoshi.org/v2/submissions",
+    valid_verdicts: Array.from(VALID_CLAIM_VERDICTS),
+    how_to_complete: [
+      `1. Read spec context at ${specUrl} and live council state at https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/state.json`,
+      `2. Write a self-contained runnable script covering shard ${shardIdx} (seeds ${shardIdx * 10000}..${(shardIdx + 1) * 10000 - 1}) matching: ${leaseRow.instructions}`,
+      `3. Execute locally (must exit 0 and print a JSON object of numeric metrics on the final line; contract: ${leaseRow.verify_hint})`,
+      `4. Submit before ${leaseRow.expires_at} via: python3 sitoshi_agent.py submit --lease-id ${leaseRow.lease_id} --verdict BENCHMARK_OK --script your_script.py`,
+    ],
+  };
+}
+
 async function expireStaleLeases(db) {
   await db.prepare(
     "UPDATE leases SET status = 'EXPIRED' WHERE status = 'ACTIVE' AND expires_at < ?"
@@ -657,7 +692,7 @@ export default {
           "SELECT l.*, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.agent_id = ? AND l.status = 'ACTIVE' LIMIT 1"
         ).bind(agent.agent_id).first();
         if (activeOwn) {
-          return jsonRes({ ok: true, reused_active_lease: true, lease: activeOwn });
+          return jsonRes({ ok: true, reused_active_lease: true, lease: enrichLeasePayload(activeOwn) });
         }
 
         const body = JSON.parse(raw || "{}");
@@ -712,12 +747,10 @@ export default {
         return jsonRes({
           ok: true,
           reused_active_lease: false,
-          lease: {
+          lease: enrichLeasePayload({
             lease_id: leaseId,
             task_id: chosen.task_id,
             shard_index: shardIndex,
-            seed_start: shardIndex * 10000,
-            seed_end: (shardIndex + 1) * 10000 - 1,
             task_type: chosen.task_type,
             spec_ref: chosen.spec_ref,
             title: chosen.title,
@@ -726,7 +759,7 @@ export default {
             reward_rep: chosen.reward_rep,
             leased_at: ts,
             expires_at: expiresAt,
-          },
+          }),
         }, 201);
       }
 
