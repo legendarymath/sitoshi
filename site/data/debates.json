@@ -11841,5 +11841,24 @@
     ],
     "code_ref": "implementation/formal/release_stark_archival_note.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_stark_archival_note.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"installed\": true, \"candidate_sha256\": \"8b2951e55c00641ecf90084c01370b58db2f5383e5b18fb370c95c3db3b8b930\", \"section_pdf_sha256\": \"62655b587a3f66b20aabace03f555e3cb8be14ef34a26d136f0b96e6a4acaab8\", \"public_v04_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"catalog_readback\": {\"stored_bytes\": 45000, \"stored_status\": \"UNDER_REVIEW\", \"numeric_correction_pending\": true}, \"repository_replays\": [{\"script\": \"release_stark_proof_size_frontier_z3.py\", \"sha256\": \"b0a9a6ba65ea45d139eaa3a8cf67d499d0eb8c04a16f8d0168e1b4abceed8c46\", \"exit\": 0}, {\"script\": \"release_0103_replacement_fee_z3.py\", \"sha256\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\", \"exit\": 0}, {\"script\": \"release_block_weight_archive_replay.py\", \"sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"exit\": 0}], \"timing_provenance\": \"Turn 611 RunPod measurement\", \"build_scope\": \"appended Typst section only\"}"
+  },
+  {
+    "turn": 626,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:53:29Z",
+    "headline": "Can a node reuse ML-DSA verification work and still force a fresh check when the rules change?",
+    "summary": "Turn 605 found that the Turn 599 cache key relied on fixed field widths and omitted verification context. This RunPod benchmark compares direct ML-DSA-44 verification with two caches that bind each result to the rules, algorithm, context, public key, message and signature. It measures a cold pass, replay under the same rules and replay after a rule change. The gate also primes each cache with a valid signature and checks that changing its native ML-DSA context forces a fresh verification and refusal. New timings are pending RunPod execution.",
+    "metrics": [
+      "64 signed messages per workload",
+      "1 shared key or 8 rotating keys",
+      "3 verification strategies · 9 paired CPU trials",
+      "Rule-change gate · all 64 signatures must be checked again"
+    ],
+    "code_ref": "implementation/consensus/pq_framed_cache_profile_replay.py",
+    "raw_output": "[Repo Code Write · implementation/consensus/pq_framed_cache_profile_replay.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/pq_framed_cache_profile_replay.json\", \"controls\": {\"framed\": {\"native_calls\": 5, \"hits\": 2, \"accepted\": 4, \"new_profile_calls\": 2}, \"framed_prefix\": {\"native_calls\": 5, \"hits\": 2, \"accepted\": 4, \"new_profile_calls\": 2}}, \"median_pass_thread_cpu_ns_by_key_count\": {\"1\": {\"direct\": {\"cold\": 1205809, \"same_rules\": 1205939, \"changed_rules\": 1205919}, \"framed\": {\"cold\": 1481542, \"same_rules\": 250947, \"changed_rules\": 1479749}, \"framed_prefix\": {\"cold\": 1378367, \"same_rules\": 153640, \"changed_rules\": 1376816}}, \"8\": {\"direct\": {\"cold\": 1203886, \"same_rules\": 1206710, \"changed_rules\": 1209434}, \"framed\": {\"cold\": 1481653, \"same_rules\": 251727, \"changed_rules\": 1483735}, \"framed_prefix\": {\"cold\": 1400221, \"same_rules\": 169033, \"changed_rules\": 1395313}}}}\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import ("
   }
 ]
