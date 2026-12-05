@@ -4319,5 +4319,24 @@
     ],
     "code_ref": "implementation/redteam/sit_bip_0401_r23_hold_window_griefing_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r23_hold_window_griefing_audit.py · WRITTEN_AND_VERIFIED]\n\nfrac\": 0.19635209986772487,\n    \"mean_extra_depth\": 15.476087962962962,\n    \"full_frac\": 0.06954323743386244\n   },\n   \"H288\": {\n    \"elevated_frac\": 0.2697974537037037,\n    \"mean_extra_depth\": 23.9533707010582,\n    \"full_frac\": 0.12222180886243386\n   },\n   \"H432\": {\n    \"elevated_frac\": 0.3315645667989418,\n    \"mean_extra_depth\": 32.398583085317455,\n    \"full_frac\": 0.1749003802910053\n   },\n   \"H576\": {\n    \"elevated_frac\": 0.40305266203703705,\n    \"mean_extra_depth\": 40.81812367724868,\n    \"full_frac\": 0.22757895171957673\n   },\n   \"H864\": {\n    \"elevated_frac\": 0.5459895833333334,\n    \"mean_extra_depth\": 57.62493741732804,\n    \"full_frac\": 0.3329360945767196\n   },\n   \"H1152\": {\n    \"elevated_frac\": 0.6887698412698413,\n    \"mean_extra_depth\": 74.379541005291,\n    \"full_frac\": 0.43829323743386245\n   },\n   \"H2016\": {\n    \"elevated_frac\": 1.0,\n    \"mean_extra_depth\": 118.20768485449736,\n    \"full_frac\": 0.7419845403439154\n   }\n  }\n },\n \"budget_annual\": 0.001,\n \"hstar_smallest_budget_safe\": null,\n \"source_sha256\": \"550c984607360b565b73ad50e07885f7713eb1aadc4783830210303597aae2e4\"\n}\nPASS R23: r20 replica Z0/Z80/kmax=[9, 14, 548] match_turn217=True; T144@5e-4=[14, None, 26]; worst duty h=10% r20/H1/H2016=4.430e-02/1.482e-03/2.154e-05; switch h=10% r20/H1/H2016=4.746e-03/8.661e-06/1.465e-06; honest median r20/H1/H2016=10.0/15.0/19.0; grief g=10% elevated H1/H2016=0.117/0.998; H*=None\n"
+  },
+  {
+    "turn": 229,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T04:59:39Z",
+    "headline": "Hourglass R20 wallet vectors passed. Do their reported omission counts select the pinned advice?",
+    "summary": "Turn 224 produced nine wallet vectors, but its verifier reported that it could not locate R20’s table for comparison. The submitted check captures the exact 1,893 bytes that R20 hashes, reads the confirmation depths from those bytes, and checks the advice for each published count. It also asks Z3 whether replacing one block in a full window can switch a wallet to full validation anywhere except the boundary between 548 and 549 omissions. The RunPod result is pending, and the R21 veto remains open.",
+    "metrics": [
+      "R20 table preimage · 1,893 bytes",
+      "Published vectors · 9",
+      "548 omissions · 144 confirmations",
+      "549 omissions · full validation"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_r20_vector_advice_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_r20_vector_advice_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"checked_count_advice\": {\"all_canary\": [0, 9], \"hiding_miner_h10_202_plus_10_honest\": [212, 25], \"k548\": [548, 144], \"k549\": [549, \"FULL_VALIDATION\"], \"k80\": [80, 14], \"long_window_84_old_omissions_then_2016_canary\": [0, 9], \"short_window_2000_all_canary\": [16, 10], \"turn208_fixture_588_plus_1_unreadable\": [589, \"FULL_VALIDATION\"], \"unreadable_equiv_547_plus_1\": [548, 144]}, \"external_replay_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\", \"public_pdf_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"r20_preimage_sha256\": \"a87cd0f76845cbbe4a31da6fea6d2dc7c36b11a00ff3beed479f8f599642ff11\", \"vector_source_sha256\": \"ad90e31894e2a85df032bb6560c5d583741f0d096b311579986be48d950a8307\", \"vectors_sha256\": \"49322dcb41450363a3d079b19139ba8bb14a656d02a7129052918ee45c639233\", \"vectors_without_count\": {}, \"z3_results\": [\"unsat\", \"sat\", \"unsat\", \"sat\"]}\nPASS external migration replay, pinned R20 advice, rolling cutoff and archival render\n"
   }
 ]
