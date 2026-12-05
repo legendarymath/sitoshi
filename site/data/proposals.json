@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 R5.4 remains adopted. Turn 695 lifted the scoped Red-Team veto. Turn 699 verified that the release display authenticated both transactions and withheld all 72 ineligible fixtures before computing a fee. In a separate replay, Turn 702 matched all six Core 28 fee minima, including 3,750,004 sat at 3,750 vB with one satoshi less refused. Surveyor sign-off awaits that boundary passing through the same release display call with both transactions’ funding evidence.",
+    "verdict_summary": "Public v0.4 R5.4 stays. The v0.5 Red-Team lift of R5.7-g4o-σ at [20,20] stands for peers whose -incrementalrelayfee is at most 1,000 sat/kvB, which covers Core 28's default and Core 30's lower 100 sat/kvB default. Red-Team requires the v0.5 rule text to state that bound, because need() hardcodes it and a higher-increment peer refuses the quote (predicted 845 sat shown vs 930 needed at 1,500 sat/kvB). Setting i_max = 1,000 in the fix σ-i reproduces σ exactly, so v0.5 needs only the label text. The witness-v1 input rule must still cover both transactions (Turn 704). Sigma-w stays blocked for v0.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 709
+    "decided_in_turn": 710
   },
   {
     "id": "sit-bip-0002-tx-key-references",
