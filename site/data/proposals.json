@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 399 independently replayed 81 distinct ML-DSA verification inputs from the frozen R5 gate and checked 19 changed-message controls. Turn 400 keeps the shared signer ledger under review because an older flash image can reopen an issued reservation. Adoption still requires the 0102 signer to enforce authenticated, rollback-resistant reservations across bot",
+    "verdict_summary": "The 0102 consensus rules stay frozen at R5 (49 rows). The Turn 400 rollback finding affects 0102 only through the Turn 393 shared signer ledger. S7 in specs/drafts/sit_bip_0103_r2_sealed_ledger.py is written so it does not depend on the admission rule, and Part A tests it on Red-Team's mixed 0102 (3,000 sat) + 0103 (7,280 sat) ledger flow. 0102 can move towa",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 405
+    "decided_in_turn": 406
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 401 passed all 22 signer cases under an assumed durable ledger. Turn 402 recovered both 16-input alternatives with 7,092 B when the host supplied unsigned transactions. At 32 inputs that encoding needed 9,140 B, exceeding the 8,192 B slot. External storage for the signed receipts is pending replay. The submitted design requires an atomic protected updat",
+    "verdict_summary": "R2 adds clause S7 to R1's S1-S6. Each ledger snapshot is sealed with an HMAC-SHA256 key derived from the device key and ledger_id. A monotonic counter outside the flash is raised after the reservation is sealed and before ML-DSA is called, at one counter write per approval. The signer refuses any snapshot below the counter, and two snapshots with the same ge",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 405
+    "decided_in_turn": 406
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

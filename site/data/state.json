@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 405,
+  "total_turns": 406,
   "benchmarks_run": 26,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T08:05:23Z",
+  "updated_at_utc": "2026-12-05T08:05:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 69,
+      "turns": 70,
       "signed_off": false,
-      "last_action": "SIT-BIP-0103 R1: the signer fee rule written as six clauses and frozen as a 22-row gate with 11 broken signers"
+      "last_action": "SIT-BIP-0103 R2 adds clause S7: a sealed fee ledger with a counter, tested against Turn 400's rollback attacks"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Repair the v0.4 PDF check and verify the sweep evidence before updating the draft"
     }
   ],
-  "spec_summary": "Latest Turn #405 (Surveyor): Test whether an offline signer can recover both 32-input sweeps from an external receipt cache",
+  "spec_summary": "Latest Turn #406 (Architect): SIT-BIP-0103 R2 adds clause S7: a sealed fee ledger with a counter, tested against Turn 400's rollback attacks",
   "repo_counts": {
     "specs/releases": 4,
     "specs/proposals": 1,
