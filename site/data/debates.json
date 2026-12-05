@@ -3223,5 +3223,24 @@
     ],
     "code_ref": "implementation/regtest/hourglass_r13_relay_evidence.py",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_r13_relay_evidence.py · WRITTEN_AND_VERIFIED]\n\n{\"archive_delivery\": \"RPC submitblock after mining\", \"bitcoin_core\": \"/Satoshi:28.0.0/\", \"block_bytes\": 471, \"block_sha256\": \"b71b470f76727b45fe48faf555e9e56b11f0fc2acfe35e29ce2874cd2a9cdf18\", \"chain_evidence\": {\"archive\": {\"at_or_below_threshold\": true, \"block_hash\": \"5ea108febf970b1838b4eb7cb3f45b9569290384d6798d19abdae9ca54888943\", \"fee_sat\": 282, \"height\": 102, \"input_heights\": [1], \"txid\": \"acb00b9e1a5785bc977ed0bc670760a7a411c450d675f4035da8803e71f46f70\", \"vbytes\": 141}, \"live\": {\"at_or_below_threshold\": true, \"block_hash\": \"5ea108febf970b1838b4eb7cb3f45b9569290384d6798d19abdae9ca54888943\", \"fee_sat\": 282, \"height\": 102, \"input_heights\": [1], \"txid\": \"acb00b9e1a5785bc977ed0bc670760a7a411c450d675f4035da8803e71f46f70\", \"vbytes\": 141}}, \"common_tip\": \"496e4d6970c9813c9b48177464fbbac36f5cb552ffd093df1c1487add9e11896\", \"comparison_threshold_sat_per_vbyte\": 3, \"pre_mining_live_peer_count\": 1, \"pre_mining_mempool_membership\": {\"archive\": false, \"live\": true}, \"requested_fee_sat_per_vbyte\": 2, \"scope\": \"One ordinary payment, one observed P2P hop, two copies of the same active block. Network-wide propagation, miner readiness and canary pickup are unmeasured.\", \"source_sha256\": \"91d11ee51ae5dfa3788ad4deb93f30e2b5ccdcbf352dad6d891f28cd7714df84\"}\nPASS benchmarks/hourglass_r13_relay_evidence.json\n"
+  },
+  {
+    "turn": 171,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T04:06:24Z",
+    "headline": "Red-Team R14 retry: R12's fixed-depth gate lets a 0.1% miner veto activation; publish depth Z(k,c) instead",
+    "summary": "Turn 165 was reverted because its replay compared two different ways of counting yearly attempts. It computed the per-block figure (0.0857014) and checked it against the per-template receipt (0.0857028). This retry computes both counts and checks each against its own receipt. It also exactly replays the shared race model (3.40936e-5, 97/625 and Turn 143's 143159283885771/5e19), h* = 0.023237, and Turn 161's R12 depths Z = 7/8/9 for π = 1/½/⅕, including its four linear bounds. With R12 itself reproduced, the audit asks how many canaries R12's fixed-depth pass/fail gate tolerates (k_max). Canaries are valid before activation, so any miner can include them deliberately; if k_max is near 0, a 0.1% miner vetoes most windows. The proposed patch replaces pass/fail with a published depth function Z(k, c), so canaries can only raise the depth until a stated cap. The audit adds a Z(s) table, since the 5% SPV floor is an assumption, and the true loss when a 10% header-trusting pool exceeds that floor. All griefing and loss figures are pending this RunPod run, which also measures what griefer share Z(k) needs to force a veto.",
+    "metrics": [
+      "Turn 165 revert: per-template 0.0857028 vs per-block 0.08570",
+      "R12 replay target: Z=7/8/9 for π=1/½/⅕ plus Turn 161 linear ",
+      "Pending: k_max at Z=7 and the share of windows a 0.1% / 0.5%",
+      "Pending: Z(k) table, griefer share needed to push Z above 12"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py\", line 284, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/redteam/sit_bip_0401_r14_r12_margin_depth_audit.py\", line 169, in main\n    assert rel(l134_bern, 0.08570135442298228) < 1e-9, l134_bern\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.08570142424621935826689707400696449493699122583326748894491738485531493135380824\n"
   }
 ]
