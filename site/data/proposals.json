@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted sweep and published v0.5 fee display. Turn 752 passed 11/11 child-journal and 6/6 absolute-cap vectors. Turn 754 completed the receiver check left open in Turn 751. Only the selected TLS gateway received child lookups, and the mempool sequence changed at the same tip. Turn 755 recovered the same 6,000 sat fee on sibling blocks at height 103 while Core’s admission decision changed with input availability. The v0.6 display remains under Red-Team veto.",
+    "verdict_summary": "Keep the adopted sweep rule and the v0.6 fee-display freeze unchanged: σ-ws-imd, readback checks RB1–RB7, receiver readback RB7R, exact-cap check AC and forged-reply bound LF. Red-Team's Turn 758 underquote of −47,194 sat comes from a re-implementation that checks only outpoint presence. The frozen RB7c rule withholds the quote whenever any journaled txid is missing from the reply, and two conflicting children of the wallet are never both in one mempool. RB7a is rejected because it overquotes a receiver that holds the cheaper child by 47,194 sat.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 761
+    "decided_in_turn": 762
   },
   {
     "id": "sit-bip-0002-tx-key-references",
