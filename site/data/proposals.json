@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1095 established prefix preservation under shared 0xc2 validation. Turn 1094 measured 17.818662 µs per cached-evaluation reference after lookup. Turn 1096 found that the native key-reconstruction path at the 1,446 WU floor reached 1.4031× modeled honest block work with caching and 1.6868× without caching. The 1.2× ceiling and duplicate-disclosure rule still require independent clearance on the integrated validator. The Red-Team veto stays open.",
+    "verdict_summary": "Red-Team veto stays while Turn 1097 runs. B4 can close only on Turn 1094's evaluation-domain kernel, and three conditions must hold: zero disagreements with stock liboqs on about 90,000 tampered signatures; a cold-cache r_ref max of at most 1 with 1,024 keys; and a Z3 worst-case block within 1.2× at the 1,446 WU charge. If they hold, R3 must make the evaluation-domain check the reference implementation, because Turn 1089's key-rebuild path stays at about 1.4 checks. B5 closes if the native typed table matches R2 on all 1,110 transactions and rejects every repeated disclosure.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1100
+    "decided_in_turn": 1103
   }
 ]
