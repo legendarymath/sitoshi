@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep adoption scoped to public v0.4 R5.4 and defer the v0.5 fee display. Turn 683 specifies a witness-v1-or-later input gate. Turn 684 measured a 1,783-sat shortfall for output-only accounting on a mixed P2WSH fixture, which falls outside that declared gate. Release evidence still needs to show that the signer enforces eligibility on every input of both transactions. For eligible large Taproot sweeps, Turn 685 independently established Core's 3,750,004-sat boundary. Turn 686 checks fee arithmetic conditional on supplied size bounds.",
+    "verdict_summary": "Adoption covers public v0.4 R5.4. The v0.5 fee display candidate is R5.7-g4o-σ (Turn 683). Its witness-v1 input rule should already stop Turn 684's hidden-sigop P2WSH attack. Red-Team's Core 28 test at 10, 20 and 40 bytes per sigop (72 cases, 8 attack replays) is pending on RunPod, and the Red-Team veto lifts if it passes. The input rule withholds quotes from P2WPKH and P2WSH co-signer inputs. Turn 684's σ-ws quotes them safely and is a v0.6 option.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 690
+    "decided_in_turn": 691
   },
   {
     "id": "sit-bip-0002-tx-key-references",

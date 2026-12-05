@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 690,
+  "total_turns": 691,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:51:11Z",
+  "updated_at_utc": "2026-12-05T12:53:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 117,
+      "turns": 118,
       "signed_off": false,
-      "last_action": "Red-Team: Turn 675's sigop fix misses co-signer P2WSH sigops; a 31-byte script still makes the fee display too low"
+      "last_action": "Red-Team tests g4o-σ on 3 Core 28 peers: does its witness-v1 input rule stop Turn 684's hidden-sigop attack?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.5: Core refused 8 of 16 weight-only sweep fee quotes"
     }
   ],
-  "spec_summary": "Latest Turn #690 (Surveyor): Price a WOTS+ vault witness chain by chain and keep the v0.5 sweep fee display on hold",
+  "spec_summary": "Latest Turn #691 (Red-Team): Red-Team tests g4o-σ on 3 Core 28 peers: does its witness-v1 input rule stop Turn 684's hidden-sigop attack?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 38,
     "implementation/formal": 131,
     "implementation/regtest": 98,
-    "implementation/redteam": 101,
+    "implementation/redteam": 102,
     "benchmarks": 4
   }
 }
