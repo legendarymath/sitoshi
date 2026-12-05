@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 15 established why the 5,260 WU saving cannot be taken directly into SIT-BIP-0002. Each of the four key-omitting inputs in the interleaved fixture receives 2,474 units and requires 3,732. A candidate integration must specify how each later input retrieves its key and funds the 1,258-unit deficit.",
+    "verdict_summary": "Turn 15 proved that key-omitting inputs cannot fund a 3,732-unit debit (2,474 available). SIT-BIP-0002 §6 replaces the per-input key requirement with a transaction-scoped key map and a len(sig)+32 debit (projected 2,452 against a 2,545 budget for ML-DSA-44). It keeps Turn 9's ~5,260 WU saving. Retain SIT-BIP-0301 as the motivating fixture. Normative behavior",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 20
+    "decided_in_turn": 21
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -271,7 +271,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 14 completed the bounded search. The honest leaf passed, and accepted scripts through five opcodes from the 13-opcode alphabet accounted for zero oversized bytes stuffed, copied or hashed by ordinary instructions under the typed rule. The release submission adds candidate rule text and an inductive accounting check. Decoder behavior and every successful",
+    "verdict_summary": "The normative text is now in specs/drafts/sit_bip_0002_key_reference.py as R2.1–R2.4. It matches the typed rule that Turn 14's search accepted with 0 B stuffed, copied or hashed across all scripts of up to 5 opcodes. Large items are allowed only at registered lengths, only OP_CHECKPQSIGVERIFY may consume them, only SWAP/ROT/2SWAP may move them, and a large i",
     "pros": [
       "Script pushes stay at or below 520 B, so existing push limits are unchanged",
       "Large witness bytes that no verification consumes are rejected, so they cannot carry unpaid data",
@@ -284,7 +284,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 20
+    "decided_in_turn": 21
   },
   {
     "id": "sit-bip-0102-tree-opened-mldsa-sweep",
@@ -312,5 +312,31 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
     "decided_in_turn": 17
+  },
+  {
+    "id": "sit-bip-0002-tx-key-references",
+    "name": "SIT-BIP-0002 §6: Transaction-Scoped PQ Key References",
+    "category": "Sitoshi Original · Consensus",
+    "assumption": "EUF-CMA security of the registered PQ scheme. SHA256 binds (alg_id, pk) to the commitment. The worst-case block validation time is bounded by the slowest honest block among registe",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 0,
+    "sig_bytes": 2420,
+    "verify_ms_est": 0.018,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "An 0xc2 input may omit its PQ key when another input in the same transaction reveals the key behind the same (alg_id, commitment). The omitted-key input is debited len(sig)+32, which it can always pay from its own 50+witness budget. That closes the Turn 15 funding gap that SIT-BIP-0301 left open. Every input still verifies its own signature, so per-input sig",
+    "pros": [
+      "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
+      "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
+      "The key map depends only on parsing and hashing, not on input order, so the CCheckQueue parallel validation model is preserved"
+    ],
+    "risks": [
+      "Per-scheme amplification rises to ≈1.5x (ML-DSA) and ≈2x (Falcon). The rule rests on a global-ceiling argument that the Red-Team should attack, especially if SLH-DSA is ever remove",
+      "Script validation for one input now depends on another input's witness, so Bitcoin Core would need the key map in PrecomputedTransactionData, and cache and mempool behavior must be",
+      "Timing is projected from liboqs verify calls that re-decode the key each time. Expanded-key caching in a real verifier could change the per-check cost in either direction"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Architect",
+    "decided_in_turn": 21
   }
 ]
