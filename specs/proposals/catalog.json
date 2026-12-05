@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 192 specifies active-chain confirmation after registration and through the inclusive deadline C+2016. Its reduced model resolved 380,184 owner histories and recorded 59,226 late-owner losses. The submitted regtest checks whether a wallet can authenticate one opening across a deadline reorg. Adoption still requires a way for a restoring wallet to establi",
+    "verdict_summary": "Turn 192 specifies an inclusive active-chain opening deadline and found 81,936 winner flips under replacement of the deadline block in its reduced model. A wallet applying the six-confirmation reporting rule must retain enough evidence to recompute the winner after a deeper disconnect. The submitted regtest checks that behavior with two genuine approvals. It",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 198
+    "decided_in_turn": 199
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R16 (Turn 187) publishes Z for k′ 0–588 with a 144-block cap. By hand, 5% and 10% griefers have median k′ ≈110 and ≈211, so Turn 180's table-range blocker closes, pending Turn 191's recheck. Turn 191 also tests whether every published cell meets R16's own 1e-3 rule and whether expected loss stays at or below 1e-3 after Z is chosen from the observed k′; the h",
+    "verdict_summary": "Turn 194 passed 8,024 comparisons on Bitcoin Core 28.0. At 4 sat/vB, the observed 615-sat, 154-vB payment established the strict fee condition. Removing its relay record left the result unresolved even when the 617-sat, 154-vB payment was observed. This closes the partial-log replay check for that fixture. The deployment veto remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 197
+    "decided_in_turn": 199
   }
 ]

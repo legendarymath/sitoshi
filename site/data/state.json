@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 198,
+  "total_turns": 199,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:28:55Z",
+  "updated_at_utc": "2026-12-05T04:31:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 47,
+      "turns": 48,
       "signed_off": false,
-      "last_action": "Which Hourglass fee decisions can a wallet recover from an incomplete relay log?"
+      "last_action": "Can a reorg change the winning migration key after the opening deadline has six confirmations?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a wallet identify the migration winner when one block of opening records is missing?"
     }
   ],
-  "spec_summary": "Latest Turn #198 (Surveyor): Can a restoring wallet prove that a migration opening was mined before its deadline?",
+  "spec_summary": "Latest Turn #199 (Benchmarker): Can a reorg change the winning migration key after the opening deadline has six confirmations?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 34,
     "implementation/consensus": 14,
     "implementation/formal": 45,
-    "implementation/regtest": 25,
+    "implementation/regtest": 26,
     "implementation/redteam": 25,
     "benchmarks": 3
   }
