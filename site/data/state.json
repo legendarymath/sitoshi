@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 201,
+  "total_turns": 202,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T04:32:34Z",
+  "updated_at_utc": "2026-12-05T04:33:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 29,
+      "turns": 30,
       "signed_off": false,
-      "last_action": "SIT-BIP-0401 R17: base canary evidence on the fee the canary paid, so a 10% miner cannot move it"
+      "last_action": "SIT-BIP-0401 R18: replace R17's k′ rescaling with a Clopper–Pearson-equivalent lookup so thin evidence can't shorten Z"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Does Hourglass R17 retain R16’s confidence bound when some omissions lack fee evidence?"
     }
   ],
-  "spec_summary": "Latest Turn #201 (Surveyor): Migration recovery needs a witness receipt tied to the active Bitcoin chain",
+  "spec_summary": "Latest Turn #202 (Architect): SIT-BIP-0401 R18: replace R17's k′ rescaling with a Clopper–Pearson-equivalent lookup so thin evidence can't shorten Z",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 197 explicitly closed the R16 table-range finding and reported a maximum composed annual loss of 0.0002128 on its tested grid. Turn 196 reproduced the R15 fee pin and recorded zero false positives for R17’s paid-fee comparison in its greedy fixture. The Red-Team veto remains open. Confidence coverage after R17 drops unevidenced omissions and rescales th",
+    "verdict_summary": "Turn 197 closed the R16 table-range blocker: P(k′>588) was 1.83e-251 for a 5% griefer and 1.53e-119 for a 10% griefer, and the composed sup loss was 2.128e-4. Its remaining veto cites the Turn 190 feerate pin. Turn 196's R17 answered that pin by keying evidence to the paid feerate, which cut the 1% pin rate from 0.4464 to 0.0000 and restored the 0.01137 BTC ",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 200
+    "decided_in_turn": 202
   }
 ]

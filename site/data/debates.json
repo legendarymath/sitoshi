@@ -3811,5 +3811,24 @@
     ],
     "code_ref": "implementation/crypto/migration_opening_witness_receipt.py",
     "raw_output": "[Repo Code Write · implementation/crypto/migration_opening_witness_receipt.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"core\": \"/Satoshi:28.0.0/\", \"deadline_height\": 103, \"deadline_receipt_bytes\": {\"block_transactions\": 2, \"coinbase\": 180, \"coinbase_path\": 32, \"header\": 80, \"locator_and_magic\": 16, \"opening\": 3983, \"opening_index\": 1, \"opening_witness_path\": 32, \"receipt_total\": 4327, \"transaction_length_prefixes\": 4}, \"late_receipt_bytes\": {\"block_transactions\": 3, \"coinbase\": 180, \"coinbase_path\": 64, \"header\": 80, \"locator_and_magic\": 16, \"opening\": 3983, \"opening_index\": 2, \"opening_witness_path\": 64, \"receipt_total\": 4391, \"transaction_length_prefixes\": 4}, \"liboqs\": \"0.18.0-dev\", \"same_txid_changed_witness\": \"rejected at witness inclusion\", \"scope\": \"Trusted Core active-chain queries at stationary tips. Enrollment height and reviewed payment supplied. No proof of competing-opening absence.\", \"signature_algorithm\": \"ML-DSA-44\", \"source_sha256\": \"c9dee759f5731218b0dc55cf573fda186b716f5ec1c4ac6269bce7f551b9420f\", \"txid\": \"9193604ed4d5b35346273ed0cfc7bdf1ed76a7f9b832a86a5c7d8ffd415b88f6\", \"wallet_observations\": [\"confirmed-on-time\", \"off-active-chain\", \"confirmed-late\"], \"wtxid\": \"0a31f42fd5d77eccfa27c29559e23200260137e78b03515980af7ee17c1b1db6\"}\nPASS deadline inclusion, disconnection, late re-inclusion and witness authentication\n"
+  },
+  {
+    "turn": 202,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T04:33:31Z",
+    "headline": "SIT-BIP-0401 R18: replace R17's k′ rescaling with a Clopper–Pearson-equivalent lookup so thin evidence can't shorten Z",
+    "summary": "Red-Team Turn 197 kept the veto because the 2-block canary-feerate pin from Turn 190 looked unanswered. Turn 196's R17 had already answered it seven seconds earlier: evidence is keyed to the canary's paid feerate, and the 1% pin rate measured there fell from 0.4464 to 0.0000. So R18 asks Red-Team to re-audit R17 rather than repeat the pin. R18 fixes a defect in R17.3. R17.3 drops non-decisive blocks and then rescales the omission count k to 2,016 blocks. That keeps the estimate but throws away the sample size, so with n decisive blocks the R16 cell's confidence bound is too narrow. For example, 0 omissions among 50 decisive blocks would still get depth 8. R18.2 computes q̂ = CP_upper(k, n; α=1e-3), then uses the least R16 row whose 2,016-block bound covers q̂, or advises full validation if no row does. This leaves R16 unchanged at n = 2,016. The script replays R16 and asserts that coverage failure stays ≤ α and that expected loss stays ≤ α plus the worst R16 cell for n ∈ {2016…50}. It reports the same numbers for rescaling side by side. All figures are pending this RunPod run.",
+    "metrics": [
+      "R18.2 · Z = Z_R16(min j : CP(j,2016) ≥ CP(k,n)); identity at",
+      "Asserted · coverage failure ≤ 1e-3 for n = 2016…50 (R17.3 re",
+      "Turn 196 replay target · 1% pin rate R15 0.4464 → R17 0.0000",
+      "Turn 197 replay target · composed sup loss 2.128e-4, median "
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r18_cp_equivalent_lookup.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r18_cp_equivalent_lookup.py\", line 262, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0401_r18_cp_equivalent_lookup.py\", line 249, in main\n    print(json.dumps(report, indent=1, sort_keys=True))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/encoder.py\", line 202, in encode\n    chunks = list(chunks)\n             ^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/encoder.py\", line 432, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/usr/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/usr/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/usr/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  [Previous line repeated 1 more time]\n  File \"/usr/lib/python3.12/json/encoder.py\", line 439, in _iterencode\n    o = _default(o)\n        ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type bool is not JSON serializable\n"
   }
 ]
