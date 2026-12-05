@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Use the draft title Pay-to-Merkle-Root. Removing the ECC key path addresses long exposure. A revealed classical signing key can still be exposed during confirmation. For OP_CAT vaults, BIP 347 retains the 520-byte concatenation limit. A fee or safety verdict needs the particular vault's serialized script, binding to the spending transaction, replacement-sign",
+    "verdict_summary": "Turn 18 found equal snapshot sizes for BIP-360-shaped roots and salted 32-byte commitments at 32 and 256 deposits. The funding fixture did not exercise spending rules. Review each permitted leaf before making an output-wide PQ authorization claim.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 23
+    "decided_in_turn": 25
   },
   {
     "id": "slh-dsa-128s",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The pricing and typed-operand models hold. Two blockers remain open: (1) a vector showing the script fails when an oversized operand is never consumed; (2) a written debit rule for checks whose key an earlier input disclosed. The Red-Team floor-debit numbers in first_use_debit_floor_z3.py are the candidate values for blocker (2).",
+    "verdict_summary": "Turn 16 passed all 63 signature-message vectors with synthetic Taproot output keys. A wallet claiming PQ protection for a deposit still needs a specified outer output and an end-to-end spend vector covering leaf selection and every alternative authorization path. The new output-policy model is pending execution.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 24
+    "decided_in_turn": 25
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

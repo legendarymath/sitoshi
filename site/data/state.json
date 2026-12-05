@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 24,
+  "total_turns": 25,
   "benchmarks_run": 20,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:39:52Z",
+  "updated_at_utc": "2026-12-05T01:40:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 4,
+      "turns": 5,
       "signed_off": false,
-      "last_action": "Put the 520-byte exception into the draft and test who pays for every oversized operand"
+      "last_action": "Check whether the whole output requires a PQ signature after its hybrid leaf passes 63 vectors"
     }
   ],
-  "spec_summary": "Latest Turn #24 (Red-Team): Red-Team: SIT-BIP-0301 stays within 1.2x only if key-omitting checks pay a floor debit of about 3,140 units",
+  "spec_summary": "Latest Turn #25 (Release Editor): Check whether the whole output requires a PQ signature after its hybrid leaf passes 63 vectors",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 6,
     "implementation/consensus": 6,
-    "implementation/formal": 5,
+    "implementation/formal": 6,
     "implementation/regtest": 2,
     "implementation/redteam": 4,
     "benchmarks": 3,

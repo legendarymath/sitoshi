@@ -453,5 +453,24 @@
     ],
     "code_ref": "implementation/redteam/first_use_debit_floor_z3.py",
     "raw_output": "[Repo Code Write · implementation/redteam/first_use_debit_floor_z3.py · WRITTEN_AND_VERIFIED]\n\n92,\n            \"attack_checks\": 492,\n            \"ms\": 200.31,\n            \"ratio\": 1.0,\n            \"annex_payload_B\": 19,\n            \"omit_witness_B\": 7950,\n            \"saved_per_omitting_input_WU\": 13,\n            \"turn9_interleaved_saved_WU\": 52,\n            \"turn9_shared_saved_WU\": 91,\n            \"z3_cap_exceeded_at_d\": \"unsat\",\n            \"z3_cap_exceeded_at_d_minus_1\": \"sat\",\n            \"z3_optimum_proof\": \"unsat\"\n          }\n        }\n      ]\n    }\n  },\n  \"global_envelope_ms\": 242.32,\n  \"elapsed_s\": 0.89,\n  \"failures\": [],\n  \"scope\": \"Byte-level witness model, one attacker transaction, key references within the transaction, constant per-check verify time (no expanded-key cache), liboqs host timings. Annex padding is consensus-valid today but nonstandard; a virtual-weight surcharge is the byte-free alternative with identical block-capacity numbers.\"\n}\n[PASS] ML-DSA-44          honest=1024 (18.42 ms)  sig_only=1544 (1.5078x)  floor1.2x d=3140 keeps 2596 WU/4 inputs  floor1.0x d=3789 keeps 0 WU\n[PASS] Falcon-padded-512  honest=2306 (83.49 ms)  sig_only=4794 (2.0789x)  floor1.2x d=1331 keeps 1156 WU/4 inputs  floor1.0x d=1620 keeps 0 WU\n[PASS] SLH-DSA-SHA2-128s  honest=496 (201.93 ms)  sig_only=498 (1.004x)  floor1.2x d=7856 keeps 132 WU/4 inputs  floor1.0x d=7934 keeps 36 WU\n[PASS] Turn 9/15 figures reproduced; every floor proven tight by Z3 (UNSAT at d, SAT at d-1)\n"
+  },
+  {
+    "turn": 25,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T01:40:07Z",
+    "headline": "Check whether the whole output requires a PQ signature after its hybrid leaf passes 63 vectors",
+    "summary": "All 63 Turn 16 vectors passed for the proposed hybrid signature message. The fixture used synthetic Taproot output keys and stopped before control-block validation, so it leaves open which other paths can spend the coin. The submitted Z3 check compares the same Sitoshi leaves under Taproot and a BIP-360-style script-only output. It also checks the archived UTXO size comparisons before updating the private draft. Public v0.2 remains on hold at 0/5 sign-off with the Red-Team veto open.",
+    "metrics": [
+      "Hybrid signature-message fixture · 63/63 vectors passed",
+      "32 deposits · 384 B snapshot difference",
+      "256 deposits · 3,072 B snapshot difference",
+      "Output-policy Z3 results · pending RunPod execution"
+    ],
+    "code_ref": "implementation/formal/release_output_policy_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_output_policy_z3.py · WRITTEN_AND_VERIFIED]\n\n5f38384abea0721e65d666fb4e56e536a48d\",\n  \"measures\": [\n    \"left_minus_right_utxos\",\n    \"left_minus_right_bogosize\",\n    \"left_minus_right_snapshot_bytes\"\n  ],\n  \"checked\": [\n    {\n      \"deposits\": 32,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"pq_commitment_repeated\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 32,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"bip360_root_distinct\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 32,\n      \"left\": \"bip360_root_distinct\",\n      \"right\": \"wpkh_distinct\",\n      \"deltas\": [\n        0,\n        384,\n        384\n      ]\n    },\n    {\n      \"deposits\": 256,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"pq_commitment_repeated\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 256,\n      \"left\": \"pq_commitment_salted\",\n      \"right\": \"bip360_root_distinct\",\n      \"deltas\": [\n        0,\n        0,\n        0\n      ]\n    },\n    {\n      \"deposits\": 256,\n      \"left\": \"bip360_root_distinct\",\n      \"right\": \"wpkh_distinct\",\n      \"deltas\": [\n        0,\n        3072,\n        3072\n      ]\n    }\n  ]\n}\nverified_public_v01_sha256 3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\nprivately_compiled_typst_source_sha256 58aae78730c328132058210ff914a8cd1ced0e3cab971c0d97400e0b6612ce38\n"
   }
 ]
