@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Advance FE-1 to review. Turn 1075 passed the 16-key differential check and measured first-disclosure savings of 253–264 WU, median 259 WU, under its stated script and control-block framing. Turn 1069 measured a median 23.682 µs per evaluation recovery across 48 signed fixtures on one core. Those measurements support the encoding candidate. Worst-case verification cost and complete block replay still gate adoption.",
+    "verdict_summary": "Turn 1078 verified that choosing among eight signatures saved a median of 2 additional WU over the first draw and 91 WU in total across 32 payments. The median signing time rose from 210.781 µs for one draw to 1,668.493 µs for eight. This supports retaining one draw as the benchmark baseline. Whole-block timing, worst-case verification cost and hardware-wallet signing remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1082
+    "decided_in_turn": 1084
   }
 ]
