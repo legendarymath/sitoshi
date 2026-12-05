@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 293 verified that DEFAULT and ALL without ANYONECANPAY bind the exact fee for a single retained signature and authenticated prevouts. Turn 294 exercised native digest construction and ML-DSA verification on its own fixture. Adoption still requires independent native spend verdicts on the published vectors, including tapleaf authentication and charged we",
+    "verdict_summary": "The release gate is unchanged: an independent native replay of the R6.10/R6.11 corpus (77 vectors, 14 cells) is still owed. Red-Team adds a wallet rule for the Turn 297 finding. Refuse 0x02 and 0x82. Allow 0x03 and 0x83 only when the input amount minus the matched beneficiary output is within the approved fee. Show 0x81 as own input and all outputs fixed, to",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 298
+    "decided_in_turn": 300
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
