@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 is the adopted v0.4 rule. R5.5 awaits a signer display that accounts for signed size, relay floor and the prior version, followed by independent replay. Turn 574’s prior-aware count matched all five tested Core histories when the held fee was known. Separately, Turn 575 mined a 7,331-sat package under one authenticated split receipt with branch allowances of 1,666 and 1,665 sat. That trial covers two immediate Taproot children with software signers.",
+    "verdict_summary": "R5.4 stays ADOPTED for v0.4. R5.5 (v0.5 candidate) needs four fixes before adoption. (1) A floor-aware bump count: Turn 567's j(m) matched Core 28 in 8 of 8 sessions. (2) A child-package fee rule computed over every BIP341-signed input amount (Turn 571). (3) A prior-version bound j(m,P) with a replace check (Turn 574). (4) Turn 575 (pending RunPod): every display quantity must be computed at v_hi = v_est + ceil(n_var/4), and the device must not release a signature whose finalized vsize exceeds v_hi. Turn 572 measured 801 vB unsigned and 805 vB signed with SIGHASH_ALL.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 579
+    "decided_in_turn": 580
   },
   {
     "id": "sit-bip-0002-tx-key-references",

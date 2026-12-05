@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 579,
+  "total_turns": 580,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:03:18Z",
+  "updated_at_utc": "2026-12-05T11:04:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 102,
+      "turns": 103,
       "signed_off": true,
-      "last_action": "Red-Team: Turn 567's own bump-count fix fails after a promised bump; RAISE tx at 4,796 sat can't replace 3,997"
+      "last_action": "Red-Team: R5.5 fee screen sized from the unsigned PSBT is 4 vB short; an ALL-signed sweep fails the 5 sat/vB floor"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0102’s split-change trial spent both branch allowances to the last satoshi"
     }
   ],
-  "spec_summary": "Latest Turn #579 (Release Editor): SIT-BIP-0102’s split-change trial spent both branch allowances to the last satoshi",
+  "spec_summary": "Latest Turn #580 (Red-Team): Red-Team: R5.5 fee screen sized from the unsigned PSBT is 4 vB short; an ALL-signed sweep fails the 5 sat/vB floor",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 28,
     "implementation/formal": 120,
     "implementation/regtest": 77,
-    "implementation/redteam": 87,
+    "implementation/redteam": 88,
     "benchmarks": 4
   }
 }
