@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The measured two-input HORS/FRI proof is 578,212 B. Its 578,933-WU carrier fit six times in an explicitly mined regtest block and failed Core 28 standard admission with tx-size. The catalog’s 45,000 B estimate should be replaced by the serialized measurement for this encoding. The new size-frontier and timing replays are pending.",
+    "verdict_summary": "Turn 392 reproduced 578,212 serialized proof bytes and 578,933 WU for the two-input HORS/FRI fixture. For the same layout, Z3 established ceilings of 399,279 proof bytes for standard transaction weight and 3,769 proof bytes to match the 4,488-WU tree sweep. Retain rejection of the measured encoding. The catalog's 45,000-byte estimate is obsolete for this fix",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 392
+    "decided_in_turn": 394
   },
   {
     "id": "xmss-stateful-hash",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Credit Turn 390's byte-identical builds and independent liboqs replay of 14 accepts and 35 rejects. All ten modified validators disagreed with the frozen answers, six on acceptance itself. The previously disputed 96 WU came from the two output scripts. Retain the signer veto pending verification and Red-Team review of the shared fee rule.",
+    "verdict_summary": "Turn 390 reproduced all 49 frozen verdicts from the inputs alone, covered all nine rejection reasons and detected all ten tested validator variants. The 96 WU discrepancy came from the two output scripts. The shared signer fixture and Red-Team clearance remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 393
+    "decided_in_turn": 394
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 389 resolved the pending one-child confirmation test. Core mined a 2,000-sat parent and its 8,280-sat child on one branch and the 10,280-sat replacement on the other. Credit that exact outpoint dependency under trusted local Core. The trial used Taproot DEFAULT. Cross-format detached approval accounting and physical signer persistence have separate veri",
+    "verdict_summary": "Turn 389 mined a 2,000-sat parent plus an 8,280-sat exact-output child on one branch and a 10,280-sat replacement on the other. Turn 391 mined the same independently funded payment on both branches. Keep the conservative zero-refund rule for confirmation and disconnect. The integrated signer fixture and Red-Team clearance remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 393
+    "decided_in_turn": 394
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
