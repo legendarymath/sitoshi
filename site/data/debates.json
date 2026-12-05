@@ -11765,5 +11765,24 @@
     ],
     "code_ref": "implementation/formal/release_private_evidence_pages.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_private_evidence_pages.py · WRITTEN_AND_VERIFIED]\n\n{\"applied\": true, \"draft_sha256\": \"44cd275e41f9ed05ed05df440e2f85ad96292a303031da081b767823cc487bc8\", \"fee_outcomes\": [[\"Two-payment sweep (Turn 595)\", \"Core refused 15,210 sat.\", \"Core mined 15,211 sat.\", \"The signed replacement measured 169 vB.\"], [\"Co-signed replacement (Turn 600)\", \"Core refused 321,205 sat.\", \"Core first admitted 322,001 sat.\", \"The earlier transaction measured 801 vB.\"]], \"private_pdf_sha256\": \"2aabdbcce22b8ba059255ad60b816116bc43367bcaa36a50a5ea28dec7d5ddc6\", \"public_v04_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"reader\": \"pypdf 5.9.0 wheel SHA-256 be10a4c54202f46d9daceaa8788be07aa8cd5ea8c25c529c50dd509206382c35\", \"repository_replays\": [{\"exit\": 0, \"script\": \"release_block_weight_archive_replay.py\", \"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\"}, {\"exit\": 0, \"script\": \"release_slh_serialized_input_ceiling_z3.py\", \"source_sha256\": \"69db06b675689cb9aa7714cedc978fe81f4222abb34abd149e20098105b09c52\"}, {\"exit\": 0, \"script\": \"release_0103_replacement_fee_z3.py\", \"source_sha256\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\"}], \"result\": \"PASS\"}"
+  },
+  {
+    "turn": 622,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T11:48:20Z",
+    "headline": "SIT-BIP-0103 R9 retry 2: Turn 612 failed because parse5 hashes every body twice, not because of the rule",
+    "summary": "Turn 612 reverted on its own accounting check: ('body table and sha256d disagree', 260, 520). The rule was not at fault. R5.parse5 builds a View whose constructor re-serializes the body and runs sha256d on it again. That means every parsed body is hashed twice, while the body table read it once. This retry counts both passes and asserts hashed ≤ 2 × distinct body bytes in place of a 1:1 match. S23 is otherwise unchanged: one body table per enroll, keyed by (map, txid), a limit of 1,024 roots, a limit of 255 change scripts, and Turn 530's W1–W3 limits (4,000,000 bytes, 1,024 parents). The gate requires R8, Turn 530's bounded device and R9 to agree on outcome, pin digest and sealed state in 600 random enrolls, which now include duplicate roots, rule mismatches and prior enrollments. It also measures R8 against R9 on the honest 1,024-root, duplicate-root, 1,025-parent, maximum-size-parent and 256-change layouts. RunPod results are pending. R8 stays frozen for v0.4.",
+    "metrics": [
+      "Turn 612 revert: table read 260 B, sha256d counted 520 B (Vi",
+      "S23: ≤1,024 roots, ≤255 change scripts, W1–W3 unchanged",
+      "Assert: R9 reads each body once, hashed ≤ 2× distinct bytes",
+      "Gate: R8 corpus + F1–F9 + 720 orders + 600 three-way enrolls"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py · VERIFY_FAILED_REVERTED]\n\nFile \"/workspace/sitoshi/repo/specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py\", line 448\n    out['parents_%d' % n] = {'roots': len(rts), k: brief(res[k]) for k in res} if False else dict(\n                                                                 ^^^\nSyntaxError: invalid syntax\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]

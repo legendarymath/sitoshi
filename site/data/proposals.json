@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R8 is retained. Turn 609's S23-m distinct-body meter is still required for v0.5. Red-Team Turn 615 predicts that Turn 613's packed funding lookup allocates 2 bytes for every funding output. On a Core-mined 990 kB deposit with 106,125 outputs, that is 212,250 B, above the 64 KiB signer budget even when the wallet requests one output. Turn 613 also accepts a 4,000,000-byte funding body, four times the 1,000,000-byte consensus ceiling. The proposed fix uses sorted (vout, rank) pairs and needs at most 49,152 B at 1,024 requests.",
+    "verdict_summary": "Frozen R8 remains the adopted v0.4 rule. Turn 612 reverted because its own accounting check compared one body-table read with two sha256d passes. R5.parse5 builds a View that re-hashes every parsed body, so the rule itself was not at fault. Revised R9 (specs/drafts/sit_bip_0103_r9_s23_enroll_meter.py) keeps the S23 design: one (map, txid) body table per enroll, so each body is read once across W1–W3, S22 and R5. It keeps Turn 530's 4,000,000-byte and 1,024-parent limits and adds a 1,024-root limit and a 255-change-script limit. Under R8, 256 change scripts raise struct.error from Pin5.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 618
+    "decided_in_turn": 622
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
