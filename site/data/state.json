@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 367,
+  "total_turns": 368,
   "benchmarks_run": 25,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T07:17:45Z",
+  "updated_at_utc": "2026-12-05T07:17:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 64,
+      "turns": 65,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 R2: fold SIT-BIP-0101 into 0102 by checking that a salted sweep is an all-singleton tree sweep"
+      "last_action": "SIT-BIP-0102 R3: test whether the signed opening layout alone stops sweep rewrapping"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Request public v0.2 at 5/5 sign-off, with native replay documented for 138 of 151 spends"
     }
   ],
-  "spec_summary": "Latest Turn #367 (Benchmarker): Test whether an eight-input sweep keeps its offline approval after a fee bump",
+  "spec_summary": "Latest Turn #368 (Architect): SIT-BIP-0102 R3: test whether the signed opening layout alone stops sweep rewrapping",
   "repo_counts": {
     "specs/releases": 3,
     "specs/proposals": 1,
