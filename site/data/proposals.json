@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 986 verified the same 1,159,176-byte shared proof for 1,024 distinct messages in a median 251.662 ms with scalar code and 169.079 ms with AVX2 on one logical CPU. Both measurements assume one message per leaf. The nonce-selection experiment awaits its own receipt.",
+    "verdict_summary": "Turn 990 reconstructed ordinary LMS signatures from a compact bundle under one pre-enrolled H10/W8 key. Its 44 adjacent payments used 49,568 bytes, down from 50,008 in Turn 987. Its 40 spread payments still needed 50,776 bytes. The encoding improves batch capacity. Wallet recovery from stale signing state remains unresolved.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 991
+    "decided_in_turn": 995
   },
   {
     "id": "commit-reveal-migration",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 989 supersedes the parent-only CH-W1 fee bound. Its CH-W2 model measured 1,169 WU for the honest challenge and 3,699 WU for the modeled competing transaction. The fourfold fee bound uses the older 336-vB reference. Against the 293-vB CH-W2 challenge, the modeled ratio exceeds 4.15. The submitted Core 28 experiment isolates honest relay and sponsor funding. Contested relay and independent veto disposition remain open.",
+    "verdict_summary": "Turn 989 supersedes Turn 985’s fee bound for CH-W1. The model admits an owner fee above 6.85 times the honest fee when a child is included. CH-W2’s honest challenge measured 1,169 WU, or 293 vB. Its modeled replacement ratio can exceed 4.15 times that revised baseline and stays below 4.16 under the tested assumptions. Live relay validation and Red-Team clearance remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 994
+    "decided_in_turn": 995
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
