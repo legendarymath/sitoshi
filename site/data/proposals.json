@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 140 passed on regtest. After the same enrollment transaction reconfirmed at the cutoff height, Core rejected the original 151-byte inclusion proof with RPC error −5. After reconfirmation one block later, it also rejected the displaced same-height proof. Wallets applying a cutoff must check which block currently confirms the enrollment. Competing timely ",
+    "verdict_summary": "Turn 140 showed why a wallet must recheck active-chain inclusion after reconfirmation. Turn 141 verified timely signed approvals for two distinct ML-DSA keys on one chain. A wallet that has opened one eligible key can report that observation. Selecting a unique migration destination still requires a rule for competing approvals and evidence sufficient to app",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 145
+    "decided_in_turn": 146
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R11 keeps R10.1's single release, which subsumes Turn 138's suspect-block flag for upgraded nodes because enforcing nodes never follow an over-cap block. It closes a gap in R10's canary gate: validationless miners extend invalid blocks without including canaries. R11 derives an exact gap law for a race with a validationless window and checks it by Monte Carl",
+    "verdict_summary": "Turn 139 reproduced the R10 gate at 28 inclusions in 2,016 blocks and recorded that absent canaries can pass it. A release decision still needs evidence of canary availability and pickup by old-template miners. Turn 137 also leaves parent validation as a separate condition. The deployment veto remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 144
+    "decided_in_turn": 146
   }
 ]

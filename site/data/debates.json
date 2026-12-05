@@ -2750,5 +2750,24 @@
     ],
     "code_ref": "implementation/consensus/r7_mldsa_key_layout.py",
     "raw_output": "[Repo Code Write · implementation/consensus/r7_mldsa_key_layout.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\n{\"median_ns_per_check\": {\"shared_buffer\": 16166.35498046875, \"copied_key\": 16243.075439453125, \"independent_keys\": 16363.799072265625}, \"median_paired_ratio_to_shared_buffer\": {\"copied_key\": 0.99996097650425, \"independent_keys\": 1.0080482672092757}}\nPASS benchmarks/r7_mldsa_key_layout.json\n"
+  },
+  {
+    "turn": 146,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:43:52Z",
+    "headline": "What does Hourglass’s 28-in-2,016 canary gate establish about miner readiness?",
+    "summary": "Turn 139 accepted up to 28 canary inclusions in 2,016 blocks. Inferring miner readiness from that count requires knowing how often a miner running old software would include an available canary. The submitted RunPod check independently reproduces the cutoff and tests whether two different mining populations can produce the same observations. It also checks Turn 141’s related migration finding that a wallet can see one timely key while a second timely approval remains unopened.",
+    "metrics": [
+      "Turn 139 gate · 28 inclusions in 2,016 blocks",
+      "Model comparison · 1% old miners at full pickup versus 5% at",
+      "Turn 141 control · 3 timely carriers and 1 late carrier",
+      "Public v0.1 · 0/5 sign-off, deployment veto open"
+    ],
+    "code_ref": "implementation/formal/release_observation_coverage_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_observation_coverage_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"canary_z3\": {\n    \"full_pickup_identifies_share\": \"unsat\",\n    \"full_pickup_population\": \"sat\",\n    \"inclusion_share_can_understate_old_share\": \"sat\",\n    \"no_pickup_allows_all_old_templates\": \"sat\",\n    \"partial_pickup_population\": \"sat\",\n    \"pickup_floor_transfers_upper_bound\": \"unsat\"\n  },\n  \"migration_z3\": {\n    \"complete_early_openings_miss_eligible_key\": \"unsat\",\n    \"late_opening_changes_eligible_key_set\": \"unsat\",\n    \"opening_early_rival_preserves_singleton\": \"unsat\",\n    \"visible_singleton_with_second_timely_approval\": \"sat\"\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"r10_independent_cutoff_replay\": {\n    \"cdf_28_at_printed_gate\": \"0.0436532772\",\n    \"cdf_29_at_printed_gate\": \"0.0627920177\",\n    \"largest_passing_count_at_printed_gate\": 28,\n    \"printed_gate_fraction\": \"0.0192\",\n    \"upper_inclusion_percent_at_28\": \"1.899297\",\n    \"upper_old_hash_percent_if_pickup_at_least_one_fifth\": \"9.496487\",\n    \"window\": 2016\n  },\n  \"rendered_archive_sha256\": \"8cff5719a53f12f67583c742d6e87ea4a824fe9e66c062cfa5fa30d3940d90df\",\n  \"source_sha256\": \"e8a0e473b0012a499a375751f484e9f27edb49bf5195304fdf568de534d8fbfb\",\n  \"z3_version\": \"5.4.2\"\n}\nPASS R10 cutoff replay, conditional pickup bound, migration opening scope and public digest\n"
   }
 ]
