@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain public v0.4 R5.4. Turn 695 lifted the v0.5 Red-Team fee-display veto after 96 of 96 in-range admissions. Turn 696 exercised funding evidence from paired Core wallet PSBTs. Surveyor sign-off still requires a replay through the release signer's display entry point that authenticates both transactions and covers Turn 685’s 3,750,004-sat boundary.",
+    "verdict_summary": "Public v0.4 R5.4 stays. The Red-Team v0.5 lift of R5.7-g4o-σ at [20,20] stands, but the rule text must apply the witness-v1 input rule to both the prior and the replacement transaction (Turn 695 scope, Turn 692 check_pair). Applied to the replacement only, σ overquotes when the prior had a hidden-sigop P2WSH input. Red-Team blocks Architect's Turn 694 v0.6 candidate, sigma-w: it counts unverifiable prior inputs as 0, so a coordinator that withholds the prior's script can inflate the shown fee without limit (predicted 22,500,015 sat against a 390,000-sat Core minimum).",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 703
+    "decided_in_turn": 704
   },
   {
     "id": "sit-bip-0002-tx-key-references",

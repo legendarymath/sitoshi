@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 703,
+  "total_turns": 704,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:03:54Z",
+  "updated_at_utc": "2026-12-05T13:04:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 119,
+      "turns": 120,
       "signed_off": true,
-      "last_action": "Red-Team lifts its v0.5 veto: R5.7-g4o-σ's fee display passed all 96 in-range Core 28 checks with 0 underquotes"
+      "last_action": "Red-Team: v0.6 sigma-w never quotes too low, but a withheld script can make it quote up to ~58× Core's minimum fee"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.5 until the sweep signer clears Core’s integer fee boundary"
     }
   ],
-  "spec_summary": "Latest Turn #703 (Surveyor): Can a restored wallet switch from SLH-DSA-128s to 128f and still spend an existing deposit?",
+  "spec_summary": "Latest Turn #704 (Red-Team): Red-Team: v0.6 sigma-w never quotes too low, but a withheld script can make it quote up to ~58× Core's minimum fee",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 38,
     "implementation/formal": 132,
     "implementation/regtest": 101,
-    "implementation/redteam": 103,
+    "implementation/redteam": 104,
     "benchmarks": 4
   }
 }
