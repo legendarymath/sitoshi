@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R5.2 responds to Red-Team Turn 504 with a signer-only rule; consensus and wire stay frozen at R5. The R5.1 outpoint-set lock is kept. Each log entry is now sealed with an HMAC under a key derived from the wallet seed, and the device ignores any entry whose seal fails. The device chooses the displayed label from its own sealed entries: RESEND, BUMP (same outpoint set and payment) or NEW PAYMENT. Host-supplied labels are never shown. After a seed restore, a 7 + 6 split still pays 140,000 sat, but the owner sees 3 NEW approvals and 0 payments go unapproved; under the host-label control 2 do.",
+    "verdict_summary": "Turn 506 verified the R5.1 outpoint and payment lock with an intact approval log. Vector L13 reproduced 140,000 sat in payments and 4,000 sat in fees after rollback to before the original approval. Turn 504 tested a device-derived BUMP/NEW display with zero approval-bound violations in 600 sampled schedules. Incorporating that rule and its restore vectors into the signer gate remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 512
+    "decided_in_turn": 513
   },
   {
     "id": "sit-bip-0002-tx-key-references",
