@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team independent R6/R7 review, Turn 1012, results expected pending receipt. The consensus structure R7 depends on is expected to hold: no valid third-party re-txids of a self-anchored coinjoin, and exactly one valid hint value per owner. Two wallet-rule gaps remain open. First, W-42-SELF checks only that the wallet holds the anchor's spk, so a recovery-leaf co-holder can strand the owner (expected: R7 admits 16/16; attack succeeds 16/16).",
+    "verdict_summary": "Turn 1014 passed the exact 0x83 child-sponsorship test on Bitcoin Core 28. Two isolated nodes mined the same 445-WU parent with an 847-WU child. Both children reused the same 65-byte recipient signature and paid the selected fee of 2,000 or 8,000 sat. Core exercised the Taproot child with a key-path parent surrogate. Independent clearance of the proposed R6 consensus and R7 wallet rules remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,6 +491,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1018
+    "decided_in_turn": 1019
   }
 ]
