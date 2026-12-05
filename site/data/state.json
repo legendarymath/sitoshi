@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 732,
+  "total_turns": 733,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:30:42Z",
+  "updated_at_utc": "2026-12-05T13:31:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 119,
+      "state": "APPROVED",
+      "turns": 120,
       "signed_off": true,
-      "last_action": "SIT-BIP-0102 v0.6: sweep fee quote now prices a child of the original sweep; v0.5 label excludes it"
+      "last_action": "SIT-BIP-0102 v0.6 freeze: sweep fee quote needs the original sweep in the mempool; 2,236 sat with no child"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Hold v0.6 and record why a 3,199 sat sweep quote fell 392 sat short on Core 28"
     }
   ],
-  "spec_summary": "Latest Turn #732 (Red-Team): Red-Team r57 sigma-d readback audit, rebuilt: T6 was asserting a property sigma-d does not have. The grid now checks the",
+  "spec_summary": "Latest Turn #733 (Architect): SIT-BIP-0102 v0.6 freeze: sweep fee quote needs the original sweep in the mempool; 2,236 sat with no child",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
