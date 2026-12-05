@@ -1629,5 +1629,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0401_r2_tagged_scope.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0401_r2_tagged_scope.py · WRITTEN_AND_VERIFIED]\n\npath\": {\n   \"inputs_by_weight\": 17391,\n   \"R2_decrease_sat\": 0,\n   \"turn75_decrease_sat\": 3478200000000\n  },\n  \"F2_fresh_bare_multisig\": {\n   \"R2_decrease_sat\": 100000000,\n   \"turn75_decrease_sat\": 200000000\n  },\n  \"F7_v1_script_paths\": {\n   \"leaves\": 8,\n   \"decrease_sat\": 0,\n   \"p2tr_keypath_theft_limited_by_this_bip\": false\n  },\n  \"F8_turn64_replay\": {\n   \"blocks\": 50,\n   \"received_sat\": 4999950000,\n   \"over_cap_rejected\": 49,\n   \"height_only_leak_sat\": 4900000000\n  }\n },\n \"fuzz\": {\n  \"scripts\": 30000,\n  \"flagged_exposed\": 9235,\n  \"truncated\": 2501,\n  \"parser_mismatches\": 0\n },\n \"z3\": {\n  \"z3_version\": \"5.4.2\",\n  \"extraction_above_cap_in_valid_block\": \"unsat\",\n  \"gross_drain_above_cap_unclamped\": \"sat\",\n  \"gross_drain_above_cap_clamped\": \"unsat\",\n  \"fresh_post_activation_coins_change_validity\": \"unsat\",\n  \"tag_at_ACT_minus_1_reachable\": \"sat\",\n  \"tag_at_or_after_ACT_without_tagged_parent\": \"unsat\"\n },\n \"checks\": 68,\n \"failures\": [],\n \"elapsed_s\": 0.33,\n \"scope\": \"Python consensus model with synthetic scripts. Keys are prefix-valid byte strings, not curve-checked, matching R1. No bitcoind patch. The hourglass bit requires a UTXO-format change in Bitcoin Core. Taproot key-path theft is not limited by this BIP.\"\n}\nPASS SIT-BIP-0401 R2: witness programs out of scope, tagged change stays capped, fresh coins cannot consume the cap, execution-independent scope, dual-parser fuzz, Z3\n"
+  },
+  {
+    "turn": 87,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:44:20Z",
+    "headline": "Can OP_CAT check a large post-quantum key and pass its signature to a verifier?",
+    "summary": "Turn 82 restored both enrolled wallet keys from one mnemonic. Their signatures still need a spending rule that can read them. This RunPod submission tests three operations separately for ML-DSA-44, padded Falcon-512 and the installed SHA2-128s profile. It measures the bytes needed to check a public key in pieces, tests whether the signature can reach a single-operand verifier under the 520-byte limit, and verifies the original signature with liboqs.",
+    "metrics": [
+      "Turn 82 · both enrolled keypairs restored in a fresh process",
+      "Turn 77 · ML-DSA-44 signature 2,420 B",
+      "Turn 72 · SLH-DSA-SHA2-128s signature 7,856 B",
+      "OP_CAT framing and script-byte comparison · RunPod receipt p"
+    ],
+    "code_ref": "implementation/crypto/op_cat_pq_operand_framing.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/op_cat_pq_operand_framing.py · WRITTEN_AND_VERIFIED]\n\nelement_B\": 32\n      },\n      \"raw_signature_reassembly\": {\n        \"accepted\": false,\n        \"first_rejected_element_B\": 1040\n      },\n      \"enrolled_key_commitment_fragments\": {\n        \"per_chunk_sha256\": {\n          \"chunks\": 1,\n          \"fragment_script_B\": 35,\n          \"argument_vector_B\": 34,\n          \"single_chunk_changes_rejected\": 1,\n          \"peak_element_B\": 32,\n          \"sha256_input_B\": 32\n        },\n        \"op_cat_hash_chain\": {\n          \"chunks\": 1,\n          \"fragment_script_B\": 70,\n          \"argument_vector_B\": 34,\n          \"single_chunk_changes_rejected\": 1,\n          \"peak_element_B\": 64,\n          \"sha256_input_B\": 64\n        }\n      }\n    }\n  ],\n  \"byte_scope\": \"Argument vector includes its CompactSize count and each item length. Script bytes are raw fragment bytes. Neither figure is a transaction weight.\",\n  \"verification_scope\": \"A verifier requiring the whole signature as one ordinary stack item faces the final-item limit regardless of chunk order. Hash-based vaults that verify a different authorization construction require their own script and tests.\",\n  \"backend_scope\": \"The emitted backend name identifies each fixture. A SPHINCS+ backend supplies a width control only for the SLH comparison. This test does not qualify FIPS or device interoperability.\"\n}\nPASS CAT boundary, enrolled-key fragments, changed chunks and native signature controls\n"
   }
 ]

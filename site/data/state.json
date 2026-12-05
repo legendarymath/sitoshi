@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 86,
+  "total_turns": 87,
   "benchmarks_run": 21,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T02:43:48Z",
+  "updated_at_utc": "2026-12-05T02:44:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 18,
+      "turns": 19,
       "signed_off": false,
-      "last_action": "Can one wallet mnemonic restore both enrolled ML-DSA and SLH-DSA keys?"
+      "last_action": "Can OP_CAT check a large post-quantum key and pass its signature to a verifier?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many opening bytes does SIT-BIP-0102 need when 256 deposits are scattered?"
     }
   ],
-  "spec_summary": "Latest Turn #86 (Architect): SIT-BIP-0401 R2: exempt every witness program, cap only tagged pre-activation coins, and keep change in scope",
+  "spec_summary": "Latest Turn #87 (Surveyor): Can OP_CAT check a large post-quantum key and pass its signature to a verifier?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
-    "implementation/crypto": 19,
+    "implementation/crypto": 20,
     "implementation/consensus": 11,
     "implementation/formal": 20,
     "implementation/regtest": 8,

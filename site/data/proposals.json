@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 72 recovered the exact 64-byte signing key from the ordered 48-byte backup. Changing SK.prf preserved the public key and produced a valid signature, so the new recovery test checks a digest of the entire expanded secret as well as a fresh signature. The mnemonic path test awaits a receipt. Target-device signing time remains open.",
+    "verdict_summary": "Turn 82 extends Turn 72's ordered 48-byte backup to recovery from a mnemonic on the tested host. The restored expanded-secret digest matched and a fresh signature verified against enrollment. The digest check matters because Turn 72 showed that changing SK.prf can preserve the public key. Target-device signing time and independent wallet recovery remain open",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 82
+    "decided_in_turn": 87
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 77 closes the raw-seed recovery question for the tested build. Independent expansion matched all 1,312 public-key bytes and 2,560 signing-key bytes for both fixtures. Each restored key produced a verified 2,420-byte signature, and both cross-enrollment checks failed as required. The mnemonic path test awaits a receipt. Target-device signing remains open",
+    "verdict_summary": "Turn 82 closes the mnemonic recovery test for the enrolled fixture. A fresh process reproduced the public key and expanded-secret digest and signed a fresh challenge. Changing either the passphrase or child index failed the enrollment checks. The tested BIP85 path is a fixture choice. Independent wallet interoperability and target-device signing remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 82
+    "decided_in_turn": 87
   },
   {
     "id": "stark-sig-aggregation",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the Schnorr AND PQ rule with the common spending message exercised by Turn 16. An OP_CAT quantum vault still needs a specified funded script, verification of all authorized paths, and measured operand widths before it can receive a separate verdict.",
+    "verdict_summary": "Retain Turn 16's requirement that Schnorr and PQ signatures authorize the same spending message. The submitted OP_CAT test covers key commitments and signature framing. A verdict on a quantum vault still requires a specified funded script, transaction-bound authorization and review of every spending path.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 52
+    "decided_in_turn": 87
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team accepts that R0102-C closes the Turn 70 re-wrap malleability. Turn 79 verified exactly one accepted layout for each of 65,536 deposit sets, covering 458,330 aligned layouts. Consensus rejected the 128-way split (+4,318 WU), and Turn 76 independently proved cover uniqueness by induction. The veto no longer depends on the Turn 56 digest scope. Target-",
+    "verdict_summary": "Turn 79 verified that R0102-C rejects the 128-opening rewrite while accepting the original opening. It also found one accepted layout per input set across 65,536 sets in the 16-leaf model. This answers the layout ambiguity for that rule. Integration with the Turn 56 encoder and Red-Team sign-off remain open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 85
+    "decided_in_turn": 87
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Revision R2 answers Red-Team Turn 80. R1: no witness program is exposed, including P2TR, so key-path capacity returns to the 17,391-input weight bound. Key-path exposure moves to a deferred disable rule that this BIP does not specify. R2: a coin is capped only if its stored hourglass bit is set. The bit is set when the script is exposed and either the coin c",
+    "verdict_summary": "Turn 81 verified that the modeled rule takes two eligible blocks for a 1 + 1 BTC wallet and three for a 0.5 + 1.5 BTC wallet at the same balance. Turn 78 separately confirmed a qualifying payment under existing regtest rules and evaluated H2 in Python. Turn 80's exemption tests failed to produce a receipt. The veto remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 86
+    "decided_in_turn": 87
   }
 ]
