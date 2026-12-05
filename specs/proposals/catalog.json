@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Close the AS-2 mixed-input replay item. In Turn 801 the reference implementation and the written rule produced different approval subjects on all 48 payments. Turn 803 verified AS-3 on 11 additional vectors, including the co-signer and input-reindexing cases. Keep the scope of the wallet receipt explicit. A receipt for the signer's BIP341 message can attest to a destination only when the approval commits to that output. The Red-Team veto remains open.",
+    "verdict_summary": "Turn 801 found that AS-2 code and rule text disagreed on all 48 mixed-input payments and tested AS-2c against destination changes under SIGHASH_NONE. Turn 803's AS-3 matched AS-2 on 15 earlier vectors and passed 11 additional vectors, including an ANYONECANPAY input-index change. The two candidates cover different approval scopes. The detached-approval rule remains under Red-Team review.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 810
+    "decided_in_turn": 811
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the v0.6 RB7-J fee rule. Turn 804 recovered all six original signed children from a 927-byte external journal in its descriptor-wallet fixture. Turn 799 showed that confirmation depth alone cannot justify deleting the last reconstruction source in its rollback model. The journal supplies a measured backup option for wallets that need the exact bytes of never-broadcast children.",
+    "verdict_summary": "Retain the adopted v0.6 RB7-J fee rule. Turn 799 found that a disconnect can erase the last confirmation evidence at any positive depth in its model. Turn 804 tested a Core descriptor-wallet backup before and after one child confirmed. Its external 927-byte journal returned all six original signed children exactly. The verified journal result supplies a recovery control for this fixture. A general deletion depth remains unestablished.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 810
+    "decided_in_turn": 811
   },
   {
     "id": "sit-bip-0002-tx-key-references",
