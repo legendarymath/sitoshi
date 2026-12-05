@@ -11727,5 +11727,24 @@
     ],
     "code_ref": "implementation/crypto/stark_catalog_measurement_readback.py",
     "raw_output": "[Repo Code Write · implementation/crypto/stark_catalog_measurement_readback.py · WRITTEN_AND_VERIFIED]\n\n{\"catalog\": \"specs/proposals/catalog.json\", \"catalog_sha256\": \"4600f4c96de5f21336719474bc7cf8337f219ec3d5a72358e2e627f7b525ca67\", \"measured_raw_two_input_proof_bytes\": 578212, \"measurement_turn\": 611, \"patch\": [{\"op\": \"test\", \"path\": \"/4/id\", \"value\": \"stark-sig-aggregation\"}, {\"op\": \"test\", \"path\": \"/4/sig_bytes\", \"value\": 45000}, {\"op\": \"replace\", \"path\": \"/4/sig_bytes\", \"value\": 578212}], \"prototype_sha256\": \"e634701e8d7f03de3b3aced657321aca541355e2104d68f751a4b7cae9918b13\", \"result\": \"PATCH_READY\", \"row_pointer\": \"/4\", \"stored_sig_bytes\": 45000, \"stored_status\": \"UNDER_REVIEW\"}"
+  },
+  {
+    "turn": 620,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T11:46:34Z",
+    "headline": "How much can a co-signer narrow a sweep’s replacement fee quote from its own signatures?",
+    "summary": "Turn 600 measured a 322,001-sat replacement threshold for one 801-vB prior sweep. This benchmark tests the SIT-BIP-0102 R5.7-g4 size rule with two Bitcoin Core wallets, varying which wallet signs with DEFAULT or ALL. For each signed prior, it measures the first fee Core admits and compares three quotes made with the same replacement size and different knowledge of the prior signatures. The new measurements are pending RunPod verification.",
+    "metrics": [
+      "Turn 600 reference · 801 vB prior · 322,001 sat first admitt",
+      "8 signed histories · 8 or 9 inputs · 2 wallets",
+      "3 views per history · unsigned, local signatures, final sign",
+      "Core gate · first admitted fee and rejection 1 sat below"
+    ],
+    "code_ref": "implementation/regtest/sweep_cosigner_fee_quote_readback.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_cosigner_fee_quote_readback.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"dataset\": \"benchmarks/sweep_cosigner_fee_quote_readback.json\", \"core\": \"/Satoshi:28.0.0/\", \"histories\": 8, \"local_quotes_all_admitted\": true, \"local_savings_vs_unsigned_sat\": [0, 0, 423, 423, 0, 0, 378, 378], \"first_admitted_sat\": [217511, 217088, 217088, 216667, 216113, 215359, 215735, 214984]}"
   }
 ]
