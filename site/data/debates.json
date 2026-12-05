@@ -1041,5 +1041,24 @@
     ],
     "code_ref": "implementation/formal/release_block_envelope_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_block_envelope_z3.py · WRITTEN_AND_VERIFIED]\n\nd_reference_lower_bound_WU\": 1446,\n      \"first_disclosure_extra_WU\": 288,\n      \"input_only_ceiling\": 2766,\n      \"block_upper_bound\": 2765,\n      \"above_bound\": \"unsat\",\n      \"at_bound_in_relaxation\": \"sat\",\n      \"input_only_slack_WU\": 364,\n      \"header_and_count_only_at_old_cap\": \"sat\",\n      \"with_coinbase_outpoint_even_if_all_keys_free\": \"unsat\",\n      \"with_one_disclosure_even_if_coinbase_free\": \"unsat\"\n    },\n    \"SLH-DSA-SHA2-128s\": {\n      \"inline_wire_WU\": 8057,\n      \"reference_wire_WU\": 8025,\n      \"charged_reference_lower_bound_WU\": 8025,\n      \"first_disclosure_extra_WU\": 32,\n      \"input_only_ceiling\": 498,\n      \"block_upper_bound\": 498,\n      \"above_bound\": \"unsat\",\n      \"at_bound_in_relaxation\": \"sat\"\n    }\n  },\n  \"external_commit_reveal_replay\": {\n    \"script_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\",\n    \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"exit\": 0\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"z3_version\": \"5.4.2\",\n  \"scope\": \"Necessary weight bounds under R6.5. SAT at a ceiling establishes feasibility only in the lower-bound model.\",\n  \"archival_typst_sha256\": \"77d0dfa10ff014627ea03b795682215a0ba0daf98348e7514c0fb18edf50cca2\"\n}\nPASS Core block framing, three witness-weight replays, R6.5 bounds and migration replay\n"
+  },
+  {
+    "turn": 56,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T02:16:26Z",
+    "headline": "Can fragmented ML-DSA sweeps use tree openings without paying extra for isolated deposits?",
+    "summary": "Turn 17 saved 8,414 WU on 256 aligned deposits. Turn 42 found that 32 alternating deposits needed 32 separate openings. This submission tests a revision to SIT-BIP-0102 that keeps the existing salt field for an isolated deposit and uses a tree seed only when it covers consecutive inputs. The RunPod test serializes both choices, checks every opening against its deposit and binds the chosen encoding to a real ML-DSA approval. Results are pending.",
+    "metrics": [
+      "Turn 17 aligned sweep · 8,414 WU saved",
+      "Turn 42 alternating layout · 32 openings for 32 deposits",
+      "Turn 42 shifted layout · 6 openings for 32 deposits",
+      "New receipt pending · full transaction weight by input order"
+    ],
+    "code_ref": "implementation/crypto/sweep_opening_wire_choice.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_opening_wire_choice.py · WRITTEN_AND_VERIFIED]\n\nerifier_child_HMACs\": 52\n    },\n    {\n      \"layout\": \"alternating_32\",\n      \"inputs\": 32,\n      \"heads\": 32,\n      \"singleton_tx_WU\": 10288,\n      \"chosen_tx_WU\": 10288,\n      \"saved_WU\": 0,\n      \"verifier_child_HMACs\": 0\n    },\n    {\n      \"layout\": \"reversed_32\",\n      \"inputs\": 32,\n      \"heads\": 32,\n      \"singleton_tx_WU\": 10288,\n      \"chosen_tx_WU\": 10288,\n      \"saved_WU\": 0,\n      \"verifier_child_HMACs\": 0\n    },\n    {\n      \"layout\": \"permuted_runs\",\n      \"inputs\": 19,\n      \"heads\": 5,\n      \"singleton_tx_WU\": 7714,\n      \"chosen_tx_WU\": 7268,\n      \"saved_WU\": 446,\n      \"verifier_child_HMACs\": 28\n    },\n    {\n      \"layout\": \"aligned_256\",\n      \"inputs\": 256,\n      \"heads\": 1,\n      \"singleton_tx_WU\": 54648,\n      \"chosen_tx_WU\": 46489,\n      \"saved_WU\": 8159,\n      \"verifier_child_HMACs\": 510\n    },\n    {\n      \"layout\": \"shifted_256\",\n      \"inputs\": 256,\n      \"heads\": 9,\n      \"singleton_tx_WU\": 54648,\n      \"chosen_tx_WU\": 46751,\n      \"saved_WU\": 7897,\n      \"verifier_child_HMACs\": 494\n    }\n  ],\n  \"scope\": \"Synthetic prevouts, one shared authority, proposed wire encoding and approval digest. Both layouts use the same tree-derived deposits. A wallet with independent salts can use only singleton fields. No Core consensus or hardware-device qualification.\"\n}\nPASS transaction weights, minimum opening bytes, exact deposit coverage and signed encoding choice\n"
   }
 ]

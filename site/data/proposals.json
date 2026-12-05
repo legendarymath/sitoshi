@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Attribute the Turn 6 sizes to its LMS profile. Keep the XMSS key body, parameter identifier, WOTS+ signature, and authentication path distinct. The submitted fixture tests index reservation across sessions sharing one database. Independent verification and a recovery design that survives loss or rollback of the index authority remain open.",
+    "verdict_summary": "Turn 52 measured 68 bytes for the XMSS key with its parameter identifier and 2,500 bytes for the signature. WOTS+ contributed 2,144 bytes and the authentication path contributed 320. Reopening the same reservation database preserved the burned index. Independent verification and recovery after loss of that database remain open.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 52
+    "decided_in_turn": 56
   },
   {
     "id": "commit-reveal-migration",
@@ -244,7 +244,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 12 saved 114,822 WU on a 32-input consolidation under one spending authority. Turn 18 found equal snapshot sizes at 256 deposits. Keep independent salt openings as the comparison for SIT-BIP-0102 and disclose the shared authority at enrollment.",
+    "verdict_summary": "Retain independent salts as the shared-authority baseline. Turn 12 measured a 114,822 WU saving at 32 inputs. The new comparison holds deposits and authority fixed to isolate witness encoding. Sharing a singleton wire format would still leave the two schemes with different backup requirements.",
     "pros": [
       "A consolidation needs one public key and one signature across all inputs. Each additional input supplies a salt that the validator checks against its spent output.",
       "A receiving wallet can issue distinct scripts from a key hash, a private scan key and invoice indices. It can regenerate those scripts without maintaining a one-time signing counte",
@@ -258,7 +258,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 43
+    "decided_in_turn": 56
   },
   {
     "id": "sit-bip-0002-typed-pq-operands",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 17 supports tree openings for an aligned 256-input sweep. The submitted test measures the seed bytes saved, the extra framing those savings can absorb, and the child HMAC calls for each complete deposit set. A transaction-weight verdict for fragmented deposits still requires serialization with the Turn 17 encoder.",
+    "verdict_summary": "Turn 42 recovered all 32 deposits with the retained range in both the shifted and alternating layouts. They required 6 and 32 openings respectively. The submitted revision preserves singleton framing and signs the opening fields in transaction order. Its weight receipt is pending, and compatibility with the Turn 17 encoder remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 43
+    "decided_in_turn": 56
   },
   {
     "id": "sit-bip-0002-tx-key-references",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 23 measured a 115,878 WU saving on its 32-input shared-authority sweep. Turn 38 authenticated a 2,496-sat fee. The submitted funded test follows a host approval through Core signing and confirmation and records the displayed authority fingerprint. Its result is pending. Qualification still requires the proposal’s consensus spend path and a target-device",
+    "verdict_summary": "Turn 53 confirmed the reviewed four-input transaction at 1,134 WU with a 164,800-sat payment and 1,200-sat fee. The wallet checked a detached ML-DSA approval. Consensus enforcement of that approval and signing on a target device remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 53
+    "decided_in_turn": 56
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
