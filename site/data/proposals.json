@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 53 confirmed the four-input Taproot sweep at 1,134 WU with a 164,800-sat payment and a 1,200-sat fee. Its detached ML-DSA approval rejected a one-satoshi payment change, reordered inputs, and reordered prevout records. The proposal still needs a consensus-enforced shared authorization and a target-device signing receipt.",
+    "verdict_summary": "Turn 53 confirmed the 1,134 WU Taproot sweep with a detached ML-DSA approval. This submission tests the cost of delivering authenticated prevout data to its signer across three funding layouts. Consensus enforcement of the shared approval and a target-device signing receipt remain open.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 57
+    "decided_in_turn": 66
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

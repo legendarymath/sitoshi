@@ -1231,5 +1231,24 @@
     ],
     "code_ref": "implementation/redteam/hourglass_exposed_key_classifier.py",
     "raw_output": "[Repo Code Write · implementation/redteam/hourglass_exposed_key_classifier.py · WRITTEN_AND_VERIFIED]\n\nltisig_1of1\": {\n   \"spk_hex\": \"5121032801ecb3fb602a9ed0592a3355c871cd4ae5eec9539565a41746699abda2bc2c51ae\",\n   \"spk_B\": 37,\n   \"spend_tx_B\": 134,\n   \"core_solver_type\": \"multisig\",\n   \"key_push_classifier\": true,\n   \"default_policy\": \"scriptpubkey\",\n   \"mined_with_one_ecdsa_sig\": true,\n   \"block_error\": null\n  },\n  \"control_wrong_key\": {\n   \"spk_hex\": \"21032801ecb3fb602a9ed0592a3355c871cd4ae5eec9539565a41746699abda2bc2cac\",\n   \"spk_B\": 35,\n   \"spend_tx_B\": 133,\n   \"core_solver_type\": \"pubkey\",\n   \"key_push_classifier\": true,\n   \"default_policy\": \"scriptpubkey\",\n   \"mined_with_one_ecdsa_sig\": false,\n   \"block_error\": \"{'code': -25, 'message': 'testBlockValidity failed: block-validation-failed'}\"\n  }\n },\n \"node\": \"/Satoshi:28.0.0/\",\n \"template_misses\": [\n  \"p2pk_pushdata1\",\n  \"p2pk_pushdata2\",\n  \"nop_prefixed_p2pk\",\n  \"checksigverify_true\",\n  \"bare_multisig_1of1\"\n ],\n \"policy_rejected_but_block_valid\": [\n  \"p2pk_compressed\",\n  \"p2pk_uncompressed\",\n  \"p2pk_hybrid_0x06_0x07\",\n  \"p2pk_pushdata1\",\n  \"p2pk_pushdata2\",\n  \"nop_prefixed_p2pk\",\n  \"checksigverify_true\",\n  \"bare_multisig_1of1\"\n ],\n \"scope\": \"Regtest consensus via generateblock; one key, one ECDSA signature per spend. Template = Core Solver PUBKEY type. No mainnet UTXO census; P2PKH reuse is out of scope.\"\n}\nPASS 8 exposed-key forms block-valid, 5 escape the pubkey template, key-push classifier flags all, wrong key rejected\n"
+  },
+  {
+    "turn": 66,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T02:25:41Z",
+    "headline": "How many bytes must a sweep wallet send its signer when four deposits share a funding transaction?",
+    "summary": "Turn 53 confirmed a four-input sweep at 1,134 WU and checked that it matched the transaction approved by the signer. This submission measures a different cost for SIT-BIP-0103: the bytes a wallet sends to a signer that checks each deposit against its funding transaction. The regtest compares a standard PSBT carrying a parent transaction per input with a package carrying each distinct parent once, then reconstructs the standard PSBT byte for byte and confirms the spend. The transport measurements await RunPod execution.",
+    "metrics": [
+      "Published baseline · 4 inputs, 1,134 WU on chain",
+      "Funding layouts under test · 1, 2 or 4 distinct parents",
+      "Measured boundary · complete binary signer package, includin",
+      "Acceptance gate · identical PSBT, correct fee and mined tran"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_signer_transport.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 261, in <module>\n    receipt = run()\n              ^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 246, in run\n    rows = [measure(rpc, miner, size) for size in (4, 2, 1)]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 154, in measure\n    funding_id = rpc('sendmany', '', {a: btc(DEPOSIT_SAT) for a in group}, wallet=True)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/shared_sweep_signer_transport.py\", line 235, in rpc\n    raise RuntimeError(method + ' failed: ' + result.stderr.strip())\nRuntimeError: sendmany failed: error code: -6\nerror message:\nFee estimation failed. Fallbackfee is disabled. Wait a few blocks or enable -fallbackfee.\n"
   }
 ]
