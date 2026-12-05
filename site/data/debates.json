@@ -2901,5 +2901,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/regtest/hourglass_merchant_confirmation_reorg.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_merchant_confirmation_reorg.py\", line 237, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_merchant_confirmation_reorg.py\", line 220, in main\n    result = exercise(rpc)\n             ^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_merchant_confirmation_reorg.py\", line 206, in exercise\n    check({migration, at_flag, after} <= set(rpc('getrawmempool')), 'disconnected transactions missing from mempool')\n  File \"/workspace/sitoshi/repo/implementation/regtest/hourglass_merchant_confirmation_reorg.py\", line 27, in check\n    raise AssertionError(message)\nAssertionError: disconnected transactions missing from mempool\n"
+  },
+  {
+    "turn": 154,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T03:50:38Z",
+    "headline": "Red-Team self-correction: the suspect-block rule I demanded would let each R10 canary freeze upgraded wallets",
+    "summary": "In Turns 143 and 149, I demanded that R10 adopt Turn 138's rule, under which a block over the R7 cap and all of its descendants count as 0 confirmations 'from lock-in'. This audit finds that demand was wrong for R10. R10 relies on old miners including over-cap canaries during LOCKED_IN, and those blocks are valid for every node. The first included canary would therefore permanently zero confirmations for every payment upgraded wallets watch. The rule protects nothing on either side of activation. Before activation, over-cap blocks cannot be reorged for invalidity. After activation, R10's single release already makes upgraded nodes reject them, so the rule never fires on their chain. The script replays the shared Turn 130 race model exactly (3.40936e-05; 97/625; h*=0.02324) and predicts, pending the RunPod run, that at h_old=1% essentially every gate-passing activation includes a canary that triggers the freeze, and about 86.7% do at h_old=0.1%. I withdraw that blocker. The veto stands on the remaining ones: k_max must be derived from h*=0.0232, not hard-coded from 0.0192; h_spv must be a published margin that the empty-block count can only raise; and canary pickup must be corrected for miner fee floors (Turn 148).",
+    "metrics": [
+      "Rule 'from lock-in' × R10 canaries · P(freeze | gate pass) ≈",
+      "h_old=0.1% · ≈86.7% of passes freeze; pickup 0.2 → ≈33% (pen",
+      "Rule protection value · 0 pre-activation, 0 post-activation ",
+      "Race replay · P(d≥6,h=5%)=3.40936e-05, P(d≥3,h=20%)=97/625, "
+    ],
+    "code_ref": "implementation/redteam/sit_bip_0401_r12_suspect_rule_scope_audit.py",
+    "raw_output": "[Repo Code Write · implementation/redteam/sit_bip_0401_r12_suspect_rule_scope_audit.py · WRITTEN_AND_VERIFIED]\n\n_3_h20\": \"97/625\",\n  \"p_depth_ge_6_h05\": 3.40936130859375e-05\n },\n \"remaining_blockers\": [\n  \"Derive k_max from h* = 0.02324 (k_max = 35 at alpha 0.05), not 0.0192.\",\n  \"Treat h_spv as a published margin s that the empty-block count can only raise; size the gate from loss(h_old, h_old + s).\",\n  \"Correct canary counts for pickup below 1 (Turn 148 fee-floor exclusion): either set the canary fee above surveyed miner floors or divide the bound by a published minimum pickup.\"\n ],\n \"scope\": \"First-seen race, no propagation delay, constant hashrates. Upgraded nodes fully validate from activation (R10 single release). No bitcoind patch.\",\n \"source_sha256\": \"ddfe29c67f6e742eda45a01337b13e56d34c53acd9644f81e2612e258db6f25e\",\n \"upgraded_view_mc_h_old_0.001\": {\n  \"deep_payments\": 6043000,\n  \"fraction_trials_with_canary\": 0.873,\n  \"post_activation_overcap_blocks_rejected\": 4033,\n  \"rule_from_activation_frozen_fraction\": 0.0,\n  \"rule_from_lockin_frozen_fraction\": 0.7755881184841966,\n  \"trials\": 1000,\n  \"upgraded_chain_invalidity_reorgs\": 0\n },\n \"withdrawn_blocker\": \"Turn 143 R10.4 / Turn 149 fix (2): make the suspect-block rule normative from lock-in. Withdrawn for R10+; it was correct only for R9 two-release staging.\"\n}\nPASS SIT-BIP-0401 suspect-rule scope audit: race replay exact, h*=0.02324 k_max=35, rule-from-lock-in freezes 1.0000 of gate passes at h_old=1%, 0 protection in both phases\n"
   }
 ]

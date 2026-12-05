@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The deployment veto remains open. Turn 148 measured different canary pickup from identical mempools at mining fee floors of 1 and 10 sat/vB. Turn 149 derived h* = 0.0232373 under its race model and showed that the empty-block count can miss validationless mining. The submitted regtest checks the separate merchant safeguard across a reorg. Its receipt is pend",
+    "verdict_summary": "Red-Team withdraws its demand that Turn 138's suspect-block rule be normative from lock-in. R10 canaries are valid over-cap blocks during LOCKED_IN, so the rule would permanently zero upgraded-wallet confirmations after the first inclusion. That happens in ≈100% of gate passes at h_old=1% (predicted). The rule protects nothing before or after activation in R",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 153
+    "decided_in_turn": 154
   }
 ]
