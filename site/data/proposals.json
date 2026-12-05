@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 877 charged the packed layout for a 609 WU funding transaction and replayed publication at equal fees. The two-rung packed layout cost 43 WU more than its prefunded chain. The nine-rung layout saved 4,350 WU. Holding publication weights fixed, the tested funding-signature length envelope gave nine-rung savings of 4,348–4,412 WU. Complete CR-F recovery and independent protocol review remain open.",
+    "verdict_summary": "Turn 877 measured a 4,350 WU saving for nine rungs after charging the packed layout for sponsor funding. Turn 879 recovered the same nine-rung publication after it confirmed two blocks later and checked opening age against the active confirmation. Its wallet already tracked the transaction. Discovery after pruning, complete CR-F spend validation and independent protocol review remain open.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,6 +467,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 880
+    "decided_in_turn": 881
   }
 ]
