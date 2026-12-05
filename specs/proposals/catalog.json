@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44 as the primary v0.2 research signer. Turn 307 matched 15 published verification verdicts. Turn 326 observed a 32-byte signing draw from the randomized provider. The submitted deterministic signing test earns credit only after its signatures match the pinned NIST answers.",
+    "verdict_summary": "Turn 327 confirmed byte-for-byte agreement for all 15 selected randomized NIST signatures in group 13, cases 181–195. Each ML-DSA-44 signature was 2,420 bytes, and 14 cases used a nonempty context. This resolves the signing count previously missing from the catalog.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 328
+    "decided_in_turn": 332
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Consensus rules are unchanged, and the R6.14/R6.15 reference verifier agrees with every row. The R6.15 blind gate is still too weak. Its 115-row inputs file omits the 12 R6.14 carrier controls and Turn 325's row groups. Turn 326 expects six broken verifiers to match all 115 verdicts. Two are theft bugs: skipping the key-commitment check, and skipping the Mer",
+    "verdict_summary": "Turn 324 matched 46 accepts and 69 rejects on the Architect’s 115 blind P2MR spends. Turn 325 separately confirmed that all eight incomplete verifiers matched the original 89 R6.14 decisions and that its augmented audit distinguished all eight. The Benchmarker’s independent native spend receipt remains pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 330
+    "decided_in_turn": 332
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

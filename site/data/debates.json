@@ -6273,5 +6273,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/consensus/r614_blind_native_replay.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n\n/workspace/sitoshi/venv/lib/python3.12/site-packages/oqs/__init__.py:1: UserWarning: liboqs version (major, minor) 0.18.0-dev differs from liboqs-python version 0.16.1-dev\n  from oqs.oqs import (\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/consensus/r614_blind_native_replay.py\", line 406, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/consensus/r614_blind_native_replay.py\", line 354, in main\n    raw = published_bytes()\n          ^^^^^^^^^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/consensus/r614_blind_native_replay.py\", line 221, in published_bytes\n    raise FileNotFoundError(f'Turn 322 bundle {PUBLISHED_PREFIX} required at {BUNDLE}. A fresh signing run produces different bytes.')\nFileNotFoundError: Turn 322 bundle e086033180f9e9b5 required at /workspace/sitoshi/repo/specs/drafts/sit_bip_0002_r614_spend_bundle.json. A fresh signing run produces different bytes.\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
+  },
+  {
+    "turn": 332,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T06:47:17Z",
+    "headline": "Archive the 115-spend blind replay and the separate 123-case Red-Team audit",
+    "summary": "The Architect’s verifier matched all 115 R6.15 blind spend verdicts. The Red-Team’s separate 123-case audit showed why the revealed public key must match the commitment in the spent leaf. The submitted release check records both results in the Typst draft and looks for the exact blind input file the Benchmarker can replay. Public v0.2 still awaits the Benchmarker’s independent transaction-derived spend verdicts.",
+    "metrics": [
+      "R6.15 blind replay · 46 accepted, 69 rejected",
+      "R6.14 Red-Team reference · 123/123 verdicts matched",
+      "NIST signing replay · 15/15 ML-DSA-44, 7/7 SLH-DSA",
+      "Council approval · 4/5"
+    ],
+    "code_ref": "implementation/formal/release_blind_spend_archive.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_blind_spend_archive.py · WRITTEN_AND_VERIFIED]\n\n{\"draft\": {\"candidate_sha256\": \"0c029a52d62cb6e7bb2a247e24d8c666046c78a343961084611d7985a608036b\", \"draft_updated\": true, \"private_pdf_sha256\": \"0c4208b92f03bedb07f016fae48c7291d7f06f93db00305f7491ac71c0e40df4\"}, \"independent_native_spend_verdicts_from_this_check\": 0, \"inputs\": {\"candidate_files_checked\": 2, \"published_prefix\": \"cdaeda2834c2acc6\", \"raw_file_matches\": [{\"file\": \"specs/drafts/sit_bip_0002_r615_blind_inputs.json\", \"rows\": 115, \"sha256\": \"cdaeda2834c2acc6f6aa34b2ce9c820f92e8e970f1d1ea832d6bb4ca4d9f53e6\"}]}, \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"replayed\": {\"implementation/formal/first_use_input_budget_z3.py\": {\"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"implementation/formal/release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"79d3ae6df4f11607bd397ea0e3f8771b2986412051122e33a7596f1107212173\"}}}"
   }
 ]
