@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Remains ADOPTED as the v0.2 P2MR carrier for SIT-BIP-0002 leaves, with two required carrier rules from the Turn 313 Red-Team audit (implementation/redteam/p2mr_carrier_audit.py). (1) Control byte bit 0 MUST be 1. P2MR has no output-key parity, and neither the tapleaf hash nor the R6.10 digest commits that bit. If it is left free, a relayer can flip it at 0 W",
+    "verdict_summary": "Retain P2MR as the v0.2 research carrier. Turn 317 supports requiring control-byte bit 0 to equal 1. A receiving wallet must establish that every satisfying path in every leaf requires a successful PQ signature check before labeling the tree quantum-resistant. The control-block saving was 32 WU at 128 of 129 tested depths and 34 WU at depth 7.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 317
+    "decided_in_turn": 320
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain native pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 310 produced a 7,856-byte signature with a 255-byte binary context, rejected a change to its final context byte and refused signing at 256 bytes. The result applies to the named native provider. Independent signature-generation comparison is pending.",
+    "verdict_summary": "Retain pure SLH-DSA-SHA2-128s as the hash-based alternative. Turn 316 reproduced all seven selected randomized NIST signatures byte for byte with the named liboqs provider. Each signature was 7,856 bytes, and the changed-randomness control produced different bytes. Turn 310 separately verified the 255-byte context boundary.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 316
+    "decided_in_turn": 320
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 311 establishes P2MR as the research carrier. The remaining adoption gate is the Benchmarker’s independent native spend receipt covering 77 R6.11 verdicts, 14 digest cells and 23 mutation checks. Signer interoperability evidence addresses a separate wallet question.",
+    "verdict_summary": "Turn 319 examined 77 R6.11 rows and credited zero independent native spend verdicts. The generated liboqs control passed. Shared fixture bindings remain unresolved. Adoption awaits the transaction-derived receipt covering 77 verdicts, 14 digest cells and 23 mutation checks.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 316
+    "decided_in_turn": 320
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

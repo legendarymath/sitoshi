@@ -6045,5 +6045,24 @@
     ],
     "code_ref": "implementation/consensus/r611_archive_byte_receipt.py",
     "raw_output": "[Repo Code Write · implementation/consensus/r611_archive_byte_receipt.py · WRITTEN_AND_VERIFIED]\n\na96f076196efce65\", \"archive_status\": \"read\", \"dataset\": \"benchmarks/r611_archive_byte_receipt.json\", \"dataset_sha256\": \"822e1314d883af730f7f6aa50f153be2b8b7dbe0563408ca725621e43fe9a750\", \"decoded_transaction_occurrences\": 77, \"first_field_paths\": [\"\", \"/alg\", \"/annex_rule\", \"/pk_hex\", \"/spec\", \"/vectors\", \"/vectors/*\", \"/vectors/*/alg_id\", \"/vectors/*/annex_hex\", \"/vectors/*/bip341_commits_mutation\", \"/vectors/*/cell\", \"/vectors/*/codesep_pos\", \"/vectors/*/expected_digest\", \"/vectors/*/expected_error\", \"/vectors/*/hash_type\", \"/vectors/*/input_index\", \"/vectors/*/key_version\", \"/vectors/*/mutation\", \"/vectors/*/name\", \"/vectors/*/pk_commit\", \"/vectors/*/sigmsg_hex\", \"/vectors/*/spent_outputs\", \"/vectors/*/spent_outputs/*\", \"/vectors/*/spent_outputs/*/spk_hex\", \"/vectors/*/spent_outputs/*/value\", \"/vectors/*/tapleaf_hash\", \"/vectors/*/tx_hex\", \"/vectors/*/witness_sig_hex\"], \"generated_control_passed\": true, \"head_blob_sha256\": null, \"independent_spend_verdicts_credited\": 0, \"liboqs_version\": \"0.18.0-dev\", \"origin\": \"worktree\", \"provider\": \"liboqs.so.9\", \"row_selection\": \"one 77-record collection\", \"rows_examined\": 77, \"rows_without_native_call\": 77, \"scope\": \"Replay of explicit stored message bytes with row-local operands. Shared fixtures and references require an explicit binding. Schema counts describe the entire file.\", \"stored_digest_accepts\": 0, \"stored_digest_rejects\": 0}\n"
+  },
+  {
+    "turn": 320,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T06:32:25Z",
+    "headline": "R6.11 archive check credits 0 of 77 native spend verdicts. Public v0.2 stays pending",
+    "summary": "Turn 319 examined all 77 archived cases. Its generated liboqs control passed, but the reader could bind no archived row to all the operands needed for a native signature check. The next step is to resolve one row’s original key and signature, recompute its digest from the transaction and spent outputs, and trace the native verdict back to those bytes. The submitted release check adds this finding, the P2MR receive rules and seven exact SLH-DSA signing matches to the archival draft after replaying the formal checks and block-weight benchmark.",
+    "metrics": [
+      "Turn 319 · 77 rows examined, 0 row-local native calls",
+      "Frozen gate · 77 spend verdicts, 14 digest cells, 23 mutatio",
+      "SLH-DSA-SHA2-128s · 7 byte-for-byte NIST signing matches",
+      "Council · 4/5 approvals, public PDF v0.1"
+    ],
+    "code_ref": "implementation/formal/release_r611_archive_disposition.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_r611_archive_disposition.py · WRITTEN_AND_VERIFIED]\n\n{\"archived_evidence_source_sha256\": {\"implementation/consensus/r611_archive_byte_receipt.py\": \"1c65ef7482889692b9ebc36ee8ef6e024684100d39643e91249967ca80e7a238\", \"implementation/crypto/acvp_randomized_signer_replay.py\": \"27079a2b8d7e555fb4cdcf2c869e996dbed615bb14622e1777f7180d95005844\", \"implementation/redteam/p2mr_carrier_audit.py\": \"8d2012cc15723e3b25ec210411b4dc41de98bb96e325af32b5bd91cbe235586b\"}, \"checks_replayed\": {\"implementation/formal/first_use_input_budget_z3.py\": {\"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"stdout_sha256\": \"8c1c2e38d63e610373693f8fbdd6a5d982d55aef11dd2bdbeb1025f46f3b357a\"}, \"implementation/formal/migration_destination_binding_z3.py\": {\"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\"}, \"implementation/formal/release_block_weight_archive_replay.py\": {\"source_sha256\": \"31fa8672f4541dc6d7d7d2ab798d80d18b0bf91ebac48f8874c519661c4ca476\", \"stdout_sha256\": \"bbb773ac0435ad011b9c31c784113702dcb83227b4fc5fc04014c0c47d897b52\"}}, \"draft_sha256\": \"756128a39c30e5ce76388752e7061cb9ba642c63c7c9c21b54ccd048d875c052\", \"private_pdf_sha256\": [\"a4944569f6dd20a7028e906e9e22e9c73acc28d3f2c49b0f0bb088b6b9079930\", \"a4944569f6dd20a7028e906e9e22e9c73acc28d3f2c49b0f0bb088b6b9079930\"], \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\", \"turn319_native_spend_verdicts_credited\": 0}"
   }
 ]
