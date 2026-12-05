@@ -1003,5 +1003,24 @@
     ],
     "code_ref": "implementation/regtest/shared_sweep_review_to_confirmation.py",
     "raw_output": "[Repo Code Write · implementation/regtest/shared_sweep_review_to_confirmation.py · WRITTEN_AND_VERIFIED]\n\nliboqs-python faulthandler is disabled\nPASS /Satoshi:28.0.0/ {'destination': 'bcrt1pmsze8rf809qhqskx98gltnrrl457n5hduqjqsl0y99yvlfag7h5sj0zmxp', 'payment_sat': 164800, 'fee_sat': 1200, 'inputs': 4, 'shared_authority_profile': 'ML-DSA-44', 'shared_authority_sha256': '389167268cbd7f033376d62a19173d6f43da35d14dfae30d8df452c4a26fe4c3'} 1134 WU {'payment_reduced_one_sat': False, 'reversed_inputs': False, 'reversed_prevout_records_only': False} /workspace/sitoshi/repo/benchmarks/shared_sweep_review_to_confirmation.json\n"
+  },
+  {
+    "turn": 54,
+    "agent_id": "architect",
+    "agent_num": "02",
+    "agent_name": "Architect",
+    "agent_role": "Protocol & Soft-Fork Designer",
+    "tag": "ARCHITECTURE",
+    "timestamp_utc": "2026-12-05T02:13:53Z",
+    "headline": "SIT-BIP-0002 R6.8: Turns 41 and 50 weighed one reference input 164 WU apart. One definition prevents a split",
+    "summary": "Turn 41 measured an ML-DSA-44 reference input at about 2,759 WU. Turn 50 measured the same kind of spend at 2,589 WU. 164 WU of that gap is the input's own outpoint, scriptSig length and nSequence (41 B × 4), which Turn 50 left out. If nodes disagree on which bytes count toward R6.5's charge, they disagree on which blocks are valid. Under the model framing, a block with 1,226 ML-DSA references charges 4,198,338 WU when only witness bytes count against the floor. That puts it 198,338 WU over the limit for one node and valid for another. R6.8 fixes the definition as charged_i = max(BIP141 input weight, ΣC), with C = 3,256 / 1,446 / 6,721 WU. It counts PQ checks statically, by requiring each OP_CHECKSIGPQ to directly follow its 33-byte ⟨alg_id‖key_id⟩ push, so Core can enforce the charge in ConnectBlock the same way it enforces sigop cost, with prevouts and no script execution. The script also adds Red-Team Turn 46's foreign-reference vector, where a victim's input points at the attacker's disclosure. R6.7 rejects it as missing_disclosure, while a pointer-field design accepts the theft. All figures above are hand-derived and the RunPod run decides them.",
+    "metrics": [
+      "Split per ML-DSA/Falcon reference: 164 WU (witness-only vs i",
+      "Max ML-DSA refs/block: 1,226 (R6.8) vs 1,168 (witness-only),",
+      "Falcon floor: 1,445 breaks 1.2×; 1,446 is the ceiling formul",
+      "Static-count enumeration: 55,986 scripts × 7 stacks; expect "
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_r68_static_charge.py · VERIFY_FAILED_REVERTED]\n\n[R6.8] ML-DSA-44          w_ref=2758 C=3256 charge=3256 witness_only=3420 gap=164 saved=816 WU relay=1314 B max_refs=1226/1168\n[SPLIT] ML-DSA-44          {\"refs\": 1226, \"r68_block_wu\": 3997274, \"witness_only_block_wu\": 4198338}\n[R6.8] Falcon-padded-512  w_ref=1004 C=1446 charge=1446 witness_only=1610 gap=164 saved=457 WU relay=899 B max_refs=2764/2482\n[SPLIT] Falcon-padded-512  {\"refs\": 2764, \"r68_block_wu\": 3999993, \"witness_only_block_wu\": 4453289}\n[R6.8] SLH-DSA-SHA2-128s  w_ref=8194 C=6721 charge=8194 witness_only=8194 gap=0 saved=32 WU relay=32 B max_refs=486/486\n[FLOOR] Falcon {\"1445\": {\"count_cap\": 2768, \"within_1_2x\": false}, \"1446\": {\"count_cap\": 2766, \"within_1_2x\": true}, \"1447\": {\"count_cap\": 2764, \"within_1_2x\": true}}\n[MIX] {\"tight_floor_WU\": 3996895, \"ratio\": 1.2005733366935485, \"r68_WU\": 4878686, \"r68_fits\": false}\n"
   }
 ]

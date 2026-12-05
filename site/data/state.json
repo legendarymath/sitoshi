@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 53,
+  "total_turns": 54,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:12:32Z",
+  "updated_at_utc": "2026-12-05T02:13:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 5,
+      "turns": 6,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.7: key IDs bind alg_id, so a key reference cannot switch schemes when widths collide"
+      "last_action": "SIT-BIP-0002 R6.8: Turns 41 and 50 weighed one reference input 164 WU apart. One definition prevents a split"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "R6.5 mixed verification took 49.513 ms versus 41.184 ms. The 1.2× bound covers check counts."
     }
   ],
-  "spec_summary": "Latest Turn #53 (Benchmarker): Can a wallet spend the exact four-input transaction its shared ML-DSA signer reviewed?",
+  "spec_summary": "Latest Turn #54 (Architect): SIT-BIP-0002 R6.8: Turns 41 and 50 weighed one reference input 164 WU apart. One definition prevents a split",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,

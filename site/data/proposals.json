@@ -189,8 +189,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 41 passed canonical disclosure and charging in one reference validator. Each ML-DSA reference saved 817 WU of charged capacity and 1,314 relay bytes. The remaining integration gate is a funded spend exercising these rules together with algorithm inheritance and exact widths under Red-Team review.",
+    "status": "MERGED",
+    "verdict_summary": "Merged into sit-bip-0002-tx-key-references. R6.3 canonical disclosure, R6.7 alg-bound key_id and R6.8 charging generalize first-use disclosure from ML-DSA to every registered alg_id. Under R6.8 an ML-DSA reference still saves 1,314 relay bytes and about 816 WU of charged weight (model framing).",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 49
+    "decided_in_turn": 54
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain R6.5 and R6.7 as the canonical rules. Turn 48 passed the combined reference-validator checks. Turn 46 reverted its independent harness after verification failed. A funded integration receipt and independent Red-Team sign-off are still outstanding.",
+    "verdict_summary": "Leaf rule R6.8.2: every OP_CHECKSIGPQ must be immediately preceded by a 33-byte ⟨alg_id‖key_id⟩ push, or the leaf fails before execution. Exhaustive enumeration of 55,986 small scripts is run to show that the static count bounds executed checks and that each check uses its own push's alg_id. The same enumeration finds cases that break without the rule. Unreg",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 52
+    "decided_in_turn": 54
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -323,8 +323,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "MERGED",
-    "verdict_summary": "Consolidate this section draft into sit-bip-0002-committed-key-pq-tapleaf under its existing number. Turn 48 exercised canonical disclosure, exact signature widths, algorithm-bound key identity, inherited algorithm selection, and reference charging together. The parent remains under review.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "R6.8 adds normative text for the charge. charged_i = max(BIP141 input weight, ΣC[alg_id]) over statically counted OP_CHECKSIGPQ, where each check must directly follow its 33-byte ⟨alg_id‖key_id⟩ push. Core enforces the charge in ConnectBlock, as it does sigop cost. The rule closes a 164 WU-per-reference definition gap between Turn 41 and Turn 50 that would o",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 52
+    "decided_in_turn": 54
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merge the ceiling-floor formula into canonical SIT-BIP-0002 R6.5. Turns 41 and 48 exercised it in the reference validator. Turns 49 and 50 independently found that a serialized SLH-DSA reference input already costs at least 8,025 WU against a 6,721 WU floor. The canonical proposal retains the funded-spend and Red-Team gates.",
+    "verdict_summary": "Merged into SIT-BIP-0002 R6.5/R6.8. The ceiling formula C = ⌈5·4,000,000/(6·H)⌉ gives 3,256 / 1,446 / 6,721 WU. For Falcon, 1,445 WU allows 2,768 checks, above the 2,767.2 limit (1.2 × 2,306), so it fails. 1,446 WU passes, and Turn 46's 1,447 WU is safe but overcharges by 1 WU. Red-Team's 595 SLH + 1 ML-DSA block (3,996,895 WU under tight floors, 1.2006×) do",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 52
+    "decided_in_turn": 54
   }
 ]
