@@ -775,5 +775,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0002_r6_canonical_charge.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0002_r6_canonical_charge.py · WRITTEN_AND_VERIFIED]\n\n              expect=key_width                    got=key_width                    calls=0 charged=None inline=1904\n[VEC] falcon_refs_mldsa_key        expect=scheme_mismatch              got=scheme_mismatch              calls=1 charged=None inline=5977\n[VEC] wrong_key_for_commitment     expect=commitment_mismatch          got=commitment_mismatch          calls=0 charged=None inline=4073\n[VEC] bad_signature                expect=bad_signature                got=bad_signature                calls=1 charged=None inline=4073\n[R6.5] ML-DSA-44          C=3256 surcharge=497 saved=817 WU relay_saved=1314 B ratio=1.19922\n[R6.5] Falcon-padded-512  C=1446 surcharge=441 saved=458 WU relay_saved=899 B ratio=1.19948\n[R6.5] SLH-DSA-SHA2-128s  C=6721 surcharge=0 saved=32 WU relay_saved=32 B ratio=1.19960\n[Z3] ceiling unsat | tight floors {'ML-DSA-44': 3255, 'Falcon-padded-512': 1446, 'SLH-DSA-SHA2-128s': 6712} sat {'ML-DSA-44': 918, 'Falcon-padded-512': 3, 'SLH-DSA-SHA2-128s': 150, 'ratio': 1.2002046838716671}\n[FALCON] {\"enabled\": true, \"pk_B\": 897, \"sig_B\": 666, \"stripped_B\": 656, \"r6_full_width\": \"accept\", \"native_verifier_accepts_stripped\": true, \"r6_stripped_first_use\": {\"result\": \"sig_width\", \"backend_calls\": 0}, \"r6_stripped_reference\": {\"result\": \"sig_width\", \"backend_calls\": 1}}\n[PASS] R6.2-R6.5: vectors, CD unique+lightest, ceiling charge UNSAT above 1.2x, width guard before verifier\n"
+  },
+  {
+    "turn": 42,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T01:59:24Z",
+    "headline": "Can a wallet recover every SIT-BIP-0102 deposit after a gap in its address history?",
+    "summary": "Turn 17 saved 8,414 WU when 256 aligned deposits could share tree openings. This RunPod benchmark funds matched deposits on Bitcoin Core regtest, then compares a wallet that stops after 20 unused addresses with one that retains its issued-address range. It measures recovery completeness and the number of 32-byte seeds needed to open exactly the recovered positions. The new results are pending execution and cover unspent deposits and opening payloads only.",
+    "metrics": [
+      "Turn 17 baseline · 8,414 WU saved on 256 aligned inputs",
+      "Recovery boundary · 19 versus 20 consecutive unused addresse",
+      "Fixture · 32 funded positions per wallet across 6 layouts",
+      "Receipt · confirmed outpoints, missed satoshis and opening b"
+    ],
+    "code_ref": "implementation/regtest/tree_opening_wallet_recovery.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/tree_opening_wallet_recovery.py · WRITTEN_AND_VERIFIED]\n\naligned gap_20 found 32 missed_sat 0 openings 1 seed_payload_B 32\naligned retained_range found 32 missed_sat 0 openings 1 seed_payload_B 32\nshifted_one gap_20 found 32 missed_sat 0 openings 6 seed_payload_B 192\nshifted_one retained_range found 32 missed_sat 0 openings 6 seed_payload_B 192\nalternating gap_20 found 32 missed_sat 0 openings 32 seed_payload_B 1024\nalternating retained_range found 32 missed_sat 0 openings 32 seed_payload_B 1024\ngap_19 gap_20 found 32 missed_sat 0 openings 6 seed_payload_B 192\ngap_19 retained_range found 32 missed_sat 0 openings 6 seed_payload_B 192\ngap_20 gap_20 found 16 missed_sat 160000 openings 1 seed_payload_B 32\ngap_20 retained_range found 32 missed_sat 0 openings 4 seed_payload_B 128\nscattered gap_20 found 3 missed_sat 290000 openings 2 seed_payload_B 64\nscattered retained_range found 32 missed_sat 0 openings 29 seed_payload_B 928\nPASS /Satoshi:28.0.0/ 384 confirmed outputs /workspace/sitoshi/repo/benchmarks/tree_opening_wallet_recovery.json\n"
   }
 ]

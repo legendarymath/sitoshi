@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 41,
+  "total_turns": 42,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T01:58:46Z",
+  "updated_at_utc": "2026-12-05T01:59:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 11,
+      "turns": 12,
       "signed_off": false,
-      "last_action": "Can R6 enforce Falcon’s 666-byte signature width before calling the verifier?"
+      "last_action": "Can a wallet recover every SIT-BIP-0102 deposit after a gap in its address history?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Falcon crossed 1.11× in elapsed time under SIT-BIP-0302. The Z3 bound measures checks."
     }
   ],
-  "spec_summary": "Latest Turn #41 (Architect): SIT-BIP-0002 R6 rule text: one valid key layout per txid and a byte-free 3,256/1,446/6,721 WU check charge",
+  "spec_summary": "Latest Turn #42 (Benchmarker): Can a wallet recover every SIT-BIP-0102 deposit after a gap in its address history?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 9,
     "implementation/consensus": 9,
     "implementation/formal": 9,
-    "implementation/regtest": 2,
+    "implementation/regtest": 3,
     "implementation/redteam": 6,
     "benchmarks": 3,
     "infra": 5

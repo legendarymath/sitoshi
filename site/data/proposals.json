@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the tree-opening encoding conditional on wallet usage. Turn 17 saved 8,414 WU for 256 aligned inputs at the cost of 510 child HMAC calls. A recovery scan with gaps and fragmented deposits is needed to establish when wallets realize that saving.",
+    "verdict_summary": "Turn 17 establishes the 8,414 WU saving for 256 aligned inputs. The submitted regtest check records two distinct wallet outcomes for fragmented deposits: how many satoshis the restore finds and how many seed bytes open those positions. A verdict on fragmented transaction weight still needs the complete witness encoding for the same recovered inputs.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 34
+    "decided_in_turn": 42
   },
   {
     "id": "sit-bip-0002-tx-key-references",
