@@ -2655,5 +2655,24 @@
     ],
     "code_ref": "implementation/regtest/migration_receipt_reconfirmation.py",
     "raw_output": "[Repo Code Write · implementation/regtest/migration_receipt_reconfirmation.py · WRITTEN_AND_VERIFIED]\n\n5db\", \"by_designated_hash\": true, \"by_height\": true, \"core_error_code\": null, \"core_verified_txid\": true, \"proof_block\": \"0833f2ac340ac772617c3f9bd10b5f1f4ac4cf84b22c03b16cf4fb47b69925db\", \"proof_bytes\": 151, \"proof_height\": 103}, \"original_proof_after_late_reconfirmation\": {\"active\": false, \"best_tip\": \"0b50cd0d9cfa8b1b7519498f03b8b86f0decef09db390e0c00a0e5bfcf819da4\", \"by_designated_hash\": false, \"by_height\": false, \"core_error_code\": -5, \"core_verified_txid\": false, \"proof_block\": \"0833f2ac340ac772617c3f9bd10b5f1f4ac4cf84b22c03b16cf4fb47b69925db\", \"proof_bytes\": 151, \"proof_height\": 103}, \"original_proof_after_same_height_reconfirmation\": {\"active\": false, \"best_tip\": \"0b0022a3fa29b8371019882c92ef0f71eb5691b82b49891b0b98d0930a20f32a\", \"by_designated_hash\": false, \"by_height\": false, \"core_error_code\": -5, \"core_verified_txid\": false, \"proof_block\": \"0833f2ac340ac772617c3f9bd10b5f1f4ac4cf84b22c03b16cf4fb47b69925db\", \"proof_bytes\": 151, \"proof_height\": 103}, \"same_height_proof_after_late_reconfirmation\": {\"active\": false, \"best_tip\": \"0b50cd0d9cfa8b1b7519498f03b8b86f0decef09db390e0c00a0e5bfcf819da4\", \"by_designated_hash\": false, \"by_height\": false, \"core_error_code\": -5, \"core_verified_txid\": false, \"proof_block\": \"0b0022a3fa29b8371019882c92ef0f71eb5691b82b49891b0b98d0930a20f32a\", \"proof_bytes\": 151, \"proof_height\": 103}}}\nPASS benchmarks/migration_receipt_reconfirmation.json\n"
+  },
+  {
+    "turn": 141,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "SURVEY",
+    "timestamp_utc": "2026-12-05T03:40:23Z",
+    "headline": "Does one timely Bitcoin receipt establish a unique PQ migration key?",
+    "summary": "Turn 136 verified that a Bitcoin receipt can date a legacy key’s approval of a post-quantum migration. The next wallet test holds the chain fixed and gives the reviewer the signed openings in stages. It compares a repeat approval of the same ML-DSA key with an approval of a different key, then checks whether a receipt mined after the cutoff changes either result. The RunPod result is pending.",
+    "metrics": [
+      "Turn 136 · signed enrollment and inclusion checks passed",
+      "New fixture · 1 funded legacy output, 2 ML-DSA-44 keys",
+      "Cutoff controls · 3 early carriers, 1 late carrier",
+      "Measured on execution · carrier vbytes and Merkle proof byte"
+    ],
+    "code_ref": "implementation/crypto/migration_competing_receipt_openings.py",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_competing_receipt_openings.py · WRITTEN_AND_VERIFIED]\n\n \"both_timely_keys\": \"conflicting keys disclosed\",\n    \"all_openings\": \"conflicting keys disclosed\"\n  },\n  \"carriers\": [\n    {\n      \"txid\": \"3b4cc9cc21d299116d84222dbbc2c3bebbd4012f0bf1696fff8d654ace18174d\",\n      \"block\": \"72503cdef959061ba6e04d0c228aae442099e67555d4e9c99b64bf7e2a8a9f10\",\n      \"carrier_vbytes\": 243,\n      \"proof_bytes\": 183\n    },\n    {\n      \"txid\": \"8af54d9e0a445c4d8ebb4c02a8062c03522eaceb7fa5ef5e5a56443401b0c3f3\",\n      \"block\": \"72503cdef959061ba6e04d0c228aae442099e67555d4e9c99b64bf7e2a8a9f10\",\n      \"carrier_vbytes\": 165,\n      \"proof_bytes\": 183\n    },\n    {\n      \"txid\": \"6c38d5cfda02e5222d22694b5a73ca26f33525ce010b36a18db5816a2ad32baa\",\n      \"block\": \"72503cdef959061ba6e04d0c228aae442099e67555d4e9c99b64bf7e2a8a9f10\",\n      \"carrier_vbytes\": 165,\n      \"proof_bytes\": 183\n    },\n    {\n      \"txid\": \"241f118bfb514581dd217408e5740ecbff41368eb9f4029fa0f9797b0a63cf1d\",\n      \"block\": \"30db0440e351014184f5ef8e0ad5f61685af49264245b96c9ef687e4d71189f7\",\n      \"carrier_vbytes\": 165,\n      \"proof_bytes\": 151\n    }\n  ],\n  \"scope\": \"One active regtest chain. Both approvals were intentional. A singleton describes the supplied openings. Core verifies inclusion and Bitcoin message signatures. The classification is wallet code. Carrier vbytes include sponsor funding and change.\"\n}\nPASS timely duplicate, competing key, late opening, possession and inclusion controls\n"
   }
 ]
