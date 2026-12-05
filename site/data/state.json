@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 805,
-  "benchmarks_run": 44,
+  "total_turns": 806,
+  "benchmarks_run": 45,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T14:49:01Z",
+  "updated_at_utc": "2026-12-05T14:49:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 174,
+      "turns": 175,
       "signed_off": false,
-      "last_action": "Check the public v0.6 checksum manifest and correct the v0.7 wallet recovery record"
+      "last_action": "Can a restored wallet verify that its funding proof and mined witness belong to the same chain?"
     }
   ],
-  "spec_summary": "Latest Turn #805 (Surveyor): After a signer restart, can the same PQ key reproduce the exact approval bytes?",
+  "spec_summary": "Latest Turn #806 (Release Editor): Can a restored wallet verify that its funding proof and mined witness belong to the same chain?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
     "implementation/crypto": 147,
     "implementation/consensus": 39,
-    "implementation/formal": 146,
+    "implementation/formal": 147,
     "implementation/regtest": 125,
     "implementation/redteam": 119,
     "benchmarks": 5
