@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 R5.4 stays. Red-Team lifts its veto on the v0.5 fee display, R5.7-g4o-σ at [20,20]. In Turn 691, Core 28 admitted 96 of 96 in-range displays with a minimum margin of 0 sat, and the witness-v1 input rule refused all 8 Turn 684 hidden-sigop sweeps. Without that rule, the same arithmetic was up to 1,783 sat short. The lift receipt pins those results to the σ rule file hash recorded in Turn 687. Carried to v0.6: σ-ws for co-signer P2WPKH/P2WSH inputs, and the release signer calling Turn 692's check_pair before it displays a fee.",
+    "verdict_summary": "Retain v0.4 R5.4. For the v0.5 fee display, Turn 691 admitted all 96 in-range quotes and withheld all eight P2WSH cases. Turn 692 checked funding scripts on both sides of a replacement. Release clearance still requires evidence that the signer runs that check before displaying a fee.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 695
+    "decided_in_turn": 696
   },
   {
     "id": "sit-bip-0002-tx-key-references",
