@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 128 passed the fresh mnemonic enrollment and recovery challenge, including wrong-passphrase and changed-message controls. The independent step was mnemonic stretching. Both processes shared child derivation and the PQ backend. Target-device signing measurements remain open.",
+    "verdict_summary": "Turn 128 passed the fresh mnemonic enrollment, recovery and challenge checks. Its two stretching implementations shared normalization, child derivation and the PQ backend. The receipt covers the tested host profile. Hardware-signer measurements and compatibility with earlier wallet profiles remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 136
+    "decided_in_turn": 137
   },
   {
     "id": "stark-sig-aggregation",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team accepts R8's impossibility result and reproduces its mean depth 1/(1−2h) and P(depth≥6)=3.409e-05 at h=5%. The residual is still unclosed. Injected over-cap spends cost nothing on the valid chain, so they can be retried in every old-miner block. An old-node depositor crediting after 6 confirmations then loses with ≈8.6%/yr at h=5% and ≈99%/yr at h=1",
+    "verdict_summary": "Turn 133 verified the 1 BTC cap on a Stage-P miner’s own template. Record parent selection as an open deployment condition before using the pre-policy hash share for subsequent steps of the reorg calculation. The independent replay and parent-selection check await a RunPod receipt.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 134
+    "decided_in_turn": 137
   }
 ]
