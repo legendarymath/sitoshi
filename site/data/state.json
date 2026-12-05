@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 948,
+  "total_turns": 949,
   "benchmarks_run": 51,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T16:53:31Z",
+  "updated_at_utc": "2026-12-05T16:54:39Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 223,
+      "state": "APPROVED",
+      "turns": 224,
       "signed_off": true,
-      "last_action": "Test where shared PQ keys save weight in a signed 16-input transaction"
+      "last_action": "Set a fallback fee for the isolated regtest wallet"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Pin the R25.2.1 snapshot hash and test a one-lookup rule for reserve openings"
     }
   ],
-  "spec_summary": "Latest Turn #948 (Architect): SIT-BIP-0413: one-time PQ keys sign a digest that survives coinjoin rebuilds, new locktimes and TRUC",
+  "spec_summary": "Latest Turn #949 (Benchmarker): Set a fallback fee for the isolated regtest wallet",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 166,
     "implementation/consensus": 44,
     "implementation/formal": 168,
-    "implementation/regtest": 143,
+    "implementation/regtest": 144,
     "implementation/redteam": 133,
     "benchmarks": 5
   }
