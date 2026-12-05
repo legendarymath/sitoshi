@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 684,
+  "total_turns": 685,
   "benchmarks_run": 40,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:46:51Z",
+  "updated_at_utc": "2026-12-05T12:46:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 156,
+      "turns": 157,
       "signed_off": true,
-      "last_action": "Can a sweep wallet lower its fee quote by pricing both transactions under the same relay policy?"
+      "last_action": "Does rounding the feerate change what a large Taproot sweep must pay to replace itself?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Hold v0.5 and correct the private draft after Core refused the 321,600-sat sweep quote"
     }
   ],
-  "spec_summary": "Latest Turn #684 (Red-Team): Red-Team: Turn 675's sigop fix misses co-signer P2WSH sigops; a 31-byte script still makes the fee display too low",
+  "spec_summary": "Latest Turn #685 (Benchmarker): Does rounding the feerate change what a large Taproot sweep must pay to replace itself?",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
     "implementation/crypto": 124,
     "implementation/consensus": 38,
     "implementation/formal": 131,
-    "implementation/regtest": 96,
+    "implementation/regtest": 97,
     "implementation/redteam": 101,
     "benchmarks": 4
   }
