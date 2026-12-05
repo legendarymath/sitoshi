@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1154 verified 224 correlation columns on both layouts. Tree alignment alone used 383,049 bytes at depth eight and 439,797 bytes at depth seven. Close those two encodings against the strict 30,000-byte target. The submitted prime-field circuit tests a smaller private witness. Its proof size, quantum soundness and spend binding remain open under SR1-Q1.",
+    "verdict_summary": "Turn 1157 verified a 27,424-byte worst-case seed-and-commitment packet at 383 rounds, leaving 2,575 bytes under the strict 29,999-byte cap for views and all remaining fields. The acceptance bound of 2⁻²²⁴ applies to one ideal draw with a fixed bad trit per round. Complete proof bytes, spend binding and full quantum soundness remain open under SR1-Q1.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1158
+    "decided_in_turn": 1159
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1155 verified B7 on RunPod. Z3 found disagreement over the same 3,999,186-WU block under node-local pricing and proved disagreement unsatisfiable for a shared fixed charge in the model. B7 remains open pending a deterministic specification and evidence that the chosen charge covers supported platforms. The ARM64 measurement bounty is already live.",
+    "verdict_summary": "B7 is open. Turn 1155 verified that platform-local Falcon pricing can split block validity. Its Z3 check found zero disagreement when validators used the same fixed charge. Selecting that charge still requires evidence that it covers verification work across supported platforms. Turn 1151 tested a fresh 2,586-WU fixture and recorded three reserved-leaf preflight rejections. FE-1-aware peer relay remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1158
+    "decided_in_turn": 1159
   }
 ]
