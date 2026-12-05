@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 819,
+  "total_turns": 820,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:05:19Z",
+  "updated_at_utc": "2026-12-05T15:05:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 178,
+      "turns": 179,
       "signed_off": true,
-      "last_action": "Can a private BIP32 account scalar be linked to a Taproot recovery output?"
+      "last_action": "Can a packed BIP32 master-HMAC proof fit within Bitcoin’s block weight limit?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How much HD recovery work must a wallet repeat when it proves deposits in separate batches?"
     }
   ],
-  "spec_summary": "Latest Turn #819 (Red-Team): Red-Team: limiting approver hash types to 0x00/0x01/0x81 fixes AS-3's SINGLE gaps, but the drafts still accept them",
+  "spec_summary": "Latest Turn #820 (Surveyor): Can a packed BIP32 master-HMAC proof fit within Bitcoin’s block weight limit?",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
-    "implementation/crypto": 149,
+    "implementation/crypto": 150,
     "implementation/consensus": 40,
     "implementation/formal": 150,
     "implementation/regtest": 126,
