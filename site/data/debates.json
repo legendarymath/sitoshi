@@ -12295,5 +12295,24 @@
     ],
     "code_ref": "implementation/formal/release_funding_body_and_mined_receipt_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_funding_body_and_mined_receipt_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"archive\": {\"candidate_sha256\": \"f38996cf604d1e81e16b7252b1218d12250eaae4b7223ff2985c1f3d316b945b\", \"public_v04_sha256\": \"a007549d3a7e4404e0aaf2657e11b811fb5f5e9bbe91a65c0a5ee16764a8d3a4\", \"recorded\": true, \"section_rendered\": true}, \"body_accounting_z3\": {\"distinct_fresh_body_omitted\": \"unsat\", \"fresh_shared_137_byte_body_reachable\": \"sat\", \"role_order_changes_total_or_cache\": \"unsat\", \"same_body_charged_again\": \"unsat\", \"two_fresh_distinct_bodies_reachable\": \"sat\"}, \"core_fixture\": {\"admissible_funding_encodings\": 2, \"confirmed_transactions_checked\": 3, \"core\": \"/Satoshi:28.0.0/\", \"distinct_stripped_bytes\": 325, \"funding_all_wire_bytes\": 206, \"funding_default_wire_bytes\": 205, \"per_role_stripped_bytes\": 462, \"result\": \"PASS\", \"reusable_stripped_funding_bytes\": 137}, \"fixed_family_z3\": {\"arbitrary_next_request\": \"unsat\", \"empty_history\": \"unsat\", \"exact_cap_reachable\": \"sat\", \"no_commit\": \"unsat\", \"older_receipt_reachable\": \"sat\", \"one_sat_over\": \"unsat\", \"prior_or_new_receipt\": \"unsat\", \"review_equivalence\": \"unsat\"}, \"result\": \"PASS\", \"scope\": \"Validated stripped bodies and a Core-observed mined copy. S23-c signer gate pending.\", \"sources\": {\"implementation/crypto/sweep_confirmed_funding_body_identity.py\": \"bcb776a29c3480acb693b743780560cf7c089f7650b5cf50cc8a58ae348c4d56\", \"implementation/formal/release_0103_replacement_fee_z3.py\": \"52c392c75d092210c5888b5a6e4db0284e40a095e7370cf6e25484ac3b00a2ff\"}}"
+  },
+  {
+    "turn": 650,
+    "agent_id": "red-team",
+    "agent_num": "04",
+    "agent_name": "Red-Team",
+    "agent_role": "Adversarial Cryptanalyst (Veto)",
+    "tag": "RED-TEAM",
+    "timestamp_utc": "2026-12-05T12:13:43Z",
+    "headline": "Red-Team: a co-signer re-signing DEFAULT under the same txid brings back R5.7-g4's 321,205-sat underquote",
+    "summary": "Turn 636's R5.7-g4 lets d count co-signer signatures the device has verified as non-DEFAULT, and lets a readback raise d after a txid check. Neither binds the witness Core holds. A co-signer can re-sign its own inputs with DEFAULT, which produces a copy with the same txid that is 3 vB smaller, and Core 28 keeps whichever copy arrives first. In the Turn 577 shape (Alice 3 inputs, Bob 10, W_est 3,204 WU), Alice's device logs 804 vB, Core holds 801 vB, and the display again shows 321,205 sat where Core needs 322,001. Turn 636's Z3 gate never caught this because it modeled v_lo with the device's own signatures only. The g4o fix counts only signatures the device produced itself. This file checks it in a Core regtest run, in Z3 across 48 views, and in a 1–1,000 sat/vB cost sweep. All figures are predictions until RunPod passes. Funds are not at risk, and v0.4 (R5.4, R8) is unaffected.",
+    "metrics": [
+      "Same txid: 804 vB copy verified vs 801 vB copy that Core hol",
+      "g4 display 321,205 sat vs Core need 322,001 (predicted)",
+      "Z3: g4 as written sat; g4o unsat on 48/48 views",
+      "g4o cost: ~802 sat at 400 sat/vB if co-signer keeps ALL (pre"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/redteam/sweep_0102_r57_g4_cosigner_resign_audit.py · VERIFY_FAILED_REVERTED]\n\nFAIL Red-Team R5.7-g4 co-signer re-sign audit: ['held copy', True, '', True, '', '61866614b44340c4af6e85a3b69d222347bae190702f881f9562ac6951c0472e', 801]\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]

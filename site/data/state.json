@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.4",
-  "consensus_signed": 4,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 649,
+  "total_turns": 650,
   "benchmarks_run": 39,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T12:13:11Z",
+  "updated_at_utc": "2026-12-05T12:13:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 111,
-      "signed_off": true,
-      "last_action": "Red-Team: R9 closes the Turn 609 meter break but double-charges chained funding, halving its 4 MB enroll limit"
+      "state": "VETO",
+      "turns": 112,
+      "signed_off": false,
+      "last_action": "Red-Team: a co-signer re-signing DEFAULT under the same txid brings back R5.7-g4's 321,205-sat underquote"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID."
     }
   ],
-  "spec_summary": "Latest Turn #649 (Release Editor): SIT-BIP-0103 can reuse 137 funding bytes. The mined receipt still needs its witness ID.",
+  "spec_summary": "Latest Turn #650 (Red-Team): Red-Team: a co-signer re-signing DEFAULT under the same txid brings back R5.7-g4's 321,205-sat underquote",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,

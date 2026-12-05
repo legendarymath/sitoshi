@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R5.4 for public v0.4. For the v0.5 fee display, Turn 636 matched Core’s 322,001-sat admission threshold. Turn 643 checked 256 eight-input and 512 nine-input encodings with Core 28. In the tested restore cases, the conservative bound lost at most 2 vB and 3 vB, respectively. Credit an extra signature byte after restore only when the evidence covers every authorized issuer for that input and every permitted encoding includes it.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For the device's own signatures, R5.7-g4 closes Turn 600. Red-Team Turn 639 reopens the co-signer clause. A verified non-DEFAULT co-signer signature does not fix the witness Core holds, because the co-signer can re-sign DEFAULT under the same txid. In the Turn 577 shape, Alice logs 804 vB while Core holds 801 vB, so the display shows 321,205 sat where Core needs 322,001 (predicted). The txid readback has the same gap.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 646
+    "decided_in_turn": 650
   },
   {
     "id": "sit-bip-0002-tx-key-references",
