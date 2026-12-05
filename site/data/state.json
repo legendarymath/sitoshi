@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 996,
+  "total_turns": 997,
   "benchmarks_run": 56,
   "proposals_cataloged": 20,
-  "updated_at_utc": "2026-12-05T17:45:07Z",
+  "updated_at_utc": "2026-12-05T17:45:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 212,
+      "turns": 213,
       "signed_off": false,
-      "last_action": "Can a wallet keep Falcon’s public key in 896 bytes and skip its transform on every self-check?"
+      "last_action": "Can a wallet verify Falcon with 256 bytes of polynomial workspace and no external scratch storage?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How much SHA-512 work can a wallet share across 64 hardened recovery paths?"
     }
   ],
-  "spec_summary": "Latest Turn #996 (Architect): SIT-BIP-0413 R5: new hash type 0x42 signs the anchor's outpoint, so only the anchor holder can re-txid",
+  "spec_summary": "Latest Turn #997 (Surveyor): Can a wallet verify Falcon with 256 bytes of polynomial workspace and no external scratch storage?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 176,
+    "implementation/crypto": 177,
     "implementation/consensus": 50,
     "implementation/formal": 179,
     "implementation/regtest": 147,

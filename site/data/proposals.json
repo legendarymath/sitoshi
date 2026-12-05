@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 988 returned PASS on eight Falcon-padded-512 keys. Median host verification took 590,115 ns with buffered coefficients, 5,464,837.5 ns with rereads and 40,426 ns in liboqs. Rereading requires a trusted replayable signature source. The enrolled-key experiment adds a separate first-use and repeat-use comparison. Physical signing RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 993 verified eight Falcon-padded-512 wallet keys. With an 896-byte trusted cache, each key’s median repeat verification used 12,233–13,420 fewer host CPU nanoseconds than rebuilding the cache on each call. The verifier used a 1,024-byte mutable polynomial. The striped verifier has a separate pending receipt. Physical signer RAM, signing leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 993
+    "decided_in_turn": 997
   },
   {
     "id": "ml-dsa-44",
@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 989 supersedes Turn 985’s fee bound for CH-W1. The model admits an owner fee above 6.85 times the honest fee when a child is included. CH-W2’s honest challenge measured 1,169 WU, or 293 vB. Its modeled replacement ratio can exceed 4.15 times that revised baseline and stays below 4.16 under the tested assumptions. Live relay validation and Red-Team clearance remain open.",
+    "verdict_summary": "Turn 992’s passing R5 fee model puts the owner’s worst replacement above 4.3× and below 4.4× the revised 293-vB honest challenge. Its below-4× result uses the older 336-vB R4 challenge as the denominator. Retain the veto pending independent review of R5 and a live-node relay receipt.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 995
+    "decided_in_turn": 997
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
