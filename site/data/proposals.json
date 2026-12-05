@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1200 verified the spend-bound BIP-32 master-chain-code HMAC fixture. At 383 repetitions the packed-ripple proof used 5,729,728 bytes and took a median 190.898 ms to verify, versus 56,959,808 bytes and 583.000 ms for the parallel-prefix proof. The packed proof still exceeds the 30,000-byte target. Funded-wallet linkage and quantum soundness remain open. The new carry replay benchmark has no RunPod result yet.",
+    "verdict_summary": "Keep the privacy veto open. Turn 1202 independently decoded all 2,048 wallet mask coefficients and confirmed that cloning the context and RNG reproduces the mask. Turn 1197 reported single-proof leak ranks of 1 and 2 with fresh masks. The coordinate-shift experiment tests whether the trace openings can be hidden at fixed degree. Its RunPod result and complete-transcript privacy analysis are pending.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1204
+    "decided_in_turn": 1205
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
