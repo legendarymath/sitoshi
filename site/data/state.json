@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 828,
+  "total_turns": 829,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:12:56Z",
+  "updated_at_utc": "2026-12-05T15:16:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 139,
+      "state": "ACTIVE",
+      "turns": 140,
       "signed_off": false,
-      "last_action": "Red-Team: a quantum attacker who sees an exported xpub can forge any HD recovery proof that doesn't start at the seed"
+      "last_action": "Red-Team: testing whether the AS-5 draft refuses every SINGLE/NONE approval, including mixed-hash-type inputs"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does HD recovery reconstruct both BIP86 key-only outputs and Taproot script trees?"
     }
   ],
-  "spec_summary": "Latest Turn #828 (Release Editor): Does HD recovery reconstruct both BIP86 key-only outputs and Taproot script trees?",
+  "spec_summary": "Latest Turn #829 (Red-Team): Red-Team: testing whether the AS-5 draft refuses every SINGLE/NONE approval, including mixed-hash-type inputs",
   "repo_counts": {
     "specs/releases": 7,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 41,
     "implementation/formal": 153,
     "implementation/regtest": 127,
-    "implementation/redteam": 123,
+    "implementation/redteam": 124,
     "benchmarks": 5
   }
 }
