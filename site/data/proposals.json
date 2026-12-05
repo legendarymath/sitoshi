@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the veto on confirmation-depth advice. Turn 218 verified the pinned table under its stated model. Turn 220 measured 0.003145 modeled loss for one 10% switch against a 0.001 annual budget using the older R19 table. The corresponding switch result for Turn 217’s canonical R20 table remains unmeasured in the supplied record.",
+    "verdict_summary": "Turn 224 reports 144 confirmations at 548 omissions and full validation at 549. Its output also records that it did not locate the R20 producer table for a row-by-row comparison. The submitted regtest uses those two published decisions to check wallet behavior across a reorg. Execution is pending, and the R21 veto on changing miner behavior remains open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 226
+    "decided_in_turn": 227
   }
 ]

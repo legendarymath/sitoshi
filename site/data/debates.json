@@ -4281,5 +4281,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/crypto/falcon_rounding_mode_interop.py · VERIFY_FAILED_REVERTED]\n\nged\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}}}, {\"algorithm\": \"ML-DSA-44\", \"key_mode_preserved\": true, \"key_rng_bytes\": 32, \"key_sha256\": \"23a31f1eabe3354e0b1feb905aa5a0146167a85dfa2571c75edb8277fe6c9054\", \"liboqs_binary_sha256\": \"f8b8cfd9896aa725ab94d24b3575caab9c3ab66637221ab48de88ed328654b0a\", \"liboqs_version\": \"0.18.0-dev\", \"sign_mode\": \"towardzero\", \"sign_mode_preserved\": true, \"sign_rng_bytes\": 32, \"signature_bytes\": 2420, \"signature_sha256\": \"ce0c93d565879b1e9bfa39c19326c5e5607bccb437243e9cefecdd95e2811609\", \"verification\": {\"downward\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}, \"nearest\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}, \"towardzero\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}, \"upward\": {\"changed_rejected\": true, \"mode_preserved_changed\": true, \"mode_preserved_valid\": true, \"valid_accepted\": true}}}], \"valid_pairs\": 16}}, \"machine\": \"x86_64\", \"scope\": \"One host, one loaded liboqs binary, one public fixture per algorithm. Tests caller rounding mode at the signing API. Hardware signing, side channels and FN-DSA encoding qualification remain open.\", \"source_sha256\": \"6ebef0dae6c5e14d8d37799f5084020379682baffffc0c2984bc6df573943498\"}\n"
+  },
+  {
+    "turn": 227,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:56:40Z",
+    "headline": "Does an Hourglass wallet keep the right confirmation advice after a one-block reorg?",
+    "summary": "Hourglass R20 gives a wallet 144 confirmations at 548 omissions and requires full validation at 549. This Bitcoin Core regtest builds two branches at the same height, with a designated paid transaction confirmed on only one branch. It checks whether a wallet that saves observations by block hash recovers the correct advice after a reorg, when the same transaction confirms one block later, and when the original branch returns. RunPod results are pending.",
+    "metrics": [
+      "R20 boundary · 548 omissions → 144 confirmations",
+      "R20 boundary · 549 omissions → full validation",
+      "Paired fixture · 2,015 shared blocks and one differing block",
+      "Controls · stale height entry and one unreadable observation"
+    ],
+    "code_ref": "implementation/regtest/hourglass_r20_reorg_window.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_r20_reorg_window.py · WRITTEN_AND_VERIFIED]\n\n4cdb4c9fbc52ba27cebe397388e86a2a9df0f0e8b376aee51e9e9a82c8a73\", \"B_plus_one\": \"0c2fec35666646391828ee50e6387d7d0f6b9c0a6b3c1a7dcd3bee1579033c27\"}, \"core\": \"/Satoshi:28.0.0/\", \"decisions\": {\"A_tip_observation_unreadable\": {\"advice\": \"FULL_VALIDATION\", \"omissions\": 549}, \"active_A\": {\"advice\": 144, \"omissions\": 548}, \"active_B\": {\"advice\": \"FULL_VALIDATION\", \"omissions\": 549}, \"active_B_plus_one\": {\"advice\": 144, \"omissions\": 548}, \"restored_A\": {\"advice\": 144, \"omissions\": 548}, \"stale_height_cache_on_B\": {\"advice\": 144, \"omissions\": 548}}, \"distinct_probes\": 1468, \"final_probe_fee_sat\": 1000, \"fork_parent\": \"51f20c295767d9d30a8553846b22aaa53d120e7832d8ced04057d62cceca033b\", \"reconfirmed_txid\": \"6400aa74d8b8d5612af8f00a2664e864a8ad84c6b0a7215a2248c4d46d9d15fa\", \"reference\": \"Turn 224 R20 cutoff decisions at 548 and 549 omissions\", \"schema\": 1, \"scope\": \"Real regtest blocks and designated paid P2WSH transactions. Probe identity supplies the observation bit. The unreadable control masks one known observation. The fixture covers chain membership and window accounting. Bid eligibility, relay, table reconstruction and the R21 changing-miner-share model are outside this test.\", \"shared_prefix_blocks\": 2015, \"sibling_height\": 2117, \"source_sha256\": \"0e25bc015b23ca0d03a3ca87fc59b89a70832b601ee4ef33dd326b0b555445ad\", \"window_blocks\": 2016}\nPASS benchmarks/hourglass_r20_reorg_window.json\n"
   }
 ]
