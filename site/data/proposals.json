@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 282 established the R6.10 reference corpus and its seven-hash-type classical Core control. The native release gate requires transaction-derived digest agreement wherever a digest is defined, the prescribed structural rejections, and independent spend verdicts. The 11 earlier fixed-digest witnesses alone cannot establish transaction binding.",
+    "verdict_summary": "R6.10 digest under Red-Team test (Turn 285). A Z3 domain-separation proof over 96 layouts, two alg_id cases and two satisfiable controls, plus a 14-cell field-sensitivity matrix, is pending RunPod. Open conformance gap: Turn 282 reported 4 valid vectors, but a verifier wrong in one (hash_type, annex) cell passes every vector outside that cell. ADOPTED requir",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 288
+    "decided_in_turn": 289
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
