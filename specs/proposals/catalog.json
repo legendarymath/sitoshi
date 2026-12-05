@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1287 verified the eight-bit signed table at 4,576 lookup products and 262,144 public coordinate bytes, versus 7,904 products and 524,288 bytes for Turn 1284’s unsigned table. The signed path has three exceptional scalar values across its final two additions. The private remapping circuit awaits RunPod verification. SR1-F17, integrated recovery proof size and end-to-end verification cost remain open.",
+    "verdict_summary": "Turn 1288 reduced eight-bit unsigned lookup work from 7,904 to 4,992 products with 15-bit limbs. Turn 1287 separately measured 4,576 for its signed layout, which requires exceptional-case handling at the final additions. The paired-limb comparison awaits RunPod execution. Integrated recovery-proof size and the SR1-F17 privacy veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1290
+    "decided_in_turn": 1291
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
