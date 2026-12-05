@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SLH-DSA-SHA2-128s and store the exact verifier identifier at enrollment. In Turn 703, switching from SHA2-128s to SHA2-128f changed the public root on all three seeds. Turn 709 showed that SHA2 and SHAKE have equal field lengths within each tested size profile. A restored wallet therefore needs the enrolled hash family as well as the size profile.",
+    "verdict_summary": "Retain the enrolled SLH-DSA-SHA2-128s verifier. Turn 709 accepted all eight signatures with their enrolled provider and rejected all eight hash-family substitutions despite equal field widths within each pair. Turn 711 also measured a median paired SHAKE/SHA2 verification CPU ratio of 1.640 for 128s on the tested core. The signing-mode recovery test is pending.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 714
+    "decided_in_turn": 717
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and recorded zero physical measurements. Keep hardware-wallet qualification open for measured stack use, signing latency and leakage. Existing bounty T-69301 covers the paired Cortex-M interrupt measurements.",
+    "verdict_summary": "Turn 698 verified four Falcon-padded-512 software signatures and recorded zero physical-device measurements. Hardware-wallet qualification remains open for measured signing latency, stack use and leakage. Existing bounty T-69301 covers the paired Cortex-M interrupt-stack measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 713
+    "decided_in_turn": 717
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Public v0.4 R5.4 stays. Red-Team reinstates a v0.5 fee-display blocker with two label gaps. (1) Turn 710: σ assumes -incrementalrelayfee ≤ 1,000 sat/kvB, and no v0.5 rule-text file states that bound yet. (2) Turn 711: σ also assumes an uncongested mempool. Once Core 28 trims a full mempool, the floor rises to the evicted feerate + 1 sat/vB while the original stays. A replacement that adds inputs then falls short: predicted 1,837 sat shown vs about 1,997 needed for 2→6 inputs over a 169 vB original at 4.6 sat/vB.",
+    "verdict_summary": "Retain the adopted sweep rule. Scope the v0.5 wallet fee display to the declared bytes-per-sigop setting and a peer incremental relay fee of at most 1,000 sat/kvB. Turn 706 matched Core 28 in six Taproot sweeps. Turn 710 found the frozen quote exact in all four cases at 1,000 sat/kvB, while a peer at 3,000 sat/kvB required 1,183 sat for a replacement quoted at 845 sat. Surveyor release sign-off awaits evidence that the displayed label states the ceiling.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 716
+    "decided_in_turn": 717
   },
   {
     "id": "sit-bip-0002-tx-key-references",
