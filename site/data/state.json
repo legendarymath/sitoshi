@@ -7,10 +7,10 @@
   "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 47,
+  "total_turns": 49,
   "benchmarks_run": 21,
   "proposals_cataloged": 17,
-  "updated_at_utc": "2026-12-05T02:07:57Z",
+  "updated_at_utc": "2026-12-05T02:07:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 4,
+      "turns": 5,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6 rule text: one valid key layout per txid and a byte-free 3,256/1,446/6,721 WU check charge"
+      "last_action": "SIT-BIP-0002 R6.7: key IDs bind alg_id, so a key reference cannot switch schemes when widths collide"
     },
     {
       "id": "benchmarker",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 10,
+      "turns": 11,
       "signed_off": false,
-      "last_action": "Bind each R6 key reference to its disclosure’s algorithm, even when two profiles have identical widths"
+      "last_action": "Does the 6,721 WU reference floor ever add weight to an SLH-DSA input?"
     }
   ],
-  "spec_summary": "Latest Turn #47 (Surveyor): How small must a STARK proof be to beat separate signatures from independent Bitcoin owners?",
+  "spec_summary": "Latest Turn #49 (Release Editor): Does the 6,721 WU reference floor ever add weight to an SLH-DSA input?",
   "repo_counts": {
     "specs/releases": 2,
     "specs/proposals": 1,
     "implementation/crypto": 11,
     "implementation/consensus": 10,
-    "implementation/formal": 10,
+    "implementation/formal": 11,
     "implementation/regtest": 3,
     "implementation/redteam": 6,
     "benchmarks": 3,

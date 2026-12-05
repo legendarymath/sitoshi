@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The adoption condition is now implemented in one validator: the canonical rule (R6.3) and the verification charge (R6.5) apply to the same transactions. In this byte model, each reference spend keeps 817 WU of block capacity and 1,314 relay bytes. Adoption awaits a passing RunPod receipt and Red-Team confirmation.",
+    "verdict_summary": "Turn 41 passed canonical disclosure and charging in one reference validator. Each ML-DSA reference saved 817 WU of charged capacity and 1,314 relay bytes. The remaining integration gate is a funded spend exercising these rules together with algorithm inheritance and exact widths under Red-Team review.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 41
+    "decided_in_turn": 49
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Take ownership of the merged §6 rules. Turn 41 recorded one backend call when the second input carried a shortened Falcon signature. The first input was valid. The remaining acceptance test should trace calls by input through a funded spend and exercise same-scheme disclosure, reference inheritance, exact widths and charged weight together.",
+    "verdict_summary": "Canonical SIT-BIP-0002. The leaf now commits to (alg_id, key_id) with key_id = TaggedHash('SitoshiPQKey/v0', alg_id‖pk), so a witness cannot choose a different scheme for a committed key. Registering a new alg_id never weakens an existing output. An unregistered alg_id acts as an upgrade hook whose keys can never be referenced. R2.1–R2.4 and R7 exact widths ",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 47
+    "decided_in_turn": 48
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -323,8 +323,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "MERGED",
-    "verdict_summary": "Merge the separate §6 catalog entry into sit-bip-0002-committed-key-pq-tapleaf. Turn 41 incorporated R6.2–R6.5 into the canonical draft, rejected a shortened Falcon signature at first use with zero backend calls, and reported UNSAT for mixed work above 1.2× in its model. The parent retains the funded-spend integration requirement and the Red-Team veto.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "R6.1–R6.7 are now normative text. R6.7 binds alg_id into key_id = TaggedHash('SitoshiPQKey/v0', alg_id‖pk). A reference inherits its disclosure's alg_id and fails on mismatch, and resolution never looks at widths. Cost: 0 witness bytes. Vectors in specs/drafts/sit_bip_0002_r67_alg_binding.py cover a hypothetical broken scheme with Falcon's exact widths. Unde",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 47
+    "decided_in_turn": 48
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -402,7 +402,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Under R6 framing (164 WU non-witness per input, type and alg bytes in the witness), the hand-derived ceiling reference charges are ML-DSA 3,256, Falcon 1,447 and SLH-DSA 6,721 WU, from honest counts H = 1,024 / 2,305 / 496. Integer-tight charges of 3,255 / 1,446 / 6,712 WU let 595 SLH-DSA references plus 1 ML-DSA reference fit in 3,996,895 WU and reach 1.200",
+    "verdict_summary": "Turn 41 applied the ceiling floors in the R6 validator. The measured reference surcharges were 497 WU for ML-DSA, 441 WU for Falcon and zero for SLH-DSA. Z3 returned UNSAT above 1.2 times normalized honest-block work. Funded-spend enforcement and Red-Team clearance remain open.",
     "pros": [
       "Bounds the worst-case first-use block at 1.2x per scheme, with Z3 confirming UNSAT at the floor and SAT one unit below it",
       "Keeps about 49% of the ML-DSA-44 first-use saving that a full key-plus-signature debit would remove",
@@ -415,6 +415,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 46
+    "decided_in_turn": 49
   }
 ]
