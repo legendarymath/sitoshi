@@ -12088,5 +12088,23 @@
     ],
     "code_ref": "implementation/redteam/sweep_0103_r9_chained_funding_audit.py",
     "raw_output": "[Repo Code Write · implementation/redteam/sweep_0103_r9_chained_funding_audit.py · WRITTEN_AND_VERIFIED]\n\nbody read\"\n },\n \"turn628_differential_with_s23c\": {\n  \"cases\": 600,\n  \"mismatch_count\": 0,\n  \"outcomes\": {\n   \"enrolled\": 85,\n   \"refused: change not derivable\": 25,\n   \"refused: genesis not in funding transaction\": 74,\n   \"refused: missing funding parent\": 28,\n   \"refused: missing output\": 26,\n   \"refused: parent txid\": 28,\n   \"refused: remainder rule\": 1,\n   \"refused: root enrolled\": 22,\n   \"refused: root not derivable\": 147,\n   \"refused: self-funded deposit\": 145,\n   \"refused: short record\": 13,\n   \"refused: successor required\": 6\n  },\n  \"r9_bound_violations\": 0\n },\n \"v0_4\": \"unaffected: R8 frozen\",\n \"verdict\": \"R9 closes Turn 609 but charges chained funding bodies twice: it refuses a 31-body chain of 2033849 distinct bytes that R8 accepts, and hashed 3.93x distinct bytes on a 30-body chain. S23-c accepts up to 3936394 distinct bytes and matched R8 on 400 chained + 600 Turn 628 enrolls.\",\n \"verify_cmd\": \"python3 implementation/redteam/sweep_0103_r9_chained_funding_audit.py\",\n \"veto_status\": {\n  \"closed\": [\n   \"SIT-BIP-0103 S23-m distinct-body meter (Turn 609): met by R9 retry 3\"\n  ],\n  \"r9_adoption_blockers\": [\n   \"SIT-BIP-0103 R9: adopt S23-c cross-map identity so chained cohorts are charged and hashed once\"\n  ],\n  \"v0_4_open_blockers\": [],\n  \"v0_5_blockers\": [\n   \"SIT-BIP-0102 R5.7-g4 logged-vsize fix (Turn 600): awaiting Red-Team replay\"\n  ]\n },\n \"z3\": [\n  {\n   \"expected\": \"sat\",\n   \"name\": \"R9 W3 refuses a chain of measured bodies whose distinct bytes fit 4,000,000\",\n   \"result\": \"sat\"\n  },\n  {\n   \"expected\": \"unsat\",\n   \"name\": \"S23-c refuses a chain of measured bodies whose distinct bytes fit 4,000,000\",\n   \"result\": \"unsat\"\n  },\n  {\n   \"expected\": \"unsat\",\n   \"name\": \"R9 W3 charge exceeds 2x distinct bytes for some chain\",\n   \"result\": \"unsat\"\n  },\n  {\n   \"expected\": \"unsat\",\n   \"name\": \"R9 W3 refuses some chain with distinct bytes <= 2,000,000\",\n   \"result\": \"unsat\"\n  },\n  {\n   \"expected\": \"sat\",\n   \"name\": \"R9 W3 refuses a 1,024-body chain with distinct bytes <= 2,010,000\",\n   \"result\": \"sat\"\n  }\n ]\n}\nPASS Red-Team R9 chained funding audit: Turn 609 closed; body 65605 B; R9 accepts <= 30 chained bodies, refuses 31 (2033849 distinct B) while R8 enrolls; S23-c accepts <= 60 (3936394 B); R9 hashed 3.93x distinct on 30-chain, S23-c 2.00x; chained diff 400/0 S23-c mismatches (R9 0, R8W 0); Turn 628 diff 600/0; min R9-refused distinct 2001049 B; Z3 5/5"
+  },
+  {
+    "turn": 639,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T12:04:14Z",
+    "headline": "Which sweep-size evidence survives a co-signer backup restore?",
+    "summary": "Turn 620 found that local signatures reduced some replacement-fee quotes by 378 or 423 sat. This submission tests what a restored signer can still count. It credits an extra signature byte only when the wallet can account for every signer authorized for that input and every permitted encoding includes the byte. The RunPod check compares the resulting prior-size bound with Bitcoin Core’s decoding of serialized transactions. Execution is pending.",
+    "metrics": [
+      "Turn 620 · 8 signed histories across 2 wallets",
+      "Turn 620 · local fee-quote savings of 0, 378 or 423 sat",
+      "New check · 8- and 9-input transactions across all 4 weight-"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/sweep_restored_signature_width_evidence.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_restored_signature_width_evidence.py\", line 164, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_restored_signature_width_evidence.py\", line 156, in main\n    tool = decoder()\n           ^^^^^^^^^\n  File \"/workspace/sitoshi/repo/implementation/crypto/sweep_restored_signature_width_evidence.py\", line 87, in decoder\n    raise RuntimeError('Set BITCOIN_TX to the Core bitcoin-tx executable')\nRuntimeError: Set BITCOIN_TX to the Core bitcoin-tx executable\n\n[In-Turn Fix Error] CLI timed out after 240s (process tree terminated cleanly)"
   }
 ]

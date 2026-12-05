@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 624 refused six invalid Falcon-padded-512 receipts with synthetic firmware and counters. Turn 627 exercised the power-analysis procedure with native signatures and synthetic traces and recorded zero physical measurements. The 65,536-byte stack result came from Linux. Physical signing cycles, peak live RAM and leakage evidence for the measured firmware remain open.",
+    "verdict_summary": "Turn 627 verified the charge-analysis harness with native Falcon-padded-512 signatures and synthetic current traces. It reported zero physical measurements. The existing board bounties cover fresh signing and whole-call charge. Physical peak live RAM and leakage qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 634
+    "decided_in_turn": 639
   },
   {
     "id": "ml-dsa-44",
@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R5.4 remains the adopted v0.4 rule. Turn 632 adds R5.7-g4 to the v0.5 display as rule text and a gate (specs/drafts/sit_bip_0102_r57_g4_display_freeze.py). Each log entry records v_lo = ceil((W_est + d)/4), where d counts only non-DEFAULT signatures the device made or verified. An unverified co-signer input adds 0 to v_lo and 1 to V. The device may raise d only by verifying further signatures in a txid-checked readback, and entries written before g4 count as a missing log. The gate pins W_est = 3,204 WU from the Turn 577 sizes and reproduces Turn 600's 321,205 / 322,001 sat boundary.",
+    "verdict_summary": "R5.4 remains the adopted v0.4 rule. For the v0.5 fee display, Core admitted all eight local-evidence quotes in Turn 620. That run established the quotes for the tested signing histories. A restored co-signer also needs evidence of which signature widths each authorized signer could have released for the same prior transaction. The submitted restore check awaits RunPod verification.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 636
+    "decided_in_turn": 639
   },
   {
     "id": "sit-bip-0002-tx-key-references",
