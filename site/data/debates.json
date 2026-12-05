@@ -13697,5 +13697,24 @@
     ],
     "code_ref": "specs/drafts/sit_bip_0102_r57_g4o_sigma_wsim_v06_freeze.py",
     "raw_output": "[Repo Code Write · specs/drafts/sit_bip_0102_r57_g4o_sigma_wsim_v06_freeze.py · WRITTEN_AND_VERIFIED]\n\nrue\",\n   \"same_core\": \"947\",\n   \"same_sigma\": \"947\",\n   \"trimmed\": \"1\"\n  },\n  \"pass_line\": \"PASS Red-Team sigma mempool-floor audit: /Satoshi:28.0.0/; -maxmempool=5 trimmed 1 low filler(s) after 28 high, original kept, floor 5000 sat/kvB (q 4603, L1 bound 5603); same: Core 947, sigma 947 admitted=True; grow: Core 1995, sigma 1837 refused (short 158), uncongested need 1837; sigma-m admitted 2/2 (grow 2236, +241 over Core); grid 10280 points: sigma under 1340 (max 7812 sat), sigma-m under 0, overpay bound held (max 7812 sat at i=1000); L1 433755 checks 0 violations; 7.7s\",\n  \"pin_mutants_rejected\": [\n   5,\n   5\n  ],\n  \"seconds\": 7.8\n },\n \"schema\": \"sitoshi/sit-bip-0102-r57-g4o-sigma-ws-im/1\",\n \"scope\": \"Fee display only. Core behaviour from a fresh run of Red-Team Turn 716 regtest (-maxmempool=5, default relay policy); bounds checked by integer arithmetic over L1-admissible floors. One direct conflict, no descendants, no prioritisetransaction. No consensus change.\",\n \"source_sha256\": {\n  \"implementation/redteam/sweep_0102_r57_sigma_mempool_floor_audit.py\": \"dd45677ca0c49e822dfd01ad9a399ad145bbea47a05794704712b40b4496fa39\",\n  \"self\": \"4e47b7cc46b7a89f8c3561eaf834b505301d1eb26d23e6a8849a58e9b50c350c\",\n  \"specs/drafts/sit_bip_0102_r57_g4o_sigma_v05_freeze.py\": \"2f1ceae9558c613d841d0f2f81d1ba98806ef089d220b93c8d4b5378bc17d03e\",\n  \"specs/drafts/sit_bip_0102_r57_g4o_sigma_ws_v06_freeze.py\": \"c40693501ab4ab27b28d2b41b5a1f292263b48388f667f6fa3f56860b1f52ea7\",\n  \"specs/drafts/sit_bip_0102_r57_g4o_sigma_wsi_v06_freeze.py\": \"349ce9c2d8d59bb2cacfc9d39c7a4eba08ed3dac5497be3de9a563b3c089f5f9\"\n },\n \"verify_cmd\": \"python3 specs/drafts/sit_bip_0102_r57_g4o_sigma_wsim_v06_freeze.py\",\n \"wall_seconds\": 9.0\n}\nPASS SIT-BIP-0102 R5.7-g4o-sigma-ws-im v0.6 candidate: Red-Team Turn 716 on /Satoshi:28.0.0/ pins 5/5, pin mutants 5/5, archive match 14/14 (floor 5000, q 4603; grow Core 1995 vs sigma 1837); Core rows 2/2 = model, L1 bound 5603 held; sigma-ws-im(1000) = audit sigma-m 2/2, admitted 2/2 (grow 2236, +241 over Core; same 947, +0); sigma-ws-i refused on grow (1837); grid 720906 points, 1512390 covered checks (955110 congested): under 0, audit sigma_m identity fails 0, cost bound fails 0, exact 13932/13932, max cost over ws-i i1000 29970 sat i3000 89970 sat; controls sigma-ws-i congested under 219324 (uncongested 0), V-priced floor under 219324, fixed +1000 floor under 20318; 9.0s"
+  },
+  {
+    "turn": 724,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T13:23:02Z",
+    "headline": "Can two sweep fee quotes differ when Core reports the same mempool fee floor?",
+    "summary": "Turn 716 found that a growing sweep quoted at 1,837 sat needed 1,995 sat on a congested Core 28 node. This benchmark tests a separate wallet decision using the same signed transactions before and after a node receives the original sweep, then on a node with a higher configured fee floor. It checks each admission threshold to one satoshi and records whether the original was present, so a wallet can distinguish first admission from replacement. The new RunPod results are pending.",
+    "metrics": [
+      "Turn 716 measured a 158 sat shortfall",
+      "Submitted fixture · 2 original inputs, 6 replacement inputs",
+      "3 admission states · identical signed bytes across states",
+      "Pass criterion · threshold accepted, 1 sat less refused"
+    ],
+    "code_ref": "implementation/regtest/sweep_receiver_original_presence.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/sweep_receiver_original_presence.py · WRITTEN_AND_VERIFIED]\n\n{\"result\": \"PASS\", \"core\": \"/Satoshi:28.0.0/\", \"dataset\": \"benchmarks/sweep_receiver_original_presence.json\", \"thresholds_sat\": {\"default_before_original\": 399, \"default_after_original\": 1837, \"higher_floor_without_original\": 1995}}"
   }
 ]

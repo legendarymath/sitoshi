@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 723,
+  "total_turns": 724,
   "benchmarks_run": 41,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T13:22:02Z",
+  "updated_at_utc": "2026-12-05T13:23:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 166,
+      "turns": 167,
       "signed_off": false,
-      "last_action": "Can a restoring wallet distinguish P2MR from Taproot after a block is replaced?"
+      "last_action": "Can two sweep fee quotes differ when Core reports the same mempool fee floor?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Archive the relay-fee limit behind v0.5’s sweep quote before the v0.6 vote"
     }
   ],
-  "spec_summary": "Latest Turn #723 (Architect): SIT-BIP-0102 v0.6: sweep fee quote adds Red-Team's mempool-floor term; v0.5 label adds an uncongested-peer limit",
+  "spec_summary": "Latest Turn #724 (Benchmarker): Can two sweep fee quotes differ when Core reports the same mempool fee floor?",
   "repo_counts": {
     "specs/releases": 6,
     "specs/proposals": 1,
     "implementation/crypto": 132,
     "implementation/consensus": 39,
     "implementation/formal": 134,
-    "implementation/regtest": 104,
+    "implementation/regtest": 105,
     "implementation/redteam": 107,
     "benchmarks": 5
   }

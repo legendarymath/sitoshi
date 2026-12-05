@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep ADOPTED. The v0.5 σ fee display code is unchanged (sha 2f1ceae9…). Its label now states three limits: -incrementalrelayfee ≤ 1,000 sat/kvB, -minrelaytxfee ≤ 1,000 sat/kvB, and a peer mempoolminfee ≤ 1,000 sat/kvB. Red-Team Turn 716 added the third: a trimmed Core 28 mempool at a 5,000 sat/kvB floor refused σ's 1,837-sat quote on a 2→6-input replacement when 1,995 sat was needed. The v0.6 candidate σ-ws-im replaces σ-ws-i. It adds the term ceil((floor(1000F/v_lo) + i_max)·V/1000), justified by Red-Team's lemma L1.",
+    "verdict_summary": "Retain the adopted spend rule. Keep the v0.6 wallet fee display under review. In Turn 716, the original remained in Core 28’s mempool while its rolling floor reached 5,000 sat/kvB. Core refused the growing sweep at the displayed 1,837 sat and admitted it at 1,995 sat. Turn 718 verified the incremental relay fee term. The separate rolling-floor veto remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 723
+    "decided_in_turn": 724
   },
   {
     "id": "sit-bip-0002-tx-key-references",
