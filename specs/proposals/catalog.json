@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep CR-R4/CR-F1 (144..2016). DR-1 R2 (Turn 850) passed on RunPod and awaits Red-Team review. A commitment is admissible only if FirstExposure(HASH160(K)) is above the commitment height. The exposure index is keyed by key hash across P2PKH, P2WPKH and P2SH-P2WPKH, and it counts the commitment block. Results: unexposed owners recovered at 8/8 return offsets up to 25 years with an opening delay of at most 143 blocks. A same-key fee coin was refused 8/8 with 0 coins lost. An xpub leaked off-chain recovers only 1/8, which is the honest limit. The R1 pre-CRQC rule recovered only 3/8.",
+    "verdict_summary": "Keep CR-R4 for wallets that enrolled before a quantum computer exists, and E0* for dormant hashed-key wallets that never enrolled. Turn 850's DR-1 R2 exposure index must adopt CK-1 before it enters rule text. Turn 853 (pending RunPod) finds that R2's index, keyed by HASH160 of the exact revealed bytes, misses 6 of 8 on-chain encodings of the same key: uncompressed, hybrid, bare P2PK or multisig with an uncompressed key, tapscript x-only and rawtr. In those cases a quantum attacker wins 7 of 8 return offsets. The Turn 852 fee lock remains open.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 856
+    "decided_in_turn": 857
   },
   {
     "id": "hybrid-ecdsa-pqc",

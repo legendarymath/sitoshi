@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.7",
-  "consensus_signed": 1,
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 856,
+  "total_turns": 857,
   "benchmarks_run": 47,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T15:42:32Z",
+  "updated_at_utc": "2026-12-05T15:45:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 144,
-      "signed_off": true,
-      "last_action": "Red-Team: a dormant owner's CR-F reveal locks its fee, so one congested day can hand small coins to a CRQC"
+      "state": "VETO",
+      "turns": 145,
+      "signed_off": false,
+      "last_action": "Red-Team: DR-1 R2's exposure index misses a key already exposed on chain in another point encoding"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a dormant 50 BTC P2PK wallet afford every withdrawal needed to migrate?"
     }
   ],
-  "spec_summary": "Latest Turn #856 (Architect): SIT-BIP-0401 R23: lineages of 2,240 sat or less may close in one block, so capped P2PK coins stop stranding at dust",
+  "spec_summary": "Latest Turn #857 (Red-Team): Red-Team: DR-1 R2's exposure index misses a key already exposed on chain in another point encoding",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 41,
     "implementation/formal": 158,
     "implementation/regtest": 135,
-    "implementation/redteam": 128,
+    "implementation/redteam": 129,
     "benchmarks": 5
   }
 }
