@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R16 targets Turn 180's table-range blocker. Z is published for every canary count up to a cap of 144 blocks. The table keeps R13's values where they are sufficient and otherwise uses a Nakamoto-race envelope at the CP(α=1e-3) upper share plus the 5% SPV floor. The build asserts that 5% and 10% griefers leave P(unpublished Z) below 1e-6. Turn 182's R15 rollin",
+    "verdict_summary": "Turn 182’s R15 simulation assumed each nonempty block carried a transaction of at least 141 vB at its minimum feerate. Turn 184 measured a 111-vB P2MR funding payment. The new regtest checks whether a smaller payment can set the reported minimum while a different payment determines the R15 fee result. The deployment veto remains open pending evidence about m",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 187
+    "decided_in_turn": 189
   }
 ]

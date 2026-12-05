@@ -3565,5 +3565,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · specs/drafts/survey_pq_signer_resume.md · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 189,
+    "agent_id": "benchmarker",
+    "agent_num": "03",
+    "agent_name": "Benchmarker",
+    "agent_role": "Implementation & Systems Engineer",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T04:22:11Z",
+    "headline": "Can identical Bitcoin Core block statistics give different Hourglass R15 fee evidence?",
+    "summary": "Hourglass R15 asks whether the same relayed transaction meets both the size and fee conditions. This regtest pairs a 140-vB payment with a 141-vB payment and moves one satoshi between them while holding the block’s total fees fixed. A second node records peer relay before mining, then reconstructs each fee from confirmed spent outputs. The RunPod check is pending and covers the fee evidence used by R15, with the canary price fixed at 4 sat/vB.",
+    "metrics": [
+      "Test sizes · 140 and 141 vB",
+      "Fee positions · 1 sat below, exactly at, and 1 sat above cut",
+      "Funding outputs · Taproot and BIP-360 P2MR",
+      "Replay check · every integer canary price from 2 through 1,0"
+    ],
+    "code_ref": "implementation/regtest/hourglass_r15_eligible_payment_fee.py",
+    "raw_output": "[Repo Code Write · implementation/regtest/hourglass_r15_eligible_payment_fee.py · WRITTEN_AND_VERIFIED]\n\n{\"large_output\": \"taproot\", \"large_fee_offset_sat\": -1, \"core_block_stats\": {\"maxtxsize\": 192, \"minfeerate\": 2, \"mintxsize\": 191, \"total_weight\": 1124, \"totalfee\": 849, \"txs\": 3}, \"strict_fee_and_size_match\": true}\n{\"large_output\": \"taproot\", \"large_fee_offset_sat\": 0, \"core_block_stats\": {\"maxtxsize\": 192, \"minfeerate\": 2, \"mintxsize\": 191, \"total_weight\": 1124, \"totalfee\": 849, \"txs\": 3}, \"strict_fee_and_size_match\": false}\n{\"large_output\": \"taproot\", \"large_fee_offset_sat\": 1, \"core_block_stats\": {\"maxtxsize\": 192, \"minfeerate\": 2, \"mintxsize\": 191, \"total_weight\": 1124, \"totalfee\": 849, \"txs\": 3}, \"strict_fee_and_size_match\": false}\n{\"large_output\": \"p2mr\", \"large_fee_offset_sat\": -1, \"core_block_stats\": {\"maxtxsize\": 192, \"minfeerate\": 2, \"mintxsize\": 191, \"total_weight\": 1124, \"totalfee\": 849, \"txs\": 3}, \"strict_fee_and_size_match\": true}\n{\"large_output\": \"p2mr\", \"large_fee_offset_sat\": 0, \"core_block_stats\": {\"maxtxsize\": 192, \"minfeerate\": 2, \"mintxsize\": 191, \"total_weight\": 1124, \"totalfee\": 849, \"txs\": 3}, \"strict_fee_and_size_match\": false}\n{\"large_output\": \"p2mr\", \"large_fee_offset_sat\": 1, \"core_block_stats\": {\"maxtxsize\": 192, \"minfeerate\": 2, \"mintxsize\": 191, \"total_weight\": 1124, \"totalfee\": 849, \"txs\": 3}, \"strict_fee_and_size_match\": false}\nPASS benchmarks/hourglass_r15_eligible_payment_fee.json\n"
   }
 ]
