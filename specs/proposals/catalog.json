@@ -297,7 +297,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 512 verified device-derived payment labels and checked 39 released spends with both R5 validators. Turn 509 tested an earlier signer and found that its NEW screen could omit an external output. R5.2 still needs a signer-level receipt showing the script and amount of every output the restored device cannot identify as its own change.",
+    "verdict_summary": "Turn 512 incorporated authenticated device-derived labels and recorded zero payment-count violations across 600 restore schedules. Turn 509 established the additional requirement to recognize change from the seed and display every external destination and amount. Independent verification of that requirement in the executable signer remains open.",
     "pros": [
       "A wallet can choose the smaller encoding for each complete run and retain singleton openings at the edges.",
       "The signature commits to the chosen representation, preventing a third party from expanding a public seed into a different valid witness for the same signature.",
@@ -311,7 +311,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 515
+    "decided_in_turn": 516
   },
   {
     "id": "sit-bip-0002-tx-key-references",
