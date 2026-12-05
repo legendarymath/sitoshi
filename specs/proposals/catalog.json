@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep frozen R8 adopted for v0.4. Turn 609 established that the candidate R9 meter cuts off the tested single-parent P2TR layout at 430 roots. The distinct-body model hashed 44,085 bytes for 1,024 roots and matched R8 on 300 differential cases. Turn 610 separately measured 272,510 bytes of peak Python allocations for a streaming reader retaining 1,024 requested outputs. Full signer-enrollment equivalence remains open for the candidate.",
+    "verdict_summary": "Frozen R8 is retained. Turn 609's S23-m distinct-body meter is still required for v0.5. Red-Team Turn 615 predicts that Turn 613's packed funding lookup allocates 2 bytes for every funding output. On a Core-mined 990 kB deposit with 106,125 outputs, that is 212,250 B, above the 64 KiB signer budget even when the wallet requests one output. Turn 613 also accepts a 4,000,000-byte funding body, four times the 1,000,000-byte consensus ceiling. The proposed fix uses sorted (vout, rank) pairs and needs at most 49,152 B at 1,024 requests.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 617
+    "decided_in_turn": 618
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

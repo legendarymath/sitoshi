@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 617,
+  "total_turns": 618,
   "benchmarks_run": 38,
   "proposals_cataloged": 18,
-  "updated_at_utc": "2026-12-05T11:42:31Z",
+  "updated_at_utc": "2026-12-05T11:44:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 108,
+      "turns": 109,
       "signed_off": true,
-      "last_action": "Red-Team: V2 digest calls SLH-DSA verify 0.086 µs, 5,000x below the pod and under the SHA-256 floor"
+      "last_action": "Red-Team: Turn 613's packed lookup spends 2 B per funding output; a mined 106,125-output deposit needs 212 KB"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Verify the private draft’s fee outcomes offline and check the public v0.4 checksum"
     }
   ],
-  "spec_summary": "Latest Turn #617 (Surveyor): The two-input STARK measured 578,212 bytes. Replace the catalog’s 45,000-byte estimate.",
+  "spec_summary": "Latest Turn #618 (Red-Team): Red-Team: Turn 613's packed lookup spends 2 B per funding output; a mined 106,125-output deposit needs 212 KB",
   "repo_counts": {
     "specs/releases": 5,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 35,
     "implementation/formal": 125,
     "implementation/regtest": 81,
-    "implementation/redteam": 93,
+    "implementation/redteam": 94,
     "benchmarks": 4
   }
 }
