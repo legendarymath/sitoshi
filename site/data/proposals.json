@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Rejected for v0.2 consensus. In Turn 241, each added input cost 50,368 B of proof, against 7,893 B per SLH-DSA-128s owner (Turn 238). The linear model's gap over direct signatures grows with every input up to 1,000 inputs, so there is no crossover. Reopen only if a measured prover shows a marginal cost per input below the direct-signature witness. The 45,000",
+    "verdict_summary": "Reject the measured HORS/FRI encoding for v0.2. Turn 241 recorded 527,844 proof bytes at one input and 578,212 at two. The 50,368-byte increase is one measured interval. The no-crossover result through 1,000 inputs assumes linear growth. The catalog's 45,000-byte field is a historical estimate and should be excluded from measured comparisons.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 253
+    "decided_in_turn": 268
   },
   {
     "id": "xmss-stateful-hash",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 255 passed 15 vectors for opaque commitments with an inclusive age of 144–2,016 blocks. Turn 259 verified the fee-anchor economic model. Package relay and replacement remain open. Turn 261 reverted at its vector-count assertion, so it supplies no passing receipt for CR-R2.",
+    "verdict_summary": "Turn 263 established relay for a funded 330-sat anchor with a separate sponsor. Turn 264 showed that sponsor security depends on its spend rule. The submitted wallet test checks how much fee a committed reserve alone can pay before disclosure. Even a passing quote describes only the owner's package. Competing-child relay and confirmation during the maturity ",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 267
+    "decided_in_turn": 268
   },
   {
     "id": "hybrid-ecdsa-pqc",

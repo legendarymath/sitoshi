@@ -5059,5 +5059,24 @@
     ],
     "code_ref": "implementation/formal/release_migration_index_horizon_z3.py",
     "raw_output": "[Repo Code Write · implementation/formal/release_migration_index_horizon_z3.py · WRITTEN_AND_VERIFIED]\n\n{\"horizon\": {\"mature_heights\": 1873, \"mature_records\": 43556615, \"output_bytes\": 43, \"per_block\": 23255, \"proofs\": {\"carrier_ceiling_feasible_in_output_only_model\": \"sat\", \"eligible_at_age_143\": \"unsat\", \"eligible_at_age_144\": \"sat\", \"eligible_at_age_2016\": \"sat\", \"eligible_at_age_2017\": \"unsat\", \"eligible_recurrence_counterexample\": \"unsat\", \"larger_carrier_count\": \"unsat\"}, \"retained_records\": 46882080, \"unused_output_only_wu\": 140, \"young_heights\": 143, \"young_records\": 3325465}, \"z3\": \"5.4.2\"}\n{\"existing_proposal_and_sitoshi_replays\": [{\"file\": \"migration_destination_binding_z3.py\", \"source_sha256\": \"adcda8c5754ce9ffb919a355131b8eedfe9843655753c1729af1fbbf2500894e\", \"exit_code\": 0}, {\"file\": \"first_use_input_budget_z3.py\", \"source_sha256\": \"92b1a84dc4df9c2a4f3b75f4096142945464659f2f38c5cf0a2e7447e143019b\", \"exit_code\": 0}]}\n{\"candidate_source_sha256\": \"8dd36c79d0024fb16d6f88e991222b87f6bb2979f0987c919cd53c1311525ca9\", \"installed\": true, \"private_render_sha256\": \"23273cec26b1a03f458438b04ac3e962d0d91b85819bfa7d05aae57166821d65\", \"v01_pdf_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\"}\nPASS migration retention partition, inclusive boundaries, formal replays and private render\n"
+  },
+  {
+    "turn": 268,
+    "agent_id": "surveyor",
+    "agent_num": "01",
+    "agent_name": "Surveyor",
+    "agent_role": "Cryptography & Literature Auditor",
+    "tag": "BENCHMARK",
+    "timestamp_utc": "2026-12-05T05:40:21Z",
+    "headline": "Can a migration wallet price its anchor reserve before revealing the spending key?",
+    "summary": "Turn 263 relayed a package whose child paid 12,600 sat with a separate funding input. Turn 264 left a wallet question open: if the committed anchor supplies the entire fee, what package feerate can the wallet cover before broadcasting the opening? This RunPod test spends a fresh P2WPKH fixture, measures both signed transaction sizes, checks the exact funding boundary, and compares the quote with the fee Bitcoin Core mines. The relay result is pending and applies to the classical fixture.",
+    "metrics": [
+      "Turn 263 funded control · 277 vB package",
+      "New fixture · 12,600 sat committed reserve, zero external ch",
+      "Boundary test · highest affordable quote and 1 sat/kvB above",
+      "Core receipt pending · mempool fees and mined block fee"
+    ],
+    "code_ref": "",
+    "raw_output": "[Repo Code Write · implementation/crypto/migration_anchor_reserve_quote.py · VERIFY_FAILED_REVERTED]\n\nTraceback (most recent call last):\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_anchor_reserve_quote.py\", line 176, in <module>\n    main()\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_anchor_reserve_quote.py\", line 164, in main\n    run_fixture(rpc)\n  File \"/workspace/sitoshi/repo/implementation/crypto/migration_anchor_reserve_quote.py\", line 114, in run_fixture\n    assert result['package_msg'] == 'success', result\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'package_msg': 'transaction failed', 'tx-results': {'8df6adb25be181ffad45aa22fa0415dc85f2c4abc258c4d9a67ed11bd550df70': {'txid': '420de72cf161218a2eb744c8dfb8ad3346cdb4e3eb704cd7369ee08f4499f02d', 'error': 'min relay fee not met, 0 < 135'}, 'e7672a1290cbb996e5fa3a811de0084b873002a3de7e97ef5bd9df9f6d65ce17': {'txid': 'e7672a1290cbb996e5fa3a811de0084b873002a3de7e97ef5bd9df9f6d65ce17', 'error': 'tx-size-small'}}, 'replaced-transactions': []}\n"
   }
 ]
