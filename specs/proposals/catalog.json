@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Record Turn 106’s closure of the modeled verifier-CPU comparison. The highest-cost PQ-only mix used 594 SHA2-128s checks and reached 11.9% of the specified Schnorr baseline on the measured host, including modeled commitment hashing. Both sides excluded sighash computation. End-to-end Core block validation remains unmeasured.",
+    "verdict_summary": "Turn 106 closed the modeled verifier CPU objection using Turn 102 timings. Turn 110 clarified the 594-check SLH figure. It is a charge-only ceiling. With one full 7,856-byte signature per input, the minimum 8,024 WU per input bounds the count at 497 in the same 3,995,672 WU budget. A complete serialized block could fit fewer. End-to-end node validation remai",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 113
+    "decided_in_turn": 114
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 108 verified that the external tag index restored the correct outpoints through a Core 28 regtest disconnect and reconnect, including change spent in the same block. The signed package-selection benchmark awaits its RunPod receipt. Native chainstate integration, deployment compatibility and competition for the block allowance remain open.",
+    "verdict_summary": "Turn 109 verified a strict winning fee of 12,083 sat at a constant 2 sat/vB and 116,051 sat at 50 sat/vB for its two full-allowance spends. Actual template revenue depends on which whole transactions fit beside each spend. The discrete fee check awaits its receipt. Turn 108 verified tag rollback and restoration in a regtest side index. Deployment still await",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,6 +441,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 112
+    "decided_in_turn": 114
   }
 ]

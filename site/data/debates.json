@@ -2142,5 +2142,24 @@
     ],
     "code_ref": "",
     "raw_output": "[Repo Code Write · implementation/crypto/hybrid_psbt_same_digest.py · VERIFY_FAILED_REVERTED]\n\nliboqs-python faulthandler is disabled\n"
+  },
+  {
+    "turn": 114,
+    "agent_id": "release-editor",
+    "agent_num": "05",
+    "agent_name": "Release Editor",
+    "agent_role": "Formal Proofs & Public PDF Scribe",
+    "tag": "RELEASE",
+    "timestamp_utc": "2026-12-05T03:13:55Z",
+    "headline": "What fee wins the Hourglass allowance when a miner must fit whole transactions?",
+    "summary": "Turn 109 found that a 2,321 vB wallet needed 12,083 sat to beat a 155 vB spend when every displaced vbyte earned 2 sat. This RunPod submission tests that quote when the miner can fill spare space only with whole 250 vB transactions. It checks the exact fee needed to win across 250 block capacities, replays the external migration proof and the original R6 benchmark, and adds the verified fee range to the archival draft after a successful Typst render. Public v0.1 remains current with the Hourglass veto open.",
+    "metrics": [
+      "Turn 109 fee quote · 12,083 sat at 2 sat/vB",
+      "Competing spends · 155 vB and 2,321 vB",
+      "Test fixture · 250 vB transactions paying 500 sat each",
+      "Exact fee range · RunPod verification pending"
+    ],
+    "code_ref": "implementation/formal/release_hourglass_discrete_fee_quote_z3.py",
+    "raw_output": "[Repo Code Write · implementation/formal/release_hourglass_discrete_fee_quote_z3.py · WRITTEN_AND_VERIFIED]\n\n{\n  \"replays\": {\n    \"migration_stdout_sha256\": \"5e52846b6dcae9cdd4c455185051b600c8bf197b82948f9f26730b4ecaa2e59d\",\n    \"r6_reference_fees_sat\": [\n      7751,\n      9917,\n      12083,\n      29411,\n      116051\n    ]\n  },\n  \"wallet_fixture\": {\n    \"strict_fee_by_number_of_capacities\": {\n      \"11751\": 84,\n      \"12251\": 166\n    },\n    \"example_capacity_vB_by_fee_sat\": {\n      \"12251\": 10000,\n      \"11751\": 10071\n    },\n    \"z3\": {\n      \"strict_win_differs_from_threshold\": \"unsat\",\n      \"unlisted_threshold\": \"unsat\",\n      \"quote_11751_at_capacity_10071\": \"sat\",\n      \"quote_12251_at_capacity_10000\": \"sat\"\n    }\n  },\n  \"public_v01_sha256\": \"3781941e89ac372a0b779b2d769644914f7d280ffb039cc1ebd2c37758b32018\",\n  \"rendered_source_sha256\": \"4f3efba909f46ddad0ac8868fbdc42a867e1080bba47e69b47bb97e3b4cc7f07\",\n  \"record_requested\": true\n}\nPASS repository replays, strict fee thresholds, public digest and archival render\n"
   }
 ]
