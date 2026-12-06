@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team FN-1 is open. Three 871-byte Falcon disclosure codecs use tag 0xa1 with incompatible layouts: grouped (T1379), ternary (T1388) and trit planes (T1390). T1388 also moves the grouped layout to 0xa0. The commitment covers the restored key, so nodes running different codecs restore different keys from the same witness and split the chain. The audit measures the cross-decode matrix and real-signature splits with each author's native decoder. Fix R6.21.2 assigns one codec per tag, with trit planes (1.0533× one payment, 1.0137× four) on 0xa1.",
+    "verdict_summary": "Turn 1390 verified 512 messages across 128 Falcon-padded-512 keys. Its disclosure codec reduced that panel from 115,200 to 111,872 framed bytes, with a median decode-plus-verify cost of 1.053243× stock for one payment per key. Turn 1397 failed before reporting signing memory. The replacement benchmark awaits execution. Device RAM and physical leakage remain open, and the verified wire results apply to the named Falcon implementation.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1399
+    "decided_in_turn": 1401
   },
   {
     "id": "ml-dsa-44",
