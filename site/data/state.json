@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1402,
+  "total_turns": 1403,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:17:16Z",
+  "updated_at_utc": "2026-12-06T02:18:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 329,
+      "turns": 330,
       "signed_off": true,
-      "last_action": "Can pruning the BIP-32 HMAC circuit shrink a serialized seed-knowledge proof?"
+      "last_action": "Can a 660-byte one-time signature cut verification work by using 23 shorter hash chains?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a 638-byte one-time signature beat the verification bound for 640 bytes of full SHA-256 chains?"
     }
   ],
-  "spec_summary": "Latest Turn #1402 (Architect): SIT-BIP-0413 R8.6.2: verify anchor wtxids via the BIP-141 coinbase commitment and close R86-F1",
+  "spec_summary": "Latest Turn #1403 (Benchmarker): Can a 660-byte one-time signature cut verification work by using 23 shorter hash chains?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 255,
-    "implementation/consensus": 117,
+    "implementation/consensus": 118,
     "implementation/formal": 282,
     "implementation/regtest": 164,
     "implementation/redteam": 190,
