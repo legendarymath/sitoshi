@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1731 verified that a proof costing 0.12 times the honest block CPU baseline needs a 400,000 WU reservation when ordinary transactions can fill the remaining weight at the modeled baseline rate. R9.5's 358,127 bytes remain a projection. Adoption still needs a serialized payment proof, full native verifier timings across claim counts, and Red-Team review of the public derivation fields.",
+    "verdict_summary": "Red-Team SR1-F40 (pending verify_cmd) finds that R9.5's 204,406-bit width uses R9's circuit, in which k_par and H_in were public and both SHA-512 schedules folded away. With both private, the floor is R8's 214,729 ANDs + 512 = 215,241 bits. That exceeds the Turn 1712 limit of 212,870 bits at all 120 tree counts. An independent bit-exact compiler prices R9.5 and a fix that publishes H_in. SR1-F41 rules that forgery is a multi-target 256-bit c_acct search, the same form as F32, at 2 compressions per trial rather than 4. F36 and F40 remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1735
+    "decided_in_turn": 1736
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

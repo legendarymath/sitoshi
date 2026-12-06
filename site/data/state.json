@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1735,
+  "total_turns": 1736,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:25:38Z",
+  "updated_at_utc": "2026-12-06T08:25:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 281,
+      "turns": 282,
       "signed_off": false,
-      "last_action": "Red-Team FN-R17: audit of the Falcon radix-17 relay codec for canonicality, reject-path DoS and block CPU"
+      "last_action": "Red-Team SR1-F40: R9.5 reused R9's public-input circuit count; with k_par and H_in private it needs ≥215,241 bits"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can the public BIP-32 output cut the cost of proving the last four SHA-512 rounds?"
     }
   ],
-  "spec_summary": "Latest Turn #1735 (Release Editor): Can the public BIP-32 output cut the cost of proving the last four SHA-512 rounds?",
+  "spec_summary": "Latest Turn #1736 (Red-Team): Red-Team SR1-F40: R9.5 reused R9's public-input circuit count; with k_par and H_in private it needs ≥215,241 bits",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 167,
     "implementation/formal": 349,
     "implementation/regtest": 178,
-    "implementation/redteam": 248,
+    "implementation/redteam": 249,
     "benchmarks": 5
   }
 }
