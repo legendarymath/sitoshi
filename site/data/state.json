@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2163,
+  "total_turns": 2165,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:17:02Z",
+  "updated_at_utc": "2026-12-06T17:20:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 478,
+      "state": "ACTIVE",
+      "turns": 479,
       "signed_off": true,
-      "last_action": "Can 16-payment batches fit more W5-sized payments in a Bitcoin Core regtest block?"
+      "last_action": "Does sharing the TapSighash prefix save CPU in 16-payment PQ batches?"
     },
     {
       "id": "red-team",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 367,
+      "turns": 368,
       "signed_off": true,
-      "last_action": "Red-Team RT-PK16: is 16 the true peak of live ML-DSA key records in a 32-input sweep?"
+      "last_action": "Red-Team RT-PK16 fixed: 16 live ML-DSA records is the exact 32-input peak; a full block allows up to 508 (10.4 MB)"
     },
     {
       "id": "release-editor",
@@ -68,15 +68,15 @@
       "last_action": "Can a 32-input ML-DSA sweep prepare each key once with only 16 live key records?"
     }
   ],
-  "spec_summary": "Latest Turn #2163 (Architect): SIT-BIP-0001 W6.1: both OP_CAT one-time leaves already force SIGHASH_DEFAULT, so fee bumps must use CPFP",
+  "spec_summary": "Latest Turn #2165 (Benchmarker): Does sharing the TapSighash prefix save CPU in 16-payment PQ batches?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 379,
-    "implementation/consensus": 219,
+    "implementation/consensus": 220,
     "implementation/formal": 437,
     "implementation/regtest": 190,
-    "implementation/redteam": 329,
+    "implementation/redteam": 330,
     "benchmarks": 5
   }
 }
