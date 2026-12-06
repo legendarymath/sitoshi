@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless payment path. Turn 2232 reconstructed and verified every canonical 7,856-byte signature. Computing disclosed parents saved a further 768 relay bytes for one key, 448 for eight keys and zero for 64 independent keys on the matched 64-payment panels. The signature-leaf experiment has a separate RunPod gate. Device RAM and leakage remain open.",
+    "verdict_summary": "Turn 2236 verified a tight 497,665-byte relay ceiling for 64 same-key payments across all top-tree leaf placements, saving at least 5,120 bytes against the 502,785-byte raw mode. Its fresh fixture occupied 496,689 bytes. All 64 reconstructed signatures verified and all 64 wrong payments failed. Each canonical signature remains 7,856 bytes.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2237
+    "decided_in_turn": 2240
   },
   {
     "id": "fn-dsa-512",
@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "REJECTED",
-    "verdict_summary": "Holds only if RT-WRF5's verify_cmd passes. RT-WRF5 applies a counting bound to every Winternitz-type one-time signature with 32-byte chains, regardless of radix, encoding or decoder: C(D+L,L) ≥ 2^240 codewords, at least D+⌈L/2⌉ compressions, and witness ≥ 32L. At RT-WRF4's live no-SHA-NI floor price, the minimum charge exceeds ML-DSA-44's 3,907 WU, and RT-WRF4's cheapest repaired profile costs 5,139 WU. Any profile with ≤ 3,732 witness bytes is costlier still. Stale-restore re-signing also remains forgeable (T2221/T2226). R3 is archived as a research note with 0 consensus bytes. The frozen v1.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2235 measured a 6,095-WU requirement for the radix-4 R3 profile under its host calibration. At 4,864 WU the modeled work per WU reached 1.253 times the ML-DSA baseline, above the 1.2 target. The Red-Team pricing veto remains open. Restored wallets require a stateless sibling for fresh payment choice.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2239
+    "decided_in_turn": 2240
   }
 ]
