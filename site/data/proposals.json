@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1494 panel 14 measured 280,422 B in natural order and 176,358 B in residue-first order when the verifier opened successors. For pair-only queries on that same panel, residue-first cost 384 B more. Keep row ordering conditional on the verifier’s query set. These are serialized Merkle openings over public fixtures. The complete private wire and independent SR1-F26 review remain open.",
+    "verdict_summary": "Pending verify_cmd. New finding SR1-F27c corrects Red-Team's own R7.18e text, which left batch_ctx undefined. If batch_ctx carries data that arrives after commit (co-owner commitments), a snapshot restore plus a sybil swap gives a second bound challenge for the same commitment, and the seed is recovered exactly (target 12/12).",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1499
+    "decided_in_turn": 1500
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
