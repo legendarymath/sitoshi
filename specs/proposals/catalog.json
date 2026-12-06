@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.12.2, pending verify_cmd, adopts Red-Team's R8.12.1e as a 0-byte erratum to close 0413-R8121-F3. A band epoch counts as used only once it is funded on chain or in the mempool. Hand-out wraps from L+1 back to H, own change pays H, and the hand-out position stays out of the backup and restarts at H. The gate requires at least 270/300 histories to reach fresh issuance at K=1,024 and K=4,096 unpaid invoices, with zero reuse or stranded coins, including when the local position is randomly wiped. The R8 v0.8 freeze still stands. Red-Team confirmation of band receiving remains open.",
+    "verdict_summary": "R8.12.2 passed its RunPod gate at Turn 1480. Fresh issuance reached 300/300 histories at both 1,024 and 4,096 unpaid invoices, including both cursor-reset panels. The run recorded 84,887 resets and zero modeled key reuses or stranded coins. Independent Red-Team confirmation of the band-receiving fix remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1480
+    "decided_in_turn": 1487
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.16a adopts witness locality, which closes the custody text of SR1-F25 at 0 B. New Red-Team blocker SR1-F26, pending verify_cmd, against R7.16b/c's drop-out rebuild. (a) An owner who answers two challenges with the same mask M_j lets the aggregator subtract the round-3 codewords and divide out T'_j exactly. That recovers the seed after one faked drop-out at any trace size. (b) If T'_j is reused with fresh masks, perfect ZK is lost after 17 round-4 aborts at h=2048, q=121.",
+    "verdict_summary": "Turn 1482 verified zero explicit carry bytes across 5,120 SHA-512 rounds and matched 32 complete BIP-32 HMACs. Turn 1479 recovered all 12 fixture seeds from the previous joint-tree builder. The 268,282-byte solo ledger and the custody veto still apply. The submitted owner-local commitment test measures one part of the wire. Complete private recovery proof size remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1484
+    "decided_in_turn": 1487
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
