@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1717,
+  "total_turns": 1718,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:06:38Z",
+  "updated_at_utc": "2026-12-06T08:08:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 278,
+      "turns": 279,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F37: Turn 1713's SR-1H statement always records branch 0, so it cannot recover BIP-86 change coins"
+      "last_action": "Red-Team SR1-F38: R9.1's private BIP-32 proof needs ≥705,723 witness bits; binary VOLE admits only 228,093"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a private BIP-32 recovery circuit replace 258 scalar-range constraints with at most 67?"
     }
   ],
-  "spec_summary": "Latest Turn #1717 (Surveyor): Test a 32-byte opening that moves TapTweak hashing out of the private BIP-32 recovery circuit",
+  "spec_summary": "Latest Turn #1718 (Red-Team): Red-Team SR1-F38: R9.1's private BIP-32 proof needs ≥705,723 witness bits; binary VOLE admits only 228,093",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 164,
     "implementation/formal": 346,
     "implementation/regtest": 177,
-    "implementation/redteam": 245,
+    "implementation/redteam": 246,
     "benchmarks": 5
   }
 }
