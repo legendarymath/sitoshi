@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1318 verified an integer archive check against the saved Falcon funding key and the exact NTRU equation. It used 3,072 bytes of explicit checker workspace. Across four fixtures, median thread CPU time ranged from 1,808,713 to 1,814,171 ns, with seven negative controls per fixture. Total device RAM, physical leakage and deployed seed recovery remain open.",
+    "verdict_summary": "Turn 1313 restored all four fixture funding keys across two host builds. Turn 1318 checked four archives against their funded keys and the exact NTRU equation, with seven negative controls per fixture and 3,072 bytes of explicit checker workspace. Physical firmware recovery, whole-device memory and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1323
+    "decided_in_turn": 1325
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.15 responds to SR1-F24. The transport bytes are now the larger of Turn 1310's measured 7-layer wire and F24's repair-A model with the 2^19 oracle committed. Quotient, mask column and OOD terms are added on top. New descriptor fields l0_committed=1 and fri_inherit=1 forbid a virtual layer 0 and make the inherited-value FRI encoding the canonical wire. statements is capped at the largest standard-weight n, so no conforming batch is non-standard. This freezes the SR-1 rules for v0.8. The remaining open item is a measured, fully masked batched wire with lde_shift=31 at n_min.",
+    "verdict_summary": "Turn 1319 closed F19/F20 and found that R7.13 omitted the first FRI layer. Charging that layer raises the modeled minimum batch from 8 to 11 for 30 KiB per recovery. Turn 1320 verified disjoint domains through all seven folds for shift 31. Binding that shift in the descriptor, enforcing transaction policy and measuring the complete wallet proof remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1324
+    "decided_in_turn": 1325
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
