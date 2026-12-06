@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2202,
+  "total_turns": 2203,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:53:32Z",
+  "updated_at_utc": "2026-12-06T17:54:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 454,
+      "state": "ACTIVE",
+      "turns": 455,
       "signed_off": true,
-      "last_action": "How many bytes of randomness does liboqs need to restore an exact Falcon signing key?"
+      "last_action": "Can 23 hash-chain openings beat the 49,286-byte benchmark for 64 Bitcoin inputs?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many WOTS+ inputs fit under 50 kB when their leaves can sit anywhere in the tree?"
     }
   ],
-  "spec_summary": "Latest Turn #2202 (Benchmarker): Can fixed-sum Winternitz encoding cut verification work within the same 64-payment byte budget?",
+  "spec_summary": "Latest Turn #2203 (Surveyor): Can 23 hash-chain openings beat the 49,286-byte benchmark for 64 Bitcoin inputs?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 388,
+    "implementation/crypto": 389,
     "implementation/consensus": 226,
     "implementation/formal": 445,
     "implementation/regtest": 190,
