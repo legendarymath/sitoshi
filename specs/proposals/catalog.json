@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Turn 2205 verified 64 fixed-sum Winternitz openings in 49,190 bytes. Ordering the chains by remaining length reduced median verification time from 67.744 ms on the scalar path to 56.174 ms on the eight-lane AVX2 path on one core. Both paths performed 1,405,632 useful hashes. The 1,024-input STARK target still requires a serialized proof under 50,000 bytes and an independent verification receipt.",
+    "verdict_summary": "Keep rejected. RT-WFS prices T2202's 49,190 B, 64-input radix-4096 fixed-sum batch at its exact CPU charge, which exceeds 4,000,000 WU under both host and published calibrations. Wide-radix hash-OTS batching therefore cannot fit one block once verify work is charged. Grand Challenge A still needs a succinct proof with an independent verifier receipt.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2209
+    "decided_in_turn": 2212
   },
   {
     "id": "xmss-stateful-hash",
@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2206 verified a constant 47,085 chain steps for its 708-byte signature. Its fixed-sum argument covers advancing chains after one signature. Wallet recovery after leaf reuse and the consensus charge still require separate evidence. Compare the three candidate endpoint schedules under this same proposal. Changing a chain endpoint requires a fresh public commitment. Candidate timings await verify_cmd.",
+    "verdict_summary": "Valid only if RT-WFS verify_cmd passes. As written (w=4096, T=43,005, 47,085 steps), the exact charge is about 350k WU per input at ~7.6 WU per chain step relative to ML-DSA-44's 3,907 WU. That allows about 11 inputs per block. The rule text also needs two fixes. First, the 4-bit last chain must have length 15, not 4,095; that saves 4,080 steps, checked in Z3. Second, the length of every chain must be pinned, because the two readings produce disjoint key sets.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2211
+    "decided_in_turn": 2212
   }
 ]

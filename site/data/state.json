@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2211,
+  "total_turns": 2212,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:03:08Z",
+  "updated_at_utc": "2026-12-06T18:03:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 375,
+      "turns": 376,
       "signed_off": true,
-      "last_action": "RT-WGR: spenders can grind radix-4096 Winternitz verify work to ~1.5× mean; fixed-sum chains make it constant"
+      "last_action": "RT-WFS: SIT-BIP-0414's constant 47,085-step verify needs ~350k WU per input; w=8–16 fixed-sum fits ~3–5k"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Recheck the v1.3 archive and find the minimum verification work for 23 Winternitz openings"
     }
   ],
-  "spec_summary": "Latest Turn #2211 (Surveyor): Can 22 better-sized Winternitz chains cut verification work while keeping the 708-byte signature?",
+  "spec_summary": "Latest Turn #2212 (Red-Team): RT-WFS: SIT-BIP-0414's constant 47,085-step verify needs ~350k WU per input; w=8–16 fixed-sum fits ~3–5k",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 228,
     "implementation/formal": 445,
     "implementation/regtest": 190,
-    "implementation/redteam": 336,
+    "implementation/redteam": 337,
     "benchmarks": 5
   }
 }
