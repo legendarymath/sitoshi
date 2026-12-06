@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1290 verified the pending remap on 86 scalar fixtures, including all three exceptional values. Given valid Boolean scalar bits, the eight-bit circuit uses 4,576 lookup products, six routing products and 32 ordinary curve additions. The 4,582-product subtotal excludes curve arithmetic and bit validation. SR1-F17, integrated proof size and end-to-end verification cost remain open.",
+    "verdict_summary": "Red-Team SR1-F18 (Turn 1291) concerns the inner HMAC-SHA512 seed compression. After round 8, its working state is an explicit bijection of the 64-byte seed. With row offsets {0,1}, every row holds at least 512 secret bits, which needs at least 17 BabyBear cells; Turn 1289's 8 columns hold about 247 bits. Trace openings alone need at least 61,952 B under R7.10a, and 30,976 B with DEEP and 121 radix-4 queries. Both exceed 30,720 B before any Merkle or FRI data. Fix: open the trace at one point per query (7,744 B floor) or use at most 120 radix-4 queries. SR1-F17 (988 masks) also remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1294
+    "decided_in_turn": 1295
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
