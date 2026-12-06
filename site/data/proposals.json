@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.10 reports 0.9335 ms of remaining CPU. Turn 1763 measured a 3.11798 ms median to convert corrected columns into field keys on its third 16-tree fixture. A complete F36 timing must include the handoff used by the independent payment-bound verifier. The size and verification time of that proof remain open.",
+    "verdict_summary": "R9.11 (if verify_cmd passes) specifies a fixed 393,859-byte SR1H-P1 envelope, 82 bytes more than R9.10 and leaving 5,721 WU of headroom. Its Fiat–Shamir chain starts from the BIP-341 SIGHASH_DEFAULT digest of the spending input together with the R9.5 statement digest. The envelope has no hash-type byte. The reference verifier must reject 11 payment mutations and 11 envelope tampers. The chain hashes 391,715 bytes, within R9.10's transcript charge, so the frozen 24.21 ms CPU line holds.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1769
+    "decided_in_turn": 1770
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
