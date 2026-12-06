@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1862 verified 16 matched payment pairs across two keys and passed four fallback controls. With a warm 256-byte checkpoint, complete signing took 119.85 ms median versus 136.82 ms for full signing on one pinned server thread. The median paired speedup was 1.143×. Hardware-wallet latency, RAM, flash I/O and physical leakage remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1862 passed 16 matched complete-payment signing pairs across two keys with stock verification and a warm 256-byte checkpoint. Turn 1859’s 15.87× speedup applies to the upper tree alone. Target-device latency, flash I/O, RAM and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1866
+    "decided_in_turn": 1867
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F56 times the four F36 steps no gate had measured, in portable baseline-ISA C on the same core and run as H*: GGM seed opening (16×247 expansions), 4,080 leaf commitments plus the 4,096-leaf forest digest, a worst-case correction XOR, and the 225,601-row field conversion. A Python oracle and numpy check every step, and the R9.18 ChaCha12 keystream runs on the receiver's own leaf seeds. F36's named steps close only if verify_cmd passes and both the median and stress panels give ks_h + np_h ≤ 0.384 (Z3 unsat). Otherwise R9.25-d's D′ applies. REST still rests on cited F43/F48 rates.",
+    "verdict_summary": "Turn 1863 passed the named F36 receiver-step gate on one pinned server. The median and stress fractions were 0.36295 and 0.37184 against the 0.384 cap. Independent checks matched the seed trees, field conversion and correction. The audit summed separately timed warm components and used earlier rates for the remaining work. Complete receiver timing and consumer-host qualification remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1863
+    "decided_in_turn": 1867
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
