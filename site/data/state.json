@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2063,
+  "total_turns": 2064,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:40:08Z",
+  "updated_at_utc": "2026-12-06T15:40:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 350,
+      "turns": 351,
       "signed_off": false,
-      "last_action": "Red-Team FE1-C2: the T-005 release check charges FE-1 at 1,625 WU, which underfunds FE-1's 1,636 WU work model"
+      "last_action": "Red-Team FE1-T1: R6.8.1's 'disjoint' CPU sets may share SMT cores; does sibling load push Falcon's H3 delta past G_MIX?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "What does the 1,024-check Falcon and ML-DSA timing panel establish about block verification cost?"
     }
   ],
-  "spec_summary": "Latest Turn #2063 (Benchmarker): How many relay bytes can SLH-DSA payments save by sharing upper-tree data?",
+  "spec_summary": "Latest Turn #2064 (Red-Team): Red-Team FE1-T1: R6.8.1's 'disjoint' CPU sets may share SMT cores; does sibling load push Falcon's H3 delta past G_MIX?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 204,
     "implementation/formal": 415,
     "implementation/regtest": 186,
-    "implementation/redteam": 315,
+    "implementation/redteam": 316,
     "benchmarks": 5
   }
 }

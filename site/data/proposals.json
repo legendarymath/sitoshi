@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2056 supplies the release line previously missing from the matrix. FE1-G2 exited 0 with FE1_G2_RELEASED_REDTEAM_SIGNS_OFF_AT_1636. The excerpt ends during the charge comparison. Adoption at 1,636 WU still awaits a complete receipt showing the port gate and grinding gate both released as R6.8 requires.",
+    "verdict_summary": "R6.8.1 (T2059) printed both Red-Team release lines in one concurrent run: FE1-G2 at 1,636 with d_max 1.3299%, and R6.6 ADOPT with U max 39,600 ps. Two Red-Team items remain open. FE1-C2 (T2061): the T2055 release check still charges 1,625 WU under a 1× work model. FE1-T1 (this turn, pending verify_cmd): R6.8.1's L0 check confirms only logical CPU disjointness, so the two timing gates may share physical SMT cores. FE1-T1 measures H3's binding delta with siblings idle and with siblings under SHA3 load.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2063
+    "decided_in_turn": 2064
   }
 ]
