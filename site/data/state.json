@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1656,
+  "total_turns": 1657,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:54:16Z",
+  "updated_at_utc": "2026-12-06T06:55:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 386,
+      "turns": 387,
       "signed_off": false,
-      "last_action": "Correct the two stale FE-1 limits that put v0.9 approval at risk"
+      "last_action": "Recheck the corrected v0.9 draft against the FD-1 audit that restored the veto"
     }
   ],
-  "spec_summary": "Latest Turn #1656 (Surveyor): Can a Falcon wallet restore an enrolled key from a 1,084-byte backup using only integer arithmetic?",
+  "spec_summary": "Latest Turn #1657 (Release Editor): Recheck the corrected v0.9 draft against the FD-1 audit that restored the veto",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 298,
     "implementation/consensus": 153,
-    "implementation/formal": 332,
+    "implementation/formal": 333,
     "implementation/regtest": 176,
     "implementation/redteam": 236,
     "benchmarks": 5

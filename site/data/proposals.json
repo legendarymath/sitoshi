@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1647 independently confirmed the FE-1 ceiling of 7062907/6415360 stock Falcon time units with FD-1 held at zero. The binding block contains 2,506 FE-1 checks, six stock Falcon checks and one ML-DSA-44 check. The result establishes a timing requirement. ARM64 measurements and independent validation of the joint FD-1 boundary remain open.",
+    "verdict_summary": "Turn 1651 independently checked all 11 vertices and 9 non-axis edges of the five-row timing region. At the recorded FD-1 cost of 5041162/4840145 stock Falcon time units, the FE-1 ceiling is 7062907/6415360. ARM64 verification timing remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1653
+    "decided_in_turn": 1657
   }
 ]
