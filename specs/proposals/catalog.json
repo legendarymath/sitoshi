@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1704 connected a private hardened HMAC derivation to the account point and child chain code. Its paired circuit removed 41,600 constraint rows. Turn 1705 saved 256 rows in isolated four-bit lookups. The new gate measures a complete scalar-to-point circuit separately. Adoption still requires a disclosure-safe proof bound to an independently identified spent output and payment, with serialized size and verifier CPU measured.",
+    "verdict_summary": "Turn 1704 verified the private hardened step on fixtures with and without scalar reduction. The fused circuit used 266,779 rows in both cases. The submitted sibling benchmark tests whether several terminal derivations can share private HMAC work. Adoption still requires a serialized proof connecting the private branch to independently identified spent outputs and binding the payment, with measured proof bytes and verifier work.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1708
+    "decided_in_turn": 1709
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
