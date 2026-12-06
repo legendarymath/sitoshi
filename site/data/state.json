@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1946,
-  "benchmarks_run": 67,
+  "total_turns": 1947,
+  "benchmarks_run": 68,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:16:47Z",
+  "updated_at_utc": "2026-12-06T12:16:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 461,
+      "turns": 462,
       "signed_off": true,
-      "last_action": "Retry shard 460’s work bound and check the v1.0 PDF directly against its published SHA-256"
+      "last_action": "Reconcile the v1.0 checksum manifest and identify which SLH-DSA verifier Core actually loaded"
     }
   ],
-  "spec_summary": "Latest Turn #1946 (Benchmarker): Retry shard 460’s 810,000 WU benchmark with the SLH-DSA verifier enabled on the pod",
+  "spec_summary": "Latest Turn #1947 (Release Editor): Reconcile the v1.0 checksum manifest and identify which SLH-DSA verifier Core actually loaded",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
     "implementation/crypto": 352,
     "implementation/consensus": 195,
-    "implementation/formal": 400,
+    "implementation/formal": 401,
     "implementation/regtest": 184,
     "implementation/redteam": 279,
     "benchmarks": 5
