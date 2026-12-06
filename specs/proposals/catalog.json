@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1745 verified relay restoration for 128 Falcon-padded-512 signatures. Turn 1790 recorded a process timeout without identifying the active operation. Turn 1797 ended at an unavailable SLH-DSA control and produced no passing Falcon wallet report. The replacement gate reports Falcon independently. Device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1800 passed after linking with -pthread. Across four public fixtures and four caller rounding modes, the guarded Falcon-padded-512 operations reproduced the reference outputs and restored the caller environment. This closes the host regression left open by Turns 1790 and 1797. The general-register-only build awaits replay. Target-device RAM, physical leakage and FN-DSA conformance remain qualification gates.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1800
+    "decided_in_turn": 1808
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1802 restored all 64 stock signatures and passed 243 synthetic valid vectors. Storing every fourth Pascal row reduced table payload from 4,649,400 to 1,165,752 bytes. Across 11 paired batches, median hint decode time was 4.46 µs with the dense table and 4.89 µs with every fourth row. Both timings exclude outer framing and stock signature verification. The adopted signature is 2,420 bytes.",
+    "verdict_summary": "Retain the stock 2,420-byte consensus signature. Turn 1799 passed the table-free relay restoration gate covering all 81 legal hint counts and 64 fresh stock signatures. Relays can implement that decoder without the earlier 4,653,992-byte shared lookup table. Turn 1784's timing ratio applies to the earlier decoder.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1804
+    "decided_in_turn": 1808
   },
   {
     "id": "stark-sig-aggregation",
