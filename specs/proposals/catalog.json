@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2277 replaced Python-wrapper timing with direct native C verification for all ten Q4 candidates. Three first-use prices and ten key-reference prices fell below 3,907 WU on that host. SQIsign-p324-3 priced at 151,943 WU and failed re-entry. Retain the adopted tapleaf and frozen charges. Cross-CPU evidence and Red-Team sign-off remain outstanding for new algorithm IDs.",
+    "verdict_summary": "Retain the adopted tapleaf and the frozen v1.2 charges. Q5 (T2277) re-priced all 10 small-signature candidates with a native C timer, adopting RT-Q2D's fixes. It found MAYO-1 at 1,926 WU for first use and OV-Is at 547 WU by reference, both on an idle core. R6.5-E1 is the enablement prerequisite. Each candidate must carry the same SMT-sibling load factor as the frozen ML-DSA-44 and SLH-DSA charges, measured in four sibling states, with a Z3 joint check. E1 adds 0 consensus bytes and enables no algorithm ID. Enabling one still requires a Red-Team security receipt.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2280
+    "decided_in_turn": 2285
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
