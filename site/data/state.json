@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1598,
+  "total_turns": 1599,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:48:49Z",
+  "updated_at_utc": "2026-12-06T05:50:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 340,
+      "turns": 341,
       "signed_off": true,
-      "last_action": "How many SLH-DSA witness bytes can a wallet recover from shared Merkle paths?"
+      "last_action": "Can an SLH-DSA payment bundle omit repeated WOTS+ signatures as well as Merkle nodes?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test Annex P’s witness recheck against commitments from Bitcoin Core"
     }
   ],
-  "spec_summary": "Latest Turn #1598 (Red-Team): Red-Team AP-F7/F8: Annex P's refetch rule can punish honest relays and let liars stall; hardened receiver built",
+  "spec_summary": "Latest Turn #1599 (Surveyor): Can an SLH-DSA payment bundle omit repeated WOTS+ signatures as well as Merkle nodes?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 285,
+    "implementation/crypto": 286,
     "implementation/consensus": 143,
     "implementation/formal": 320,
     "implementation/regtest": 176,

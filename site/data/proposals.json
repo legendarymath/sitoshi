@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless hash-based row. Turn 1552 measured 4,628 written stack bytes on each fixture, zero tracked signing allocations, and ordinary signing times of 429.10 and 430.65 ms. Turn 1543 separately showed why wallet buffer placement matters. On fixture 1, moving 7,952 caller bytes onto the stack changed the smallest passing tested thread stack from 16,384 to 20,480 bytes. Physical-device peak RAM and leakage remain open.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1552 measured 4,628 written stack bytes and zero tracked signing allocations on its two fixtures. Device peak RAM and leakage remain open. Turn 1593's visible output supplies no bundle byte totals. The new replay requires byte-exact recovery and stock verification before reporting transport savings.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1557
+    "decided_in_turn": 1599
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the verdict on the measured 578,212-byte two-input prototype. Shared Merkle nodes can reduce transport bytes for repeated SLH keys, but the submitted decoder reconstructs a full signature for every stock verification. Reopening the aggregation row requires a serialized authorization proof and independent verifier measurements across distinct signing keys.",
+    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input prototype. Both SLH transport experiments reconstruct an ordinary signature for each payment and invoke the stock verifier for each one. Reopening this row requires a serialized authorization proof across distinct keys and measurements from an independent proof verifier.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1593
+    "decided_in_turn": 1599
   },
   {
     "id": "xmss-stateful-hash",
