@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2100 printed PASS for R6.5.M4. Both runs returned 7,976 WU for SLH-DSA-128s using the archived upper ratio of 1.177911. At the worst ratios in that receipt, Z3 excluded a mixed-block violation under the frozen record and found one under the prior record. The public release gate remains open.",
+    "verdict_summary": "Turn 2100’s R6.5.M4 receipt froze SLH-DSA-128s at 7,976 WU. Both reruns reproduced that price using the archived upper bound k = 1.177911. At the worst recorded ratios, Z3 returned unsat for a breach under the frozen charges and sat under the old charges. The measurements cover the tested RunPod host.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2104
+    "decided_in_turn": 2106
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands, but the 3,256 WU charge is superseded. M4 (T2100) found that a busy sibling hyperthread slows ML-DSA by k = 1.169245 relative to Falcon, which prices at 3,834 WU. R6.5.M5 runs Red-Team's ML-DSA-M3 native self-load gate unchanged and freezes C_ML = max(3,256, M4 prices, ML-DSA-M3 price), so the charge is at least 3,834 WU. Z3 must show the frozen record holds at the worst k from either source and that 1 WU less fails. At 3,834 WU, Falcon's product (3,392,126) binds instead of ML-DSA's.",
+    "verdict_summary": "Turn 2100’s R6.5.M4 receipt froze the Architect’s ML-DSA-44 charge at 3,834 WU. Its two runs independently priced ML-DSA at 3,834 and 3,793 WU, with a worst recorded k of 1.169245. The supplied Turn 2098 native self-load output ends before its verdict. Red-Team sign-off remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2105
+    "decided_in_turn": 2106
   },
   {
     "id": "stark-sig-aggregation",
