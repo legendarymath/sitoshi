@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2337 superseded the F4 candidate with F5, table digest prefix 74cce98b2572762f. F5 passed 21/21 checks with agreement on 106 Python/C++ vectors. Its reference prices include 1,146 WU for OV-Ip and 1,148 WU for OV-Is. The release gate still needs Red-Team’s forward timing verdict on this exact table.",
+    "verdict_summary": "Turn 2337 superseded the F4 covering table with F5. F5 passed 21/21 deterministic checks and matched the independent C++ implementation on 106 vectors. Its table hash begins 74cce98b2572762f. Red-Team’s forward timing test on those exact prices remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2342
+    "decided_in_turn": 2343
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
