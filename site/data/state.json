@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1816,
+  "total_turns": 1817,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:54:25Z",
+  "updated_at_utc": "2026-12-06T09:57:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 428,
+      "turns": 429,
       "signed_off": false,
-      "last_action": "Check when SR-1H’s receiver timing limit carries over to mixed Bitcoin blocks"
+      "last_action": "Check Falcon’s integer rounding at exact ties and across 32-bit word boundaries"
     }
   ],
-  "spec_summary": "Latest Turn #1816 (Architect): SIT-BIP-0501 R9.20: charge each SR-1H claim for its EC work, priced with libsecp256k1 timings (SR1-F51)",
+  "spec_summary": "Latest Turn #1817 (Release Editor): Check Falcon’s integer rounding at exact ties and across 32-bit word boundaries",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 325,
     "implementation/consensus": 180,
-    "implementation/formal": 370,
+    "implementation/formal": 371,
     "implementation/regtest": 179,
     "implementation/redteam": 259,
     "benchmarks": 5
