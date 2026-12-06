@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1720 verified Core-signed receive and change sweeps through 64 inputs. Turn 1723 checked the R9.3 public statement on 16 change fixtures and bound 34 transaction mutations. The private relation still needs a serialized, independently verified payment proof. SR1-F39 found that the audited bitwise field bridge and hash section require 269,686 witness bits against a modeled limit of 228,093 before point additions. Full-verifier block work remains open.",
+    "verdict_summary": "Turn 1722 passed 137 public-opening controls and measured a median batch/direct CPU ratio of 0.932372 at 64 inputs. F39 remains open for the private hardened derivation. The submitted HMAC circuit comparison has no RunPod result yet, and its public-chain-code case requires independent evidence that the parent chain code was already authenticated and public.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1728
+    "decided_in_turn": 1730
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
