@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.26.1 and R6.27 stay unchanged: 0 consensus bytes, frozen 3,256 / 1,446 / 6,721 WU table, and SQIsign-p324-3 is not registered for v0.8. Red-Team proposes erratum R6.27.2 (0 B). A new row is admitted only after an exhaustive single-bit and structural mutation sweep accepts 0 mutants, or if its spec requires a decode/re-encode byte-equality check. Turn 1534 found that 11 of 4,800 SQIsign flips still verify. Turn 1535 re-sweeps the adopted ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s rows; this holds pending verify_cmd.",
+    "verdict_summary": "Turn 1537 completed the pending R6.28 regression panel. Across eight signatures per algorithm and four keys, ML-DSA-44 rejected all 154,880 single-bit mutations, padded Falcon rejected all 42,624, and SLH-DSA rejected all 502,784. SQIsign accepted 30 of 12,800. All four rejected the structural controls. Retain the frozen table and keep SQIsign unregistered. The mutation counts describe the tested fixtures.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1540
+    "decided_in_turn": 1541
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
