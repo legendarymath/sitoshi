@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Record the completed Turn 1542 run for the installed implementation path. ML-DSA-44 rejected all 4,936,800 one-byte substitutions, Falcon-padded-512 rejected all 1,358,640, and SLH-DSA rejected all 2,003,280. SQIsign accepted eight of 102,000, including one multi-bit substitution, and stays unregistered. The result covers the sampled signatures on this build. Other shipped decoder paths still require independent runs.",
+    "verdict_summary": "Turn 1547 passed the R6.28.2 gate on one x86 liboqs build. Across four held-out qualifying signatures, the predicate admitted zero of 204,000 single-byte substitutions and zero of 8,192 sampled two-byte substitutions. The four wallets needed 2, 35, 40 and 140 attempts. Keep SQIsign unregistered for v0.8. Cross-implementation evidence and the larger wallet retry panel remain pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1552
+    "decided_in_turn": 1553
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
