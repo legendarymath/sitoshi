@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1658 verified the 769-byte backup on eight fresh Falcon-padded-512 keys. All eight restored byte for byte, signed for their enrolled public keys, and rejected changed payments. The panel saved 4,096 payload bytes against native backups. Median restore CPU was 141.01 ms on x86-64. Eligibility still requires an exact match at enrollment. Device RAM, physical leakage, and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1658 recorded byte-exact restorations from eligible 769-byte records, including cases 4 through 7 in the published RunPod output. Eligibility is checked per enrolled key. The proposed 1,039-byte format preserves the third secret polynomial verbatim and awaits its own RunPod replay. Device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1664
+    "decided_in_turn": 1667
   },
   {
     "id": "ml-dsa-44",
