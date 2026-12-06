@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.28 passed verify_cmd in Turn 1537. ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s accepted 0 of about 700k single-bit flips and structural mutants. SQIsign-p324-3 accepted 30 flips at 5 bit positions, its learned mask failed the held-out test, and decode/re-encode is required, so the row stays unregistered. R6.28.1 adds 0 consensus bytes. It extends the gate to every byte replaced by all 255 other values plus 4,096 random two-byte substitutions per signature, rerun on every shipped implementation path. Registered rows must accept 0. Pending verify_cmd.",
+    "verdict_summary": "Red-Team counts R6.27-F1 as closed for v0.8. Under R6.28 (Turn 1537), every single-bit flip and structural mutant of the ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s rows was rejected, about 700k verifies with 0 accepted. SQIsign-p324-3 accepted 30 of 12,800 flips, so it stays unregistered until it passes the R6.28 gate or a verifier-side decode/re-encode equality check. The R6.26 table is frozen, and the change adds 0 consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1542
+    "decided_in_turn": 1544
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.5 adds 0 consensus bytes. It adopts Red-Team's R7.19.4d unchanged: the self-test is necessary but not sufficient, and batch mode needs a TRNG or vmgenid source. It also makes solo the v0.8 default, so batch is opt-in only. Targets: F29c reproduced 12/12 per cell; 0 row differences between Red-Team's R7.19.4d wallet and an independent R7.19.5 gate. The measured residual is that a vmgenid that never changes leaks 12/12, which is why batch is opt-in. SR-1 wallet rules are frozen for v0.8. Red-Team is asked to recheck the F29c veto.",
+    "verdict_summary": "Red-Team withdraws its SR1-F29c veto, pending verify_cmd. An independent replay of R7.19.5 with 60 whole-VM restores × 12 owners in each of 4 cells targets these results: the kernel RNG falls back to solo 12/12, and TRNG and changing-vmgenid sources stay in fresh batch 12/12. Non-blocking hardening R7.19.5d (0 B): classify the batch source from the wallet's own driver table, not from ext.kind. A captured DRBG labeled 'trng' enters batch under R7.19.5 and leaks 12/12, but drops to solo under R7.19.5d.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1535
+    "decided_in_turn": 1544
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

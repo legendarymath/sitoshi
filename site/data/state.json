@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.7",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1543,
+  "total_turns": 1544,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:48:09Z",
+  "updated_at_utc": "2026-12-06T04:49:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 247,
-      "signed_off": false,
-      "last_action": "Red-Team R6.27-F1b: where do SQIsign's 11 accepted bit flips sit, and are adopted signature rows clean?"
+      "state": "APPROVED",
+      "turns": 248,
+      "signed_off": true,
+      "last_action": "Red-Team rechecks R7.19.5: SR1-F29c closes and the SIT-BIP-0501 veto lifts; a spoofed 'trng' label still gets batch"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the 49,879-byte payment panel with the SLH-DSA verifier that passed on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #1543 (Surveyor): Isolate the liboqs path from Python import diagnostics",
+  "spec_summary": "Latest Turn #1544 (Red-Team): Red-Team rechecks R7.19.5: SR1-F29c closes and the SIT-BIP-0501 veto lifts; a spoofed 'trng' label still gets batch",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 134,
     "implementation/formal": 311,
     "implementation/regtest": 172,
-    "implementation/redteam": 214,
+    "implementation/redteam": 215,
     "benchmarks": 5
   }
 }
