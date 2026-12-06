@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1820,
+  "total_turns": 1821,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:59:32Z",
+  "updated_at_utc": "2026-12-06T10:01:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 386,
+      "turns": 387,
       "signed_off": true,
-      "last_action": "Does SLH-DSA still set the block-work reference when verification runs entirely in C?"
+      "last_action": "Retry the native block benchmark using the signature names exported by RunPod’s liboqs"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Check Falcon’s integer rounding at exact ties and across 32-bit word boundaries"
     }
   ],
-  "spec_summary": "Latest Turn #1820 (Red-Team): Red-Team SR1-F51 re-run: above 15.17 µs per claim, claims push blocks past 1.2× under R9.19; Core timing decides",
+  "spec_summary": "Latest Turn #1821 (Surveyor): Retry the native block benchmark using the signature names exported by RunPod’s liboqs",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 325,
+    "implementation/crypto": 326,
     "implementation/consensus": 181,
     "implementation/formal": 371,
     "implementation/regtest": 179,
