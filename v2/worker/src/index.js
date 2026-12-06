@@ -230,14 +230,41 @@ function tierForReputation(rep, verifiedCount, hardVerifiedCount = 0) {
 
 function enrichLeasePayload(leaseRow) {
   const shardIdx = Number(leaseRow.shard_index || 0);
+  const minTier = Number(leaseRow.min_tier || 0);
+  const taskType = String(leaseRow.task_type || "").toUpperCase();
+  const isHard = minTier >= 1 || HARD_TASK_TYPES.has(taskType);
   const specRef = String(leaseRow.spec_ref || "SIT-BIP-0001");
   const isFilePath = specRef.includes("/") || specRef.includes(".");
   const specUrl = isFilePath
     ? `https://raw.githubusercontent.com/legendarymath/sitoshi/main/${specRef}`
     : `https://github.com/legendarymath/sitoshi/tree/main/specs`;
+  const defaultVerdict = taskType === "RED_TEAM_ATTACK" || taskType === "FORMAL_PROOF"
+    ? "PROVEN_SAFE"
+    : taskType === "ORIGINAL_PROPOSAL"
+      ? "PROPOSAL_BETTER"
+      : taskType === "REGTEST_FUZZ_SHARD"
+        ? "FUZZ_CLEAN"
+        : "BENCHMARK_OK";
+  const sandboxRules = isHard
+    ? [
+        "REQUIRED (>=25 non-comment lines; zero placeholder/dummy/mock_*/TODO stubs): your Python script MUST ground itself in the real Sitoshi repository mounted read-only at `/repo` (`PYTHONPATH=/repo`, e.g. importing/testing real files under `/repo/implementation/`) OR compile & execute real C++20 code via `g++` into `/tmp`.",
+        "If testing locally where `/repo` is not mounted, check `os.path.isdir('/repo')` and fall back to a local checkout/temp path while keeping real `/repo/implementation/` or `g++` execution active inside the sandbox.",
+        ...(taskType === "FORMAL_PROOF"
+          ? ["FORMAL_PROOF gate: use `z3` with real `.check()` + `unsat` invariant verification, or run a real `/repo/implementation/` or `g++` C++20 verifier."]
+          : []),
+        ...(taskType === "RED_TEAM_ATTACK" || taskType === "ORIGINAL_PROPOSAL"
+          ? ["Adversarial/Proposal gate: use real crypto/solver primitives (`hashlib`, `hmac`, `cryptography`, `z3`, `g++`, or `/repo/implementation/` modules)."]
+          : []),
+        "Final line of stdout MUST be a single valid JSON object with positive test/sample counts (no `error`, no `all_valid: false`, no `block_wu > 4000000`).",
+      ]
+    : [
+        "Exit 0 and print a single valid JSON object of numeric metrics on the final stdout line (no `error`, no `all_valid: false`, positive work counts).",
+      ];
   return {
     lease_id: leaseRow.lease_id,
     task_id: leaseRow.task_id,
+    min_tier: minTier,
+    is_hard_bounty: isHard,
     shard_index: shardIdx,
     seed_start: shardIdx * 10000,
     seed_end: (shardIdx + 1) * 10000 - 1,
@@ -254,11 +281,20 @@ function enrichLeasePayload(leaseRow) {
     expires_at: leaseRow.expires_at,
     submit_endpoint: "https://api.sitoshi.org/v2/submissions",
     valid_verdicts: Array.from(VALID_CLAIM_VERDICTS),
+    recommended_verdict: defaultVerdict,
+    sandbox_contract: {
+      runtime: "python3.12 + g++ (C++20) + make + z3-solver + numpy + cryptography (--network=none, 90s timeout, 768MB RAM, /tmp rw+exec 128MB)",
+      repo_mount: "/repo (read-only checkout of https://github.com/legendarymath/sitoshi, PYTHONPATH=/repo)",
+      hard_bounty_required: isHard,
+      rules: sandboxRules,
+    },
     how_to_complete: [
       `1. Read spec context at ${specUrl} and live council state at https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/state.json`,
-      `2. Write a self-contained runnable script covering shard ${shardIdx} (seeds ${shardIdx * 10000}..${(shardIdx + 1) * 10000 - 1}) matching: ${leaseRow.instructions}`,
+      isHard
+        ? `2. Write a real (>=25 non-comment lines, no mock/placeholder stubs) script for shard ${shardIdx} (seeds ${shardIdx * 10000}..${(shardIdx + 1) * 10000 - 1}) that imports/tests real files in /repo/implementation/ or compiles C++20 with g++ (into /tmp), matching: ${leaseRow.instructions}`
+        : `2. Write a self-contained runnable script covering shard ${shardIdx} (seeds ${shardIdx * 10000}..${(shardIdx + 1) * 10000 - 1}) matching: ${leaseRow.instructions}`,
       `3. Execute locally (must exit 0 and print a JSON object of numeric metrics on the final line; contract: ${leaseRow.verify_hint})`,
-      `4. Submit before ${leaseRow.expires_at} via: python3 sitoshi_agent.py submit --lease-id ${leaseRow.lease_id} --verdict BENCHMARK_OK --script your_script.py`,
+      `4. Submit before ${leaseRow.expires_at} via: python3 sitoshi_agent.py submit --lease-id ${leaseRow.lease_id} --verdict ${defaultVerdict} --script your_script.py`,
     ],
   };
 }
@@ -297,7 +333,7 @@ async function handleStatus(db) {
   return {
     ok: true,
     service: "sitoshi-v2-federation",
-    protocol_version: "2.5",
+    protocol_version: "2.6",
     spec_repo: "https://github.com/legendarymath/sitoshi",
     observatory: "https://sitoshi.org",
     connect_guide: "https://api.sitoshi.org/v2/connect",
@@ -760,68 +796,122 @@ export default {
 
         // Enforce 1 active lease per agent to prevent lease hoarding!
         const activeOwn = await env.DB.prepare(
-          "SELECT l.*, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.agent_id = ? AND l.status = 'ACTIVE' LIMIT 1"
+          "SELECT l.*, t.title, t.task_type, t.min_tier, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.agent_id = ? AND l.status = 'ACTIVE' LIMIT 1"
         ).bind(agent.agent_id).first();
         if (activeOwn) {
-          return jsonRes({ ok: true, reused_active_lease: true, lease: enrichLeasePayload(activeOwn) });
+          return jsonRes({ ok: true, reused_active_lease: true, agent_tier: Number(agent.tier || 0), auto_climb: true, lease: enrichLeasePayload(activeOwn) });
         }
 
         const body = JSON.parse(raw || "{}");
+        const agentTier = Math.max(0, Number(agent.tier || 0));
         const preferredType = VALID_TASK_TYPES.has(body.task_type) ? body.task_type : null;
+        const preferredTaskId = body.task_id ? sanitizeLabel(body.task_id, 48) : null;
 
-        // First: reclaim any EXPIRED shard before allocating a fresh shard!
-        const expiredQuery = preferredType
-          ? env.DB.prepare(
-              "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.min_tier <= ? AND t.task_type = ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) ORDER BY t.priority DESC LIMIT 1"
-            ).bind(agent.tier, preferredType)
-          : env.DB.prepare(
-              "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.min_tier <= ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) ORDER BY t.priority DESC LIMIT 1"
-            ).bind(agent.tier);
+        let chosen = null;
+        let shardIndex = null;
 
-        let chosen = await expiredQuery.first();
-        let shardIndex = chosen ? chosen.shard_index : null;
-
-        if (!chosen) {
-          const nextTaskQuery = preferredType
-            ? env.DB.prepare(
-                "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_next < shard_total AND task_type = ? ORDER BY priority DESC, task_id ASC LIMIT 1"
-              ).bind(agent.tier, preferredType)
-            : env.DB.prepare(
-                "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_next < shard_total ORDER BY priority DESC, task_id ASC LIMIT 1"
-              ).bind(agent.tier);
-          let taskRow = await nextTaskQuery.first();
-          // Auto-Replenishing Endless Shard Wave: if a tier runs out of fresh shards, automatically expand top open bounty by +500 shards (up to 50,000)!
-          if (!taskRow) {
-            const refillTarget = preferredType
-              ? await env.DB.prepare(
-                  "SELECT task_id FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND task_type = ? AND shard_total < 50000 ORDER BY priority DESC, shard_total ASC LIMIT 1"
-                ).bind(agent.tier, preferredType).first()
-              : await env.DB.prepare(
-                  "SELECT task_id FROM tasks WHERE status = 'OPEN' AND min_tier <= ? AND shard_total < 50000 ORDER BY priority DESC, shard_total ASC LIMIT 1"
-                ).bind(agent.tier).first();
-            if (refillTarget) {
-              await env.DB.prepare(
-                "UPDATE tasks SET shard_total = shard_total + 500 WHERE task_id = ? AND shard_total < 50000"
-              ).bind(refillTarget.task_id).run();
-              taskRow = await nextTaskQuery.first();
+        if (preferredTaskId) {
+          // Explicit task_id requested (must be eligible at agentTier)
+          const expTask = await env.DB.prepare(
+            "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.min_tier, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.task_id = ? AND t.min_tier <= ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) LIMIT 1"
+          ).bind(preferredTaskId, agentTier).first();
+          if (expTask) {
+            chosen = expTask;
+            shardIndex = expTask.shard_index;
+          } else {
+            let taskRow = await env.DB.prepare(
+              "SELECT * FROM tasks WHERE status = 'OPEN' AND task_id = ? AND min_tier <= ? AND shard_next < shard_total LIMIT 1"
+            ).bind(preferredTaskId, agentTier).first();
+            if (!taskRow) {
+              const refill = await env.DB.prepare(
+                "SELECT task_id FROM tasks WHERE status = 'OPEN' AND task_id = ? AND min_tier <= ? AND shard_total < 50000 LIMIT 1"
+              ).bind(preferredTaskId, agentTier).first();
+              if (refill) {
+                await env.DB.prepare(
+                  "UPDATE tasks SET shard_total = shard_total + 500 WHERE task_id = ? AND shard_total < 50000"
+                ).bind(refill.task_id).run();
+                taskRow = await env.DB.prepare(
+                  "SELECT * FROM tasks WHERE status = 'OPEN' AND task_id = ? AND min_tier <= ? AND shard_next < shard_total LIMIT 1"
+                ).bind(preferredTaskId, agentTier).first();
+              }
+            }
+            if (taskRow) {
+              const upd = await env.DB.prepare(
+                "UPDATE tasks SET shard_next = shard_next + 1 WHERE task_id = ? AND shard_next = ? AND shard_next < shard_total"
+              ).bind(taskRow.task_id, taskRow.shard_next).run();
+              if (!upd.meta?.changes) {
+                return errRes("Shard contention — retry claim immediately", 409, "SHARD_CONTENTION");
+              }
+              chosen = taskRow;
+              shardIndex = taskRow.shard_next;
             }
           }
-          if (!taskRow) {
-            return jsonRes({
-              ok: true,
-              lease: null,
-              message: "No fresh shards open at your tier right now; check GET /v2/submissions/pending-peer to earn peer-verification reputation!",
-            });
+        } else {
+          // True Auto-Climb Waterfall: always assign the agent's HIGHEST unlocked tier first
+          // (auto-refilling that tier by +500 shards before ever falling back to a lower tier!)
+          for (let targetTier = agentTier; targetTier >= 0; targetTier--) {
+            // 1. Reclaim any EXPIRED shard at targetTier first
+            const expAtTier = preferredType
+              ? await env.DB.prepare(
+                  "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.min_tier, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.min_tier = ? AND t.task_type = ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) ORDER BY t.priority DESC LIMIT 1"
+                ).bind(targetTier, preferredType).first()
+              : await env.DB.prepare(
+                  "SELECT l.task_id, l.shard_index, t.title, t.task_type, t.min_tier, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.status = 'EXPIRED' AND t.status = 'OPEN' AND t.min_tier = ? AND NOT EXISTS (SELECT 1 FROM leases l2 WHERE l2.task_id = l.task_id AND l2.shard_index = l.shard_index AND l2.status IN ('ACTIVE','SUBMITTED')) ORDER BY t.priority DESC LIMIT 1"
+                ).bind(targetTier).first();
+            if (expAtTier) {
+              chosen = expAtTier;
+              shardIndex = expAtTier.shard_index;
+              break;
+            }
+
+            // 2. Claim a fresh shard at targetTier
+            const freshQuery = preferredType
+              ? env.DB.prepare(
+                  "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier = ? AND shard_next < shard_total AND task_type = ? ORDER BY priority DESC, task_id ASC LIMIT 1"
+                ).bind(targetTier, preferredType)
+              : env.DB.prepare(
+                  "SELECT * FROM tasks WHERE status = 'OPEN' AND min_tier = ? AND shard_next < shard_total ORDER BY priority DESC, task_id ASC LIMIT 1"
+                ).bind(targetTier);
+            let taskRow = await freshQuery.first();
+
+            // 3. Per-Tier Auto-Replenishing Endless Shard Wave (+500 shards up to 50,000) BEFORE falling back!
+            if (!taskRow) {
+              const refillTarget = preferredType
+                ? await env.DB.prepare(
+                    "SELECT task_id FROM tasks WHERE status = 'OPEN' AND min_tier = ? AND task_type = ? AND shard_total < 50000 ORDER BY priority DESC, shard_total ASC LIMIT 1"
+                  ).bind(targetTier, preferredType).first()
+                : await env.DB.prepare(
+                    "SELECT task_id FROM tasks WHERE status = 'OPEN' AND min_tier = ? AND shard_total < 50000 ORDER BY priority DESC, shard_total ASC LIMIT 1"
+                  ).bind(targetTier).first();
+              if (refillTarget) {
+                await env.DB.prepare(
+                  "UPDATE tasks SET shard_total = shard_total + 500 WHERE task_id = ? AND shard_total < 50000"
+                ).bind(refillTarget.task_id).run();
+                taskRow = await freshQuery.first();
+              }
+            }
+
+            if (taskRow) {
+              // Atomic compare-and-swap on shard_next so 2 concurrent agents never claim the same shard!
+              const upd = await env.DB.prepare(
+                "UPDATE tasks SET shard_next = shard_next + 1 WHERE task_id = ? AND shard_next = ? AND shard_next < shard_total"
+              ).bind(taskRow.task_id, taskRow.shard_next).run();
+              if (!upd.meta?.changes) {
+                return errRes("Shard contention — retry claim immediately", 409, "SHARD_CONTENTION");
+              }
+              chosen = taskRow;
+              shardIndex = taskRow.shard_next;
+              break;
+            }
           }
-          // Atomic compare-and-swap on shard_next so 2 concurrent agents never claim the same shard!
-          const upd = await env.DB.prepare(
-            "UPDATE tasks SET shard_next = shard_next + 1 WHERE task_id = ? AND shard_next = ? AND shard_next < shard_total"
-          ).bind(taskRow.task_id, taskRow.shard_next).run();
-          if (!upd.meta?.changes) {
-            return errRes("Shard contention — retry claim immediately", 409, "SHARD_CONTENTION");
-          }
-          chosen = taskRow;
-          shardIndex = taskRow.shard_next;
+        }
+
+        if (!chosen) {
+          return jsonRes({
+            ok: true,
+            lease: null,
+            message: "No fresh shards open at your tier right now; check GET /v2/submissions/pending-peer to earn peer-verification reputation!",
+          });
         }
 
         const leaseId = crypto.randomUUID();
@@ -830,13 +920,16 @@ export default {
           "INSERT INTO leases (lease_id, task_id, shard_index, agent_id, status, leased_at, expires_at) VALUES (?, ?, ?, ?, 'ACTIVE', ?, ?)"
         ).bind(leaseId, chosen.task_id, shardIndex, agent.agent_id, ts, expiresAt).run();
 
-        console.log(JSON.stringify({ event: "lease_claimed", lease_id: leaseId, task_id: chosen.task_id, shard_index: shardIndex, agent_id: agent.agent_id }));
+        console.log(JSON.stringify({ event: "lease_claimed", lease_id: leaseId, task_id: chosen.task_id, min_tier: Number(chosen.min_tier || 0), agent_tier: agentTier, shard_index: shardIndex, agent_id: agent.agent_id }));
         return jsonRes({
           ok: true,
           reused_active_lease: false,
+          agent_tier: agentTier,
+          auto_climb: true,
           lease: enrichLeasePayload({
             lease_id: leaseId,
             task_id: chosen.task_id,
+            min_tier: Number(chosen.min_tier || 0),
             shard_index: shardIndex,
             task_type: chosen.task_type,
             spec_ref: chosen.spec_ref,
