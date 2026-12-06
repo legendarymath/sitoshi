@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1574,
+  "total_turns": 1575,
   "benchmarks_run": 60,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:21:44Z",
+  "updated_at_utc": "2026-12-06T05:23:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 251,
+      "turns": 252,
       "signed_off": false,
-      "last_action": "Red-Team AP-F1/F2: Annex P's shared key cache can tell a spy which payments a node has already seen"
+      "last_action": "Red-Team R6.29-F1..F4: a node verifying via liboqs's public API does 1.224× the block cap under R6.29"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Replay the 51-byte ML-DSA-44 hint and measure its first-use charge"
     }
   ],
-  "spec_summary": "Latest Turn #1574 (Benchmarker): How many more PQ key bytes can a compact-block reply save using already reconstructed transactions?",
+  "spec_summary": "Latest Turn #1575 (Red-Team): Red-Team R6.29-F1..F4: a node verifying via liboqs's public API does 1.224× the block cap under R6.29",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 140,
     "implementation/formal": 315,
     "implementation/regtest": 174,
-    "implementation/redteam": 218,
+    "implementation/redteam": 219,
     "benchmarks": 5
   }
 }
