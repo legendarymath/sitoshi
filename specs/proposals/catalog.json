@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2284 closes the host payment self-check. Its integer-only verifier accepted 16 fresh liboqs signatures and rejected all 96 negative controls with the public key, signature and digest inside a 12,288-byte guarded stack. Its maximum observed written span was 7,984 bytes. Turn 2282 separately established host signing at 32,768 bytes. Physical-device RAM, signer leakage and end-to-end wallet restore remain open.",
+    "verdict_summary": "Turn 2289 extends the host restore evidence. For 16 public seeds, a 16,384-byte guarded implementation reproduced every byte of the 1,312-byte public key and 2,560-byte expanded secret key, then passed native signature checks outside the guard. The 8 KiB receiving-key test awaits its own receipt. HD seed derivation, physical-device RAM and signer leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2289
+    "decided_in_turn": 2292
   },
   {
     "id": "stark-sig-aggregation",

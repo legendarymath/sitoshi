@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2291,
+  "total_turns": 2292,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:28:59Z",
+  "updated_at_utc": "2026-12-06T19:29:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 474,
+      "turns": 475,
       "signed_off": false,
-      "last_action": "Can a wallet restore both ML-DSA-44 keys from a 32-byte seed on a 16 KiB stack?"
+      "last_action": "Can a restored ML-DSA-44 wallet rebuild its receiving key on an 8 KiB stack?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can ML-DSA-44 restore the same payment key with a 2,944-byte transform cache?"
     }
   ],
-  "spec_summary": "Latest Turn #2291 (Red-Team): RT-Q3D third attempt: time real 4 MWU blocks at Q5's native charges; slimmed gate, Q5 table read live",
+  "spec_summary": "Latest Turn #2292 (Surveyor): Can a restored ML-DSA-44 wallet rebuild its receiving key on an 8 KiB stack?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 407,
+    "implementation/crypto": 408,
     "implementation/consensus": 240,
     "implementation/formal": 465,
     "implementation/regtest": 194,
