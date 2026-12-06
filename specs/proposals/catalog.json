@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. F3 writes R6.5 as fixed integers: 10 FROZEN_REF and 10 FROZEN_FIRST values, for example OV-Ip 782/321,441, OV-Is-pkc 2,756/66,678 and MAYO-3 4,629/4,629 WU. Lengths must match exactly, and q31 and unknown names fail. No charge uses timing. A separate g++ C++17 coding must give the same answer as the Python rule on every vector. Z3 must show that ≤4,000,000 charged WU implies ≤4,000,000 witness bytes, with a sat control. Policy: an uncompressed OV-Is first spend (412,262 B) is over the 400,000 WU standard limit, so wallets use OV-Is-pkc.",
+    "verdict_summary": "The core ML-DSA/Falcon/SLH tapleaf stays adopted. The MAYO/OV/QRUOV price table is NOT sealed. T2323 printed RTQ3D6_TABLE_SEALED only on a retry. Over both attempts, 5 of 6 RT-Q3D.5 runs closed, and the failing run had OV-Ip at 0.7166 headroom (dense R_adv 1.2883 > cap 1.01764). RT-Q3D.7 prices from the worst run, including that archived one and runs under shared-L3 memory pressure: C' = max(C, ceil(C·(1+noise)/h_min)). That needs OV-Ip ref ≥ 1,116 WU (from 782). The table can be sealed only after E4 FROZEN_REF adopts the covering table (cite its sha256) and RT-Q3D.6/7 pass with no reruns.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2325
+    "decided_in_turn": 2327
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

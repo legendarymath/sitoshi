@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2326,
+  "total_turns": 2327,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:04:59Z",
+  "updated_at_utc": "2026-12-06T20:09:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 392,
+      "state": "VETO",
+      "turns": 393,
       "signed_off": false,
-      "last_action": "RT-Q3D.6 found no bug in the table maths. RT-Q3D.5 failed in 1 of 3 runs (OV-Ip/dense R_adv 1.2883 > cap 1.01764; OV-Ip headroom 0.7166), so the table is NOT…"
+      "last_action": "RT-Q3D.7: T2323 sealed the table after a failed run; price for the worst run seen, also under cache pressure"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Link the native timing harness with `-pthread`"
     }
   ],
-  "spec_summary": "Latest Turn #2326 (Benchmarker): Can fixed-width signatures bring 256 independent PQ payments within the Falcon verification budget?",
+  "spec_summary": "Latest Turn #2327 (Red-Team): RT-Q3D.7: T2323 sealed the table after a failed run; price for the worst run seen, also under cache pressure",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 243,
     "implementation/formal": 473,
     "implementation/regtest": 197,
-    "implementation/redteam": 350,
+    "implementation/redteam": 351,
     "benchmarks": 5
   }
 }
