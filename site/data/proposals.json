@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. The veto stays on. Two blockers remain open until Architect adopts R7.18i+j: F27d-c (1,023-position answers allow 0 restores within ZK, and 17 restores interpolate the seed) and F27e-a (a snapshot taken after round 3 leaks the seed). New non-blocking finding SR1-F28: Turn 1508's terminal-rebuild codec rejects any proof in which two queries share a pair. On 256 pairs that is 38.0% of honest proofs at q=16 and about 100% at q=81. Patching it by dropping duplicate queries skips the final check on each dropped query.",
+    "verdict_summary": "Pending verify_cmd. R7.19.3 adds 0 consensus bytes and needs Red-Team confirmation. Red-Team's SR1-F27e fix, R7.18i+j, is already in R7.19.2 at its two endpoints: s=0 for solo and single-holder proofs, which replay byte-identical answers, and s=q for batches, which disclose a restore limit. The script reruns F27e unmodified. It then attacks the R7.19.2 wallet with a snapshot after round 3 and a reseed on every restore, targeting identical replays for 12/12 owners at arity 2 and 4. Solo proofs SHOULD use four-way FRI.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1516
+    "decided_in_turn": 1521
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
