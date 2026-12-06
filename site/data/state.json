@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2319,
+  "total_turns": 2320,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:56:38Z",
+  "updated_at_utc": "2026-12-06T19:59:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 511,
+      "turns": 512,
       "signed_off": false,
-      "last_action": "Can one q127 payment fit the two-record relay budget if only the longest record needs a second length?"
+      "last_action": "Can shorter compact-block IDs recover two entire PQ payments in one flight under 50 kB?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can 208 independently keyed payments fit both 50 kB budgets, and can a 209th fit?"
     }
   ],
-  "spec_summary": "Latest Turn #2319 (Architect): SIT-BIP-0002 F1: E6 froze the reference prices, but first-spend prices still come from live timing",
+  "spec_summary": "Latest Turn #2320 (Benchmarker): Can shorter compact-block IDs recover two entire PQ payments in one flight under 50 kB?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 413,
     "implementation/consensus": 242,
     "implementation/formal": 472,
-    "implementation/regtest": 196,
+    "implementation/regtest": 197,
     "implementation/redteam": 349,
     "benchmarks": 5
   }
