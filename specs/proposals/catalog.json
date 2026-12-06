@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The rejection of the measured 578,212-byte two-input proof stands. W12, if verify_cmd passes, reproduces Turn 2191's 2,195,456 B for 1,024 WOTS+ inputs. A shared multiproof removes at most 12.99% of the bytes. Any batch that ships each input's chain values costs at least 96 B per input, so 50 KB holds at most 520 inputs. A sub-50 KB route must be a succinct argument over the sighashes and the root.",
+    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input STARK. Turn 2191 separately isolated the cost of disclosing hash-chain openings. At 1,024 inputs its shared Merkle proof removed all 327,680 authentication bytes, leaving 2,195,456 opening bytes. The wider-chain submission tests that remaining cost under a common-root assumption.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2197
+    "decided_in_turn": 2198
   },
   {
     "id": "xmss-stateful-hash",
