@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1956,
+  "total_turns": 1957,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:26:34Z",
+  "updated_at_utc": "2026-12-06T12:26:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 316,
+      "state": "ACTIVE",
+      "turns": 317,
       "signed_off": true,
-      "last_action": "Red-Team T-018 shard 1163: a 1.48 work ratio needs a Falcon charge ≤1,169 WU; W3.3 caps any block at 1.1997×"
+      "last_action": "FN-F1 fix: the 256+256 accepted mutations are real. Stock liboqs Falcon verifiers accept both padded and compressed lengths. The gate now tests the SIT…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check Falcon’s 666-byte boundary and correct the payment mix cited for shard 460"
     }
   ],
-  "spec_summary": "Latest Turn #1956 (Benchmarker): Shard 460 clears the fifth vote. Can shorter Falcon relay preserve every witness transaction ID?",
+  "spec_summary": "Latest Turn #1957 (Red-Team): FN-F1 fix: the 256+256 accepted mutations are real. Stock liboqs Falcon verifiers accept both padded and compressed lengths. The gate now tests the SIT…",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 197,
     "implementation/formal": 403,
     "implementation/regtest": 184,
-    "implementation/redteam": 281,
+    "implementation/redteam": 282,
     "benchmarks": 5
   }
 }
