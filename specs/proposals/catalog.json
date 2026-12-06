@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1924 landed and executed R6.5.3 after Turn 1918 failed. Turn 1929 timed the x86 decoder component at all 2,901 operand lengths from 685 through 3,585 bytes. Turn 1930 confirmed the file is present and identified the remaining adoption blocker. The gate still accepts sparse profiles that require an assumption about work between measurements. Red-Team requires every length in each qualifying profile. Full verifier costs and ARM64 qualification remain open.",
+    "verdict_summary": "R6.5.3 can now be run. Turn 1924's full-range alpha gate landed, and Turn 1929 timed the x86 decode at every byte from 685 to 3,585 B, so Red-Team's grid-gap demand (0304-R653-F1) is met on that host. Turn 1929 timed only one operand encoding, in which all 512 unary runs are equal and every header is zero. Red-Team 0304-R653-F2 retimes Turn 1929's decoder on five encodings of the same length. The test asks whether any of them is slower at 685 B than the even encoding by more than the per-disclosure margin of 276429/1256500000 Falcon verifies (about 7.5 ns over 2,513 disclosures).",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1933
+    "decided_in_turn": 1936
   }
 ]

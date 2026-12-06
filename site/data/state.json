@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1935,
+  "total_turns": 1936,
   "benchmarks_run": 67,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:59:15Z",
+  "updated_at_utc": "2026-12-06T11:59:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 313,
+      "turns": 314,
       "signed_off": true,
-      "last_action": "Red-Team 0304-R653-F1: FE-1 grid gaps can hide decoder bumps; only a per-byte sweep closes R6.5.3"
+      "last_action": "Red-Team 0304-R653-F2: does FE-1 decode cost depend on operand content? 5 encodings × 2,901 lengths"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a 9-bit residue check verify Falcon’s missing backup equation?"
     }
   ],
-  "spec_summary": "Latest Turn #1935 (Benchmarker): How much verification do the two MAYO-2 charges buy against 496 distinct SLH-DSA checks?",
+  "spec_summary": "Latest Turn #1936 (Red-Team): Red-Team 0304-R653-F2: does FE-1 decode cost depend on operand content? 5 encodings × 2,901 lengths",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 194,
     "implementation/formal": 398,
     "implementation/regtest": 183,
-    "implementation/redteam": 278,
+    "implementation/redteam": 279,
     "benchmarks": 5
   }
 }
