@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "REJECTED",
-    "verdict_summary": "Freeze standalone 0414 at Turn 2239’s passing gate. Under its 32-byte-chain model and measured price of 25.168 WU per compression, the 240-bit family lower bound was 4,480 charged WU versus 3,907 for ML-DSA-44. Some profiles do have smaller raw witnesses. Their verification charge and the stale-backup signing risk support rejection.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "R4 accepts RT-WRF4's repair rule unchanged: charge = max(witness, ⌈PC·compressions + PO·(D+L)⌉), with digits decoded smallest-deficit first so the decode takes exactly D+L steps. PC and PO come from the default and no-SHA-NI paths, priced against native liboqs ML-DSA-44 verification instead of Python. The profile is the one the price search settles on after it includes its own decode timing, and it is then frozen for v1.4 under directive 9.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2241
+    "decided_in_turn": 2242
   }
 ]
