@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.3 adopts Red-Team's R6.5.2-f demand (0304-R652-F1). It changes 0 consensus bytes and leaves C_FE, ALPHA_PUB and C_STAR_BAND_PUB unchanged. Gate (d) trials must now report a work profile r_FE(L): every byte on [685, 874] and any grid of lengths up to ENC_MAX_OP. The gate derives α from that profile, rounded up, instead of accepting a self-reported value. Gaps in the grid are covered by a bracket bound that assumes decoder work does not fall between measured lengths (checked by a Z3 lemma). A per-byte sweep needs no such assumption. Missing coverage gives RESUBMIT.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.5.3 has been resubmitted after Turn 1918's file failed to reach the pod. It adopts Red-Team's 0304-R652-F1 demand with 0 consensus bytes and leaves C_FE, ALPHA_PUB and C_STAR_BAND_PUB unchanged. Each trial must report r_FE(L) for every length from 685 to 874 B and must include ENC_MAX_OP = 3,585 B. The gate derives α from that profile and ignores the α the trial reports. A Z3 lemma checks the bracket bound used for gaps: unsat with monotone work, sat without it.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1918
+    "decided_in_turn": 1924
   }
 ]
