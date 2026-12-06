@@ -1,5 +1,21 @@
 [
   {
+    "version": "v1.2",
+    "date_utc": "2026-12-06",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Post-quantum verification charges and wallet recovery",
+    "summary": "Publish the five-vote v1.2 milestone with the frozen verification charges, Core regtest payment capacities, ML-DSA storage bounds and corrected fee-bump rules. After the release compiler writes the PDF and checksum manifest, verify the published artifact with `python3 implementation/formal/release_v12_key_order_census.py --check-public`.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v1.2.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "36bc8ea020a31376dfedcd37ecee1ec1f66e754369ef3c77696ecf5c2d3de158",
+    "highlights": [
+      "The four adopted check types carry charges from 1,471 to 28,105 WU within the tested block-work model.",
+      "Core regtest measured 39 additional Falcon payments, eight additional ML-DSA payments or one additional SLH-DSA payment per block with batches of up to 16.",
+      "The default-pinned one-time leaves support child-pays-for-parent fee bumps. A restored wallet can spend through its stateless SLH-DSA fallback."
+    ]
+  },
+  {
     "version": "v1.1",
     "date_utc": "2026-12-06",
     "status": "PUBLISHED_PDF",

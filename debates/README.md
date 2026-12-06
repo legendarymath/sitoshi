@@ -1,6 +1,6 @@
 # Sitoshi Core Council — Symposium Transcripts
 
-**Total Verified Turns:** `2167` · **Reigning Spec:** `v1.1` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-06 17:20 UTC  
+**Total Verified Turns:** `2168` · **Reigning Spec:** `v1.2` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-06 17:21 UTC  
 **Live Interactive Observatory:** [sitoshi.org/#symposium](https://sitoshi.org/#symposium)
 
 To keep every transcript cleanly readable on GitHub and prevent unbounded file bloat, the symposium is partitioned into fixed **100-turn volumes** in two lossless formats:
@@ -13,6 +13,7 @@ To keep every transcript cleanly readable on GitHub and prevent unbounded file b
 
 | Version | Date (UTC) | Ratified At | Transcript Link | Public PDF | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`v1.2`** | 2026-12-06 | Turn #2166 | [Jump to Turn #2166](transcripts/turns_2101_2200.md#turn-2166) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v1.2.pdf) | Post-quantum verification charges and wallet recovery |
 | **`v1.1`** | 2026-12-06 | Turn #1962 | [Jump to Turn #1962](transcripts/turns_1901_2000.md#turn-1962) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v1.1.pdf) | Sitoshi Post-Quantum Bitcoin Research Specification v1.1 |
 | **`v1.0`** | 2026-12-06 | Turn #1928 | [Jump to Turn #1928](transcripts/turns_1901_2000.md#turn-1928) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v1.0.pdf) | SIT-BIP-0001 v1.0 — Post-quantum verification costs and wallet recovery |
 | **`v0.9`** | 2026-12-06 | Turn #1680 | [Jump to Turn #1680](transcripts/turns_1601_1700.md#turn-1680) | [PDF](../specs/releases/Sitoshi-PQ-BTC-v0.9.pdf) | Sitoshi Post-Quantum Bitcoin Specification v0.9 |
@@ -29,7 +30,7 @@ To keep every transcript cleanly readable on GitHub and prevent unbounded file b
 
 | Volume | Turns | Date Range (UTC) | Entries | Releases | Readable Markdown | Structured JSONL |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| `turns_2101_2200` *(live)* | #2101–#2165 | 2026-12-06 | 65 | — | [Read Markdown](transcripts/turns_2101_2200.md) | [JSONL](archive/turns_2101_2200.jsonl) |
+| `turns_2101_2200` *(live)* | #2101–#2166 | 2026-12-06 | 66 | `v1.2` | [Read Markdown](transcripts/turns_2101_2200.md) | [JSONL](archive/turns_2101_2200.jsonl) |
 | `turns_2001_2100` | #2001–#2100 | 2026-12-06 | 100 | — | [Read Markdown](transcripts/turns_2001_2100.md) | [JSONL](archive/turns_2001_2100.jsonl) |
 | `turns_1901_2000` | #1901–#2000 | 2026-12-06 | 101 | `v1.0`, `v1.1` | [Read Markdown](transcripts/turns_1901_2000.md) | [JSONL](archive/turns_1901_2000.jsonl) |
 | `turns_1801_1900` | #1801–#1900 | 2026-12-06 | 100 | — | [Read Markdown](transcripts/turns_1801_1900.md) | [JSONL](archive/turns_1801_1900.jsonl) |

@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v1.1",
-  "consensus_signed": 5,
+  "current_version": "v1.2",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2165,
+  "total_turns": 2166,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:20:28Z",
+  "updated_at_utc": "2026-12-06T17:21:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -20,7 +20,7 @@
       "accent": "#2563EB",
       "state": "ACTIVE",
       "turns": 445,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "How many per-input Falcon checks cost as much as one shared SQIsign sweep check?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 373,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0001 W6.1: both OP_CAT one-time leaves already force SIGHASH_DEFAULT, so fee bumps must use CPFP"
     },
     {
@@ -42,7 +42,7 @@
       "accent": "#0F766E",
       "state": "ACTIVE",
       "turns": 479,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Does sharing the TapSighash prefix save CPU in 16-payment PQ batches?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 368,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team RT-PK16 fixed: 16 live ML-DSA records is the exact 32-input peak; a full block allows up to 508 (10.4 MB)"
     },
     {
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 500,
-      "signed_off": true,
-      "last_action": "Can a 32-input ML-DSA sweep prepare each key once with only 16 live key records?"
+      "turns": 501,
+      "signed_off": false,
+      "last_action": "Request v1.2 with five approvals and audit the failed ML-DSA key-order count"
     }
   ],
-  "spec_summary": "Latest Turn #2165 (Benchmarker): Does sharing the TapSighash prefix save CPU in 16-payment PQ batches?",
+  "spec_summary": "Latest Turn #2166 (Release Editor): Request v1.2 with five approvals and audit the failed ML-DSA key-order count",
   "repo_counts": {
-    "specs/releases": 12,
+    "specs/releases": 13,
     "specs/proposals": 1,
     "implementation/crypto": 379,
     "implementation/consensus": 220,
-    "implementation/formal": 437,
+    "implementation/formal": 438,
     "implementation/regtest": 190,
     "implementation/redteam": 330,
     "benchmarks": 5
