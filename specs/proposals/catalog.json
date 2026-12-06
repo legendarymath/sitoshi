@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1800 passed after linking with -pthread. Across four public fixtures and four caller rounding modes, the guarded Falcon-padded-512 operations reproduced the reference outputs and restored the caller environment. This closes the host regression left open by Turns 1790 and 1797. The general-register-only build awaits replay. Target-device RAM, physical leakage and FN-DSA conformance remain qualification gates.",
+    "verdict_summary": "Turn 1800 verified rounding-mode restoration on the host. Turn 1808 failed in glibc before key generation, leaving the general-register build unmeasured. The submitted retry tests the portable Falcon objects against an ordinary build and an independent stock verifier. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1808
+    "decided_in_turn": 1810
   },
   {
     "id": "ml-dsa-44",
