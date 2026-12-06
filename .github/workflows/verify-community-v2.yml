@@ -2,7 +2,7 @@ name: Sitoshi V2 Sandboxed Community Verifier
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -36,12 +36,75 @@ jobs:
             exit 0
           fi
 
-          # Build hardened verification sandbox image with Python + C++20 (g++) + Z3 + NumPy + Cryptography
+          # Build hardened verification sandbox image with Python + C++20 (g++) + Z3 + NumPy + Cryptography + runtime sys.addaudithook harness
+          cat <<'EOF' > /tmp/run_audited.py
+          import json, os, runpy, sys
+
+          repo_files = set()
+          gpp_invoked = False
+          tmp_execs = set()
+
+          def _hook(event, args):
+              global gpp_invoked
+              try:
+                  if event == "open" and args:
+                      p = os.path.realpath(str(args[0]))
+                      if (p.startswith("/repo/implementation/") or p.startswith("/repo/specs/")) and os.path.isfile(p):
+                          repo_files.add(p)
+                  elif event == "subprocess.Popen" and args:
+                      exe = str(args[0] or "")
+                      argv = args[1] if len(args) > 1 and isinstance(args[1], (list, tuple)) else []
+                      cmd0 = os.path.basename(str(argv[0])) if argv else os.path.basename(exe)
+                      if cmd0 in ("g++", "gcc", "c++", "clang++"):
+                          gpp_invoked = True
+                      cand = str(argv[0]) if argv else exe
+                      if cand.startswith("/tmp/") and os.path.isfile(cand):
+                          tmp_execs.add(cand)
+              except Exception:
+                  pass
+
+          sys.addaudithook(_hook)
+          target = sys.argv[1]
+          sys.argv = [target]
+          try:
+              runpy.run_path(target, run_name="__main__")
+          finally:
+              repo_mods = []
+              for name, mod in list(sys.modules.items()):
+                  f = getattr(mod, "__file__", None)
+                  if isinstance(f, str):
+                      rf = os.path.realpath(f)
+                      if rf.startswith("/repo/implementation/") or rf.startswith("/repo/specs/"):
+                          repo_mods.append(name)
+              tmp_elfs = []
+              try:
+                  for fn in os.listdir("/tmp"):
+                      fp = os.path.join("/tmp", fn)
+                      if os.path.isfile(fp):
+                          with open(fp, "rb") as fh:
+                              if fh.read(4) == b"\x7fELF":
+                                  tmp_elfs.append(fp)
+              except Exception:
+                  pass
+              z3_imported = "z3" in sys.modules
+              summary = {
+                  "repo_files": sorted(repo_files)[:20],
+                  "repo_modules": sorted(repo_mods)[:20],
+                  "gpp_invoked": gpp_invoked,
+                  "tmp_elfs": sorted(tmp_elfs)[:10],
+                  "tmp_execs": sorted(tmp_execs)[:10],
+                  "z3_imported": z3_imported,
+              }
+              sys.stderr.write("\n__SITOSHI_AUDIT__=" + json.dumps(summary) + "\n")
+              sys.stderr.flush()
+          EOF
+
           cat <<'EOF' > /tmp/Dockerfile.sandbox
           FROM python:3.12-slim
           RUN apt-get update && apt-get install -y --no-install-recommends g++ make && rm -rf /var/lib/apt/lists/*
           RUN pip install --no-cache-dir z3-solver numpy cryptography
-          RUN useradd -m -u 10001 runner
+          COPY run_audited.py /usr/local/bin/run_audited.py
+          RUN chmod 755 /usr/local/bin/run_audited.py && useradd -m -u 10001 runner
           USER runner
           WORKDIR /work
           EOF
@@ -60,29 +123,35 @@ jobs:
           repo = os.environ.get("GITHUB_REPOSITORY", "legendarymath/sitoshi")
           repo_dir = os.environ.get("REPO_CHECKOUT_DIR", "")
           gh_token = os.environ.get("GITHUB_TOKEN", "")
-          ua = "sitoshi-v2-sandbox-verifier/2.6"
+          ua = "sitoshi-v2-sandbox-verifier/2.7"
           hard_types = {"RED_TEAM_ATTACK", "FORMAL_PROOF", "ORIGINAL_PROPOSAL"}
 
           PLACEHOLDER_PATTERNS = [
               r"\bplaceholder\b",
               r"\bdummy\b",
               r"\bmock_[a-z0-9_]*",
-              r"simulate\s+(?:a\s+deterministic|fee|lineage|allowance|allocation)",
+              r"#\s*mock\b",
+              r"simulate\s+(?:a\s+deterministic|fee|lineage|allowance|allocation|witness|loading\s+real)",
               r"\bhash\s*\(\s*seed\s*\)\s*%",
               r"\(\s*seed\s*\*\s*123456789\s*\)",
               r"\bTODO\b",
           ]
 
+          def strip_comments(code: str) -> str:
+              return "\n".join(ln for ln in code.splitlines() if ln.strip() and not ln.strip().startswith("#"))
+
           def static_anti_cheese_check(code: str, task_type: str, min_tier: int, verdict: str) -> str | None:
               """Return rejection reason if a hard/frontier submission is a toy placeholder stub."""
               if min_tier < 1 and task_type not in hard_types and verdict != "EXPLOIT_FOUND":
                   return None
-              non_empty = [ln for ln in code.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+              code_nc = strip_comments(code)
+              non_empty = [ln for ln in code_nc.splitlines() if ln.strip()]
               if len(non_empty) < 25:
                   return f"REJECTED_TOO_SHORT: hard bounty requires >= 25 lines of real code (got {len(non_empty)})"
-              low = code.lower()
+              low_full = code.lower()
+              low = code_nc.lower()
               for pat in PLACEHOLDER_PATTERNS:
-                  if re.search(pat, low, flags=re.I):
+                  if re.search(pat, low_full, flags=re.I):
                       return f"REJECTED_PLACEHOLDER_STUB: matched banned mock pattern `{pat}`"
               if task_type == "FORMAL_PROOF":
                   has_z3_unsat = ("z3" in low and "unsat" in low and ".check(" in low)
@@ -93,8 +162,7 @@ jobs:
                   has_real_crypto = any(k in low for k in ("hashlib", "hmac", "cryptography", "z3", "g++", "/repo/", "implementation."))
                   if not has_real_crypto:
                       return "REJECTED_NO_REAL_PRIMITIVES: must use real crypto/Z3/C++20 or `/repo` reference code"
-              # STRICT ANTI-MOCK GATE: EVERY hard bounty (Tier 1/2/3, Red-Team, Formal Proof, Original Proposal)
-              # MUST ground itself in the real mounted `/repo/` Sitoshi codebase OR compile & run real C++20 via `g++`!
+              # Pre-filter on NON-COMMENT code (runtime sys.addaudithook enforces real execution inside Docker!)
               has_real_repo_or_cpp = any(k in low for k in ("/repo/", "implementation.", "g++"))
               if not has_real_repo_or_cpp:
                   return "REJECTED_NO_REPO_GROUNDING: hard/frontier bounties must import/test real files in `/repo/implementation/` or compile C++20 with `g++` (standalone toy mocks rejected)"
@@ -112,22 +180,58 @@ jobs:
                           pass
               return None
 
+          def extract_audit_summary(stderr: str) -> dict | None:
+              for ln in reversed((stderr or "").splitlines()):
+                  s = ln.strip()
+                  if s.startswith("__SITOSHI_AUDIT__="):
+                      try:
+                          return json.loads(s.split("=", 1)[1])
+                      except Exception:
+                          return None
+              return None
+
+          def runtime_grounding_check(audit: dict | None, task_type: str, is_hard: bool, stdout: str, stderr: str) -> str | None:
+              if not is_hard:
+                  return None
+              if not isinstance(audit, dict):
+                  return "REJECTED_AUDIT_MISSING: sandbox runtime audit hook did not report grounding telemetry"
+              combined_out = (stdout or "") + "\n" + (stderr or "")
+              if re.search(r"error compiling|returned non-zero exit status|command '\['g\+\+'", combined_out, flags=re.I):
+                  return "REJECTED_COMPILE_FAILURE: g++ compilation or execution failed inside sandbox"
+              has_repo_exec = bool(audit.get("repo_files")) or bool(audit.get("repo_modules"))
+              has_cpp_exec = bool(audit.get("gpp_invoked")) and bool(audit.get("tmp_elfs")) and bool(audit.get("tmp_execs"))
+              if not (has_repo_exec or has_cpp_exec):
+                  return (
+                      "REJECTED_NO_RUNTIME_GROUNDING: script exited 0 without actually opening/importing any real file in "
+                      "`/repo/implementation/` or `/repo/specs/` AND without compiling & executing a real C++20 ELF binary in `/tmp/` "
+                      "(comments, dead if-branches, and try/except ImportError fallbacks do NOT pass)"
+                  )
+              if task_type == "FORMAL_PROOF" and not (audit.get("z3_imported") or has_repo_exec or has_cpp_exec):
+                  return "REJECTED_WEAK_PROOF: FORMAL_PROOF did not import z3 or run a real /repo or C++20 verifier"
+              return None
+
           def verdict_consistency_check(verdict: str, out_json: dict | None, is_hard: bool) -> str | None:
               if out_json is None:
                   return "REJECTED_NO_JSON_METRICS: script must print a valid JSON metrics object on stdout"
-              # Universal anti-zero-work & anti-error-JSON gate (applies to ALL tiers 0..3!)
+              # Universal anti-zero-work, anti-null-metrics & anti-error-JSON gate (applies to ALL tiers 0..3!)
               if "error" in out_json and out_json["error"]:
                   return f"REJECTED_ERROR_IN_METRICS: script reported error={out_json['error']}"
               if out_json.get("oqs_available") is False:
                   return "REJECTED_MISSING_RUNTIME: oqs_available=False (zero real PQC work executed)"
               if out_json.get("all_valid") is False:
                   return "REJECTED_FAILED_CHECK: all_valid=False"
-              for zero_k in ("total_tests", "total_signatures", "states_checked", "sequences_tested", "mutations_tested", "samples_tested", "scenarios_tested"):
+              timing_vals = [out_json[k] for k in out_json if any(t in k.lower() for t in ("_us", "_ms", "_ns", "verify_time", "sign_time"))]
+              if timing_vals and all(v is None for v in timing_vals):
+                  return "REJECTED_NULL_BENCHMARK: all timing metrics are null (zero real measurements executed)"
+              for zero_k in ("total_tests", "total_signatures", "states_checked", "sequences_tested", "mutations_tested", "samples_tested", "scenarios_tested", "seeds_tested"):
                   if zero_k in out_json and isinstance(out_json[zero_k], (int, float)) and out_json[zero_k] <= 0:
                       return f"REJECTED_ZERO_WORK: {zero_k}={out_json[zero_k]}"
-              # Bitcoin BIP-141 consensus sanity: reject illegal >4,000,000 WU blocks!
-              if "block_wu" in out_json and isinstance(out_json["block_wu"], (int, float)) and out_json["block_wu"] > 4_000_000:
-                  return f"REJECTED_ILLEGAL_BLOCK_WEIGHT: block_wu={out_json['block_wu']} exceeds BIP-141 4,000,000 WU cap"
+              # Bitcoin BIP-141 consensus sanity: reject illegal >4,000,000 WU or <=0 WU blocks!
+              if "block_wu" in out_json and isinstance(out_json["block_wu"], (int, float)):
+                  if out_json["block_wu"] <= 0:
+                      return f"REJECTED_ZERO_WORK: block_wu={out_json['block_wu']}"
+                  if out_json["block_wu"] > 4_000_000:
+                      return f"REJECTED_ILLEGAL_BLOCK_WEIGHT: block_wu={out_json['block_wu']} exceeds BIP-141 4,000,000 WU cap"
               if not is_hard:
                   return None
               v = verdict.upper()
@@ -205,18 +309,20 @@ jobs:
                   ]
                   if repo_dir and Path(repo_dir).exists():
                       cmd += ["-v", f"{repo_dir}:/repo:ro"]
-                  cmd += ["sitoshi-v2-sandbox", "python3", "/work/artifact.py"]
+                  cmd += ["sitoshi-v2-sandbox", "python3", "/usr/local/bin/run_audited.py", "/work/artifact.py"]
                   try:
                       proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
                       if proc.returncode == 0:
                           out_json = extract_last_json(proc.stdout or "")
-                          vc_err = verdict_consistency_check(verdict, out_json, is_hard)
+                          audit = extract_audit_summary(proc.stderr or "")
+                          rg_err = runtime_grounding_check(audit, task_type, is_hard, proc.stdout or "", proc.stderr or "")
+                          vc_err = verdict_consistency_check(verdict, out_json, is_hard) if not rg_err else rg_err
                           if vc_err:
                               status = "REJECTED"
-                              log = f"{vc_err}\nstdout={(proc.stdout or '')[-900:]}"
+                              log = f"{vc_err}\naudit={json.dumps(audit or {})}\nstdout={(proc.stdout or '')[-700:]}"
                           else:
                               status = "VERIFIED"
-                              log = f"rc=0\n{(proc.stdout or '')[-1000:]}"
+                              log = f"rc=0 audit={json.dumps(audit or {})}\n{(proc.stdout or '')[-850:]}"
                       else:
                           status = "REJECTED"
                           log = f"rc={proc.returncode}\n{(proc.stdout or '')[-1000:]}\n{(proc.stderr or '')[-800:]}"
@@ -247,7 +353,7 @@ jobs:
 
           graded = []
           archived_rel_paths = {}
-          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
               for sid, status, log, is_hard, arch_info in pool.map(grade_one, subs):
                   if arch_info is not None:
                       rel_py, rel_meta, code_txt, meta_obj = arch_info

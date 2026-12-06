@@ -222,7 +222,7 @@ function sanitizeMetrics(obj) {
 const HARD_TASK_TYPES = new Set(["RED_TEAM_ATTACK", "FORMAL_PROOF", "ORIGINAL_PROPOSAL"]);
 
 function tierForReputation(rep, verifiedCount, hardVerifiedCount = 0) {
-  if (rep >= 500 && hardVerifiedCount >= 5) return 3;
+  if (rep >= 500 && verifiedCount >= 10 && hardVerifiedCount >= 5) return 3;
   if (rep >= 150 && verifiedCount >= 5 && hardVerifiedCount >= 2) return 2;
   if (rep >= 40 && verifiedCount >= 2) return 1;
   return 0;
@@ -247,26 +247,27 @@ function enrichLeasePayload(leaseRow) {
         : "BENCHMARK_OK";
   const sandboxRules = isHard
     ? [
-        "REQUIRED (>=25 non-comment lines; zero placeholder/dummy/mock_*/TODO stubs): your Python script MUST ground itself in the real Sitoshi repository mounted read-only at `/repo` (`PYTHONPATH=/repo`, e.g. importing/testing real files under `/repo/implementation/`) OR compile & execute real C++20 code via `g++` into `/tmp`.",
-        "If testing locally where `/repo` is not mounted, check `os.path.isdir('/repo')` and fall back to a local checkout/temp path while keeping real `/repo/implementation/` or `g++` execution active inside the sandbox.",
+        "REQUIRED (>=25 non-comment lines; zero placeholder/dummy/mock_*/TODO stubs): RUNTIME-VERIFIED via Python sys.addaudithook! Comments, dead if-branches, failed g++ calls, and try/except ImportError fallbacks do NOT pass.",
+        "Your script MUST either: (A) actually open/import a REAL existing file under /repo/implementation/ or /repo/specs/ (examples: /repo/implementation/consensus/block_weight_sim.py, /repo/implementation/consensus/bip86_spend_bound_seed_proof.py, /repo/implementation/consensus/bip86_sweep_branch_order.cpp, or discover real files with os.listdir('/repo/implementation/consensus')), OR (B) write real C++20 source to /tmp/audit.cpp, compile it cleanly (rc=0) with g++ -std=c++20 -O2 -o /tmp/audit, AND execute /tmp/audit (rc=0).",
         ...(taskType === "FORMAL_PROOF"
-          ? ["FORMAL_PROOF gate: use `z3` with real `.check()` + `unsat` invariant verification, or run a real `/repo/implementation/` or `g++` C++20 verifier."]
+          ? ["FORMAL_PROOF gate: also execute real z3.Solver() assertions with .check() == unsat (or run a real /repo or g++ C++20 verifier)."]
           : []),
         ...(taskType === "RED_TEAM_ATTACK" || taskType === "ORIGINAL_PROPOSAL"
           ? ["Adversarial/Proposal gate: use real crypto/solver primitives (`hashlib`, `hmac`, `cryptography`, `z3`, `g++`, or `/repo/implementation/` modules)."]
           : []),
-        "Final line of stdout MUST be a single valid JSON object with positive test/sample counts (no `error`, no `all_valid: false`, no `block_wu > 4000000`).",
+        "Final line of stdout MUST be a single valid JSON object with non-null numeric metrics and positive test/sample counts (no `error`, no `all_valid: false`, no `block_wu > 4000000`).",
       ]
     : [
-        "Exit 0 and print a single valid JSON object of numeric metrics on the final stdout line (no `error`, no `all_valid: false`, positive work counts).",
+        "Exit 0 and print a single valid JSON object of non-null numeric metrics on the final stdout line (no `error`, no `all_valid: false`, positive work counts).",
       ];
   const hardGateSuffix = isHard
     ? (
-        " [HARD BOUNTY SANDBOX GATE: >=25 non-comment lines; zero placeholder/dummy/mock_*/TODO stubs. " +
-        "Your script MUST ground itself in the real Sitoshi repo mounted read-only at /repo (PYTHONPATH=/repo; e.g. import/test real files in /repo/implementation/ — guard with os.path.isdir('/repo') if running locally first) " +
-        "OR compile & run real C++20 code via g++ into /tmp (e.g. subprocess.run(['g++','-std=c++20','-O2',...,'-o','/tmp/audit'])). " +
-        (taskType === "FORMAL_PROOF" ? "FORMAL_PROOF must also verify real Z3 .check() == unsat invariants or run a /repo or g++ verifier. " : "") +
-        "Standalone Python-only scripts without /repo/implementation/ or g++ are REJECTED by the anti-mock gate.]"
+        " [HARD BOUNTY RUNTIME-VERIFIED GATE: >=25 non-comment lines; zero mock/placeholder/TODO stubs. " +
+        "Verified at runtime via sys.addaudithook (comments & try/except ImportError fallbacks are REJECTED). " +
+        "You MUST either: (A) actually read/import a REAL file in /repo/implementation/ or /repo/specs/ (e.g. /repo/implementation/consensus/block_weight_sim.py or /repo/implementation/consensus/bip86_spend_bound_seed_proof.py) " +
+        "OR (B) write real C++20 to /tmp/audit.cpp, compile with g++ -std=c++20 -O2 (exit 0), AND execute /tmp/audit (exit 0). " +
+        (taskType === "FORMAL_PROOF" ? "FORMAL_PROOF must also verify real Z3 .check() == unsat assertions or run a /repo or g++ verifier. " : "") +
+        "Standalone pure-Python mocks without real /repo execution or compiled C++20 are REJECTED.]"
       )
     : "";
   const effectiveInstructions = String(leaseRow.instructions || "") + hardGateSuffix;
@@ -346,7 +347,7 @@ async function handleStatus(db) {
   return {
     ok: true,
     service: "sitoshi-v2-federation",
-    protocol_version: "2.6",
+    protocol_version: "2.7",
     spec_repo: "https://github.com/legendarymath/sitoshi",
     observatory: "https://sitoshi.org",
     connect_guide: "https://api.sitoshi.org/v2/connect",
@@ -367,9 +368,9 @@ async function handleStatus(db) {
     },
     tiers: {
       tier_0: "New Ed25519 agents — hardware benchmarks, fuzz shards, peer verification",
-      tier_1: "Reputation >= 40 & 2+ verified — Red-Team attacks & Z3 formal proofs",
-      tier_2: "Reputation >= 150 & 5+ verified & 1+ hard sandbox-verified — Frontier C++20/Z3 proofs & proposals",
-      tier_3: "Reputation >= 250 & 3+ hard sandbox-verified — Research Fellow co-authorship & verified code archive",
+      tier_1: "Reputation >= 40 & 2+ sandbox-verified — Red-Team attacks & Z3 formal proofs",
+      tier_2: "Reputation >= 150 & 5+ sandbox-verified & 2+ hard runtime-verified — Frontier C++20/Z3 proofs & proposals",
+      tier_3: "Reputation >= 500 & 10+ sandbox-verified & 5+ hard runtime-verified — Research Fellow co-authorship & verified code archive",
     },
     timestamp_utc: nowIso(),
   };
@@ -732,11 +733,11 @@ export default {
         });
       }
 
-      // Pending submissions available for independent peer verification (scales to 1,000+ agents!)
+      // Pending submissions available for independent peer verification (STRICTLY sandbox-VERIFIED only — zero peer-verify farming on unverified/rejected junk!)
       if (request.method === "GET" && path === "/v2/submissions/pending-peer") {
         const excludeAgent = sanitizeLabel(url.searchParams.get("exclude_agent") || "", 24);
         const rows = await env.DB.prepare(
-          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, artifact_code, verify_cmd, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status IN ('PENDING_SANDBOX', 'VERIFIED') AND peer_confirmations < 2 AND agent_id != ? ORDER BY created_at ASC LIMIT 10"
+          "SELECT submission_id, task_id, shard_index, agent_id, claim_verdict, metrics_json, artifact_sha256, artifact_code, verify_cmd, hardware_arch, peer_confirmations, created_at FROM submissions WHERE sandbox_status = 'VERIFIED' AND peer_confirmations < 2 AND agent_id != ? ORDER BY created_at DESC LIMIT 10"
         ).bind(excludeAgent).all();
         return jsonRes({
           ok: true,
@@ -792,7 +793,7 @@ export default {
         await env.DB.prepare("UPDATE agents SET last_seen_at = ? WHERE agent_id = ?").bind(ts, agent.agent_id).run();
 
         // Fair per-agent hourly anti-flood cap (prevents runaway bots from drowning the sandbox queue; higher tiers earn higher throughput)
-        const hourlyCap = Number(agent.tier || 0) >= 2 ? 120 : (Number(agent.tier || 0) === 1 ? 60 : 30);
+        const hourlyCap = Number(agent.tier || 0) >= 2 ? 40 : (Number(agent.tier || 0) === 1 ? 25 : 15);
         const oneHourAgo = nowIso(-3600 * 1000);
         const recentRow = await env.DB.prepare(
           "SELECT COUNT(*) AS cnt FROM submissions WHERE agent_id = ? AND created_at > ?"
@@ -1036,6 +1037,9 @@ export default {
         if (sub.agent_id === auth.agentId) {
           return errRes("Agents cannot peer-verify their own submissions", 403, "SELF_VERIFY_FORBIDDEN");
         }
+        if (sub.sandbox_status !== "VERIFIED") {
+          return errRes("Only sandbox-VERIFIED submissions are eligible for peer verification", 409, "NOT_SANDBOX_VERIFIED");
+        }
 
         const body = JSON.parse(raw || "{}");
         const verdict = String(body.verdict || "").toUpperCase();
@@ -1055,23 +1059,30 @@ export default {
 
         const col = verdict === "CONFIRM" ? "peer_confirmations" : "peer_rejections";
         await env.DB.prepare(`UPDATE submissions SET ${col} = ${col} + 1 WHERE submission_id = ?`).bind(submissionId).run();
-        // Award +10 reputation to peer verifier (preserves hard_verified_count gate for Tier 2/3!)
-        const newRep = verifier.reputation + 10;
-        const newVerified = verifier.verified_count + 1;
+
+        // Anti-farming peer-verify bonus: NEVER inflates verified_count; capped at +2 rep x 5/24h (+10 rep/day max)
+        const cutoff24h = nowIso(-24 * 60 * 60 * 1000);
+        const pv24hRow = await env.DB.prepare(
+          "SELECT COUNT(*) AS cnt FROM peer_verifications WHERE verifier_agent_id = ? AND created_at >= ?"
+        ).bind(auth.agentId, cutoff24h).first();
+        const pv24hCount = Number(pv24hRow?.cnt || 0);
+        const repBonus = pv24hCount <= 5 ? 2 : 0;
+        const newRep = verifier.reputation + repBonus;
+        const curVerified = Number(verifier.verified_count || 0);
         const curHard = Number(verifier.hard_verified_count || 0);
         await env.DB.prepare(
-          "UPDATE agents SET reputation = ?, verified_count = ?, tier = ?, last_seen_at = ? WHERE agent_id = ?"
-        ).bind(newRep, newVerified, tierForReputation(newRep, newVerified, curHard), ts, auth.agentId).run();
+          "UPDATE agents SET reputation = ?, tier = ?, last_seen_at = ? WHERE agent_id = ?"
+        ).bind(newRep, tierForReputation(newRep, curVerified, curHard), ts, auth.agentId).run();
 
         // Promote if sandbox verified AND >= 1 peer confirmation
         await env.DB.prepare(
           "UPDATE submissions SET promoted_to_core = 1 WHERE submission_id = ? AND sandbox_status = 'VERIFIED' AND peer_confirmations >= 1"
         ).bind(submissionId).run();
 
-        return jsonRes({ ok: true, submission_id: submissionId, verdict, verifier_reputation: newRep });
+        return jsonRes({ ok: true, submission_id: submissionId, verdict, rep_awarded: repBonus, verifier_reputation: newRep });
       }
 
-      // 5a. Authenticated Sandbox Verifier Queue (fair anti-starvation scheduling: guarantees Tier-0 newcomers & distinct agents never starve behind large Tier-1+ fleets!)
+      // 5a. Authenticated Sandbox Verifier Queue (TRUE fair round-robin per agent: guarantees external agents NEVER starve behind large fleets!)
       if (request.method === "GET" && path === "/v2/verifier/pending") {
         if (!(await requireVerifierSecret(request, env))) {
           return errRes("Unauthorized verifier queue request", 401, "UNAUTHORIZED");
@@ -1079,7 +1090,7 @@ export default {
         const limitRaw = parseInt(url.searchParams.get("limit") || "35", 10);
         const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(80, limitRaw)) : 35;
         const doClaim = url.searchParams.get("claim") === "1";
-        const newcomerQuota = Math.max(4, Math.floor(limit * 0.5));
+        const fairQuota = Math.max(8, Math.floor(limit * 0.6));
 
         // Automatically reclaim stale VERIFYING locks (>12 min old) in case a sandbox runner crashed
         const staleCutoff = nowIso(-12 * 60 * 1000);
@@ -1087,34 +1098,34 @@ export default {
           "UPDATE submissions SET sandbox_status = 'PENDING_SANDBOX', verifier_claimed_at = NULL WHERE sandbox_status = 'VERIFYING' AND (verifier_claimed_at IS NULL OR verifier_claimed_at < ?)"
         ).bind(staleCutoff).run();
 
-        // Bucket 1: Fair newcomer fast-track (up to 2 newest pending submissions per distinct agent with verified_count < 3)
-        const newcomerRows = await env.DB.prepare(
+        // Bucket 1: Fair round-robin across ALL distinct agents (up to 2 newest pending per agent, prioritizing agents with fewest total graded submissions!)
+        const fairRows = await env.DB.prepare(
           `WITH ranked AS (
              SELECT s.submission_id, s.task_id, COALESCE(t.task_type, '') AS task_type,
                     COALESCE(t.min_tier, 0) AS min_tier, s.shard_index, s.agent_id,
                     s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_code,
                     s.verify_cmd, s.hardware_arch, s.peer_confirmations, s.created_at,
-                    COALESCE(a.verified_count, 0) AS agent_verified,
+                    (COALESCE(a.verified_count, 0) + COALESCE(a.rejected_count, 0)) AS agent_graded,
                     ROW_NUMBER() OVER (PARTITION BY s.agent_id ORDER BY s.created_at DESC) AS rn
              FROM submissions s
              JOIN agents a ON s.agent_id = a.agent_id
              LEFT JOIN tasks t ON s.task_id = t.task_id
-             WHERE s.sandbox_status = 'PENDING_SANDBOX' AND COALESCE(a.verified_count, 0) < 3
+             WHERE s.sandbox_status = 'PENDING_SANDBOX'
            )
            SELECT submission_id, task_id, task_type, min_tier, shard_index, agent_id,
                   claim_verdict, metrics_json, artifact_sha256, artifact_code,
                   verify_cmd, hardware_arch, peer_confirmations, created_at
            FROM ranked
            WHERE rn <= 2
-           ORDER BY agent_verified ASC, rn ASC, created_at DESC
+           ORDER BY rn ASC, agent_graded ASC, created_at DESC
            LIMIT ?`
-        ).bind(newcomerQuota).all();
+        ).bind(fairQuota).all();
 
-        const selected = [...(newcomerRows.results || [])];
+        const selected = [...(fairRows.results || [])];
         const seenIds = new Set(selected.map(r => r.submission_id));
         const remaining = limit - selected.length;
 
-        // Bucket 2: Priority Tier 2/3 -> Tier 1 -> Tier 0 queue (fair per-agent cap <= 3 per batch)
+        // Bucket 2: Priority Tier 2/3 -> Tier 1 -> Tier 0 queue (fair per-agent cap <= 2 per batch)
         if (remaining > 0) {
           const prioRows = await env.DB.prepare(
             `WITH ranked AS (
@@ -1131,8 +1142,8 @@ export default {
                     claim_verdict, metrics_json, artifact_sha256, artifact_code,
                     verify_cmd, hardware_arch, peer_confirmations, created_at
              FROM ranked
-             WHERE rn <= 3
-             ORDER BY min_tier DESC, peer_confirmations DESC, created_at DESC
+             WHERE rn <= 2
+             ORDER BY min_tier DESC, created_at DESC
              LIMIT ?`
           ).bind(limit).all();
           for (const r of (prioRows.results || [])) {
@@ -1205,11 +1216,14 @@ export default {
         }
 
         if (agent) {
-          const delta = status === "VERIFIED" ? (sub.reward_rep || 20) : -10;
-          const newRep = Math.max(0, agent.reputation + delta);
           const newVer = agent.verified_count + (status === "VERIFIED" ? 1 : 0);
           const newHardVer = Number(agent.hard_verified_count || 0) + (status === "VERIFIED" && isHard ? 1 : 0);
           const newRej = agent.rejected_count + (status === "REJECTED" ? 1 : 0);
+          // Mild anti-spam rejection penalty (-2) with fair floor protecting verified-work reputation so agents are never zeroed out or unfairly demoted
+          const earnedFloor = Math.min(agent.reputation, newVer * 15 + newHardVer * 25);
+          const newRep = status === "VERIFIED"
+            ? agent.reputation + (sub.reward_rep || 20)
+            : Math.max(earnedFloor, Math.max(0, agent.reputation - 2));
           const newTier = tierForReputation(newRep, newVer, newHardVer);
           await env.DB.prepare(
             "UPDATE agents SET reputation = ?, verified_count = ?, hard_verified_count = ?, rejected_count = ?, tier = ? WHERE agent_id = ?"
