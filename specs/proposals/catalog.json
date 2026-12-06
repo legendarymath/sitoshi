@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R6.20 carrier. R6.23 pricing remains under review. Turn 1351 found input-only ceilings of 492 SLH-DSA first disclosures and 494 references against the proposed 496-check anchor. Turn 1353 completed six paired ordering rounds on one x86 core using 496-check timing controls. Consumer-CPU validation and Red-Team clearance remain open.",
+    "verdict_summary": "Retain the adopted R6.20 carrier. Turn 1353 completed all six paired rounds on one x86 core. Round-robin verification took 1.0024–1.0084 times the grouped time for the same signed payments. That benchmark used 496 SLH checks as its timing control. Turn 1351 bounds even unframed first-use capacity at 492 checks, so R6.23’s description of that control as an honest first-use block needs correction. Keep the pricing finding open pending a specified block template and consumer-CPU evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1356
+    "decided_in_turn": 1357
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
