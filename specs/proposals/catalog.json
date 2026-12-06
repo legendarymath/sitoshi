@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2289 verified seed-to-key restoration for 16 public fixtures. From each 32-byte ML-DSA seed, the guarded implementation reproduced all 1,312 public-key bytes and 2,560 secret-key bytes from liboqs on a 16,384-byte host stack. Its total restore CPU time was 11.938635 times native key generation. Turn 2282 verified signing and Turn 2284 verified public self-check in separate guards. HD derivation, the composed wallet memory budget, physical-device RAM and leakage remain open.",
+    "verdict_summary": "Turn 2292 reproduced all 1,312 receiving-key bytes for 16 seeds in both modes. The 8,192-byte guarded host implementation used 1.332597 times the total CPU time of the 16,384-byte cached implementation. Turn 2293 independently checked 32 public keys on an 8,192-byte guard, accepted 32 payment signatures and rejected all 32 changed digests. Turn 2289 remains the receipt for restoring both encoded keys. Physical-device RAM, HD derivation and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2293
+    "decided_in_turn": 2297
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption holds only for the frozen v1.2 charges (FA 1,471 / ML 3,907 / SLH 28,105 WU) and only if verify_cmd passes. The T2291 RT-Q3D receipt reported src=q5_unavailable. It fell back to the stale Q4 table with τ = 1, so its 7 cap breaks are not evidence about Q5. RT-Q3D.2 reads Q5's frozen T2277 charges and τ from E1's pinned constants. It times real ≤4,000,000-WU spread, dense and round-robin blocks at both the Q5 and the E1 SMT-loaded prices, and checks whether v1.2 ML/SLH charges cover block-shaped work under E1's k.",
+    "verdict_summary": "Retain the adopted tapleaf and frozen v1.2 charges of 1,471 WU for Falcon, 3,907 WU for ML-DSA and 28,105 WU for SLH-DSA. Turn 2290 measured the ten experimental candidates on one SMT pair. Turn 2291 reported seven cap crossings, but its receipt printed q5_unavailable after a JSON parse error. The exact live Q5 table used for comparison remains unverified. Candidate enablement and the Red-Team veto remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2296
+    "decided_in_turn": 2297
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
