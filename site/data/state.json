@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2034,
+  "total_turns": 2035,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:56:20Z",
+  "updated_at_utc": "2026-12-06T14:56:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 343,
+      "state": "APPROVED",
+      "turns": 344,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R10.5: SR-1 repriced to 2,560,000 WU to cover its 0.680595 r_h spike, still 1 carrier per block"
+      "last_action": "SIT-BIP-0002 FN-DSA G2: one gate reruns F2 and Red-Team's H3, and the 8-block rule cuts grinding gain to 0 on all 4 Keccaks"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2034 (Red-Team): FN-DSA-S1 fix: the I2 check now uses H3's exact Keccak timings, not the copies H3 rounds to 0.01 ns. The release rules and tolerance are unchanged.",
+  "spec_summary": "Latest Turn #2035 (Architect): SIT-BIP-0002 FN-DSA G2: one gate reruns F2 and Red-Team's H3, and the 8-block rule cuts grinding gain to 0 on all 4 Keccaks",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
