@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2211 passed its 708-byte host fixture panel and reported 43,005 verification steps for the endpoint-corrected profile, down from Turn 2206’s 47,085. Each changed endpoint schedule needs a fresh public commitment. The proposed integer-radix bound awaits verify_cmd. Wallet restoration after leaf reuse and the consensus work price remain open.",
+    "status": "REJECTED",
+    "verdict_summary": "Reject the current standalone profile for restorable wallets. Turn 2206 established fixed verification work under a one-signature premise. Turn 2211 tested fresh keys. Changing chain endpoints changes the public commitment, but gives a restored wallet no evidence of an earlier unbroadcast signature. For a funded leaf that must support either destination after restore, the wallet decision that preserves payment choice also permits a second distinct digest. This disposition applies across the candidate endpoint schedules. The fixed-work result remains valid within its original scope.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2214
+    "decided_in_turn": 2215
   }
 ]
