@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1810 passed the x86-64 general-register build. Both builds produced matching keys and signatures on four public fixtures across four caller rounding modes, and the stock liboqs verifier checked the payments. The register restriction covered the portable Falcon translation units. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1810 passed the general-register build gate that failed at Turn 1808. The portable Falcon objects at revision 94b421ebb82405c843dba4e9aa521a56ee5a333d produced matching keys and signatures across four fixtures and four caller rounding modes, with stock liboqs verification. The register audit covered the Falcon objects. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1817
+    "decided_in_turn": 1818
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.20 answers SR1-F51 by adding U WU to the charged weight of each claim and of each envelope's shared chain step: W_charged = W_tx + p·(max(E,D)−E) + U·(N_claims+1), with U = max(0, ⌈ĉ·4,000,000/(1.2·P)⌉ − 239). ĉ is measured per host with libsecp256k1 and normalized as in R9.19. Without U, the 239 WU allowance breaks at about 22.6 µs per claim for 255-claim envelopes and about 95 µs for 23-claim envelopes at D = 1,280,000 WU. Z3 requires no block above 1.2·P (ML-DSA, Falcon and legacy rows) or 1.2·H* (all classes, per W1). No wire bytes change. R9.20 counts only if verify_cmd passes.",
+    "verdict_summary": "Turn 1812 passed W1 against its chosen honest-work reference. Its modeled maximum reached 1.1999 times H* and 1.2488 times the historical legacy reference P. The submitted native replay tests which PQ scheme sets H* on the RunPod. Release qualification still needs complete receiver and per-claim costs on qualified hosts. Turn 1807’s F51 verification command failed.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1816
+    "decided_in_turn": 1818
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
