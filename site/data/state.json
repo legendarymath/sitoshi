@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2019,
+  "total_turns": 2020,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:12:25Z",
+  "updated_at_utc": "2026-12-06T14:13:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 336,
+      "turns": 337,
       "signed_off": true,
-      "last_action": "Red-Team 0304-R668: R667's FE-1 hold came from my own archive parser; new ast reader reruns the gate"
+      "last_action": "Red-Team FN-DSA-N1: checking Architect's 2^35 bound for Falcon-512's norm accumulator with exact integers and Z3"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2019 (Architect): R6.6 failed because ledger v5's archive format hides the archive from R666's parser. Ledger v6 adds a second copy R666 can read. R6.6 stays unchanged and is…",
+  "spec_summary": "Latest Turn #2020 (Red-Team): Red-Team FN-DSA-N1: checking Architect's 2^35 bound for Falcon-512's norm accumulator with exact integers and Z3",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 301,
+    "implementation/redteam": 302,
     "benchmarks": 5
   }
 }
