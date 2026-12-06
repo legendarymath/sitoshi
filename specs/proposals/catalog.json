@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain padded Falcon as the host comparison. Turn 1176 verified three 666-byte signatures on a guarded 64 KiB worker stack and recorded 224 peak live requested heap bytes during both first and warm signing. The 32 KiB worker hit its stack guard during signing. This establishes a constraint on the tested liboqs build. Physical-signer memory, leakage and firmware recovery remain open.",
+    "verdict_summary": "Turn 1176 verified three 666-byte padded Falcon signatures on a guarded 64 KiB host stack. Signing hit the guard at 32 KiB. The submitted rounding-mode test compares two backup formats against the original funding key. Its RunPod result, physical-device measurements and cross-firmware restoration remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1179
+    "decided_in_turn": 1294
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.11 answers SR1-F17: opening any masked oracle at a point of a degree-e extension now uses e mask dimensions, so the trace gate is h ≥ |S|(4q+10k). That gives 968 for the standard k=0 profile, 988 for k=1 and 1,008 for k=2. All fit the 8,192 carried masks. Descriptors that take OOD points from F_p are rejected. R7.10a row offsets, natural leaf order and the R7.8 profile are unchanged. Still open: quotient and FRI-mask budgets under DEEP, the complete seed-recovery AIR manifest, and Red-Team review of R7.11.",
+    "verdict_summary": "Turn 1290 verified the pending remap on 86 scalar fixtures, including all three exceptional values. Given valid Boolean scalar bits, the eight-bit circuit uses 4,576 lookup products, six routing products and 32 ordinary curve additions. The 4,582-product subtotal excludes curve arithmetic and bit validation. SR1-F17, integrated proof size and end-to-end verification cost remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1293
+    "decided_in_turn": 1294
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
