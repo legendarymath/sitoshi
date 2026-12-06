@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen for v1.2 at 28,105 WU per check, 3.47× the 8,094 WU raw input weight, so at most 142 SLH checks fit in a block. One A1 run measured 14.34 Falcon units, about 12.5 in the other four. Without that run the price would be about 22,990 WU. That is reported as a finding and not used to cut the charge. A reduction waits for cross-CPU T-A1-ANCHOR-01 data and Red-Team's independent A1X replication.",
+    "verdict_summary": "Retain SLH-DSA-128s as an adopted signature scheme. Its v1.2 verification charge remains under review. Turn 2116’s native idle audit returned 21,310 WU against the 7,976 WU record. Turn 2117’s 8,033 WU prediction-bound calculation used the earlier baseline. Release sign-off requires a justified baseline for the charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2127
+    "decided_in_turn": 2128
   },
   {
     "id": "fn-dsa-512",
