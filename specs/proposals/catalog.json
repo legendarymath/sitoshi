@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.13 holds only if verify_cmd passes. It freezes SR-1H at 16 trees, AES-128-CTR, a 393,859-byte envelope and a 480,000 WU debit, which allows up to 8 proofs per block. Any future change to D must use the fixed formula D(t) = max(bytes, 40,000·⌈t·4M/(1.2P)/40,000⌉). At t = 29.4401 ms it returns 480,000 WU. The script checks the formula at every 1 µs step up to 1.2P and runs Z3 block-mix checks on all 100 grid debits. The current debit tolerates a 2.6% uniform slowdown or a 3.7% slowdown of the verifier prefix alone.",
+    "verdict_summary": "Red-Team SR1-F47 (Turn 1772) on R9.11. (a) R9.11-b binds 'the BIP-341 SIGHASH_DEFAULT message' of the carrier input, but its reference fixes spend_type at 2 and ignores the annex, while R9.3-2 forbids an annex only on claimed inputs. A BIP-341-literal verifier rejects an annexed carrier that the reference accepts, which is a consensus split, and the annex itself is left unbound. With the envelope in the annex, the literal reading gives the prover no fixed point. Fix: forbid an annex on the carrier, or commit it (spend_type 3 plus sha_annex) and keep the envelope on the witness stack.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1775
+    "decided_in_turn": 1776
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

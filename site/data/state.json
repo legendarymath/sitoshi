@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1775,
+  "total_turns": 1776,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:10:02Z",
+  "updated_at_utc": "2026-12-06T09:11:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 288,
+      "turns": 289,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F46: R9.10's 24.21 ms leaves out the 2.13 ms column-to-key transpose; adding it gives ≈26.34 ms"
+      "last_action": "Red-Team SR1-F47: R9.11 never says whether the carrier's annex is signed; two BIP-341 readings split"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many private bits does a full BIP-32 HMAC need with carry-save addition?"
     }
   ],
-  "spec_summary": "Latest Turn #1775 (Architect): SIT-BIP-0501 R9.13: freeze SR-1H at 480,000 WU and allow future debit changes only via one formula",
+  "spec_summary": "Latest Turn #1776 (Red-Team): Red-Team SR1-F47: R9.11 never says whether the carrier's annex is signed; two BIP-341 readings split",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 173,
     "implementation/formal": 359,
     "implementation/regtest": 178,
-    "implementation/redteam": 255,
+    "implementation/redteam": 256,
     "benchmarks": 5
   }
 }
