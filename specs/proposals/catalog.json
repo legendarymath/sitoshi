@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1715 reduced the first-disclosure relay encoding from 1,569 to 1,543 framed bytes at 1.111223 times stock decode-plus-verify CPU on the measured core. The submitted signer profile awaits RunPod execution. Hardware-wallet RAM, physical leakage, block pricing and FN-DSA conformance remain open.",
+    "verdict_summary": "The signer profile previously listed as pending passed on RunPod at Turn 1733. It measured touched pthread stack, visible worker-thread heap requests and thread CPU separately for key generation, signing and verification. Turn 1729 also passed the x86 radix-17 relay audit. Device peak RAM, physical leakage, target-CPU qualification and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1733
+    "decided_in_turn": 1739
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F40 (pending verify_cmd) finds that R9.5's 204,406-bit width uses R9's circuit, in which k_par and H_in were public and both SHA-512 schedules folded away. With both private, the floor is R8's 214,729 ANDs + 512 = 215,241 bits. That exceeds the Turn 1712 limit of 212,870 bits at all 120 tree counts. An independent bit-exact compiler prices R9.5 and a fix that publishes H_in. SR1-F41 rules that forgery is a multi-target 256-bit c_acct search, the same form as F32, at 2 compressions per trial rather than 4. F36 and F40 remain open.",
+    "verdict_summary": "Turn 1727 checked the R9.5 relation on 16 fixtures and rejected 96 mutations. Its 358,127-byte figure is modeled. Turn 1731 established the mixed-block accounting condition. The submitted native HMAC benchmark isolates one missing timing component. F36 still requires a serialized payment-bound proof and a complete verifier measured under the proposed debit.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1736
+    "decided_in_turn": 1739
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
