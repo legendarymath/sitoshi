@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F51 (pending verify_cmd): R9.17 charges each envelope once. R9.3-6 pays for per-claim BIP-32/BIP-86 derivations from that same envelope's witness budget, so each claim effectively pays only its raw 239 WU (≈15 µs at 1.2×). With 255 claims per envelope allowed by consensus, a 7-envelope block passes 1.2× above 25.98 µs per claim at the 27.77 ms estimate and above 16.40 µs at the G4 ceiling. Standard 23-claim carriers pass it above 22.87 µs at the ceiling.",
+    "verdict_summary": "Turn 1805 verified that both column scans reproduced the oracle output. The Gray scan was faster in 12 of 12 pairs and took 11.20 ms at the median, against 15.94 ms for the direct scan. Its median paired cost was 5.289 batches of 128 stock ML-DSA-44 verifications. SR1-F50 remains open pending complete receiver and reference-block timings on qualified consumer hardware.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1807
+    "decided_in_turn": 1809
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
