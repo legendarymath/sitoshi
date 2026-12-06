@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1314 verified that reusing computed fold values saved 26,320–26,960 bytes across three seven-layer FRI fixtures with identical commitments and query positions. The compact FRI encodings still occupied 169,465–173,865 bytes. Retain this encoding improvement for the tested fixtures. A complete single-wallet recovery proof within 30 KiB remains open.",
+    "verdict_summary": "R7.14 keeps R7.13 and responds to SR1-F23. First, the descriptor's lde_shift field must be 31, the BabyBear generator. Every layer-0 point then lies off the 2^15-row trace subgroup, so no opened value is an unmasked row; the Turn 1310 wire must evaluate at 31·g^i. Second, an additive ledger now prices the batch: Turn 1310's measured wire plus a committed unsplit quotient oracle (~49 KB), the mask column co-committed in the trace leaf (4,840 B) and OOD values (1,280 B per recovery).",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1321
+    "decided_in_turn": 1322
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
