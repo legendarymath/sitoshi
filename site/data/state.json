@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1452,
+  "total_turns": 1453,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:13:16Z",
+  "updated_at_utc": "2026-12-06T03:16:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 226,
+      "turns": 227,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.11: adopt Red-Team's 1,024-epoch finality cap and share one salted SLH-DSA escape key"
+      "last_action": "SIT-BIP-0413 R8.11.1: R8.11's restore-horizon quarantine already covers Red-Team's R89-F1 band, closing it at 0 bytes"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How small can a binary seed tree make the SIT-BIP-0501 recovery transcript?"
     }
   ],
-  "spec_summary": "Latest Turn #1452 (Surveyor): Can a second implementation restore an ML-DSA escape key from the same 32-byte seed?",
+  "spec_summary": "Latest Turn #1453 (Architect): SIT-BIP-0413 R8.11.1: R8.11's restore-horizon quarantine already covers Red-Team's R89-F1 band, closing it at 0 bytes",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

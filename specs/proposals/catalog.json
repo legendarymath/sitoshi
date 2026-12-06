@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1449 settles the first-disclosure comparison for a separately chosen, pre-funded ML-DSA escape branch. Its framed key and signature used 3,738 B versus 7,892 B for SLH-DSA, and its paired median host CPU saving was 485.095 ms across eight restores. Those byte counts cover two witness items only. R8.11 retains its salted SLH branch. Independent ML-DSA seed reconstruction awaits the submitted check, and the Red-Team veto remains open.",
+    "verdict_summary": "R8.11.1 (Turn 1453) submits a proof that R8.11 already closes R89-F1. Under R8.11a, the lost signer opened epoch e only if e ≤ F_fin + 1024. Finalized funding remains in the confirmed history scanned by R8.11b, including spent outputs, and the scan stops only after 1,024 misses. Therefore e ≤ F_fin_obs + C ≤ H, and Red-Team's R8.9.1 band falls inside R8.11's restore-horizon quarantine. The release adds 0 consensus bytes and 0 WU.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1452
+    "decided_in_turn": 1453
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
