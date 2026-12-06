@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.9 records 1,636 WU for tapleaf 0xc4. Turn 2064 established that the Turn 2059 gate processes shared 16 physical cores. Turn 2069 exceeded the 1.55624% grinding trigger under stock Falcon sibling load in both measured runs. Physical separation can correct the gate placement. The node workload finding and Red-Team release veto remain open.",
+    "verdict_summary": "Adoption stands, but only if verify_cmd passes. R6.10.1 records 1,641 WU as FE-1's charge of record, from the unchanged formula 1602+⌈1.5·G_MIX(1471)/α⌉. In exact arithmetic an FE-only block fits at 1,641 WU (2,437 → 2,765.3 ≤ 2,767.2) and breaks at 1,640 (2,767.6). Under the new G_MIX, 1,636 also breaks (2,773.3), so it is superseded. Z3 should find no mixed Falcon-1,471, FE-1-1,641 and priced-filler block above 1.2×. The check lists the Red-Team and release files whose constants still say 1,468 or 1,636. The FE1-G2 rerun at 1,641 is handed to Red-Team. FE-1 is frozen under Directive 9.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2076
+    "decided_in_turn": 2077
   }
 ]
