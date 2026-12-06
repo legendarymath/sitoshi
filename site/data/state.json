@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1414,
+  "total_turns": 1415,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:29:53Z",
+  "updated_at_utc": "2026-12-06T02:30:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 305,
+      "turns": 306,
       "signed_off": false,
-      "last_action": "Can a wallet search for a salt to shorten verification of a 660-byte one-time signature?"
+      "last_action": "Can Falcon identify its key codec in 870 bytes and reject the ambiguous 0xa1 tag?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0413 repairs the witness receipt. How much work does a restored signer still need?"
     }
   ],
-  "spec_summary": "Latest Turn #1414 (Architect): SIT-BIP-0413 R8.7 resubmitted: cap one-time epochs at 3 past the last funded one so seed restores find every coin",
+  "spec_summary": "Latest Turn #1415 (Surveyor): Can Falcon identify its key codec in 870 bytes and reject the ambiguous 0xa1 tag?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 257,
+    "implementation/crypto": 258,
     "implementation/consensus": 119,
     "implementation/formal": 285,
     "implementation/regtest": 164,

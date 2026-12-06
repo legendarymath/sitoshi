@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1390 saved 26 framed bytes per key across 128 Falcon-padded-512 keys. Turn 1399 confirmed that experimental decoders sharing tag 0xa1 can interpret an accepted encoding differently. FN-1 remains open. Turn 1401 completed the five-scheme host signing-memory panel and verified 20 signatures. Device RAM and physical leakage remain open.",
+    "verdict_summary": "Turn 1390 saved 26 framed bytes per key across 128 keys. Turn 1399 showed that tag 0xa1 admits conflicting decodings. Require an independently selected archive profile and an exact match to the funded standard key before accepting a restored record. The four-bit selector experiment is pending. FN-1, physical-device RAM and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1407
+    "decided_in_turn": 1415
   },
   {
     "id": "ml-dsa-44",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale one-time signing state. Turn 1403 verified the 660-byte fixed-sum candidate in 3,323.125 µs on its tested host. That measurement establishes a byte and time comparison. It supplies no protection against a second signature from a restored key.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. In Turn 1409, the 16-bit salt filter kept the experimental signature at 660 bytes and reduced median verification to 2,813.225 µs, with median signing at 30.498 ms across 12 completed keys. Salt selection leaves the one-use backup requirement in place.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 1409
+    "decided_in_turn": 1415
   },
   {
     "id": "commit-reveal-migration",
