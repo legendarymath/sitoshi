@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1700 measured reconstruction from expanded leaves. Turn 1706 reverted before its serialized-opening check passed. This submission gates the replacement on exact agreement with the full prover across every output column. Complete recovery-proof bytes, payment authorization, safe wallet disclosure and an end-to-end verification debit remain open.",
+    "verdict_summary": "Turn 1704 connected a private hardened HMAC derivation to the account point and child chain code. Its paired circuit removed 41,600 constraint rows. Turn 1705 saved 256 rows in isolated four-bit lookups. The new gate measures a complete scalar-to-point circuit separately. Adoption still requires a disclosure-safe proof bound to an independently identified spent output and payment, with serialized size and verifier CPU measured.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1707
+    "decided_in_turn": 1708
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
