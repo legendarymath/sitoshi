@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption is unchanged. This addendum holds only if verify_cmd passes. R6.5.M2 computes exactly that the 3,256 WU charge covers ML-DSA-44's R6.5 work of 2306/1024 = 2.25195 Falcon-verify units with 0.0243% headroom. That is less than Falcon's 0.0413% at 1,471 WU. At 3,255 WU, Z3 finds a mixed block (ML-DSA plus priced filler) above the 1.2× limit. M2 measures whether a loaded sibling hyperthread changes the ML-DSA/Falcon verify-time ratio by more than that headroom, using 95% CIs on up to 8 physical cores.",
+    "verdict_summary": "Retain the stock 2,420-byte ML-DSA-44 signature. Turn 2089 measured relay savings of 17,851 bytes for padding trim and 41,538 bytes for ranked hints across 1,024 signatures. Median paired reconstruction-plus-verification CPU ratios were 1.399× and 2.058× stock on that panel. The native Elias–Fano comparison awaits execution. Relay savings supply no basis for reducing the 3,256 WU consensus charge.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2087
+    "decided_in_turn": 2092
   },
   {
     "id": "stark-sig-aggregation",
