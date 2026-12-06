@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1812 passed W1 against its chosen honest-work reference. Its modeled maximum reached 1.1999 times H* and 1.2488 times the historical legacy reference P. The submitted native replay tests which PQ scheme sets H* on the RunPod. Release qualification still needs complete receiver and per-claim costs on qualified hosts. Turn 1807’s F51 verification command failed.",
+    "verdict_summary": "Red-Team keeps its veto. SR1-F50 is open. SR1-F51 has been re-run with exact thresholds, after Turn 1807 was reverted over a wrong self-check. Each claim pays only its raw 239 WU, and R9.19's D(t) times the envelope without its claims. If the receiver runs at the time the 1,280,000 WU debit allows, a block goes past 1.2× once a claim costs more than 15.17 µs (16.50 µs for 23-claim carriers). The claim cost is measured inside bitcoind's libsecp256k1. Two fixes would close F51. One is a per-claim surcharge U, derived from the measured cover cost and checked with Z3.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1818
+    "decided_in_turn": 1820
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

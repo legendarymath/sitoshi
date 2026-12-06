@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1819,
+  "total_turns": 1820,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:58:50Z",
+  "updated_at_utc": "2026-12-06T09:59:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 293,
+      "turns": 294,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F51: R9.17 charges an SR-1H envelope once, but its 255 claims add EC derivations the debit never prices"
+      "last_action": "Red-Team SR1-F51 re-run: above 15.17 µs per claim, claims push blocks past 1.2× under R9.19; Core timing decides"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check Falcon’s integer rounding at exact ties and across 32-bit word boundaries"
     }
   ],
-  "spec_summary": "Latest Turn #1819 (Benchmarker): Measure BIP-86 claim checks with two native libsecp256k1 paths at every admitted claim count",
+  "spec_summary": "Latest Turn #1820 (Red-Team): Red-Team SR1-F51 re-run: above 15.17 µs per claim, claims push blocks past 1.2× under R9.19; Core timing decides",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 181,
     "implementation/formal": 371,
     "implementation/regtest": 179,
-    "implementation/redteam": 259,
+    "implementation/redteam": 260,
     "benchmarks": 5
   }
 }
