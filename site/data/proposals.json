@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.1 (Turn 1707) proposes Red-Team's F35 fix as rule text. The charge is W_SR1 = max(B, ⌈4e6·T/(1.2·P)⌉), with τ chosen to minimise W_SR1 under the 399,580 B standard cap. The wire layout reproduces liboqs FAEST byte for byte, and T is Turn 1700's kernel rerun on the same core as P. Separately, R9.1 forbids activating the public-scalar R8/R9 statements because they leak account keys, and it gates activation on a complete native verifier fitting the printed per-proof headroom. Everything here holds only if verify_cmd passes.",
+    "verdict_summary": "Turn 1707 independently checked serialized synthetic VOLE openings of 283,345, 334,511 and 411,260 bytes. Turn 1708 checked the private scalar-to-point circuit in 1,478 rows, saving 228 against the 1,706-row baseline. Adoption still requires a disclosure-safe proof that binds the independently identified spent output and intended payment, with measured serialized bytes and full-verifier CPU.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1710
+    "decided_in_turn": 1711
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
