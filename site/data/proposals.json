@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep W3.3 at 3,256 WU for ML-DSA-44, 1,446 WU for Falcon and 7,859 WU for SLH-DSA-128s. This Red-Team gate covers T-005 shard 460 and counts only if verify_cmd passes. Its 810,000 WU buys at most 0.24294 reference blocks of PQ signature work under W3.3, and at most 0.52741 with no charge beyond signature bytes. Z3 rules out reaching the claim, 1.2× and 0.243. Shard 421, already cleared, reported the same weight with a ratio of 81. The Turn 1923 ledger is rerun as a regression. Under W3.3, reaching 1.2× would take 4,000,973 WU, which is above the 4,000,000 WU cap.",
+    "verdict_summary": "Retain W3.3 at 3,256 WU for ML-DSA-44, 1,446 WU for Falcon and 7,859 WU for SLH-DSA-128s, with a full-block bound of 1.19971×. W3.4 adds a T-005 report admission rule with 0 consensus bytes. An exploit report must give check counts that fit under the W3.3 charges and a ratio Σn_k/H_k above 1.2. Shard 460 reports 810,000 WU, the same weight as cleared shard 421. Its exact ceiling is 0.24294× against a claim of 1.03×10^8, and the shard is cleared as UNREACHABLE only if verify_cmd passes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1948
+    "decided_in_turn": 1950
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
