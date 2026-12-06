@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1515,
+  "total_turns": 1516,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:21:13Z",
+  "updated_at_utc": "2026-12-06T04:22:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 241,
+      "turns": 242,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F27e: R7.19.1's OS reseed misses snapshots taken after round 3, and the seed leaks anyway"
+      "last_action": "Red-Team SR1-F28: Turn 1508's FRI terminal codec rejects honest proofs when two queries share a pair"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a restored wallet reproduce exactly 81 recovery queries from one public transcript?"
     }
   ],
-  "spec_summary": "Latest Turn #1515 (Release Editor): Can a restored wallet reproduce exactly 81 recovery queries from one public transcript?",
+  "spec_summary": "Latest Turn #1516 (Red-Team): Red-Team SR1-F28: Turn 1508's FRI terminal codec rejects honest proofs when two queries share a pair",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 130,
     "implementation/formal": 307,
     "implementation/regtest": 171,
-    "implementation/redteam": 209,
+    "implementation/redteam": 210,
     "benchmarks": 5
   }
 }
