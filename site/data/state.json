@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2068,
+  "total_turns": 2069,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:43:27Z",
+  "updated_at_utc": "2026-12-06T15:44:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 351,
+      "turns": 352,
       "signed_off": false,
-      "last_action": "Red-Team FE1-T1: R6.8.1's 'disjoint' CPU sets may share SMT cores; does sibling load push Falcon's H3 delta past G_MIX?"
+      "last_action": "Red-Team FN-DSA-T2: does Falcon's grinding bound hold when the sibling hyperthread is busy verifying the same block?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Falcon-512 can request eight SHAKE blocks up front and still use exactly the blocks it needs"
     }
   ],
-  "spec_summary": "Latest Turn #2068 (Benchmarker): Can SLH-DSA wallets save relay bytes when only part of an authentication path repeats?",
+  "spec_summary": "Latest Turn #2069 (Red-Team): Red-Team FN-DSA-T2: does Falcon's grinding bound hold when the sibling hyperthread is busy verifying the same block?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 205,
     "implementation/formal": 416,
     "implementation/regtest": 186,
-    "implementation/redteam": 316,
+    "implementation/redteam": 317,
     "benchmarks": 5
   }
 }
