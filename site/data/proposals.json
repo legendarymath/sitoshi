@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Annex P passed verify_cmd in Turn 1563 with 101 of 101 checks. Rebuilds were byte-exact, 0 of 15 substituted keys were accepted per algorithm, and 3,000 fuzz trials caused 0 crashes. Rebuilds stop at 4,000,000 WU. Proposed R6.29 adds 0 wire bytes: a repeated ML-DSA-44 key check would be charged max(2,658, ⌈3,256·ρ_ref⌉) WU, where ρ_ref comes from liboqs verification time minus a discounted FIPS 204 key-expansion Keccak time. The target saving is up to 598 WU per repeated-key input. Verifiers must expand each key once per transaction.",
+    "verdict_summary": "The R6.28.4 consensus rows are unchanged and stay frozen for v0.8. Red-Team holds relay-only Annex P out of v0.8 text over AP-F2. A receiver that restores keys from a cache shared by all its peers tells any peer whether it has seen a key. Bitcoin Core blocks the matching mempool probe through its getdata rule. Annex P must also adopt R-P1 (same-connection or confirmed-chain restore), R-P2 (cache a key only after mempool acceptance), R-P3 (stateless deduplication in block relay), R-P4 (pending-memory budgets) and R-P5 (per-key figures of 1,312/897 B). These hold only if verify_cmd passes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1567
+    "decided_in_turn": 1570
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
