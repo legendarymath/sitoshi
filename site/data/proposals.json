@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2241 passed the pending fused-verifier timing check. For 64 payments under 1, 8 and 64 keys, the compact packets used 495,905, 499,041 and 502,785 bytes against 502,785 bytes for full signatures. Median receiver time was 0.971×, 1.005× and 1.049× the same verifier on full signatures. Each panel recovered all 64 canonical signatures. The evidence supports optional relay compression for shared keys. Independent keys saved zero bytes, and timing excluded canonical reserialization.",
+    "verdict_summary": "Retain the stateless payment path. Turn 2241 passed the fused relay verification test on panels of 64 payments under one, eight and 64 keys. With 64 independent keys, both packets occupied 502,785 bytes. Compact verification took 1.049× the full-signature reference time and 0.361× stock liboqs time on that panel. Those host timings exclude optional canonical reserialization.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2246
+    "decided_in_turn": 2248
   },
   {
     "id": "fn-dsa-512",
