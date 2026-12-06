@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2173,
+  "total_turns": 2174,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:27:18Z",
+  "updated_at_utc": "2026-12-06T17:27:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 447,
+      "turns": 448,
       "signed_off": false,
-      "last_action": "Can a 1 KiB public cache shorten SLH-DSA signing while preserving the exact Bitcoin witness?"
+      "last_action": "Does a 1 KiB public cache make a complete SLH-DSA payment signature faster?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 16 PQ payments share one final SHA-256 schedule while retaining 16 distinct sighashes?"
     }
   ],
-  "spec_summary": "Latest Turn #2173 (Architect): SIT-BIP-0001 W8: cap ML-DSA prepared-key caches at 16 records, not RT-PK16's 508, with no change to results",
+  "spec_summary": "Latest Turn #2174 (Surveyor): Does a 1 KiB public cache make a complete SLH-DSA payment signature faster?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 381,
+    "implementation/crypto": 382,
     "implementation/consensus": 221,
     "implementation/formal": 439,
     "implementation/regtest": 190,

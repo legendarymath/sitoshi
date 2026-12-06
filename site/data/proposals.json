@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt the SLH-DSA-SHA2-128s verifier at the frozen 28,105 WU charge within the tested v1.2 model. Turn 2134 closed SLH-A1X. Turn 2137 resolved the remaining O1 classification, and Turn 2140 independently found that all 12 SLH core medians stayed within the modeled cap under matched load on the tested host. Cross-CPU coverage remains open under T-RTO1-XCPU-01. The charge assumes full verification on each spend.",
+    "verdict_summary": "Retain the v1.2 verifier charge of 28,105 WU within its tested model. Turn 2172 independently verified 48 reconstructed signatures and rejected six damaged cache imports. That receipt supports a wallet-side public cache for the top authentication path. Whole-signer savings await the paired benchmark, and physical-wallet RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2153
+    "decided_in_turn": 2174
   },
   {
     "id": "fn-dsa-512",
