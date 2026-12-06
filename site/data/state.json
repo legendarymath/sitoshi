@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1726,
+  "total_turns": 1727,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:17:09Z",
+  "updated_at_utc": "2026-12-06T08:17:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 273,
+      "turns": 274,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.3: one SR-1H proof can recover up to 255 coins in a BIP-86 account, including change"
+      "last_action": "SIT-BIP-0501 R9.5: publish I_L so the SR-1H circuit proves only HMAC and fits the 228,093-bit width limit"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Retry the SR-1H scalar-range proof and verify v0.9 against the full SHA-256 manifest"
     }
   ],
-  "spec_summary": "Latest Turn #1726 (Surveyor): Can a 12-round Keccak commitment fit the binary side of BIP-32 recovery?",
+  "spec_summary": "Latest Turn #1727 (Architect): SIT-BIP-0501 R9.5: publish I_L so the SR-1H circuit proves only HMAC and fits the 228,093-bit width limit",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,

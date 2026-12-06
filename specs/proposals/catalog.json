@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1725 verified that the sliced SHA3-384 link exceeds the binary allowance by 13,752 AND gates. Turn 1720 verified public payment binding through 64 inputs. The TurboSHAKE256 comparison is pending. Adoption still requires a serialized joint proof binding the private derivation to the payment, a concrete security argument and measured full-verifier work.",
+    "verdict_summary": "R9.5 answers SR1-F38 and SR1-F39, pending verify_cmd, by publishing I_L. The proof becomes HMAC-SHA512(c_par, 0x00||k_par||account) = I_L||c_acct with no curve step, so the witness is at most 204,406 bits against l_max 228,093 at τ=14. It also fits the Turn 1712 frontier. The proof should be about 358,127 bytes, allowing at most 236 claims per standard transaction. Two trade-offs need Red-Team rulings: the forgery target is now the 256-bit c_acct alone, and K_par becomes derivable, which links accounts of the same wallet. F36 still needs a measured full native verifier.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1726
+    "decided_in_turn": 1727
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
