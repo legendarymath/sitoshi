@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Use the Turn 2105 M5 charge of 3,834 WU. Its native self-load rerun required 3,575 WU for ML-DSA-44 at the pooled upper bound. The larger archived M4 result governed the freeze. M5 reported UNSAT at the frozen worst ratios and SAT when the ML-only charge fell by one WU. The council’s independent release sign-off remains open.",
+    "verdict_summary": "The scheme stays adopted, but its R6.5 charge is disputed. On Turn 2112, Red-Team ML-DSA-M4 priced a fresh Python R6.5.M3 rerun at 3,843 WU (k = 1.171849), above the frozen 3,834 WU, which covers k only up to 1.1693379. One of three archived Python runs already exceeds the frozen value. ML-DSA-M5 replaces the sample-maximum freeze with a one-sided 99% prediction bound for the next run and checks that Falcon still binds the 1.179201 ceiling. The veto item stays open until M5 signs off or the Architect adopts M5's demanded charge.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2113
+    "decided_in_turn": 2117
   },
   {
     "id": "stark-sig-aggregation",
