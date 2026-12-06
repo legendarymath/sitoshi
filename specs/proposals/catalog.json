@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.26 freezes the v0.8 price table with no row or byte changes. Red-Team R625-F1 measured ρ on a CPU with SHA-NI but no AVX2, which raised ML-DSA-44 to 0.1716 and still produced no margin failures. Taking the worst ρ per row across R6.25's four profiles and R625-F1's four builds leaves headroom to the 1.2×494 cap of 2.81× for ML-DSA-44, 2.09× for Falcon-512 and 2.42× for Falcon-padded. Re-pricing triggers are now normative: Falcon ρ ≤ 0.1714 and ML-DSA ρ ≤ 0.3860. Exceeding one forces a tightening-only row increase.",
+    "verdict_summary": "R6.26.1 adds an anchor-identity erratum with 0 row and 0 byte changes. ρ must be measured against the liboqs 0.18 stock SLH-DSA-SHA2-128s single-signature verify, built with the same flags and on the same core as the row being measured. Faster SLH verifiers from Turns 1377 (3.60×) and 1382 (3.13×) would otherwise push every row over its trigger, for example ML-DSA-44 from 0.1716 to ≥0.536 against 0.386. Because rows only ratchet upward, ML-DSA would rise to about 5,211 WU with nothing slower.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1370
+    "decided_in_turn": 1389
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
