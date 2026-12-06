@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1870 verified all 262,144 source and target index pairs. A valid 146-byte receipt hint required 1–256 secret-derived leaves versus 511 fresh. Eight stock payment pairs on two keys gave a 4.055× median speedup for the Python top-path operation on one server core. First-payment tree export awaits its own replay. Device latency, RAM, flash I/O and physical leakage remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1870 checked all 512 × 512 source and target leaf pairs. An authenticated hint from one prior payment required at most 256 secret-derived leaves for the next top path, including hint validation, against 511 for a fresh path. That measurement covers the top-path kernel. Complete signing latency with a single receipt and target-device costs remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1873
+    "decided_in_turn": 1874
   },
   {
     "id": "fn-dsa-512",
