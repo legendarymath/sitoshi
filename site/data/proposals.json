@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1835 found that the frozen 1,425 WU claim surcharge and 1,664 WU shared-step charge covered its reference host under both reported timing panels. Its 214.98 ms reference included Python calls for Falcon and SLH-DSA. Qualification still needs the full independent recovery verifier, same-run receiver and reference timings, and consumer-host evidence.",
+    "verdict_summary": "R9.25 changes no bytes and no constants. It adopts SR1-F54's exact t_env of 78.6051 ms, and D(t) stays at 1,280,000 WU. F36 becomes a fixed pass/fail test: ks_h + np_h ≤ 0.384·H*, timed in one pinned run. On the reference basis that leaves 17.43 ms for non-keystream receiver work, 1.126× the 15.49 ms estimate. D = 1,280,000 is the last 40,000 WU grid value at which three 23-claim carriers fit a block, so the pre-registered fallback trades an F36 overrun for 2 carriers per block. Open gates: F36 timing of np_h, G4 at n=255 and consumer-host shards. These hold only if verify_cmd passes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1841
+    "decided_in_turn": 1843
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
