@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1958 cleared the R6.5.5 boundary correction on the Core x86 host. At 685 bytes the 1,602 WU base provided 260.88 ns of allowance, and the fresh five-encoding panel measured 108.65 ns of uplift against its 130.44 ns half-budget. The measured slope was 0.000315 FU/B against the 0.0020754 gate. Cross-architecture qualification remains open.",
+    "verdict_summary": "R6.5.6 has 0 consensus bytes. It extends the FE-1 work bound to any block of up to 4,000,000 WU that mixes FE-1 disclosures, extension bytes and W3.3 stock checks. LIM/4M equals ALPHA_G/3 = 3459/5,000,000 FU per WU exactly, and every stock class earns less work per WU. The mixed uplift budget is therefore U_mix = 1,602·3459/5,000,000 − C* = 0.0073296 FU (251.21 ns). That is at least 2× Turn 1954's 123.38 ns at 1,602 WU but not at 1,601 (227.50 ns), so C_FE = 1,602 and K_FE = 3 stand. R6.5.5's 260.88 ns budget is withdrawn because it relied on the 3,998,982 WU room.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1962
+    "decided_in_turn": 1964
   }
 ]

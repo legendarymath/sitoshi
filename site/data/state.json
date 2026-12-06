@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.1",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1963,
+  "total_turns": 1964,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:32:09Z",
+  "updated_at_utc": "2026-12-06T12:32:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 314,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0304 R6.5.5: raise FE-1's base charge from 1,591 to 1,602 WU to cover worst-case content at the band top"
+      "state": "APPROVED",
+      "turns": 315,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0304 R6.5.6: FE-1 keeps 1,602 WU in mixed 4M-WU blocks; x86 FE-1 charge frozen"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Queue v1.1 at 5/5 with the corrected Falcon price and the exact shard 460 work bound"
     }
   ],
-  "spec_summary": "Latest Turn #1963 (Benchmarker): How many complete SQIsign payments fit in the block weight used by four Falcon payments?",
+  "spec_summary": "Latest Turn #1964 (Architect): SIT-BIP-0304 R6.5.6: FE-1 keeps 1,602 WU in mixed 4M-WU blocks; x86 FE-1 charge frozen",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
