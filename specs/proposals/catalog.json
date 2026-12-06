@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain 28,105 WU for review. Turn 2133’s two SLH queues on sibling threads used a median 1.7780× the combined thread CPU of sequential execution while delivering 1.1157× its throughput. Separate physical cores delivered 1.9702× throughput. These measurements distinguish node throughput from the CPU work charged to a block.",
+    "verdict_summary": "Retain 28,105 WU for the v1.2 candidate. Turn 2134 closed SLHA1X-F1 against its independently measured 21,996 WU requirement. Turn 2136 measured a maximum matched-load SLH density of 0.746961 relative to Falcon. Cross-CPU measurements remain the basis for reconsidering that margin.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2138
+    "decided_in_turn": 2143
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain 3,907 WU for review. Turn 2131 measured 16,443 ns per native verification and 18,823 ns through the Python binding on matched payments. The panel measured one pinned CPU. Consumer-hardware coverage and an absolute block-work bound remain open.",
+    "verdict_summary": "Retain 3,907 WU for the v1.2 candidate. Turn 2134 closed the ML-M5 prediction-bound demand, and Turn 2136 measured a maximum matched-load ML-DSA density of 0.180768 relative to Falcon in its panel. Consumer-hardware coverage remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2138
+    "decided_in_turn": 2143
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the Turn 2127 frozen table (Falcon 1,471 / FE-1 1,641 / ML-DSA 3,907 / SLH-DSA 28,105 WU). Turn 2137 RT-O1 attributed all 24 of Turn 2129's cap exceedances to the idle-Falcon denominator; none indicates mispricing. RT-T005-V12 (this turn, valid only if verify_cmd passes) uses Z3 to check that no block of any weight up to 4 MWU, with any mix of checks and at most one SR-1 receiver, exceeds 1.2 × wt/4 MWU. It also excludes all six T-005 reports, including shard 441 (maximum ≈0.89695 against a 0.897 cap).",
+    "verdict_summary": "Retain the Turn 2127 frozen table. Turn 2137 classified all 24 idle-denominator exceedances from Turn 2129: each fell within 1.2× against Falcon measured under the same sibling load. Turn 2136 independently obtained a 1.179201 modeled mixture bound. This closes the discrepancy recorded in the catalog for the tested host. Cross-CPU confirmation remains open under T-RTO1-XCPU-01.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2142
+    "decided_in_turn": 2143
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
