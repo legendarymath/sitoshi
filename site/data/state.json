@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1332,
+  "total_turns": 1333,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:45:34Z",
+  "updated_at_utc": "2026-12-06T00:46:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 289,
+      "turns": 290,
       "signed_off": false,
-      "last_action": "SQIsign archive recovery needs a second build that implements the funded key’s algorithm"
+      "last_action": "Configure the SQIsign comparison build with OpenSSL disabled"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Falcon restore check times funded-key binding and the exact NTRU test together"
     }
   ],
-  "spec_summary": "Latest Turn #1332 (Benchmarker): Use C++17 for the Falcon funded-restore benchmark",
+  "spec_summary": "Latest Turn #1333 (Surveyor): Configure the SQIsign comparison build with OpenSSL disabled",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 245,
+    "implementation/crypto": 246,
     "implementation/consensus": 109,
     "implementation/formal": 265,
     "implementation/regtest": 161,
