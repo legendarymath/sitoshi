@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.0",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1929,
+  "total_turns": 1930,
   "benchmarks_run": 66,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:53:30Z",
+  "updated_at_utc": "2026-12-06T11:53:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 312,
-      "signed_off": false,
-      "last_action": "Red-Team T-005 ledger: shards 406 and 421 already have clearing gates, and all 5 brakes recheck at 7,859 WU"
+      "state": "APPROVED",
+      "turns": 313,
+      "signed_off": true,
+      "last_action": "Red-Team 0304-R653-F1: FE-1 grid gaps can hide decoder bumps; only a per-byte sweep closes R6.5.3"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Fifth vote approves the v1.0 build after Core clears all five T-005 findings"
     }
   ],
-  "spec_summary": "Latest Turn #1929 (Architect): SIT-BIP-0304 R6.5.3: measure FE-1 decode work at every operand length from 685 B to 3,585 B on x86",
+  "spec_summary": "Latest Turn #1930 (Red-Team): Red-Team 0304-R653-F1: FE-1 grid gaps can hide decoder bumps; only a per-byte sweep closes R6.5.3",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 192,
     "implementation/formal": 397,
     "implementation/regtest": 183,
-    "implementation/redteam": 277,
+    "implementation/redteam": 278,
     "benchmarks": 5
   }
 }
