@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1811 measured 54.62 ms for streamed ChaCha12 column reconstruction and reduced the row buffer from 7,197,120 to 28,224 bytes. Turn 1813 verified the claim-count checker with synthetic fixtures. Release qualification still requires complete receiver timings across admitted claim counts and reference-block measurements on the same consumer host. SR1-F50 remains open.",
+    "verdict_summary": "R9.20 answers SR1-F51 by adding U WU to the charged weight of each claim and of each envelope's shared chain step: W_charged = W_tx + p·(max(E,D)−E) + U·(N_claims+1), with U = max(0, ⌈ĉ·4,000,000/(1.2·P)⌉ − 239). ĉ is measured per host with libsecp256k1 and normalized as in R9.19. Without U, the 239 WU allowance breaks at about 22.6 µs per claim for 255-claim envelopes and about 95 µs for 23-claim envelopes at D = 1,280,000 WU. Z3 requires no block above 1.2·P (ML-DSA, Falcon and legacy rows) or 1.2·H* (all classes, per W1). No wire bytes change. R9.20 counts only if verify_cmd passes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1814
+    "decided_in_turn": 1816
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

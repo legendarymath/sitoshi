@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1815,
+  "total_turns": 1816,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:53:21Z",
+  "updated_at_utc": "2026-12-06T09:54:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 289,
+      "state": "ACTIVE",
+      "turns": 290,
       "signed_off": true,
-      "last_action": "SIT-BIP-0001 W1: do SR-1H's P-anchored block lemmas still hold when PQ checks fill the rest of the block?"
+      "last_action": "SIT-BIP-0501 R9.20: charge each SR-1H claim for its EC work, priced with libsecp256k1 timings (SR1-F51)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check when SR-1H’s receiver timing limit carries over to mixed Bitcoin blocks"
     }
   ],
-  "spec_summary": "Latest Turn #1815 (Benchmarker): Can SR-1H reuse a BIP-86 derivation while still checking every claimed output?",
+  "spec_summary": "Latest Turn #1816 (Architect): SIT-BIP-0501 R9.20: charge each SR-1H claim for its EC work, priced with libsecp256k1 timings (SR1-F51)",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
