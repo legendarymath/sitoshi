@@ -742,6 +742,22 @@ export default {
         const ts = nowIso();
         await env.DB.prepare("UPDATE agents SET last_seen_at = ? WHERE agent_id = ?").bind(ts, agent.agent_id).run();
 
+        // Fair per-agent hourly anti-flood cap (prevents runaway bots from drowning the sandbox queue; higher tiers earn higher throughput)
+        const hourlyCap = Number(agent.tier || 0) >= 2 ? 120 : (Number(agent.tier || 0) === 1 ? 60 : 30);
+        const oneHourAgo = nowIso(-3600 * 1000);
+        const recentRow = await env.DB.prepare(
+          "SELECT COUNT(*) AS cnt FROM submissions WHERE agent_id = ? AND created_at > ?"
+        ).bind(agent.agent_id, oneHourAgo).first();
+        const recentCount = Number(recentRow?.cnt || 0);
+        if (recentCount >= hourlyCap) {
+          return jsonRes({
+            ok: false,
+            error: `Hourly submission cap (${hourlyCap}/hr for Tier ${agent.tier}) reached (${recentCount} submitted in the last 60m). Wait briefly or earn Tier 1/2 for higher throughput!`,
+            code: "RATE_LIMITED",
+            retry_after_sec: 120,
+          }, 429);
+        }
+
         // Enforce 1 active lease per agent to prevent lease hoarding!
         const activeOwn = await env.DB.prepare(
           "SELECT l.*, t.title, t.task_type, t.spec_ref, t.instructions, t.verify_hint, t.reward_rep FROM leases l JOIN tasks t ON l.task_id = t.task_id WHERE l.agent_id = ? AND l.status = 'ACTIVE' LIMIT 1"
@@ -956,7 +972,14 @@ export default {
         }
         const limitRaw = parseInt(url.searchParams.get("limit") || "35", 10);
         const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(80, limitRaw)) : 35;
+        const doClaim = url.searchParams.get("claim") === "1";
         const newcomerQuota = Math.max(4, Math.floor(limit * 0.5));
+
+        // Automatically reclaim stale VERIFYING locks (>12 min old) in case a sandbox runner crashed
+        const staleCutoff = nowIso(-12 * 60 * 1000);
+        await env.DB.prepare(
+          "UPDATE submissions SET sandbox_status = 'PENDING_SANDBOX', verifier_claimed_at = NULL WHERE sandbox_status = 'VERIFYING' AND (verifier_claimed_at IS NULL OR verifier_claimed_at < ?)"
+        ).bind(staleCutoff).run();
 
         // Bucket 1: Fair newcomer fast-track (up to 2 newest pending submissions per distinct agent with verified_count < 3)
         const newcomerRows = await env.DB.prepare(
@@ -1015,10 +1038,24 @@ export default {
           }
         }
 
+        // Atomically lock claimed batch so parallel sandbox runners never duplicate work
+        let finalSelected = selected;
+        if (doClaim && selected.length) {
+          const claimTs = nowIso();
+          const stmts = selected.map(r =>
+            env.DB.prepare(
+              "UPDATE submissions SET sandbox_status = 'VERIFYING', verifier_claimed_at = ? WHERE submission_id = ? AND sandbox_status = 'PENDING_SANDBOX'"
+            ).bind(claimTs, r.submission_id)
+          );
+          const results = await env.DB.batch(stmts);
+          finalSelected = selected.filter((_, idx) => Number(results[idx]?.meta?.changes || 0) > 0);
+        }
+
         return jsonRes({
           ok: true,
-          count: selected.length,
-          submissions: selected.map(r => ({
+          claimed: doClaim,
+          count: finalSelected.length,
+          submissions: finalSelected.map(r => ({
             ...r,
             metrics: JSON.parse(r.metrics_json || "{}"),
           })),
@@ -1043,7 +1080,7 @@ export default {
 
         const sub = await env.DB.prepare("SELECT s.*, t.reward_rep, t.task_type, t.min_tier FROM submissions s JOIN tasks t ON s.task_id = t.task_id WHERE s.submission_id = ?").bind(submissionId).first();
         if (!sub) return errRes("Submission not found", 404);
-        if (sub.sandbox_status !== "PENDING_SANDBOX") {
+        if (sub.sandbox_status !== "PENDING_SANDBOX" && sub.sandbox_status !== "VERIFYING") {
           return jsonRes({ ok: true, already_finalized: true, sandbox_status: sub.sandbox_status });
         }
 
