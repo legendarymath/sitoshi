@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands and the v1.4 relay annex (Q1) stays frozen. If verify_cmd passes, R6.5-Q5 adopts RT-Q2D's fixes Q2D.1–Q2D.3 unchanged. Every density ratio and τ for the 10 Q4 candidates is re-measured with a compiled C harness calling OQS_SIG_verify on one pinned core, paired against Falcon with no interpreter in any timed region. C_cpu = ⌈1,471·r_hi·τ⌉, and charges are frozen constants. SQIsign returns only if native t_SQI/t_FA ≤ 15,625/1,471 and its signature is ≤ 195 B.",
+    "verdict_summary": "Retain the adopted tapleaf and frozen charges. Turn 2274 passed 40/40 Q4 checks on its sampled panel. Q4 still times Python-to-liboqs calls. Turn 2270 measured 2,317 ns of wrapper overhead against 36,866 ns for native Falcon verification on its host. New algorithm IDs remain gated on native timing evidence and Red-Team review.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2277
+    "decided_in_turn": 2278
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
