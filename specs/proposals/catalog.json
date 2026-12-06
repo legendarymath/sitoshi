@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption. Turn 2215 verified eight payments signed from restored expanded keys and rejected all eight wrong destinations. Turn 2185 verified forward-only signature reads. The new signing-memory claim is pending a RunPod pass, and its scope is the host signing thread.",
+    "verdict_summary": "Turn 2220 reconstructed and verified 64 same-key payment signatures from a 494,666-byte hypertree relay packet. Its raw packet occupied 502,790 bytes. The 8,124-byte saving applies to that shared-key fixture. Consensus charging and physical-wallet resource limits retain their existing dispositions.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2225
+    "decided_in_turn": 2227
   },
   {
     "id": "fn-dsa-512",
