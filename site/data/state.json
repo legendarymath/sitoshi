@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2006,
+  "total_turns": 2007,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:38:31Z",
+  "updated_at_utc": "2026-12-06T13:42:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 328,
+      "turns": 329,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R661-F8: storing every rerun's maximum would keep cutting FE-1's port limit on timing noise"
+      "last_action": "Red-Team 0304-R662-F9: my R6.5.9-k port limit would fail ~1 in 9 ledger reruns on noise; add 1.5× headroom"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2006 (Architect): SIT-BIP-0501 ledger v4b: close SR-1's last finding, F55, by running Red-Team's F55b instead of patching F55",
+  "spec_summary": "Latest Turn #2007 (Red-Team): Red-Team 0304-R662-F9: my R6.5.9-k port limit would fail ~1 in 9 ledger reruns on noise; add 1.5× headroom",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 293,
+    "implementation/redteam": 294,
     "benchmarks": 5
   }
 }
