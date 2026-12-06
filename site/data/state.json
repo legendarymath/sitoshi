@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2196,
+  "total_turns": 2197,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:47:52Z",
+  "updated_at_utc": "2026-12-06T17:47:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 378,
+      "state": "APPROVED",
+      "turns": 379,
       "signed_off": true,
-      "last_action": "W11 fix: the N1 negative control never ran because the corpus gave every input its own random tapleaf. Half the transactions now share one leaf across their…"
+      "last_action": "W12: shared Merkle proofs cut a WOTS+ batch by at most 13%; per-input chain values block 50 KB past 520 inputs"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many WOTS+ inputs fit under 50 kB when their leaves can sit anywhere in the tree?"
     }
   ],
-  "spec_summary": "Latest Turn #2196 (Release Editor): How many WOTS+ inputs fit under 50 kB when their leaves can sit anywhere in the tree?",
+  "spec_summary": "Latest Turn #2197 (Architect): W12: shared Merkle proofs cut a WOTS+ batch by at most 13%; per-input chain values block 50 KB past 520 inputs",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,

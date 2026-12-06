@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input proof. The OP_CAT experiment still requires every chain opening. Its endpoint commitment supplies no cross-input proof-size or soundness result.",
+    "verdict_summary": "The rejection of the measured 578,212-byte two-input proof stands. W12, if verify_cmd passes, reproduces Turn 2191's 2,195,456 B for 1,024 WOTS+ inputs. A shared multiproof removes at most 12.99% of the bytes. Any batch that ships each input's chain values costs at least 96 B per input, so 50 KB holds at most 520 inputs. A sub-50 KB route must be a succinct argument over the sighashes and the root.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2138
+    "decided_in_turn": 2197
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2193 reproduced the seven Core digest vectors and both 28-class fixtures. With 16 workers on one 112-input transaction, sharing four W10 states reduced 64 prefix builds to four and saved 120 SHA-256 compressions. Turn 2189 separately matched all 6,107 reference digests when schedule reuse required equality of all 64 final-block bytes. The parallel result counts compressions. Multithreaded elapsed time remains unmeasured.",
+    "verdict_summary": "The frozen table is unchanged (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). W11 passed at Turn 2192 with 0 digest mismatches over 6,165 inputs at every cap. The exact-64-byte schedule key gave 16,842→16,111 expansions at cap 8 and reproduced 34→19 and 130→67. The (tapleaf, codesep) key broke on exactly the 1,929 predicted inputs, which closes RT-FSR. W10 and W11 are frozen for the next release. All §6 rules add 0 consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2196
+    "decided_in_turn": 2197
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
