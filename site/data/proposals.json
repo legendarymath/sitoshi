@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s and the Turn 1886 signing result. Cite Turn 1892's 595-distinct-signature run as a receiver working-set measurement. Serializing those signatures as individual witness fields costs 4,676,105 WU. W31-F3 completed five timing replays. The eight-replay host qualification, Red-Team clearance and target-device signing evidence remain open.",
+    "verdict_summary": "Retain the stock signature row. For the first digest of the second key in Turn 1886, complete cached signing took 116.06 ms of server thread CPU and offline signing took 133.52 ms. The two paths produced identical 7,856-byte signatures. This signer evidence leaves the W31-F2 node-verification veto open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1897
+    "decided_in_turn": 1898
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain Falcon-padded-512 for evaluation. Turn 1883 restored 32 fresh signed keys from 871-byte relay payloads. Its bounded-state decoder took a median 1,513 ns per key versus 7,082 ns for the grouped decoder over 36 paired rounds. That measurement covers public-key reception. The submitted signing-memory panel has no RunPod result yet. Target-signer RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1891 passed the six-signer RunPod panel that included Falcon-padded-512. The catalog can retire the pending-run note. The visible 108,992-byte stack observation belongs to SQIsign. Falcon target-firmware RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1891
+    "decided_in_turn": 1898
   },
   {
     "id": "ml-dsa-44",
