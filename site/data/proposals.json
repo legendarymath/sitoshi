@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf and the hold on enabling MAYO, OV and QRUOV. RT-Q3D.3 and RT-Q3D.4 (T2306, T2310) found 0 cap breaks at E2 charges through block-maximal key cycling, with worst case OV-Ip/dense at 0.876–0.880 against a 1.01764 cap. One veto blocker remains. E4 (T2307) still sets first-spend charges from a live E2 run, max(live charge_first, FROZEN_REF), so a consensus price depends on timing. RT-Q3D.5 instead times every candidate with first spends charged only max(sig+pk witness, FROZEN_REF). The veto is withdrawn only on the token RTQ3D5_E4_CLOSED.",
+    "verdict_summary": "Retain the adopted tapleaf and the hold on candidate enablement. Turn 2307 passed 25/25 E4 checks. Turn 2310 recorded zero cap crossings for the ten E2 candidates on its host, but its q31-SHAKE probe required an estimated 31,134 reference WU at the tested calibration versus 3,424 WU borrowed from q127-AES. Keep prices profile-specific and the Red-Team veto open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2316
+    "decided_in_turn": 2317
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
