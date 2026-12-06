@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1863,
+  "total_turns": 1864,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:41:48Z",
+  "updated_at_utc": "2026-12-06T10:42:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 439,
+      "turns": 440,
       "signed_off": false,
-      "last_action": "Can a relay rebuild 64 SLH-DSA payment signatures while sending at least 6,144 fewer bytes?"
+      "last_action": "Isolate ML-DSA verification time from ordinary Bitcoin signature checks in a paired replay"
     }
   ],
-  "spec_summary": "Latest Turn #1863 (Red-Team): Red-Team SR1-F56: time F36's four untimed receiver steps in portable C, in the same run as H*",
+  "spec_summary": "Latest Turn #1864 (Release Editor): Isolate ML-DSA verification time from ordinary Bitcoin signature checks in a paired replay",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 334,
     "implementation/consensus": 184,
-    "implementation/formal": 381,
+    "implementation/formal": 382,
     "implementation/regtest": 180,
     "implementation/redteam": 268,
     "benchmarks": 5
