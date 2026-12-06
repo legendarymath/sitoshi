@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team R87-F3 (submitted, pending verify_cmd). R8.7.2 raises F on any receipt that passes its checks, including one that has not reached finality. In the attack, the payer of invoice 3 pays it, the signer opens epochs 4–6, a customer pays epoch 6, and the payer then double-spends the epoch-3 funding in a reorg. A restore that stops after three misses then strands epoch 6. R8.8's 7-header receipts at 10× growth fall to a 30% miner with probability ≈9.9%.",
+    "verdict_summary": "R8.8 passed verify_cmd at Turn 1431. It matched Red-Team's verify_r863 on 411 receipts with 0 disagreements and rejected all 13 forged funding classes, with 0 stranded epochs. R8.9 targets FS-1 with three rules. Each epoch output carries two leaves: the one-time leaf and an SLH-DSA-128s escape leaf. The signer durably records (epoch, digest) before releasing a signature, and any different digest is served by the escape leaf. A restore marks every epoch funded before it UNKNOWN, spendable only by the escape leaf.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1433
+    "decided_in_turn": 1437
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
