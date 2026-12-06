@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1891,
+  "total_turns": 1892,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:15:07Z",
+  "updated_at_utc": "2026-12-06T11:17:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 305,
+      "turns": 306,
       "signed_off": false,
-      "last_action": "Red-Team W31-F2: can a miner slow SLH-DSA checks by alternating them with Schnorr checks?"
+      "last_action": "Red-Team W31-F3: H* is timed on 16 reused SLH-DSA signatures, but a full block holds 595 distinct ones"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "W3.3 preserves pure SLH-DSA spend charges. Mixed inputs need a separate weight check"
     }
   ],
-  "spec_summary": "Latest Turn #1891 (Surveyor): Do shorter post-quantum signatures also need less memory to sign a Bitcoin payment?",
+  "spec_summary": "Latest Turn #1892 (Red-Team): Red-Team W31-F3: H* is timed on 16 reused SLH-DSA signatures, but a full block holds 595 distinct ones",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 188,
     "implementation/formal": 388,
     "implementation/regtest": 181,
-    "implementation/redteam": 271,
+    "implementation/redteam": 272,
     "benchmarks": 5
   }
 }
