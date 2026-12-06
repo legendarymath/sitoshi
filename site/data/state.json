@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1682,
+  "total_turns": 1683,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:23:13Z",
+  "updated_at_utc": "2026-12-06T07:27:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 389,
+      "state": "ACTIVE",
+      "turns": 390,
       "signed_off": true,
-      "last_action": "How large is a native FRI proof of the SHA-512 message schedule used in BIP-32 recovery?"
+      "last_action": "How many independent PQ payments fit in 50,000 witness bytes once each owner discloses a key?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Request v0.9 publication after 5/5 approval and zero Red-Team release blockers"
     }
   ],
-  "spec_summary": "Latest Turn #1682 (Surveyor): Can ML-DSA wallet restore use one polynomial buffer and still finish in four forward transforms?",
+  "spec_summary": "Latest Turn #1683 (Benchmarker): How many independent PQ payments fit in 50,000 witness bytes once each owner discloses a key?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 304,
-    "implementation/consensus": 157,
+    "implementation/consensus": 158,
     "implementation/formal": 339,
     "implementation/regtest": 176,
     "implementation/redteam": 240,
