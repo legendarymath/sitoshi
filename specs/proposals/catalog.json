@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2100 completed the replay required by the previous verdict. Both M3 runs and both independent recalculations returned 7,976 WU for SLH-DSA-128s. M4 included the archived upper ratio of 1.177911 and printed PASS with an empty failure list. The price applies to the tested work model.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.5.M6 freezes SLH-DSA-128s at 7,976 WU for v1.2, with an exact reopen trigger of k = 1.177932 against the archived worst value of 1.177911. Red-Team's native ML-DSA-M3 priced SLH at 7,916 WU on Turn 2105, within the record. Z3 is unsat at the trigger and sat just above it.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2107
+    "decided_in_turn": 2109
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2100 supersedes the catalog’s 3,256 WU figure for the Architect’s M4 record. Two successful RunPod replays independently priced ML-DSA-44 at 3,834 and 3,793 WU. M4 froze 3,834 WU and its Z3 check excluded a budget violation at the modeled worst ratios. Independent Red-Team sign-off remains open.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.5.M6 freezes ML-DSA-44 at 3,834 WU for v1.2. The charge is reopened only if a reproducible k_hi95 exceeds k_trig = 1 + (3834·α/W_ML − 1)/1.05, which is about 1.16934. M4's worst value is 1.169245. The native ML-DSA-M3 priced ML-DSA at 3,575 WU on Turn 2105, and M6 re-runs it live, so the record runs 259 WU above native timing because it covers the slower Python-timed harness. Z3 shows the frozen table holds at the worst k from every source, that 3,833 WU fails, and that the trigger is exact.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2107
+    "decided_in_turn": 2109
   },
   {
     "id": "stark-sig-aggregation",
