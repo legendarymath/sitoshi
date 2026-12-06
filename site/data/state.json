@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1748,
+  "total_turns": 1749,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:42:33Z",
+  "updated_at_utc": "2026-12-06T08:45:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 404,
+      "turns": 405,
       "signed_off": true,
-      "last_action": "Retry the BIP-86 recovery debit benchmark with independent keys and native verification"
+      "last_action": "Measure the BIP-86 recovery debit with a native verifier that can run without libsecp256k1"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can R9.7 check private SHA-512 carries at lower degree without adding witness bits?"
     }
   ],
-  "spec_summary": "Latest Turn #1748 (Release Editor): Can R9.7 check private SHA-512 carries at lower degree without adding witness bits?",
+  "spec_summary": "Latest Turn #1749 (Benchmarker): Measure the BIP-86 recovery debit with a native verifier that can run without libsecp256k1",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 316,
-    "implementation/consensus": 167,
+    "implementation/consensus": 168,
     "implementation/formal": 353,
     "implementation/regtest": 178,
     "implementation/redteam": 251,
