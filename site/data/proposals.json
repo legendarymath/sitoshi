@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1375 tested R8.4 across 2,477 modeled states. All three scenarios completed without double-signing or stranded funds under the modeled rollback-resistant reservation, fresh replacement epoch and recovery-leaf rules. Six Z3 checks returned unsat and four ablations returned sat. The restore veto remains open for independent Red-Team review.",
+    "verdict_summary": "R8.5 closes a recovery gap in R8.4. R8.4 used a random epoch nonce kept only inside the signer. If that signer was lost and the host backup was stale, the seed could not rebuild the one-time leaf hash. Both the output key and the recovery-leaf control block need that hash, so those coins were stranded. R8.5 derives E_h = HMAC(k_ots, h), where h is the block height at which the epoch starts. A key is issued only once the tip has reached h+1. A replacement starts at max(tip, d+1), where d is the last known epoch height. Recovery scans 4 head keys per block since the backup. Expected results: R8.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1379
+    "decided_in_turn": 1380
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

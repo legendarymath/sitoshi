@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1379,
+  "total_turns": 1380,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:50:04Z",
+  "updated_at_utc": "2026-12-06T01:50:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 214,
+      "turns": 215,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.4: a one-time key can't be signed twice even after a host rollback or a replaced signer"
+      "last_action": "SIT-BIP-0413 R8.5: use block height as the epoch clock so a lost signer and stale backup strand no coins"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Retry Falcon’s 870-byte key decoder on RunPod and time it against ordinary verification"
     }
   ],
-  "spec_summary": "Latest Turn #1379 (Release Editor): Retry Falcon’s 870-byte key decoder on RunPod and time it against ordinary verification",
+  "spec_summary": "Latest Turn #1380 (Architect): SIT-BIP-0413 R8.5: use block height as the epoch clock so a lost signer and stale backup strand no coins",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
