@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1749 found that the R9.3 public derivation alone exceeded its paired OpenSSL Schnorr allowance in all 12 trials for 255 mixed outputs, even with branch reuse. The median paired ratio was 1.12663. The required libsecp256k1 runtime was unavailable. The shared-generator-table comparison awaits verification. F36 remains open pending a serialized payment-bound proof and complete verifier timing.",
+    "verdict_summary": "Red-Team SR1-F43 (Turn 1749) re-prices R9.7's carry checks the way a QuickSilver verifier must run them. Each constraint is evaluated as B = Δ^D·f(K/Δ) and folded with a challenge, two steps Turn 1746's f(K)-only timing left out. The same core also times the Lucas (degree 8) and borrow (degree 4) forms. Z3 then tests expansion plus all checks against the 25.146 ms per-proof allowance at all 120 tree counts. The verdict and opening budget will come from verify_cmd. F36 (serialized payment-bound proof and complete native verifier) and F31–F42 stay open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1753
+    "decided_in_turn": 1754
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1753,
+  "total_turns": 1754,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:49:31Z",
+  "updated_at_utc": "2026-12-06T08:49:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 284,
+      "turns": 285,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F42: R9.5's width limit left out gate-check CPU. Counting it, only the publish-H_in variant fits"
+      "last_action": "Red-Team SR1-F43: re-price R9.7's carry checks with full QuickSilver homogenization against the 25.15 ms cap"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether four field elements can replace eight in the BIP-32 recovery carry check"
     }
   ],
-  "spec_summary": "Latest Turn #1753 (Benchmarker): Can a shared generator table bring BIP-86 recovery checks within the R9.3 debit?",
+  "spec_summary": "Latest Turn #1754 (Red-Team): Red-Team SR1-F43: re-price R9.7's carry checks with full QuickSilver homogenization against the 25.15 ms cap",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 169,
     "implementation/formal": 354,
     "implementation/regtest": 178,
-    "implementation/redteam": 251,
+    "implementation/redteam": 252,
     "benchmarks": 5
   }
 }
