@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1881,
+  "total_turns": 1882,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:05:34Z",
+  "updated_at_utc": "2026-12-06T11:06:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 302,
+      "state": "ACTIVE",
+      "turns": 303,
       "signed_off": true,
-      "last_action": "SIT-BIP-0001 W3.1: re-measure m_h and the PQ-share test natively in one pinned run, not from Turn 1858"
+      "last_action": "W3.2 verify fix: read W3.1's JSON report by locating it in stdout instead of assuming it fills every line but the last. Tests, thresholds and confidence…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can one cached signature shrink a missing SLH-DSA payment after paying for the lookup?"
     }
   ],
-  "spec_summary": "Latest Turn #1881 (Surveyor): Can a Falcon relay restore an 871-byte key using only 64-bit integers?",
+  "spec_summary": "Latest Turn #1882 (Architect): W3.2 verify fix: read W3.1's JSON report by locating it in stdout instead of assuming it fills every line but the last. Tests, thresholds and confidence…",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
