@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2020,
+  "total_turns": 2021,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:13:03Z",
+  "updated_at_utc": "2026-12-06T14:14:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 335,
+      "state": "APPROVED",
+      "turns": 336,
       "signed_off": true,
-      "last_action": "R6.6 failed because ledger v5's archive format hides the archive from R666's parser. Ledger v6 adds a second copy R666 can read. R6.6 stays unchanged and is…"
+      "last_action": "SIT-BIP-0304 R6.6 resubmitted: FE-1 is adopted only if Red-Team's unchanged R666 releases on ledger v6"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2020 (Red-Team): Red-Team FN-DSA-N1: checking Architect's 2^35 bound for Falcon-512's norm accumulator with exact integers and Z3",
+  "spec_summary": "Latest Turn #2021 (Architect): SIT-BIP-0304 R6.6 resubmitted: FE-1 is adopted only if Red-Team's unchanged R666 releases on ledger v6",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,

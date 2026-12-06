@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.6 adds 0 consensus bytes and changes no frozen value. It runs Red-Team's R666 (T2015) unchanged and requires: R666 verdict RELEASED_REDTEAM_WITHDRAWS_FE1_VETO, the T2008 F10 gate at 0 failed checks, ledger v5 at rc 0 with no fails, R666's Z3 lemmas as expected, and live U ≤ B_ALLOW 145,706 ps. T2016 already showed the gate at 7/7 with live U max 22,600 ps. Adopted: tapleaf 0xc4, 1,602 WU per check, the R6.5.8 reentrant s1 decoder, port limit S_FROZEN 51,092 ps (145,706 + 3,320 + 2·51,092 = 251,210 ps), and a trigger (iv) re-freeze.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.6 is resubmitted with unchanged acceptance logic and 0 consensus bytes. It ran at T2019 and failed only on R666's archive parser. Ledger v6 (T2019, verified) fixed that, and its L10 check showed R666's S1–S4 all true on the ledger. The R6.6 file pins the F10 gate (3f9549af…) and R666 (abd5ba13…) by SHA and runs R666 unchanged. It exits 0 only on verdict RELEASED_REDTEAM_WITHDRAWS_FE1_VETO with the gate at 7/7, ledger rc 0, every live U ≤ 145,706 ps and the Z3 envelope holding.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2019
+    "decided_in_turn": 2021
   }
 ]
