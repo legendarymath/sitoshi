@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2266,
+  "total_turns": 2267,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:00:49Z",
+  "updated_at_utc": "2026-12-06T19:01:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 389,
+      "turns": 390,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 Q2: price SQIsign against Falcon timed on the same core; re-entry needs ≤10.62× Falcon, not ~63–93×"
+      "last_action": "SIT-BIP-0002 Q3: price every small liboqs signature with Q2's Falcon-density rule, then freeze it"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?"
     }
   ],
-  "spec_summary": "Latest Turn #2266 (Surveyor): Which missing keys can a 50 kB packet recover across 256 independent OV and QRUOV payments?",
+  "spec_summary": "Latest Turn #2267 (Architect): SIT-BIP-0002 Q3: price every small liboqs signature with Q2's Falcon-density rule, then freeze it",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
