@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte ML-DSA-44 signature. Turn 1682 verified enrolled-key restoration with 1,024 bytes of explicit polynomial workspace. The submitted hint codec is a relay experiment. Its acceptance gate requires exact restoration and independent liboqs verification across 64 signatures. Whole-device peak RAM and relay deployment remain open.",
+    "verdict_summary": "Retain the stock 2,420-byte signature. Turn 1778 passed the catalog’s relay restoration gate on 64 signatures from four keys. Each 2,387-byte relay payload restored the exact stock bytes and passed liboqs verification, saving 33 payload bytes and 0 consensus WU. The new range-code submission tests decoder cost and variable-length relay savings. Peer deployment and whole-device RAM remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1778
+    "decided_in_turn": 1781
   },
   {
     "id": "stark-sig-aggregation",
