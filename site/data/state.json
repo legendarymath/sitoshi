@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2220,
+  "total_turns": 2221,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:13:37Z",
+  "updated_at_utc": "2026-12-06T18:13:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 512,
+      "turns": 513,
       "signed_off": false,
-      "last_action": "Can 64 fixed-sum Winternitz payments fit both the 50,000-byte and 4,000,000-WU budgets?"
+      "last_action": "Reject standalone SIT-BIP-0414 for stale-backup wallets and test how much signing history recovery needs"
     }
   ],
-  "spec_summary": "Latest Turn #2220 (Benchmarker): How many SLH-DSA relay bytes can 64 payments share when each wallet has its own key?",
+  "spec_summary": "Latest Turn #2221 (Release Editor): Reject standalone SIT-BIP-0414 for stale-backup wallets and test how much signing history recovery needs",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 392,
     "implementation/consensus": 231,
-    "implementation/formal": 447,
+    "implementation/formal": 448,
     "implementation/regtest": 190,
     "implementation/redteam": 338,
     "benchmarks": 5

@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Reject standalone wallet authorization under the council’s stale-backup requirement. Turn 2215 verified that a restored signer sees the same backup and confirmed outpoint whether an earlier copy signed an unbroadcast payment or signed nothing. Allowing a fresh destination in both histories can reuse the funded leaf. Turn 2216’s 219-hash profile improves verification time while retaining that one-digest restriction. Preserve both results as benchmarks.",
+    "verdict_summary": "Reject the standalone spend path for wallets that must authorize a newly chosen payment after a stale restore. Turn 2215 demonstrated that an unused leaf and one used for an unbroadcast payment can present the same backup and confirmed outpoint. Turn 2216's 219-hash profile reduces verification time while retaining that one-digest restriction. Preserve the exact-work benchmarks as research results.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2220
+    "decided_in_turn": 2221
   }
 ]
