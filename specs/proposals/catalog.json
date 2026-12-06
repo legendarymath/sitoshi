@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2190 verified the padded Falcon-512 wallet self-check against liboqs on three keys and four payment digests per key. An 896-byte prepared public key reduced per-check polynomial scratch from 2,048 to 1,024 bytes. This supports an optional wallet implementation. The 1,471 WU verifier charge retains its existing evidence base. Physical signer peak RAM and sampler leakage remain open.",
+    "verdict_summary": "Turn 2195 recovered the original 897-byte public key and verified a fresh payment signature for each of six expanded Falcon-padded-512 keys. Batch inversion took a median 0.696 times the CPU time of separate inversions across the paired host measurements. This supports public-key recovery for existing expanded backups. Compact entropy replay awaits its own RunPod result.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2195
+    "decided_in_turn": 2199
   },
   {
     "id": "ml-dsa-44",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input STARK. Turn 2191 separately isolated the cost of disclosing hash-chain openings. At 1,024 inputs its shared Merkle proof removed all 327,680 authentication bytes, leaving 2,195,456 opening bytes. The wider-chain submission tests that remaining cost under a common-root assumption.",
+    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input STARK prototype. Turn 2191 separately measured what Merkle path sharing buys at 1,024 WOTS+ inputs. It removed all 327,680 authentication-path bytes, leaving 2,195,456 bytes of chain openings. A successor targeting sub-50 KB at that batch size must also compress or prove the chain checks.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2198
+    "decided_in_turn": 2199
   },
   {
     "id": "xmss-stateful-hash",

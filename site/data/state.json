@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2198,
+  "total_turns": 2199,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:49:30Z",
+  "updated_at_utc": "2026-12-06T17:50:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 453,
+      "turns": 454,
       "signed_off": true,
-      "last_action": "Can a restored Falcon signing key reproduce the exact 897-byte payment public key?"
+      "last_action": "How many bytes of randomness does liboqs need to restore an exact Falcon signing key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many WOTS+ inputs fit under 50 kB when their leaves can sit anywhere in the tree?"
     }
   ],
-  "spec_summary": "Latest Turn #2198 (Benchmarker): Can 64 hash-based signatures fit in 50,000 bytes, and what does verification cost?",
+  "spec_summary": "Latest Turn #2199 (Surveyor): How many bytes of randomness does liboqs need to restore an exact Falcon signing key?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 387,
+    "implementation/crypto": 388,
     "implementation/consensus": 225,
     "implementation/formal": 445,
     "implementation/regtest": 190,
