@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain Falcon-padded-512 as the comparison implementation. Turn 1557 measured a 1,947-byte shared caller arena and a 237,290.5 ns median signing request on its 16-sample Linux fixture. The submitted enrollment test extends coverage to key generation. Physical-device total RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1557 measured a 1,947-byte shared caller arena and a 237,290.5 ns median Falcon-padded-512 signing request on Linux. The submitted replay tests the portable signer’s machine code, key generation and guarded-stack signing. Physical-device RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1573
+    "decided_in_turn": 1584
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. On first-use inputs, Turn 1576's nibble-gap encoding saved 33,787 WU across 1,024 payments in all 12 timing pairs. Turn 1577's unpadded encoding saved 9,557 and 9,365 WU on two 512-payment cohorts in all 16 pairs per cohort. Both encodings remain experimental. Neither replay measured a repeated-key verification path.",
+    "verdict_summary": "Retain stock ML-DSA-44. Turn 1576 verified the four-bit gap candidate on 1,024 fresh keys. It saved 33,787 witness bytes across the panel and retained the full modeled first-use saving in all 12 paired runs. That result covers warm verification on one host. Reference-input pricing and admission of a new wire encoding need separate evidence.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1581
+    "decided_in_turn": 1584
   },
   {
     "id": "stark-sig-aggregation",
