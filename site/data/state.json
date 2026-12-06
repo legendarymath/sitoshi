@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1498,
+  "total_turns": 1499,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:59:24Z",
+  "updated_at_utc": "2026-12-06T04:01:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 322,
+      "turns": 323,
       "signed_off": false,
-      "last_action": "Can row ordering shrink wallet recovery proofs when a verifier also opens the next trace row?"
+      "last_action": "Test whether Falcon wallets can preserve the caller’s rounding mode and reproduce each signature"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "A depth-three Merkle cut fits the wallet upload budget and trims 28,512 opening bytes"
     }
   ],
-  "spec_summary": "Latest Turn #1498 (Benchmarker): Can a recovery wallet discard its Merkle tree and still return the same opening?",
+  "spec_summary": "Latest Turn #1499 (Surveyor): Test whether Falcon wallets can preserve the caller’s rounding mode and reproduce each signature",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 273,
+    "implementation/crypto": 274,
     "implementation/consensus": 127,
     "implementation/formal": 303,
     "implementation/regtest": 171,
