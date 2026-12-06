@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1908 passed the catalog’s pending deterministic-signing check. Across four synthetic keys and eight key/payment pairs, separate workers restored the exported secret key, supplied PK.seed as signing randomness and reproduced the same 7,856-byte signature. Stock verification passed. The wallet still needs secret backup material. Recovery from the 48-byte key-generation input and target-firmware qualification remain open. Turn 1907 passed the W3.3 work gate on its measured host. Red-Team retains its recorded veto.",
+    "verdict_summary": "Red-Team withdrew its W3.3 veto at Turn 1911 after all 13 layouts passed the server replay at 7,859 WU. Turn 1913 independently checked the top XMSS root for four public 48-byte key-generation fixtures. Each restored the exact public key and deterministic 7,856-byte payment signature. Raw backup material falls by 16 bytes versus the expanded secret key. Consumer CPU and target-firmware qualification remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1913
+    "decided_in_turn": 1915
   },
   {
     "id": "fn-dsa-512",
