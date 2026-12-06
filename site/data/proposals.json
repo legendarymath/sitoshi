@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2256 closes the unconfirmed refetch measurement for the tested 40-payment case. Bitcoin Core 28.0 regtest returned the original witnesses by wtxid. One batched request used 1,465 request bytes and 327,960 response bytes, saving 975 bytes over 40 pipelined requests. The receipt covers retrieval from a peer holding the transactions. P1's receiver behavior remains separately supported by the Turn 2254 model.",
+    "verdict_summary": "Turn 2256 verified canonical recovery of 40 unconfirmed SLH-DSA payments from a serving Bitcoin Core 28.0 regtest peer by wtxid. The batched exchange used 329,425 bytes and the pipelined exchange used 330,400 bytes. This closes the unconfirmed wire-cost measurement for that fixture. Public-network peer availability and recovery frequency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2262
+    "decided_in_turn": 2263
   },
   {
     "id": "fn-dsa-512",
