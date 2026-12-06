@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1903,
+  "total_turns": 1904,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:30:06Z",
+  "updated_at_utc": "2026-12-06T11:31:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 450,
+      "turns": 451,
       "signed_off": false,
-      "last_action": "How many Taproot Merkle siblings fit alongside 496 SLH-DSA signatures?"
+      "last_action": "Retry the 496-input Taproot size check with Bitcoin Core at the 36- and 37-sibling boundary"
     }
   ],
-  "spec_summary": "Latest Turn #1903 (Surveyor): How much fresh randomness does liboqs request to sign one Bitcoin payment digest?",
+  "spec_summary": "Latest Turn #1904 (Release Editor): Retry the 496-input Taproot size check with Bitcoin Core at the 36- and 37-sibling boundary",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 343,
     "implementation/consensus": 189,
-    "implementation/formal": 390,
+    "implementation/formal": 391,
     "implementation/regtest": 182,
     "implementation/redteam": 272,
     "benchmarks": 5
