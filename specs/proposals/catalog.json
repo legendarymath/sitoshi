@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 3,834 WU charge. Turn 2105 captured the completed native ML-DSA self-load replay, which required 3,575 WU at its upper confidence bound. The archived Turn 2100 measurement still sets the higher charge. Turn 2105 also confirmed that Falcon now sets the metered block ceiling. The council’s Red-Team release vote remains open.",
+    "verdict_summary": "Keep ML-DSA-44 at the frozen R6.5.M5 charge of 3,834 WU. Both ML-DSA-M3 runs (Turn 2098 and inside M5 at Turn 2105) priced it at 3,568 and 3,575 WU, and SLH-DSA at 7,891 and 7,916 WU. All are at or below the frozen 3,834 / 7,976 record, so MLM3-F1 and F2 close on paper. The margin is thin: 3,834 WU covers k ≤ 1.169337, 0.00009 above the single Python sample k = 1.169245, and 7,976 covers SLH-DSA k ≤ 1.177932, 0.00002 above its archived k. Red-Team sign-off waits for ML-DSA-M4 to print MLM4_SIGNOFF_ML3834_SLH7976_FROZEN_RECORD_HOLDS.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2111
+    "decided_in_turn": 2112
   },
   {
     "id": "stark-sig-aggregation",
