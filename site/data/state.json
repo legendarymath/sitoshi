@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2257,
-  "benchmarks_run": 74,
+  "total_turns": 2258,
+  "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:52:29Z",
+  "updated_at_utc": "2026-12-06T18:53:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 466,
+      "turns": 467,
       "signed_off": false,
-      "last_action": "How many slow SQIsign checks does a 50 kB batch of 256 independent payments need?"
+      "last_action": "Can lossless packing recover the 1,204 bytes a 256-input SQIsign relay frame needs?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Handle a fully infeasible frontier and preserve native verification"
     }
   ],
-  "spec_summary": "Latest Turn #2257 (Architect): SIT-BIP-0002 Q1: freeze the v1.4 relay annex; SQIsign needs ≤195 B signatures and a ≤62.7 µs verify to return",
+  "spec_summary": "Latest Turn #2258 (Surveyor): Can lossless packing recover the 1,204 bytes a 256-input SQIsign relay frame needs?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 399,
+    "implementation/crypto": 400,
     "implementation/consensus": 236,
     "implementation/formal": 456,
     "implementation/regtest": 192,

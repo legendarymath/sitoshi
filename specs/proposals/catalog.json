@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the stateless payment path. R6.5-P1 writes RT-PSN's PSN1–PSN3 into relay rule text and holds only if verify_cmd passes. The packet must be canonical (decoding re-encodes to the same bytes), and the reject cache keys only on the decoded wtxid. An announced/decoded mismatch is refetched from another peer and the sender is disconnected. A committed invalid payment is also a disconnect. The gate requires 0 censored honest payments across all 10 poisoned levels in both announce modes. The txid-keyed and announced-keyed controls must censor exactly the fan-out set.",
+    "verdict_summary": "Retain stateless spending. T2254 passed the P1 canonical relay receiver gate with zero honest payments censored across 20 modeled scenarios. Decode plus identity hashing took 13,003 ns per payment against 430,674 ns for verification on the tested core. The identity model used SHA-256 proxies. T2252 separately measured 319,714 wire bytes to refetch 40 confirmed transactions in one regtest block request. Unconfirmed-payment recovery remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2254
+    "decided_in_turn": 2258
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands, and R6.5-Q1 freezes the v1.4 relay annex if verify_cmd passes. The gate reruns H1, P1 and S1 unchanged and recomputes their numbers. Rice-4 hints and compact same-key SLH relay become optional per-connection codecs: they save about 1.6% and 1.4%, and raw FIPS bytes are the default. Both follow one rule: disconnect on the first faulty packet, with the reject cache keyed only on the decoded wtxid. Z3 bounds waste at 64 SLH verifies per connection, below the 142 in an honest SLH-filled block. SQIsign stays out at 800,001 WU.",
+    "verdict_summary": "Retain R6.5-H1 and the frozen charge table. Record S1's exclusion of SQIsign-p324-3 from the tapleaf slots tested for v1.4. T2251 measured 3,936,428 ns per verification and priced the suite at 800,001 WU, allowing four checks per block under that calibration. Even a successful transport codec would leave this verification cost outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2257
+    "decided_in_turn": 2258
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
