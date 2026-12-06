@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1421 measured a 2,031-byte larger framed public-key disclosure for MAYO-2 and a 429-byte saving per signature against padded Falcon. The five-input crossover applies when each input carries a signature and all five share a key within one transaction. Keep the Falcon wallet codec and physical-signer gates open.",
+    "verdict_summary": "Turn 1424 verified 512 coefficient steps and restored 32 fresh Falcon public keys from an 870-byte experimental wallet field. Its native decoder used a 2,560-byte schedule table. Median stock verification took 37.692 µs, and restore, funded-key matching and verification took 50.756 µs. The field excludes profile selection and the authenticated key digest. FN-1 independent review, device RAM and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1427
+    "decided_in_turn": 1428
   },
   {
     "id": "ml-dsa-44",
