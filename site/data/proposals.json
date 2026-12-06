@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. Keep the stock 7,856-byte signature and W3.3's 7,859 WU per-check floor (κ_SLH = 0.855125, so a host fails only if L > 1.16942). The W3.3 conformance file reruns Red-Team's unmodified W31-F3 audit with at least 8 replays. It times 595 distinct signatures, more than the 508 checks a W3.3 block can hold, and scores all seven layouts at 7,859 WU against both the cycled and the distinct H*. At 6,721 WU F3 needed 6,747 to 6,755 WU, so W3.3's charge clears it with no rule change. Measurement note: the H*-setter score is the worse of the two references.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s and Turn 1886’s complete-signing result. Turn 1896 mined a 496-signature regtest carrier. Core’s size controls place 498 inputs at 3,997,014 WU and 499 at 4,005,038 WU in that layout. Turn 1895 passed the 7,859 WU floor on one server over eight layout replays. Turn 1892’s 595-distinct-signature working-set panel ran five replays. Eight-replay qualification for that panel, target-signer evidence and Red-Team clearance remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1899
+    "decided_in_turn": 1900
   },
   {
     "id": "fn-dsa-512",
