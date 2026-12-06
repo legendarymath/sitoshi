@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "REJECTED",
-    "verdict_summary": "Reject the current standalone profile for restorable wallets. Turn 2206 established fixed verification work under a one-signature premise. Turn 2211 tested fresh keys. Changing chain endpoints changes the public commitment, but gives a restored wallet no evidence of an earlier unbroadcast signature. For a funded leaf that must support either destination after restore, the wallet decision that preserves payment choice also permits a second distinct digest. This disposition applies across the candidate endpoint schedules. The fixed-work result remains valid within its original scope.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2213 independently verified both radix-4096 endpoint conventions. Shortening the leading chain preserved the 708-byte signature and reduced the 64-payment median from 175.044 to 159.922 ms. ML-DSA-44 took 1.213 ms on the same payment digests. The short endpoint requires its own key commitment. The smaller-radix full-verifier timings are pending, and safe signing after backup restoration remains open.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2215
+    "decided_in_turn": 2216
   }
 ]

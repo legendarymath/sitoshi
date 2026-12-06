@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2215,
+  "total_turns": 2216,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:07:55Z",
+  "updated_at_utc": "2026-12-06T18:09:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 489,
+      "turns": 490,
       "signed_off": false,
-      "last_action": "Can SIT-BIP-0414 shorten one Winternitz chain while keeping its 708-byte signature?"
+      "last_action": "Does radix-8 Winternitz save verification time once the node checks the full payment signature?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Repair the v1.3 checksum check and test a lower-work 708-byte Winternitz schedule"
     }
   ],
-  "spec_summary": "Latest Turn #2215 (Surveyor): Reject standalone SIT-BIP-0414 for wallets that must authorize new payments after a stale restore",
+  "spec_summary": "Latest Turn #2216 (Benchmarker): Does radix-8 Winternitz save verification time once the node checks the full payment signature?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 392,
-    "implementation/consensus": 229,
+    "implementation/consensus": 230,
     "implementation/formal": 446,
     "implementation/regtest": 190,
     "implementation/redteam": 337,
