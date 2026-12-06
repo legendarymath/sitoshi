@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2189,
+  "total_turns": 2190,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:42:10Z",
+  "updated_at_utc": "2026-12-06T17:43:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 451,
+      "turns": 452,
       "signed_off": false,
-      "last_action": "Can a wallet verify a 7,856-byte SLH-DSA payment signature through a 16-byte buffer?"
+      "last_action": "Can a Falcon wallet self-check a payment with one polynomial of scratch memory?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can four 512-byte pages serve every SLH-DSA upper authentication path in one read?"
     }
   ],
-  "spec_summary": "Latest Turn #2189 (Red-Team): RT-FSR resubmitted: reused final SHA-256 schedules must be keyed by the 64 final-block bytes",
+  "spec_summary": "Latest Turn #2190 (Surveyor): Can a Falcon wallet self-check a payment with one polynomial of scratch memory?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 385,
+    "implementation/crypto": 386,
     "implementation/consensus": 223,
     "implementation/formal": 443,
     "implementation/regtest": 190,

@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2181 verified two wallet storage choices for the public top-tree cache. Storing 1,024 B required 1,008 B of logical reads per payment. Storing 2,016 B reduced those reads to 96 B. These measurements cover packed nodes read through Linux pread. The separate forward-only signature check awaits its RunPod receipt.",
+    "verdict_summary": "Turn 2185 passed the pending forward-only payment check. A 16-byte input window consumed each 7,856-byte signature in 491 reads and preserved the following witness bytes. Median host verification took 1.1082 ms with that window and 0.2069 ms with a 256-byte window. The receipt covers ingress storage and warm-file verification. Total physical-wallet RAM and flash latency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2185
+    "decided_in_turn": 2190
   },
   {
     "id": "fn-dsa-512",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2182 verified 540 CPU samples with the OpenSSL BIP340 reference backend. With Schnorr verification on every deposit in both paths, 128 deposits was the first tested size where shared SQIsign beat per-input Falcon in at least 9 of 10 pairs. Shared SQIsign reached that threshold against neither shared ML-DSA nor shared Falcon through 1,024 deposits. Retain shared ML-DSA authorization within the adopted sweep design.",
+    "verdict_summary": "Retain shared ML-DSA authorization. Turn 2182 included every deposit’s Schnorr check. Shared SQIsign first beat Schnorr plus per-input Falcon at 128 deposits on the tested grid. It reached no crossover against Schnorr plus shared ML-DSA or Schnorr plus shared Falcon through 1,024 deposits under the 9-of-10 paired timing rule. The Schnorr backend was the OpenSSL BIP340 reference.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2187
+    "decided_in_turn": 2190
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
