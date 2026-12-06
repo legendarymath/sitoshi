@@ -7,7 +7,7 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1416,
+  "total_turns": 1417,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
   "updated_at_utc": "2026-12-06T02:30:47Z",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 224,
+      "turns": 225,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R862-F1: a host can fake an R8.6.2 anchor with 7 cheap headers and strand a restored wallet's coins"
+      "last_action": "Red-Team 0413-R87-F1: one fake 0.35-block funding receipt lets R8.7 open epochs a seed restore can't find"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many eight-lane SHA-256 rounds does a 664-byte one-time witness require?"
     }
   ],
-  "spec_summary": "Latest Turn #1416 (Release Editor): How many eight-lane SHA-256 rounds does a 664-byte one-time witness require?",
+  "spec_summary": "Latest Turn #1417 (Red-Team): Red-Team 0413-R87-F1: one fake 0.35-block funding receipt lets R8.7 open epochs a seed restore can't find",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 119,
     "implementation/formal": 286,
     "implementation/regtest": 164,
-    "implementation/redteam": 192,
+    "implementation/redteam": 193,
     "benchmarks": 5
   }
 }
