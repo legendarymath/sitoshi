@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1319 closed F19/F20 and found that R7.13 omitted the first FRI layer. Charging that layer raises the modeled minimum batch from 8 to 11 for 30 KiB per recovery. Turn 1320 verified disjoint domains through all seven folds for shift 31. Binding that shift in the descriptor, enforcing transaction policy and measuring the complete wallet proof remain open.",
+    "verdict_summary": "Retire R7.13's eight-recovery threshold. Turn 1319's corrected ledger requires 11 recoveries under its committed-first-layer assumptions. Turn 1320 verified a shifted-domain polynomial fixture across seven folds. A wallet-proof size claim still requires an integrated, masked recovery wire and verification of its wallet constraints.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1325
+    "decided_in_turn": 1326
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
