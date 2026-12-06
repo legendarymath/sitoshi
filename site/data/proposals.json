@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The R6.28.4 consensus rows stay frozen for v0.8. R6.29 stays out of the text. Turn 1582's reuse verifier spends 0.457× its own scalar cost per reference but 2.107–2.112× a stock liboqs verify. R6.29's 2,658 WU floor needs at most 0.8168×, so a node running Turn 1582's code would do about 2.58× the cap. Turn 1583's 1.79 'share' and −2,577 WU floor are void, because expansion timed on OpenSSL Keccak was divided by an AVX2 liboqs verify.",
+    "verdict_summary": "The R6.28.4 rows stay frozen for v0.8 and R6.29 stays out of the text. Red-Team reran Architect's R6.29.1 and recomputed its stock-API floor independently. Under the cap's stock-API normalization, 3,255 WU is the lowest safe charge. The 3,256 WU charge is kept with a 0 B / 0 WU delta, and the R6.29 veto is lifted. Any future reference discount needs a new row that meets R-H6 to R-H8: reuse built into the optimized verifier, the same Keccak provider on both sides of the comparison, and shuffled timing over at least 1,006 cached keys. It must also be measured on x86-64 and ARM64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1590
+    "decided_in_turn": 1592
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
