@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Holds only if verify_cmd passes. Turn 2112's Python M3 run measured k = 1.171849, which is past M6's trigger of 1.1693379 and prices ML-DSA-44 at 3,843 WU. At 3,834 WU its worst-case work per WU is 0.033% above Falcon's. R6.5.A2 applies the Falcon density cap and sets 3,845 WU (+11). The native anchor (0.46 Falcon) would allow about 790 WU; lowering is deferred until cross-CPU data arrives.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Reopen the v1.2 verification charge. Turn 2112’s two native runs priced ML-DSA-44 at 3,578 and 3,573 WU. Its Python replay measured k = 1.171849 and independently priced the same scheme at 3,843 WU, above the frozen 3,834 WU and the Turn 2109 reopen trigger of 1.1693379. The review concerns verifier pricing. The 3,843 WU observation establishes a measured requirement for that run, with a release margin still to be justified.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2120
+    "decided_in_turn": 2121
   },
   {
     "id": "stark-sig-aggregation",
