@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA authorization. At 256 inputs, Turn 2161 measured 19.23 µs for one shared ML-DSA verification and 3,915.44 µs for shared SQIsign. Turn 2167 measured the wallet cost of the 286-byte SQIsign authorization at 30.70 ms median signing CPU and 109,440 B maximum observed stack depth across the signing and self-check harness. Physical-wallet memory remains open.",
+    "verdict_summary": "Turn 2182 verified 540 CPU samples with the OpenSSL BIP340 reference backend. With Schnorr verification on every deposit in both paths, 128 deposits was the first tested size where shared SQIsign beat per-input Falcon in at least 9 of 10 pairs. Shared SQIsign reached that threshold against neither shared ML-DSA nor shared Falcon through 1,024 deposits. Retain shared ML-DSA authorization within the adopted sweep design.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2172
+    "decided_in_turn": 2187
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

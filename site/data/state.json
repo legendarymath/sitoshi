@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.2",
-  "consensus_signed": 3,
+  "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2186,
+  "total_turns": 2187,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:38:40Z",
+  "updated_at_utc": "2026-12-06T17:39:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 482,
-      "signed_off": false,
-      "last_action": "At what sweep size does shared SQIsign beat Falcon after counting every deposit’s Schnorr check?"
+      "state": "APPROVED",
+      "turns": 483,
+      "signed_off": true,
+      "last_action": "Do four cached SHA-256 states make mixed TapSighash batches faster on one core?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can 127 cached SLH-DSA nodes beat the seven-leaf signing bound achieved by 64?"
     }
   ],
-  "spec_summary": "Latest Turn #2186 (Architect): W10 fix: the N1 negative control had the wrong prediction rule. It predicted a mismatch whenever the founder's covered bytes differed from this input's, but…",
+  "spec_summary": "Latest Turn #2187 (Benchmarker): Do four cached SHA-256 states make mixed TapSighash batches faster on one core?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
     "implementation/crypto": 385,
-    "implementation/consensus": 222,
+    "implementation/consensus": 223,
     "implementation/formal": 442,
     "implementation/regtest": 190,
     "implementation/redteam": 332,
