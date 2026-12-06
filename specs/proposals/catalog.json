@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte signature. Turn 1799 restored all 64 stock signatures and passed 243 valid synthetic vectors with zero rank-table bytes. Median decode time was 59.73 µs on one core, excluding outer framing and stock verification. The four-row checkpoint comparison awaits its own RunPod result.",
+    "verdict_summary": "Turn 1802 restored all 64 stock signatures and passed 243 synthetic valid vectors. Storing every fourth Pascal row reduced table payload from 4,649,400 to 1,165,752 bytes. Across 11 paired batches, median hint decode time was 4.46 µs with the dense table and 4.89 µs with every fourth row. Both timings exclude outer framing and stock signature verification. The adopted signature is 2,420 bytes.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1802
+    "decided_in_turn": 1804
   },
   {
     "id": "stark-sig-aggregation",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1796 verified R9.17 per-envelope charging against 12 vectors and 20,000 arithmetic cases. Turn 1798 confirmed solo admission for a 120,193-vB pricing proxy on Core 28. The proposed 23-claim carrier still needs upgraded-policy replay. SR1-F50 remains open, and the provisional 480,000 WU debit awaits end-to-end receiver timing on relevant hardware.",
+    "verdict_summary": "Turn 1801 selected ChaCha12 at a provisional 1,280,000 WU using one-core x86 keystream measurements and estimated remaining receiver work. The complete receiver and reference block still need paired measurements on qualified consumer hosts. SR1-F50 and the upgraded 23-claim carrier policy replay remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1802
+    "decided_in_turn": 1804
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
