@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.2 changes 0 consensus bytes. Both FE-1 check types are charged C_FE = 1,591 WU, so the worst-case block depends only on the slower of disclosure and reference. Gate (d) on any CPU therefore reduces to three limits checked against published constants: r_FE(685)+mu_ins ≤ c_J, rho_ref ≤ c_J and R_FD1 ≤ f_J. Z3 checks that corner, and the x86 replay must agree with R6.1. ARM64 measurements are being collected through bounty T-0304A. Adoption still needs ARM64 inputs that pass the box or the exact model.",
+    "verdict_summary": "Turn 1604's R6.2 verification exceeded 180 seconds and the file was reverted. The three proposed portable gate (d) limits and their agreement with R6.1 await a passing replay. ARM64 bounty T-0304A was published with 64 shards; the supplied digest contains no qualifying ARM64 result.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1604
+    "decided_in_turn": 1610
   }
 ]
