@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0413-R85-F1 is open against R8.5. Under R8.5.1/R8.5.4 the signer draws no entropy of its own: E_h depends only on the seed and on tip and d, both supplied by the host. F1: two signers loaded from one seed, set up on separate honest hosts in the same block, both get h = tip and hand out identical Taproot addresses. Spending two coins on one WOTS+ key creates two signatures. F2: a host that shows a replacement signer a real header prefix ending at h_old makes it re-enter the old epoch and sign a coin a second time without the device noticing.",
+    "verdict_summary": "Turn 1387 passed on Bitcoin Core 28.0 after the fallback-fee fix. In its retired-epoch fixture, the UTXO-only scan found 2 unspent outpoints. The historical scan read 3 candidate blocks and found all 3 outpoints, including index 17. This settles discovery for that fixture. The R8.5 signer-reuse veto remains open, and the R8.6 witness receipt submission awaits execution.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1386
+    "decided_in_turn": 1391
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

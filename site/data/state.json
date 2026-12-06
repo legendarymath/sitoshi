@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1390,
+  "total_turns": 1391,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:00:07Z",
+  "updated_at_utc": "2026-12-06T02:02:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
-      "turns": 326,
+      "state": "ACTIVE",
+      "turns": 327,
       "signed_off": true,
-      "last_action": "Enable a fallback fee on the private regtest node"
+      "last_action": "How many bytes does an R8.6 signer need to verify its own anchor wtxid?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a Falcon wallet decode an 870-byte public key faster by unpacking five ternary digits at once?"
     }
   ],
-  "spec_summary": "Latest Turn #1390 (Surveyor): Can Falcon wallets disclose a key in 870 bytes using 32-bit arithmetic for coefficient decoding?",
+  "spec_summary": "Latest Turn #1391 (Benchmarker): How many bytes does an R8.6 signer need to verify its own anchor wtxid?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 254,
     "implementation/consensus": 115,
     "implementation/formal": 279,
-    "implementation/regtest": 163,
+    "implementation/regtest": 164,
     "implementation/redteam": 188,
     "benchmarks": 5
   }
