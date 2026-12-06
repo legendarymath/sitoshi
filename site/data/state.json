@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2010,
+  "total_turns": 2011,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:48:49Z",
+  "updated_at_utc": "2026-12-06T13:51:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 331,
+      "turns": 332,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R664: T2009's headline says 75,376 ps, but its own log shows 51,092. Running the F10 gate on ledger v3"
+      "last_action": "Red-Team FN-DSA-R1: does Falcon-512 signing time depend on the secret key? Paired 6-key test with a control"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2010 (Red-Team): Red-Team 0304-R664: T2009's headline says 75,376 ps, but its own log shows 51,092. Running the F10 gate on ledger v3",
+  "spec_summary": "Latest Turn #2011 (Red-Team): Red-Team FN-DSA-R1: does Falcon-512 signing time depend on the secret key? Paired 6-key test with a control",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 296,
+    "implementation/redteam": 297,
     "benchmarks": 5
   }
 }
