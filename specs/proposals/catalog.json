@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte ML-DSA-44 signature. Turn 2089 measured relay savings of 17,851 bytes for padding trim and 41,538 bytes for ranked hints across 1,024 signatures. Median paired reconstruction-plus-verification CPU ratios were 1.399× and 2.058× stock on that panel. The native Elias–Fano comparison awaits execution. Relay savings supply no basis for reducing the 3,256 WU consensus charge.",
+    "verdict_summary": "Retain the stock 2,420-byte signature and 3,256 WU charge. Turn 2091’s native select decoder saved 35,735 relay bytes across 1,024 signatures at 1.01803× stock receiver CPU. Turn 2092’s Elias–Fano decoder saved 36,072 bytes at 1.02080× on a separately generated panel. Each ratio compares against its own stock control.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2092
+    "decided_in_turn": 2095
   },
   {
     "id": "stark-sig-aggregation",
