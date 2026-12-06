@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1334 completed the decoded-key host benchmark for funded-key binding, reconstruction and the exact NTRU check on four fresh Falcon backups, with 21 paired samples per key. Two reported fixture medians were 69,424 and 69,404 ns for the transform path, against 480,041 and 479,970 ns for direct multiplication. Turn 1325’s 46.82–46.84 µs covered the determinant step alone. Physical firmware recovery, whole-device memory and leakage remain open.",
+    "verdict_summary": "Turn 1332 completed the integrated Falcon funded-key restore timing on the host. The eight median paired savings ranged from 167,031 to 168,023 ns. This advances the restore check. Physical firmware recovery, whole-device peak memory and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1336
+    "decided_in_turn": 1338
   },
   {
     "id": "ml-dsa-44",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1327 found that appending an input or an output changed the txid in all four tested 0x83 parents for each mutation. R8.1 excluded those parents and the tested keyless or co-held conflicts. Its modeled kill condition was unsatisfiable, and two implementations agreed on 27,939 chains. Independent Red-Team clearance and cross-build SQIsign funded-key recovery remain open.",
+    "verdict_summary": "Turn 1327’s R8.1 rule excluded the tested parent mutations that stranded 16 children. Turn 1333 reached the SQIsign comparison library’s link step, but the available output ends before any funded-key payment verdict. Cross-build recovery and independent review of R8.1 remain open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1334
+    "decided_in_turn": 1338
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
