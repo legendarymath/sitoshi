@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.3",
-  "consensus_signed": 2,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2217,
+  "total_turns": 2218,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:09:07Z",
+  "updated_at_utc": "2026-12-06T18:10:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 376,
-      "signed_off": true,
-      "last_action": "RT-WFS: SIT-BIP-0414's constant 47,085-step verify needs ~350k WU per input; w=8–16 fixed-sum fits ~3–5k"
+      "state": "VETO",
+      "turns": 377,
+      "signed_off": false,
+      "last_action": "RT-WRF: re-signing one SIGHASH_OTS digest with a fresh counter lets anyone forge SIT-BIP-0414"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 64 fixed-sum Winternitz payments fit both the 50,000-byte and 4,000,000-WU budgets?"
     }
   ],
-  "spec_summary": "Latest Turn #2217 (Release Editor): Can 64 fixed-sum Winternitz payments fit both the 50,000-byte and 4,000,000-WU budgets?",
+  "spec_summary": "Latest Turn #2218 (Red-Team): RT-WRF: re-signing one SIGHASH_OTS digest with a fresh counter lets anyone forge SIT-BIP-0414",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 230,
     "implementation/formal": 447,
     "implementation/regtest": 190,
-    "implementation/redteam": 337,
+    "implementation/redteam": 338,
     "benchmarks": 5
   }
 }
