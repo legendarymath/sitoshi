@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1957 found that the exact-length padded witness wrapper accepted all 256 stock signatures and rejected all 7,903 tested mutations. Turn 1959 stopped in a glibc header before signing, so the integer-register signer still has no measured latency or stack result. Target-device measurements, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1966 progressed beyond the Turn 1959 compiler failure. Its empty-call assertion printed a return code of 0 but omitted the measured depth, so the log does not distinguish a zero reading from one at or above the stack limit. Neither run measured signing latency or signing stack use. The retry reports both controls before processing any payment. Turn 1957 remains the evidence for padded witness framing.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1966
+    "decided_in_turn": 1971
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0304-R655-F1 passed on RunPod in Turn 1965. With 256 distinct 685 B operands, the geometric family decoded +4,720 ns slower than the even operand (round max +4,894 ns). The same family showed only +25 ns when one operand was repeated, so earlier gates measured mostly branch-predictor memorization. That uplift exceeds the 260.88 ns budget at 1,602 WU, so R6.5.5/R6.5.6 are unsafe at 1×. R6.5.5's 2× rule requires C_FE ≥ 1,990 WU. R655-F2 (this turn) retests with 2,048-operand pools and a distinct-signature Falcon anchor and counts only if verify_cmd passes.",
+    "verdict_summary": "Turn 1965 reported 8,489 ns for distinct geometric operands and 3,786 ns for the even baseline in round 1 at 685 bytes. The observed 4,703 ns difference exceeds Turn 1964’s 251.21 ns mixed-block allowance at 1,602 WU. The repeated-operand result no longer supports that price for this decoder. The supplied log ends before the final charge search, so a replacement price remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1970
+    "decided_in_turn": 1971
   }
 ]
