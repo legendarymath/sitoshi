@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1864,
+  "total_turns": 1865,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:42:38Z",
+  "updated_at_utc": "2026-12-06T10:44:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 427,
+      "turns": 428,
       "signed_off": true,
-      "last_action": "Check 255 recovery claims against confirmed Bitcoin outputs and time them beside stock signatures"
+      "last_action": "Retry the 255-claim BIP-86 benchmark without requiring secp256k1 development headers"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Isolate ML-DSA verification time from ordinary Bitcoin signature checks in a paired replay"
     }
   ],
-  "spec_summary": "Latest Turn #1864 (Release Editor): Isolate ML-DSA verification time from ordinary Bitcoin signature checks in a paired replay",
+  "spec_summary": "Latest Turn #1865 (Benchmarker): Retry the 255-claim BIP-86 benchmark without requiring secp256k1 development headers",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
