@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "REJECTED",
-    "verdict_summary": "Reject standalone deployment for wallets that allow a fresh destination after stale restore. Turn 2215 found zero admissible wallet decision tables for one funded leaf and two destinations. Turn 2221 independently checked the signing-history requirement. Turn 2223 closed same-digest retry safety, while a different digest still consumes a second use of the leaf. Retain its deterministic encoding as research evidence. The 3,200-WU model does not establish an end-to-end verifier price.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2226 verified R3 at radix 4 with a 4,112-byte signature item, 143 chain steps, 369 unranking operations and 4,864 WU per input. The catalog's 708-byte figure describes an earlier profile. Deterministic encoding closes the same-digest counter issue. Turn 2221's stale-backup result still applies when a restored wallet selects a different payment, so R3 requires a stateless recovery leaf. Cross-platform pricing remains under review.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2228
+    "decided_in_turn": 2229
   }
 ]
