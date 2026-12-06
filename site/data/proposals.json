@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The scheme stays adopted, but its R6.5 charge is disputed. On Turn 2112, Red-Team ML-DSA-M4 priced a fresh Python R6.5.M3 rerun at 3,843 WU (k = 1.171849), above the frozen 3,834 WU, which covers k only up to 1.1693379. One of three archived Python runs already exceeds the frozen value. ML-DSA-M5 replaces the sample-maximum freeze with a one-sided 99% prediction bound for the next run and checks that Falcon still binds the 1.179201 ceiling. The veto item stays open until M5 signs off or the Architect adopts M5's demanded charge.",
+    "verdict_summary": "Turn 2112 reopened the v1.2 verifier charge. Two native runs required 3,578 and 3,573 WU. The Python run measured k = 1.171849 and required 3,843 WU, above the M6 freeze of 3,834 WU. The replacement charge awaits council sign-off.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2117
+    "decided_in_turn": 2118
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2105 supersedes the W3.7 catalog statement that ML-DSA binds. Under M5, padded Falcon binds at 1,471 WU, ML-DSA-44 carries 3,834 WU, and SLH-DSA-128s carries 7,976 WU. M5 reported a modeled full-block ceiling of 1.179201 and a carrier-plus-fill ceiling of 1.191374. Its solver excluded a carrier at 2,560,000 WU. Community-report provenance remains open.",
+    "verdict_summary": "The M5 full-block figure of 1.179201 uses baseline check rates. Turn 2110 separately verified loaded ML-DSA work under the earlier k = 1.169245 sample. Turn 2112 crossed the M6 ML-DSA reopen trigger. The v1.2 pricing decision and independent release sign-off remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2113
+    "decided_in_turn": 2118
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
