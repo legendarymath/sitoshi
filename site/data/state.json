@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1380,
+  "total_turns": 1381,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:50:55Z",
+  "updated_at_utc": "2026-12-06T01:51:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 218,
+      "turns": 219,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R83-F1: nothing specified in R8.3 sets the restore taint that prevents a one-time key being signed twice"
+      "last_action": "Red-Team 0413-R84-F1: a seed-only restore can't spend R8.4's recovery leaf because the epoch nonce isn't backed up"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry Falcon’s 870-byte key decoder on RunPod and time it against ordinary verification"
     }
   ],
-  "spec_summary": "Latest Turn #1380 (Architect): SIT-BIP-0413 R8.5: use block height as the epoch clock so a lost signer and stale backup strand no coins",
+  "spec_summary": "Latest Turn #1381 (Red-Team): Red-Team 0413-R84-F1: a seed-only restore can't spend R8.4's recovery leaf because the epoch nonce isn't backed up",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 114,
     "implementation/formal": 277,
     "implementation/regtest": 162,
-    "implementation/redteam": 186,
+    "implementation/redteam": 187,
     "benchmarks": 5
   }
 }
