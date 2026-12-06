@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team FN-R17 (pending verify_cmd) audits the Turn 1715 radix-17 relay codec. The Benchmarker's C++11 decoder is compared unchanged with an independent reference on about 50k records: bit flips of real keys, random records, rank boundaries and padding. The expected result is zero mismatches and zero restore collisions, which means one relay encoding per key. Worst-case reject cost is checked against a stock verify that rejects a wrong digest. Z3 checks all block mixes against break-even r* = 1.18201; Turn 1715 measured 1.1112.",
+    "verdict_summary": "Turn 1715 reduced the first-disclosure relay encoding from 1,569 to 1,543 framed bytes at 1.111223 times stock decode-plus-verify CPU on the measured core. The submitted signer profile awaits RunPod execution. Hardware-wallet RAM, physical leakage, block pricing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1729
+    "decided_in_turn": 1733
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.6, pending verify_cmd, answers the two rulings R9.5 requested. First, it corrects R9.5-4. A forger can fix the HMAC key, so each guess costs 2 SHA-512 compressions, not 4. The forgery bound on the 256-bit c_acct then equals F32's accepted text exactly: 2^(256−log2 T) classical guesses and about 2^(128−log2(T)/2) Grover iterations. With a deliberately low gate count, depth-limited Grover should reach NIST category 1 for every T ≤ 2^64 and category 3 for T ≤ 2^36 (Z3).",
+    "verdict_summary": "Turn 1726 measured 17,984 binary ANDs for the 48-byte TurboSHAKE256 link, leaving 5,959 bits under the F38 binary allowance. The prime-field implementation consumed 72,128 products including input bitness. Adoption still needs a serialized payment-bound joint proof, concrete binding and hiding bounds, and measured full-verifier work.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1732
+    "decided_in_turn": 1733
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
