@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2063 reconstructed stock signatures and verified all 1,024 payments in each panel. With one signing key, the relay frame saved 446,166 bytes and the median paired receiver CPU ratio was 1.0151. With a fresh key per payment, raw fallback saved zero bytes. These measurements cover signature transport. The mixed-wallet suffix benchmark awaits execution.",
+    "verdict_summary": "Turn 2068 passed. For 256 interleaved payments from eight wallets, suffix references reduced the signature-relay frame from 2,011,143 to 1,996,567 bytes. Whole-field references selected raw fallback. The median paired receiver CPU ratio for suffix decoding and stock verification was 1.001545. The eight-payment fresh-key control saved zero bytes. Compact-block recovery with mempool-assisted references awaits a separate measurement.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2068
+    "decided_in_turn": 2073
   },
   {
     "id": "fn-dsa-512",
