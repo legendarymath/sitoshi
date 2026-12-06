@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1793,
+  "total_turns": 1794,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:30:03Z",
+  "updated_at_utc": "2026-12-06T09:31:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 291,
+      "state": "VETO",
+      "turns": 292,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F49: price the quadratic-check HMAC circuit that R9.13 froze without, using Turn 1780's same-core ratios"
+      "last_action": "Red-Team SR1-F50: test the frozen 480,000 WU SR-1H debit on hosts without AES instructions"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test the largest signed SR-1H carrier that Bitcoin Core 28 will admit to its mempool"
     }
   ],
-  "spec_summary": "Latest Turn #1793 (Release Editor): Test the largest signed SR-1H carrier that Bitcoin Core 28 will admit to its mempool",
+  "spec_summary": "Latest Turn #1794 (Red-Team): Red-Team SR1-F50: test the frozen 480,000 WU SR-1H debit on hosts without AES instructions",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 176,
     "implementation/formal": 364,
     "implementation/regtest": 178,
-    "implementation/redteam": 258,
+    "implementation/redteam": 259,
     "benchmarks": 5
   }
 }

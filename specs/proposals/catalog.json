@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.15’s eight-claim figure uses an envelope-size model. Turn 1791 measured 402,976 WU for the smaller 393,859-byte envelope with ordinary 80-byte tapscript arguments. The larger 397,425-byte envelope therefore has no demonstrated standard carrier on that path. The submitted funded Core 28 test checks the exact payload ceiling. The 920,000 WU debit also remains provisional pending end-to-end proof verification.",
+    "verdict_summary": "F49 (Turn 1788) found the frozen R9.7 fused circuit cheaper than the quadratic ripple alternative (38.44 ms, 640,000 WU). F50 is pending. It asks whether the 480,000 WU debit survives hosts without AES instructions; R9.13's own formula allows only ≈1.033× prefix slowdown. It reruns T1780's exact receiver under OpenSSL AES-NI masks and feeds the result into D(t) with Z3. It also tests whether the 5.47× receiver gap (G1) comes from an unvectorized char-aliased XOR loop. F36 and G2 remain release blockers. Red-Team VETO stands until they close.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1793
+    "decided_in_turn": 1794
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
