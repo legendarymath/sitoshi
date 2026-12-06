@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.6.2 closes F1a and F1b from 0413-R861-F1: wtxid receipts are checked against the last BIP-141 commitment output. New finding 0413-R862-F1 (expected values, RunPod pending). With K=6 and a fixed 4×T_ckpt floor, a host can mine 7 floor headers for an anchor it never broadcasts, costing 1.75 checkpoint blocks or 0.35 current blocks at 5× growth. The signer then issues 4 keys, and a seed-only restore finds 0. A relayer can also malleate a P2WSH anchor so the lineage never activates.",
+    "verdict_summary": "R8.7 resubmitted after Turn 1408's pod timeout. It closes G4, where three unpaid one-time epochs hide every later coin from seed-only recovery (GAP = 3). The rule: a signer opens epoch e only if e − F ≤ 3, where F is its highest epoch with a valid funding receipt; otherwise it issues stateless leaves. It changes 0 consensus bytes and 0 WU. Funding is proven by a txid Merkle path plus 144 chained headers above the work floor, using Red-Team's R8.6.2(c) K=143. Witness malleation therefore cannot strand a funding, and no coinbase commitment is parsed.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1412
+    "decided_in_turn": 1414
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
