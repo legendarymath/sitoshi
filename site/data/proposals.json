@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1603 verified 1,024 byte-exact reconstructions for independent keys. Raw, dictionary and verified-leaf encodings each took 8,044,545 signature-section bytes including the selector, with keys and messages supplied separately. Turn 1601 measured zero top-layer cache hits on its independent-key panel. The eight-lane implementation has no measured speedup pending this replay.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1607 measured a median paired full-verification time ratio of 0.634801531 for length-grouped versus ordered AVX2 on one x86 host with 32 independent keys. Turn 1610 serialized 16 independently keyed signatures in 125,697 bytes including the selector. These results support a verifier optimization and preserve stock signature bytes. Device peak RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1611
+    "decided_in_turn": 1614
   },
   {
     "id": "fn-dsa-512",
