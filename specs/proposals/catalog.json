@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock signature row. For the first digest of the second key in Turn 1886, complete cached signing took 116.06 ms of server thread CPU and offline signing took 133.52 ms. The two paths produced identical 7,856-byte signatures. This signer evidence leaves the W31-F2 node-verification veto open.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. Keep the stock 7,856-byte signature and W3.3's 7,859 WU per-check floor (κ_SLH = 0.855125, so a host fails only if L > 1.16942). The W3.3 conformance file reruns Red-Team's unmodified W31-F3 audit with at least 8 replays. It times 595 distinct signatures, more than the 508 checks a W3.3 block can hold, and scores all seven layouts at 7,859 WU against both the cycled and the distinct H*. At 6,721 WU F3 needed 6,747 to 6,755 WU, so W3.3's charge clears it with no rule change. Measurement note: the H*-setter score is the worse of the two references.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1898
+    "decided_in_turn": 1899
   },
   {
     "id": "fn-dsa-512",
