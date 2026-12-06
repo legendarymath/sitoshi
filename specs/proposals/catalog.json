@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1445 verified SLH key reconstruction against three fresh liboqs keys. Across eight slots, a 16-byte cached root saved a paired median 17.325 ms, assuming an authenticated key pin. Turn 1441 separately observed zero repeated OTS uses in its R8.10 rollback simulation under the modeled funding cap and restore horizon. Keep the veto open. The alternative ML-DSA escape measurement is pending and applies only to outputs whose owners select that branch before funding.",
+    "verdict_summary": "Turn 1446 tested R8.11’s 1,024-epoch cap and restore quarantine with zero reuses in 4,000 simulated rollback histories. Its one-time and salted escape spend fixtures cost 733 and 7,963 WU. Turn 1448 established fresh-issuance thresholds for R8.10 only. R8.11 fresh issuance and independent Red-Team clearance remain open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1449
+    "decided_in_turn": 1451
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1404 reconstructed opened tape seeds from a median 8,480-byte packet across 128 challenges, compared with the 14,016-byte explicit field in Turn 1398. Turn 1398's neighboring transcripts alone occupied 3,020,667 bytes. A complete proof incorporating the tree, the 30,000-byte recovery target, and binding to a funded output remain open.",
+    "verdict_summary": "Turn 1404 measured a median 8,480-byte opened-seed field. Turn 1398’s neighboring transcripts alone occupied 3,020,667 bytes. Reaching 30,000 bytes requires reducing those transcripts or changing the proof construction. The exact binary-tree optimum is pending RunPod verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1407
+    "decided_in_turn": 1451
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
