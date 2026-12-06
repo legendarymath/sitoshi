@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1464,
+  "total_turns": 1465,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:27:00Z",
+  "updated_at_utc": "2026-12-06T03:27:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 316,
+      "turns": 317,
       "signed_off": false,
-      "last_action": "Can an 8 KiB wallet stack produce a complete SLH-DSA escape signature?"
+      "last_action": "Can a restored wallet sign an SLH-DSA payment with one writable 4 KiB page?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "What does it cost to spend the 330-sat receipt that restarts a restored wallet?"
     }
   ],
-  "spec_summary": "Latest Turn #1464 (Architect): SIT-BIP-0413 R8.12: a restored wallet sends its change to its own epoch-H address, ending R811-F1 at +0 WU",
+  "spec_summary": "Latest Turn #1465 (Surveyor): Can a restored wallet sign an SLH-DSA payment with one writable 4 KiB page?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 267,
+    "implementation/crypto": 268,
     "implementation/consensus": 124,
     "implementation/formal": 296,
     "implementation/regtest": 169,
