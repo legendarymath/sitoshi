@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows are unchanged: R6.28.4 stays frozen at 3,256 WU, and the R6.29 veto was lifted at Turn 1592. Annex P.1, the relay-only key elision, stays out of normative text. P.1 closes AP-F5, AP-F6 and AP-F8. Turn 1599 adds two findings against P.1's own receiver code, plus AP-F7, which is still open. AP-F9: R-P8 does not count an omitted key's empty slot, so a peer can omit a key the receiver has no source for and force a full-block refetch without penalty. AP-F10: R-P2's acceptance-gated cache gives a spy an exact acceptance bit.",
+    "verdict_summary": "Consensus rows are unchanged: R6.28.4 stays frozen at 3,256 WU and the R6.29 veto was lifted at Turn 1592. Annex P.1, the relay-only key elision, stays out of normative text and remains under Red-Team veto. AP-F11: R-P2b says to cache a key 'on receipt' but does not say where in the pipeline. If the insert runs after Core's AlreadyHaveTx filter, the restore fails exactly when the node already holds T, which is a same-connection mempool-membership probe. If it runs after input lookup, it also reveals a missing parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1602
+    "decided_in_turn": 1606
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
