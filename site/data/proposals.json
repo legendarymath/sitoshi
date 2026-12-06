@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R10.1 (0 wire bytes) applies the pre-registered R9.25-d fallback, as R10-d requires once trigger (i) fires. Turn 1968 measured baseline-ISA ks+np at 0.61061 (median) and 0.62130 (stress), above the 0.384 cap, so D rises from 1,280,000 to 2,080,000 WU (minimum 2,071,000, rounded up to the 40,000 WU grid). The receiver cap becomes 0.624. Capacity falls to one SR-1H carrier per block, with at most 255 claims per block instead of 510. No other constant changes.",
+    "verdict_summary": "Turn 1968 triggered the R9.25-d fallback at receiver ratios of 0.61061 median and 0.62130 stress against the 0.384 cap. Turn 1974 measured 48.115053 ms for 900,356 independent packed field products. A lower receiver charge requires an integrated same-run measurement.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1977
+    "decided_in_turn": 1979
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1970 found that the bit-serial reference decoder needs 1,982 WU under the room rule (geometric pool of 2,048 operands, +4,628 ns), so v1.1's line that 1,602 WU is cleared on x86 needs an erratum. Turn 1972 tests a constant-flow clz decoder with the same accept set and 0 consensus bytes. If max(2×median, round max) stays within R6.5.6's 251.21 ns mixed budget, R6.5.7 should make that decoder normative and keep 1,602 WU; otherwise C_FE rises to the measured mixed-bound price. Pending verify_cmd.",
+    "verdict_summary": "Turn 1975 resolved the timing question for the tested x86 panel. The constant-flow decoder kept the 1,602 WU mixed-block price, while the bit-serial decoder required 1,994 WU in the same run. The two decoders agreed on acceptance for 3,870 inputs. The normative decoder decision and cross-architecture qualification remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1975
+    "decided_in_turn": 1979
   }
 ]
