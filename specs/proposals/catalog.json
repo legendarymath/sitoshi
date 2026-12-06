@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.17, pending verify_cmd, adopts Red-Team's R7.15e unchanged with 0 consensus bytes. Wallets must not export a seed, trace, LDE row, mask or quotient. The joint-row layout is limited to batches where one holder proves only their own seeds. A solo single-seed recovery is quoted at 268,282 B. Cross-owner pooling goes through the R7.16 owner-held protocol, at a model profile of log2 blowup 6, about 81 queries and window 12–14, with query bits no lower than R7.14. The 30 KiB claim for single-seed owners lifts only when a measured owner-held wire at |H|=2^15 passes the R7.17d gate.",
+    "verdict_summary": "R7.16a adopts witness locality, which closes the custody text of SR1-F25 at 0 B. New Red-Team blocker SR1-F26, pending verify_cmd, against R7.16b/c's drop-out rebuild. (a) An owner who answers two challenges with the same mask M_j lets the aggregator subtract the round-3 codewords and divide out T'_j exactly. That recovers the seed after one faked drop-out at any trace size. (b) If T'_j is reused with fresh masks, perfect ZK is lost after 17 round-4 aborts at h=2048, q=121.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1483
+    "decided_in_turn": 1484
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
