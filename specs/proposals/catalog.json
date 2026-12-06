@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F21 (Turn 1304) withdraws SR1-F18's single-point fix as a closure. 121 trace rows of at least 64 B each, plus their Merkle authentication at 524,288 rows, exceed 30,720 B before any FRI layer. This holds in every tree tested (binary, 4-, 8- and 16-ary, with caps), and Turn 1299 measured 51,218 B. Closing it requires either a new soundness certificate at the computed maximum single-recovery query count, or normative shared-position batching for n ≥ n_min with a separate measured budget for single recoveries.",
+    "verdict_summary": "Red-Team SR1-F22 (verify pending) extends SR1-F21. Once committed FRI layers are counted, the F21 single-recovery bound of q=68 no longer holds. F22 adds coset leaves of degree-10 BabyBear elements at 39 B per element, their Merkle paths, OOD values and the terminal polynomial. It then sweeps 2^17–2^26 domains, radix 2–16 folding, three opening layouts, and unique-decoding or Johnson soundness with up to 32 bits of grinding. The script asserts that no proven-sound single recovery fits 30,720 B, and it computes the batch size n_min for each regime.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1306
+    "decided_in_turn": 1311
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
