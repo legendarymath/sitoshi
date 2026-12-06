@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands, and the v1.4 relay annex (Q1) stays frozen. R6.5-Q4 applies only if verify_cmd passes. It adds two admission conditions for any new algorithm id. First, consensus checks the fixed sig and pk lengths, and a verifier that accepts any same-length single-bit flip disqualifies the algorithm. Second, C_cpu = ⌈1,471·r_hi·τ⌉, where τ ≥ 1 is the worst-case to average verify-time ratio over 64 key/signature pairs and a re-timed slowest-8-of-128 set. Z3 then checks jointly that no FA/ML/SLH plus candidate mix at worst-case verify time exceeds all-Falcon verify work.",
+    "verdict_summary": "Retain the adopted tapleaf. T2271 closes the arbitrary-position question for 256 independent keys under its fixed-width encoding and request format. The best one-miss frame was 51,335 B against 50,000 B. SQIsign replay verified all 256 signatures with either endpoint key missing. Keep candidate admission and release approval on hold under RT-Q2D. The submitted signer panel measures host signing resources. Physical-device RAM, leakage and native verifier pricing remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2274
+    "decided_in_turn": 2275
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

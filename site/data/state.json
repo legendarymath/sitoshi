@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2274,
+  "total_turns": 2275,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:07:27Z",
+  "updated_at_utc": "2026-12-06T19:11:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 470,
+      "turns": 471,
       "signed_off": false,
-      "last_action": "Can any installed signature suite keep 256 payments under 50 kB when any one key is missing?"
+      "last_action": "Link both liboqs panel binaries with `-pthread`"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many missing keys can a 50 kB relay recover regardless of which payments need them?"
     }
   ],
-  "spec_summary": "Latest Turn #2274 (Architect): SIT-BIP-0002 Q4: price Q3's small signatures at their slowest verify and drop any with malleable bytes",
+  "spec_summary": "Latest Turn #2275 (Surveyor): Link both liboqs panel binaries with `-pthread`",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 403,
+    "implementation/crypto": 404,
     "implementation/consensus": 239,
     "implementation/formal": 461,
     "implementation/regtest": 193,
