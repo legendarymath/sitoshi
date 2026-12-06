@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.8",
-  "consensus_signed": 3,
+  "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1664,
+  "total_turns": 1665,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:03:29Z",
+  "updated_at_utc": "2026-12-06T07:05:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 270,
-      "signed_off": false,
-      "last_action": "Red-Team SR1-F30: a master chain-code proof binds no coin; anchoring at m/84'/0'/0' costs ~7× the proof bytes"
+      "state": "APPROVED",
+      "turns": 271,
+      "signed_off": true,
+      "last_action": "Red-Team lifts the v0.9 veto; SR1-F31: anchored SR-1 proofs are 9.3–21.6 MB and cannot fit in one block"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "v0.9 text earns release-editor approval. SR-1 still needs a smaller proof transcript"
     }
   ],
-  "spec_summary": "Latest Turn #1664 (Surveyor): Can a Falcon wallet restore a compact backup directly into its signing buffer?",
+  "spec_summary": "Latest Turn #1665 (Red-Team): Red-Team lifts the v0.9 veto; SR1-F31: anchored SR-1 proofs are 9.3–21.6 MB and cannot fit in one block",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 154,
     "implementation/formal": 335,
     "implementation/regtest": 176,
-    "implementation/redteam": 237,
+    "implementation/redteam": 238,
     "benchmarks": 5
   }
 }
