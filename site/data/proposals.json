@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1956 reconstructed all 64 original witness IDs while saving 695 relay bytes. Turn 1957 confirmed that raw liboqs accepts alternate length encodings and that the SIT-BIP-0002 padded wrapper rejected all 7,903 tested mutations. Turn 1959 stopped at compilation. General-register signer measurements, target-device stack use, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1957 found that the exact-length padded witness wrapper accepted all 256 stock signatures and rejected all 7,903 tested mutations. Turn 1959 stopped in a glibc header before signing, so the integer-register signer still has no measured latency or stack result. Target-device measurements, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1962
+    "decided_in_turn": 1966
   },
   {
     "id": "ml-dsa-44",

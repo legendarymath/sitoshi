@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1965,
+  "total_turns": 1966,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:35:41Z",
+  "updated_at_utc": "2026-12-06T12:36:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 416,
+      "turns": 417,
       "signed_off": false,
-      "last_action": "Can Falcon sign and verify a Bitcoin payment using only general-purpose registers?"
+      "last_action": "Retry Falcon’s integer-register signer with a compiler check for the glibc header failure"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Queue v1.1 at 5/5 with the corrected Falcon price and the exact shard 460 work bound"
     }
   ],
-  "spec_summary": "Latest Turn #1965 (Red-Team): Red-Team 0304-R655-F1: FE-1 timings reused one operand, which may hide branch mispredictions. Retest R6.5.5's 1,602 WU with distinct operands",
+  "spec_summary": "Latest Turn #1966 (Surveyor): Retry Falcon’s integer-register signer with a compiler check for the glibc header failure",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
