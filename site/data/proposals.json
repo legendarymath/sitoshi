@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1926 passed on 24 stock Falcon-padded-512 receiving keys. The implementation used the 897-byte output as its only polynomial buffer, plus scalar temporaries. This establishes receiving-key reconstruction from f and g on the tested build. The separate check of F awaits its RunPod receipt. Target-device signing RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1932 passed the expanded-backup integrity test on 24 stock Falcon-padded-512 keys. The verifier reconstructed G and checked all 512 coefficients of fG − gF = 12289 against an independent oracle. This establishes algebraic consistency with the supplied receiving key. Authenticating the original backup, portable seed restoration, target-device signing RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1933
+    "decided_in_turn": 1934
   },
   {
     "id": "ml-dsa-44",
