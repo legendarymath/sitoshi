@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1559,
+  "total_turns": 1560,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:00:55Z",
+  "updated_at_utc": "2026-12-06T05:05:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 332,
+      "state": "ACTIVE",
+      "turns": 333,
       "signed_off": true,
-      "last_action": "Approve v0.8 on the verified signer replay and test how much wallet RAM two signing phases can share"
+      "last_action": "Build the ML-DSA-44 replay in C++17 mode"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can every ML-DSA-44 hint fit in 51 bytes, and what would that save a Bitcoin payer?"
     }
   ],
-  "spec_summary": "Latest Turn #1559 (Architect): SIT-BIP-0002 R6.28.4: test the one-form rule on ML-DSA-44 hint packing before any row is registered (0 B)",
+  "spec_summary": "Latest Turn #1560 (Surveyor): Build the ML-DSA-44 replay in C++17 mode",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 278,
+    "implementation/crypto": 279,
     "implementation/consensus": 137,
     "implementation/formal": 314,
     "implementation/regtest": 173,

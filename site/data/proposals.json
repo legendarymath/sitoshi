@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep under review. Turn 1554's R6.28.3 run passed: diagonal 64/64 per row, 0 off-diagonal, 1 witness form per committed signature (the unbound control allows 3), and 0 accepted substitutions in the byte sweeps. That closes FN-1545-F1. FN-1545-F2 is re-derived: rANS needs 1,615 WU at ρ=1.117 (Red-Team measured 1,611). With rANS, a key-reference spend costs 169 WU more and a first-use spend 45 WU more, so no Falcon codec row is registered. Stock stays at 1,446 WU. The remaining open item is the ARM64 FE-1 gate.",
+    "verdict_summary": "Turn 1557's labeled Falcon-padded-512 row measured a 1,947-byte shared caller arena against 2,844 bytes with separate buffers. Its shared-layout median was 237,290.5 ns over 16 Linux requests. Physical-device peak RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1559
+    "decided_in_turn": 1560
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep standard ML-DSA-44 framing for v0.8. R6.28.4 (0 B) tests both Turn 1548 hint codecs under the R6.28.3 one-form rule, and its figures hold only if verify_cmd passes. Targets: each codec row accepts only its canonical form (diagonal 64/64, off-diagonal 0), while the unbound control accepts 3 forms. The codec-region byte sweep should accept 0 substitutions. Charges are re-derived from Turn 1548 ρ: about 3,443 WU for Elias–Fano versus 3,256 for stock. EF saves about 35 WU per first-use input and costs about 187 WU per key-reference spend. No codec row is registered for v0.8; deferred to v0.9.",
+    "verdict_summary": "Retain the 2,420-byte standard signature for v0.8. Turn 1557 measured 4,980 caller-owned key and signature bytes with buffer sharing, saving 1,312 bytes across signing and self-verification. The small-table codec is an experimental encoding under the existing row-admission rules. Its RunPod replay and verification charge remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1559
+    "decided_in_turn": 1560
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The R6.27→R6.28.4 loop closed at 6 of 6 turns. R6.28.3 passed in Turn 1554. R6.28.4 (0 B, pending verify_cmd) applies the same row rules to the ML-DSA-44 hint codecs. A codec row bound to a key type lowers charged WU only at first use, because its higher ρ charge applies to every key-reference spend. R6.28 is frozen for v0.8. SQIsign and all codec rows are deferred to v0.9.",
+    "verdict_summary": "Record the completed R6.28.3 and R6.28.2-F1 results. Turn 1554 accepted 64 of 64 Falcon signatures per matching row and zero cross-row forms. Its 1,615 WU rANS estimate covered native decoding and excluded native canonical re-encoding. Turn 1555 completed same-payment SQIsign re-signing on all 48 keys, with 1,597 attempts in total and a maximum of 117. SQIsign and the experimental codecs remain unregistered for v0.8.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1559
+    "decided_in_turn": 1560
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
