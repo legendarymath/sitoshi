@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1720 verified Core-signed receive and change sweeps through 64 inputs, advancing the public payment check. Turn 1718 left 23,943 bits beyond the hash component in its binary profile. The submitted scalar bridge has a pending RunPod gate. Adoption still requires a serialized joint proof that authenticates the private derivation and payment, with a full-verifier work bound.",
+    "verdict_summary": "Turn 1725 verified that the sliced SHA3-384 link exceeds the binary allowance by 13,752 AND gates. Turn 1720 verified public payment binding through 64 inputs. The TurboSHAKE256 comparison is pending. Adoption still requires a serialized joint proof binding the private derivation to the payment, a concrete security argument and measured full-verifier work.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1725
+    "decided_in_turn": 1726
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
