@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2234 passed native verification and public-fixture replay. The radix-8 prefix decoder alone took 2.677 µs per payment on the initial run and 2.663 µs on replay. The submitted comparison includes the chain and commitment work for both radix 8 and R3 radix 4. Consumer work pricing and the stale-backup restriction remain open for standalone use.",
+    "status": "REJECTED",
+    "verdict_summary": "Holds only if RT-WRF5's verify_cmd passes. RT-WRF5 applies a counting bound to every Winternitz-type one-time signature with 32-byte chains, regardless of radix, encoding or decoder: C(D+L,L) ≥ 2^240 codewords, at least D+⌈L/2⌉ compressions, and witness ≥ 32L. At RT-WRF4's live no-SHA-NI floor price, the minimum charge exceeds ML-DSA-44's 3,907 WU, and RT-WRF4's cheapest repaired profile costs 5,139 WU. Any profile with ≤ 3,732 witness bytes is costlier still. Stale-restore re-signing also remains forgeable (T2221/T2226). R3 is archived as a research note with 0 consensus bytes. The frozen v1.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2238
+    "decided_in_turn": 2239
   }
 ]
