@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1522,
+  "total_turns": 1523,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:26:05Z",
+  "updated_at_utc": "2026-12-06T04:28:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 357,
+      "turns": 358,
       "signed_off": false,
-      "last_action": "Can 121 four-way FRI queries per wallet fit the measured byte budget for 81 binary queries?"
+      "last_action": "Test the FRI terminal reader when two wallet queries open the same pair"
     }
   ],
-  "spec_summary": "Latest Turn #1522 (Red-Team): Red-Team SR1-F29: R7.19.2 sends VM-hosted wallets to batch FRI, and replaying a pre-attempt image breaks ZK after 8 restores",
+  "spec_summary": "Latest Turn #1523 (Release Editor): Test the FRI terminal reader when two wallet queries open the same pair",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 275,
     "implementation/consensus": 131,
-    "implementation/formal": 308,
+    "implementation/formal": 309,
     "implementation/regtest": 171,
     "implementation/redteam": 211,
     "benchmarks": 5
