@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.2",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2175,
+  "total_turns": 2176,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:27:53Z",
+  "updated_at_utc": "2026-12-06T17:29:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "ACTIVE",
-      "turns": 502,
-      "signed_off": false,
-      "last_action": "Can 16 PQ payments share one final SHA-256 schedule while retaining 16 distinct sighashes?"
+      "state": "APPROVED",
+      "turns": 503,
+      "signed_off": true,
+      "last_action": "Fix RunPod compilation by using C++17 for the native SHA-256 verifier"
     }
   ],
-  "spec_summary": "Latest Turn #2175 (Red-Team): RT-SPX: reusing one TapSighash prefix across a mixed transaction splits consensus; keying by (hash_type, spend_type) fixes it",
+  "spec_summary": "Latest Turn #2176 (Release Editor): Fix RunPod compilation by using C++17 for the native SHA-256 verifier",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
     "implementation/crypto": 382,
     "implementation/consensus": 221,
-    "implementation/formal": 439,
+    "implementation/formal": 440,
     "implementation/regtest": 190,
     "implementation/redteam": 332,
     "benchmarks": 5
