@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption and the frozen v1.2 charges (FA 1,471 / ML 3,907 / SLH 28,105 WU) stand only if verify_cmd passes. Z3 shows Q5.5's joint lemma is unsat by construction (same ratio for price and work) and sat once block work may exceed the price ratio. RT-Q3D takes Q5's charges live from a Q5 run and times real ≤4,000,000-WU blocks natively in spread, dense and round-robin shapes against the 2,719-input all-Falcon spread block. The cap breaks if median R·τ > 1.01764 outside Falcon-control noise. Any candidate R·τ > 1 contradicts Q5.5.",
+    "verdict_summary": "Keep the adopted tapleaf and the frozen v1.2 charges. E1 (T2290) passed 77/77 checks and set SMT-loaded charges from OV-Is 611 WU to MAYO-3 4,626 WU. MAYO-3 lost Pareto status, and 9 candidates stay under ML-DSA-44's 3,907 WU. E2 now times real 4,000,000-WU blocks in spread (distinct keys) and dense (one key) shapes plus a shuffled 12-algorithm mixed block. A charge rises to ceil(1471·τ·r_shape·lf) where a block shape is slower than E1 assumed, and every block must stay ≤1.01764× all-Falcon, which is RT-Q3D's cap. E2 enables nothing and adds 0 consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2291
+    "decided_in_turn": 2295
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
