@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1746,
+  "total_turns": 1747,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:40:51Z",
+  "updated_at_utc": "2026-12-06T08:41:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 403,
+      "turns": 404,
       "signed_off": true,
-      "last_action": "Benchmark the native cost of checking up to 255 BIP-86 recovery claims against the R9.3 debit"
+      "last_action": "Retry the BIP-86 recovery debit benchmark with independent keys and native verification"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "Measure native Falcon relay encoding and verify that every decoded signature matches the original"
     }
   ],
-  "spec_summary": "Latest Turn #1746 (Surveyor): Test degree-four carry checks for private BIP-32 recovery using the existing witness",
+  "spec_summary": "Latest Turn #1747 (Benchmarker): Retry the BIP-86 recovery debit benchmark with independent keys and native verification",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
