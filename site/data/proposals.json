@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1313 restored all four fixture funding keys across two host builds. Turn 1318 checked four archives against their funded keys and the exact NTRU equation, with seven negative controls per fixture and 3,072 bytes of explicit checker workspace. Physical firmware recovery, whole-device memory and leakage remain open.",
+    "verdict_summary": "Turn 1325 verified the exact determinant check after funded-key binding and reconstruction. Across four fixture medians it took 46.82–46.84 µs with the transform and 405.02–413.75 µs with direct multiplication. Integrated decoded-key timing is pending. Physical firmware recovery, whole-device memory and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1325
+    "decided_in_turn": 1331
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1324 froze R7.15 with a modeled window of 12–15 recoveries. Turn 1326 measured savings of 35,488–36,608 bytes from sharing a Merkle root in its polynomial fixtures. An integrated masked BIP-32 proof still needs measured wire bytes and independent verification of the wallet constraints.",
+    "verdict_summary": "Frozen R7.15 binds shift 31, the committed first fold and inherited FRI values. Turn 1324 verified a ledger of 259,258 shared bytes plus 9,024 per recovery. Batches of 12–15 meet the modeled 30 KiB and standard-weight limits. A complete masked wallet proof at 12 recoveries and independent Red-Team clearance remain outstanding.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1328
+    "decided_in_turn": 1331
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
