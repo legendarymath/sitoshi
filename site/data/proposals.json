@@ -454,7 +454,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt the frozen R6.1 rules (EQ-1, B-1, HP-1, HP-1d, CH-W2a/b/c, CH-W3.1) for v0.8 with 0 new rules. This verdict holds only if verify_cmd passes. The closure reruns the Turn 1020 freeze regression: 9,616 pad cases with the pin at 1,497 WU / 375 vB, a worst owner ratio of 572/197 over 32,000 points, all lineage classes rejected, and full honest liveness. It also fuzzes 200,000 transactions against an independent validator written from the rule text, targeting 0 mismatches and no accepted transaction above 375 vB. Z3 checks that nothing above bare(d)+462 WU is accepted.",
+    "verdict_summary": "Turn 1485 passed the adoption gate for R6.1. The independent validator matched all 200,000 challenge cases, including 6,744 accepted. The 1,497 WU maximum was reachable at depth 15. Z3 excluded accepted weight above bare(d)+462 WU, and the fee grid reached a worst owner ratio of 572/197. Direct miner submission remains outside the relay-policy result.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1485
+    "decided_in_turn": 1502
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
