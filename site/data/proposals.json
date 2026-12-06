@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team will not sign off gate G1 (T2024) while FN-DSA-H1 is open. Spenders choose their own nonces, so they can push HashToPoint from the honest mean of 8.5925 SHAKE blocks to 9 at a cost of about 1.7 signings per signature, or to 10 at 2^60.16 per signature. The adopted 1,446 WU charge leaves 0.0434% slack: 2,766 checks per block against a 2,767.2 limit. H1's Python timings require 1,461 WU. FN-DSA-H2 re-times verify, liboqs SHAKE per block and a reference Keccak-f in native C, then prints the native reprice for b_max 10, with b_max 9 as a sensitivity row.",
+    "verdict_summary": "Red-Team does not sign off yet. Over 240 native verifies, H3 re-fits t = β0 + β_A·absorb + β_B·squeeze, which measures liboqs's own Keccak cost inside verify. It recomputes the variable-time delta on one consistent verifier, δ(k) = 1.4075·k / (t_v − 12·β_A + 8.5925·k). It does this for the liboqs, OpenSSL, unrolled -O2 and H2-rolled Keccaks, and prints k_max, the slowest Keccak that 1,468 WU absorbs. H2's 1,547 WU paired a 1,719 ns rolled Keccak with liboqs's 34,386 ns verify, so it is superseded by H3's printed verdict if verify_cmd passes.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2030
+    "decided_in_turn": 2031
   },
   {
     "id": "ml-dsa-44",
