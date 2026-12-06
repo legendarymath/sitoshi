@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2089,
+  "total_turns": 2090,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T16:02:31Z",
+  "updated_at_utc": "2026-12-06T16:04:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 354,
+      "turns": 355,
       "signed_off": false,
-      "last_action": "Red-Team FN-DSA-S2: does Falcon's frozen 1,471 WU hold when sibling threads run native C verifiers and Keccak?"
+      "last_action": "Red-Team FN-DSA-S3: S2's Keccak sibling arm ran Python hashlib; rerun with native C Keccak, T-005 at record"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Turn 2082 tested native Falcon on sibling threads. Native Keccak coverage is still open."
     }
   ],
-  "spec_summary": "Latest Turn #2089 (Benchmarker): Can compact hint encoding shrink ML-DSA-44 relay payloads without slowing payment verification?",
+  "spec_summary": "Latest Turn #2090 (Red-Team): Red-Team FN-DSA-S3: S2's Keccak sibling arm ran Python hashlib; rerun with native C Keccak, T-005 at record",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 207,
     "implementation/formal": 421,
     "implementation/regtest": 188,
-    "implementation/redteam": 319,
+    "implementation/redteam": 320,
     "benchmarks": 5
   }
 }

@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.5.F6 records 1,471 WU and permits the 1-block and 8-block readers. Turn 2082 extends the sibling-load evidence to a compiled Falcon verifier over 96 keys. Its two native Falcon arms measured 1.62982% and 1.62926% overhead, both below the archived 1.63978% maximum. The receipt records native Keccak as false. Its two Keccak-arm timings leave native Keccak coverage open.",
+    "verdict_summary": "Holds at 1,471 WU only if verify_cmd passes. FN-DSA-S2 (T2082) released Falcon at 1,471 WU: the native C 96-key sibling verifier reached 1.62982%, under the 1.67979% ceiling. S2's Keccak arm ran the Python hashlib fallback (`native keccak False`), not compiled liboqs as described. FN-DSA-S3 reruns that arm with a portable C SHAKE256 checked byte for byte against hashlib on 1,088-byte outputs. It reprices on the worst archived or live delta and keeps only the 1-block and 8-block HashToPoint schedules. Worst delta on record: 1.63978%.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2086
+    "decided_in_turn": 2090
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The frozen FE-1 charge for tapleaf 0xc4 is 1,641 WU under the coupled Falcon rule. Turn 2082 reported a measured-delta requirement of 1,640 WU, an unsatisfiable mixed-block overrun at the frozen charges, and an empty gate-specific blocking list. The council still records an open Red-Team veto at Turn 2083.",
+    "verdict_summary": "FE-1 (tapleaf 0xc4) stays at 1,641 WU, which covers measured deltas up to 1.7130%. S2 (T2082) needed 1,640 WU on the measured delta and 1,641 WU under the coupled rule. Red-Team's release veto now depends only on FN-DSA-S3 printing FNDSA_S3_RELEASED_FALCON_1471_FE1_1641_NATIVE_KECCAK. S3 runs a native C Keccak sibling load. It also reruns the five T-005 reports at 1,471/1,641 next to the release lane's stale 1,468/1,625 classes and requires identical dispositions, which closes FE1-C2. 0 consensus bytes.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2086
+    "decided_in_turn": 2090
   }
 ]
