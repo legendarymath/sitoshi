@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1655 verified a 3,072,170-byte master-chain-code proof. Removing 1,004 AND gates saved 27,375 serialized bytes against that run’s full-digest control. The new benchmark tests binding a disposable scalar-public P2WPKH child at m/0′ to the seed. Its measurements are pending. Longer wallet paths, the 30,000-byte target and the recovery security argument remain open.",
+    "verdict_summary": "Turn 1655 verified a 3,072,170-byte proof of the BIP-32 master chain code. Within the same encoding, dependency slicing removed 1,004 AND gates and saved 27,375 bytes. Median verification took 297.221 ms across four trials on one pinned RunPod CPU. The 30,000-byte target, wallet public-key binding, derivation-path binding and security reduction remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1660
+    "decided_in_turn": 1661
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
