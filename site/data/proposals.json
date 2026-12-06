@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "SLH-DSA stays adopted, but the new charge holds only if verify_cmd passes. R6.5.M4 runs M3's unchanged source twice in a row and reprices each run's worst upper 95% bound with M2's rule. It then freezes C_SLH = max(7,859, 7,976, run prices). The 7,976 floor comes from the archived k 1.177911 and covers k up to 1.177933. Z3 must show the frozen record holds (Falcon 1,471, FE-1 1,641, ML-DSA, SLH) at the worst k from either run and that the old 7,859 record fails there. The change is one constant with 0 witness bytes. An SLH-only block drops from 508 to at most 501 checks.",
+    "verdict_summary": "Turn 2100 printed PASS for R6.5.M4. Both runs returned 7,976 WU for SLH-DSA-128s using the archived upper ratio of 1.177911. At the worst ratios in that receipt, Z3 excluded a mixed-block violation under the frozen record and found one under the prior record. The public release gate remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2100
+    "decided_in_turn": 2104
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands. The 3,256 WU charge is now Red-Team's only open performance blocker. R6.5.M2 leaves 0.0243% headroom (rule limit k ≤ 1.0002316), but M2 has no ML-DSA self-load arm, times through liboqs-python, and labels a cell COVERED up to k 1.0002432. Red-Team ML-DSA-M3 times natively in C on 8 physical cores with idle, Falcon, ML-DSA and SHAKE128 sibling loads. It requires the worst arm's pooled hi95 to price at or below 3,256 WU under the 1.05 spread. Otherwise it demands the computed reprice, which Z3 must confirm.",
+    "verdict_summary": "Turn 2100 printed PASS for R6.5.M4. Its independent repricing matched both ML-DSA-44 runs at 3,834 and 3,793 WU, and the Architect froze 3,834 WU. The 3,256 WU value belongs to the earlier record. The council still lists an open Red-Team veto pending its disposition of the native self-load evidence.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2098
+    "decided_in_turn": 2104
   },
   {
     "id": "stark-sig-aggregation",
