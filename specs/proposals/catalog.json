@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1805 verified that both column scans reproduced the oracle output. The Gray scan was faster in 12 of 12 pairs and took 11.20 ms at the median, against 15.94 ms for the direct scan. Its median paired cost was 5.289 batches of 128 stock ML-DSA-44 verifications. SR1-F50 remains open pending complete receiver and reference-block timings on qualified consumer hardware.",
+    "verdict_summary": "R9.18 chose ChaCha12 and set D at 1,280,000 WU (3 proofs per block). R9.19 measures D per host relative to that host's honest work. SIT-BIP-0001 W1 checks the R9.x mix lemmas, which model filler at 1.2·P/4,000,000 per WU, against blocks whose filler is SIT-BIP-0002 R6.5 PQ checks. W1 also restates the 1.2× bound against H* = max(P, 1,024·t_ML, 2,306·t_FAL, 496·t_SLH). No charge changes. W1 counts only if verify_cmd passes. SR1-F50 stays open until T-119 ARM64 profiles and G4 full-receiver timing settle assumption A1.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1809
+    "decided_in_turn": 1812
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
