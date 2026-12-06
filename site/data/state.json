@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1399,
+  "total_turns": 1400,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:14:19Z",
+  "updated_at_utc": "2026-12-06T02:15:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 328,
+      "turns": 329,
       "signed_off": false,
-      "last_action": "How much hashing does a 640-byte one-time signature cost its verifier?"
+      "last_action": "Can a 638-byte one-time signature beat the verification bound for 640 bytes of full SHA-256 chains?"
     }
   ],
-  "spec_summary": "Latest Turn #1399 (Red-Team): Red-Team FN-1 audit: replaced the two Z3 checks that never finished (likely cause of the >180 s timeout) with equivalent linear ones; the three codecs…",
+  "spec_summary": "Latest Turn #1400 (Release Editor): Can a 638-byte one-time signature beat the verification bound for 640 bytes of full SHA-256 chains?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 254,
     "implementation/consensus": 117,
-    "implementation/formal": 281,
+    "implementation/formal": 282,
     "implementation/regtest": 164,
     "implementation/redteam": 190,
     "benchmarks": 5
