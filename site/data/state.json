@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1698,
+  "total_turns": 1699,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:41:43Z",
+  "updated_at_utc": "2026-12-06T07:41:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 392,
+      "turns": 393,
       "signed_off": true,
-      "last_action": "Can a relay send a smaller Falcon key and reconstruct the exact signed payment witness?"
+      "last_action": "Measure how many recovery-proof bytes R9 saves by publishing the inner HMAC digest"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can an 871-byte Falcon key reach the fixed-header limit for first-use relay?"
     }
   ],
-  "spec_summary": "Latest Turn #1698 (Red-Team): Red-Team SR1-F35: does a block of R9's 283 KB VOLE proofs stay within 1.2× honest verify CPU?",
+  "spec_summary": "Latest Turn #1699 (Benchmarker): Measure how many recovery-proof bytes R9 saves by publishing the inner HMAC digest",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 307,
-    "implementation/consensus": 160,
+    "implementation/consensus": 161,
     "implementation/formal": 341,
     "implementation/regtest": 176,
     "implementation/redteam": 243,
