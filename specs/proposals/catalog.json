@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1685 measured 84,191 framed bytes for 128 trimmed signatures and 83,334 after coefficient recoding. Median verification rose from 40.24 to 52.46 µs per payment on the tested x86 host. Keep trimming as the comparison point. The 872-byte public-key candidate has a separate RunPod gate. Hardware leakage, whole-device RAM and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1691 passed the public-key packing gate for Falcon-padded-512. All 128 stock 897-byte public keys were reconstructed exactly from 872 bytes. Across the 128 payments, the two framed items occupied 197,632 bytes versus 200,832 stock. Median paired expansion-plus-verification CPU was 1.037808 times stock on the tested x86 core. This supports the codec comparison. Device leakage, peak RAM, block pricing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1691
+    "decided_in_turn": 1697
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "If verify_cmd passes, Red-Team's audit of R8 (Turn 1684) records three new non-blocking findings and confirms SR1-F31 remains open. SR1-F32: nodes check only the 256-bit final key because c_h, k_par, i_h and the suffix are claimant-chosen. Forgery is therefore a multi-target search over every eligible exposed key: 2^(256−log2 T) classical and about 2^(128−½log2 T) Grover, which is 2^114.5 at T=2^27. 'Invert HMAC to find c_par' is not the binding attack.",
+    "verdict_summary": "Turn 1689 serialized an R8 research proof. Turn 1690 checked the R9 HMAC circuit against four fixtures and measured stock FAEST signatures. The R9 VOLE recovery-proof size remains an extrapolation. Both revisions publish k_par, I_L and c_acct, which together determine the account extended private key. Adoption needs a disclosure-safe account migration as well as an independently verified payment proof. The submitted paired benchmark awaits its RunPod receipt.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1694
+    "decided_in_turn": 1697
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd passes. R6.4.5 (0 consensus bytes) answers Red-Team's 0304-R64-F5. Inputs must match a strict number grammar plus domain rules D0–D5, and every input gets exit 0 or 2, never a crash. A new --check-trials mode requires at least 8 paired trials and judges the column-wise worst vector. R6.4.1 now rests on the exact certificate 3998982/3333616 < 6/5. The checks: the 6 F5 rows FAIL, and this file matches Red-Team's checker on 7 boundary rows and 3,000 random rows with 0 mismatches.",
+    "verdict_summary": "Turn 1687 confirmed the F2–F4 closures across 24 off-grid knapsacks and seven boundary rows. Its F5 timing-noise example reached 1.201155227 times honest work. ARM64 qualification still needs valid timing inputs and a gate that accounts for measurement uncertainty.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1695
+    "decided_in_turn": 1697
   }
 ]
