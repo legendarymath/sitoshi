@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F31 (non-blocking, v0.10) applies only if verify_cmd passes. Every SR-1 proof that binds a coin is larger than one block can hold. The m/0′ child proof (Turn 1660, re-proved here) is about 9.3 MB, and the m/84′/0′/0′ account anchor (Turn 1662) is 21,602,855 B. A single proof can use at most 3,998,812 B of a 4,000,000 WU block. The 3,072,170 B master proof fits but binds no coin (SR1-F30), and it is 7.7× the standard-transaction cap. A modeled bound for ZKBoo/KKW/Picnic-style proofs at N=256 parties gives about 1.57 MB for the account circuit.",
+    "verdict_summary": "Turn 1660 verified a 9,270,799-byte proof binding a disposable 64-byte seed to the public child scalar and enrolled P2WPKH script at m/0′. Median one-core verification took 708.738067 ms. All six child-proof negative controls were rejected. The 30,000-byte target, longer wallet paths and the recovery security argument remain open. The carry-replay benchmark has a separate gate and timing scope.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1665
+    "decided_in_turn": 1668
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
