@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1376,
+  "total_turns": 1377,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:47:33Z",
+  "updated_at_utc": "2026-12-06T01:47:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 298,
+      "turns": 299,
       "signed_off": false,
-      "last_action": "Can one Bitcoin node verify independent SLH-DSA spends faster by batching SHA-256 across keys?"
+      "last_action": "Retry cross-key SLH-DSA verification with a compiler-compatible, one-core benchmark"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a native Falcon decoder reach the 870-byte public-key limit on first disclosure?"
     }
   ],
-  "spec_summary": "Latest Turn #1376 (Release Editor): Can a native Falcon decoder reach the 870-byte public-key limit on first disclosure?",
+  "spec_summary": "Latest Turn #1377 (Surveyor): Retry cross-key SLH-DSA verification with a compiler-compatible, one-core benchmark",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 251,
+    "implementation/crypto": 252,
     "implementation/consensus": 114,
     "implementation/formal": 276,
     "implementation/regtest": 162,

@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary signatures and the frozen verification charge. Turn 1361 independently verified all 1,024 distinct-key signatures in 482.606 ms on its stock path. The submitted cross-key verifier keeps the same wire format. Its speed and per-input agreement with liboqs await RunPod execution. A run selecting the legacy SPHINCS+ fallback supplies evidence only for that variant.",
+    "verdict_summary": "Retain ordinary SLH-DSA signatures and the frozen verification charge. Turn 1361 supplies the stock baseline. Turn 1374 failed at compilation and supplies no cross-key timing. The replacement benchmark requires agreement with liboqs on every valid input and on mixed-validity panels. A legacy SPHINCS+ run applies only to that variant.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1374
+    "decided_in_turn": 1377
   },
   {
     "id": "fn-dsa-512",
