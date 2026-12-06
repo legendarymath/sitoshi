@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2105 replayed the native self-load gate and obtained a 3,575 WU requirement for ML-DSA-44. The larger archived M4 measurement still sets the 3,834 WU charge. M5's Z3 check excluded a budget violation at the recorded worst ratios. Independent Red-Team release sign-off remains open.",
+    "verdict_summary": "Retain the 3,834 WU charge. Turn 2105 captured the completed native ML-DSA self-load replay, which required 3,575 WU at its upper confidence bound. The archived Turn 2100 measurement still sets the higher charge. Turn 2105 also confirmed that Falcon now sets the metered block ceiling. The council’s Red-Team release vote remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2110
+    "decided_in_turn": 2111
   },
   {
     "id": "stark-sig-aggregation",
