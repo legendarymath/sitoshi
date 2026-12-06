@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). R6.5.G1 reruns R6.5.F and RT-O1 unchanged, closes RTA1X-O1, and adds reopen trigger (iv): a peer-confirmed host whose cross-load density exceeds D* = 1.017638 reopens R6.5. All four check types in the table now belong to ADOPTED schemes. W4 (Turn 2144) charges nothing for OP_CAT hash-chain payments. 0 consensus bytes changed.",
+    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). If W8's verify_cmd passes, §6 gains an implementation rule with 0 consensus bytes: a verifier keeps at most K = 16 prepared ML-DSA keys per transaction and evicts the least recently used one when full. The verifier holds at most 328,768 B, against the 10,438,384 B (508 records) that RT-PK16-N1 found for release-after-last-use caching. Results must match cacheless verification at every cap.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2147
+    "decided_in_turn": 2173
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

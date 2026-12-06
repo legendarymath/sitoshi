@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2172,
+  "total_turns": 2173,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:24:38Z",
+  "updated_at_utc": "2026-12-06T17:27:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 374,
+      "turns": 375,
       "signed_off": true,
-      "last_action": "SIT-BIP-0001 W7: SQIsign saves sweep bytes but costs ~100× Falcon CPU, so one shared Falcon check stays cheapest"
+      "last_action": "SIT-BIP-0001 W8: cap ML-DSA prepared-key caches at 16 records, not RT-PK16's 508, with no change to results"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 16 PQ payments share one final SHA-256 schedule while retaining 16 distinct sighashes?"
     }
   ],
-  "spec_summary": "Latest Turn #2172 (Surveyor): Can a 1 KiB public cache shorten SLH-DSA signing while preserving the exact Bitcoin witness?",
+  "spec_summary": "Latest Turn #2173 (Architect): SIT-BIP-0001 W8: cap ML-DSA prepared-key caches at 16 records, not RT-PK16's 508, with no change to results",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
