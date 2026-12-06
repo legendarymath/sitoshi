@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1466’s R8.12.1 replay resumed fresh issuance in 806 of 806 drained histories without a dedicated receipt output. Turn 1469 separately verified identical 7,856-byte escape signatures after retaining 144 bytes during the funded-key check. The native one-page integration awaits execution, and the council’s Red-Team veto remains open.",
+    "verdict_summary": "Turn 1466 removed the separate 330-sat receipt. In the drained-wallet simulation, 806 of 806 wallets resumed fresh issuance using ordinary payments to quarantined addresses, compared with zero of 806 under R8.12. Turn 1459 measured zero additional WU for redirected change on stock regtest. The R8.12.1 candidate is frozen pending independent Red-Team disposition.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1471
+    "decided_in_turn": 1472
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R2 counts the secret AND gates in the two seed-dependent HMAC-SHA512 compressions, about 115.7k expected against 116,240 in the plain circuit. Any backend that sends one bit per secret AND per repetition then has a floor of A/8 ≈ 14.5 KB for the witness alone, and gets under 30 KB only at τ ≤ 2, which needs 64-bit VOLE fields per instance. ZKB++ at 219 repetitions estimates about 3.2 MB, matching Turn 1398's 3,020,667 B. Carry-record and public-scalar trimming cannot close the gap. The 30 KB target moves to a succinct hash-based FRI backend, whose serialized size is not yet measured.",
+    "verdict_summary": "Turn 1467 reduced one serialized neighboring MPC view from 13,867 bytes to 13,838 and 13,836 bytes on two seeds. Turn 1458 separately verified a 180-byte SHA-512 carry field. The proposed 90-byte replacement awaits its RunPod replay. Combining savings across these representations would require a complete prover and independent verifier.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1470
+    "decided_in_turn": 1472
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
