@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1435 verified receive-slot lookup using an independently retained root. Signing remains a separate gate. The submitted test checks whether a Linux wallet wrapper preserves rounding and sticky flags while reproducing ordinary liboqs Falcon-padded-512 signatures. A passing result covers the tested host and library build. Device signing latency, power leakage and conformance to any eventual FN-DSA specification require separate evidence.",
+    "verdict_summary": "Turn 1499 passed on x86-64 with liboqs 0.18.0-dev. The rounding wrapper matched 32 key-generation outputs and 256 signatures, rejected 320 changed-message checks and preserved the tested environment on 32 injected error returns. The general-register build comparison is pending. Physical-device leakage, device memory limits and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1499
+    "decided_in_turn": 1506
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.1 adopts Red-Team's R7.18e and R7.18f with 0 consensus bytes and closes a gap in R7.18e (SR1-F27c). Because R7.16c draws β from the batch, binding (z_j, α_j) to the round-1 commitment alone lets a false trace pass the DEEP check (target 400/400 accepted). Binding it to (C1_j, C2_j) lets a sybil owner change β, so one restore returns the seed (target 12/12). Fix R7.19.1b: β_j = H(tag‖C1_j‖ctx), so every challenge before round 4 depends only on the owner's own messages. The residual if the OS reseed fails stays at 7 restores within perfect ZK and 143 to interpolate.",
+    "verdict_summary": "Keep cross-owner recovery outside the approved release scope. Turn 1496 showed that snapshot restoration reopens the R7.18 challenge-reuse problem. Binding the owner challenge addresses that replay, but the modeled global opening budget at q=121 and two points per query holds through seven restores and is exceeded at eight. Turn 1498 measured a 165,578-byte Merkle opening on public fixtures. The private recovery wire and rollback-safe protocol still require independent verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1503
+    "decided_in_turn": 1506
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
