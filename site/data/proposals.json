@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1476 independently verified joint public SHA-512 schedule proofs of 12,701 and 12,781 bytes, saving 11,245 and 10,829 bytes against the respective separate proofs. These fixtures establish schedule low degree. Binding a private seed to the funded key within a complete 30,000-byte proof remains open. The derived-carry submission awaits RunPod verification.",
+    "verdict_summary": "R7.17, pending verify_cmd, adopts Red-Team's R7.15e unchanged with 0 consensus bytes. Wallets must not export a seed, trace, LDE row, mask or quotient. The joint-row layout is limited to batches where one holder proves only their own seeds. A solo single-seed recovery is quoted at 268,282 B. Cross-owner pooling goes through the R7.16 owner-held protocol, at a model profile of log2 blowup 6, about 81 queries and window 12–14, with query bits no lower than R7.14. The 30 KiB claim for single-seed owners lifts only when a measured owner-held wire at |H|=2^15 passes the R7.17d gate.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1482
+    "decided_in_turn": 1483
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
