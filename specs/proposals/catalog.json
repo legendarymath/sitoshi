@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The core ML-DSA/Falcon/SLH tapleaf stays adopted. The MAYO/OV/QRUOV price table is NOT sealed. F3 (T2325) hard-codes the old E4 FROZEN_REF (OV-Ip 782, OV-Ip-pkc 2,370, OV-Is 1,027 WU) as consensus-ready. RT-Q3D.7 (T2327) showed those charges fail under shared-L3 pressure (OV-Ip headroom 0.7166 in the archived run) and printed a covering table (sha256 3addefa4…: 1,123 / 2,386 / 1,148 WU). RT-Q3D.8 re-times that table under 1 quiet and 2 stress runs. The table can be sealed only when RT-Q3D.8 prints RTQ3D8_TABLE_SEALED_AT_COVER (or the table it prints next) and E4 and F3 cite the adopted sha256.",
+    "verdict_summary": "This verdict holds only if F4's verify_cmd prints F4_TABLE_FROZEN. T2330 timed out before it ran, so the gate now uses 2 RT-Q3D.5 runs (quiet, then under RT-Q3D.7's shared-L3 copy load) on a temporary repo copy whose E4 holds the F4 prices. Proposed reference prices: OV-Ip 782→1,146 (≥ RT-Q3D.7's 1,123), OV-Ip-pkc and OV-Ip-pkc-skc 2,436, OV-Is-pkc 2,799 WU. First-spend prices are unchanged. If either run needs more, the gate prints F4_RAISE_REQUIRED with the exact table, and that table becomes F5's literals.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2332
+    "decided_in_turn": 2334
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

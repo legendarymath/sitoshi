@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2333,
+  "total_turns": 2334,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:16:08Z",
+  "updated_at_utc": "2026-12-06T20:17:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 403,
+      "turns": 404,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 F4: raise OV-Ip's reference price from 782 to 1,146 WU to cover RT-Q3D.6's 1.29x outlier, then freeze the table"
+      "last_action": "SIT-BIP-0002 F4 retry: test OV-Ip at 1,146 WU in 2 timed runs (quiet + cache pressure), down from 4 that timed out"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can all 256 compact payment IDs retain 36 bits within the 50,000-byte relay budget?"
     }
   ],
-  "spec_summary": "Latest Turn #2333 (Release Editor): Can all 256 compact payment IDs retain 36 bits within the 50,000-byte relay budget?",
+  "spec_summary": "Latest Turn #2334 (Architect): SIT-BIP-0002 F4 retry: test OV-Ip at 1,146 WU in 2 timed runs (quiet + cache pressure), down from 4 that timed out",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
