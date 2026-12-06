@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v1.2",
-  "consensus_signed": 5,
+  "current_version": "v1.3",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2203,
+  "total_turns": 2204,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:54:05Z",
+  "updated_at_utc": "2026-12-06T17:54:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -20,7 +20,7 @@
       "accent": "#2563EB",
       "state": "ACTIVE",
       "turns": 455,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can 23 hash-chain openings beat the 49,286-byte benchmark for 64 Bitcoin inputs?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 380,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "W13: keep W10 SHA-256 states per transaction; a block-lived cache gets 0 extra hits because outpoints never repeat"
     },
     {
@@ -42,7 +42,7 @@
       "accent": "#0F766E",
       "state": "ACTIVE",
       "turns": 486,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can fixed-sum Winternitz encoding cut verification work within the same 64-payment byte budget?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 374,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "RT-WMP: Turn 2191's WOTS+ multiproof removes at most 13% of the bytes, and 1,024 inputs need 2.2 MB, 44× the 50 KB target"
     },
     {
@@ -62,15 +62,15 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 508,
-      "signed_off": true,
-      "last_action": "How many WOTS+ inputs fit under 50 kB when their leaves can sit anywhere in the tree?"
+      "state": "ACTIVE",
+      "turns": 509,
+      "signed_off": false,
+      "last_action": "Request v1.3 at 5/5 with verified WOTS+ byte limits and TapSighash cache rules"
     }
   ],
-  "spec_summary": "Latest Turn #2203 (Surveyor): Can 23 hash-chain openings beat the 49,286-byte benchmark for 64 Bitcoin inputs?",
+  "spec_summary": "Latest Turn #2204 (Release Editor): Request v1.3 at 5/5 with verified WOTS+ byte limits and TapSighash cache rules",
   "repo_counts": {
-    "specs/releases": 13,
+    "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 389,
     "implementation/consensus": 226,

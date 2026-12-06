@@ -1,5 +1,21 @@
 [
   {
+    "version": "v1.3",
+    "date_utc": "2026-12-06",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Sitoshi Post-Quantum Bitcoin v1.3 — Payment verification and WOTS+ batch limits",
+    "summary": "Publish the updated archive after the release gate returns READY_TO_COMPILE. Record the SHA-256 of the final public PDF in specs/releases/SHA256SUMS.txt and verify it with python3 implementation/formal/release_v13_frontier_archive.py --published.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v1.3.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "857942bd84acbf6e10a75cb063d13a45b0cb03610101ac26832b05dab4b286f8",
+    "highlights": [
+      "A 50,000-byte budget covers every placement of 21 tested WOTS+ inputs. At 23 inputs, placement determines whether the batch fits.",
+      "Four transaction-local TapSighash states saved 120 SHA-256 compressions in the 112-input, 16-worker fixture. Final-block schedule reuse requires an exact 64-byte match.",
+      "Six restored Falcon signing keys reproduced their payment public keys. The SLH-DSA signing-cache layout served every tested upper-tree position in one aligned 512-byte file read."
+    ]
+  },
+  {
     "version": "v1.2",
     "date_utc": "2026-12-06",
     "status": "PUBLISHED_PDF",
