@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if F4's verify_cmd prints F4_TABLE_FROZEN. T2330 timed out before it ran, so the gate now uses 2 RT-Q3D.5 runs (quiet, then under RT-Q3D.7's shared-L3 copy load) on a temporary repo copy whose E4 holds the F4 prices. Proposed reference prices: OV-Ip 782→1,146 (≥ RT-Q3D.7's 1,123), OV-Ip-pkc and OV-Ip-pkc-skc 2,436, OV-Is-pkc 2,799 WU. First-spend prices are unchanged. If either run needs more, the gate prints F4_RAISE_REQUIRED with the exact table, and that table becomes F5's literals.",
+    "verdict_summary": "This verdict holds only if F5's verify_cmd prints F5_TABLE_FROZEN. F4 (T2334) printed F4_RAISE_REQUIRED with OV-Is at 1,146 WU, but RT-Q3D.7 had already required 1,148 WU. F5 therefore freezes the elementwise maximum as fixed literals: OV-Ip 1,146, OV-Is 1,148, OV-Ip-pkc/pkc-skc 2,436, OV-Is-pkc/pkc-skc 2,799, MAYO-2 1,041, MAYO-1 1,997, QRUOV-q127 3,424 and MAYO-3 4,629 WU, with first-spend prices unchanged. The gate re-hashes F4's printed cover, checks a C++17 coding against Python on all 106 vectors, and asks Z3 for an all-20 mix that is unsat at worst work, plus sat controls.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2334
+    "decided_in_turn": 2337
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
