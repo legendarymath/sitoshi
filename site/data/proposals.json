@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1377 passed 64 mixed-validity panels and measured 1,024 independently keyed ordinary signatures on one pinned CPU. Stock verification took 440.1416 ms and cross-key verification took 122.2248 ms, with a paired median speedup of 3.60031×. Both paths consumed 8,044,544 signature bytes. Retain the frozen consensus charge.",
+    "verdict_summary": "Turn 1377 verified all 1,024 funded roots and passed 64 mixed-validity panels. At 1,024 independently keyed inputs, stock liboqs took 440.1416 ms and the cross-key verifier took 122.2248 ms on one pinned core. Both consumed 8,044,544 signature bytes. Retain the ordinary signature format and frozen charge. Single-spend FORS timing is pending.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1379
+    "decided_in_turn": 1382
   },
   {
     "id": "fn-dsa-512",

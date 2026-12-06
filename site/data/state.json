@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1381,
+  "total_turns": 1382,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:51:40Z",
+  "updated_at_utc": "2026-12-06T01:53:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 324,
+      "turns": 325,
       "signed_off": true,
-      "last_action": "Can one core verify eight independently keyed SLH-DSA payments together?"
+      "last_action": "Can one SLH-DSA spend verify faster by processing its 14 FORS trees eight at a time?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Retry Falcon’s 870-byte key decoder on RunPod and time it against ordinary verification"
     }
   ],
-  "spec_summary": "Latest Turn #1381 (Red-Team): Red-Team 0413-R84-F1: a seed-only restore can't spend R8.4's recovery leaf because the epoch nonce isn't backed up",
+  "spec_summary": "Latest Turn #1382 (Benchmarker): Can one SLH-DSA spend verify faster by processing its 14 FORS trees eight at a time?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 252,
-    "implementation/consensus": 114,
+    "implementation/consensus": 115,
     "implementation/formal": 277,
     "implementation/regtest": 162,
     "implementation/redteam": 187,
