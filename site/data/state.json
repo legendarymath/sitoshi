@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1722,
+  "total_turns": 1723,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:12:59Z",
+  "updated_at_utc": "2026-12-06T08:13:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 272,
+      "turns": 273,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.1: price each SR-1H recovery proof by its measured verify time and choose the tree count that fits one transaction"
+      "last_action": "SIT-BIP-0501 R9.3: one SR-1H proof can recover up to 255 coins in a BIP-86 account, including change"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a private BIP-32 recovery circuit replace 258 scalar-range constraints with at most 67?"
     }
   ],
-  "spec_summary": "Latest Turn #1722 (Benchmarker): Can one field inversion check a batch of BIP-86 Taproot openings without changing the witness?",
+  "spec_summary": "Latest Turn #1723 (Architect): SIT-BIP-0501 R9.3: one SR-1H proof can recover up to 255 coins in a BIP-86 account, including change",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
