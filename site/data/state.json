@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2315,
+  "total_turns": 2316,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:53:00Z",
+  "updated_at_utc": "2026-12-06T19:53:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 390,
+      "turns": 391,
       "signed_off": false,
-      "last_action": "RT-Q3D.4: RT-Q3D.3 cycled at most 8 keys; real blocks can cycle up to ~1,000 keys, and QRUOV-q31 has never been priced"
+      "last_action": "RT-Q3D.5: Red-Team tests E4 with first-spend charges taken only from byte size, with no live timing run"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many of 256 payments can disclose their own keys under the frozen E4 profile list?"
     }
   ],
-  "spec_summary": "Latest Turn #2315 (Architect): SIT-BIP-0002 E6: test E4's frozen prices on blocks that cycle up to ~1,000 keys, then freeze the table",
+  "spec_summary": "Latest Turn #2316 (Red-Team): RT-Q3D.5: Red-Team tests E4 with first-spend charges taken only from byte size, with no live timing run",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 242,
     "implementation/formal": 471,
     "implementation/regtest": 196,
-    "implementation/redteam": 348,
+    "implementation/redteam": 349,
     "benchmarks": 5
   }
 }

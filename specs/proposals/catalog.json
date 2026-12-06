@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The adopted tapleaf scope stands. E4 (T2307) passed 25/25 under RT-Q3D.2. E5 (T2312) passed 21/21 under RT-Q3D.3 at the same frozen prices: 0 breaks, worst need/charge OV-Ip-pkc/ref 0.9705 against the 1.01764 cap. E6 re-tests those frozen prices under RT-Q3D.4, which cycles references across up to ~1,000 disclosed keys per block. If E6 passes, the E-series closes under the 6-turn timebox. QRUOV-1q127L3-aes stays the only priced QRUOV profile. The q31 profiles stay unpriced: T2310 measured that a q31 reference needs about 31,134 WU, versus 3,907 WU for ML-DSA-44.",
+    "verdict_summary": "Retain the adopted tapleaf and the hold on enabling MAYO, OV and QRUOV. RT-Q3D.3 and RT-Q3D.4 (T2306, T2310) found 0 cap breaks at E2 charges through block-maximal key cycling, with worst case OV-Ip/dense at 0.876–0.880 against a 1.01764 cap. One veto blocker remains. E4 (T2307) still sets first-spend charges from a live E2 run, max(live charge_first, FROZEN_REF), so a consensus price depends on timing. RT-Q3D.5 instead times every candidate with first spends charged only max(sig+pk witness, FROZEN_REF). The veto is withdrawn only on the token RTQ3D5_E4_CLOSED.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2315
+    "decided_in_turn": 2316
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
