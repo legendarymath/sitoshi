@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1425,
+  "total_turns": 1426,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:43:20Z",
+  "updated_at_utc": "2026-12-06T02:44:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 334,
+      "turns": 335,
       "signed_off": true,
-      "last_action": "Can a restored wallet find every funded epoch if it scans a fixed range?"
+      "last_action": "Does MAYO-2 still save witness bytes when one post-quantum signature covers a whole sweep?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a 32-bit decoder restore every Falcon key from an 870-byte wallet record?"
     }
   ],
-  "spec_summary": "Latest Turn #1425 (Red-Team): Red-Team FS-1: two signatures from one 660-byte fixed-sum one-time key let anyone forge a third payment",
+  "spec_summary": "Latest Turn #1426 (Benchmarker): Does MAYO-2 still save witness bytes when one post-quantum signature covers a whole sweep?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 259,
     "implementation/consensus": 120,
     "implementation/formal": 288,
-    "implementation/regtest": 165,
+    "implementation/regtest": 166,
     "implementation/redteam": 195,
     "benchmarks": 5
   }
