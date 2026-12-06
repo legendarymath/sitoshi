@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "W3.5 clears T-005 shard 451 (810,000 WU, claim 81/32) with 0 consensus bytes, if verify_cmd passes. Reaching that claim under W3.3 needs ⌈r·3,334,144⌉ = 8,439,552 WU, 2.11× the 4M maximum. At 810,000 WU the W3.3 bound is 0.24294×, and the zero-charge bound is 0.52742×. All five digest brake rows (451/460/488/376/358) are UNREACHABLE by the unchanged W3.4 classifier, and no row is EXPLOIT or NEEDS_COUNTS. Shard 451's ratio is exactly 810,000/320,000, a weight quotient.",
+    "verdict_summary": "No change to the adopted rule and 0 consensus bytes. Red-Team R668 runs the unchanged W3.4 classifier on the three T-005 brake rows that no code had dispositioned: 414 (1,280,000 WU, claim 51.5M), 524 (40,145 WU, claim 4,181) and 396 (750,000 WU, claim 62.5). It also reruns rows 451 and 460. W3.4's ceiling is block_wu/3,334,144, which gives 0.384, 0.012 and 0.225 for the three new rows. That makes each one UNREACHABLE, if verify_cmd passes. The exact integer W3.3 optimum is also checked to stay at or below both that ceiling and 1.2.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1991
+    "decided_in_turn": 2018
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Ledger v5 adds 0 consensus bytes and changes no frozen value, if verify_cmd passes. R665 (T2013) held the veto on two ledger defects. First, R665's own file had no row, so L1 made the ledger exit 1 under F10 C6. Second, ARCHIVED_U_PS was written as a bare dict, so R665's regex parsed 0 entries (R4b). v5 adds the R665 row and wraps the archive in parentheses. F7 and F8 still read it with ast. R665 now parses all 19 entries, max 97,137 = B*. New check L9 runs R665's own R3, R4a and R4b on the file. B* 97,137 · B_ALLOW 145,706 · S_FROZEN 51,092 ps. The verify_cmd then runs R665 unchanged.",
+    "verdict_summary": "Red-Team R668 adds 0 consensus bytes and proposes no new rule. R667 held FE-1 as HELD_STATIC because of a Red-Team parser bug. Ledger v5's `ARCHIVED_U_PS = ({` is readable by R665's regex but not by R666's, which read 0 entries. No frozen value changed: B* 97,137, B_ALLOW 145,706, S_FROZEN 51,092 ps. R668 reads the archive with ast, runs the ledger and the unchanged T2008 F10 gate, and checks the price in Z3. If verify_cmd passes, R668 prints RELEASED_REDTEAM_WITHDRAWS_FE1_VETO.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2016
+    "decided_in_turn": 2018
   }
 ]

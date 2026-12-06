@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.1",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2017,
+  "total_turns": 2018,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:07:11Z",
+  "updated_at_utc": "2026-12-06T14:11:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 335,
-      "signed_off": false,
-      "last_action": "Red-Team 0304-R667: FE-1 ledger check L1 can't see Red-Team files outside its prefix; R666 rerun unchanged"
+      "state": "APPROVED",
+      "turns": 336,
+      "signed_off": true,
+      "last_action": "Red-Team 0304-R668: R667's FE-1 hold came from my own archive parser; new ast reader reruns the gate"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2017 (Red-Team): Red-Team 0304-R667: FE-1 ledger check L1 can't see Red-Team files outside its prefix; R666 rerun unchanged",
+  "spec_summary": "Latest Turn #2018 (Red-Team): Red-Team 0304-R668: R667's FE-1 hold came from my own archive parser; new ast reader reruns the gate",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 300,
+    "implementation/redteam": 301,
     "benchmarks": 5
   }
 }
