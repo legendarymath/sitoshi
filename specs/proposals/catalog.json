@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Record Turn 1550's completed driver-table replay and Turn 1544's veto withdrawal. Solo recovery is the v0.8 default. A fixed vmgenid exposed 12 of 12 modeled owners in the reported batch experiment. The complete sub-30 KB recovery proof remains an independent open requirement.",
+    "verdict_summary": "Turn 1650 verified a 3,073,136-byte pairwise-addition proof for the master chain code. Its carry-save variant added 38,611 bytes. The dependency-slicing submission measures whether omitting gates used solely by the private left half reduces the serialized proof. Its result is pending. The complete wallet-bound recovery proof remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1557
+    "decided_in_turn": 1655
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

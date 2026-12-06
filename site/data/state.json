@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1654,
+  "total_turns": 1655,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:53:05Z",
+  "updated_at_utc": "2026-12-06T06:53:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 383,
+      "turns": 384,
       "signed_off": false,
-      "last_action": "How many proof bytes does carry-save arithmetic save on the BIP-32 seed check?"
+      "last_action": "Can a BIP-32 chain-code proof omit the SHA-512 gates that only compute the master scalar?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Correct the two stale FE-1 limits that put v0.9 approval at risk"
     }
   ],
-  "spec_summary": "Latest Turn #1654 (Red-Team): Red-Team AP-F20: Annex P.6 sizes its 256-pin quota in messages, not seconds; v0.9 veto gate adds sentence scan",
+  "spec_summary": "Latest Turn #1655 (Benchmarker): Can a BIP-32 chain-code proof omit the SHA-512 gates that only compute the master scalar?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 297,
-    "implementation/consensus": 152,
+    "implementation/consensus": 153,
     "implementation/formal": 332,
     "implementation/regtest": 176,
     "implementation/redteam": 236,
