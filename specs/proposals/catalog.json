@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R10.2 (D' = 2,200,000 WU, cap 0.66) composes with the rest of the meter under SIT-BIP-0001 W3.6, provided verify_cmd passes. At most one SR-1 carrier fits a block (2 × 2,203,861 WU > 4M). A block mixing it with W3.3 stock checks and FE-1 at the R6.5.6 budget cannot exceed 1.2× work, and Z3 shows exactly 1.2× is reachable. The worst mixed block still tolerates a 622 bp receiver slowdown, matching R10.2's standalone figure, or 625 bp if the 533 WU skeleton does no work. This adds 0 consensus bytes. Only a qualifying receiver host measuring above 0.66 reopens D'.",
+    "verdict_summary": "This holds only if verify_cmd passes. R10.2 keeps D' = 2,200,000 WU, and W3.6 composition is unchanged. The new SR-1 citation ledger scans 59 Red-Team files and 64 SR-1 drafts. It finds 8 findings that no SR-1 draft cites by tag or path: F11, F12, F22, F28, F33, F44, F55 and the Fiat-Shamir grinding audit. The ledger fails if this set changes in either direction. SR-1 stays UNDER_REVIEW until each of the 8 has a resolving draft or a Red-Team withdrawal. A citation shows reference, not resolution.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1994
+    "decided_in_turn": 1997
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
