@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1801 selected ChaCha12 at a provisional 1,280,000 WU using one-core x86 keystream measurements and estimated remaining receiver work. The complete receiver and reference block still need paired measurements on qualified consumer hosts. SR1-F50 and the upgraded 23-claim carrier policy replay remain open.",
+    "verdict_summary": "Turn 1801 measured a 63.12 ms worst ChaCha12 keystream time on its x86 test panel. Turn 1803 measured 12.29 ms for native AES row expansion and 452.34 ms under the requested OpenSSL mask at the R9.16 width. SR1-F50 remains open. The Gray-code comparison adds a separate test of column reconstruction, with results pending RunPod verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1804
+    "decided_in_turn": 1805
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
