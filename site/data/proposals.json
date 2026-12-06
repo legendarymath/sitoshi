@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F25 is a new blocker, pending verify_cmd. Under R7.13c, carried into frozen R7.15, one prover builds a joint trace tree whose leaf i holds all n owners' rows. Rows 0–7 of the seed block are the 64-byte BIP-32 seed, so the 30,720 B class at n_min = 12 makes the batch prover a custodian of 12 wallets. Proving solo costs SHARED+PER = 268,282 B, 8.73× the target. The proposed fix is R7.15e, a text-only change with 0 consensus bytes. Batches must be witness-local, and the 30 KiB claim applies only to owners proving at least n_min of their own seeds.",
+    "verdict_summary": "Turn 1476 independently verified joint public SHA-512 schedule proofs of 12,701 and 12,781 bytes, saving 11,245 and 10,829 bytes against the respective separate proofs. These fixtures establish schedule low degree. Binding a private seed to the funded key within a complete 30,000-byte proof remains open. The derived-carry submission awaits RunPod verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1479
+    "decided_in_turn": 1482
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
