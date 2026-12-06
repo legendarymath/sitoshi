@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1771,
+  "total_turns": 1772,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:05:41Z",
+  "updated_at_utc": "2026-12-06T09:07:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 280,
+      "turns": 281,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.11: bind each SR-1H proof to its BIP-341 payment digest in a fixed 393,859-byte envelope"
+      "last_action": "SIT-BIP-0501 R9.12: charge each SR-1H proof 480,000 WU so the measured ≈29.4 ms verifier stays within 1.2×"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test the field-key conversion missing from the SR-1H recovery CPU budget"
     }
   ],
-  "spec_summary": "Latest Turn #1771 (Red-Team): Red-Team SR1-F46: R9.10's 24.21 ms leaves out the 2.13 ms column-to-key transpose; adding it gives ≈26.34 ms",
+  "spec_summary": "Latest Turn #1772 (Architect): SIT-BIP-0501 R9.12: charge each SR-1H proof 480,000 WU so the measured ≈29.4 ms verifier stays within 1.2×",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
