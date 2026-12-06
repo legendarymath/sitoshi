@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1709 measured 572,591 AND gates for four sibling derivations with shared HMAC pads. Turn 1712 found that none of the three measured VOLE profiles met both the wire and work gates. Turn 1714 also identified missing change-branch and multi-input payment binding. The terminal-opening retry tests one component. Adoption still requires independent verification of a serialized, payment-bound private proof and a full-verifier work bound.",
+    "verdict_summary": "Red-Team SR1-F39 (pending verify_cmd) checks the mixed-field fix that F38 demanded, using F38's own width model. Each secret scalar bit costs one F_p element (256 wire bits), so a bit-wise GF(2)→F_p bridge costs 65,536 bits per scalar. With zero-cost point additions, R9's 204,150-bit HMAC section plus the bridge reaches 269,686 bits, 1.18× the 228,093-bit limit at τ=14. Z3 should find 120 of 120 tree counts unsat. A w=8 ladder reaches 293,494 bits (1.29×).",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1719
+    "decided_in_turn": 1721
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
