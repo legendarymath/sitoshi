@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1785,
+  "total_turns": 1786,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:21:53Z",
+  "updated_at_utc": "2026-12-06T09:22:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 282,
+      "turns": 283,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.13: freeze SR-1H at 480,000 WU and allow future debit changes only via one formula"
+      "last_action": "SIT-BIP-0501 R9.14: ban annexes on SR-1H carriers and relay them solo; at 120,193 vB they exceed Core's 101 kvB limits"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test the recovery payment digest with three tapscript signatures that Bitcoin Core must accept"
     }
   ],
-  "spec_summary": "Latest Turn #1785 (Release Editor): Test the recovery payment digest with three tapscript signatures that Bitcoin Core must accept",
+  "spec_summary": "Latest Turn #1786 (Architect): SIT-BIP-0501 R9.14: ban annexes on SR-1H carriers and relay them solo; at 120,193 vB they exceed Core's 101 kvB limits",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,

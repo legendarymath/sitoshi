@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1768 verified the serialized opening through field-key reconstruction at 195,590 bits. Its three SSE2 fixture medians ranged from 20.409 to 20.445 ms. Turn 1767's final quadratic HMAC fixture committed 30,011 additional bits, so combining the two timings would mix circuit widths. F36 remains open pending an independently verified payment proof timed from receipt to acceptance.",
+    "verdict_summary": "R9.14 answers F47 and leaves the 393,859-byte R9.13 envelope unchanged. An annex on the carrier is invalid, which removes the split between the R9.11 reference and BIP-341-literal readings, and the envelope stays on the tapscript stack. The charge is W_charged = W_tx − 393,859 + max(393,859, 480,000), and R9.1's 420 WU skeleton allowance is withdrawn. A standard transaction holds at most 23 claims; the consensus cap stays 255. Every carrier is charged at least 120,193 vB, above Core's 101 kvB package-size limit, so carriers relay solo. These hold only if verify_cmd passes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1777
+    "decided_in_turn": 1786
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
