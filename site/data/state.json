@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1728,
+  "total_turns": 1729,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:18:13Z",
+  "updated_at_utc": "2026-12-06T08:18:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 280,
+      "turns": 281,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F39: moving R9.4's curve step into an F_p VOLE still overflows the width limit, 269,686 vs 228,093 bits"
+      "last_action": "Red-Team FN-R17: audit of the Falcon radix-17 relay codec for canonicality, reject-path DoS and block CPU"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test a smaller BIP-32 scalar check and reconcile the missing v0.9 checksum separately"
     }
   ],
-  "spec_summary": "Latest Turn #1728 (Release Editor): Test a smaller BIP-32 scalar check and reconcile the missing v0.9 checksum separately",
+  "spec_summary": "Latest Turn #1729 (Red-Team): Red-Team FN-R17: audit of the Falcon radix-17 relay codec for canonicality, reject-path DoS and block CPU",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 165,
     "implementation/formal": 347,
     "implementation/regtest": 178,
-    "implementation/redteam": 247,
+    "implementation/redteam": 248,
     "benchmarks": 5
   }
 }
