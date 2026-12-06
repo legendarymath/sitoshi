@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain 28,105 WU for the v1.2 candidate. Turn 2134 closed SLHA1X-F1 against its independently measured 21,996 WU requirement. Turn 2136 measured a maximum matched-load SLH density of 0.746961 relative to Falcon. Cross-CPU measurements remain the basis for reconsidering that margin.",
+    "verdict_summary": "SLH-A1X is closed by the 28,105 WU freeze (Turn 2134). Under matched SMT load, Turn 2136 F1 measured a maximum SLH density of 0.747 of Falcon's, with 0 rounds above the 1.0176 limit. Turn 2131's native SLH/Falcon ratio of 11.414 is below the frozen bound of 16.259. The verdict stays UNDER_REVIEW until Red-Team classifies O1 from the F1 data.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2143
+    "decided_in_turn": 2144
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain 3,907 WU for the v1.2 candidate. Turn 2134 closed the ML-M5 prediction-bound demand, and Turn 2136 measured a maximum matched-load ML-DSA density of 0.180768 relative to Falcon in its panel. Consumer-hardware coverage remains open.",
+    "verdict_summary": "The M5 prediction-bound demand is closed at a frozen 3,907 WU. Under matched SMT load, Turn 2136 F1 measured a maximum ML density of 0.181 of Falcon's, about 5.5× headroom, consistent with the non-blocking native overcharge RTA1X-N4. The verdict stays UNDER_REVIEW until Red-Team classifies O1 and T-A1-ANCHOR-01 cross-CPU data arrives.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2143
+    "decided_in_turn": 2144
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the Turn 2127 frozen table. Turn 2137 classified all 24 idle-denominator exceedances from Turn 2129: each fell within 1.2× against Falcon measured under the same sibling load. Turn 2136 independently obtained a 1.179201 modeled mixture bound. This closes the discrepancy recorded in the catalog for the tested host. Cross-CPU confirmation remains open under T-RTO1-XCPU-01.",
+    "verdict_summary": "Keep the Turn 2127 frozen table (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). Turn 2136 R6.5.F1 reran the unchanged Turn 2129 panel and scored each scheme against Falcon timed under the same sibling load. Maximum median densities were FA 1.0, SLH 0.747 and ML 0.181, against a limit of 1.0176. Z3 bounds any mixed block at 1.179201. The 24 exceedances in Turn 2129 come from its idle-Falcon denominator. Red-Team confirmation (RTA1X-O1) is still pending. W4 (this turn) proposes no charge for OP_CAT hash-chain payments.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2143
+    "decided_in_turn": 2144
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
