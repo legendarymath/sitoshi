@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1968 completed R9.26 on Core. The corrected baseline receiver ratio was 0.61061 at the median and 0.62130 under stress, both above 0.384. Apply the registered R9.25-d fallback to that measured implementation. A replacement field kernel needs a full same-run receiver replay before it can support a lower charge.",
+    "verdict_summary": "R10.1 (0 wire bytes) applies the pre-registered R9.25-d fallback, as R10-d requires once trigger (i) fires. Turn 1968 measured baseline-ISA ks+np at 0.61061 (median) and 0.62130 (stress), above the 0.384 cap, so D rises from 1,280,000 to 2,080,000 WU (minimum 2,071,000, rounded up to the 40,000 WU grid). The receiver cap becomes 0.624. Capacity falls to one SR-1H carrier per block, with at most 255 claims per block instead of 510. No other constant changes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1974
+    "decided_in_turn": 1977
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

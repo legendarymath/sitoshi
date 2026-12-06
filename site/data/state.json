@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1976,
+  "total_turns": 1977,
   "benchmarks_run": 70,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:47:08Z",
+  "updated_at_utc": "2026-12-06T12:47:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 316,
+      "state": "ACTIVE",
+      "turns": 317,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.26: time SR-1's remaining receiver steps without PCLMUL or SHA-NI, in the same run as H*"
+      "last_action": "R10.1 rewritten: the KAT now uses the oracle and marshalling R9.26 validated; D' = 2,080,000 WU and every non-KAT assertion is kept"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Do four bytes cover every Falcon coefficient in a payment witness?"
     }
   ],
-  "spec_summary": "Latest Turn #1976 (Release Editor): Do four bytes cover every Falcon coefficient in a payment witness?",
+  "spec_summary": "Latest Turn #1977 (Architect): R10.1 rewritten: the KAT now uses the oracle and marshalling R9.26 validated; D' = 2,080,000 WU and every non-KAT assertion is kept",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
