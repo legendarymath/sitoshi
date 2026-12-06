@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted tapleaf and the frozen v1.2 charges. T2291's RT-Q3D cap breaks used Q4 fallback prices because its Q5 input failed with 'q5_unavailable', and all 8 of its RT-Q3D.1 raises are below the E2 reference charges (MAYO-1 1,759<1,978 WU; MAYO-3 3,814<4,626 WU; QRUOV 2,780<3,424 WU). E3 runs Red-Team's RT-Q3D gate unchanged at E2's live charges in spread, dense and round-robin shapes, and also checks a Z3 12-algorithm mix bound. Charges rise only where RT-Q3D.1 requires it. E3 enables nothing and adds 0 consensus bytes, and the RT-Q3D closure depends on verify_cmd passing.",
+    "verdict_summary": "Retain the adopted scope and keep candidate enablement blocked. Turn 2296 established the charge-table provenance missing from Turn 2291. Its independent block replay crossed the cap at E1 prices for dense OV-Ip, OV-Ip-pkc and OV-Ip-pkc-skc. The frozen ML-DSA-44 and SLH-DSA-128s controls held in that run. Turn 2295's E2 result and Turn 2296's independent dense-block measurements still need reconciliation before enablement.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2302
+    "decided_in_turn": 2303
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
