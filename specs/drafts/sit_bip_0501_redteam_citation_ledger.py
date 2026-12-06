@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-'''SIT-BIP-0501 (SR-1) Red-Team citation ledger, v3 (retired-target and later-rule dispositions). 0 consensus bytes.
+'''SIT-BIP-0501 (SR-1) Red-Team citation ledger, v4b (F55 closed via Red-Team's own F55b closure). 0 consensus bytes.
 
 The ledger maps every implementation/redteam/sit_bip_0501_* audit to the SR-1 drafts
 (specs/drafts/sit_bip_0501_*.py) that cite it.
@@ -17,29 +17,29 @@ v2 (Turn 1999): an uncited finding can be closed by an EXECUTABLE DISPOSITION th
 Red-Team reproduction and the live rule's verifier (F33, superseded by R9.3-3).
 
 v3 (Turn 2001) adds two weaker disposition kinds, both re-evaluated on every verify:
-  RETIRED_TARGET  The audit attacks a construction the live SR-1H line does not use. Pass
-                  requires: (a) the audit source still names its target and attack; (b) no live
-                  SR-1H draft (sit_bip_0501_r9_*.py, sit_bip_0501_r10_*.py, >= 25 files) names any
-                  retired target file or contains the token FRI; (c) the live drafts declare the
-                  VOLE-in-the-head proof (R9, R9.1, R10 markers); (d) any superseding rule text
-                  is present. Reopen rule: if any live SR-1H draft later uses FRI or names a
-                  retired target, (b) fails and the finding becomes OPEN again.
-                  F11, F12 (R7.4/R5 FRI), F22 (FRI-STARK size floor), F28 (Turn 1508 terminal FRI
-                  codec), sr1_fs_grinding_soundness (Turn 1093 ZKBoo; R9 prices that wire at
-                  5,927,711 B, 1.48x the single-proof block cap).
-  LATER_RULE      F44 (R9.8): (a) carry columns priced at the plain 80.34 ns rate vs F43's
-                  124.0 ns homogenized check; (b) opening layer untimed, no PRG named.
-                  R9.9 applies HOMOG = 1.55 (80.34 x 1.55 = 124.527 ns >= 124.0 ns, checked in
-                  exact rationals) and uses Turn 1757's measured worst openings; R9.18 names the
-                  PRG (ChaCha12).
-These v3 dispositions check source text and arithmetic only. They do not rerun the audits.
-F55 (column fold vs D = 1,280,000 WU) stays OPEN until it is re-timed against R10.2's
-D' = 2,200,000 WU or Red-Team withdraws it.
+  RETIRED_TARGET  The audit attacks a construction the live SR-1H line does not use. Reopens if
+                  any live SR-1H draft (r9_*, r10_*) names a retired target or uses FRI.
+                  F11, F12, F22, F28, sr1_fs_grinding_soundness.
+  LATER_RULE      F44, closed by R9.9 (HOMOG 1.55: 124.527 ns >= 124.0 ns) and R9.18 (ChaCha12).
+
+v4b (this turn): REDTEAM_CLOSURE for F55 (column fold vs the retired D = 1,280,000 WU).
+  Turn 2004 patched F55's D constant and reran it; that failed 11 checks and timed out (reverted).
+  Red-Team's F55b (Turn 2003) is the closure test Red-Team itself wrote: it verifies from source
+  text that F56's receiver sum t already includes the fold (stress = slower of hot/staged, same
+  kernel line as F55), that R9.26 -> R10.1 -> R10.2 carry that figure into D' = 2,200,000 WU,
+  and reruns the unchanged F56 audit twice on a pinned core with H* in the same run.
+  The ledger runs F55b unmodified and closes F55 only if: F55b exits 0; verdict starts with
+  F55_CLOSED; chain_ok; D' = 2,200,000; cap = 33/50; every F56 run passed with both fold oracles;
+  live worst r_h <= 0.66; Z3 Z1 (live worst at D') unsat; Z4 (cap tight) sat; Z5 (live worst at
+  the retired 1,280,000 WU) sat, i.e. F55 was a real finding at the old price; F55b reports no
+  findings; F55b hashed the same F55 audit this ledger sees; neither file changes during the run.
+  Any failure reopens F55 and the ledger exits 1.
 '''
 import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 import time
 from fractions import Fraction as Fr
@@ -62,7 +62,7 @@ EXPECTED_UNCITED = {
     'F55': 'sit_bip_0501_r924_f55_column_fold_floor_audit.py',
     'sr1_fs_grinding_soundness': 'sit_bip_0501_sr1_fs_grinding_soundness_audit.py',
 }
-EXPECTED_OPEN = ['F55']
+EXPECTED_OPEN = []
 MIN_RT_FILES = 50
 MIN_DRAFTS = 50
 MIN_LIVE = 25
@@ -79,6 +79,11 @@ P_BABYBEAR = 2013265921
 F33_AUDIT = RT / 'sit_bip_0501_r8_f32_multitarget_forgery_bound_and_f33_taptweak_audit.py'
 R93 = DR / 'sit_bip_0501_r9_3_account_multi_input_statement.py'
 R922 = DR / 'sit_bip_0501_r9_22_frozen_claim_surcharge.py'
+F55_AUDIT = RT / 'sit_bip_0501_r924_f55_column_fold_floor_audit.py'
+F55B = RT / 'sit_bip_0501_r10_f55b_column_fold_reprice_closure.py'
+F55B_TIMEOUT = 600
+D_PRIME = 2_200_000
+CAP = Fr(33, 50)
 # Fixed 32-byte genesis tag for the statement digest (regtest genesis block hash, display order).
 GENESIS = bytes.fromhex('0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206')
 
@@ -120,8 +125,8 @@ def live_drafts():
 # ------------------------------------------------------------------ disposition: F33 (taptweak, executable)
 def f33_disposition():
     before = {F33_AUDIT.name: sha_file(F33_AUDIT), R93.name: sha_file(R93)}
-    rt = load(F33_AUDIT, 'rt_f33_ledger_v3')
-    r93 = load(R93, 'r93_ledger_v3')
+    rt = load(F33_AUDIT, 'rt_f33_ledger_v4')
+    r93 = load(R93, 'r93_ledger_v4')
     s = r93.s
     n = rt.FIXTURES
     rt_stt = rt.statement_tests()
@@ -286,11 +291,88 @@ def f44_disposition():
             'checks': checks, 'failed': failed, 'status': 'FAIL' if failed else 'PASS'}
 
 
+# ------------------------------------------------------------------ v4b: F55 closed by Red-Team's F55b (executable)
+def f55_disposition():
+    present = F55_AUDIT.exists() and F55B.exists()
+    if not present:
+        return {'finding': 'F55', 'kind': 'REDTEAM_CLOSURE (executable)', 'status': 'FAIL',
+                'failed': ['audit_files_present'], 'checks': {'audit_files_present': False}}
+    before = {F55_AUDIT.name: sha_file(F55_AUDIT), F55B.name: sha_file(F55B)}
+    t = time.time()
+    rc, j, tail = None, {}, ''
+    try:
+        p = subprocess.run([sys.executable, str(F55B)], capture_output=True, text=True,
+                           timeout=F55B_TIMEOUT, cwd=str(ROOT))
+        rc = p.returncode
+        if '{' in p.stdout:
+            try:
+                j, _ = json.JSONDecoder().raw_decode(p.stdout[p.stdout.index('{'):])
+            except ValueError:
+                j = {}
+        if not j:
+            tail = (p.stdout[-400:] + ' | ' + p.stderr[-400:]).strip()
+    except subprocess.TimeoutExpired:
+        tail = 'F55b timed out after %d s' % F55B_TIMEOUT
+    secs = round(time.time() - t, 2)
+    runs = j.get('runs', []) or []
+    good = [r for r in runs if 'median' in r and 'stress' in r]
+    live = j.get('live', {}) or {}
+    z = j.get('z3', {}) or {}
+    worst = live.get('r_h_worst')
+    verdict = j.get('verdict', '')
+
+    def oracle_ok(r):
+        fo = r.get('fold_oracle', {}) or {}
+        return bool(fo.get('hot')) and bool(fo.get('staged'))
+
+    checks = {
+        'f55b_rc_0': rc == 0,
+        'f55b_status_pass': j.get('status') == 'PASS',
+        'f55b_verdict_closed': verdict in ('F55_CLOSED_AT_R10_2', 'F55_CLOSED_MU_PARTLY_USED'),
+        'f55b_chain_ok': j.get('chain_ok') is True,
+        'f55b_D_prime_2200000': j.get('D_prime_wu') == D_PRIME,
+        'f55b_cap_33_50': j.get('cap') == str(CAP),
+        'f55b_runs_all_good_ge_2': len(runs) >= 2 and len(good) == len(runs),
+        'f55b_fold_oracles_hot_staged_all_runs': bool(runs) and all(oracle_ok(r) for r in runs),
+        'f55b_live_worst_le_cap': worst is not None and Fr(str(worst)) <= CAP,
+        'f55b_z1_live_worst_unsat_at_D_prime': z.get('Z1_live_worst_over_at_D_new') == 'unsat',
+        'f55b_z2_archive_unsat_at_D_prime': z.get('Z2_archive_r_h_over_at_D_new') == 'unsat',
+        'f55b_z4_cap_is_tight': z.get('Z4_cap_plus_1e-6_over_at_D_new') == 'sat',
+        'f55b_z5_finding_real_at_retired_1280000': z.get('Z5_live_worst_over_at_D_f55') == 'sat',
+        'f55b_no_findings': not j.get('findings'),
+        'f55b_hashed_same_f55_audit': (j.get('sources_sha256', {}) or {}).get(F55_AUDIT.name) == before[F55_AUDIT.name],
+        'sources_unchanged': before == {F55_AUDIT.name: sha_file(F55_AUDIT), F55B.name: sha_file(F55B)},
+    }
+    failed = sorted(k for k, v in checks.items() if not v)
+    per_run = [{'run': r.get('run'),
+                'median_r_h': (r.get('median') or {}).get('r_h_live'),
+                'stress_r_h': (r.get('stress') or {}).get('r_h_live'),
+                'stress_fold_ms': (r.get('stress') or {}).get('fold_ms'),
+                'stress_hstar_ms': (r.get('stress') or {}).get('hstar_ms'),
+                'fold_oracle': r.get('fold_oracle')} for r in runs]
+    return {'finding': 'F55', 'kind': 'REDTEAM_CLOSURE (executable)',
+            'closure_audit': 'implementation/redteam/' + F55B.name,
+            'f55b_secs': secs, 'f55b_rc': rc, 'f55b_verdict': verdict,
+            'f55b_live': live, 'f55b_z3': z, 'f55b_runs': per_run,
+            'f55b_notes': j.get('notes'), 'f55b_tail': tail,
+            'mu_holds': live.get('mu_holds'),
+            'sources_sha256': before,
+            'why_not_patch_f55': ('T2004 changed F55 D = 1,280,000 -> 2,200,000 and reran it; 11 checks failed and the turn '
+                                  'timed out. F55b is the Red-Team-authored closure: it proves the fold is inside F56 t, '
+                                  'follows F56 -> R9.26 -> R10.1 -> R10.2, and retimes the fold with H* live.'),
+            'reopen_rule': ('Reopens if F55b fails, its verdict is not F55_CLOSED_*, its live worst r_h exceeds 33/50, '
+                            'or Z3 finds a 4M WU block over 1.2x H* at D = 2,200,000 WU.'),
+            'checks': checks, 'failed': failed, 'status': 'FAIL' if failed else 'PASS'}
+
+
 DISPOSITIONS = {
     'F33': {'resolved_by': 'specs/drafts/sit_bip_0501_r9_3_account_multi_input_statement.py#R9.3-3',
             'check': f33_disposition},
     'F44': {'resolved_by': 'specs/drafts/sit_bip_0501_r9_9_tau16_opening_budget.py + r9_18 (ChaCha12)',
             'check': f44_disposition},
+    'F55': {'resolved_by': ('implementation/redteam/sit_bip_0501_r10_f55b_column_fold_reprice_closure.py '
+                            '(Red-Team T2003) at specs/drafts/sit_bip_0501_r10_2_robust_margin_reprice.py D = 2,200,000 WU'),
+            'check': f55_disposition},
 }
 for _k in RETIRED:
     DISPOSITIONS[_k] = {'resolved_by': 'retired target; live SR-1H is VOLE-in-the-head (R9/R9.1/R10)',
@@ -329,6 +411,12 @@ def main():
             hits = sorted(name for name, t in texts.items() if rx.search(t))
             rows.append({'key': tag, 'kind': 'TAG', 'redteam_file': p.name,
                          'citing_drafts': hits, 'cited': bool(hits)})
+
+    # F55b (r10_f55b_...) carries tag F55b, a distinct Red-Team file; it is cited by this ledger only
+    # (excluded from the scan) and so appears as uncited F55b. It is the closure audit, not a finding.
+    closure_only = {'F55b': F55B.name}
+    rows = [r for r in rows if not (r['key'] in closure_only and r['redteam_file'] == closure_only[r['key']] and not r['cited'])] + \
+        [r for r in rows if r['key'] in closure_only and r['redteam_file'] == closure_only[r['key']] and r['cited']]
 
     uncited = {r['key']: r['redteam_file'] for r in rows if not r['cited']}
     new_uncited = sorted(set(uncited) - set(EXPECTED_UNCITED))
@@ -369,7 +457,7 @@ def main():
     for k, v in dispositions.items():
         kinds.setdefault(v.get('kind', '?'), []).append(k)
     out = {
-        'spec': 'SIT-BIP-0501 Red-Team citation ledger v3',
+        'spec': 'SIT-BIP-0501 Red-Team citation ledger v4b',
         'consensus_bytes': 0,
         'redteam_files': len(rt_files),
         'drafts_scanned': len(drafts),
@@ -379,6 +467,7 @@ def main():
         'findings_path_only': len(rows) - len(tag_rows),
         'cited': sum(1 for r in rows if r['cited']),
         'uncited': dict(sorted(uncited.items())),
+        'closure_audits_excluded': closure_only,
         'dispositions': dispositions,
         'disposition_kinds': {k: sorted(v) for k, v in kinds.items()},
         'closed_by_disposition': closed,
@@ -391,9 +480,8 @@ def main():
                   'n_citing': len(r['citing_drafts']),
                   'last_citing_draft': r['citing_drafts'][-1] if r['citing_drafts'] else None}
                  for r in rows],
-        'next_action': ('F55 is the only open SR-1 finding: re-time the column fold in the same run as H* and show the '
-                        'remaining receiver work fits R10.2 D = 2,200,000 WU, or obtain a Red-Team withdrawal. '
-                        'v3 dispositions are text/arithmetic checks; Red-Team may contest any of them.'),
+        'next_action': ('0 SR-1 Red-Team findings open in this ledger. SR-1 leaves UNDER_REVIEW only on Red-Team sign-off; '
+                        'T-0501-RH (consumer-host r_h) remains the external timing gate. Red-Team may contest any disposition.'),
         'fails': fails,
         'status': 'FAIL' if fails else 'PASS',
         'runtime_s': round(time.time() - T0, 2),
@@ -402,15 +490,17 @@ def main():
         sorted(uncited), new_uncited, now_cited, closed, open_findings))
     print(json.dumps(out, indent=1, sort_keys=True, default=str))
     if fails:
-        print('FAIL: 0501-ledger v3 | ' + ' ; '.join(fails))
+        print('FAIL: 0501-ledger v4b | ' + ' ; '.join(fails))
         return 1
     f33 = dispositions.get('F33', {})
     c = f33.get('r93_counts', {})
-    f44 = dispositions.get('F44', {}).get('carry_ns', {})
-    print('PASS: 0501-ledger v3 | %d Red-Team files -> %d findings | %d cited, %d uncited | closed %d %s | open %d %s | '
-          'retired-target %s (live drafts %d, FRI 0) | F44 carry %s >= %s ns | F33 honest %d/%d | %.2f s' % (
-              len(rt_files), len(rows), out['cited'], len(uncited), len(closed), closed, len(open_findings), open_findings,
-              sorted(RETIRED), len(live), f44.get('charged'), f44.get('f43_measured'),
+    f55 = dispositions.get('F55', {})
+    fl = f55.get('f55b_live', {})
+    print('PASS: 0501-ledger v4b | %d Red-Team files -> %d findings | %d cited, %d uncited | closed %d | open %d %s | '
+          'F55 via F55b %s: r_h worst %s vs cap 0.66, margin %s bp, fold x%s, mu_holds %s | F33 honest %d/%d | %.2f s' % (
+              len(rt_files), len(rows), out['cited'], len(uncited), len(closed), len(open_findings), open_findings,
+              f55.get('f55b_verdict'), fl.get('r_h_worst'), fl.get('margin_bp_to_cap'),
+              fl.get('fold_slowdown_factor_cap_covers'), fl.get('mu_holds'),
               c.get('honest_accept', 0), f33.get('fixtures', 0), time.time() - T0))
     return 0
 

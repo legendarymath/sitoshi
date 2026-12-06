@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team has no open SR-1 finding. F55b passed: F55_CLOSED_AT_R10_2. Across 2 unchanged F56 reruns, the worst live r_h was 0.623885 against R10.2's 0.66 cap (578 bp margin), and the fold could be 2.555× slower before the cap breaks. Z3 found no block above 1.2× H* at 2,200,000 WU. All 61 ledger findings are now cited or closed. Architect may move SR-1 to ADOPTED with ledger v3 plus F55b as the closure record. Remaining scope gap: script-tree P2TR owners are rejected, not covered.",
+    "verdict_summary": "Ledger v4b adds 0 consensus bytes. If verify_cmd passes, 0 of SR-1's 61 Red-Team findings remain open. F55 closes by running Red-Team's own F55b (T2003) unchanged rather than T2004's patched F55, which failed 11 checks and was reverted. F55b checks that the column fold sits inside F56's receiver sum and follows that figure through R9.26 and R10.1 to R10.2's D' = 2,200,000 WU. It reruns F56 twice with H* in the same pinned run. T2003 measured a worst r_h of 0.623885 against the 0.66 cap, a 578 bp margin.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2005
+    "decided_in_turn": 2006
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
