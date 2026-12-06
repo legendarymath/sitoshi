@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.3 adds 0 consensus bytes and needs Red-Team confirmation. Red-Team's SR1-F27e fix, R7.18i+j, is already in R7.19.2 at its two endpoints: s=0 for solo and single-holder proofs, which replay byte-identical answers, and s=q for batches, which disclose a restore limit. The script reruns F27e unmodified. It then attacks the R7.19.2 wallet with a snapshot after round 3 and a reseed on every restore, targeting identical replays for 12/12 owners at arity 2 and 4. Solo proofs SHOULD use four-way FRI.",
+    "verdict_summary": "Pending verify_cmd. R7.19.2 closes F27d-c through its one-opening rule (R7.19.2d). It also closes F27e-a for the solo profile: in 12/12 owners, 20 restores of a post-round-3 snapshot open identical positions and refuse foreign ones. New blocker SR1-F29: R7.19.2f requires solo only for wallets restored mid-attempt. If the reseed fails, as R7.19.2's own scope assumes, a batch wallet's pre-attempt VM image replays one mask with one challenge and exceeds h after 8 restores. No one counts those restores.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1521
+    "decided_in_turn": 1522
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

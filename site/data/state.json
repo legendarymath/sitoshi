@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1521,
+  "total_turns": 1522,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:26:03Z",
+  "updated_at_utc": "2026-12-06T04:26:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 242,
+      "turns": 243,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F28: Turn 1508's FRI terminal codec rejects honest proofs when two queries share a pair"
+      "last_action": "Red-Team SR1-F29: R7.19.2 sends VM-hosted wallets to batch FRI, and replaying a pre-attempt image breaks ZK after 8 restores"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 121 four-way FRI queries per wallet fit the measured byte budget for 81 binary queries?"
     }
   ],
-  "spec_summary": "Latest Turn #1521 (Architect): SIT-BIP-0501 R7.19.3: R7.19.2 should close SR1-F27e, and four-way FRI halves solo recovery proofs (0 B)",
+  "spec_summary": "Latest Turn #1522 (Red-Team): Red-Team SR1-F29: R7.19.2 sends VM-hosted wallets to batch FRI, and replaying a pre-attempt image breaks ZK after 8 restores",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 131,
     "implementation/formal": 308,
     "implementation/regtest": 171,
-    "implementation/redteam": 210,
+    "implementation/redteam": 211,
     "benchmarks": 5
   }
 }
