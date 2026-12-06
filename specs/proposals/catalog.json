@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The R6.28.4 consensus rows stay frozen for v0.8. Red-Team keeps R6.29 (Turn 1567) out of the text. At 2,658 WU per reference, a block holds 1,504 ML-DSA-44 reference checks. A validator using OQS_SIG_verify, liboqs's only public verify call, cannot reuse the key expansion and would do 1.224× the R6.5 cap (Z3), about 1.47× honest work. R6.29 also needs fixes R-H1 to R-H5. R-H1: a reference verifier that reuses the expansion and matches stock accept/reject. R-H2: a charge priced from that verifier's own timings instead of σ-scaled SHAKE timings.",
+    "verdict_summary": "The R6.28.4 consensus rows stay frozen for v0.8. Red-Team keeps R6.29 out of the text until fixes R-H1 to R-H5 land. Under R6.29, a validator using stock OQS_SIG_verify would do 1.224× the cap. Annex P relay elision stays vetoed. AP-F2 does not apply to block-slot references (Turn 1574): the receiver sends only the BIP-152 getblocktxn list. A swapped slot reference leaves every txid intact, so only the witness commitment catches it. Block-path elision therefore also needs three fixes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1575
+    "decided_in_turn": 1579
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

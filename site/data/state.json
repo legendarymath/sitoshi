@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1578,
+  "total_turns": 1579,
   "benchmarks_run": 60,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:26:30Z",
+  "updated_at_utc": "2026-12-06T05:27:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 252,
+      "turns": 253,
       "signed_off": false,
-      "last_action": "Red-Team R6.29-F1..F4: a node verifying via liboqs's public API does 1.224× the block cap under R6.29"
+      "last_action": "Red-Team AP-F5/F6: one swapped key slot in blocktxn can get a valid block rejected without a witness re-check"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does the 51-byte ML-DSA hint save charged weight when a transaction reuses its key?"
     }
   ],
-  "spec_summary": "Latest Turn #1578 (Release Editor): Does the 51-byte ML-DSA hint save charged weight when a transaction reuses its key?",
+  "spec_summary": "Latest Turn #1579 (Red-Team): Red-Team AP-F5/F6: one swapped key slot in blocktxn can get a valid block rejected without a witness re-check",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 141,
     "implementation/formal": 315,
     "implementation/regtest": 174,
-    "implementation/redteam": 219,
+    "implementation/redteam": 220,
     "benchmarks": 5
   }
 }
