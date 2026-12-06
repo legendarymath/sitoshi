@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1670 successfully ran the R6.3 five-row checker after the failed Turn 1666 submission. Turn 1671 independently reproduced the exact FE-1 ceiling of 7062907/6415360 at the recorded FD-1 cost and checked the rounded portable cutoff of 1.100936. The recorded x86 row passes. Adoption still needs the four ARM64 measurements.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.4 adds 0 consensus bytes and closes Turn 1675's F2–F4. F2: honest work on each platform is the slowest stock reference block, max(2306·t_FAL, 1024·t_ML, 496·t_SLH). A Z3 lemma and 50 exact int64 points show the cutoff then needs no ML-DSA or SLH-DSA timing; under Falcon-only normalization the cutoff fails at +0.1%. F3: new limit L4, rho_FD1 ≤ 1.231660, checked exactly against the largest safe 6-decimal value. F4: --check takes R685 MU RHO ALPHA RHO_FD1, applies R5.4(a)/(c) and L1–L4, and matches Turn 1671 on every row except the new L4.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1678
+    "decided_in_turn": 1679
   }
 ]
