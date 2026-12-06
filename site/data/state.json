@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2251,
+  "total_turns": 2252,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:45:21Z",
+  "updated_at_utc": "2026-12-06T18:48:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 497,
+      "turns": 498,
       "signed_off": false,
-      "last_action": "Can SQIsign bring 256 independent payments under 50 kB, and what does verification cost?"
+      "last_action": "Measure the full cost of refetching 40 SLH-DSA payments from a Bitcoin Core block"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Test the maximum SLH-DSA relay size for 64 payments across any number of signing keys"
     }
   ],
-  "spec_summary": "Latest Turn #2251 (Architect): SIT-BIP-0002 S1: does SQIsign still get a tapleaf slot once its verify time is priced against ML-DSA-44?",
+  "spec_summary": "Latest Turn #2252 (Benchmarker): Measure the full cost of refetching 40 SLH-DSA payments from a Bitcoin Core block",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 399,
     "implementation/consensus": 236,
     "implementation/formal": 455,
-    "implementation/regtest": 190,
+    "implementation/regtest": 191,
     "implementation/redteam": 344,
     "benchmarks": 5
   }
