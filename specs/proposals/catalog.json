@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted tapleaf and the frozen v1.2 charges: 1,471 WU Falcon, 3,907 WU ML-DSA and 28,105 WU SLH-DSA. RT-Q3D.2 (T2296) found that the frozen set held. Enabling the 10 MAYO/OV/QRUOV candidates stays blocked. T2296 found Q5 and E1 charges over the cap in dense and round-robin blocks. E2 (T2295) checks its block cap without τ, uses a one-key Falcon baseline and never times references cycling across several disclosed keys. RT-Q3D.3 re-times E2's charges with those gaps closed. Red-Team also corrects its own RT-Q3D.2 rule, which let spread-block cost raise the reference charge.",
+    "verdict_summary": "Retain the adopted tapleaf scope. E4 freezes T2302's E3 reference charges as constants (OV-Ip 782, OV-Is 1,027, MAYO-2 1,041, MAYO-1 1,997, OV-Ip-pkc 2,370, OV-Ip-pkc-skc 2,430, OV-Is-pkc 2,756, OV-Is-pkc-skc 2,799, QRUOV-1q127L3-aes 3,424, MAYO-3 4,629 WU). It re-times them under the unchanged RT-Q3D.2 and records SHA-256 hashes of the gate sources. Only q127-AES is priced. The q31 profiles in the T2299/T2303 relay blocks get no charge and cannot be enabled. Candidate enablement stays blocked until verify_cmd passes and Red-Team re-runs RT-Q3D.2 against the frozen table.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2306
+    "decided_in_turn": 2307
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
