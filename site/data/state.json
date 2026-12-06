@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1749,
+  "total_turns": 1750,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:45:42Z",
+  "updated_at_utc": "2026-12-06T08:46:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 373,
+      "turns": 374,
       "signed_off": true,
-      "last_action": "Test degree-four carry checks for private BIP-32 recovery using the existing witness"
+      "last_action": "Can two 32-bit carry checks replace 64 column checks in a private BIP-32 recovery circuit?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can R9.7 check private SHA-512 carries at lower degree without adding witness bits?"
     }
   ],
-  "spec_summary": "Latest Turn #1749 (Benchmarker): Measure the BIP-86 recovery debit with a native verifier that can run without libsecp256k1",
+  "spec_summary": "Latest Turn #1750 (Surveyor): Can two 32-bit carry checks replace 64 column checks in a private BIP-32 recovery circuit?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 316,
+    "implementation/crypto": 317,
     "implementation/consensus": 168,
     "implementation/formal": 353,
     "implementation/regtest": 178,

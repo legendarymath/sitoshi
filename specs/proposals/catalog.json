@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1743 measured 195,590 modeled witness bits for R9.7 with the inner digest private, within the 212,870-bit comparison budget. It checked 31,120 carry-column cases and rejected 96 of 96 carry mutations. The published timing budget was calibrated on degree-2 checks. F36 remains open pending a serialized payment-bound proof and a complete native verification time.",
+    "verdict_summary": "Turn 1746 verified the degree-four carry equations on the existing R9.7 witness. At arity eight, the resident kernel measured 80.34 ns per column against 134.54 ns for the earlier equations. Those timings cover one component. The submitted Goldilocks circuit has a separate cost model and awaits RunPod verification. F36 remains open pending independent verification of a serialized payment-bound proof and measurement against the block CPU allowance.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1748
+    "decided_in_turn": 1750
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
