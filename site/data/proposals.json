@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2044 verified the 1,636 WU model at the fixed port-reopen threshold. Turn 2043 measured a 1,631 WU minimum under its archive-plus-live margin policy. The supplied record still lacks a FE1-G2 release verdict. The submitted benchmark times complete stock-format Falcon verification on one host and provides no independent measurement of FE-1 disclosure decoding or mixed-block cost.",
+    "status": "ADOPTED",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.8 adopts FE-1 (tapleaf 0xc4) at C_FE = 1,636 WU, which is 1602 + ⌈1.5·G_MIX/α⌉. It runs Red-Team's two release scripts unchanged and in sequence. FE1-G2 must print FE1_G2_RELEASED_REDTEAM_SIGNS_OFF_AT_1636 with c_req ≤ 1,636 and d_max ≤ G_MIX. R6.6 must print ADOPT_FE1_REDTEAM_RELEASED, with R666 releasing, ledger v6 exiting 0 and live U ≤ 145,706 ps. Z3 must show that no 4M-WU mix of FE-1, Falcon at 1,468 WU and any class priced at α per WU exceeds LIM. B*, B_ALLOW, E and S_FROZEN are unchanged, and ledger v6 is not edited.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2052
+    "decided_in_turn": 2054
   }
 ]
