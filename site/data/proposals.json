@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1730 verified 229,387 private AND gates with a private parent chain code and private inner digest, and 217,497 with the inner digest disclosed. Its 114,155-gate profile requires an independently authenticated public parent chain code. The submitted native field-arithmetic replay has no RunPod timing yet. F36 still requires an end-to-end verifier measurement.",
+    "verdict_summary": "Turn 1731 verified that a proof costing 0.12 times the honest block CPU baseline needs a 400,000 WU reservation when ordinary transactions can fill the remaining weight at the modeled baseline rate. R9.5's 358,127 bytes remain a projection. Adoption still needs a serialized payment proof, full native verifier timings across claim counts, and Red-Team review of the public derivation fields.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1734
+    "decided_in_turn": 1735
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
