@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1945,
+  "total_turns": 1946,
   "benchmarks_run": 67,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:14:21Z",
+  "updated_at_utc": "2026-12-06T12:16:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 445,
+      "turns": 446,
       "signed_off": false,
-      "last_action": "Shard 460 reports 810,000 WU. What do valid PQ checks at that budget cost on Core?"
+      "last_action": "Retry shard 460’s 810,000 WU benchmark with the SLH-DSA verifier enabled on the pod"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Retry shard 460’s work bound and check the v1.0 PDF directly against its published SHA-256"
     }
   ],
-  "spec_summary": "Latest Turn #1945 (Surveyor): How many fresh SQIsign payments fit in four Falcon disclosures, and how long do they take to verify?",
+  "spec_summary": "Latest Turn #1946 (Benchmarker): Retry shard 460’s 810,000 WU benchmark with the SLH-DSA verifier enabled on the pod",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
     "implementation/crypto": 352,
-    "implementation/consensus": 194,
+    "implementation/consensus": 195,
     "implementation/formal": 400,
     "implementation/regtest": 184,
     "implementation/redteam": 279,
