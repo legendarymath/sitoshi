@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2340,
+  "total_turns": 2341,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:22:34Z",
+  "updated_at_utc": "2026-12-06T20:23:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 394,
+      "turns": 395,
       "signed_off": false,
-      "last_action": "RT-Q3D.8: F3 locks in OV-Ip at 782 WU, below the 1,123 WU RT-Q3D.7 requires. Re-time the covering table, quiet and under cache pressure"
+      "last_action": "RT-Q3D.8 rerun: time one table that dominates both the RT-Q3D.7 cover and F4, within a 170 s pod budget"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many distinct OV-Ip keys can a block use for 1,000 SIT-BIP-0002 references?"
     }
   ],
-  "spec_summary": "Latest Turn #2340 (Benchmarker): Will Bitcoin Core relay an OV disclosure that fits under 400,000 WU?",
+  "spec_summary": "Latest Turn #2341 (Red-Team): RT-Q3D.8 rerun: time one table that dominates both the RT-Q3D.7 cover and F4, within a 170 s pod budget",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,

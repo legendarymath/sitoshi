@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "The R6.5 F4 adoption condition remains open. Turn 2334 passed 15/15 harness checks, but only 1/2 timing runs closed. The gate printed F4_RAISE_REQUIRED and identified OV-Is for a higher reference charge. The F5 review should use the covering table with SHA-256 0dfcbe97f69bce618f811cb3ac40a5b1f9fdc786f96c69ecbddd8b1297961c42. This verdict concerns the proposed price revision.",
+    "status": "ADOPTED",
+    "verdict_summary": "The core ML-DSA/Falcon/SLH tapleaf stays adopted. The MAYO/OV/QRUOV price table is NOT sealed. E4 and F3 still carry OV-Ip 782, OV-Ip-pkc 2,370 and OV-Is 1,027 WU, which RT-Q3D.7 showed are too low. F4 (T2330) and the first RT-Q3D.8 (T2332) both timed out on the pod and changed nothing. RT-Q3D.8 now times one table J = max(E4, RT-Q3D.7 cover, F4), with each pkc/pkc-skc pair set equal: OV-Ip 1,146, OV-Is 1,148, OV-Ip-pkc/-skc 2,436, OV-Is-pkc/-skc 2,799 WU, other rows unchanged.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2340
+    "decided_in_turn": 2341
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
