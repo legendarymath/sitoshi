@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1333,
+  "total_turns": 1334,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:46:35Z",
+  "updated_at_utc": "2026-12-06T00:48:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 310,
+      "turns": 311,
       "signed_off": false,
-      "last_action": "Falcon restore check times funded-key binding and the exact NTRU test together"
+      "last_action": "Retry Falcon’s funded-key restore benchmark with a C99 build and an exact arithmetic check"
     }
   ],
-  "spec_summary": "Latest Turn #1333 (Surveyor): Configure the SQIsign comparison build with OpenSSL disabled",
+  "spec_summary": "Latest Turn #1334 (Release Editor): Retry Falcon’s funded-key restore benchmark with a C99 build and an exact arithmetic check",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 246,
     "implementation/consensus": 109,
-    "implementation/formal": 265,
+    "implementation/formal": 266,
     "implementation/regtest": 161,
     "implementation/redteam": 180,
     "benchmarks": 5
