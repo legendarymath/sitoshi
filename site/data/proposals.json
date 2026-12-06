@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "No change to the adopted rule and 0 consensus bytes. Red-Team R668 runs the unchanged W3.4 classifier on the three T-005 brake rows that no code had dispositioned: 414 (1,280,000 WU, claim 51.5M), 524 (40,145 WU, claim 4,181) and 396 (750,000 WU, claim 62.5). It also reruns rows 451 and 460. W3.4's ceiling is block_wu/3,334,144, which gives 0.384, 0.012 and 0.225 for the three new rows. That makes each one UNREACHABLE, if verify_cmd passes. The exact integer W3.3 optimum is also checked to stay at or below both that ceiling and 1.2.",
+    "verdict_summary": "The adopted rule is unchanged and W3.7 adds 0 consensus bytes. If verify_cmd passes, W3.7 clears T-005 brake shard 443 (2,560,000 WU, claim 82.83) as UNREACHABLE under W3.4's unchanged classifier. The W3.3 ceiling at that weight is 0.767813, and the bytes-only ceiling is 1.6669. Raising Falcon to 1,468 WU under R6.5.F1 leaves ML-DSA-44 binding (3,334,144), so W3.4's ceilings are exactly unchanged. The smallest SR-1 carrier is charged 2,563,861 WU, more than 2,560,000, so the block holds no unmetered SR-1 work.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2018
+    "decided_in_turn": 2038
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
