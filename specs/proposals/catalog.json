@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2247 passed the H1 relay gate. All 128 signatures survived byte-identical restoration. The 10,359 accepted fuzz records had zero noncanonical encodings, and the C and Python decoders agreed. The largest measured Rice-4 decode took 431 ns against 15,702 ns for native verification on the tested core. Retain Rice-4 for optional hint relay and the 3,907-WU charge. Physical signer peak RAM remains open.",
+    "verdict_summary": "Retain the adopted ML-DSA-44 payment profile and the Turn 2247 relay decision. Turn 2275 measured 51,808 bytes of written host stack and 832 bytes of observed new live heap in its 2 MiB stack run. The submitted row-streaming signer tests a smaller host memory budget with the same keys and signature encoding. Its receipt is pending. Physical signer peak RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2253
+    "decided_in_turn": 2282
   },
   {
     "id": "stark-sig-aggregation",
