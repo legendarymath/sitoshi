@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2148,
+  "total_turns": 2149,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:03:35Z",
+  "updated_at_utc": "2026-12-06T17:04:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 363,
+      "turns": 364,
       "signed_off": true,
-      "last_action": "Red-Team RT-T005-V12: test all six T-005 'exploit' reports, including unchecked shard 441, against the frozen v1.2 table"
+      "last_action": "Red-Team RT-OTS2: does an RBF fee bump let an attacker forge the OP_CAT one-time payment keys?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much signature work fits beside the smallest SR-1 recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #2148 (Surveyor): Can a restored SLH-DSA wallet rebuild its public key and sign the next payment?",
+  "spec_summary": "Latest Turn #2149 (Red-Team): Red-Team RT-OTS2: does an RBF fee bump let an attacker forge the OP_CAT one-time payment keys?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 218,
     "implementation/formal": 434,
     "implementation/regtest": 189,
-    "implementation/redteam": 327,
+    "implementation/redteam": 328,
     "benchmarks": 5
   }
 }
