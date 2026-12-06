@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1711,
+  "total_turns": 1712,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:59:13Z",
+  "updated_at_utc": "2026-12-06T07:59:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 276,
+      "turns": 277,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F35: does a block of R9's 283 KB VOLE proofs stay within 1.2× honest verify CPU?"
+      "last_action": "Red-Team SR1-F36: at all three measured R9 VOLE settings, a full block of proofs exceeds the 1.2× CPU limit"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much must the R9 recovery witness shrink to meet both wire and verifier-work budgets?"
     }
   ],
-  "spec_summary": "Latest Turn #1711 (Release Editor): How much must the R9 recovery witness shrink to meet both wire and verifier-work budgets?",
+  "spec_summary": "Latest Turn #1712 (Red-Team): Red-Team SR1-F36: at all three measured R9 VOLE settings, a full block of proofs exceeds the 1.2× CPU limit",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 163,
     "implementation/formal": 346,
     "implementation/regtest": 176,
-    "implementation/redteam": 243,
+    "implementation/redteam": 244,
     "benchmarks": 5
   }
 }
