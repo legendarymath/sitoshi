@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. Turn 1572 measured the fixed 51-byte hint on 1,024 fresh keys. Its 33-byte wire saving produced a first-use charge increase of 350–472 WU across eight paired rounds under the tested pricing rule. The unpadded candidate awaits a separate native replay.",
+    "verdict_summary": "Retain stock ML-DSA-44. Turn 1572 closed the native timing question for the fixed 51-byte hint on the tested build. It saved 33 signature bytes, but its measured floors were 4,323–4,445 WU against a 3,973 WU stock first-use charge. All eight paired runs erased the wire saving after CPU pricing. The compact encoding remains experimental.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1577
+    "decided_in_turn": 1578
   },
   {
     "id": "stark-sig-aggregation",
