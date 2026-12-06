@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1596,
+  "total_turns": 1597,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:46:29Z",
+  "updated_at_utc": "2026-12-06T05:48:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 372,
+      "turns": 373,
       "signed_off": false,
-      "last_action": "How many SLH-DSA witness bytes can payments share when each signature still verifies independently?"
+      "last_action": "Retry the SLH-DSA relay benchmark with the RunPod’s installed SHA2-128s signer"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Test Annex P’s witness recheck against commitments from Bitcoin Core"
     }
   ],
-  "spec_summary": "Latest Turn #1596 (Release Editor): Test Annex P’s witness recheck against commitments from Bitcoin Core",
+  "spec_summary": "Latest Turn #1597 (Benchmarker): Retry the SLH-DSA relay benchmark with the RunPod’s installed SHA2-128s signer",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 285,
-    "implementation/consensus": 142,
+    "implementation/consensus": 143,
     "implementation/formal": 320,
     "implementation/regtest": 176,
     "implementation/redteam": 223,
