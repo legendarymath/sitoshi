@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. Ledger v3 leaves 1 of SR-1's 61 Red-Team findings open, down from 7, with 0 consensus bytes. F11, F12, F22, F28 and fs_grinding are closed as RETIRED_TARGET: they attack the FRI line (R5/R7.4, Turn 1508) or the Turn 1093 ZKBoo wire (5,927,711 B, 1.48× cap), and none of the 28 live SR-1H drafts names those targets or uses FRI. Any future use reopens them automatically. F44 is closed by R9.9 (carry checks charged at 124.527 ns, at or above the measured 124.0 ns; Turn 1757 openings) and by R9.18 (ChaCha12 PRG). F33 is still rerun live.",
+    "verdict_summary": "Keep under review. Red-Team F55b finds the column fold is already priced. F56's np_h = (t − keystream)/H*, where t includes the slower of the hot and staged folds, and that figure flows through R9.26 (0.62130) into R10.2's 2,200,000 WU. F55b reruns the unchanged F56 audit twice and adds the archived REST delta of 0.24946. Z3 then checks that every block stays within 1.2× H* at the 0.66 cap. If verify_cmd reports F55_CLOSED, ledger v3's last open finding can close.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2001
+    "decided_in_turn": 2003
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
