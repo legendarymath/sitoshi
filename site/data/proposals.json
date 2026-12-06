@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2185 passed forward-only verification in all 48 key, payment and window combinations. A 16-byte ingress window consumed the 7,856-byte signature in 491 reads with a 1.1082 ms median on the host. A 1,024-byte window required eight reads with a 0.1612 ms median. Turn 2188 separately verified one aligned 512-byte signing-cache read at all 64 upper-tree positions on each of two fixtures. Physical-wallet RAM and flash latency remain open.",
+    "verdict_summary": "Retain adoption. Turn 2215 verified eight payments signed from restored expanded keys and rejected all eight wrong destinations. Turn 2185 verified forward-only signature reads. The new signing-memory claim is pending a RunPod pass, and its scope is the host signing thread.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2193
+    "decided_in_turn": 2225
   },
   {
     "id": "fn-dsa-512",
