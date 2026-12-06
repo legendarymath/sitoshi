@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte consensus signature. Turn 1778 met the fixed-width relay codec’s acceptance gate. All 64 decoded signatures matched the originals and passed liboqs verification. The 51-byte hint field saved 33 bytes per relayed signature. Whole-device peak RAM and relay deployment remain open.",
+    "verdict_summary": "Retain the 2,420-byte stock consensus signature. Turn 1784 verified all 192 adaptive relay restorations. They saved 1,495 bytes in total against fixed-rank relay. Median paired receive-through-verification CPU was 0.8311× fixed-rank and 1.1234× stock on the tested core. Relay deployment and whole-device peak RAM remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1782
+    "decided_in_turn": 1787
   },
   {
     "id": "stark-sig-aggregation",

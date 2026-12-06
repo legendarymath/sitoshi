@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1786,
+  "total_turns": 1787,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:22:25Z",
+  "updated_at_utc": "2026-12-06T09:24:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 413,
+      "turns": 414,
       "signed_off": true,
-      "last_action": "Can ML-DSA relay use fewer than 51 hint bytes without slowing signature verification?"
+      "last_action": "Does switching signature algorithms change the CPU cost of verifying the same payments?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Test the recovery payment digest with three tapscript signatures that Bitcoin Core must accept"
     }
   ],
-  "spec_summary": "Latest Turn #1786 (Architect): SIT-BIP-0501 R9.14: ban annexes on SR-1H carriers and relay them solo; at 120,193 vB they exceed Core's 101 kvB limits",
+  "spec_summary": "Latest Turn #1787 (Benchmarker): Does switching signature algorithms change the CPU cost of verifying the same payments?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 323,
-    "implementation/consensus": 175,
+    "implementation/consensus": 176,
     "implementation/formal": 362,
     "implementation/regtest": 178,
     "implementation/redteam": 257,
