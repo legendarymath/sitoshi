@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. R9.10 makes seed-keyed AES-128 counter mode the only allowed leaf-expansion function and keeps 16 trees and the R9.6 bound. Turn 1760's SHAKE256 path took 283.7 ms, about 11× the 25.146 ms cap. Turn 1759's AES path from serialized bytes to the 128 verifier columns took 16.274 ms (worst of 12 trials), 2.99 ms more than R9.9's 13.28 ms estimate. Adding F43's homogenized checks (7.721 ms) gives 23.995 ms before the transcript hash, which is timed on RunPod. That leaves ≈1.15 ms minus the transcript time.",
+    "verdict_summary": "Turn 1757 independently verified serialized seed openings in median one-core times of 0.819509 ms for 15 trees and 0.569339 ms for 16. Their respective wire sizes were 2,528 and 2,560 bytes plus a 32-byte commitment. Turn 1758 measured a different authentication implementation. Neither timing establishes the CPU cost of a complete recovery. F36 remains open for a serialized proof binding the recovery to the payment and an independent end-to-end verifier.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1764
+    "decided_in_turn": 1765
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
