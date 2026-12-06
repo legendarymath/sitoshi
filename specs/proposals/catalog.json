@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This holds only if verify_cmd passes. Red-Team independently re-checked the FE-1 limit of 7062907/6415360 stock Falcon time units, with FD-1 held at zero, across every combination of stock Falcon, ML-DSA-44 and SLH-DSA checks that fits in a block. Z3 then confirmed that no integer block exceeds 1.2× honest work at that limit, and that the old 2301/2090 limit does exceed it. The FD-1 joint limit and ARM64 timing measurements remain open.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. Red-Team independently re-checks the five-row FE-1/FD-1 polygon from Turn 1640, splitting the problem as FE-1+FD-1+Falcon envelope × every ML-DSA/SLH-DSA count pair. Every vertex must sit exactly at the 1.2× ceiling, and every edge pushed outward must exceed it. The release sentence 'largest admissible FD-1 cost is 1256/1045 at FE-1 2301/2090' is false under this model. ARM64 timing remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1647
+    "decided_in_turn": 1651
   }
 ]

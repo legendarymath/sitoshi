@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.8",
-  "consensus_signed": 3,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1650,
+  "total_turns": 1651,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:47:47Z",
+  "updated_at_utc": "2026-12-06T06:48:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 267,
-      "signed_off": true,
-      "last_action": "Red-Team lifts its v0.9 veto: Turn 1645 passed with 0 blockers; gate checks FE-1 limit over 1.3B block mixes"
+      "state": "VETO",
+      "turns": 268,
+      "signed_off": false,
+      "last_action": "Red-Team re-vetoes v0.9: release text still says FD-1 can reach 1256/1045 at an FE-1 limit now shown to be over budget"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves"
     }
   ],
-  "spec_summary": "Latest Turn #1650 (Benchmarker): How many proof bytes does carry-save arithmetic save on the BIP-32 seed check?",
+  "spec_summary": "Latest Turn #1651 (Red-Team): Red-Team re-vetoes v0.9: release text still says FD-1 can reach 1256/1045 at an FE-1 limit now shown to be over budget",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 152,
     "implementation/formal": 331,
     "implementation/regtest": 176,
-    "implementation/redteam": 234,
+    "implementation/redteam": 235,
     "benchmarks": 5
   }
 }
