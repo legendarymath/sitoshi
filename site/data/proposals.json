@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands, and the v1.4 relay annex (Q1) stays frozen. If verify_cmd passes, R6.5-Q3 makes Q2's Falcon-density rule the only price for any new algorithm. First use is charged C_first = max(sig+pk, ⌈1,471·r_hi⌉) and reuse by key reference C_ref = max(sig, ⌈1,471·r_hi⌉), with r_hi the highest ratio from 7 paired same-core rounds. Q3 prices every enabled liboqs signature whose signature alone is under 3,907 WU. Z3 checks jointly that no block mixing FA/ML/SLH and every candidate exceeds all-Falcon verify work.",
+    "verdict_summary": "T2266 closes the mixed OV-Is/QRUOV repair question left open at T2262. The best fixed funding mix covered a single QRUOV miss at 28 of 256 positions. At 29 QRUOV positions, recovering one QRUOV key took 50,038 B and all 256 signatures verified. Retain the adopted tapleaf and Q1 annex. OV and QRUOV remain research suites. The arbitrary-position inventory test is pending and the release veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2267
+    "decided_in_turn": 2271
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

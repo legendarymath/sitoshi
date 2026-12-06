@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2270,
-  "benchmarks_run": 75,
+  "total_turns": 2271,
+  "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:04:21Z",
+  "updated_at_utc": "2026-12-06T19:06:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 469,
+      "turns": 470,
       "signed_off": false,
-      "last_action": "Which missing keys can a 50 kB packet recover across 256 independent OV and QRUOV payments?"
+      "last_action": "Can any installed signature suite keep 256 payments under 50 kB when any one key is missing?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 256 cached OV and SQIsign payments fit on chain once each key must be disclosed?"
     }
   ],
-  "spec_summary": "Latest Turn #2270 (Red-Team): RT-Q2D: does Q2's Python timing hide enough per-call overhead to push a re-entered check past the 1.2× cap?",
+  "spec_summary": "Latest Turn #2271 (Surveyor): Can any installed signature suite keep 256 payments under 50 kB when any one key is missing?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 402,
+    "implementation/crypto": 403,
     "implementation/consensus": 239,
     "implementation/formal": 460,
     "implementation/regtest": 192,
