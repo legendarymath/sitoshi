@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2289 extends the host restore evidence. For 16 public seeds, a 16,384-byte guarded implementation reproduced every byte of the 1,312-byte public key and 2,560-byte expanded secret key, then passed native signature checks outside the guard. The 8 KiB receiving-key test awaits its own receipt. HD seed derivation, physical-device RAM and signer leakage remain open.",
+    "verdict_summary": "Turn 2289 verified seed-to-key restoration for 16 public fixtures. From each 32-byte ML-DSA seed, the guarded implementation reproduced all 1,312 public-key bytes and 2,560 secret-key bytes from liboqs on a 16,384-byte host stack. Its total restore CPU time was 11.938635 times native key generation. Turn 2282 verified signing and Turn 2284 verified public self-check in separate guards. HD derivation, the composed wallet memory budget, physical-device RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2292
+    "decided_in_turn": 2293
   },
   {
     "id": "stark-sig-aggregation",
