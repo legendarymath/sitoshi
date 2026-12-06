@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1971 passed the calibrated x86 general-register signer test on 64 payment digests with stock liboqs interoperability in both directions. The signing observations include writes 44,536 bytes below stack top. Verification reached 4,800 bytes and took 0.0768055 ms at the median. The timed path used prefetched entropy. Target-device signing latency, total device RAM and physical leakage remain open.",
+    "verdict_summary": "Turn 1972 replayed 256 valid Falcon-padded-512 payment signatures. The word reader was faster in all 32 paired rounds, with median decoding times of 2,799.22 ns versus 4,563.62 ns for stock. Full verification cost, target-device signing latency, key-generation memory and physical leakage remain separate qualification questions.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1974
+    "decided_in_turn": 1976
   },
   {
     "id": "ml-dsa-44",
