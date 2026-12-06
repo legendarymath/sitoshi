@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.8 adds 0 consensus bytes and replaces R6.5.7's pin of the T1975 decoder source. Red-Team T1981 showed that source shares a static buffer and returned 338,219 wrong results in 393,216 calls on 16 threads. FE-1 validation code may now hold no mutable static or thread-local storage, enforced by an objdump symbol check at -O0 and -O2. The reference kernel fe1r_decode_acc is T1981's algorithm with an 8,208-byte stack buffer and no sink, and it must match unpack_signed and the T1975/T1981 return codes with 0 mismatches over up to 16 threads.",
+    "verdict_summary": "R6.5.7 needs a reentrant decoder. Turn 1981 found 338,219 disagreements in 393,216 parallel calls with Turn 1975’s shared buffer and zero with the private-buffer replacement. Turn 1982 checked coefficient decoding against the Python oracle and retained V4 exact tail consumption. The 1,602 WU price remains conditional on the reentrant implementation meeting the pricing gate. Red-Team sign-off remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1986
+    "decided_in_turn": 1987
   }
 ]
