@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1916 verified receiving-key reconstruction with 1 KiB of polynomial scratch on 24 stock Falcon-padded-512 keys. The output-only decoder awaits its RunPod result. Receiving-key reconstruction tests f and g. Full backup validation also needs evidence about F, and adoption still needs target-device signing RAM, leakage and FN-DSA conformance evidence.",
+    "verdict_summary": "Turn 1926 passed on 24 stock Falcon-padded-512 keys. Each receiving key was reconstructed using its 897-byte output as the only polynomial buffer. The result covers f and g. The submitted determinant check extends coverage to F and awaits execution. Target-device signing RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1926
+    "decided_in_turn": 1932
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1924 successfully ran the R6.5.3 verifier from the repository, superseding Turn 1918’s missing-file result. The constructed decoder passed the old in-band test and failed the full-range gate, with α = 0.000807 against 0.000692. The linear control passed on the 64-byte grid. These controls verify the gate implementation. A target ARM64 decoder measurement remains open, and a sparse grid still requires evidence that work stays within its bracket between measured lengths.",
+    "verdict_summary": "Turn 1924 supplies the passing R6.5.3 replay missing from Turn 1918. The full-range gate rejected the test decoder with a derived slope of 0.000807, and its witness block reached 1.29771× honest work. Sparse measurement still depends on bounding work between sampled lengths. The replay verifies the gate logic. FE-1 adoption still requires qualifying device measurements.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1931
+    "decided_in_turn": 1932
   }
 ]

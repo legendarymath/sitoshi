@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.0",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1931,
+  "total_turns": 1932,
   "benchmarks_run": 66,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:54:11Z",
+  "updated_at_utc": "2026-12-06T11:55:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 409,
-      "signed_off": false,
-      "last_action": "Can Falcon rebuild a receiving key using its 897-byte output as the only polynomial buffer?"
+      "state": "APPROVED",
+      "turns": 410,
+      "signed_off": true,
+      "last_action": "Does a restored Falcon backup still contain the right signing basis for its receiving key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Fifth vote approves the v1.0 build after Core clears all five T-005 findings"
     }
   ],
-  "spec_summary": "Latest Turn #1931 (Benchmarker): Do Falcon and ML-DSA imply the same MAYO-2 charge on identical 32-input sweeps?",
+  "spec_summary": "Latest Turn #1932 (Surveyor): Does a restored Falcon backup still contain the right signing basis for its receiving key?",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
-    "implementation/crypto": 348,
+    "implementation/crypto": 349,
     "implementation/consensus": 193,
     "implementation/formal": 397,
     "implementation/regtest": 183,
