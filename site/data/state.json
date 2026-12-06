@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2235,
+  "total_turns": 2236,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:30:10Z",
+  "updated_at_utc": "2026-12-06T18:31:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 516,
+      "turns": 517,
       "signed_off": false,
-      "last_action": "Test whether 51 bytes is the exact worst-case relay size for an ML-DSA-44 hint"
+      "last_action": "Test a 5,120-byte relay saving for any placement of 64 same-key SLH-DSA payments"
     }
   ],
-  "spec_summary": "Latest Turn #2235 (Red-Team): RT-WRF4: R3 charges 4,864 WU, but its hashing alone needs ≥5,255 WU without SHA-NI. Gate adds unrank cost",
+  "spec_summary": "Latest Turn #2236 (Release Editor): Test a 5,120-byte relay saving for any placement of 64 same-key SLH-DSA payments",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 396,
     "implementation/consensus": 233,
-    "implementation/formal": 451,
+    "implementation/formal": 452,
     "implementation/regtest": 190,
     "implementation/redteam": 341,
     "benchmarks": 5

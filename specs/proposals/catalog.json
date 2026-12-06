@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless signing path. Turn 2225 verified eight restored-signature spools across four key/payment pairs. Turn 2220 measured an 8,124-byte relay saving on its shared-key fixture. Both receipts preserve the canonical 7,856-byte signature. Additional parent-hash savings await the submitted replay. Device RAM, flash latency and leakage remain open.",
+    "verdict_summary": "Turn 2232 passed byte-identical reconstruction and liboqs verification. In the reported 64-payment fixture, deriving 48 parents saved 768 bytes beyond the address dictionary, reducing the packet from 496,129 to 495,361 bytes. The canonical signature occupies 7,856 bytes. The new nine-level placement bound awaits its own RunPod receipt.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2232
+    "decided_in_turn": 2236
   },
   {
     "id": "fn-dsa-512",
@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto stands. RT-WRF3 (T2230, PASS) measured 25.02 WU per SHA-256 compression without SHA-NI. At that price T2223's 3,200 WU profile does 1.657× ML-DSA-44's work per WU, and the cheapest priced profile (w=16, L=139) costs 4,528 WU, above ML-DSA's 3,907. R3 charges 16 WU per compression, so its ~210 hash compressions alone need ≥5,255 WU against the 4,864 WU it charges.",
+    "verdict_summary": "Turn 2230 measured 1.657 times ML-DSA-44's work per WU for the 3,200-WU radix-8 profile on the SHA-NI-disabled host path. That price fails the 1.2× target on this comparison. The separate radix-4 R3 profile from Turn 2226 carries a 4,864-WU estimate and awaits cross-platform pricing. Restored wallets require the stateless sibling for fresh payment choice.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2235
+    "decided_in_turn": 2236
   }
 ]
