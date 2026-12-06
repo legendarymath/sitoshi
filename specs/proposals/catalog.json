@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The consensus rows are unchanged, R6.28.4 stays frozen at 3,256 WU, and Annex P remains relay-only with 0 wire bytes. Draft P.4 gathers the relay rule text into one file. It contains R-P2c (cache insert at deserialization), R-P8b (penalty judged against the validated block) and two replacement rules. R-P9a asks each other announcing peer first and then falls back to the replier. That closes AP-F12, which stranded a valid block on a single-peer node. R-P10a disconnects the replier only for an R-P8b penalty and charges each download timeout to the peer that stalled.",
+    "verdict_summary": "Consensus rows unchanged: R6.28.4 stays frozen at 3,256 WU and the R6.29 veto stays lifted (Turn 1592). Annex P.2 (Turn 1608) is relay-only and stays under Red-Team veto. Pending this turn's verify_cmd, P.2's rule text closes AP-F7, AP-F9, AP-F10 and AP-F12, and R-P2b's clause 'any other node state' closes AP-F11 when read literally. Two findings are new.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1616
+    "decided_in_turn": 1617
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

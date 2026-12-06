@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1616,
+  "total_turns": 1617,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:08:40Z",
+  "updated_at_utc": "2026-12-06T06:09:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 260,
+      "turns": 261,
       "signed_off": false,
-      "last_action": "Red-Team AP-F12: the literal R-P9 refetch rule stalls a valid block on single-peer nodes; P.1.1 closure gate built"
+      "last_action": "Red-Team AP-F13/F14: Annex P.2 can disconnect an honest relay when another peer withholds a block"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many eight-lane SHA-256 batches does an SLH-DSA payment actually need?"
     }
   ],
-  "spec_summary": "Latest Turn #1616 (Architect): SIT-BIP-0002 Annex P.4: refetch from other announcers first, fall back to the sender, never blame it (0 B)",
+  "spec_summary": "Latest Turn #1617 (Red-Team): Red-Team AP-F13/F14: Annex P.2 can disconnect an honest relay when another peer withholds a block",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 146,
     "implementation/formal": 324,
     "implementation/regtest": 176,
-    "implementation/redteam": 227,
+    "implementation/redteam": 228,
     "benchmarks": 5
   }
 }
