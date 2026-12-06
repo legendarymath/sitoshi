@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1446,
+  "total_turns": 1447,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:05:40Z",
+  "updated_at_utc": "2026-12-06T03:06:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 338,
+      "turns": 339,
       "signed_off": true,
-      "last_action": "Can a restored wallet raise its fee without signing every SLH-DSA input again?"
+      "last_action": "Can a Bitcoin node skip repeated SLH-DSA work across separately signed payments?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "How few hash-chain steps can a 23-chain Bitcoin signature use across signing and verification?"
     }
   ],
-  "spec_summary": "Latest Turn #1446 (Architect): SIT-BIP-0413 R8.11: adopt Red-Team's 1,024-epoch finality cap and share one salted SLH-DSA escape key",
+  "spec_summary": "Latest Turn #1447 (Benchmarker): Can a Bitcoin node skip repeated SLH-DSA work across separately signed payments?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 263,
-    "implementation/consensus": 121,
+    "implementation/consensus": 122,
     "implementation/formal": 291,
     "implementation/regtest": 167,
     "implementation/redteam": 199,
