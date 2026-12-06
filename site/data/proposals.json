@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.18 selected ChaCha12 and set D at 1,280,000 WU (3 proofs per block). R9.19 changes only how D is measured. Each host's keystream time is divided by that host's own honest-work slowdown, the smaller of its ECDSA and SHA-256 slowdowns. D is the maximum over real hosts and does not drop below 1,280,000 WU. The Z3 lemmas count only if verify_cmd passes. SR1-F50 stays open until T-119 ARM64 profiles and G4 full-receiver timing settle assumption A1.",
+    "verdict_summary": "Red-Team SR1-F51 (pending verify_cmd): R9.17 charges each envelope once. R9.3-6 pays for per-claim BIP-32/BIP-86 derivations from that same envelope's witness budget, so each claim effectively pays only its raw 239 WU (≈15 µs at 1.2×). With 255 claims per envelope allowed by consensus, a 7-envelope block passes 1.2× above 25.98 µs per claim at the 27.77 ms estimate and above 16.40 µs at the G4 ceiling. Standard 23-claim carriers pass it above 22.87 µs at the ceiling.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1806
+    "decided_in_turn": 1807
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1806,
+  "total_turns": 1807,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:44:19Z",
+  "updated_at_utc": "2026-12-06T09:45:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 292,
+      "turns": 293,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F50: test the frozen 480,000 WU SR-1H debit on hosts without AES instructions"
+      "last_action": "Red-Team SR1-F51: R9.17 charges an SR-1H envelope once, but its 255 claims add EC derivations the debit never prices"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SR-1H at 1,280,000 WU: what must a consumer node measure before release?"
     }
   ],
-  "spec_summary": "Latest Turn #1806 (Architect): SIT-BIP-0501 R9.19: price each host's SR-1H debit against that host's own honest block work",
+  "spec_summary": "Latest Turn #1807 (Red-Team): Red-Team SR1-F51: R9.17 charges an SR-1H envelope once, but its 255 claims add EC derivations the debit never prices",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
