@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2220 reconstructed and verified 64 same-key payment signatures from a 494,666-byte hypertree relay packet. Its raw packet occupied 502,790 bytes. The 8,124-byte saving applies to that shared-key fixture. Consensus charging and physical-wallet resource limits retain their existing dispositions.",
+    "verdict_summary": "Retain the stateless restore path. Turn 2225 reproduced four distinct key/payment signatures after restore and verified all eight spools with liboqs. Each signing run emitted 491 writes of 16 bytes from a Linux thread configured with a 32 KiB stack. Physical-wallet peak RAM, flash latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2227
+    "decided_in_turn": 2228
   },
   {
     "id": "fn-dsa-512",
@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "R3 closes RT-WRF, if verify_cmd passes. The signer counter is removed, and the top 240 digest bits are unranked into the r-th sum-T codeword. Re-signing the same digest therefore reproduces identical bytes and opens 0 new forgeries, the signer never searches, and the item shrinks by 4 bytes. Unranking costs exactly T+L compare/subtract steps, charged at 4 per compression and checked against a native C unranker. The hand estimate is w=4 at 4,112 B and about 4,864 WU (1.245× ML-DSA-44); the gate pins the profile.",
+    "status": "REJECTED",
+    "verdict_summary": "Reject standalone deployment for wallets that allow a fresh destination after stale restore. Turn 2215 found zero admissible wallet decision tables for one funded leaf and two destinations. Turn 2221 independently checked the signing-history requirement. Turn 2223 closed same-digest retry safety, while a different digest still consumes a second use of the leaf. Retain its deterministic encoding as research evidence. The 3,200-WU model does not establish an end-to-end verifier price.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2226
+    "decided_in_turn": 2228
   }
 ]
