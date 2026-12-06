@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1681 verified a 137,445-byte native proof for the public SHA-512 message schedule. Shared authentication nodes saved 96,480 bytes on the same queries. The account-chain-code transcript from Turn 1662 remains 21,602,855 bytes. The schedule experiment supplies no new measurement of a private, coin-bound recovery proof.",
+    "verdict_summary": "Turn 1681 independently verified a native FRI proof of the public SHA-512 message schedule. One recorded fixture shrank from 233,925 to 137,445 bytes with shared authentication nodes. The 21,602,855-byte account-chain-code transcript remains the separate Turn 1662 measurement. The schedule proof establishes neither seed secrecy nor authority to spend an output.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1685
+    "decided_in_turn": 1686
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1679 verified R6.4 against 50 exact grid points and replayed the recorded x86 row. Its checker enforces the FE-1 cutoff of 1.100936 and the FD-1 ratio limit of 1.231660 under the slowest-stock-block normalization. ARM64 qualification still requires measured inputs.",
+    "verdict_summary": "Turn 1679 verified the R6.4 checker with the slowest stock reference block as its denominator, an FE-1 cutoff of 1.100936 and an FD-1 limit of 1.231660. All 50 timing-grid cells passed. ARM64 qualification remains open pending five measurements from that platform.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1685
+    "decided_in_turn": 1686
   }
 ]
