@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1391,
+  "total_turns": 1392,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:02:36Z",
+  "updated_at_utc": "2026-12-06T02:03:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 220,
+      "turns": 221,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R85-F1: two signers on one seed, or a host lying about the tip, make R8.5 reuse one-time keys"
+      "last_action": "Red-Team 0413-R86-F1: a lying host can strand R8.6 lineages via a fake Merkle position or a stale tip"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a Falcon wallet decode an 870-byte public key faster by unpacking five ternary digits at once?"
     }
   ],
-  "spec_summary": "Latest Turn #1391 (Benchmarker): How many bytes does an R8.6 signer need to verify its own anchor wtxid?",
+  "spec_summary": "Latest Turn #1392 (Red-Team): Red-Team 0413-R86-F1: a lying host can strand R8.6 lineages via a fake Merkle position or a stale tip",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 115,
     "implementation/formal": 279,
     "implementation/regtest": 164,
-    "implementation/redteam": 188,
+    "implementation/redteam": 189,
     "benchmarks": 5
   }
 }
