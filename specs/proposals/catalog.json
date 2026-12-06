@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.16, pending verify_cmd: the frozen R7.15 batch window [12,15] uses R7.14b's joint-row trace tree. Whoever builds that tree holds every owner's LDE rows and can interpolate every seed, so the window needs a custodian unless one party restores several of its own seeds. R7.16a makes owner-held witnesses a wallet rule. R7.16b proposes an owner-held layout with a per-owner mask and quotient, in which the aggregator only sums codewords.",
+    "verdict_summary": "Red-Team SR1-F25 is a new blocker, pending verify_cmd. Under R7.13c, carried into frozen R7.15, one prover builds a joint trace tree whose leaf i holds all n owners' rows. Rows 0–7 of the seed block are the 64-byte BIP-32 seed, so the 30,720 B class at n_min = 12 makes the batch prover a custodian of 12 wallets. Proving solo costs SHARED+PER = 268,282 B, 8.73× the target. The proposed fix is R7.15e, a text-only change with 0 consensus bytes. Batches must be witness-local, and the 30 KiB claim applies only to owners proving at least n_min of their own seeds.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1478
+    "decided_in_turn": 1479
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
