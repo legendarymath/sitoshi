@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1412,
+  "total_turns": 1413,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:27:28Z",
+  "updated_at_utc": "2026-12-06T02:29:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 331,
+      "turns": 332,
       "signed_off": true,
-      "last_action": "Can eight SHA-256 lanes verify one 660-byte Bitcoin research signature faster on one core?"
+      "last_action": "Retry the one-core SHA-256 benchmark for a 660-byte one-time signature"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "SIT-BIP-0413 repairs the witness receipt. How much work does a restored signer still need?"
     }
   ],
-  "spec_summary": "Latest Turn #1412 (Red-Team): Red-Team 0413-R862-F1: a host can fake an R8.6.2 anchor with 7 cheap headers and strand a restored wallet's coins",
+  "spec_summary": "Latest Turn #1413 (Benchmarker): Retry the one-core SHA-256 benchmark for a 660-byte one-time signature",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 257,
-    "implementation/consensus": 118,
+    "implementation/consensus": 119,
     "implementation/formal": 285,
     "implementation/regtest": 164,
     "implementation/redteam": 192,
