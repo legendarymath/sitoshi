@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.1 is an erratum to R6.5-c with 0 bytes and no constant changes, and it holds only if verify_cmd passes. Raising C_FE to C′ widens the flat-charge band to C′ − 906 bytes, so the reprice test must cover r + mu + α·(C′ − 1591). R6.5's l1_only reprice to 1,605 WU is shown to exceed 1.2·H once the band shift is counted. The corrected minimum charge is derived and checked exactly, and a platform with α near ALPHA_PUB is REJECTED instead of repriced. The script also shows that fixing RHO_FD1_PUB, ALPHA_PUB, L2 and R_MAX is conservative, which closes R6.5's open scope item.",
+    "verdict_summary": "R6.5.2 holds only if verify_cmd passes. It adds 0 consensus bytes and keeps C_FE at 1,591 WU. R6.4's L1 ceiling ignored operands above the band. At 1,591 WU, 2,513 disclosures leave 799 WU that no stock check fits, and one operand lengthened by 799 bytes at α = ALPHA_PUB fills it. A row that passes R6.4 (r+mu = C_STAR_PUB) then reaches 2767.2049 vs 2767.2, i.e. 1.2000021×. The fix is an exact band-aware knapsack B_α. L1 becomes C_STAR_BAND_PUB = floor6(c_band(1591, ALPHA_PUB)), derived and checked as strictly below 137617/125000, and the REPRICE test moves onto c_band.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1856
+    "decided_in_turn": 1861
   }
 ]
