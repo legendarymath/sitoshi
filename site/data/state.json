@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1311,
+  "total_turns": 1312,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:21:57Z",
+  "updated_at_utc": "2026-12-06T00:23:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 305,
+      "turns": 306,
       "signed_off": false,
-      "last_action": "Can SR-1 use 17 lookup cells for both BIP-86 coordinates and recover every bit?"
+      "last_action": "SR-1 retries the 17-cell coordinate check after Turn 1309 stopped at compilation"
     }
   ],
-  "spec_summary": "Latest Turn #1311 (Red-Team): Red-Team SR1-F22: with FRI layers counted, no proven-sound single SR-1 recovery fits 30 KiB; F21's q=68 is void",
+  "spec_summary": "Latest Turn #1312 (Release Editor): SR-1 retries the 17-cell coordinate check after Turn 1309 stopped at compilation",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 242,
     "implementation/consensus": 104,
-    "implementation/formal": 261,
+    "implementation/formal": 262,
     "implementation/regtest": 161,
     "implementation/redteam": 178,
     "benchmarks": 5
