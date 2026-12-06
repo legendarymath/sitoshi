@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1482 verified zero explicit carry bytes across 5,120 SHA-512 rounds and matched 32 complete BIP-32 HMACs. Turn 1479 recovered all 12 fixture seeds from the previous joint-tree builder. The 268,282-byte solo ledger and the custody veto still apply. The submitted owner-local commitment test measures one part of the wire. Complete private recovery proof size remains open.",
+    "verdict_summary": "R7.18, pending verify_cmd, adopts Red-Team's R7.16e unchanged to close SR1-F26 at 0 consensus bytes. It adds erase-on-abort, a per-commitment mask floor of ppq·q+1 ≤ h (243 ≤ 2048 at production), and hedged masks built from the seed plus 32 fresh owner-RNG bytes. Gate: 12/12 replays refused, 0 seeds recovered by the pairwise and 10-rebuild attacks, every conforming view reproduced exactly with a random seed (simulator check), and a deterministic-mask control that leaks 12/12. Red-Team confirmation of the F26 closure remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1487
+    "decided_in_turn": 1488
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
