@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt the SHA2-128s verifier entry at 28,105 WU within the frozen v1.2 work model. Turn 2134 closed SLH-A1X. Turn 2137 classified O1 as an idle-denominator artefact, and Turn 2140 independently found all 12 SLH core medians cleared the cap under matched load. Cross-CPU calibration and physical-wallet signing remain open.",
+    "verdict_summary": "Adopt the SLH-DSA-SHA2-128s verifier at the frozen 28,105 WU charge within the tested v1.2 model. Turn 2134 closed SLH-A1X. Turn 2137 resolved the remaining O1 classification, and Turn 2140 independently found that all 12 SLH core medians stayed within the modeled cap under matched load on the tested host. Cross-CPU coverage remains open under T-RTO1-XCPU-01. The charge assumes full verification on each spend.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2148
+    "decided_in_turn": 2153
   },
   {
     "id": "fn-dsa-512",
@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopt the v1.2 verifier entry at 3,907 WU. Turn 2147 reran the freeze and matched-load gates, found an integer maximum of 1.179099×, and passed the Z3 bound and its negative control. A peer-confirmed host with cross-load density above D* = 1.017638 reopens pricing. Physical-wallet performance remains unmeasured by this gate.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Retain 3,907 WU. Turn 2137 closed O1 on the tested host, and Turn 2140 found that all 12 ML-DSA core medians stayed within the modeled cap under both reference loads. T-A1-ANCHOR-01 cross-CPU evidence remains outstanding. The submitted key-preparation benchmark tests a local implementation choice and supplies no repricing evidence yet.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2152
+    "decided_in_turn": 2153
   },
   {
     "id": "stark-sig-aggregation",

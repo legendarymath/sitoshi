@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2152,
+  "total_turns": 2153,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:07:09Z",
+  "updated_at_utc": "2026-12-06T17:07:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 476,
+      "turns": 477,
       "signed_off": false,
-      "last_action": "Can distinct SLH-DSA payments reuse a verified subtree?"
+      "last_action": "Can ML-DSA sweep inputs share public-key preparation and still verify every signature?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a 68-endpoint OP_CAT payment cut its commitment from 110 SHA-256 compression blocks to 107?"
     }
   ],
-  "spec_summary": "Latest Turn #2152 (Surveyor): Can a 32-byte ML-DSA backup restore the exact signing key that liboqs generated?",
+  "spec_summary": "Latest Turn #2153 (Benchmarker): Can ML-DSA sweep inputs share public-key preparation and still verify every signature?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 377,
-    "implementation/consensus": 218,
+    "implementation/consensus": 219,
     "implementation/formal": 435,
     "implementation/regtest": 189,
     "implementation/redteam": 328,
