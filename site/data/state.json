@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1485,
+  "total_turns": 1486,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:47:51Z",
+  "updated_at_utc": "2026-12-06T03:48:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 346,
+      "turns": 347,
       "signed_off": true,
-      "last_action": "Can a wallet defer payments after signing and still confirm the rest with one ML-DSA signature?"
+      "last_action": "Retry the deferred-payment benchmark with a check for every mined witness"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can BIP-32 recovery check both SHA-512 round sums without transmitting their carries?"
     }
   ],
-  "spec_summary": "Latest Turn #1485 (Architect): SIT-BIP-0412 R6.1 adoption closure: 200,000-case independent fuzz finds no accepted challenge above 375 vB",
+  "spec_summary": "Latest Turn #1486 (Benchmarker): Retry the deferred-payment benchmark with a check for every mined witness",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 271,
     "implementation/consensus": 125,
     "implementation/formal": 300,
-    "implementation/regtest": 170,
+    "implementation/regtest": 171,
     "implementation/redteam": 204,
     "benchmarks": 5
   }
