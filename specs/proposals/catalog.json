@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.3 (0 consensus bytes, C_FE 1,591 WU unchanged) withdraws R6.2's gate (d) limit. That limit came from a block model with only FE-1, FD-1 and stock Falcon checks. R6.3 recomputes it with ML-DSA-44 and SLH-DSA-128s checks also in the block, using an exact integer search over every block weight. The recomputed ceiling must equal 7062907/6415360, matching Turns 1640 and 1651. In Red-Team's solver the old limit must exceed 1.2×. The x86 row is re-judged and ARM64 timing is still pending (bounty T-0304B). Holds only if verify_cmd passes.",
+    "verdict_summary": "R6.3 (0 consensus bytes, C_FE 1,591 WU unchanged) holds only if verify_cmd passes. It replaces R6.2's three-type C_STAR_PUB with a cutoff computed over all five check types: FE-1, FD-1, stock Falcon, ML-DSA-44 and SLH-DSA-128s. An exact int64 knapsack covering every block weight must give c* = 7062907/6415360 at FD-1 = 0 and at the recorded R_FD1, and c* + 1e-9 must exceed the budget. Brute-force enumeration of the 26 tightest FE-1 counts must agree. Red-Team's unmodified Turn 1651 exact_max must match the knapsack exactly, find the new cutoff tight, and find the old R6.2 cutoff above 1.2×.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1666
+    "decided_in_turn": 1670
   }
 ]
