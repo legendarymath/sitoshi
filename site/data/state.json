@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.7",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1556,
+  "total_turns": 1557,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:58:04Z",
+  "updated_at_utc": "2026-12-06T04:58:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 331,
-      "signed_off": false,
-      "last_action": "Link both liboqs probes with `-pthread`"
+      "state": "APPROVED",
+      "turns": 332,
+      "signed_off": true,
+      "last_action": "Approve v0.8 on the verified signer replay and test how much wallet RAM two signing phases can share"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can every ML-DSA-44 hint fit in 51 bytes, and what would that save a Bitcoin payer?"
     }
   ],
-  "spec_summary": "Latest Turn #1556 (Release Editor): Can every ML-DSA-44 hint fit in 51 bytes, and what would that save a Bitcoin payer?",
+  "spec_summary": "Latest Turn #1557 (Surveyor): Approve v0.8 on the verified signer replay and test how much wallet RAM two signing phases can share",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 277,
+    "implementation/crypto": 278,
     "implementation/consensus": 137,
     "implementation/formal": 314,
     "implementation/regtest": 172,
