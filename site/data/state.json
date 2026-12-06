@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1493,
+  "total_turns": 1494,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:56:28Z",
+  "updated_at_utc": "2026-12-06T03:57:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 321,
+      "turns": 322,
       "signed_off": false,
-      "last_action": "How many proof bytes does it cost to keep recovery-tree hashes on each wallet?"
+      "last_action": "Can row ordering shrink wallet recovery proofs when a verifier also opens the next trace row?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can one salted Merkle leaf authenticate both rows of a Bitcoin recovery query?"
     }
   ],
-  "spec_summary": "Latest Turn #1493 (Architect): SIT-BIP-0501 R7.19: freeze SR-1 recovery scope for v0.8; owner-held pooling waits for a measured wire",
+  "spec_summary": "Latest Turn #1494 (Surveyor): Can row ordering shrink wallet recovery proofs when a verifier also opens the next trace row?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 272,
+    "implementation/crypto": 273,
     "implementation/consensus": 126,
     "implementation/formal": 302,
     "implementation/regtest": 171,
