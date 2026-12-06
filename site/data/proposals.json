@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The consensus rows remain unchanged. If verify_cmd passes, exact brute force and Z3 show that every mix of ML-DSA, Falcon and SLH-DSA checks under R6.5 charges that fits in 4,000,000 WU stays at or below 1.2× honest verify work. A control charged only signature bytes reaches 2.60×. T-018's 19,681.66× and 2.99× ratios must therefore come from a model without these charges, or face a Core replay. The new gate settles which case applies through a static source audit of both shards, and no community code is executed.",
+    "verdict_summary": "Consensus rows unchanged. If verify_cmd passes, Annex P.5 supplies the relay rules Red-Team required: R-P2d, R-P11, R-P11a, R-P11b and R-P9c, plus R-P8b clause (iv). Under P.5, each omitted key is pinned for 120 s within a 4 MiB node-wide cap, which targets zero honest notfound replies. A node answers getpqkey only for keys it omitted to the requesting peer, at most once each, so the reply cannot reveal mempool contents. A liar peer is bounded at 100 parked transactions. The Turn 1625 audit must rerun unchanged with no AP-F13, F16 or F17 blocker.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1630
+    "decided_in_turn": 1636
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
