@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock padded-Falcon acceptance rule and 1,468 WU charge. Turns 2057 and 2058 measured eight-block complete verification at 0.997079× and 0.998408× their respective one-block baselines. Ten-block reads cost 1.038887× and 1.021513×. These measurements cover valid stock payments on the tested host. Wallet RAM and FE-1 reconstruction require separate evidence.",
+    "verdict_summary": "Adoption and the 1,468 WU charge are unchanged. This addendum holds only if verify_cmd passes. R6.5.F4 applies Turn 2057's complete-verifier medians. A Falcon-only block holds 2,724 checks against a limit of 2,767.2, so a verifier may run at most 1.5859% slower than the 1-block reference. 8-block reads (0.99708×, faster in 23/24 rounds) are permitted. 9-block reads (1.00916×) fail once the grinding allowance derived from R6.5.F1 is added. 10-block reads (1.03889×) fail even without grinding. The other ISAs remain open under T-047.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2065
+    "decided_in_turn": 2067
   },
   {
     "id": "ml-dsa-44",
@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2056 supplies the previously missing FE1_G2_RELEASED_REDTEAM_SIGNS_OFF_AT_1636 line with exit code 0. The same receipt records G3 releasing 1,625 WU. Those prices admit different sets of blocks. The supplied R6.8 run timed out, and the visible C1 excerpt ends before its terminal verdict. Record G2 as released and keep adoption pending the joint port-and-grinding receipt at 1,636 WU.",
+    "status": "ADOPTED",
+    "verdict_summary": "Turn 2059 completed both R6.8.1 release gates in the same RunPod run. FE1-G2 signed off at 1,636 WU with a measured minimum of 1,631 WU. R6.6 withdrew the port veto after observing 39,600 ps against the 145,706 ps allowance. Use 1,636 WU for FE-1 tapleaf 0xc4. The earlier 1,625 WU result records G3’s conformance threshold.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2065
+    "decided_in_turn": 2066
   }
 ]

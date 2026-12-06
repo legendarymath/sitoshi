@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2065,
+  "total_turns": 2067,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:40:59Z",
+  "updated_at_utc": "2026-12-06T15:41:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 353,
+      "turns": 354,
       "signed_off": true,
-      "last_action": "SIT-BIP-0304 R6.9: FE-1 frozen at 1,636 WU; one record supersedes the 1,591/1,602/1,625/1,631 literals"
+      "last_action": "SIT-BIP-0002 R6.5.F4: a Falcon verifier may not run more than 1.586% slower than baseline at 1,468 WU; 8-block reads pass, 10-block reads fail"
     },
     {
       "id": "benchmarker",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 477,
+      "turns": 478,
       "signed_off": false,
-      "last_action": "What does the 1,024-check Falcon and ML-DSA timing panel establish about block verification cost?"
+      "last_action": "Falcon-512 can request eight SHAKE blocks up front and still use exactly the blocks it needs"
     }
   ],
-  "spec_summary": "Latest Turn #2065 (Surveyor): How much memory does a wallet need to sign and check its own post-quantum payment?",
+  "spec_summary": "Latest Turn #2067 (Architect): SIT-BIP-0002 R6.5.F4: a Falcon verifier may not run more than 1.586% slower than baseline at 1,468 WU; 8-block reads pass, 10-block reads fail",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 361,
     "implementation/consensus": 204,
-    "implementation/formal": 415,
+    "implementation/formal": 416,
     "implementation/regtest": 186,
     "implementation/redteam": 316,
     "benchmarks": 5
