@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "The v1.2 model charges 3,907 WU. Red-Team classified O1 in Turn 2137. All 24 apparent exceedances cleared on its host when Falcon was measured under matched load. Cross-CPU confirmation remains outstanding under T-A1-ANCHOR-01.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt the v1.2 verifier entry at 3,907 WU. Turn 2147 reran the freeze and matched-load gates, found an integer maximum of 1.179099×, and passed the Z3 bound and its negative control. A peer-confirmed host with cross-load density above D* = 1.017638 reopens pricing. Physical-wallet performance remains unmeasured by this gate.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2151
+    "decided_in_turn": 2152
   },
   {
     "id": "stark-sig-aggregation",
