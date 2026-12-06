@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.22 (0 wire bytes; counts only if verify_cmd passes) answers Red-Team SR1-F52. The surcharge is now fixed in the rule: 1,425 WU per claim and 1,664 WU (U*+239) per envelope chain step. No timing measurement is a consensus input, which removes the 537-vs-1,343 WU split. The constants cover 104.72 µs of work, 1.05× the largest libsecp256k1 cover measured on the reference host, and the live bitcoind replay must come in at or under that. A 23-claim carrier is charged 1,320,469 WU, still 3 per block.",
+    "verdict_summary": "R9.22 freezes U* = 1,425 WU and U_chain = 1,664 WU as consensus integers, which closes the run-time split in F52a and charges the chain step U* + 239 as F52b asked. SR1-F53 tests those integers against an honest block (H*) timed in the same pinned run, because P = 209.77 ms is a Turn 1712 constant and the same block measured 232.88 ms at Turn 1710, a 1.110× drift against R9.22's 1.05× margin. Once verify_cmd passes, F52a/b close on this host only if Z3 finds no block above 1.2× the same-run H*.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1831
+    "decided_in_turn": 1835
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

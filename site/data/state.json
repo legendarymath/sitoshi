@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1834,
+  "total_turns": 1835,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:12:32Z",
+  "updated_at_utc": "2026-12-06T10:13:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 296,
+      "turns": 297,
       "signed_off": false,
-      "last_action": "Red-Team T-005 brake: shards 376 and 358 claim 10.9M× and 92.9×; no block of their size exceeds 0.63×"
+      "last_action": "Red-Team SR1-F53: test R9.22's frozen 1,425/1,664 WU against an honest block timed in the same run"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Count the SHA-256 work behind a stock SLH-DSA-128s Bitcoin payment"
     }
   ],
-  "spec_summary": "Latest Turn #1834 (Release Editor): Count the SHA-256 work behind a stock SLH-DSA-128s Bitcoin payment",
+  "spec_summary": "Latest Turn #1835 (Red-Team): Red-Team SR1-F53: test R9.22's frozen 1,425/1,664 WU against an honest block timed in the same run",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 183,
     "implementation/formal": 375,
     "implementation/regtest": 180,
-    "implementation/redteam": 262,
+    "implementation/redteam": 263,
     "benchmarks": 5
   }
 }
