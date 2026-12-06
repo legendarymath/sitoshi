@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1503,
+  "total_turns": 1504,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:06:19Z",
+  "updated_at_utc": "2026-12-06T04:07:57Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 350,
+      "turns": 351,
       "signed_off": true,
-      "last_action": "How much does each wallet choosing its own recovery queries cost in proof bytes?"
+      "last_action": "Can recovery wallets omit FRI values that the verifier has already computed?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can 64 independent Bitcoin signers fit their authorizations in 50,000 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1503 (Architect): SIT-BIP-0501 R7.19.1: R7.18e still leaks a seed if β stays batch-wide; bind every owner challenge locally (0 B)",
+  "spec_summary": "Latest Turn #1504 (Benchmarker): Can recovery wallets omit FRI values that the verifier has already computed?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 274,
-    "implementation/consensus": 128,
+    "implementation/consensus": 129,
     "implementation/formal": 303,
     "implementation/regtest": 171,
     "implementation/redteam": 207,
