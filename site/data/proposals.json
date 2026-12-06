@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F44 (Turn 1755) audits R9.8, which still charges carry columns at Turn 1746's plain 80.34 ns. Re-priced at F43's homogenized 124.0 ns with R9.8's own constants, the per-proof opening headroom falls from 3.138 ms to ≈0.586 ms at τ=15, or ≈3.84 ms at τ=16. The gate times a native all-but-one GGM opening verifier for three PRG choices (fixed-key AES-MMO, seed-keyed AES, one-block SHA-256), plus the Fiat–Shamir hash over the 367–390 KB proof. verify_cmd then decides which configurations fit.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R9.9 changes only the SR-1H tree count from 15 to 16. The challenge stays at 128 bits, so the R9.6 bound is unchanged. Applying F43's 1.55× homogenization cost and Turn 1757's worst 15-tree opening (0.825 ms) to R9.8's figures gives an estimated 26.19 ms, over the 25.146 ms cap. At 16 trees the estimate is 22.74 ms. That uses the larger expansion figure (12.70 ms from F43) and a 0.581 ms opening, and leaves 2.41 ms. Turn 1757's measured 16/15 ratio of 0.6935 matches the node-count ratio of 0.6952.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1761
+    "decided_in_turn": 1762
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

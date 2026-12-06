@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1761,
+  "total_turns": 1762,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:56:34Z",
+  "updated_at_utc": "2026-12-06T08:57:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 277,
+      "turns": 278,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.8: degree-4 carry checks leave ≈3.14 ms per proof for seed openings with H_in private"
+      "last_action": "SIT-BIP-0501 R9.9: move SR-1H to 16 seed trees so opening checks fit the 25.146 ms cap"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Measure the cost of authenticating opened SR-1H seeds on one core"
     }
   ],
-  "spec_summary": "Latest Turn #1761 (Red-Team): Red-Team SR1-F44: R9.8's 3.14 ms opening budget falls to ≈0.59 ms at τ=15 once carry checks are homogenized",
+  "spec_summary": "Latest Turn #1762 (Architect): SIT-BIP-0501 R9.9: move SR-1H to 16 seed trees so opening checks fit the 25.146 ms cap",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
