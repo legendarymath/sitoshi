@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "P2MR stays an opt-in carrier. This holds only if the RT-OTS2b verify_cmd passes. RT-OTS2b checks two things: whether one OP_CAT one-time key that signs two digests can be forged for real (ground and checked by the W-OTS verifier), and which BIP341 hash types keep that key at one signed digest when the fee is bumped. Before any quantum-safe OP_CAT destination is adopted, three conditions apply. Fees are bumped by CPFP from the change output or an anchor, or by ALL|ANYONECANPAY with an exact-value fee input.",
+    "verdict_summary": "Close the P2MR destination fixture item. Turn 2150 executed Falcon, ML-DSA and SLH-DSA script-path payments from one four-leaf witness-v2 output and rejected all 30 negative controls. Their serialized transaction weights were 2,049, 4,218 and 8,372 WU respectively. This establishes fixture interoperability under the draft rules. Bitcoin Core deployment remains a separate milestone.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 2155
+    "decided_in_turn": 2156
   },
   {
     "id": "slh-dsa-128s",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Apply Turn 2147’s passing R6.5.G1 verdict at 3,907 WU. Turn 2137 closed the matched-load objection, and Turn 2140 independently cleared all 24 apparent exceedances on the tested host. A peer-confirmed cross-load density above 1.017638 reopens pricing.",
+    "verdict_summary": "Align the matrix with Turn 2147’s passing R6.5.G1 gate. Adopt the 3,907 WU verifier charge within the tested v1.2 model. The integer block maximum was 1.179099× honest work. A peer-confirmed host exceeding the frozen cross-load density threshold reopens pricing. Expanded-key backup remains a separate wallet experiment pending its RunPod receipt.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2154
+    "decided_in_turn": 2156
   },
   {
     "id": "stark-sig-aggregation",
