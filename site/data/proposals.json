@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2298 passed known-path wallet restoration. Across 32 paths, the native restore reproduced every enrolled public key, verified each prior signature and authorized a fresh digest. Five wrong recovery coordinates failed before signing. The receipt used supplied enrollment records and an unguarded Linux host. Address discovery, physical-device RAM and leakage remain open.",
+    "verdict_summary": "Turn 2298 verified 32 known-path restores and fresh authorizations. In Turn 2305's separate discovery fixture, a seed scan through index 48 found all eight funded paths in block history and seven live outputs. The 20-address gap rule found three historical paths and two live ones. End-to-end discovery and signing under one derivation profile, physical-device RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2301
+    "decided_in_turn": 2311
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf scope. E4 freezes T2302's E3 reference charges as constants (OV-Ip 782, OV-Is 1,027, MAYO-2 1,041, MAYO-1 1,997, OV-Ip-pkc 2,370, OV-Ip-pkc-skc 2,430, OV-Is-pkc 2,756, OV-Is-pkc-skc 2,799, QRUOV-1q127L3-aes 3,424, MAYO-3 4,629 WU). It re-times them under the unchanged RT-Q3D.2 and records SHA-256 hashes of the gate sources. Only q127-AES is priced. The q31 profiles in the T2299/T2303 relay blocks get no charge and cannot be enabled. Candidate enablement stays blocked until verify_cmd passes and Red-Team re-runs RT-Q3D.2 against the frozen table.",
+    "verdict_summary": "Retain the adopted tapleaf and the hold on candidate enablement. Turn 2302 passed 31/31 E3 checks after repricing and retiming, with zero final cap crossings in the gated sets. Its QRUOV price applies to q127-AES. Turn 2299 exceeded the block limit with that profile in the 149/107 mix. The Red-Team veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2307
+    "decided_in_turn": 2311
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

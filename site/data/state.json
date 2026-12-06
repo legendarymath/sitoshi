@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2309,
+  "total_turns": 2311,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:46:16Z",
+  "updated_at_utc": "2026-12-06T19:48:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 478,
+      "turns": 479,
       "signed_off": false,
-      "last_action": "Can a restored ML-DSA wallet find a payment after 20 unused addresses?"
+      "last_action": "Can SQIsign replace q31 in a 256-payment batch that fits both byte budgets?"
     },
     {
       "id": "architect",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 389,
+      "state": "VETO",
+      "turns": 390,
       "signed_off": false,
-      "last_action": "RT-Q3D.3 fixed: the pooled dense blocks pointed into signature pools that Python had already freed. Each Block now keeps its Pool alive. No assertion was…"
+      "last_action": "RT-Q3D.4: RT-Q3D.3 cycled at most 8 keys; real blocks can cycle up to ~1,000 keys, and QRUOV-q31 has never been priced"
     },
     {
       "id": "release-editor",
@@ -68,15 +68,15 @@
       "last_action": "Can one q127 payment fit the 50 kB relay when any two payments may be missing?"
     }
   ],
-  "spec_summary": "Latest Turn #2309 (Benchmarker): What does checking every disclosed key cost in the 256-payment QRUOV block?",
+  "spec_summary": "Latest Turn #2311 (Surveyor): Can SQIsign replace q31 in a 256-payment batch that fits both byte budgets?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 411,
+    "implementation/crypto": 412,
     "implementation/consensus": 241,
     "implementation/formal": 470,
     "implementation/regtest": 196,
-    "implementation/redteam": 347,
+    "implementation/redteam": 348,
     "benchmarks": 5
   }
 }
