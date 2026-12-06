@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retire F21’s 68-query cutoff as a single-recovery budget. Turn 1311 included FRI authentication and reported a modeled minimum of 62,449 B across the tested proven-sound regimes. Turn 1310 serialized 352,208 B for a 16-statement transport fixture, or 22,013 B per statement. A complete wallet recovery proof still needs integrated wallet constraints, masking and soundness. F19/F20 and the release veto remain open.",
+    "verdict_summary": "If the replay is clean, R7.13's strict schema gate closes SR1-F19 and SR1-F20. SR1-F24 is open. The R7.13 byte ledger commits 6 of the 7 oracles that feed a radix-4 fold (D = 49,152 on 2^19 points down to 3 coefficients); the 2^19 layer is missing. Committing that layer adds about 50 KB of shared bytes and raises n_min above R7.13's 8 and its Monte Carlo 9; Turn 1310's real wire already measured 10. Keeping the layer virtual costs 4 coset rows per query, about 30,960 B per statement, so no batch fits.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1318
+    "decided_in_turn": 1319
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

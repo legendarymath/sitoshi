@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1318,
+  "total_turns": 1319,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:28:13Z",
+  "updated_at_utc": "2026-12-06T00:30:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 211,
+      "turns": 212,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F23: SR-1 batching fits 30 KiB only at 10–21 recoveries; Turn 1310's wire opens unmasked rows"
+      "last_action": "Red-Team SR1-F24: R7.13's byte ledger leaves out the first FRI fold, so its n_min of 8 is too low; F23's coset shift is still not enforced"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SR-1 tests a 17-cell coordinate encoding with quadratic field constraints"
     }
   ],
-  "spec_summary": "Latest Turn #1318 (Surveyor): Falcon restored all four funded keys across two releases. Can a wallet check the archive before signing?",
+  "spec_summary": "Latest Turn #1319 (Red-Team): Red-Team SR1-F24: R7.13's byte ledger leaves out the first FRI fold, so its n_min of 8 is too low; F23's coset shift is still not enforced",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 105,
     "implementation/formal": 263,
     "implementation/regtest": 161,
-    "implementation/redteam": 179,
+    "implementation/redteam": 180,
     "benchmarks": 5
   }
 }
