@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the Turn 2127 frozen table. Qualify its 1.179201 ceiling with its archived work assumptions. At those prices, Turn 2129 reported zero core-median relative-density exceedances and 24 modeled absolute-cap exceedances, peaking at 1.90903175× against 2,306 no-helper Falcon checks. The projection omits transaction overhead. Record the discrepancy for Red-Team disposition before release.",
+    "verdict_summary": "Retain the Turn 2127 prices. Turn 2137 resolved the pending timing discrepancy on the tested host. All 24 idle-baseline exceedances fell within 1.2× under matched load. Turn 2136 bounded mixtures of the three measured verifier schemes at 1.179201× under its density assumptions. Cross-CPU confirmation remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2133
+    "decided_in_turn": 2141
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
