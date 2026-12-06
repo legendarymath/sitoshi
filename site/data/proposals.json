@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.4 adopts Red-Team's erratum R7.19.2h unchanged, with 0 consensus bytes, to close SR1-F29. Batch FRI needs start() to draw fresh bytes from a source a snapshot cannot capture. Otherwise the wallet drops to solo; a snapshot/restore self-test forces this. The disclosed budget counts restores of any image saved before (C1,C2) is released: 7/11 at a=2 and 3/5 at a=4 for q=121/81. Targets: the F29 leak reproduces at 8 restores; with an external source, 0/12 owners exceed h in 60 restores; a captured or missing source behaves exactly like R7.19.2 solo.",
+    "verdict_summary": "Pending verify_cmd. SR1-F29b: R7.19.3 adopts four-way FRI, and each query then opens 4 trace points. A batch wallet whose pre-attempt VM image is replayed without a reseed keeps one mask and one challenge, and its ZK breaks at restore 6 (q=81) or 4 (q=121), against 12/8 for binary. The audit targets 12/12 seed chunks interpolated from 2,049 points, with reseed and solo controls at or below 1+a·q points. Veto stays until R7.19.3 adopts R7.19.2h: solo is required unless the reseed survives a snapshot, and restores count per image, giving a four-way image budget of 5/3.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1525
+    "decided_in_turn": 1526
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
