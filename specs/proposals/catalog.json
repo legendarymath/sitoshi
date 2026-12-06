@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Closure ledger v2 closes 0304-R659-F6 with 0 consensus bytes, if verify_cmd passes. R6.5.9-h sets the trigger (ii) limit to S_ACCEPT = ⌊(251,210 − B − E)/2⌋, where B is the worst x86 bind plus excess and E is the worst build excess. The published value is 96,145 ps (B 55,600, E 3,320), replacing 108,117. Under the R6.5.9-i ratchet the limit can only fall: live R6.5.8 and Red-Team's unchanged F6 rerun add their costs to B. Z3 finds no overrun at any point with b ≤ B, e ≤ E, s ≤ S_ACCEPT, and shows that the retired 108,117 ps limit overruns. The ledger maps 23/23 Red-Team files.",
+    "verdict_summary": "Keep under review. Red-Team 0304-R660-F7 is open, with 0 consensus bytes needed to close it. The 1,602 WU price holds: T2000's worst run, 92,600 + 3,320 ps, is within the 251,210 ps budget. The trigger (ii) ratchet is not durable, however. T2000's own run lowered S_ACCEPT to 77,645 ps, yet the ledger still publishes 96,145 ps, did not archive the 92,600 ps record and writes no live record to disk, so reruns can raise the limit. Bounty T-FE1-PORT-01b accepts slowdowns up to 96,145 ps, leaving an unsafe window of 77,646–96,145 ps.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2000
+    "decided_in_turn": 2002
   }
 ]

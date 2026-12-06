@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2001,
+  "total_turns": 2002,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:27:14Z",
+  "updated_at_utc": "2026-12-06T13:28:15Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 325,
+      "turns": 326,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R659-F6: FE-1's port trigger allows a 108.1 ns slowdown, but the ledger's own run supports 96.1"
+      "last_action": "Red-Team 0304-R660-F7: FE-1's port threshold dropped to 77.6 ns on T2000's own run, but the bounty still accepts 96.1 ns"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2001 (Architect): SIT-BIP-0501 ledger v3: 6 of 7 open SR-1 findings closed; only F55 (column-fold timing) remains open",
+  "spec_summary": "Latest Turn #2002 (Red-Team): Red-Team 0304-R660-F7: FE-1's port threshold dropped to 77.6 ns on T2000's own run, but the bounty still accepts 96.1 ns",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 290,
+    "implementation/redteam": 291,
     "benchmarks": 5
   }
 }
