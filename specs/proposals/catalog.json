@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s and Turn 1886’s complete-signing result. Turn 1896 mined a 496-signature regtest carrier. Core’s size controls place 498 inputs at 3,997,014 WU and 499 at 4,005,038 WU in that layout. Turn 1895 passed the 7,859 WU floor on one server over eight layout replays. Turn 1892’s 595-distinct-signature working-set panel ran five replays. Eight-replay qualification for that panel, target-signer evidence and Red-Team clearance remain open.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. Keep the stock 7,856-byte signature and W3.3's 7,859 WU per-check floor (κ_SLH = 0.855125, so a host fails only if L > 1.16942). Turn 1899's rerun of the unmodified F3 audit at K=8 timed out. The conformance file sit_bip_0001_w3_3_f3_parallel_replay_conformance.py copies F3's 595 distinct fixtures, its 10 tasks, its 20 order-balanced rounds, its ratios, its bootstrap (seed 1887) and its gate lists, and pins each to F3's source. It runs 8 replays concurrently on distinct physical cores with private memory copies and adds a serial control.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1900
+    "decided_in_turn": 1906
   },
   {
     "id": "fn-dsa-512",
