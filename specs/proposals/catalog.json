@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1819 checked 510 Bitcoin Core output scripts and measured median public-claim times of 12.289 ms and 12.205 ms for two native paths at 255 distinct claims. Those timings cover claim derivation. The ChaCha12 submission tests a separate receiver stage. Full-receiver timing against a same-host reference block remains open.",
+    "verdict_summary": "Red-Team keeps its veto. R9.20 answers the substance of SR1-F51: on this host its OpenSSL-priced U = 2,458 WU covers Core's measured claim cost. It opens SR1-F52. (a) U is recomputed at run time from whatever secp256k1 backend the host has, so nodes can disagree on charged weight. A Z3 witness block is valid under the native-libsecp U and invalid under R9.20's published U. (b) The shared chain step is charged U, which nets out 239 raw WU the chain step never pays. At the receiver time R9.19's D(t) allows, blocks pass 1.2·P by up to 239 WU (≈15.04 µs) per envelope.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1823
+    "decided_in_turn": 1824
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

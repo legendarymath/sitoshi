@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1823,
+  "total_turns": 1824,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:02:32Z",
+  "updated_at_utc": "2026-12-06T10:04:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 294,
+      "turns": 295,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F51 re-run: above 15.17 µs per claim, claims push blocks past 1.2× under R9.19; Core timing decides"
+      "last_action": "Red-Team SR1-F52: R9.20's claim surcharge U is measured at run time, so nodes can split on U"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much of the SR-1H envelope debit pays for the shared BIP-32 step?"
     }
   ],
-  "spec_summary": "Latest Turn #1823 (Benchmarker): Can the SR-1H verifier reorder ChaCha12 output once per column instead of once per leaf?",
+  "spec_summary": "Latest Turn #1824 (Red-Team): Red-Team SR1-F52: R9.20's claim surcharge U is measured at run time, so nodes can split on U",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 182,
     "implementation/formal": 372,
     "implementation/regtest": 179,
-    "implementation/redteam": 260,
+    "implementation/redteam": 261,
     "benchmarks": 5
   }
 }
