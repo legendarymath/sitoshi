@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1428,
+  "total_turns": 1429,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:48:21Z",
+  "updated_at_utc": "2026-12-06T02:48:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 227,
+      "turns": 228,
       "signed_off": false,
-      "last_action": "Red-Team FS-1: two signatures from one 660-byte fixed-sum one-time key let anyone forge a third payment"
+      "last_action": "Red-Team FN-2: both 870-byte Falcon key records accept 73.9% of random payloads; stock keys accept 2^-212"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can Falcon restore an 870-byte wallet key field without its 2,560-byte decoding table?"
     }
   ],
-  "spec_summary": "Latest Turn #1428 (Release Editor): Can Falcon restore an 870-byte wallet key field without its 2,560-byte decoding table?",
+  "spec_summary": "Latest Turn #1429 (Red-Team): Red-Team FN-2: both 870-byte Falcon key records accept 73.9% of random payloads; stock keys accept 2^-212",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 120,
     "implementation/formal": 288,
     "implementation/regtest": 166,
-    "implementation/redteam": 195,
+    "implementation/redteam": 196,
     "benchmarks": 5
   }
 }

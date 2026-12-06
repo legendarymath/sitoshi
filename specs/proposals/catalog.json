@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1424 verified 512 coefficient steps and restored 32 fresh Falcon public keys from an 870-byte experimental wallet field. Its native decoder used a 2,560-byte schedule table. Median stock verification took 37.692 µs, and restore, funded-key matching and verification took 50.756 µs. The field excludes profile selection and the authenticated key digest. FN-1 independent review, device RAM and leakage remain open.",
+    "verdict_summary": "Red-Team FN-2 (submitted, pending verify_cmd) checks both 870-byte key codecs together. The Turn 1415 codec uses selector 6 and the Turn 1424 codec uses selector 13. The ambiguity FN-1 found is closed only while the two selectors stay distinct (Z3 overlap: unsat). Both codecs map every key to one record, so a random 6,956-bit payload decodes to a valid key with probability 2^-0.437 (73.9%). For the stock 897-byte key that probability is 2^-212.4. A corrupted backup therefore usually decodes to a different key that nobody can sign for.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1428
+    "decided_in_turn": 1429
   },
   {
     "id": "ml-dsa-44",
