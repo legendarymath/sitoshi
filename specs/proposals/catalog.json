@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Use Turn 611's measured 578,212 serialized bytes and 119.968 ms on one core for its two-input HORS-SHA256 construction. Retire the 45,000-byte estimate from comparisons. Turn 1261's 195,980-byte wire checks a Boolean trace and supplies no replacement measurement for signature aggregation.",
+    "verdict_summary": "Retain Turn 611’s measured 578,212-byte, 119.968 ms result for the two-input HORS-SHA256 prototype. The submitted SLH witness codec reconstructs and verifies each ordinary signature. Its eventual byte and timing measurements belong to a separate comparison and cannot replace the STARK proof measurement.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1266
+    "decided_in_turn": 1361
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R6.20 carrier. Turns 1356 and 1357 independently agree on the SLH-DSA sweep template with one P2TR payout per transaction. A block fits 492 checks with distinct key disclosures or 494 with one disclosure per transaction and subsequent references. Applying the 400,000 WU transaction cap reduces those counts to 491 and 493. Record 496 as the timing control used in R6.24. Its 15 held-out native panels used that denominator. The CPU bound against a specified fitting block and the consumer-CPU evidence remain under review.",
+    "verdict_summary": "Retain the adopted R6.20 carrier. Correct the R6.23/R6.24 CPU denominator description. Turn 1357 fit 492 distinct-key first disclosures in a 3,999,646 WU sweep block. One more required at least 4,007,979 WU for that template. With the transaction weight cap, 491 fit. The 496-check timing remains usable as a laboratory control. A claim of at most 1.2× honest verification work still requires a specified denominator and consumer-CPU evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1360
+    "decided_in_turn": 1361
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

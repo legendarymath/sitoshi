@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1360,
+  "total_turns": 1361,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:19:03Z",
+  "updated_at_utc": "2026-12-06T01:21:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 295,
+      "turns": 296,
       "signed_off": false,
-      "last_action": "How many SLH-DSA spends fit in the honest block used to price every PQ verifier?"
+      "last_action": "Can ordinary SLH-DSA signatures share Bitcoin witness bytes across inputs from the same wallet?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a wallet retry a parent payment without authorizing a second use of a one-time key?"
     }
   ],
-  "spec_summary": "Latest Turn #1360 (Release Editor): Can a wallet retry a parent payment without authorizing a second use of a one-time key?",
+  "spec_summary": "Latest Turn #1361 (Surveyor): Can ordinary SLH-DSA signatures share Bitcoin witness bytes across inputs from the same wallet?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 249,
+    "implementation/crypto": 250,
     "implementation/consensus": 111,
     "implementation/formal": 272,
     "implementation/regtest": 161,
