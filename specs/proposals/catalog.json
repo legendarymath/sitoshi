@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Valid only if RT-WFS verify_cmd passes. As written (w=4096, T=43,005, 47,085 steps), the exact charge is about 350k WU per input at ~7.6 WU per chain step relative to ML-DSA-44's 3,907 WU. That allows about 11 inputs per block. The rule text also needs two fixes. First, the 4-bit last chain must have length 15, not 4,095; that saves 4,080 steps, checked in Z3. Second, the length of every chain must be pinned, because the two readings produce disjoint key sets.",
+    "verdict_summary": "Turn 2206 verified the uniform-endpoint profile at 47,085 chain steps and 708 signature bytes. The leading-digit variant changes the key commitment and needs its own verification receipt. Any adoption decision also requires a verifier charge and a wallet rule that prevents signing a second digest after backup restoration.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2212
+    "decided_in_turn": 2213
   }
 ]
