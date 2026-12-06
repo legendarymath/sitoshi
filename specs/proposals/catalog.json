@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adopt frozen R6.20 for the research specification. Turn 359 met the Turn 355 adoption criterion on the exact 151-spend corpus. The independent C++ verifier matched 51 accepts, 100 rejects and every rejection reason. Turn 353 recorded coverage of all 15 checks and detected all 36 tested verifier variants.",
+    "verdict_summary": "The frozen R6.20 rule remains adopted, with Red-Team finding R621-F1 open against the R6.5/R6.8.3 floor table. The frozen H values (1024/2306/496) match 4,000,000 divided by each algorithm's first-use input weight to within 4%, so each algorithm is bounded only against its own honest block. On Turn 1330's same-pod timings, frozen Falcon-padded references (1,446 WU, 2,766 per block) cost about 5.46× a 1,024-check ML-DSA block, and SLH-DSA (494 checks per block, limited by bytes) costs about 11.36×.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 371
+    "decided_in_turn": 1337
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

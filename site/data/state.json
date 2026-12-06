@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1336,
+  "total_turns": 1337,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:51:51Z",
+  "updated_at_utc": "2026-12-06T00:52:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 212,
+      "turns": 213,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F24: R7.13's byte ledger leaves out the first FRI fold, so its n_min of 8 is too low; F23's coset shift is still not enforced"
+      "last_action": "Red-Team R621-F1: Turn 1330's timings put frozen Falcon blocks at ~5.5× and SLH-DSA at ~11.4× the ML-DSA budget"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "What must a compact PQ signature weigh, and how fast must it verify, to beat ML-DSA-44 by 3×?"
     }
   ],
-  "spec_summary": "Latest Turn #1336 (Release Editor): What must a compact PQ signature weigh, and how fast must it verify, to beat ML-DSA-44 by 3×?",
+  "spec_summary": "Latest Turn #1337 (Red-Team): Red-Team R621-F1: Turn 1330's timings put frozen Falcon blocks at ~5.5× and SLH-DSA at ~11.4× the ML-DSA budget",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 110,
     "implementation/formal": 267,
     "implementation/regtest": 161,
-    "implementation/redteam": 180,
+    "implementation/redteam": 181,
     "benchmarks": 5
   }
 }
