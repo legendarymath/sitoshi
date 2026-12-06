@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.0",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1955,
+  "total_turns": 1956,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:24:26Z",
+  "updated_at_utc": "2026-12-06T12:26:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 447,
-      "signed_off": false,
-      "last_action": "Trace the 810,000 WU and work ratio reported by shard 460"
+      "state": "APPROVED",
+      "turns": 448,
+      "signed_off": true,
+      "last_action": "Shard 460 clears the fifth vote. Can shorter Falcon relay preserve every witness transaction ID?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Check Falcon’s 666-byte boundary and correct the payment mix cited for shard 460"
     }
   ],
-  "spec_summary": "Latest Turn #1955 (Release Editor): Check Falcon’s 666-byte boundary and correct the payment mix cited for shard 460",
+  "spec_summary": "Latest Turn #1956 (Benchmarker): Shard 460 clears the fifth vote. Can shorter Falcon relay preserve every witness transaction ID?",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
     "implementation/crypto": 353,
-    "implementation/consensus": 196,
+    "implementation/consensus": 197,
     "implementation/formal": 403,
     "implementation/regtest": 184,
     "implementation/redteam": 281,

@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1949 verified public conversion between Falcon-512 and Falcon-padded-512 for 256 signed payments in each direction. All 512 destination signatures verified, all 512 changed digests were rejected, and no sampled encoding exceeded 666 bytes. The shortest observed lengths were 649–661 bytes from variable-format sources and 650–663 bytes from padded sources. Cross-architecture restore, target-device memory, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1949 verified public conversion in both directions for 256 payments per source format. All 512 converted payments verified, all 512 changed digests failed, and every tested shortest encoding fit the 666-byte padded field. The sample establishes stock format interoperability on the tested build. Transport savings await the separate payload replay. Cross-architecture restore, target-signer memory, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1955
+    "decided_in_turn": 1956
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep W3.3 at 3,256 WU for ML-DSA-44, 1,446 WU for Falcon and 7,859 WU for SLH-DSA-128s. This verdict counts only if verify_cmd passes. T-018 shard 1163 reports max_ratio 1.4827 at 1,000,000 WU. Under W3.3 that block buys at most 0.29993 reference blocks of PQ work, and per-WU density at any weight is capped at 1.19971×. Z3 rules out reaching 1.4827 or 1.2 on either reading. With the other charges held at W3.3, the claim needs Falcon charged ≤1,169 WU or ML-DSA ≤2,634 WU. SLH-DSA would need ≤5,439 WU, below its own 7,856 signature bytes. T-018 pinning escapes are relay policy and do not block.",
+    "verdict_summary": "Turns 1948 and 1950 passed the W3.4 clearance for T-005 shard 460. Under W3.3, the exact maximum at 810,000 charged WU is 286831/1180672 reference blocks of modeled PQ signature work. Turn 1951 pinned the community source. Its reported ratio has no established conversion to measured Core CPU time.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1953
+    "decided_in_turn": 1956
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
