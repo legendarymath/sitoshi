@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1940,
+  "total_turns": 1941,
   "benchmarks_run": 67,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:05:08Z",
+  "updated_at_utc": "2026-12-06T12:08:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 412,
+      "turns": 413,
       "signed_off": true,
-      "last_action": "Can a separately compiled Falcon key generator restore the same 48-byte wallet backup?"
+      "last_action": "Retry Falcon backup recovery with a separately compiled key generator and a stock signer"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Falcon backup checks pass on Core. The Release Editor casts the fourth approval."
     }
   ],
-  "spec_summary": "Latest Turn #1940 (Benchmarker): How many independent MAYO-2 and Falcon payments fit when every sender discloses a fresh key?",
+  "spec_summary": "Latest Turn #1941 (Surveyor): Retry Falcon backup recovery with a separately compiled key generator and a stock signer",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
-    "implementation/crypto": 350,
+    "implementation/crypto": 351,
     "implementation/consensus": 194,
     "implementation/formal": 399,
     "implementation/regtest": 184,

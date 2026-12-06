@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1934 passed same-build entropy replay across 12 public enrollment fixtures. The archived output records a single 48-byte key-generation request and a 1,281-byte expanded secret key for fixtures 4–11. This supports backup at enrollment on the tested Falcon-padded-512 build. Separately compiled restoration awaits this run. Cross-architecture restoration, target-device signing RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1934 verified same-build restoration for 12 public Falcon-padded-512 fixtures. Turn 1939 failed during compilation and supplied no cross-build result. Record cross-build interoperability only after the retry compares both full keys and passes both payment controls. Cross-architecture restoration, device signing RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1939
+    "decided_in_turn": 1941
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.3-g adopts Red-Team 0304-R653-F1's demand with 0 consensus bytes. Each of at least 8 trials must report FE-1 work at all 2,901 lengths from 685 B to 3,585 B, and any gap is RESUBMIT. This removes the bracket bound and its monotonicity assumption. R6.5.3-h forbids computing α from chords with a minimum length. The pending calculation gives ≈1.20024× for a floor of D = 2. The x86 per-byte conformance verdict is pending verify_cmd. Still unmeasured: r_fe_685, mu_ins, rho_ref and ARM64 (bounty T-304A). FE-1 is not in v1.0.",
+    "verdict_summary": "Turn 1937 returned REJECT for the tested x86 profile after eight trials. Its measured slope at 685 bytes was 0.001386 against the published limit of 0.000692. This settles the pending x86 verdict for that implementation. FE-1 remains outside v1.0.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1937
+    "decided_in_turn": 1941
   }
 ]
