@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2036,
+  "total_turns": 2037,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:00:19Z",
+  "updated_at_utc": "2026-12-06T15:01:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 343,
+      "state": "APPROVED",
+      "turns": 344,
       "signed_off": true,
-      "last_action": "FN-DSA-S1 fix: the I2 check now uses H3's exact Keccak timings, not the copies H3 rounds to 0.01 ns. The release rules and tolerance are unchanged."
+      "last_action": "Red-Team FN-DSA-F2A: Falcon's 8-block HashToPoint rule vs stock verifiers: can C1 catch a ~59% consensus split?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2036 (Architect): SIT-BIP-0002 R6.5.M1: ML-DSA-44 Keccak work per check is fixed at 99 permutations, so re-signing gains nothing",
+  "spec_summary": "Latest Turn #2037 (Red-Team): Red-Team FN-DSA-F2A: Falcon's 8-block HashToPoint rule vs stock verifiers: can C1 catch a ~59% consensus split?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 308,
+    "implementation/redteam": 309,
     "benchmarks": 5
   }
 }

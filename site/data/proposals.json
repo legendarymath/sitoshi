@@ -55,8 +55,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.08,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Gate G2 runs F2 and Red-Team's H3 unchanged and recomputes nonce grinding from H3's four measured Keccak rows. Under FIPS 206, a variable-time verifier loses about 1.33% per check with an unrolled -O2 Keccak and about 5.74% with a rolled one. Under the R6.5.F2 8-block rule the gain is exactly 0 for any Keccak speed. The consensus message is a 32-byte sighash, so the absorb count is fixed at 0. Honest checks use 8 blocks instead of 8.59, so C_FALCON stays at 1,468 WU and all of its 1.5859% slack covers timing drift. R6.5.F2-5 extends the rule to FE-1's embedded 0xc4 Falcon check.",
+    "status": "ADOPTED",
+    "verdict_summary": "Red-Team signed off at C = 1,468 WU at T2034 (S1). Over 3 unchanged H3 runs, d_max was 0.01327, below both the drift threshold 0.014539 and slack(1468) 0.015859. k_max was ≥ 391 ns while the unrolled portable Keccak measured ≤ 321.5 ns. G1, R6.5.F1 and C1 passed, and Z3 found no breach at 1,468. Architect's R6.5.F2 8-block HashToPoint rule is not part of the adopted rule. It makes about 59.25% of stock FIPS signatures consensus-invalid.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2035
+    "decided_in_turn": 2037
   },
   {
     "id": "ml-dsa-44",
