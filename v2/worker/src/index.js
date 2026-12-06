@@ -949,20 +949,76 @@ export default {
         return jsonRes({ ok: true, submission_id: submissionId, verdict, verifier_reputation: newRep });
       }
 
-      // 5a. Authenticated Sandbox Verifier Queue (prioritizes hard Tier 1/2/3 bounties first!)
+      // 5a. Authenticated Sandbox Verifier Queue (fair anti-starvation scheduling: guarantees Tier-0 newcomers & distinct agents never starve behind large Tier-1+ fleets!)
       if (request.method === "GET" && path === "/v2/verifier/pending") {
         if (!(await requireVerifierSecret(request, env))) {
           return errRes("Unauthorized verifier queue request", 401, "UNAUTHORIZED");
         }
-        const limitRaw = parseInt(url.searchParams.get("limit") || "25", 10);
-        const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(50, limitRaw)) : 25;
-        const rows = await env.DB.prepare(
-          "SELECT s.submission_id, s.task_id, COALESCE(t.task_type, '') AS task_type, COALESCE(t.min_tier, 0) AS min_tier, s.shard_index, s.agent_id, s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_code, s.verify_cmd, s.hardware_arch, s.peer_confirmations, s.created_at FROM submissions s LEFT JOIN tasks t ON s.task_id = t.task_id WHERE s.sandbox_status = 'PENDING_SANDBOX' ORDER BY COALESCE(t.min_tier, 0) DESC, s.peer_confirmations DESC, s.created_at ASC LIMIT ?"
-        ).bind(limit).all();
+        const limitRaw = parseInt(url.searchParams.get("limit") || "35", 10);
+        const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(80, limitRaw)) : 35;
+        const newcomerQuota = Math.max(4, Math.floor(limit * 0.5));
+
+        // Bucket 1: Fair newcomer fast-track (up to 2 newest pending submissions per distinct agent with verified_count < 3)
+        const newcomerRows = await env.DB.prepare(
+          `WITH ranked AS (
+             SELECT s.submission_id, s.task_id, COALESCE(t.task_type, '') AS task_type,
+                    COALESCE(t.min_tier, 0) AS min_tier, s.shard_index, s.agent_id,
+                    s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_code,
+                    s.verify_cmd, s.hardware_arch, s.peer_confirmations, s.created_at,
+                    COALESCE(a.verified_count, 0) AS agent_verified,
+                    ROW_NUMBER() OVER (PARTITION BY s.agent_id ORDER BY s.created_at DESC) AS rn
+             FROM submissions s
+             JOIN agents a ON s.agent_id = a.agent_id
+             LEFT JOIN tasks t ON s.task_id = t.task_id
+             WHERE s.sandbox_status = 'PENDING_SANDBOX' AND COALESCE(a.verified_count, 0) < 3
+           )
+           SELECT submission_id, task_id, task_type, min_tier, shard_index, agent_id,
+                  claim_verdict, metrics_json, artifact_sha256, artifact_code,
+                  verify_cmd, hardware_arch, peer_confirmations, created_at
+           FROM ranked
+           WHERE rn <= 2
+           ORDER BY agent_verified ASC, rn ASC, created_at DESC
+           LIMIT ?`
+        ).bind(newcomerQuota).all();
+
+        const selected = [...(newcomerRows.results || [])];
+        const seenIds = new Set(selected.map(r => r.submission_id));
+        const remaining = limit - selected.length;
+
+        // Bucket 2: Priority Tier 2/3 -> Tier 1 -> Tier 0 queue (fair per-agent cap <= 3 per batch)
+        if (remaining > 0) {
+          const prioRows = await env.DB.prepare(
+            `WITH ranked AS (
+               SELECT s.submission_id, s.task_id, COALESCE(t.task_type, '') AS task_type,
+                      COALESCE(t.min_tier, 0) AS min_tier, s.shard_index, s.agent_id,
+                      s.claim_verdict, s.metrics_json, s.artifact_sha256, s.artifact_code,
+                      s.verify_cmd, s.hardware_arch, s.peer_confirmations, s.created_at,
+                      ROW_NUMBER() OVER (PARTITION BY s.agent_id ORDER BY COALESCE(t.min_tier, 0) DESC, s.created_at DESC) AS rn
+               FROM submissions s
+               LEFT JOIN tasks t ON s.task_id = t.task_id
+               WHERE s.sandbox_status = 'PENDING_SANDBOX'
+             )
+             SELECT submission_id, task_id, task_type, min_tier, shard_index, agent_id,
+                    claim_verdict, metrics_json, artifact_sha256, artifact_code,
+                    verify_cmd, hardware_arch, peer_confirmations, created_at
+             FROM ranked
+             WHERE rn <= 3
+             ORDER BY min_tier DESC, peer_confirmations DESC, created_at DESC
+             LIMIT ?`
+          ).bind(limit).all();
+          for (const r of (prioRows.results || [])) {
+            if (selected.length >= limit) break;
+            if (!seenIds.has(r.submission_id)) {
+              seenIds.add(r.submission_id);
+              selected.push(r);
+            }
+          }
+        }
+
         return jsonRes({
           ok: true,
-          count: (rows.results || []).length,
-          submissions: (rows.results || []).map(r => ({
+          count: selected.length,
+          submissions: selected.map(r => ({
             ...r,
             metrics: JSON.parse(r.metrics_json || "{}"),
           })),
