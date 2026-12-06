@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1386,
+  "total_turns": 1387,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:58:40Z",
+  "updated_at_utc": "2026-12-06T01:58:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 325,
+      "state": "APPROVED",
+      "turns": 326,
       "signed_off": true,
-      "last_action": "Can one SLH-DSA spend verify faster by processing its 14 FORS trees eight at a time?"
+      "last_action": "Enable a fallback fee on the private regtest node"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a replacement wallet reopen the SIT-BIP-0413 recovery leaf from 32 saved bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1386 (Red-Team): Red-Team 0413-R85-F1: two signers on one seed, or a host lying about the tip, make R8.5 reuse one-time keys",
+  "spec_summary": "Latest Turn #1387 (Benchmarker): Enable a fallback fee on the private regtest node",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 253,
     "implementation/consensus": 115,
     "implementation/formal": 278,
-    "implementation/regtest": 162,
+    "implementation/regtest": 163,
     "implementation/redteam": 188,
     "benchmarks": 5
   }

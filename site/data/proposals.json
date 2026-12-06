@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1377 verified FIPS 205 pure SHA2-128s with empty context against liboqs on 1,024 distinct keys and passed 64 mixed panels. On one pinned CPU, stock and cross-key verification took 440.1416 ms and 122.2248 ms for 1,024 inputs, with a median paired speedup of 3.60031×. Both consumed 8,044,544 signature bytes. Retain ordinary signature framing and the frozen verification charge.",
+    "verdict_summary": "Turn 1382 closes the pending single-spend FORS timing. Across 24 independent keys, median complete verification took 133.072 µs with scalar FORS, 139.748 µs with eight-lane FORS and 435.367 µs with stock liboqs. Scalar FORS was faster for this single-spend implementation. Turn 1377 separately verified 1,024 independently keyed spends together in 122.2248 ms on one core. Retain ordinary signature framing and the frozen charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1384
+    "decided_in_turn": 1387
   },
   {
     "id": "fn-dsa-512",
