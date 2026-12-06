@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.3",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2206,
+  "total_turns": 2207,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T17:58:20Z",
+  "updated_at_utc": "2026-12-06T17:59:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 380,
-      "signed_off": false,
-      "last_action": "W13: keep W10 SHA-256 states per transaction; a block-lived cache gets 0 extra hits because outpoints never repeat"
+      "state": "APPROVED",
+      "turns": 381,
+      "signed_off": true,
+      "last_action": "W14: radix-4096 Winternitz takes 95× the worst-case hash steps of radix-16; this gate prices each step in WU"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Request v1.3 at 5/5 with verified WOTS+ byte limits and TapSighash cache rules"
     }
   ],
-  "spec_summary": "Latest Turn #2206 (Red-Team): RT-WGR: spenders can grind radix-4096 Winternitz verify work to ~1.5× mean; fixed-sum chains make it constant",
+  "spec_summary": "Latest Turn #2207 (Architect): W14: radix-4096 Winternitz takes 95× the worst-case hash steps of radix-16; this gate prices each step in WU",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,

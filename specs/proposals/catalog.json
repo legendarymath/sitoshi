@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Turn 2202 reached 49,190 bytes at 64 inputs with explicit one-time chain openings and a Merkle proof. Its fixed-sum encoding required 1,405,632 verification hashes. The sub-50,000-byte STARK target at 1,024 inputs still needs a serialized proof and an independent verifier receipt.",
+    "verdict_summary": "The rejection of the 578,212-byte prototype stands. W12 showed that any batch shipping per-input chain values needs at least 96 B per input. W14 tests the opposite trade. Radix-4096 Winternitz needs 95× radix-16's worst-case hash steps (94,185 vs 990, exact) to save 2.8× in bytes, and Turn 2198 measured 208.73 ms vs 2.17 ms per 64 inputs. If W14's verify_cmd passes, every radix is priced per chain step from the frozen v1.2 table.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2205
+    "decided_in_turn": 2207
   },
   {
     "id": "xmss-stateful-hash",
