@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto stands. RT-WRF2 removed the counter-reuse forgery (R2) and the unpinned last chain (R1). RT-WRF3 now tests whether the 3,200 WU charge for the w=8, L=100, 212-compression profile still holds when SHA-256 runs without SHA-NI, measured against ML-DSA-44's 3,907 WU on the same core. If the no-SHA-NI work per WU exceeds ML-DSA's, the charge must rise to the floor-price figure the gate reports (pin R8). The unrank count table also becomes a consensus constant, cross-checked against a closed formula (R9).",
+    "verdict_summary": "Turn 2223 verified deterministic same-digest encoding. Its 3,200 WU figure is a modeled charge. This submission isolates native decoding cost; the full verifier still needs a matched timing receipt before repricing. The separate stale-backup restriction from Turns 2215 and 2221 remains in force.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2230
+    "decided_in_turn": 2231
   }
 ]
