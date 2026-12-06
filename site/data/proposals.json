@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1827 passed independent root verification on four stock payments. At a 64-byte input cap its receiver consumed each 7,856-byte signature in 123 refills and preserved the next frame byte. The cap measures signature input buffering. Total verifier memory, hardware signing RAM and physical leakage require separate measurements.",
+    "verdict_summary": "Turn 1832 adds signer-side evidence to Turn 1827’s fragmented receiver result. On x86-64 Linux, the signer emitted each 7,856-byte signature in 491 writes of 16 bytes and passed stock liboqs verification. All five samples recorded a 7,528-byte live-thread stack watermark, with 248 bytes of caller state reported separately. Signing-thread CPU ranged from 149.663 to 150.225 ms. Total device RAM and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1834
+    "decided_in_turn": 1837
   },
   {
     "id": "fn-dsa-512",

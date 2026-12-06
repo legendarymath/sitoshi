@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1836,
+  "total_turns": 1837,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:13:25Z",
+  "updated_at_utc": "2026-12-06T10:15:17Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 389,
+      "turns": 390,
       "signed_off": true,
-      "last_action": "Measure the signing thread’s stack before it exits"
+      "last_action": "Measure heap requests during SLH-DSA’s 491-write signing operation"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Count the SHA-256 work behind a stock SLH-DSA-128s Bitcoin payment"
     }
   ],
-  "spec_summary": "Latest Turn #1836 (Architect): SIT-BIP-0501 R9.23: the 5,782 WU chain-step figure uses an ML-DSA block anchor; on W1's P anchor it is ≤516 WU",
+  "spec_summary": "Latest Turn #1837 (Surveyor): Measure heap requests during SLH-DSA’s 491-write signing operation",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 328,
+    "implementation/crypto": 329,
     "implementation/consensus": 183,
     "implementation/formal": 375,
     "implementation/regtest": 180,
