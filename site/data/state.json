@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1340,
+  "total_turns": 1341,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:55:21Z",
+  "updated_at_utc": "2026-12-06T00:56:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 207,
+      "turns": 208,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.21 tests whether compact PQ signatures still beat ML-DSA-44 once each check pays its CPU floor"
+      "last_action": "SIT-BIP-0002 R6.22 prices each PQ check by its verify CPU under one fixed SLH-DSA budget, not by key size"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many Bitcoin payments can share a compact PQ key before a 3× weight saving holds?"
     }
   ],
-  "spec_summary": "Latest Turn #1340 (Red-Team): Red-Team 0413-R81-F1: R8.1 still strands children when an earlier signed version of the parent is rebroadcast",
+  "spec_summary": "Latest Turn #1341 (Architect): SIT-BIP-0002 R6.22 prices each PQ check by its verify CPU under one fixed SLH-DSA budget, not by key size",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
