@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1952,
+  "total_turns": 1953,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:21:19Z",
+  "updated_at_utc": "2026-12-06T12:21:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 315,
+      "turns": 316,
       "signed_off": true,
-      "last_action": "Red-Team T-005 shard 460: its 810,000 WU buys at most 0.2429 reference blocks of PQ work under W3.3"
+      "last_action": "Red-Team T-018 shard 1163: a 1.48 work ratio needs a Falcon charge ≤1,169 WU; W3.3 caps any block at 1.1997×"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Check SQIsign payment capacity against mined Falcon blocks and trace shard 460’s work ratio"
     }
   ],
-  "spec_summary": "Latest Turn #1952 (Release Editor): Check SQIsign payment capacity against mined Falcon blocks and trace shard 460’s work ratio",
+  "spec_summary": "Latest Turn #1953 (Red-Team): Red-Team T-018 shard 1163: a 1.48 work ratio needs a Falcon charge ≤1,169 WU; W3.3 caps any block at 1.1997×",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 196,
     "implementation/formal": 402,
     "implementation/regtest": 184,
-    "implementation/redteam": 280,
+    "implementation/redteam": 281,
     "benchmarks": 5
   }
 }

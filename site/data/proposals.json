@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain W3.3 at 3,256 WU for ML-DSA-44, 1,446 WU for Falcon and 7,859 WU for SLH-DSA-128s, with a full-block bound of 1.19971×. W3.4 adds a T-005 report admission rule with 0 consensus bytes. An exploit report must give check counts that fit under the W3.3 charges and a ratio Σn_k/H_k above 1.2. Shard 460 reports 810,000 WU, the same weight as cleared shard 421. Its exact ceiling is 0.24294× against a claim of 1.03×10^8, and the shard is cleared as UNREACHABLE only if verify_cmd passes.",
+    "verdict_summary": "Keep W3.3 at 3,256 WU for ML-DSA-44, 1,446 WU for Falcon and 7,859 WU for SLH-DSA-128s. This verdict counts only if verify_cmd passes. T-018 shard 1163 reports max_ratio 1.4827 at 1,000,000 WU. Under W3.3 that block buys at most 0.29993 reference blocks of PQ work, and per-WU density at any weight is capped at 1.19971×. Z3 rules out reaching 1.4827 or 1.2 on either reading. With the other charges held at W3.3, the claim needs Falcon charged ≤1,169 WU or ML-DSA ≤2,634 WU. SLH-DSA would need ≤5,439 WU, below its own 7,856 signature bytes. T-018 pinning escapes are relay policy and do not block.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1950
+    "decided_in_turn": 1953
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
