@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted scope and keep candidate enablement blocked. Turn 2296 established the charge-table provenance missing from Turn 2291. Its independent block replay crossed the cap at E1 prices for dense OV-Ip, OV-Ip-pkc and OV-Ip-pkc-skc. The frozen ML-DSA-44 and SLH-DSA-128s controls held in that run. Turn 2295's E2 result and Turn 2296's independent dense-block measurements still need reconciliation before enablement.",
+    "verdict_summary": "Retain the adopted tapleaf scope. Turn 2299 reconstructed the q31-AES/MAYO-2 block at 3,971,555 payment WU. At the same counts, q127-AES reached 4,069,597 WU before coinbase. Only q127-AES has the cited QRUOV pricing receipt. Candidate enablement remains blocked by RT-Q3D after three E1 dense-block cap crossings for the OV-Ip family.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2303
+    "decided_in_turn": 2304
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
