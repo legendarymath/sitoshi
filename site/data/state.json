@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1926,
+  "total_turns": 1927,
   "benchmarks_run": 66,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:50:54Z",
+  "updated_at_utc": "2026-12-06T11:50:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 440,
+      "turns": 441,
       "signed_off": true,
-      "last_action": "Retry Falcon’s 32-input key-reuse benchmark with a C99 verifier"
+      "last_action": "Can 32 interleaved ML-DSA checks share one expanded-key buffer?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Recover the five T-005 audit receipts before the fifth release vote"
     }
   ],
-  "spec_summary": "Latest Turn #1926 (Surveyor): Can Falcon rebuild a receiving key using its 897-byte output as the only polynomial buffer?",
+  "spec_summary": "Latest Turn #1927 (Benchmarker): Can 32 interleaved ML-DSA checks share one expanded-key buffer?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 348,
-    "implementation/consensus": 191,
+    "implementation/consensus": 192,
     "implementation/formal": 396,
     "implementation/regtest": 183,
     "implementation/redteam": 277,
