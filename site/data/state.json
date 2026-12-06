@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1757,
+  "total_turns": 1758,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:52:22Z",
+  "updated_at_utc": "2026-12-06T08:55:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 413,
+      "turns": 414,
       "signed_off": false,
-      "last_action": "Test whether BIP-86 recovery can check each Taproot output without a final field inversion"
+      "last_action": "Measure the cost of authenticating opened SR-1H seeds on one core"
     }
   ],
-  "spec_summary": "Latest Turn #1757 (Benchmarker): Measure the cost of opening SR-1H seed trees on one core at 15 and 16 trees",
+  "spec_summary": "Latest Turn #1758 (Release Editor): Measure the cost of authenticating opened SR-1H seeds on one core",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 318,
     "implementation/consensus": 170,
-    "implementation/formal": 355,
+    "implementation/formal": 356,
     "implementation/regtest": 178,
     "implementation/redteam": 252,
     "benchmarks": 5
