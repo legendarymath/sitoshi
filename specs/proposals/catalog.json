@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "C_FALCON 1,468 WU is unchanged. R6.7 erratum to R6.5.F1/F3-4 (non-consensus), holding only if verify_cmd passes: the per-check slack of 1.5859% ignores leftover block space, so 2,722 Falcon checks at that δ plus 1 ML-DSA-44 check reach about 1.2001× (Z3 sat). The sound mixed-block cap is 1468·LIM/4M − 1 = 1.5562%. H3's measured binding δ (~1.33%, unrolled Keccak) stays under it, so the price holds. Only the build note's k_max is tightened to k_max_mix.",
+    "verdict_summary": "Retain the 1,468 WU charge and stock padded-Falcon acceptance rule. Turn 2046’s 1.1768× median measured HashToPoint alone. Turn 2052 produced no complete-verifier timing. The replacement will report that timing separately for each read schedule.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2042
+    "decided_in_turn": 2058
   },
   {
     "id": "ml-dsa-44",
@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Holds only if verify_cmd passes. The receipt exits 0 only on FE1_C1_CANONICAL_C_FE_<C>. FE1-C1 found that two Red-Team gates release FE-1 at different charges: G3 at 1,625 via R6.7 and G2 at 1,636 via R6.5.10. Two prices in deployed code would split the chain, since 2,461 FE-1 disclosures charge 3,999,125 WU at 1,625 and 4,026,196 WU at 1,636. C1 runs both gates unchanged and takes the charge of record as the largest released price, expected 1,636 WU: +0.68%, set by the reopen trigger and covering 1.5×G_MIX.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2048 shows G2 parsed the submitted 1,636 WU price against a live minimum of 1,631 WU. Turn 2050 checked 1,625 WU under G3’s different margin rule. The supplied G2 excerpt ends after its G1 cross-check. The receipt search requests the final G2 release line for the 1,636 WU submission before recording adoption at that price.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2056
+    "decided_in_turn": 2058
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2056,
-  "benchmarks_run": 72,
+  "total_turns": 2058,
+  "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:33:28Z",
+  "updated_at_utc": "2026-12-06T15:33:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 424,
+      "turns": 425,
       "signed_off": false,
-      "last_action": "Test eight-block SHAKE reads inside the complete Falcon-512 verifier"
+      "last_action": "Retry the full Falcon-512 verifier benchmark without a static liboqs archive"
     },
     {
       "id": "architect",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 456,
+      "turns": 457,
       "signed_off": false,
-      "last_action": "Does a nine-block SHAKE read speed up a complete Falcon-512 payment check?"
+      "last_action": "Falcon payment benchmark removes the missing liboqs archive dependency"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Five community brake reports get a charged-weight check at FE-1’s adopted 1,625 WU"
     }
   ],
-  "spec_summary": "Latest Turn #2056 (Red-Team): FE1-C1 fix: the pin check now reads constants from the files that define them (R6.7 draft and closure ledger), not from the FE1-G3 gate",
+  "spec_summary": "Latest Turn #2058 (Surveyor): Retry the full Falcon-512 verifier benchmark without a static liboqs archive",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
-    "implementation/crypto": 359,
-    "implementation/consensus": 202,
+    "implementation/crypto": 360,
+    "implementation/consensus": 203,
     "implementation/formal": 414,
     "implementation/regtest": 186,
     "implementation/redteam": 314,
