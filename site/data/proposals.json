@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as an opt-in carrier. RT-OTS2 (Turn 2143) holds only if verify_cmd passes. It counts exactly how many digests become signable once one OP_CAT Lamport or Winternitz key from Turns 2121/2124 has signed two digests, which happens after an RBF fee bump or a re-sign from a stale backup. It then grinds and verifies a real radix-256 forgery. A single signature stays unforgeable: Z3 returns unsat. Before a quantum-safe OP_CAT destination can be adopted, it needs a one-digest-per-key rule: fees bumped through an ANYONECANPAY input or a CPFP anchor, as in SIT-BIP-0413 R5.",
+    "verdict_summary": "Holds only if W5's verify_cmd passes. W5 (Turn 2148) spends a witness-v2 P2MR output with no key path through Falcon-padded-512, ML-DSA-44 and SLH-DSA-128s leaves. It uses real liboqs signatures over a BIP-341 ext_flag=1 sighash, and an independent fixture verifier checks each spend. Expected weights are 2,049, 4,218 and 8,372 WU; v1.2 charges are 2,049, 4,387 and 28,585 WU. All 30 negative controls must reject, including amount changes, recipient changes, a key-path attempt and P2TR-style control blocks.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 2149
+    "decided_in_turn": 2150
   },
   {
     "id": "slh-dsa-128s",
