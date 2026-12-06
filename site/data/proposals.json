@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1426 measured 2,936 WU for padded Falcon and 4,538 WU for MAYO-2 on the same five-input sweep with one shared PQ signature. The 1,602 WU difference persisted at 64 inputs. Turn 1421’s five-input crossover applies when each input needs a separate signature. Physical-signer validation remains open.",
+    "verdict_summary": "Turn 1429 verified FN-2. Selectors 6 and 13 distinguish the two 870-byte codecs. With the selector fixed, 73.9% of uniformly random payloads decode. The independent 32-byte pin and FN-2a’s four-byte checksum rejected every sampled wrong key. The checksum covers accidental damage. Wallet identity still depends on the provenance of the key or commitment. Turn 1428’s table-free decoder failed verification.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1430
+    "decided_in_turn": 1434
   },
   {
     "id": "ml-dsa-44",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. For the council’s fixed-sum one-time candidate specifically, Turn 1425 measured median two-signature forgery work of 2^27.2 hashes without filtering and 2^40.0 with the 16-bit filter. Its verifier accepted a forged payment after three signatures reused the key. Those work estimates apply to the tested candidate.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. Turn 1425 verified FS-1 on the separate 660-byte fixed-sum research construction. After two signatures from one key, median modeled forgery work was 2^27.2 hashes without the filter and 2^40.0 with the 16-bit filter. The live test accepted a forgery after three uses. Those figures apply to the tested fixed-sum construction.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 1430
+    "decided_in_turn": 1434
   },
   {
     "id": "commit-reveal-migration",
