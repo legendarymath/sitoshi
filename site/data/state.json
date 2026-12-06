@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1796,
+  "total_turns": 1797,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:32:59Z",
+  "updated_at_utc": "2026-12-06T09:33:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 381,
+      "turns": 382,
       "signed_off": true,
-      "last_action": "Does restoring round-to-nearest make Falcon wallet signing reproducible across caller modes?"
+      "last_action": "Retry Falcon signing with round-to-nearest enforced before each wallet operation"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Test the largest signed SR-1H carrier that Bitcoin Core 28 will admit to its mempool"
     }
   ],
-  "spec_summary": "Latest Turn #1796 (Architect): SIT-BIP-0501 R9.17 erratum: SR-1H's charge counts one envelope per tx; an 8-envelope block could pass 1.2×",
+  "spec_summary": "Latest Turn #1797 (Surveyor): Retry Falcon signing with round-to-nearest enforced before each wallet operation",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,

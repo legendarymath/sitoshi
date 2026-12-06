@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1745 verified relay restoration on 128 Falcon-padded-512 signatures. The submitted signing test isolates caller rounding, key generation and signing on a fixed reference key. Its result is pending. Device RAM, physical leakage, target hardware qualification and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1745 verified relay restoration on 128 Falcon-padded-512 signatures. Turn 1790 reached a 60-second process timeout before reporting which wallet operation was active. Guarded key generation and signing await this separate replay. Device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1790
+    "decided_in_turn": 1797
   },
   {
     "id": "ml-dsa-44",
