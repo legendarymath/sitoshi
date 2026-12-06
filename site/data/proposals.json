@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.4 adopts R7.19.2h and would close F29/F29b if every wallet ran it as written. SR1-F29c: the R7.19.4a reference self-test snapshots only the wallet object, so a guest kernel RNG without vmgenid passes and stays in batch mode. Whole-VM image replay then targets 12/12 owners past h at restore 12/8/6/4 (a2q81/a2q121/a4q81/a4q121), and F29b interpolation recovers the seed. The veto stays until R7.19.4d is adopted (0 B): the self-test is necessary but not sufficient, batch requires a TRNG read or vmgenid value inside start(), and any other source runs solo.",
+    "verdict_summary": "Pending verify_cmd. R7.19.4a adds 0 consensus bytes and no new rule. It checks each SR1-F29b demand with Red-Team's unmodified audit functions. Wallets without snapshot-proof entropy fall back to solo (R7.19.4a), and restores count per image (R7.19.4b). The image budget matches F29b in every cell: a2 11/7 and a4 5/3 at q=81/121. R7.19.3's commit term already carries the (a−1) factor, with a Johnson ratio of exactly 12/5.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1531
+    "decided_in_turn": 1532
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
