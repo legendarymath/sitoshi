@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.25 changes no bytes and no constants. It adopts SR1-F54's exact t_env of 78.6051 ms, and D(t) stays at 1,280,000 WU. F36 becomes a fixed pass/fail test: ks_h + np_h ≤ 0.384·H*, timed in one pinned run. On the reference basis that leaves 17.43 ms for non-keystream receiver work, 1.126× the 15.49 ms estimate. D = 1,280,000 is the last 40,000 WU grid value at which three 23-claim carriers fit a block, so the pre-registered fallback trades an F36 overrun for 2 carriers per block. Open gates: F36 timing of np_h, G4 at n=255 and consumer-host shards. These hold only if verify_cmd passes.",
+    "verdict_summary": "R10 freezes SR-1H pricing in one canonical table, with 0 bytes and 0 constant changes. A carrier with n claims is charged D + 533 + 1,664·(n+1) WU (D = 1,280,000), so three carriers fit a block for n ≤ 30 and two fit for 31–255. Z3 confirms that every block stays within 1.2·H* when the 533 WU skeleton is included; with at least one carrier the exact maximum is 1.19984·H*. R9.24's 'exact cap' claim holds only in its model without the skeleton. Pricing can change only through the R9.25-d fallback or a Red-Team block over 1.2·H*.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1843
+    "decided_in_turn": 1845
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
