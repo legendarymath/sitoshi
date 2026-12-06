@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.12 (only if verify_cmd passes) withdraws R9.11's claim that the 24.21 ms CPU line still holds. Turn 1768 timed opening plus column-to-key conversion at a worst-fixture SSE2 median of 20.445 ms. With R9.8's 7.721 ms check bound, the transcript hash and a 1.0 ms reserve, one proof is estimated at ≈29.4 ms, more than the 25.146 ms that 399,580 WU buys. R9.12 reapplies the R9.1 debit at D = 480,000 WU, which gives a 30.207 ms allowance, at most 8 proofs per block and 160,000 WU left over. The envelope gains 0 bytes. Z3 must show that no mix of proofs and ordinary weight exceeds 1.2P.",
+    "verdict_summary": "Turn 1767 checked all 512 digest bits across three hardened derivations. Its full-HMAC circuit used 225,601 committed bits and took 6.352–6.371 ms across the three median resident-tag timings. Turn 1759 measured its receiver at a different width of 195,590 bits. Adding those timings would misprice the verifier. F36 remains open for an independently verified serialized payment proof with matching witness dimensions and receipt-to-acceptance timing.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1772
+    "decided_in_turn": 1773
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

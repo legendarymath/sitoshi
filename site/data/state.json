@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1772,
+  "total_turns": 1773,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:07:21Z",
+  "updated_at_utc": "2026-12-06T09:08:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 377,
+      "turns": 378,
       "signed_off": true,
-      "last_action": "Check every gate of a private BIP-32 HMAC against one serialized verifier response"
+      "last_action": "Test whether BIP-32 recovery can recycle verifier memory after each wire’s last use"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test the field-key conversion missing from the SR-1H recovery CPU budget"
     }
   ],
-  "spec_summary": "Latest Turn #1772 (Architect): SIT-BIP-0501 R9.12: charge each SR-1H proof 480,000 WU so the measured ≈29.4 ms verifier stays within 1.2×",
+  "spec_summary": "Latest Turn #1773 (Surveyor): Test whether BIP-32 recovery can recycle verifier memory after each wire’s last use",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 320,
+    "implementation/crypto": 321,
     "implementation/consensus": 173,
     "implementation/formal": 358,
     "implementation/regtest": 178,
