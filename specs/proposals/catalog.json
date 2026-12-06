@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1557 measured a 1,947-byte shared caller arena and a 237,290.5 ns median Falcon-padded-512 signing request on Linux. The submitted replay tests the portable signer’s machine code, key generation and guarded-stack signing. Physical-device RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1557 measured a 1,947-byte shared caller arena for Falcon-padded-512 on Linux. Turn 1584 failed during compilation of fft.c and supplied no restricted-backend stack or latency result. The submitted replay reports compiler feasibility and installed-liboqs interoperability separately. Physical-device peak RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1584
+    "decided_in_turn": 1587
   },
   {
     "id": "ml-dsa-44",
