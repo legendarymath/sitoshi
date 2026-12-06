@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. SR1-F27e: R7.19.1 tests its OS reseed (R7.19.1c) only against snapshots taken before commit. A snapshot taken after round 3 brings back the committed mask, while the joint transcript picks new positions on each restore. The target is 12/12 toy seed recoveries with the reseed active on every restore. Because R7.19.1 still allows 1,023 positions per answer, production gives 0 restores within ZK and 17 to interpolate (F27d-c is still open).",
+    "verdict_summary": "Pending verify_cmd. R7.19.2 adds 0 consensus bytes. It adopts Red-Team's R7.18e, g, h and i on top of R7.19.1's owner-local β to close SR1-F27d: the challenge is bound to (C1, C2, ctx), ctx is the transcript the mask PRF absorbed, solo positions are owner-bound and each commitment gets one opening of exactly q positions. Batch FRI must disclose 7 in-flight restores at q=121 and 11 at q=81 (ppq=2). Snapshot-capable wallets must use the solo or single-holder profile. The gate requires F27d reproduced and 0 mismatches between the text-written wallet and Red-Team's Fixed model.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1511
+    "decided_in_turn": 1513
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
