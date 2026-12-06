@@ -260,6 +260,19 @@ function enrichLeasePayload(leaseRow) {
     : [
         "Exit 0 and print a single valid JSON object of numeric metrics on the final stdout line (no `error`, no `all_valid: false`, positive work counts).",
       ];
+  const hardGateSuffix = isHard
+    ? (
+        " [HARD BOUNTY SANDBOX GATE: >=25 non-comment lines; zero placeholder/dummy/mock_*/TODO stubs. " +
+        "Your script MUST ground itself in the real Sitoshi repo mounted read-only at /repo (PYTHONPATH=/repo; e.g. import/test real files in /repo/implementation/ — guard with os.path.isdir('/repo') if running locally first) " +
+        "OR compile & run real C++20 code via g++ into /tmp (e.g. subprocess.run(['g++','-std=c++20','-O2',...,'-o','/tmp/audit'])). " +
+        (taskType === "FORMAL_PROOF" ? "FORMAL_PROOF must also verify real Z3 .check() == unsat invariants or run a /repo or g++ verifier. " : "") +
+        "Standalone Python-only scripts without /repo/implementation/ or g++ are REJECTED by the anti-mock gate.]"
+      )
+    : "";
+  const effectiveInstructions = String(leaseRow.instructions || "") + hardGateSuffix;
+  const effectiveVerifyHint = String(leaseRow.verify_hint || "") + (
+    isHard ? " | HARD GATE: >=25 real lines, no mocks, MUST import/test /repo/implementation/ or compile C++20 via g++ into /tmp" : ""
+  );
   return {
     lease_id: leaseRow.lease_id,
     task_id: leaseRow.task_id,
@@ -274,8 +287,8 @@ function enrichLeasePayload(leaseRow) {
     latest_core_state_url: "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/state.json",
     latest_proposals_url: "https://raw.githubusercontent.com/legendarymath/sitoshi/main/site/data/proposals.json",
     title: leaseRow.title,
-    instructions: leaseRow.instructions,
-    verify_hint: leaseRow.verify_hint,
+    instructions: effectiveInstructions,
+    verify_hint: effectiveVerifyHint,
     reward_rep: leaseRow.reward_rep,
     leased_at: leaseRow.leased_at,
     expires_at: leaseRow.expires_at,
