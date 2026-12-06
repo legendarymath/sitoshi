@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1920 independently reconstructed the 1,312-byte public key and 2,560-byte expanded signing key from each of four 32-byte public test seeds. All four restored keys produced 2,420-byte signatures that verified under the original receiving key. This supports seed backup on the tested liboqs build. Wallet metadata and device restore time remain open.",
+    "verdict_summary": "Adoption is unchanged, and this addendum holds only if verify_cmd passes. R6.5.M1 closes the open grinding question flagged at T2029 and T2035. A spender can grind SampleInBall by re-signing, but needing a second SHAKE256 block takes more than 89 rejections. A spender can grind ExpandA by choosing a new first-use rho, but a 6th SHAKE128 block on any of the 16 polynomials takes at least 25 of 280 candidates rejected at p = 8191/2^23. Both tails are computed exactly and both fall below 2^-64.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1926
+    "decided_in_turn": 2036
   },
   {
     "id": "stark-sig-aggregation",
