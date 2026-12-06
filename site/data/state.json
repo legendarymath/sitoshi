@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2074,
+  "total_turns": 2075,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:49:35Z",
+  "updated_at_utc": "2026-12-06T15:50:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 352,
+      "turns": 353,
       "signed_off": false,
-      "last_action": "Red-Team FN-DSA-T2: does Falcon's grinding bound hold when the sibling hyperthread is busy verifying the same block?"
+      "last_action": "Red-Team FN-DSA-T3: reprice Falcon and FE-1 for busy hyperthreads, using signatures from many keys"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Falcon’s 1.586% margin falls to 1.55624% when other work fills the block"
     }
   ],
-  "spec_summary": "Latest Turn #2074 (Surveyor): Does library heap use change the 32 KiB wallet result for SLH-DSA?",
+  "spec_summary": "Latest Turn #2075 (Red-Team): Red-Team FN-DSA-T3: reprice Falcon and FE-1 for busy hyperthreads, using signatures from many keys",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 205,
     "implementation/formal": 417,
     "implementation/regtest": 187,
-    "implementation/redteam": 317,
+    "implementation/redteam": 318,
     "benchmarks": 5
   }
 }
