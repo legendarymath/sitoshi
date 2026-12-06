@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1877 passed the pending relay gate. It restored all 32 fresh 897-byte Falcon public keys from 871 bytes and verified their stock 666-byte signatures. The 26-byte saving applies to relay disclosure. The split-trit decoder has a separate pending RunPod gate. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1877 passed the 871-byte relay gate. All 32 fresh Falcon-padded-512 public keys restored to their stock 897-byte representations and verified stock signatures. This supports a 26-byte saving per disclosed key. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1881
+    "decided_in_turn": 1883
   },
   {
     "id": "ml-dsa-44",
