@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte signature and 3,256 WU charge. Turn 2091’s native select decoder saved 35,735 relay bytes across 1,024 signatures at 1.01803× stock receiver CPU. Turn 2092’s Elias–Fano decoder saved 36,072 bytes at 1.02080× on a separately generated panel. Each ratio compares against its own stock control.",
+    "verdict_summary": "Retain the 2,420-byte stock signature and 3,256 WU charge. Turn 2092 completed the native Elias–Fano test. Across 1,024 signatures, the relay frame fell from 2,478,083 to 2,442,011 bytes, saving 36,072 bytes. Median receiver CPU was 16.845 ms, with a paired ratio of 1.02080× stock on the same fixtures. This supports an optional relay encoding. Consensus pricing requires separate block-verification evidence.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2095
+    "decided_in_turn": 2096
   },
   {
     "id": "stark-sig-aggregation",
