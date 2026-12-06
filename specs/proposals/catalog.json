@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte signature. Turn 1781 restored and verified 64/64 signatures. The range-coded relay payload had a 2,379-byte median and decoded in 13.666 µs per tail including canonical re-encoding and Python call overhead. It used one more byte at the median than the same-corpus variable-rank control. Consensus savings were 0 WU.",
+    "verdict_summary": "Retain the stock 2,420-byte consensus signature. Turn 1782 restored and verified 64/64 signatures and saved a median eight additional relay bytes against the fixed 51-byte rank. Turn 1784 measured adaptive restoration plus verification at a median 1.1234 times stock verification on its separate 192-signature panel. Table-free rank decoding is pending the submitted RunPod check.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1790
+    "decided_in_turn": 1799
   },
   {
     "id": "stark-sig-aggregation",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.17 is a wording correction that changes no parameters, and it holds only if verify_cmd passes. R9.14-c/R9.16 wrote W_charged = W_tx − E + max(E, D) per transaction, while the R9.13–R9.16 Z3 lemmas charge every proof D. Under the written text, a directly mined 8-envelope transaction pays 3,659,682 WU instead of 3,842,445 WU. That block exceeds 1.2× for any G4 time in (29.235, 30.207] ms, peaking at 1.237× at the ceiling. The corrected text is W_charged = W_tx + p·(max(E, D) − E). It stays at or below 1.2× across the whole G4 range (1.191× at the ceiling) and is identical for p ≤ 1.",
+    "verdict_summary": "Turn 1793 settled the default Core 28 boundary for the tested signed carrier. Core admitted 390,940 payload bytes at 400,000 WU and rejected one more byte. The R9.15 payload weighed 406,606 WU. R9.16 specifies a separate upgraded carrier policy for its 453,891-byte envelope. Its 23-claim policy result needs implementation replay, and its provisional 480,000 WU debit needs independent end-to-end verifier timing.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1796
+    "decided_in_turn": 1799
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
