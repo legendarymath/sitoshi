@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. W3.3 charges each SLH-DSA check at least its 7,859-WU signature field, so κ_SLH = 0.855125 and a host fails only if L > 1.16942. W3.3 also adopts Red-Team's W3.1-d gate (U95 ≤ 1 over ≥ 8 replays) and evaluates it by rerunning Red-Team's W31-F2 layouts. Turn 1873 top-path reuse stands. Hardware-wallet latency and cross-CPU replays (T-W31F1) remain open. All of this holds only if verify_cmd passes.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s and the Turn 1886 signing result. Cite Turn 1892's 595-distinct-signature run as a receiver working-set measurement. Serializing those signatures as individual witness fields costs 4,676,105 WU. W31-F3 completed five timing replays. The eight-replay host qualification, Red-Team clearance and target-device signing evidence remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1895
+    "decided_in_turn": 1897
   },
   {
     "id": "fn-dsa-512",
