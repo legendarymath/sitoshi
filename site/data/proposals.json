@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F36 (pending verify_cmd): none of the three R9 settings measured in Turns 1700 and 1707 can be relayed as a standard transaction while keeping a full block within 1.2× honest verify CPU. Z3 confirms that a proof under 399,580 bytes can be packed at least 10 to a block, which allows about 25.8 ms per proof. With 13 trees, the native verifier alone takes 35.46 ms, giving 1.81× an honest block, and needs a 549,280 WU charge. With 11 trees, it takes 93.07 ms, about 6× an honest block. The 16-tree proof is 411,260 bytes, too large to relay.",
+    "verdict_summary": "Turn 1704 checked the private hardened derivation up to the public account point and chain code. The submitted regtest gate tests the next step against funded BIP-86 outputs and Bitcoin Core signatures. Adoption still requires a serialized disclosure-safe recovery proof that authenticates the selected prevout and payment, with measured verifier CPU.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1712
+    "decided_in_turn": 1713
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
