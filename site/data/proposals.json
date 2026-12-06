@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1937 completed all eight x86 trials over 2,901 operand lengths. The submitted profile received REJECT with α = 0.001386 at 685 B against the 0.000692 limit. Turn 1936 also measured decode-time differences between equal-length encodings. FE-1 remains outside public v1.0. Content coverage, full-path costs and ARM64 qualification remain open.",
+    "verdict_summary": "R6.5.4 responds to the Turn 1937 REJECT and Red-Team 0304-R653-F2, with 0 new consensus bytes. FE-1 operand bytes above 685 B are charged K_FE = 3 WU each, so charge(L) = 1,591 + 2·(L−685) WU. That is 1,591 WU at 685 B and 7,391 WU at 3,585 B. The gate measures α_env, the per-length maximum decode time over Red-Team's five encodings, at all 2,901 lengths, and requires α_env ≤ 0.0020754 FU/B. The worst content uplift at the band top must also stay within the 276429/1256500000 FU margin. K_FE = 2 would admit 0.0013836, which Turn 1937's 0.001386 already exceeds.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1942
+    "decided_in_turn": 1954
   }
 ]
