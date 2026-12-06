@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2335,
+  "total_turns": 2336,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:18:13Z",
+  "updated_at_utc": "2026-12-06T20:19:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 540,
+      "turns": 541,
       "signed_off": false,
-      "last_action": "Can all 256 compact payment IDs retain 36 bits within the 50,000-byte relay budget?"
+      "last_action": "Can 256 sorted payments retain 42 ID bits each and still relay within 50,000 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #2335 (Benchmarker): Can five-byte relay IDs recover a block when children must follow their parents?",
+  "spec_summary": "Latest Turn #2336 (Release Editor): Can 256 sorted payments retain 42 ID bits each and still relay within 50,000 bytes?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 415,
     "implementation/consensus": 243,
-    "implementation/formal": 475,
+    "implementation/formal": 476,
     "implementation/regtest": 199,
     "implementation/redteam": 351,
     "benchmarks": 5
