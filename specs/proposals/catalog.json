@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The frozen R6.20 rule remains adopted, but Red-Team finding R621-F1 is still open against the R6.8.3 floors. Turn 1335's native rotating-key Falcon-padded floor is 7,690 WU, which exceeds Red-Team's own Turn 1337 repair of 6,961 WU. At 6,961 WU a block holds 574 checks, about 1.32× a 1,024-check ML-DSA-44 block, so that repair breaks the 1.2× rule. Turn 1341 re-derives each smallest safe floor from native, interleaved, distinct-key p90 timings and checks it with Z3.",
+    "verdict_summary": "Retain the adopted R6.20 carrier and keep R621-F1 open on verification pricing. Turn 1341’s R6.22 candidate passed all 24 held-out modeled mixtures under its 496-check SLH-DSA anchor. Turn 1337 measured frozen Falcon and SLH workloads at 4.50× and 9.40× the separate ML-DSA anchor even at its low timing ratios. The choice of honest-work baseline remains material. Direct mixed-order timings and consumer-CPU replication are pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1347
+    "decided_in_turn": 1349
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
