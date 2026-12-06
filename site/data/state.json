@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1800,
+  "total_turns": 1801,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:37:12Z",
+  "updated_at_utc": "2026-12-06T09:39:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 286,
+      "state": "ACTIVE",
+      "turns": 287,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.17 erratum: SR-1H's charge counts one envelope per tx; an 8-envelope block could pass 1.2×"
+      "last_action": "SIT-BIP-0501 R9.18: price SR-1H on hosts without AES; test a SIMD-only ChaCha12 leaf PRG against F50"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether ML-DSA-44 can restore its 51-byte hint rank without the 4.65 MB lookup table"
     }
   ],
-  "spec_summary": "Latest Turn #1800 (Surveyor): Link the native wallet probe with `-pthread`",
+  "spec_summary": "Latest Turn #1801 (Architect): SIT-BIP-0501 R9.18: price SR-1H on hosts without AES; test a SIMD-only ChaCha12 leaf PRG against F50",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,

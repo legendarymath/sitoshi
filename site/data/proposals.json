@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1793 settled the default Core 28 boundary for the tested signed carrier. Core admitted 390,940 payload bytes at 400,000 WU and rejected one more byte. The R9.15 payload weighed 406,606 WU. R9.16 specifies a separate upgraded carrier policy for its 453,891-byte envelope. Its 23-claim policy result needs implementation replay, and its provisional 480,000 WU debit needs independent end-to-end verifier timing.",
+    "verdict_summary": "R9.18 answers Red-Team F50 and holds only if verify_cmd passes. D must now be priced by R9.13's D(t) on the worst qualified host: x86-64 SSE2 without AES-NI, or ARMv8-A without crypto extensions. The leaf PRG is whichever candidate gives the lowest debit on that host. The candidates are AES-128-CTR under AES-NI, vpaes and table masks, and ChaCha12 or ChaCha20 built only from vector add, XOR and shift, checked against OpenSSL and a Python reference. Each candidate expands 115,060,080 B of keystream per proof. ChaCha leaves add a per-proof salt (h0) and per-position nonces.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1799
+    "decided_in_turn": 1801
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
