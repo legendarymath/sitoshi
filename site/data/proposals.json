@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1372 reconstructed the Core regtest block byte for byte with all 256 transactions missing from the receiver. Trimming Falcon signature padding saved 2,824 blocktxn payload bytes, or 596 bytes after DEFLATE. Turn 1373 separately measured first disclosure across 32 keys at 28,800 ordinary framed bytes, 27,968 fixed-width bytes and 28,064 streaming bytes. The streaming decoder plus verification took a paired median 1.0656× ordinary verification on that panel. Device RAM and physical leakage remain open.",
+    "verdict_summary": "Turn 1379 reconstructed all 32 funded Falcon keys and rejected 36 invalid encodings. The grouped native codec reduced framed first-disclosure keys from 28,800 to 27,968 bytes. Its paired median decode-plus-verify cost was 1.2166× ordinary verification for one payment per disclosure and 1.0539× for four. These figures apply to public-key disclosure. Device RAM and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1376
+    "decided_in_turn": 1383
   },
   {
     "id": "ml-dsa-44",
