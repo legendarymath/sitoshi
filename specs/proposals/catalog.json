@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1631 authenticated a 256-byte public subtree cache and measured a median cached/direct top-path CPU ratio of 0.0614157 across 16 paired payments on x86. The test rejected 64 altered tables and three tables from other keys. Full signing latency with a host-supplied path awaits the new replay. Device RAM, transport latency and physical leakage remain open.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1631 verified the 256-byte public signing cache on 16 payments. With per-use cache authentication included, the median cached top-path CPU time was 6.14% of direct reconstruction time on the tested host. Full signing latency and device RAM remain unmeasured. The 240-byte wallet encoding awaits its own replay.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1634
+    "decided_in_turn": 1635
   },
   {
     "id": "fn-dsa-512",
