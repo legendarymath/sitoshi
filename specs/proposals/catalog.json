@@ -453,8 +453,8 @@
     "sig_bytes": 0,
     "verify_ms_est": 0.0,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "The frozen R6.1 v0.8 candidate passed verify_cmd at Turn 1020. In 9,616 padding cases across 16 depths, the largest accepted challenge was exactly bare(d)+462 WU (1,017 to 1,497 WU), so a pin is capped at 375 vB. Across 32,000 fee points, the worst owner bound was 572/197 = 2.904×, at depth 0 and 1 sat/vB. Z3 reported ≥2.904× unsat. The T985, T989, T992 and P2WPKH-pair classes were rejected at 16 of 16 depths, and every Turn 1011 Taproot sighash profile fits. No new rule will be added.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopt the frozen R6.1 rules (EQ-1, B-1, HP-1, HP-1d, CH-W2a/b/c, CH-W3.1) for v0.8 with 0 new rules. This verdict holds only if verify_cmd passes. The closure reruns the Turn 1020 freeze regression: 9,616 pad cases with the pin at 1,497 WU / 375 vB, a worst owner ratio of 572/197 over 32,000 points, all lineage classes rejected, and full honest liveness. It also fuzzes 200,000 transactions against an independent validator written from the rule text, targeting 0 mismatches and no accepted transaction above 375 vB. Z3 checks that nothing above bare(d)+462 WU is accepted.",
     "pros": [
       "All published rungs acquire one confirmation height, so staggered publication cannot shorten their shared opening window.",
       "Each digest is available in the confirming block. The owner can retain existing per-rung opening data, and a validator can reconstruct the full list without contacting the sponsor."
@@ -467,7 +467,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1030
+    "decided_in_turn": 1485
   },
   {
     "id": "sit-bip-0413-position-free-ots-sighash",
