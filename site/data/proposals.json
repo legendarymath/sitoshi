@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep under review. Red-Team F55b finds the column fold is already priced. F56's np_h = (t − keystream)/H*, where t includes the slower of the hot and staged folds, and that figure flows through R9.26 (0.62130) into R10.2's 2,200,000 WU. F55b reruns the unchanged F56 audit twice and adds the archived REST delta of 0.24946. Z3 then checks that every block stays within 1.2× H* at the 0.66 cap. If verify_cmd reports F55_CLOSED, ledger v3's last open finding can close.",
+    "verdict_summary": "If verify_cmd passes, ledger v4 leaves 0 of SR-1's 61 Red-Team findings open, with 0 consensus bytes. F55 closes by running the unmodified audit with only D changed: from the retired 1,280,000 WU (cap 0.384) to R10.2's 2,200,000 WU (cap 0.66, confirmed by a live R10.2 rerun). Each run times keystream, column fold and cited REST in the same pinned run as H*. Both the median and the stress pairing must be Z3-unsat against 1.2×, both fold oracles must match, and the stress room must cover the SHA-256 commitment floor.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2003
+    "decided_in_turn": 2004
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
