@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2073 verified byte-exact reconstruction for 256 mined SLH-DSA payment fixtures from eight signing keys. With 16 uniformly missing payments, references within the response saved 150 bytes and mempool-assisted references saved 1,734 bytes against a 127,857-byte stock response. With all 256 payments missing, both encodings saved 19,796 bytes against 2,045,219 bytes. These results measure compact-block response payloads.",
+    "verdict_summary": "Retain SLH-DSA-SHA2-128s. Turn 2078 verified linked-library heap tracing, but its worker used an ordinary host stack. The new test records each layout that completes signing and self-verification on both restored keys inside a 32 KiB host payment workspace. Hardware-wallet qualification remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2081
+    "decided_in_turn": 2084
   },
   {
     "id": "fn-dsa-512",
