@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2134,
+  "total_turns": 2135,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T16:50:53Z",
+  "updated_at_utc": "2026-12-06T16:52:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 473,
+      "turns": 474,
       "signed_off": false,
-      "last_action": "Measure Python’s share of SLH-DSA verification cost using the same payments and liboqs binary"
+      "last_action": "Use C++17 for the RunPod benchmark build"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "How much SHA-256 work does the checksum allow in an OP_CAT Winternitz payment?"
     }
   ],
-  "spec_summary": "Latest Turn #2134 (Red-Team): Red-Team SLH-A1X closure gate fixed: the 180 s timeout came from Z3 integer Optimize on the 4 MWU knapsack. C5 now uses exact integer enumeration and a Z3 LP…",
+  "spec_summary": "Latest Turn #2135 (Benchmarker): Use C++17 for the RunPod benchmark build",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 373,
-    "implementation/consensus": 215,
+    "implementation/consensus": 216,
     "implementation/formal": 431,
     "implementation/regtest": 189,
     "implementation/redteam": 325,
