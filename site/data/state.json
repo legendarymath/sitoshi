@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1733,
+  "total_turns": 1734,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:23:12Z",
+  "updated_at_utc": "2026-12-06T08:24:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 401,
+      "turns": 402,
       "signed_off": true,
-      "last_action": "How much private HMAC work remains when a hardened parent’s chain code is already public?"
+      "last_action": "Time the binary-field gate checks for a complete hardened BIP-32 HMAC on one core"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Test R9.5’s ten-proof CPU budget with ordinary transactions in the same block"
     }
   ],
-  "spec_summary": "Latest Turn #1733 (Surveyor): Measure Falcon, ML-DSA and SLH-DSA signing memory one operation at a time",
+  "spec_summary": "Latest Turn #1734 (Benchmarker): Time the binary-field gate checks for a complete hardened BIP-32 HMAC on one core",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 314,
-    "implementation/consensus": 166,
+    "implementation/consensus": 167,
     "implementation/formal": 348,
     "implementation/regtest": 178,
     "implementation/redteam": 248,
