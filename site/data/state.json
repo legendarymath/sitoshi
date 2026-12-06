@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1721,
+  "total_turns": 1722,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:12:37Z",
+  "updated_at_utc": "2026-12-06T08:12:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 399,
+      "turns": 400,
       "signed_off": true,
-      "last_action": "Check BIP-86 receive and change paths against Core-signed sweeps of up to 64 inputs"
+      "last_action": "Can one field inversion check a batch of BIP-86 Taproot openings without changing the witness?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a private BIP-32 recovery circuit replace 258 scalar-range constraints with at most 67?"
     }
   ],
-  "spec_summary": "Latest Turn #1721 (Red-Team): Red-Team SR1-F39: moving R9.4's curve step into an F_p VOLE still overflows the width limit, 269,686 vs 228,093 bits",
+  "spec_summary": "Latest Turn #1722 (Benchmarker): Can one field inversion check a batch of BIP-86 Taproot openings without changing the witness?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 311,
-    "implementation/consensus": 164,
+    "implementation/consensus": 165,
     "implementation/formal": 346,
     "implementation/regtest": 178,
     "implementation/redteam": 247,

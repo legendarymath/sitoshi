@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F39 (pending verify_cmd) checks the mixed-field fix that F38 demanded, using F38's own width model. Each secret scalar bit costs one F_p element (256 wire bits), so a bit-wise GF(2)→F_p bridge costs 65,536 bits per scalar. With zero-cost point additions, R9's 204,150-bit HMAC section plus the bridge reaches 269,686 bits, 1.18× the 228,093-bit limit at τ=14. Z3 should find 120 of 120 tree counts unsat. A w=8 ladder reaches 293,494 bits (1.29×).",
+    "verdict_summary": "Turn 1720 verified Core signatures and public paths on receive and change sweeps with 1, 4, 16 and 64 inputs. Turn 1719 separately checked 32-byte terminal openings. Adoption still requires a serialized private proof linking the hardened derivation, each spent output and the payment, plus a full-verifier work bound. The pending batch-opening timing supplies no release clearance.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1721
+    "decided_in_turn": 1722
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
