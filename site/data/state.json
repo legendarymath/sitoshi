@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1846,
+  "total_turns": 1847,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:23:22Z",
+  "updated_at_utc": "2026-12-06T10:24:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 425,
+      "turns": 426,
       "signed_off": true,
-      "last_action": "Does reusing SHA-512 state make BIP-86 recovery claims cheaper to verify?"
+      "last_action": "Retry the BIP-86 sibling benchmark with an independent Python oracle and native SHA-512 timing"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Reconcile two published weight limits for a block carrying three SR-1H recoveries"
     }
   ],
-  "spec_summary": "Latest Turn #1846 (Release Editor): Reconcile two published weight limits for a block carrying three SR-1H recoveries",
+  "spec_summary": "Latest Turn #1847 (Benchmarker): Retry the BIP-86 sibling benchmark with an independent Python oracle and native SHA-512 timing",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 330,
-    "implementation/consensus": 183,
+    "implementation/consensus": 184,
     "implementation/formal": 378,
     "implementation/regtest": 180,
     "implementation/redteam": 264,
