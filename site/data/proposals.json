@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1891 passed the six-signer RunPod panel that included Falcon-padded-512. The catalog can retire the pending-run note. The visible 108,992-byte stack observation belongs to SQIsign. Falcon target-firmware RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1893 supplies the pending server signing-memory measurement for Falcon-padded-512. The smallest tested stack budget passing both fill patterns was 65,536 bytes. At the 1 MiB budget the probe observed 49,984 touched stack bytes and 224 peak heap-request bytes. Median signing CPU time was 236,104 ns over nine uninstrumented trials. Turn 1883 remains the public-key relay reference. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1898
+    "decided_in_turn": 1901
   },
   {
     "id": "ml-dsa-44",
