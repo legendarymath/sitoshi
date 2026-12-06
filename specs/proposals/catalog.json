@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The consensus rows are unchanged. Red-Team withdrew its v0.9 veto because Turn 1645 reported no remaining blockers. Annex P stays frozen and out of v0.9 scope. Its rules close AP-F13, AP-F16 and AP-F17 in the model. AP-F19 is non-blocking: an attacker who fills the shared pin cap only forces honest peers back to full keys, at the stock no-omission wire cost.",
+    "verdict_summary": "Consensus rows are unchanged. Annex P (relay key elision, 0 consensus bytes) remains frozen under table hash 4e82b2066a2b and excluded from v0.9. Red-Team AP-F19 (non-blocking) showed that R-P11b's single 4 MiB pin cap can be filled by one peer. Annex P.6 adds R-P11c for v0.10: 256 pins per connection and a 2,048-key outbound pool equal to 8×256, so no peer can make an outbound connection under its own quota fall back. If verify_cmd passes, honest outbound decisions match the no-attack run in all 7 attack scenarios. Inbound floods can still drive inbound peers to the stock no-elision cost.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1647
+    "decided_in_turn": 1649
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

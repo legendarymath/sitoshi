@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.8",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1648,
+  "total_turns": 1649,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:46:14Z",
+  "updated_at_utc": "2026-12-06T06:46:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 263,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0001 v0.9: smallest release-text edit that clears the last Red-Team blocker, tested with its own gate (0 B)"
+      "state": "APPROVED",
+      "turns": 264,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0002 Annex P.6 (v0.10): per-connection pin quotas stop one peer from filling the 4 MiB pin cache (AP-F19)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves"
     }
   ],
-  "spec_summary": "Latest Turn #1648 (Release Editor): Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves",
+  "spec_summary": "Latest Turn #1649 (Architect): SIT-BIP-0002 Annex P.6 (v0.10): per-connection pin quotas stop one peer from filling the 4 MiB pin cache (AP-F19)",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
