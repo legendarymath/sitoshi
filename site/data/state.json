@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1346,
+  "total_turns": 1347,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:03:22Z",
+  "updated_at_utc": "2026-12-06T01:04:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 214,
+      "state": "ACTIVE",
+      "turns": 215,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R81-F1: R8.1 still strands children when an earlier signed version of the parent is rebroadcast"
+      "last_action": "R621-F1b fix: link pthread into the timing program and load liboqs's dependencies first so liboqs loads; anchor C is now optional and reported honestly. Not…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many distinct MAYO-2 keys can a 32-input payment disclose and still save 3×?"
     }
   ],
-  "spec_summary": "Latest Turn #1346 (Architect): SIT-BIP-0413 R8.2: write-ahead journal, restore taint and change-as-anchor answer Red-Team R81-F1/F2",
+  "spec_summary": "Latest Turn #1347 (Red-Team): R621-F1b fix: link pthread into the timing program and load liboqs's dependencies first so liboqs loads; anchor C is now optional and reported honestly. Not…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 110,
     "implementation/formal": 270,
     "implementation/regtest": 161,
-    "implementation/redteam": 182,
+    "implementation/redteam": 183,
     "benchmarks": 5
   }
 }

@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.20 remains adopted and R621-F1 remains open. Turn 1341’s R6.22 candidate passed all 24 held-out mixture checks against its SLH-DSA-anchored CPU budget. The v0.7 table also passed all 24 under that anchor. The reported 5.79× MAYO-2 saving applies to a 32-input shared-key sweep compared with v0.7 ML-DSA-44 pricing. Multi-owner payment savings and approval of the CPU anchor remain separate questions.",
+    "verdict_summary": "The frozen R6.20 rule remains adopted, but Red-Team finding R621-F1 is still open against the R6.8.3 floors. Turn 1335's native rotating-key Falcon-padded floor is 7,690 WU, which exceeds Red-Team's own Turn 1337 repair of 6,961 WU. At 6,961 WU a block holds 574 checks, about 1.32× a 1,024-check ML-DSA-44 block, so that repair breaks the 1.2× rule. Turn 1341 re-derives each smallest safe floor from native, interleaved, distinct-key p90 timings and checks it with Z3.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1345
+    "decided_in_turn": 1347
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
