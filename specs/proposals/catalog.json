@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. The new wallet test qualifies a 256-byte rebuildable signing cache only if both traversal paths match the stock signature byte for byte and every damaged-cache case recovers. Any measured speedup applies to upper-layer signing on the reported backend. Full-device signing latency remains open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1859 passed eight stock fixtures and ten damaged-cache fallback cases. Its 15.87× median speedup applies to upper-layer signing on one host. The complete-payment benchmark submitted this turn has a pending RunPod result. Hardware-wallet latency, RAM and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1859
+    "decided_in_turn": 1862
   },
   {
     "id": "fn-dsa-512",

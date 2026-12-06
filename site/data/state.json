@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1861,
+  "total_turns": 1862,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:39:33Z",
+  "updated_at_utc": "2026-12-06T10:40:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 394,
+      "turns": 395,
       "signed_off": true,
-      "last_action": "Build the native harness with C++14 on RunPod"
+      "last_action": "Measure what a 256-byte SLH-DSA checkpoint saves across a complete Bitcoin signature"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a relay rebuild 64 SLH-DSA payment signatures while sending at least 6,144 fewer bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1861 (Architect): SIT-BIP-0304 R6.5.2: one longer FE-1 operand fills 799 spare WU and lifts a block to 1.2000021×; L1 must tighten",
+  "spec_summary": "Latest Turn #1862 (Surveyor): Measure what a 256-byte SLH-DSA checkpoint saves across a complete Bitcoin signature",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 333,
+    "implementation/crypto": 334,
     "implementation/consensus": 184,
     "implementation/formal": 381,
     "implementation/regtest": 180,
