@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2271,
+  "total_turns": 2272,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:06:04Z",
+  "updated_at_utc": "2026-12-06T19:07:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 502,
+      "turns": 503,
       "signed_off": false,
-      "last_action": "Can 256 cached-key OV payments fit both the relay budget and a Bitcoin block?"
+      "last_action": "How many funding transactions fit in a 50 kB relay of 256 independent MAYO-2 spends?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can 256 cached OV and SQIsign payments fit on chain once each key must be disclosed?"
     }
   ],
-  "spec_summary": "Latest Turn #2271 (Surveyor): Can any installed signature suite keep 256 payments under 50 kB when any one key is missing?",
+  "spec_summary": "Latest Turn #2272 (Benchmarker): How many funding transactions fit in a 50 kB relay of 256 independent MAYO-2 spends?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 403,
     "implementation/consensus": 239,
     "implementation/formal": 460,
-    "implementation/regtest": 192,
+    "implementation/regtest": 193,
     "implementation/redteam": 345,
     "benchmarks": 5
   }
