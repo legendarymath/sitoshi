@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1363 signed and verified payments with the portable padded Falcon backend at a 48 KiB thread-stack limit, with median signing CPU time of 3,911,667 ns. The default backend faulted on both attempts at 48 KiB and succeeded at 64 KiB with a median of 212,318 ns. Whole-device RAM and physical side-channel measurements remain open.",
+    "verdict_summary": "Turn 1363 verified portable Falcon signing on the same four-key panel with 48 KiB and 64 KiB thread stacks. At 64 KiB, median signing-thread CPU time was 3,915,713.5 ns for portable Falcon and 212,318 ns for default dispatch. These measurements apply to the tested RunPod binary. Device RAM and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1367
+    "decided_in_turn": 1368
   },
   {
     "id": "ml-dsa-44",
