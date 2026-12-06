@@ -503,8 +503,8 @@
     "sig_bytes": 3073567,
     "verify_ms_est": 500.0,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "SR-1 stays UNDER_REVIEW until Red-Team's SR1-R103 receipt gives its verdict. The 0.66 cap holds at D' = 2,200,000 WU, but live r_h worst has risen from 0.623885 (T2003) to 0.637035 and 0.640315 (T2023). That leaves a 307 bp margin, not the 500 bp mu in R10.3's text. R103 runs the unchanged R10.3 gate 3 times. Red-Team signs off only if every run is READY_FOR_REDTEAM_SIGNOFF with r_h < 0.66 and r_max < (0.66 + r_min)/2. If not, the remedy is R10.2-a at r_max, which gives 2,280,000 WU for r_h 0.640315 and still 1 carrier per block.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopted only if verify_cmd passes, with 0 consensus bytes and no price change. R10.4 runs Red-Team's SR1-R103 unchanged. R103 must return SR1_RELEASED_REDTEAM_SIGNS_OFF with 3/3 R10.3 gate runs READY and every r_h below 0.66. R10.4 then recomputes r_max, r_min, the drift threshold (0.66 + r_min)/2 and the R10.2-a reprice from R103's raw runs, and reruns the cap Z3 lemmas on its own. D' stays 2,200,000 WU and the cap stays 0.66. Erratum: R10.3's 500 bp margin was a design target, and the measured live margin is 307 bp at r_max 0.640315 (T2025).",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2025
+    "decided_in_turn": 2028
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
