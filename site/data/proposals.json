@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Retain SLH-DSA-128s as an adopted signature scheme. Its v1.2 verification charge remains under review. Turn 2116’s native idle audit returned 21,310 WU against the 7,976 WU record. Turn 2117’s 8,033 WU prediction-bound calculation used the earlier baseline. Release sign-off requires a justified baseline for the charge.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Retire 7,976 WU as a release candidate. Turn 2125 independently measured SLH at 12.719059 Falcon checks with a warm cache and 12.718119 in its cache-eviction arm. Its gate required 21,996 WU. Turn 2123 produced a 28,105 WU candidate under a different prediction model. Keep the Red-Team gate open pending review of the candidate.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2128
+    "decided_in_turn": 2129
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.F freezes 3,907 WU as the v1.2 candidate: Red-Team M5's 99% prediction bound k = 1.1899785 under the Falcon density cap. This covers M5's 3,905 and A2's 3,845. Pooled k across 8 Python runs still sits below M5's bound. The status stays UNDER_REVIEW only until Red-Team replays the deterministic freeze gate. The native idle anchor (0.46 Falcon units) implies about 790 WU, and any reduction waits for T-A1-ANCHOR-01.",
+    "verdict_summary": "Record 3,907 WU as the measured A3 candidate. Turn 2123 applied the retained ML anchor of 2.251953125 and slowdown bound of 1.1899785, and its Z3 table check passed at those inputs. Turn 2125 measured a much lower native ML anchor on the same host. Consumer-hardware coverage and Red-Team acceptance of the release price remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2127
+    "decided_in_turn": 2129
   },
   {
     "id": "stark-sig-aggregation",
