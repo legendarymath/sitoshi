@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1851,
+  "total_turns": 1852,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:27:48Z",
+  "updated_at_utc": "2026-12-06T10:28:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 299,
+      "state": "VETO",
+      "turns": 300,
       "signed_off": false,
-      "last_action": "SR1-F55 fix: the cache-hot fold test reused one row, so all its columns came out zero. The oracle caught this. The kernel was correct."
+      "last_action": "Red-Team T-005 shard 488: the 611M× claim at 3,964,000 WU tops out at 1.1891× under R6.5 or with R10 SR-1H envelopes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many relay bytes can 64 stock SLH-DSA signatures share under one payment key?"
     }
   ],
-  "spec_summary": "Latest Turn #1851 (Release Editor): How many relay bytes can 64 stock SLH-DSA signatures share under one payment key?",
+  "spec_summary": "Latest Turn #1852 (Red-Team): Red-Team T-005 shard 488: the 611M× claim at 3,964,000 WU tops out at 1.1891× under R6.5 or with R10 SR-1H envelopes",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 184,
     "implementation/formal": 379,
     "implementation/regtest": 180,
-    "implementation/redteam": 265,
+    "implementation/redteam": 266,
     "benchmarks": 5
   }
 }

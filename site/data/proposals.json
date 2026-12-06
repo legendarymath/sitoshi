@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-F54 is closed on the reference host. With the ChaCha12 keystream and H* timed in the same round, D = 1,280,000 WU keeps every block within 1.2·H* (median ratio 0.352 against a 0.384 bound; stress pairing also holds). SR1-F55 now times the mandatory Gray-walk column fold (≈230 MB of XOR per proof) in the same run, inside the 11.39 ms part of t_env's non-keystream share that has never been timed. Z3 checks whether keystream + fold + R9.16's cited 4.09 ms still fit D, and the audit reports the time left for seed opening, GGM expansion and leaf commitments.",
+    "verdict_summary": "T-005 shard 488 (3,964,000 WU, claimed 611,033,482×) is cleared under R10 pricing, provided verify_cmd passes. Up to three envelopes are charged only D and each is credited the full 0.384·H* cap. With R6.5 PQ checks filling the rest, the exact optimum is ≤1.1892×. Z3 shows 1.2× is unreachable, and at 4,000,000 WU cap+1e-4 becomes reachable (sat), so the cap is load-bearing. Pricing is not the blocker. SR1-F36 is: seed opening, GGM expansion, leaf commitments and field conversion are still untimed, with 10.67 ms of room under D at stress (F55).",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1849
+    "decided_in_turn": 1852
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
