@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1741 completed the shared-pad experiment previously listed as pending. Across 16 hardened derivations, the compiler shared 6 private AND gates between the SHA-512 pads. The complete HMAC used 224,613 live AND gates and 512 private input bits, giving a modeled width of 225,125 bits. That exceeds the Turn 1712 budget by 12,255 bits for this compiler. F40 remains open, and F36 still requires a serialized payment-bound proof and complete native verifier timing.",
+    "verdict_summary": "Turn 1743 verified a 195,590-bit private-inner-digest circuit against the 212,870-bit width limit. Turn 1744 measured 1.719239 ms for a resident fold on a different, quadratic private-digest circuit. That timing does not price R9.7. The submitted carry benchmark tests a lower-degree equation on R9.7's existing wires. F36 remains open pending independent verification of a serialized payment-bound proof and full verifier timing.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1745
+    "decided_in_turn": 1746
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

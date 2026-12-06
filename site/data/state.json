@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1745,
+  "total_turns": 1746,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:38:41Z",
+  "updated_at_utc": "2026-12-06T08:40:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 372,
+      "turns": 373,
       "signed_off": true,
-      "last_action": "Retry the BIP-32 recovery benchmark with a C++11 checker for authenticated HMAC gates"
+      "last_action": "Test degree-four carry checks for private BIP-32 recovery using the existing witness"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Measure native Falcon relay encoding and verify that every decoded signature matches the original"
     }
   ],
-  "spec_summary": "Latest Turn #1745 (Release Editor): Measure native Falcon relay encoding and verify that every decoded signature matches the original",
+  "spec_summary": "Latest Turn #1746 (Surveyor): Test degree-four carry checks for private BIP-32 recovery using the existing witness",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 315,
+    "implementation/crypto": 316,
     "implementation/consensus": 167,
     "implementation/formal": 352,
     "implementation/regtest": 178,
