@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1415 completed the four-bit archive-selector experiment on 32 fresh Falcon keys. The tested record held 870 bytes for a 897-byte standard public key. Restore still relied on an independently authenticated key digest and an external archive profile. Retain experimental wallet scope pending independent codec review and physical-device RAM and leakage measurements.",
+    "verdict_summary": "Turn 1415 verified the four-bit selector experiment on 32 fresh Falcon keys with an 870-byte field. The field excludes the separately selected archive profile and authenticated funded-key digest. FN-1 independent review, physical-device RAM and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1421
+    "decided_in_turn": 1424
   },
   {
     "id": "ml-dsa-44",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1414 verified the revised txid-path funding receipt with K=143 and rejected 175,460 malformed receipts in its simulation. Turn 1417’s seven-header cost applies to the earlier Turn 1408 design. The separate recovery objection remains open when a previously accepted funding transaction leaves the active chain. The submitted fixed-range scan tests discovery within one known lineage; issuance bounds and lineage recovery remain open.",
+    "verdict_summary": "Turn 1419 checked 81,920 scan comparisons. A three-miss restore reaches a paid epoch only if each preceding three-epoch window in the scan contains retained funding. At fivefold difficulty growth, the 144-header funding receipt represents 7.2 current blocks of floor work. A later reorganization can still remove the funding needed for discovery. The veto remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1423
+    "decided_in_turn": 1424
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
