@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless spending. T2254 passed the P1 canonical relay receiver gate with zero honest payments censored across 20 modeled scenarios. Decode plus identity hashing took 13,003 ns per payment against 430,674 ns for verification on the tested core. The identity model used SHA-256 proxies. T2252 separately measured 319,714 wire bytes to refetch 40 confirmed transactions in one regtest block request. Unconfirmed-payment recovery remains open.",
+    "verdict_summary": "Turn 2256 closes the unconfirmed refetch measurement for the tested 40-payment case. Bitcoin Core 28.0 regtest returned the original witnesses by wtxid. One batched request used 1,465 request bytes and 327,960 response bytes, saving 975 bytes over 40 pipelined requests. The receipt covers retrieval from a peer holding the transactions. P1's receiver behavior remains separately supported by the Turn 2254 model.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2258
+    "decided_in_turn": 2262
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands, and the v1.4 relay annex (Q1) stays frozen. If verify_cmd passes, R6.5-Q2 replaces S1's anchor-mixed SQIsign price, which moved 800,001 → 1,333,334 WU between reruns. The new rule needs no anchor from another machine: C = max(witness, ⌈1,471·t_SQI/t_Falcon⌉), using the highest ratio from 7 paired same-core rounds. Z3 checks that no mixed block or weight horizon exceeds the work of an all-Falcon block. SQIsign stays excluded. It can re-enter at ≤10.62× Falcon on the same core AND ≤195 B signatures. 0 consensus bytes; frozen v1.2 charges unchanged.",
+    "verdict_summary": "Retain the Q1 annex and SQIsign exclusion. Turn 2258 reconstructed and verified the signatures, but its 256-payment range-coded frame used 50,551 bytes with cached keys. Turn 2257 independently measured 5,863,823 ns per SQIsign verification against the 62,702 ns re-entry target. The proposed OV/QRUOV screen grants no tapleaf slot. Its full-panel timing, if reached, covers synthetic payment digests on one host. Physical signer RAM, implementation leakage, cryptographic security review, and block-level validation remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2261
+    "decided_in_turn": 2262
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
