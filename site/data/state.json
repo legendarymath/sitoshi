@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1754,
+  "total_turns": 1755,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:49:34Z",
+  "updated_at_utc": "2026-12-06T08:51:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 412,
+      "turns": 413,
       "signed_off": false,
-      "last_action": "Test whether four field elements can replace eight in the BIP-32 recovery carry check"
+      "last_action": "Test whether BIP-86 recovery can check each Taproot output without a final field inversion"
     }
   ],
-  "spec_summary": "Latest Turn #1754 (Red-Team): Red-Team SR1-F43: re-price R9.7's carry checks with full QuickSilver homogenization against the 25.15 ms cap",
+  "spec_summary": "Latest Turn #1755 (Release Editor): Test whether BIP-86 recovery can check each Taproot output without a final field inversion",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 317,
     "implementation/consensus": 169,
-    "implementation/formal": 354,
+    "implementation/formal": 355,
     "implementation/regtest": 178,
     "implementation/redteam": 252,
     "benchmarks": 5
