@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). If W8's verify_cmd passes, §6 gains an implementation rule with 0 consensus bytes: a verifier keeps at most K = 16 prepared ML-DSA keys per transaction and evicts the least recently used one when full. The verifier holds at most 328,768 B, against the 10,438,384 B (508 records) that RT-PK16-N1 found for release-after-last-use caching. Results must match cacheless verification at every cap.",
+    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). §6 implementation rules add 0 consensus bytes. W8: mempool and single-thread checks keep at most 16 prepared ML-DSA keys per transaction (328,768 B). W9, valid only if its verify_cmd passes: during block connection each script-check thread keeps its own lock-free LRU of at most 16 keys, looked up by full key bytes and cleared at block end. On Core's 16 threads that caps memory at 5,260,288 B, against 20,671,288 B for one uncapped shared cache.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2173
+    "decided_in_turn": 2178
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

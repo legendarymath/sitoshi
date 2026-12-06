@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2177,
+  "total_turns": 2178,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:31:31Z",
+  "updated_at_utc": "2026-12-06T17:31:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 375,
+      "turns": 376,
       "signed_off": true,
-      "last_action": "SIT-BIP-0001 W8: cap ML-DSA prepared-key caches at 16 records, not RT-PK16's 508, with no change to results"
+      "last_action": "SIT-BIP-0001 W9: give each Core script-check thread its own 16-key ML-DSA cache; a block needs ≤5.26 MB"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Fix RunPod compilation by using C++17 for the native SHA-256 verifier"
     }
   ],
-  "spec_summary": "Latest Turn #2177 (Benchmarker): Where does shared SQIsign cross per-input Falcon once every deposit’s Schnorr check is counted?",
+  "spec_summary": "Latest Turn #2178 (Architect): SIT-BIP-0001 W9: give each Core script-check thread its own 16-key ML-DSA cache; a block needs ≤5.26 MB",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
