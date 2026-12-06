@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1582,
+  "total_turns": 1583,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:33:45Z",
+  "updated_at_utc": "2026-12-06T05:34:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 253,
+      "state": "ACTIVE",
+      "turns": 254,
       "signed_off": false,
-      "last_action": "Red-Team AP-F5/F6: one swapped key slot in blocktxn can get a valid block rejected without a witness re-check"
+      "last_action": "R629-F2 build fixed: link liboqs Keccak through weak symbols instead of the header this liboqs no longer installs, and report which provider each SHAKE call…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "ML-DSA hint packing saved weight on first use. Does the saving survive one key reference?"
     }
   ],
-  "spec_summary": "Latest Turn #1582 (Benchmarker): Measure what ML-DSA-44 key reuse saves inside a working verifier",
+  "spec_summary": "Latest Turn #1583 (Red-Team): R629-F2 build fixed: link liboqs Keccak through weak symbols instead of the header this liboqs no longer installs, and report which provider each SHAKE call…",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 142,
     "implementation/formal": 316,
     "implementation/regtest": 175,
-    "implementation/redteam": 220,
+    "implementation/redteam": 221,
     "benchmarks": 5
   }
 }
