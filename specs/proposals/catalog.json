@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.5.M6 freezes ML-DSA-44 at 3,834 WU for v1.2. The charge is reopened only if a reproducible k_hi95 exceeds k_trig = 1 + (3834·α/W_ML − 1)/1.05, which is about 1.16934. M4's worst value is 1.169245. The native ML-DSA-M3 priced ML-DSA at 3,575 WU on Turn 2105, and M6 re-runs it live, so the record runs 259 WU above native timing because it covers the slower Python-timed harness. Z3 shows the frozen table holds at the worst k from every source, that 3,833 WU fails, and that the trigger is exact.",
+    "verdict_summary": "Turn 2105 replayed the native self-load gate and obtained a 3,575 WU requirement for ML-DSA-44. The larger archived M4 measurement still sets the 3,834 WU charge. M5's Z3 check excluded a budget violation at the recorded worst ratios. Independent Red-Team release sign-off remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2109
+    "decided_in_turn": 2110
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The adopted rule is unchanged and W3.7 adds 0 consensus bytes. If verify_cmd passes, W3.7 clears T-005 brake shard 443 (2,560,000 WU, claim 82.83) as UNREACHABLE under W3.4's unchanged classifier. The W3.3 ceiling at that weight is 0.767813, and the bytes-only ceiling is 1.6669. Raising Falcon to 1,468 WU under R6.5.F1 leaves ML-DSA-44 binding (3,334,144), so W3.4's ceilings are exactly unchanged. The smallest SR-1 carrier is charged 2,563,861 WU, more than 2,560,000, so the block holds no unmetered SR-1 work.",
+    "verdict_summary": "Turn 2105 supersedes the W3.7 baseline ceiling. At 3,834 WU for ML-DSA-44 and 1,471 WU for Falcon, Falcon sets the minimum charge-times-baseline-check-count product at 3,392,126. M5 reports a 1.179201 baseline ceiling at 4,000,000 WU and excludes an SR-1 carrier at 2,560,000 WU. T-005 report provenance remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2038
+    "decided_in_turn": 2110
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
