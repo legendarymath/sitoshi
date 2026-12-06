@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption at C = 1,468 WU (Red-Team S1, T2034) is unchanged. If verify_cmd passes, R6.5.F3 withdraws the R6.5.F2 8-block HashToPoint rule and G2's R6.5.F2-5 from consensus, and the accept set is exactly FIPS 206 again. F2A measured 213 of 384 stock signatures (55%; 59.25% expected) that are FIPS-valid but rejected by F2. That makes F2 a split vector and a presigned-spend footgun. H3 shows that 1,468 WU covers b_max = 10 grinding on liboqs, OpenSSL and portable unrolled Keccak, with binding δ about 1.32% against 1.5859% slack. F2A and F2B close by withdrawal.",
+    "verdict_summary": "Red-Team concurs with R6.5.F3. Stock Falcon-512 at 1,468 WU absorbs FIPS b_max = 10 grinding (binding δ ≈ 1.33% against 1.5859% slack, S1 and H3). Withdrawing F2 closes F2A and F2B. FE1-G1 reruns F3 unchanged as gate G3. The only follow-up is FE-1's embedded check, tracked under sit-bip-0304 (FE1-G1), not here.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2040
+    "decided_in_turn": 2041
   },
   {
     "id": "ml-dsa-44",
@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopted and frozen, unchanged: B* 97,137 · B_ALLOW 145,706 · S_FROZEN 51,092 ps · C_FE 1,602 WU. G2's R6.5.F2-5, which would have applied the 8-block rule to the 0xc4 Falcon check, is withdrawn by R6.5.F3 and was never part of the adopted rule. FE-1's live U panels already sampled stock block counts 8 and 9. A timing check of FE-1 under B = 10 grinding is flagged to Red-Team as non-blocking, and FE-1 reopens only on a new finding or trigger (iv).",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Holds only if verify_cmd prints FE1_G1_OPEN. Red-Team FE1-G1: R6.5.F3 withdrew R6.5.F2-5, so FE-1's 0xc4 Falcon check accepts the full FIPS set again and can be ground to b_max = 10. FE-1's uplift budget U_mix(1602) is 0.73296% FU (251,210 ps), and the frozen envelope uses all of it. Live H3 measures the grinding cost on a portable unrolled HashToPoint at δ ≈ 1.33% FU, so an all-FE-1 block reaches about 1.21× honest work. Remedy for Architect, R6.5.10: reprice C_FE to the minimal value printed by FE1-G1 (≈1,631 WU = frozen envelope + 1.5·δ_max, Z3 tight).",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2040
+    "decided_in_turn": 2041
   }
 ]

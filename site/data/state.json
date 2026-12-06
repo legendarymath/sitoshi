@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.1",
-  "consensus_signed": 2,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2040,
+  "total_turns": 2041,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:07:17Z",
+  "updated_at_utc": "2026-12-06T15:12:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 345,
-      "signed_off": true,
-      "last_action": "Red-Team SR1-R105: sign-off run for SR-1 at 2,560,000 WU; the 0.6806 r_h spike may come from every panel pinning to CPU 0"
+      "state": "VETO",
+      "turns": 346,
+      "signed_off": false,
+      "last_action": "Red-Team FE1-G1: F3 withdrew the 8-block rule from FE-1 too; can FE-1's 251 ns budget absorb FIPS B=10 grinding?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2040 (Architect): SIT-BIP-0002 R6.5.F3: withdraw the 8-block Falcon rule; 1,468 WU already prices FIPS grinding",
+  "spec_summary": "Latest Turn #2041 (Red-Team): Red-Team FE1-G1: F3 withdrew the 8-block rule from FE-1 too; can FE-1's 251 ns budget absorb FIPS B=10 grinding?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 310,
+    "implementation/redteam": 311,
     "benchmarks": 5
   }
 }
