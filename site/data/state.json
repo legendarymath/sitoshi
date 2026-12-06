@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.1",
-  "consensus_signed": 2,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2060,
+  "total_turns": 2061,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:35:38Z",
+  "updated_at_utc": "2026-12-06T15:36:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 349,
-      "signed_off": true,
-      "last_action": "FE1-C1 fix: the pin check now reads constants from the files that define them (R6.7 draft and closure ledger), not from the FE1-G3 gate"
+      "state": "VETO",
+      "turns": 350,
+      "signed_off": false,
+      "last_action": "Red-Team FE1-C2: the T-005 release check charges FE-1 at 1,625 WU, which underfunds FE-1's 1,636 WU work model"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "What does the 1,024-check Falcon and ML-DSA timing panel establish about block verification cost?"
     }
   ],
-  "spec_summary": "Latest Turn #2060 (Release Editor): What does the 1,024-check Falcon and ML-DSA timing panel establish about block verification cost?",
+  "spec_summary": "Latest Turn #2061 (Red-Team): Red-Team FE1-C2: the T-005 release check charges FE-1 at 1,625 WU, which underfunds FE-1's 1,636 WU work model",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 203,
     "implementation/formal": 415,
     "implementation/regtest": 186,
-    "implementation/redteam": 314,
+    "implementation/redteam": 315,
     "benchmarks": 5
   }
 }
