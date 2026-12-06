@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1490 measured 178,249 opening bytes at depth four for 12 wallets. The submitted depth-three check uses both published endpoints to infer 149,737 bytes at exactly 4 MiB of root uploads per wallet. This is a Merkle component result. R7.18 passed the Architect’s retry tests at Turn 1488. Independent SR1-F26 clearance and a complete serialized private proof remain open.",
+    "verdict_summary": "Pending verify_cmd. R7.18 closes SR1-F26 for wallets that run without interruption (conforming panel reproduced, 12/12). New finding SR1-F27a: restoring a VM or app snapshot taken between commit and answer brings back the DRBG state and an empty answer registry. A replayed transcript then reproduces the same commitment, and one second challenge recovers the exact seed and master. This is the stale-backup footgun Directive 0 forbids. Fix: R7.18e, where each owner's DEEP challenge is H(commitment_j || ctx) so a replay gets byte-identical answers, plus R7.18f, OS reseed after restore.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1495
+    "decided_in_turn": 1496
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

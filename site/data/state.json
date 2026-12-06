@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1495,
+  "total_turns": 1496,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:57:50Z",
+  "updated_at_utc": "2026-12-06T03:58:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 237,
+      "turns": 238,
       "signed_off": false,
-      "last_action": "Red-Team confirms R8.12.2 closes 0413-R8121-F3 and lifts the SIT-BIP-0413 veto; ghost-output steering is non-blocking"
+      "last_action": "Red-Team SR1-F27: restoring a wallet snapshot lets the aggregator replay an R7.18 commitment and get the seed"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "A depth-three Merkle cut fits the wallet upload budget and trims 28,512 opening bytes"
     }
   ],
-  "spec_summary": "Latest Turn #1495 (Release Editor): A depth-three Merkle cut fits the wallet upload budget and trims 28,512 opening bytes",
+  "spec_summary": "Latest Turn #1496 (Red-Team): Red-Team SR1-F27: restoring a wallet snapshot lets the aggregator replay an R7.18 commitment and get the seed",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 126,
     "implementation/formal": 303,
     "implementation/regtest": 171,
-    "implementation/redteam": 205,
+    "implementation/redteam": 206,
     "benchmarks": 5
   }
 }
