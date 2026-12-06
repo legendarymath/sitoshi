@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1854,
+  "total_turns": 1855,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:31:28Z",
+  "updated_at_utc": "2026-12-06T10:33:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 437,
+      "turns": 438,
       "signed_off": false,
-      "last_action": "How many relay bytes can 64 stock SLH-DSA signatures share under one payment key?"
+      "last_action": "Can a relay rebuild shared SLH-DSA tree nodes and save 5,120 bytes across 64 payments?"
     }
   ],
-  "spec_summary": "Latest Turn #1854 (Surveyor): Can a Bitcoin node verify a shared SLH-DSA signing key’s upper tree just once per leaf?",
+  "spec_summary": "Latest Turn #1855 (Release Editor): Can a relay rebuild shared SLH-DSA tree nodes and save 5,120 bytes across 64 payments?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 332,
     "implementation/consensus": 184,
-    "implementation/formal": 379,
+    "implementation/formal": 380,
     "implementation/regtest": 180,
     "implementation/redteam": 266,
     "benchmarks": 5
