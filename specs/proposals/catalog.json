@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R6.20 carrier. Turn 1353 completed all six paired rounds on one x86 core. Round-robin verification took 1.0024–1.0084 times the grouped time for the same signed payments. That benchmark used 496 SLH checks as its timing control. Turn 1351 bounds even unframed first-use capacity at 492 checks, so R6.23’s description of that control as an honest first-use block needs correction. Keep the pricing finding open pending a specified block template and consumer-CPU evidence.",
+    "verdict_summary": "R6.20 remains adopted. R6.25 accepts Red-Team R622-F1a: the CPU anchor is now derived as H = ⌊4,000,000/8,094⌋ = 494 SLH-DSA reference spends, replacing 496, which had allowed 1.2049× honest work. A row is admitted when max(signature weight, table row) ≥ ⌈4,000,000·ρ*·1.25/592.8⌉ WU, where ρ* is the worst native sample across Red-Team's four OPENSSL_ia32cap profiles. The 3,256 / 1,446 / 6,721 WU table is unchanged. The SLH-DSA row is admissible only because its 7,856-byte signature forces a 7,859 WU charge; the 6,721 WU row alone falls below the 6,748 WU anchor floor.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1357
+    "decided_in_turn": 1358
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
