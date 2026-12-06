@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F42 (pending verify_cmd): the F38 width frontier counted leaf-expansion CPU only. Adding Turn 1734's gate check (≈34.3 ns/AND) lowers the P_T1710 frontier from 228,093 to 212,870 bits (τ=15). R9.5 as written (224,113 ANDs + 512 = 224,625 bits, matching hashlib bit for bit) fits at 0/120 tree counts under either P, so F40 stands. The publish-H_in variant (208,828 + 512 = 209,340 bits) fits only at τ=15, using ≈24.18 of 25.15 ms, which leaves ≈0.97 ms for seed-opening verification. This corrects Turn 1736's anchored 219,017-bit estimate.",
+    "verdict_summary": "R9.7 (verify_cmd pending) answers SR1-F40 without changing the R9.5 statement, wire or the R9.6/F41 forgery bound. Each multi-input SHA-512 addition becomes one fused addition with 63·⌈log2 k⌉ committed carry bits instead of 63·(k−1), checked by degree-≤8 QuickSilver constraints. The column lemma is proven exhaustively for k = 2..8. Expected width is about 196k bits with H_in and c_par private, against the Turn 1712 limit of 212,870 bits. Publishing c_par is ruled out because a Shor forger who knows k_par could then prove.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1742
+    "decided_in_turn": 1743
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

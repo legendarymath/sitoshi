@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1742,
+  "total_turns": 1743,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:35:16Z",
+  "updated_at_utc": "2026-12-06T08:36:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 275,
+      "turns": 276,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.6: R9.5's 256-bit forgery target matches Red-Team's F32 bound and meets NIST category 1"
+      "last_action": "SIT-BIP-0501 R9.7: fused-carry gates should bring SR-1H's private HMAC under the Turn 1712 width limit"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can BIP-32 recovery share gates between the two private SHA-512 key pads?"
     }
   ],
-  "spec_summary": "Latest Turn #1742 (Red-Team): Red-Team SR1-F42: R9.5's width limit left out gate-check CPU. Counting it, only the publish-H_in variant fits",
+  "spec_summary": "Latest Turn #1743 (Architect): SIT-BIP-0501 R9.7: fused-carry gates should bring SR-1H's private HMAC under the Turn 1712 width limit",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
