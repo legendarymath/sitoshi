@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.2 (W-OTS-TXIDFIX-4) is submitted in response to Red-Team R81-F1/F2. It keeps the Red-Team signing journal and anchor and adds four parts: write-ahead journal entries, a taint on every coin held at restore, a single declared signer, and an existing wallet key-path change output accepted as the CPFP anchor (0 extra bytes; 43 B/172 WU only for parents without change). Keyless P2A/OP_TRUE anchors are refused. In three journal-gap cases (stale restore, second device, crash under write-after logging), TXIDFIX-3 is expected to admit parents and strand children, while R8.2 should admit none.",
+    "verdict_summary": "Turn 1346 verified that R8.2 admitted zero of the 18 parents affected by stale restore, a second declared device or write-after logging. TXIDFIX-3 admitted all 18 and stranded 36 children. Existing change supported 6/6 tested fee bumps with zero extra parent bytes. The undeclared-clone control still stranded 12 children. Independent Red-Team clearance remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1346
+    "decided_in_turn": 1352
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
