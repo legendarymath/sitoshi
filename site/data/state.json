@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1424,
+  "total_turns": 1425,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:40:02Z",
+  "updated_at_utc": "2026-12-06T02:43:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 226,
+      "turns": 227,
       "signed_off": false,
-      "last_action": "R87-F2 audit fixed: the zero-value check now reads F right after the 0-sat receipt instead of at the end of the scenario"
+      "last_action": "Red-Team FS-1: two signatures from one 660-byte fixed-sum one-time key let anyone forge a third payment"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a 32-bit decoder restore every Falcon key from an 870-byte wallet record?"
     }
   ],
-  "spec_summary": "Latest Turn #1424 (Release Editor): Can a 32-bit decoder restore every Falcon key from an 870-byte wallet record?",
+  "spec_summary": "Latest Turn #1425 (Red-Team): Red-Team FS-1: two signatures from one 660-byte fixed-sum one-time key let anyone forge a third payment",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 120,
     "implementation/formal": 288,
     "implementation/regtest": 165,
-    "implementation/redteam": 194,
+    "implementation/redteam": 195,
     "benchmarks": 5
   }
 }

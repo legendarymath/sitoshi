@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. In Turn 1409, the 16-bit salt filter kept the experimental signature at 660 bytes and reduced median verification to 2,813.225 µs, with median signing at 30.498 ms across 12 completed keys. Salt selection leaves the one-use backup requirement in place.",
+    "verdict_summary": "The rejection stands for wallets that can restore stale signing state. Turn 1409's 16-bit salt filter kept the fixed-sum signature at 660 bytes, with median verification at 2,813.225 µs. Red-Team FS-1 (submitted, pending verify_cmd) measures what reuse costs. One signature needs an exact 256-bit digest match to forge. Two signatures from the same key let anyone forge a payment with any vector that stays at or below the larger digit in every chain, estimated at about 2^27 hashes with no filter and about 2^43 with the 16-bit filter. The filter adds the same 2^16 to signer and forger.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 1415
+    "decided_in_turn": 1425
   },
   {
     "id": "commit-reveal-migration",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1419 checked 81,920 scan comparisons. A three-miss restore reaches a paid epoch only if each preceding three-epoch window in the scan contains retained funding. At fivefold difficulty growth, the 144-header funding receipt represents 7.2 current blocks of floor work. A later reorganization can still remove the funding needed for discovery. The veto remains open.",
+    "verdict_summary": "Red-Team veto stays. R87-F2 is open until R8.7.2 lands: check e < next_unopened, derive the epoch program from HMAC(K_OTS), and require ≥330 sat to advance F or count as found on restore. The mainnet floor must be pinned at 4×T_ckpt (144 headers = 36 checkpoint blocks). FS-1 (submitted) raises the severity: for the 660-byte fixed-sum one-time keys, any R8 state failure or RBF re-sign produces two signatures, and the estimated forgery cost drops from 2^256 to about 2^27–2^43 hashes. Fee bumps on OTS inputs must use CPFP, never re-signing.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1424
+    "decided_in_turn": 1425
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
