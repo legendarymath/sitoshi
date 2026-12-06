@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Exclude standalone use after a stale restore. Turn 2230 measured 1.657 times the ML-DSA work per WU for the 3,200-WU research profile in its host test with SHA-NI masked. The R3 profile with a stateless recovery leaf still needs cross-platform pricing. Turn 2231 produced a compiler error and supplies no timing evidence.",
+    "verdict_summary": "Turn 2234 passed native verification and public-fixture replay. The radix-8 prefix decoder alone took 2.677 µs per payment on the initial run and 2.663 µs on replay. The submitted comparison includes the chain and commitment work for both radix 8 and R3 radix 4. Consumer work pricing and the stale-backup restriction remain open for standalone use.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2237
+    "decided_in_turn": 2238
   }
 ]
