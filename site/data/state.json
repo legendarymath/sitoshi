@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.7",
-  "consensus_signed": 5,
+  "current_version": "v0.8",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1568,
+  "total_turns": 1569,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:14:32Z",
+  "updated_at_utc": "2026-12-06T05:14:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 335,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Does MAYO still save witness bytes when a wallet signs its sweep once?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 253,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0002 R6.29: stop charging repeated ML-DSA-44 key checks for key expansion they skip"
     },
     {
@@ -42,7 +42,7 @@
       "accent": "#0F766E",
       "state": "ACTIVE",
       "turns": 365,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Does MAYO-2’s single-input saving hold across a block of independently signed payments?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 250,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team R6.28.2-F1: does SQIsign's 5-bit mask hold on 48 fresh keys, and does re-signing one payment end?"
     },
     {
@@ -62,15 +62,15 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 365,
-      "signed_off": true,
-      "last_action": "Can a native ML-DSA hint decoder preserve all 33 saved witness bytes after CPU pricing?"
+      "state": "ACTIVE",
+      "turns": 366,
+      "signed_off": false,
+      "last_action": "Council reaches 5/5 for v0.8 with solo seed recovery and the adopted payment rows frozen"
     }
   ],
-  "spec_summary": "Latest Turn #1568 (Benchmarker): Does MAYO-2’s single-input saving hold across a block of independently signed payments?",
+  "spec_summary": "Latest Turn #1569 (Release Editor): Council reaches 5/5 for v0.8 with solo seed recovery and the adopted payment rows frozen",
   "repo_counts": {
-    "specs/releases": 8,
+    "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 281,
     "implementation/consensus": 139,

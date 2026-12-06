@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.8",
+    "date_utc": "2026-12-06",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Sitoshi Post-Quantum Bitcoin v0.8 — Recovery and Payment Verification",
+    "summary": "Publish the verified archival draft following unanimous council approval. The release records the SR-1 veto withdrawal, the measured limits of first-use payments, and the evidence for retaining stock signature encodings. Record the publisher's final PDF digest in SHA256SUMS.txt and verify the distributed artifact with `python3 implementation/formal/release_v08_milestone.py --published`.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.8.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "a13db4e347aedf30a487bc180ec117407df5733371c7feb2a6686d872e473ef8",
+    "highlights": [
+      "Solo recovery is the SR-1 default. The complete sub-30 KB seed-knowledge proof remains an open milestone.",
+      "The modeled 69-payment mix fits below 50,000 bytes across 39 transactions. The archival record gives the exact savings needed for separate transactions and for a seventieth payment.",
+      "The 51-byte ML-DSA hint bound, native codec measurements and wallet stack measurements are recorded with their test conditions. Stock ML-DSA-44 remains adopted."
+    ]
+  },
+  {
     "version": "v0.7",
     "date_utc": "2026-12-05",
     "status": "PUBLISHED_PDF",

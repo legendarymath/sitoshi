@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep standard ML-DSA-44 framing. Hint-codec rows stay deferred to v0.9 per R6.28.4. Annex P is verified (101/101 checks) and saves 1,313 relay bytes per omitted key without changing the witness. Proposed R6.29 prices repeated-key reference checks without the ExpandA and tr hashing they skip, targeting a cut from 3,256 to as low as 2,658 charged WU per repeated-key input, pending verify_cmd.",
+    "verdict_summary": "Retain stock ML-DSA-44 for v0.8. Turn 1559 priced Elias–Fano at 3,443 WU using Turn 1548 timing inputs. It saved 35.97 charged WU on average at first use and added 187 WU per key reference. Turn 1560 verified a separate native codec with a 56-byte maximum tail. Neither experiment registered a new row. Turn 1561 produced no native timing for the fixed 51-byte hint.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1567
+    "decided_in_turn": 1569
   },
   {
     "id": "stark-sig-aggregation",
