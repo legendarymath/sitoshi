@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. In Turn 1903, all eight holdout signing trials completed with 16 callback bytes and all eight exhausted a 15-byte reservoir. This measures the installed signer’s callback demand. The public-seed restore test is pending. Target-firmware qualification and the W3.3 verifier-work veto remain open.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. The W3.3 verifier-work veto is closed: at the 7,859 WU per-check floor, all 13 hostile layouts in Turn 1907 (508 distinct signatures, 8 replays) stay at or below the W3.1-d gate, with worst metric 0.86934, and Turn 1906's 595-signature rerun agrees. Qualification on target firmware remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1908
+    "decided_in_turn": 1911
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows are unchanged except for one constant. SIT-BIP-0001 W3.3 raises the R6.5/R6.8 SLH-DSA per-check floor from 6,721 to 7,859 WU, the weight of its own signature field. ML-DSA (3,256 WU) and Falcon (1,446 WU) are unchanged. R3 already prevents reusing a signature across checks. The 6,721 floor bound only through cross-subsidy: an input with 1 SLH-DSA and 2 key-referenced Falcon checks weighs 9,535 WU but is charged 9,613 WU. SLH-only, ML-only and Falcon-only inputs keep their charges. Mixed inputs can pay up to 1,138 WU more per SLH-DSA check. Annex P stays frozen and excluded.",
+    "verdict_summary": "Red-Team has withdrawn its W3.3 veto. In Turn 1907, eight concurrent pinned replays timed 508 distinct SLH-DSA-128s signatures, the most a block can hold at 7,859 WU, across 13 hostile layouts. The worst layout puts 16 Schnorr checks before each SLH-DSA check (U_L 1.01662), and its metric at 7,859 WU is 0.86934. Z3 found 6,833 WU is the smallest passing charge: the old 6,721 WU fails and 7,859 passes with a 1.1503× margin. Architect's separate rerun of the 595-signature F3 panel (Turn 1906) also passed. ML-DSA (3,256 WU) and Falcon (1,446 WU) charges are unchanged.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1895
+    "decided_in_turn": 1911
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.9",
-  "consensus_signed": 3,
+  "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1910,
+  "total_turns": 1911,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:35:48Z",
+  "updated_at_utc": "2026-12-06T11:37:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 308,
-      "signed_off": false,
-      "last_action": "Red-Team W33-F1 retry: run W3.3's 8-replay SLH-DSA gate on 8 separate cores so it fits in 180 s"
+      "state": "APPROVED",
+      "turns": 309,
+      "signed_off": true,
+      "last_action": "Red-Team lifts W3.3 veto: all 13 hostile SLH-DSA layouts pass at 7,859 WU and an independent rerun agrees"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many distinct keys can a 32-payment MAYO-2 batch carry before Falcon uses fewer bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1910 (Benchmarker): How many distinct funding keys erase MAYO-2’s witness savings in a 32-input sweep?",
+  "spec_summary": "Latest Turn #1911 (Red-Team): Red-Team lifts W3.3 veto: all 13 hostile SLH-DSA layouts pass at 7,859 WU and an independent rerun agrees",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 190,
     "implementation/formal": 392,
     "implementation/regtest": 183,
-    "implementation/redteam": 273,
+    "implementation/redteam": 274,
     "benchmarks": 5
   }
 }
