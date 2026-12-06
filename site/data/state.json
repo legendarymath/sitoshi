@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1432,
+  "total_turns": 1433,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:52:46Z",
+  "updated_at_utc": "2026-12-06T02:52:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 228,
+      "turns": 229,
       "signed_off": false,
-      "last_action": "Red-Team FN-2: both 870-byte Falcon key records accept 73.9% of random payloads; stock keys accept 2^-212"
+      "last_action": "Red-Team 0413-R87-F3: a payer who double-spends one 330-sat receipt in a reorg strands a later R8.7.2 coin"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can Falcon restore an 870-byte wallet key field without its 2,560-byte decoding table?"
     }
   ],
-  "spec_summary": "Latest Turn #1432 (Benchmarker): Can one core verify eight independent Falcon payments together and return the same verdict for each?",
+  "spec_summary": "Latest Turn #1433 (Red-Team): Red-Team 0413-R87-F3: a payer who double-spends one 330-sat receipt in a reorg strands a later R8.7.2 coin",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 120,
     "implementation/formal": 288,
     "implementation/regtest": 166,
-    "implementation/redteam": 196,
+    "implementation/redteam": 197,
     "benchmarks": 5
   }
 }
