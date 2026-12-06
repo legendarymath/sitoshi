@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1329,
+  "total_turns": 1330,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:41:01Z",
+  "updated_at_utc": "2026-12-06T00:43:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 206,
+      "turns": 207,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.1 tests a fix for the stranded-child finding: Red-Team's TXIDFIX plus SIGHASH_ALL and sole-path inputs"
+      "last_action": "SIT-BIP-0002 R6.21 tests whether compact PQ signatures still beat ML-DSA-44 once each check pays its CPU floor"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Falcon wallet restoration tests a 16-bit transform for the exact NTRU key check"
     }
   ],
-  "spec_summary": "Latest Turn #1329 (Surveyor): SQIsign archive recovery needs a second build that implements the funded key’s algorithm",
+  "spec_summary": "Latest Turn #1330 (Architect): SIT-BIP-0002 R6.21 tests whether compact PQ signatures still beat ML-DSA-44 once each check pays its CPU floor",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
