@@ -148,7 +148,8 @@ def check_p2tr_leaf(spk, script, cb):
 def check_p2mr_leaf(spk, script, cb):
     path = [cb[1 + 32 * j: 33 + 32 * j] for j in range((len(cb) - 1) // 32)]
     root = root_from(leaf_hash(script, cb[0] & 0xfe), path)
-    return spk == bytes([0x52, 0x20]) + root
+    # BIP-360: "the last bit of c[0] is unused and must be 1"; leaf version is c[0] & 0xfe.
+    return spk == bytes([0x52, 0x20]) + root and (cb[0] & 1) == 1
 
 
 def main():
@@ -178,7 +179,7 @@ def main():
         cb_tr = bytes([0xc0 | (Q[1] & 1)]) + b32(Pt[0]) + b''.join(path)
         cb_tr_bad = cb_tr[:33] + bytes(32) + cb_tr[65:]
         spk_mr = bytes([0x52, 0x20]) + root
-        cb_mr = bytes([0xc0]) + b''.join(path)
+        cb_mr = bytes([0xc1]) + b''.join(path)  # BIP-360: last bit of c[0] must be 1
         cb_mr_bad = cb_mr[:1] + bytes(32) + cb_mr[33:]
         Qn, _ = p2tr(root, NUMS_X)
         r = {
@@ -189,6 +190,7 @@ def main():
             'p2tr_leaf_wrong_path_rejected': not check_p2tr_leaf(spk_tr, script, cb_tr_bad),
             'p2tr_nums_output_key_is_valid_keypath_key': lift_x(Qn[0]) is not None,
             'p2mr_leaf_spend_valid': check_p2mr_leaf(spk_mr, script, cb_mr),
+            'p2mr_leaf_control_bit0_cleared_rejected': not check_p2mr_leaf(spk_mr, script, bytes([0xc0]) + b''.join(path)),
             'p2mr_leaf_wrong_path_rejected': not check_p2mr_leaf(spk_mr, script, cb_mr_bad),
             'output_bytes_p2tr': 8 + len(cs(34)) + len(spk_tr),
             'output_bytes_p2mr': 8 + len(cs(34)) + len(spk_mr),
