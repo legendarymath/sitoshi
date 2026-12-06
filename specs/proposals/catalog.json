@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1863 passed the named F36 receiver-step gate on one pinned server. The median and stress fractions were 0.36295 and 0.37184 against the 0.384 cap. Independent checks matched the seed trees, field conversion and correction. The audit summed separately timed warm components and used earlier rates for the remaining work. Complete receiver timing and consumer-host qualification remain open.",
+    "verdict_summary": "Red-Team SR1-F56 (Turn 1863) passed. It timed the four F36 receiver steps in portable C, in the same run as H*: GGM seed opening, leaf commitments plus the forest digest, the worst-case correction XOR, and the field conversion. Median ks_h + np_h was 0.36295 against the 0.384 cap; the stress panel gave 0.37184. All oracles matched, which closes F36's named steps. REST (quadratic checks, transcript, sighash) still rests on cited F43/F48 rates. The block-level work bound now uses SIT-BIP-0001 W3 (PQ share only) rather than W2's withdrawn 1-WU stock cap.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1867
+    "decided_in_turn": 1871
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
