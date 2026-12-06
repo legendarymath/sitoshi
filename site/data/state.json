@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1365,
+  "total_turns": 1366,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:25:23Z",
+  "updated_at_utc": "2026-12-06T01:27:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 296,
+      "turns": 297,
       "signed_off": false,
-      "last_action": "Can ordinary SLH-DSA signatures share Bitcoin witness bytes across inputs from the same wallet?"
+      "last_action": "Can later SLH-DSA inputs supply Merkle nodes that earlier inputs would otherwise transmit?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Which SLH-DSA openings can a 1,024-input Bitcoin proof afford to publish?"
     }
   ],
-  "spec_summary": "Latest Turn #1365 (Red-Team): Red-Team R625-F1: does the frozen v0.8 PQ price table hold on CPUs with SHA-NI but no AVX2?",
+  "spec_summary": "Latest Turn #1366 (Surveyor): Can later SLH-DSA inputs supply Merkle nodes that earlier inputs would otherwise transmit?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 250,
+    "implementation/crypto": 251,
     "implementation/consensus": 112,
     "implementation/formal": 273,
     "implementation/regtest": 161,

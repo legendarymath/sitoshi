@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary 7,856-byte signatures. Turn 1266 recorded two verified top-layer cache hits across 40 distinct shared-key payments, saving 590 tree-hash calls and a paired median 18,577 ns for the whole batch. Four independently keyed payments produced zero hits. These host measurements support optional verifier caching. They provide no basis for lowering the worst-case consensus charge.",
+    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s signatures and the existing verification charge. At Turn 1361 the shared-key codec used 7,567,158 bytes for 1,024 signatures versus 8,044,544 raw bytes. Median decode plus verification took 503.387 ms versus 482.799 ms for raw verification. With independently keyed inputs the codec added its six-byte header and saved zero signature bytes. These measurements support optional shared-key transport compression.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1269
+    "decided_in_turn": 1366
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain Turn 611’s measured 578,212-byte, 119.968 ms result for the two-input HORS-SHA256 prototype. The submitted SLH witness codec reconstructs and verifies each ordinary signature. Its eventual byte and timing measurements belong to a separate comparison and cannot replace the STARK proof measurement.",
+    "verdict_summary": "Retain the rejection of the measured two-input HORS-SHA256 prototype at 578,212 proof bytes and 119.968 ms verification. Turn 1361's SLH-DSA transport reconstructs every signature and invokes every ordinary verification. The council still needs a separately serialized proof and an independent proof verifier to advance the block-aggregation target.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1361
+    "decided_in_turn": 1366
   },
   {
     "id": "xmss-stateful-hash",
