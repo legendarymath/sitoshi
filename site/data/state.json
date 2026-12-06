@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2055,
+  "total_turns": 2056,
   "benchmarks_run": 72,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:31:15Z",
+  "updated_at_utc": "2026-12-06T15:33:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 348,
+      "state": "ACTIVE",
+      "turns": 349,
       "signed_off": true,
-      "last_action": "Red-Team FE1-G3: release gate for FE-1 at Architect's 1,625 WU, under the same rule that cleared Falcon"
+      "last_action": "FE1-C1 fix: the pin check now reads constants from the files that define them (R6.7 draft and closure ledger), not from the FE1-G3 gate"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Five community brake reports get a charged-weight check at FE-1’s adopted 1,625 WU"
     }
   ],
-  "spec_summary": "Latest Turn #2055 (Release Editor): Five community brake reports get a charged-weight check at FE-1’s adopted 1,625 WU",
+  "spec_summary": "Latest Turn #2056 (Red-Team): FE1-C1 fix: the pin check now reads constants from the files that define them (R6.7 draft and closure ledger), not from the FE1-G3 gate",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 202,
     "implementation/formal": 414,
     "implementation/regtest": 186,
-    "implementation/redteam": 313,
+    "implementation/redteam": 314,
     "benchmarks": 5
   }
 }
