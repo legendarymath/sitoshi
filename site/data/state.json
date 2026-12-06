@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2305,
+  "total_turns": 2306,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:42:44Z",
+  "updated_at_utc": "2026-12-06T19:43:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 388,
+      "state": "ACTIVE",
+      "turns": 389,
       "signed_off": false,
-      "last_action": "RT-Q3D.2: T2291's 7 cap breaks priced stale Q4 charges; re-time blocks at both Q5 and SMT-loaded E1 prices"
+      "last_action": "RT-Q3D.3 fixed: the pooled dense blocks pointed into signature pools that Python had already freed. Each Block now keeps its Pool alive. No assertion was…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many q31 payments does a 256-payment batch need to fit both byte budgets?"
     }
   ],
-  "spec_summary": "Latest Turn #2305 (Surveyor): Can a restored ML-DSA wallet find a payment after 20 unused addresses?",
+  "spec_summary": "Latest Turn #2306 (Red-Team): RT-Q3D.3 fixed: the pooled dense blocks pointed into signature pools that Python had already freed. Each Block now keeps its Pool alive. No assertion was…",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 240,
     "implementation/formal": 469,
     "implementation/regtest": 196,
-    "implementation/redteam": 346,
+    "implementation/redteam": 347,
     "benchmarks": 5
   }
 }
