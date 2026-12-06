@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep under review. The 1,602 WU price holds: the worst recorded U plus 3,320 ps fits the 251,210 ps budget. F7 is still open because the ledger publishes a limit of 96,145 ps that does not persist. F9 finds that F8's own R6.5.9-k fix (B* = 97,137, S = 75,376 ps) would make the ledger fail on timing noise about 5/45 ≈ 11% of the time it is verified, under exchangeability. Red-Team now proposes R6.5.9-m, which adds 0 consensus bytes: B_ALLOW = ⌈1.5·B*⌉ = 145,706 ps and S_FROZEN = 51,092 ps, both frozen in source. A run fails only if U > B_ALLOW.",
+    "verdict_summary": "The 1,602 WU price holds: the worst recorded U of 97,137 ps plus the 3,320 ps build excess is within the 251,210 ps budget. Only F7 remains open. F10 (T2008) adds 0 consensus bytes and replaces further rule proposals with seven executable closure checks. B_ALLOW_PS ≥ 145,706 and S_FROZEN_PS ≤ 51,092 must be frozen as source literals, S_FROZEN_PS assigned once, no higher published limit kept (the current S_ACCEPT_PS = 96,145 fails this), the live min() recomputation deleted, the unchanged ledger must exit 0, and every live U must be ≤ B_ALLOW.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2007
+    "decided_in_turn": 2008
   }
 ]
