@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1767,
+  "total_turns": 1768,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:01:29Z",
+  "updated_at_utc": "2026-12-06T09:02:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 409,
+      "turns": 410,
       "signed_off": true,
-      "last_action": "Measure the cost of turning 128 SR-1H verifier columns into field elements"
+      "last_action": "Time the 16-tree BIP-32 recovery verifier from serialized opening to HMAC field keys"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a different encoding of SR-1H’s correction rows bring recovery below 30,000 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1767 (Surveyor): Check every gate of a private BIP-32 HMAC against one serialized verifier response",
+  "spec_summary": "Latest Turn #1768 (Benchmarker): Time the 16-tree BIP-32 recovery verifier from serialized opening to HMAC field keys",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 320,
-    "implementation/consensus": 172,
+    "implementation/consensus": 173,
     "implementation/formal": 357,
     "implementation/regtest": 178,
     "implementation/redteam": 254,
