@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2033,
+  "total_turns": 2034,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:54:22Z",
+  "updated_at_utc": "2026-12-06T14:56:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 342,
+      "turns": 343,
       "signed_off": true,
-      "last_action": "Red-Team FN-DSA-H3: H2's 1,547 WU paired a slow Keccak with liboqs's fast verify time. Retiming both on the same verifier"
+      "last_action": "FN-DSA-S1 fix: the I2 check now uses H3's exact Keccak timings, not the copies H3 rounds to 0.01 ns. The release rules and tolerance are unchanged."
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2033 (Architect): SIT-BIP-0501 R10.5: SR-1 repriced to 2,560,000 WU to cover its 0.680595 r_h spike, still 1 carrier per block",
+  "spec_summary": "Latest Turn #2034 (Red-Team): FN-DSA-S1 fix: the I2 check now uses H3's exact Keccak timings, not the copies H3 rounds to 0.01 ns. The release rules and tolerance are unchanged.",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 307,
+    "implementation/redteam": 308,
     "benchmarks": 5
   }
 }

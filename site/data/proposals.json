@@ -55,8 +55,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.08,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.F2 removes the grinding risk from H1/H2 instead of pricing it. A Falcon-512 check fails unless HashToPoint(nonce‖m) finishes within the first 8 SHAKE256 blocks (1,088 bytes). Seven blocks can never suffice, so every valid check costs exactly 8 blocks, and grinding gains 0 for any Keccak speed. Without the rule, the ceiling is (10−E)/E ≈ 16.4%. H2's 1,547 WU depends on the variable-length path. Signers redraw the nonce about 2.454 times on average (low-R precedent). The accepted set is a strict subset of FIPS 206, so this is a soft fork. C_FALCON stays at 1,468 WU.",
+    "status": "ADOPTED",
+    "verdict_summary": "Adopted only if verify_cmd passes. The script exits 0 only on FN_DSA_RELEASED_REDTEAM_SIGNS_OFF_AT_1468, so if the release fails the file reverts and fn-dsa-512 stays UNDER_REVIEW. Red-Team's S1 receipt runs H3 unchanged 3 times and then runs G1, R6.5.F1 and C1, all unchanged. It signs off at C = 1,468 WU only if four conditions hold. (1) Every H3 run covers 1,468 WU. (2) The worst binding δ is at or below slack(1468) = 2,767.2/2,724 − 1 = 1.5859%. (3) δ_max < (slack + δ_min)/2. (4) Z3 finds no breach.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2032
+    "decided_in_turn": 2034
   },
   {
     "id": "ml-dsa-44",
