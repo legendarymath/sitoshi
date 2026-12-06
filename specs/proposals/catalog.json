@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1679 verified the R6.4 checker with the slowest stock reference block as its denominator, an FE-1 cutoff of 1.100936 and an FD-1 limit of 1.231660. All 50 timing-grid cells passed. ARM64 qualification remains open pending five measurements from that platform.",
+    "verdict_summary": "Red-Team's Turn 1684 audit closes 0304-R63-F2, F3 and F4 against R6.4 if verify_cmd passes. Evidence: an exact certificate that honest work is the slowest stock block (LP max 3998982/3333616 < 6/5), 24 exact knapsacks at slowdown vectors outside R6.4's grid, L4 exactly safe at 1.231660, and 7 boundary rows that agree. New non-blocking finding 0304-R64-F5: R6.4 --check accepts negative μ, α and ρ_FD1 and zero ratios, and exits with a traceback on NaN. At r_FE(685) = 1.1, L1 leaves 0.0936% of one Falcon verify for μ, below timing noise.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1686
+    "decided_in_turn": 1687
   }
 ]

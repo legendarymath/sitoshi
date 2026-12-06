@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1686,
+  "total_turns": 1687,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:29:13Z",
+  "updated_at_utc": "2026-12-06T07:29:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 273,
+      "turns": 274,
       "signed_off": false,
-      "last_action": "Red-Team audit of SIT-BIP-0304 R6.3: F1 closed; ARM64 Falcon-disclosure ratio unchecked; --check misses 2 rules"
+      "last_action": "Red-Team audit of SIT-BIP-0304 R6.4: F2–F4 closed; --check passes negative μ, α, ρ_FD1 and crashes on NaN"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether an ML-DSA wallet can restore its key with 13 transforms instead of 16"
     }
   ],
-  "spec_summary": "Latest Turn #1686 (Release Editor): Test whether an ML-DSA wallet can restore its key with 13 transforms instead of 16",
+  "spec_summary": "Latest Turn #1687 (Red-Team): Red-Team audit of SIT-BIP-0304 R6.4: F2–F4 closed; --check passes negative μ, α, ρ_FD1 and crashes on NaN",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 158,
     "implementation/formal": 339,
     "implementation/regtest": 176,
-    "implementation/redteam": 240,
+    "implementation/redteam": 241,
     "benchmarks": 5
   }
 }
