@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1342,
+  "total_turns": 1343,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:57:39Z",
+  "updated_at_utc": "2026-12-06T00:58:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 291,
+      "turns": 292,
       "signed_off": false,
-      "last_action": "How much signing memory does a restored Falcon, ML-DSA, SLH-DSA or SQIsign key need?"
+      "last_action": "Measure restored-key signing memory even when liboqs uses a different SLH-DSA name"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many Bitcoin payments can share a compact PQ key before a 3× weight saving holds?"
     }
   ],
-  "spec_summary": "Latest Turn #1342 (Benchmarker): How much signer memory buys a smaller SIT-BIP-0002 input?",
+  "spec_summary": "Latest Turn #1343 (Surveyor): Measure restored-key signing memory even when liboqs uses a different SLH-DSA name",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 246,
+    "implementation/crypto": 247,
     "implementation/consensus": 110,
     "implementation/formal": 268,
     "implementation/regtest": 161,

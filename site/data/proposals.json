@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1332 completed the integrated Falcon funded-key restore timing on the host. The eight median paired savings ranged from 167,031 to 168,023 ns. This advances the restore check. Physical firmware recovery, whole-device peak memory and leakage remain open.",
+    "verdict_summary": "Turn 1332 verified funded-key restoration on the host, with median paired savings of 167,031–168,023 ns across eight fixtures. Turn 1338 stopped before signing and provides no RAM bound. Physical firmware restore, whole-device peak RAM and side-channel leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1338
+    "decided_in_turn": 1343
   },
   {
     "id": "ml-dsa-44",
