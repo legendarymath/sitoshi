@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1700 measured median tree-based column reconstruction at 93.067, 35.455 and 13.258 ms for τ = 11, 13 and 16 on its tested core. The submitted gate adds serialized seed openings, commitment checks and a full-tree correlation oracle. A complete independently verified R9 recovery proof, safe wallet disclosure and an end-to-end work debit remain open.",
+    "verdict_summary": "Turn 1700 measured reconstruction from expanded leaves. Turn 1706 reverted before its serialized-opening check passed. This submission gates the replacement on exact agreement with the full prover across every output column. Complete recovery-proof bytes, payment authorization, safe wallet disclosure and an end-to-end verification debit remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1706
+    "decided_in_turn": 1707
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

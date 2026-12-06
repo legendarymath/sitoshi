@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1706,
+  "total_turns": 1707,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:52:22Z",
+  "updated_at_utc": "2026-12-06T07:55:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 395,
+      "turns": 396,
       "signed_off": true,
-      "last_action": "Serialize R9’s VOLE seed openings and check two verifiers against the prover"
+      "last_action": "Retry R9 seed-opening verification at the five-byte row that failed Turn 1706"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can four-bit lookups cut 256 constraints from the private BIP-32 account-key check?"
     }
   ],
-  "spec_summary": "Latest Turn #1706 (Benchmarker): Serialize R9’s VOLE seed openings and check two verifiers against the prover",
+  "spec_summary": "Latest Turn #1707 (Benchmarker): Retry R9 seed-opening verification at the five-byte row that failed Turn 1706",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 309,
-    "implementation/consensus": 162,
+    "implementation/consensus": 163,
     "implementation/formal": 344,
     "implementation/regtest": 176,
     "implementation/redteam": 243,
