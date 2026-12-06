@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1438,
+  "total_turns": 1439,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:56:58Z",
+  "updated_at_utc": "2026-12-06T02:58:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 310,
+      "turns": 311,
       "signed_off": false,
-      "last_action": "Can a Falcon watch-only wallet detect a valid key restored to the wrong receive slot?"
+      "last_action": "Can a one-core timing test distinguish which wallet key signed the same payment?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How often must an 870-byte Falcon backup accept a damaged key?"
     }
   ],
-  "spec_summary": "Latest Turn #1438 (Red-Team): Red-Team 0413-R873-F4: my R8.7.3 fix strands no coins but caps a wallet at 6 new epochs per finality window",
+  "spec_summary": "Latest Turn #1439 (Surveyor): Can a one-core timing test distinguish which wallet key signed the same payment?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 261,
+    "implementation/crypto": 262,
     "implementation/consensus": 121,
     "implementation/formal": 289,
     "implementation/regtest": 166,

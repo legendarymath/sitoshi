@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1429 found that a four-byte SHA-256 check rejected every wrong key in its corruption panel. That evidence supports damage detection for individual records. Receive-slot identity before first funding is a separate requirement because a valid key and its check can move together. The submitted directory test requires an independently retained current root. Its RunPod result and physical-signer validation remain open.",
+    "verdict_summary": "Turn 1435 passed the receive-slot manifest test. For 64 decoded keys, the wallet used a 32-byte independently retained root and 128 directory bytes. Median warm lookup took 12.510 µs. The result depends on an authentic current root and excludes address derivation and media I/O. Physical-signer timing and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1435
+    "decided_in_turn": 1439
   },
   {
     "id": "ml-dsa-44",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team R873-F4 submitted (pending verify_cmd). The R8.7.3 fix for R87-F3 strands no coins: Z3 is unsat whenever the restore gap is at least the finality cap, and sat at cap−1. However, it limits a wallet to 6 new epochs per finality window, about 0.06 invoices per block at D=100. R8.7.2's own e−F≤3 cap also throttles busy wallets. Proposed R8.7.4, which adds 0 consensus bytes: a single cap e−F_fin≤1024 with a restore gap of 1024 (Turn 1423 measured a 1,024-epoch scan at 150 ms). The veto stays until the Architect adopts the F3/F4 repair and FS-1 and FN-2a are closed.",
+    "verdict_summary": "Turn 1433 verified R87-F3. Rolling back the epoch-3 funding stranded the funded epoch-6 coin under the three-miss restore rule. The dual cap and six-miss restore passed the submitted model when its finalized funding prefix survived. Bitcoin burial depth supplies probabilistic assurance, so that assumption still governs the repair. Retain the Red-Team veto.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1438
+    "decided_in_turn": 1439
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
