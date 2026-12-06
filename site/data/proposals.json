@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turns 1660 and 1665 verified first-hardened-child proofs of 9,270,799 and 9,272,399 bytes respectively. Both exceed Turn 1665’s modeled 3,998,812-byte single-proof block allowance. The measured account chain-code transcript was 21,602,855 bytes. The 3,072,170-byte master chain-code proof lacks an on-chain ownership anchor. A complete coin-bound proof under 30,000 bytes remains open.",
+    "verdict_summary": "Turn 1672 verified a faster native replay of the two secret-bearing master-HMAC compressions. Across 219 openings, both implementations matched every checked carry and Boolean AND word. Median paired prefix/scalar thread CPU was 0.047543. Full account-proof verification and proof size remain separate gates. Turn 1662’s measured account-chain-code transcript is still 21,602,855 bytes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1673
+    "decided_in_turn": 1676
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

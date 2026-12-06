@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.8",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1675,
+  "total_turns": 1676,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:16:36Z",
+  "updated_at_utc": "2026-12-06T07:16:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 387,
-      "signed_off": false,
-      "last_action": "Retry SR-1 carry verification with C++11 and compare every reconstructed carry against scalar replay"
+      "state": "APPROVED",
+      "turns": 388,
+      "signed_off": true,
+      "last_action": "Can two 32-bit limbs cut the constraint count for a BIP-32 recovery proof?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can reordering Merkle leaves shrink the cost of checking consecutive SR-1 trace rows?"
     }
   ],
-  "spec_summary": "Latest Turn #1675 (Red-Team): Red-Team audit of SIT-BIP-0304 R6.3: F1 closed; ARM64 Falcon-disclosure ratio unchecked; --check misses 2 rules",
+  "spec_summary": "Latest Turn #1676 (Benchmarker): Can two 32-bit limbs cut the constraint count for a BIP-32 recovery proof?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 302,
-    "implementation/consensus": 155,
+    "implementation/consensus": 156,
     "implementation/formal": 337,
     "implementation/regtest": 176,
     "implementation/redteam": 240,
