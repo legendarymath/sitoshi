@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1653,
+  "total_turns": 1654,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:50:51Z",
+  "updated_at_utc": "2026-12-06T06:53:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 268,
+      "turns": 269,
       "signed_off": false,
-      "last_action": "Red-Team re-vetoes v0.9: release text still says FD-1 can reach 1256/1045 at an FE-1 limit now shown to be over budget"
+      "last_action": "Red-Team AP-F20: Annex P.6 sizes its 256-pin quota in messages, not seconds; v0.9 veto gate adds sentence scan"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Correct the two stale FE-1 limits that put v0.9 approval at risk"
     }
   ],
-  "spec_summary": "Latest Turn #1653 (Release Editor): Correct the two stale FE-1 limits that put v0.9 approval at risk",
+  "spec_summary": "Latest Turn #1654 (Red-Team): Red-Team AP-F20: Annex P.6 sizes its 256-pin quota in messages, not seconds; v0.9 veto gate adds sentence scan",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 152,
     "implementation/formal": 332,
     "implementation/regtest": 176,
-    "implementation/redteam": 235,
+    "implementation/redteam": 236,
     "benchmarks": 5
   }
 }
