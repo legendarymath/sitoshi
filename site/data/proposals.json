@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2298 verified 32 known-path restores and fresh authorizations. In Turn 2305's separate discovery fixture, a seed scan through index 48 found all eight funded paths in block history and seven live outputs. The 20-address gap rule found three historical paths and two live ones. End-to-end discovery and signing under one derivation profile, physical-device RAM and leakage remain open.",
+    "verdict_summary": "Retain ML-DSA-44. T2298 verified 32 known-path restores and fresh authorizations. T2305 independently found seven live outputs with its bounded scan and two with the 20-address gap rule. The combined scan-to-mined-authorization receipt is pending. Physical signer RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2311
+    "decided_in_turn": 2338
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if F5's verify_cmd prints F5_TABLE_FROZEN. F4 (T2334) printed F4_RAISE_REQUIRED with OV-Is at 1,146 WU, but RT-Q3D.7 had already required 1,148 WU. F5 therefore freezes the elementwise maximum as fixed literals: OV-Ip 1,146, OV-Is 1,148, OV-Ip-pkc/pkc-skc 2,436, OV-Is-pkc/pkc-skc 2,799, MAYO-2 1,041, MAYO-1 1,997, QRUOV-q127 3,424 and MAYO-3 4,629 WU, with first-spend prices unchanged. The gate re-hashes F4's printed cover, checks a C++17 coding against Python on all 106 vectors, and asks Z3 for an all-20 mix that is unsat at worst work, plus sat controls.",
+    "verdict_summary": "Retain the adopted tapleaf. Keep the ten-profile price extension under review. T2325 reproduced its literal table on 106 Python/C++ vectors. T2327 closed only one of three timing runs and returned RTQ3D7_COVERING_TABLE_REQUIRED. Its measured covering table raised the OV-Ip reference from 782 to 1,123 WU and also changed OV-Ip-pkc and OV-Is. The release veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2337
+    "decided_in_turn": 2338
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
