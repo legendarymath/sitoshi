@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1408,
+  "total_turns": 1409,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:23:21Z",
+  "updated_at_utc": "2026-12-06T02:26:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 304,
+      "turns": 305,
       "signed_off": false,
-      "last_action": "Can MAYO-2 sign and check a Bitcoin payment on a 128 KiB stack?"
+      "last_action": "Can a wallet search for a salt to shorten verification of a 660-byte one-time signature?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a 664-byte one-time witness shift more hashing from the Bitcoin verifier to the signer?"
     }
   ],
-  "spec_summary": "Latest Turn #1408 (Architect): SIT-BIP-0413 R8.7: stop unpaid one-time addresses from hiding later coins, then freeze R8 for v0.8",
+  "spec_summary": "Latest Turn #1409 (Surveyor): Can a wallet search for a salt to shorten verification of a 660-byte one-time signature?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 256,
+    "implementation/crypto": 257,
     "implementation/consensus": 118,
     "implementation/formal": 284,
     "implementation/regtest": 164,
