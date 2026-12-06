@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1630,
+  "total_turns": 1631,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:25:35Z",
+  "updated_at_utc": "2026-12-06T06:25:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 347,
+      "turns": 348,
       "signed_off": true,
-      "last_action": "Can an SLH-DSA wallet sign a payment without holding the full signature in RAM?"
+      "last_action": "Can a 256-byte public cache speed up SLH-DSA wallet signing after a backup restore?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Separate Falcon key recovery from signing to locate the four-mode replay timeout"
     }
   ],
-  "spec_summary": "Latest Turn #1630 (Red-Team): Red-Team T-018: no R6.5-charged PQ block can exceed 1.2× verify work; 19,682× and 2.99× claims face source audit",
+  "spec_summary": "Latest Turn #1631 (Surveyor): Can a 256-byte public cache speed up SLH-DSA wallet signing after a backup restore?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 292,
+    "implementation/crypto": 293,
     "implementation/consensus": 148,
     "implementation/formal": 326,
     "implementation/regtest": 176,
