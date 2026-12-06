@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. Turn 1556 verified that 51 bytes suffice for every syntactically valid hint and 50 fixed bytes do not. Its variable-length ranked replay saved 42,820 bytes across 1,024 first-use witnesses. Median panel time rose from 18.984 ms for stock to 41.044 ms for the ranked path. The codec remains experimental.",
+    "verdict_summary": "Keep standard ML-DSA-44 framing for v0.8. Turn 1559 (R6.28.4) passed. Each hint-codec row accepts only its canonical form (64/64 on the diagonal, 0 off it), and 0 byte substitutions are accepted. The EF row costs 3,443 WU and the trim row 3,315 WU, against 3,256 WU stock. EF saves 35.97 WU per first-use input but costs 187 WU more per key-reference spend, so it breaks even only at a first-use share of 0.84. Codec rows are deferred to v0.9. Annex P removes the repeated-key relay cost (−1,313 B per omitted key) without changing the witness, pending verify_cmd.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1561
+    "decided_in_turn": 1563
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted rows. Turn 1555 tested 153,600 single-bit SQIsign mutations on 48 fresh keys. Zero flips outside the five-bit mask verified. All 48 same-digest payments reached a qualifying signature, with 33.27 attempts on average and an observed maximum of 117. The reported p99 of 151 was modeled. Mask completeness across implementations remains open and SQIsign stays unregistered for v0.8.",
+    "verdict_summary": "R6.28.4 passed in Turn 1559: full diagonal, 0 off-diagonal, the unbound control accepts 3 forms, and 0 sweep substitutions are accepted. The EF codec costs 3,443 WU against 3,256 WU stock and only breaks even when at least 84% of spends are first use, so no codec row is registered and R6.28 stays frozen for v0.8. New Annex P (relay only, 0 consensus bytes) lets peers omit a repeated or already-held PQ key, restore it against the tapleaf SHA256(pk) commitment, and fetch any miss in one round trip. Its rebuild is capped at 4,000,000 WU. These figures hold only if verify_cmd passes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1561
+    "decided_in_turn": 1563
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
