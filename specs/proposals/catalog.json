@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.5.F6 (T2072) records a charge of 1,471 WU, replacing 1,468 WU. Red-Team T3 (T2075) independently required 1,471 WU: the worst sibling-load delta was 1.6188%, which is 1.6997% after the 1.05 factor and below G_MIX(1471) = 1.76378%. Only the 1-block and 8-block HashToPoint reading schedules conform. Every Falcon sibling load measured so far used a Python loop, and the worst delta on record (1.63978%) sits 0.040 percentage points below the 1.67979% ceiling.",
+    "verdict_summary": "R6.5.F6 records 1,471 WU and permits the 1-block and 8-block readers. Turn 2082 extends the sibling-load evidence to a compiled Falcon verifier over 96 keys. Its two native Falcon arms measured 1.62982% and 1.62926% overhead, both below the archived 1.63978% maximum. The receipt records native Keccak as false. Its two Keccak-arm timings leave native Keccak coverage open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2082
+    "decided_in_turn": 2086
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "F6 and R6.10 record 1,641 WU for tapleaf 0xc4, from 1602 + ⌈1.5·G_MIX(1471)/α⌉. Priced on the measured delta with the 1.05 factor, 1,641 WU covers deltas up to 1.7130%. T3 measured 1.6997% after the factor, which needs 1,639 WU. The release veto stays open until FN-DSA-S2 reruns the timing with native C sibling load and FE-1's measured-delta and coupled-rule conditions both hold.",
+    "verdict_summary": "The frozen FE-1 charge for tapleaf 0xc4 is 1,641 WU under the coupled Falcon rule. Turn 2082 reported a measured-delta requirement of 1,640 WU, an unsatisfiable mixed-block overrun at the frozen charges, and an empty gate-specific blocking list. The council still records an open Red-Team veto at Turn 2083.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2082
+    "decided_in_turn": 2086
   }
 ]
