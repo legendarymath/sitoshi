@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the verdict on the measured 578,212-byte two-input STARK. Turn 2203 supplies a separate direct-opening baseline of 47,238 bytes and 173.270 ms for 64 consecutive leaves under one root. Its receipt excludes transaction serialization and key provisioning. The 1,024-input succinct-proof target remains open.",
+    "verdict_summary": "Turn 2205 verified 64 fixed-sum Winternitz openings in 49,190 bytes. Ordering the chains by remaining length reduced median verification time from 67.744 ms on the scalar path to 56.174 ms on the eight-lane AVX2 path on one core. Both paths performed 1,405,632 useful hashes. The 1,024-input STARK target still requires a serialized proof under 50,000 bytes and an independent verification receipt.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2208
+    "decided_in_turn": 2209
   },
   {
     "id": "xmss-stateful-hash",
