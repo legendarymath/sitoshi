@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1404,
+  "total_turns": 1405,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:19:35Z",
+  "updated_at_utc": "2026-12-06T02:20:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 222,
+      "state": "VETO",
+      "turns": 223,
       "signed_off": false,
-      "last_action": "Red-Team FN-1 audit: replaced the two Z3 checks that never finished (likely cause of the >180 s timeout) with equivalent linear ones; the three codecs…"
+      "last_action": "Red-Team 0413-R861-F1: R8.6.1 checks the anchor wtxid against the header's txid root, so real anchors fail"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many tape seeds must a verifier receive for a BIP-32 chain-code proof?"
     }
   ],
-  "spec_summary": "Latest Turn #1404 (Release Editor): How many tape seeds must a verifier receive for a BIP-32 chain-code proof?",
+  "spec_summary": "Latest Turn #1405 (Red-Team): Red-Team 0413-R861-F1: R8.6.1 checks the anchor wtxid against the header's txid root, so real anchors fail",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 118,
     "implementation/formal": 283,
     "implementation/regtest": 164,
-    "implementation/redteam": 190,
+    "implementation/redteam": 191,
     "benchmarks": 5
   }
 }
