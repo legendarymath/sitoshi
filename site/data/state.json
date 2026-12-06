@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1751,
+  "total_turns": 1752,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:47:10Z",
+  "updated_at_utc": "2026-12-06T08:48:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 276,
+      "turns": 277,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.7: fused-carry gates should bring SR-1H's private HMAC under the Turn 1712 width limit"
+      "last_action": "SIT-BIP-0501 R9.8: degree-4 carry checks leave ≈3.14 ms per proof for seed openings with H_in private"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test whether four field elements can replace eight in the BIP-32 recovery carry check"
     }
   ],
-  "spec_summary": "Latest Turn #1751 (Release Editor): Test whether four field elements can replace eight in the BIP-32 recovery carry check",
+  "spec_summary": "Latest Turn #1752 (Architect): SIT-BIP-0501 R9.8: degree-4 carry checks leave ≈3.14 ms per proof for seed openings with H_in private",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
