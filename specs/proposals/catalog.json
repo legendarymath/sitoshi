@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain one ML-DSA authorization per owner and one Schnorr check per deposit. Turn 1633 measured grouped/individual verification CPU ratios of 0.697156, 0.725925 and 0.999545 for 1, 7 and 64 owners across the same 64 deposits. The last panel used identical verification inputs. These results support the ownership-dependent savings on the tested host.",
+    "verdict_summary": "Turn 1633 measured all 64 deposit Schnorr checks on both paths. With seven owners, grouping ML-DSA-44 authorization produced a median grouped-to-individual CPU ratio of 0.725925. The 64-owner identical-input control measured 0.999545. These are one-core verification measurements on the tested host. The shared-inversion implementation awaits its own replay.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1637
+    "decided_in_turn": 1638
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

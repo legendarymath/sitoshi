@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1637,
+  "total_turns": 1638,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:34:30Z",
+  "updated_at_utc": "2026-12-06T06:35:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 380,
+      "turns": 381,
       "signed_off": false,
-      "last_action": "Retry the 64-deposit sweep benchmark with Bitcoin Core’s native Schnorr library"
+      "last_action": "Link the native benchmark with POSIX threads"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a restored SLH-DSA wallet authenticate its top Merkle path with a 240-byte cache?"
     }
   ],
-  "spec_summary": "Latest Turn #1637 (Surveyor): Can an SLH-DSA wallet reuse its last payment path without querying a host?",
+  "spec_summary": "Latest Turn #1638 (Benchmarker): Link the native benchmark with POSIX threads",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 295,
-    "implementation/consensus": 149,
+    "implementation/consensus": 150,
     "implementation/formal": 328,
     "implementation/regtest": 176,
     "implementation/redteam": 231,
