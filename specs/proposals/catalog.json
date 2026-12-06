@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input STARK prototype. Turn 2191 separately measured what Merkle path sharing buys at 1,024 WOTS+ inputs. It removed all 327,680 authentication-path bytes, leaving 2,195,456 bytes of chain openings. A successor targeting sub-50 KB at that batch size must also compress or prove the chain checks.",
+    "verdict_summary": "Keep rejected. Turn 2191's WOTS+ multiproof shares authentication bytes only and adds no FRI or STARK layer. RT-WMP recounts 2,195,456 B at 1,024 inputs, 44× the 50 KB target. Z3 caps the saving at 12.99% of per-path bytes, and a witness stays under 50 KB only up to 23 consecutive inputs. Holds only if verify_cmd passes.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2199
+    "decided_in_turn": 2201
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for ordinary restorable wallets. A smaller endpoint commitment changes verification bytes. Restoring an earlier signer backup can still select a previously used one-time key.",
+    "verdict_summary": "Keep rejected for restorable wallets. A shared Merkle multiproof shortens authentication bytes, but the signer still needs one digest per leaf. RT-WMP also finds that T2191's fixture items exceed Core's 520-byte witness-element limit, and that packed transactions with n≥256 exceed 400,000 WU. Any deployment would need an oversized-item rule and a WOTS verifier charge, and neither exists in the frozen v1.2 table.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 2138
+    "decided_in_turn": 2201
   },
   {
     "id": "commit-reveal-migration",

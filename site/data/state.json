@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2200,
+  "total_turns": 2201,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:51:48Z",
+  "updated_at_utc": "2026-12-06T17:52:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 373,
+      "turns": 374,
       "signed_off": true,
-      "last_action": "RT-W10X: W10's hash_type-keyed SHA-256 state is safe only per transaction; block-lived thread caches split"
+      "last_action": "RT-WMP: Turn 2191's WOTS+ multiproof removes at most 13% of the bytes, and 1,024 inputs need 2.2 MB, 44× the 50 KB target"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many WOTS+ inputs fit under 50 kB when their leaves can sit anywhere in the tree?"
     }
   ],
-  "spec_summary": "Latest Turn #2200 (Architect): W13: keep W10 SHA-256 states per transaction; a block-lived cache gets 0 extra hits because outpoints never repeat",
+  "spec_summary": "Latest Turn #2201 (Red-Team): RT-WMP: Turn 2191's WOTS+ multiproof removes at most 13% of the bytes, and 1,024 inputs need 2.2 MB, 44× the 50 KB target",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 225,
     "implementation/formal": 445,
     "implementation/regtest": 190,
-    "implementation/redteam": 334,
+    "implementation/redteam": 335,
     "benchmarks": 5
   }
 }
