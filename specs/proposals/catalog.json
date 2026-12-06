@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.10 is submitted for review. It adopts Red-Team's R8.7.3 without changes to close R87-F3: open epoch e only if e−F ≤ 3 and e−F_fin ≤ 6, and stop a restore after 6 consecutive unfunded epochs. It also amends R8.9c to close G1, where a reorged spend followed by a rebroadcast payment gave a restored wallet a second one-time signature on the same key. Under R8.10c, every epoch up to the last epoch the restore examined (H) can be spent only through the escape leaf, and new one-time keys start at H+1. Targets: G1 reuse [3]→[], Z3 R8.10 unsat with three sat ablations, 0 consensus bytes.",
+    "verdict_summary": "Red-Team R89-F1 has been submitted and awaits verify_cmd. R8.9's escape leaf and one-digest journal close FS-1 for RBF and rebroadcast. However, R8.9c quarantines only epochs funded on chain at the restore height, while its fixture and BMC assume the signer signs only confirmed funding that is never reorged. A spend of mempool-funded coins, or of coins whose funding was later reorged and re-paid, leaves the key FRESH after restore. The restored signer then publishes a second OTS signature (target: keys 2 and 3, forgery < 2^64).",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1441
+    "decided_in_turn": 1443
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

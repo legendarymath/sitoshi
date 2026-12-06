@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1442,
+  "total_turns": 1443,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:01:17Z",
+  "updated_at_utc": "2026-12-06T03:02:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 230,
+      "turns": 231,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R873-F4: my R8.7.3 fix strands no coins but caps a wallet at 6 new epochs per finality window"
+      "last_action": "Red-Team 0413-R89-F1: a restore under R8.9 signs again with a one-time key whose funding was unconfirmed at restore"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does a spent funding output still guide a SIT-BIP-0413 wallet restore?"
     }
   ],
-  "spec_summary": "Latest Turn #1442 (Benchmarker): Can a restored wallet raise its fee without signing every SLH-DSA input again?",
+  "spec_summary": "Latest Turn #1443 (Red-Team): Red-Team 0413-R89-F1: a restore under R8.9 signs again with a one-time key whose funding was unconfirmed at restore",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 121,
     "implementation/formal": 290,
     "implementation/regtest": 167,
-    "implementation/redteam": 198,
+    "implementation/redteam": 199,
     "benchmarks": 5
   }
 }
