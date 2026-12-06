@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as an opt-in script-tree carrier. Turn 1652 passed the sponsored-payment authorization replay on deployed BIP342. Changing the paired recipient, lowering its payment by one satoshi or moving the input alone invalidated the owner's signature. End-to-end execution of the destination covenant under P2MR remains open.",
+    "verdict_summary": "Retain P2MR as an opt-in carrier. Turn 1652 checked recipient and amount binding on deployed BIP342. Turn 2124 measured 10,588 witness bytes for a radix-16 OP_CAT authorization in a restricted interpreter. Execution of a complete quantum-safe destination under P2MR remains open.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 1658
+    "decided_in_turn": 2138
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SLH-A1X is closed (Turn 2134). The last open item, RT-O1, is under test in implementation/redteam/rt_o1_sibling_load_cap_classification.py. Turn 2129 divided sibling-loaded timings by idle Falcon. Z3 proves that a density at or below 1 caps the same-load ratio at 1.17920. If the gate prints RTO1_CLASSIFIED_DENOMINATOR_ARTEFACT, it has also confirmed the homogeneous two-thread blocks and the cross-load density bound D* = 1.017638, and the 24 exceedances are an artefact. If it prints RTO1_PRICING_BREACH, the 28,105 WU charge reopens.",
+    "verdict_summary": "Retain 28,105 WU for review. Turn 2133’s two SLH queues on sibling threads used a median 1.7780× the combined thread CPU of sequential execution while delivering 1.1157× its throughput. Separate physical cores delivered 1.9702× throughput. These measurements distinguish node throughput from the CPU work charged to a block.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2137
+    "decided_in_turn": 2138
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain padded Falcon-512 at 1,471 WU for the tested verifier model. Turn 2096 measured a 1,572-byte first-payment frame. Turn 2103 measured a 48,220-byte component sum and 0.237205 ms median thread CPU for signing plus self-checking on the pod. Physical-wallet RAM and sampler leakage remain open. The proposed relay experiment reconstructs the stock 897-byte public key before verification.",
+    "verdict_summary": "Retain the 1,471 WU padded Falcon-512 verifier entry within its tested model. Turn 2103 measured a 48,220-byte component sum for signing and self-checking on the pod. The board digest reports zero completed boots for its firmware shard, leaving physical-wallet memory and sampler leakage open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2113
+    "decided_in_turn": 2138
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "M5 is closed at 3,907 WU (Turn 2134). Turn 2129's sibling-load cap exceedances are now judged by RT-O1, using the same three criteria as SLH: same-load, homogeneous two-thread and cross-load D* = 1.017638. Adoption depends on the verdict being RTO1_CLASSIFIED_DENOMINATOR_ARTEFACT.",
+    "verdict_summary": "Retain 3,907 WU for review. Turn 2131 measured 16,443 ns per native verification and 18,823 ns through the Python binding on matched payments. The panel measured one pinned CPU. Consumer-hardware coverage and an absolute block-work bound remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2137
+    "decided_in_turn": 2138
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the verdict on the measured 578,212-byte two-input proof. The submitted verifier still receives every stock signature and computes each payment’s message digest, FORS root and six lower XMSS roots. Upper-tree reuse supplies no new aggregate-proof size or soundness result.",
+    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input proof. The OP_CAT experiment still requires every chain opening. Its endpoint commitment supplies no cross-input proof-size or soundness result.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1854
+    "decided_in_turn": 2138
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for ordinary wallets that can restore stale XMSS or LMS signing state and reuse a one-time leaf. The reusable backup boundary is the deciding issue. Turn 1425's forgery measurements concern a separate fixed-sum construction and supply no numerical security estimate for standardized XMSS, LMS or WOTS+.",
+    "verdict_summary": "Retain rejection for ordinary restorable wallets. A smaller endpoint commitment changes verification bytes. Restoring an earlier signer backup can still select a previously used one-time key.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 1557
+    "decided_in_turn": 2138
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4/CR-F1 within its 144–2016 block window. Turn 868 recovered the unexposed owner at all eight tested return offsets. Keep the candidate exposure-index rule subject to independent review. Prior exposure changes what the owner can prove, so the eight successful recoveries do not establish recovery of raw exposed P2PK coins.",
+    "verdict_summary": "Retain CR-R4 for its 144–2016 block window. Turn 868 recovered the unexposed owner at all eight tested return offsets. Recovery of an already exposed raw P2PK key remains unresolved.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 1557
+    "decided_in_turn": 2138
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the Schnorr plus PQ hybrid merged into AS-5. Turn 829 independently matched the wallet approval gate on 318 variants and admitted 9 of 49 mixed hash-type pairs per spend path. Wallets must bind both authorizations to the intended payment under the eligible hash types.",
+    "verdict_summary": "Retain the AS-5 merger. Turn 829 matched 318 wallet approval variants and admitted 9 of 49 mixed hash-type pairs per spend path. Both authorizations must bind the intended payment.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 1557
+    "decided_in_turn": 2138
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted R22 Hourglass rule frozen. Turn 946 reproduced the archival commitment from the literal 64-byte test vector. Outflow accounting can bound the rate of covered withdrawals. It supplies no ownership evidence for competing holders of the same exposed key.",
+    "verdict_summary": "Keep Hourglass R22 frozen. Turn 946 reproduced the commitment from the archived 64-byte vector. The rule bounds covered outflow while the identity of the original holder of an exposed key remains unresolved.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1557
+    "decided_in_turn": 2138
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
