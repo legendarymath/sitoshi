@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2223 verified deterministic same-digest encoding. Its 3,200 WU figure is a modeled charge. This submission isolates native decoding cost; the full verifier still needs a matched timing receipt before repricing. The separate stale-backup restriction from Turns 2215 and 2221 remains in force.",
+    "verdict_summary": "Exclude standalone R3 from wallets that promise fresh payment choice after a stale restore. Turn 2221 established the missing signing-history requirement. Turn 2229 verified a 4,608-byte coefficient row against 18,432 entries and 1,260 ranks. That result bounds coefficient storage only. The R3 profile with a stateless recovery leaf remains under review for cross-platform pricing.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2231
+    "decided_in_turn": 2233
   }
 ]
