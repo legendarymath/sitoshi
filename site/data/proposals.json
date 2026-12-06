@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf. Turn 2321 passed 27/27 checks on the deterministic first-disclosure rule. Serialized key and signature items set the charge for eight profiles, and the frozen reference charge set it for two. Red-Team independently reproduced the table on the tested host. QRUOV coverage is q127-L3-AES only. SQIsign has no price in this ten-profile table.",
+    "verdict_summary": "This verdict holds only if F4's verify_cmd passes with token F4_TABLE_FROZEN. In T2323, RT-Q3D.6 found one OPEN run at F3 prices: OV-Ip's 782 WU was 0.7166x the minimum safe charge (R_adv 1.2883 vs cap 1.01764). F4 sets every reference price to the largest minimum-safe charge observed × 1.05. Pairs that verify the same way take the higher price. New prices: OV-Ip 782→1,146, OV-Ip-pkc 2,370→2,436, OV-Ip-pkc-skc 2,430→2,436 and OV-Is-pkc 2,756→2,799 WU. First-spend prices are unchanged. Four new RT-Q3D.5 runs must not need more than these prices.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2328
+    "decided_in_turn": 2330
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
