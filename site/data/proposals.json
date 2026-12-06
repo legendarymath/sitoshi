@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1599 measured 7,575,921 B for 1,024 same-key signatures versus 8,044,545 B with the raw selector. All three encodings took 502,785 B for 64 independent keys. These are signature-section transport measurements with keys and messages supplied externally. The all-layer verified-leaf codec awaits its own RunPod result.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1599 reconstructed 64 independent-key signatures in 502,785 bytes including the selector. All three tested encodings had that length. Turn 1552 measured 4,628 written stack bytes on its signing fixtures. Device peak RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1603
+    "decided_in_turn": 1605
   },
   {
     "id": "fn-dsa-512",
