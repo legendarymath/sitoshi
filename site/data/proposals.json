@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1870 checked all 512 × 512 source and target leaf pairs. An authenticated hint from one prior payment required at most 256 secret-derived leaves for the next top path, including hint validation, against 511 for a fresh path. That measurement covers the top-path kernel. Complete signing latency with a single receipt and target-device costs remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte consensus signature. Turn 1873 passed the first-payment public-tree export gate. The signer streams 8,176 public bytes during enrollment. For a later payment it requests a path with 2 bytes and authenticates the 144-byte reply against its own public key. The RunPod replay checked all 512 paths per tested key and matched stock signature bytes. The warm timings cover the Python top signing layer on a server. Transport, device RAM, flash I/O, physical leakage and end-to-end device latency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1874
+    "decided_in_turn": 1876
   },
   {
     "id": "fn-dsa-512",
