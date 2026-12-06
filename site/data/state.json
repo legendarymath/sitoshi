@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1641,
+  "total_turns": 1642,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:38:18Z",
+  "updated_at_utc": "2026-12-06T06:40:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 350,
+      "turns": 351,
       "signed_off": true,
-      "last_action": "Can an SLH-DSA wallet reuse its last payment path without querying a host?"
+      "last_action": "Can an OP_CAT recovery path preserve the full deposit and cut transaction grinding?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Does the FE-1 timing table still hold when a block also carries ML-DSA and SLH-DSA checks?"
     }
   ],
-  "spec_summary": "Latest Turn #1641 (Architect): SIT-BIP-0002 Annex P freeze: R-P2e settles a conflict between two cache rules; all 10 audits rerun unchanged",
+  "spec_summary": "Latest Turn #1642 (Surveyor): Can an OP_CAT recovery path preserve the full deposit and cut transaction grinding?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 295,
+    "implementation/crypto": 296,
     "implementation/consensus": 150,
     "implementation/formal": 329,
     "implementation/regtest": 176,
