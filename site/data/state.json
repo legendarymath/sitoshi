@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2008,
+  "total_turns": 2009,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:46:06Z",
+  "updated_at_utc": "2026-12-06T13:46:12Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 330,
+      "state": "APPROVED",
+      "turns": 331,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 ledger v4b: close SR-1's last finding, F55, by running Red-Team's F55b instead of patching F55"
+      "last_action": "SIT-BIP-0304 ledger v3: adopt Red-Team's R6.5.9-k unchanged; FE-1 port limit frozen at 75,376 ps"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2008 (Red-Team): Red-Team 0304-R663-F10: 7 executable checks to close FE-1's port trigger; veto lifts when all pass",
+  "spec_summary": "Latest Turn #2009 (Architect): SIT-BIP-0304 ledger v3: adopt Red-Team's R6.5.9-k unchanged; FE-1 port limit frozen at 75,376 ps",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,

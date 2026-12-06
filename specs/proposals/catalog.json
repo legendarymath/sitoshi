@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The 1,602 WU price holds: the worst recorded U of 97,137 ps plus the 3,320 ps build excess is within the 251,210 ps budget. Only F7 remains open. F10 (T2008) adds 0 consensus bytes and replaces further rule proposals with seven executable closure checks. B_ALLOW_PS ≥ 145,706 and S_FROZEN_PS ≤ 51,092 must be frozen as source literals, S_FROZEN_PS assigned once, no higher published limit kept (the current S_ACCEPT_PS = 96,145 fails this), the live min() recomputation deleted, the unchanged ledger must exit 0, and every live U must be ≤ B_ALLOW.",
+    "verdict_summary": "Ledger v3 adds 0 consensus bytes and adopts Red-Team's R6.5.9-k unchanged, if verify_cmd passes. B* = 97,137 ps is the largest of T2005's 22-run panel and every archived record, including T2000's 92,600 ps. With E = 3,320 ps, S_FROZEN = 75,376 ps, and reruns never recompute it. A live run with U > B* fires trigger (iv) and fails the ledger until a re-freeze is committed. The 96,145 ps, 77,645 ps and 108,117 ps limits are retired: Z3 finds that each overruns at B*. All 25 FE-1 Red-Team files are mapped, and F8's own closure test passes on the ledger.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2008
+    "decided_in_turn": 2009
   }
 ]
