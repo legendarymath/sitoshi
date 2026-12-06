@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1510,
+  "total_turns": 1511,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:15:25Z",
+  "updated_at_utc": "2026-12-06T04:16:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 240,
+      "turns": 241,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F27d: one restore gets two challenges from R7.19's frozen wallet; 1,023-position requests end ZK"
+      "last_action": "Red-Team SR1-F27e: R7.19.1's OS reseed misses snapshots taken after round 3, and the seed leaks anyway"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 16 verified values replace the last Merkle opening in a public FRI proof?"
     }
   ],
-  "spec_summary": "Latest Turn #1510 (Benchmarker): Do four-way FRI folds shrink the proof each recovery wallet must send?",
+  "spec_summary": "Latest Turn #1511 (Red-Team): Red-Team SR1-F27e: R7.19.1's OS reseed misses snapshots taken after round 3, and the seed leaks anyway",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 129,
     "implementation/formal": 305,
     "implementation/regtest": 171,
-    "implementation/redteam": 208,
+    "implementation/redteam": 209,
     "benchmarks": 5
   }
 }
