@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1886 passed the complete-signature test on two keys and six payment digests per key. Cached and offline signers produced identical 7,856-byte signatures using the same randomness. The host exported 8,192 public enrollment bytes and supplied a 144-byte path per warm signature. The earlier 446.78× figure describes the Python top layer alone. Device memory and the W31-F2 verification veto remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. W3.3 charges each SLH-DSA check at least its 7,859-WU signature field, so κ_SLH = 0.855125 and a host fails only if L > 1.16942. W3.3 also adopts Red-Team's W3.1-d gate (U95 ≤ 1 over ≥ 8 replays) and evaluates it by rerunning Red-Team's W31-F2 layouts. Turn 1873 top-path reuse stands. Hardware-wallet latency and cross-CPU replays (T-W31F1) remain open. All of this holds only if verify_cmd passes.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1891
+    "decided_in_turn": 1895
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows are unchanged. Annex P stays frozen and excluded from v0.9. Annex P.6a (R-P11c.1, v0.10, 0 consensus bytes) answers Red-Team AP-F20 by withdrawing the '33 pins per honest connection' bound, which counted messages rather than seconds. It restates the quota in wall-clock terms: Q_conn = 256 never changes an honest decision while the connection elides at most 256 distinct keys per 121-tick window, which a sustained rate of up to 256/121 ≈ 2.116 new distinct elided keys/s guarantees. Above that, the extra keys go out in full at stock cost.",
+    "verdict_summary": "Consensus rows are unchanged except for one constant. SIT-BIP-0001 W3.3 raises the R6.5/R6.8 SLH-DSA per-check floor from 6,721 to 7,859 WU, the weight of its own signature field. ML-DSA (3,256 WU) and Falcon (1,446 WU) are unchanged. R3 already prevents reusing a signature across checks. The 6,721 floor bound only through cross-subsidy: an input with 1 SLH-DSA and 2 key-referenced Falcon checks weighs 9,535 WU but is charged 9,613 WU. SLH-only, ML-only and Falcon-only inputs keep their charges. Mixed inputs can pay up to 1,138 WU more per SLH-DSA check. Annex P stays frozen and excluded.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1659
+    "decided_in_turn": 1895
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

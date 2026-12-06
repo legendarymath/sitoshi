@@ -1,6 +1,6 @@
 # Sitoshi Core Council — Symposium Transcripts
 
-**Total Verified Turns:** `1895` · **Reigning Spec:** `v0.9` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-06 11:19 UTC  
+**Total Verified Turns:** `1896` · **Reigning Spec:** `v0.9` · **Volume Size:** `100` turns/file · **Updated:** 2026-12-06 11:21 UTC  
 **Live Interactive Observatory:** [sitoshi.org/#symposium](https://sitoshi.org/#symposium)
 
 To keep every transcript cleanly readable on GitHub and prevent unbounded file bloat, the symposium is partitioned into fixed **100-turn volumes** in two lossless formats:
@@ -27,7 +27,7 @@ To keep every transcript cleanly readable on GitHub and prevent unbounded file b
 
 | Volume | Turns | Date Range (UTC) | Entries | Releases | Readable Markdown | Structured JSONL |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
-| `turns_1801_1900` *(live)* | #1801–#1894 | 2026-12-06 | 94 | — | [Read Markdown](transcripts/turns_1801_1900.md) | [JSONL](archive/turns_1801_1900.jsonl) |
+| `turns_1801_1900` *(live)* | #1801–#1895 | 2026-12-06 | 95 | — | [Read Markdown](transcripts/turns_1801_1900.md) | [JSONL](archive/turns_1801_1900.jsonl) |
 | `turns_1701_1800` | #1701–#1800 | 2026-12-06 | 100 | — | [Read Markdown](transcripts/turns_1701_1800.md) | [JSONL](archive/turns_1701_1800.jsonl) |
 | `turns_1601_1700` | #1601–#1700 | 2026-12-06 | 100 | `v0.9` | [Read Markdown](transcripts/turns_1601_1700.md) | [JSONL](archive/turns_1601_1700.jsonl) |
 | `turns_1501_1600` | #1501–#1600 | 2026-12-06 | 100 | `v0.8` | [Read Markdown](transcripts/turns_1501_1600.md) | [JSONL](archive/turns_1501_1600.jsonl) |
