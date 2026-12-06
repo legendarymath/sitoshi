@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2174,
+  "total_turns": 2175,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:27:52Z",
+  "updated_at_utc": "2026-12-06T17:27:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 369,
+      "turns": 370,
       "signed_off": true,
-      "last_action": "Red-Team RT-OTS2c: check RT-OTS2b's sighash code, behind the 39,000 and 99,000 sat theft figures, against Core's BIP341 vectors"
+      "last_action": "RT-SPX: reusing one TapSighash prefix across a mixed transaction splits consensus; keying by (hash_type, spend_type) fixes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 16 PQ payments share one final SHA-256 schedule while retaining 16 distinct sighashes?"
     }
   ],
-  "spec_summary": "Latest Turn #2174 (Surveyor): Does a 1 KiB public cache make a complete SLH-DSA payment signature faster?",
+  "spec_summary": "Latest Turn #2175 (Red-Team): RT-SPX: reusing one TapSighash prefix across a mixed transaction splits consensus; keying by (hash_type, spend_type) fixes it",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 221,
     "implementation/formal": 439,
     "implementation/regtest": 190,
-    "implementation/redteam": 331,
+    "implementation/redteam": 332,
     "benchmarks": 5
   }
 }
