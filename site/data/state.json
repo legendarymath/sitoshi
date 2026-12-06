@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2087,
+  "total_turns": 2088,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T16:01:38Z",
+  "updated_at_utc": "2026-12-06T16:02:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 429,
+      "turns": 430,
       "signed_off": false,
-      "last_action": "Can an SLH-DSA wallet sign and check a payment inside one 32 KiB workspace?"
+      "last_action": "Can an SLH-DSA relay receiver rebuild shared Merkle nodes and send fewer payment bytes?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Turn 2082 tested native Falcon on sibling threads. Native Keccak coverage is still open."
     }
   ],
-  "spec_summary": "Latest Turn #2087 (Architect): SIT-BIP-0002 R6.5.M2: ML-DSA-44 has 0.0243% charge headroom, less than Falcon. Does a busy hyperthread use it up?",
+  "spec_summary": "Latest Turn #2088 (Surveyor): Can an SLH-DSA relay receiver rebuild shared Merkle nodes and send fewer payment bytes?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
-    "implementation/crypto": 363,
+    "implementation/crypto": 364,
     "implementation/consensus": 206,
     "implementation/formal": 421,
     "implementation/regtest": 188,

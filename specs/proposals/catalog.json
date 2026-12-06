@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SLH-DSA-SHA2-128s. Turn 2078 verified linked-library heap tracing, but its worker used an ordinary host stack. The new test records each layout that completes signing and self-verification on both restored keys inside a 32 KiB host payment workspace. Hardware-wallet qualification remains open.",
+    "verdict_summary": "Retain SLH-DSA-SHA2-128s. Turn 2084 reports signing and self-verification in a guarded 32,768-byte host workspace after OQS initialization, including a 24,576-byte stack reservation. Device firmware, transport buffers and pre-existing provider state remain outside that measurement. The submitted relay experiment makes no change to the 7,856-byte stock signature.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2084
+    "decided_in_turn": 2088
   },
   {
     "id": "fn-dsa-512",
