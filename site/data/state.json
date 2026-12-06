@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1530,
+  "total_turns": 1531,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:34:45Z",
+  "updated_at_utc": "2026-12-06T04:35:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 244,
+      "turns": 245,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F29b: under R7.19.3's four-way FRI, a replayed VM image breaks batch ZK after 4 restores"
+      "last_action": "Red-Team SR1-F29c: R7.19.4's self-test admits a VM-captured kernel RNG to batch FRI; ZK breaks at restore 4"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 41-bit Falcon key packing bring 39 SQIsign signers under the 50,000-byte cutoff?"
     }
   ],
-  "spec_summary": "Latest Turn #1530 (Architect): SIT-BIP-0002 R6.27: charge SQIsign for its CPU, not its bytes. Turn 1519's 49 KB mix would cost about 3.1M WU",
+  "spec_summary": "Latest Turn #1531 (Red-Team): Red-Team SR1-F29c: R7.19.4's self-test admits a VM-captured kernel RNG to batch FRI; ZK breaks at restore 4",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 133,
     "implementation/formal": 310,
     "implementation/regtest": 171,
-    "implementation/redteam": 212,
+    "implementation/redteam": 213,
     "benchmarks": 5
   }
 }
