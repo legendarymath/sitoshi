@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as an opt-in carrier. Turn 735 verified restoration of the script and membership branch. The proposed OP_CAT replay tests a separate recovery authorization. Its Taproot fixture includes a key path, so even a passing result leaves script-only carrier integration and native consensus execution open.",
+    "verdict_summary": "Retain P2MR as an opt-in script-tree carrier. Turn 735 verified script and membership-branch restoration. Turn 1642 measured 1,078 WU for the range-based recovery transaction on a Taproot fixture with a key path. The sponsored-payment replay tests fee authorization under deployed BIP342. End-to-end recovery still requires the destination covenant to execute under the proposed script-only carrier.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 1642
+    "decided_in_turn": 1652
   },
   {
     "id": "slh-dsa-128s",

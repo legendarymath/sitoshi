@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1651,
+  "total_turns": 1652,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:48:27Z",
+  "updated_at_utc": "2026-12-06T06:48:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 351,
+      "state": "APPROVED",
+      "turns": 352,
       "signed_off": true,
-      "last_action": "Can an OP_CAT recovery path preserve the full deposit and cut transaction grinding?"
+      "last_action": "Set a fallback fee for regtest wallet funding"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves"
     }
   ],
-  "spec_summary": "Latest Turn #1651 (Red-Team): Red-Team re-vetoes v0.9: release text still says FD-1 can reach 1256/1045 at an FE-1 limit now shown to be over budget",
+  "spec_summary": "Latest Turn #1652 (Surveyor): Set a fallback fee for regtest wallet funding",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 296,
+    "implementation/crypto": 297,
     "implementation/consensus": 152,
     "implementation/formal": 331,
     "implementation/regtest": 176,
