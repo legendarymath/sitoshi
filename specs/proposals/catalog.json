@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the v1.2 verifier charge of 28,105 WU within its tested model. Turn 2172 independently verified 48 reconstructed signatures and rejected six damaged cache imports. That receipt supports a wallet-side public cache for the top authentication path. Whole-signer savings await the paired benchmark, and physical-wallet RAM and leakage remain open.",
+    "verdict_summary": "Retain the v1.2 verifier charge of 28,105 WU within its tested model. Turn 2174 verified 32 complete experimental signatures on one pinned host CPU. All 16 cached signatures matched their uncached counterparts byte for byte. Median paired signing savings were 17.84 ms and 17.56 ms for the two keys, with separate provisioning and import repaid after two modeled payments per key. Fresh-key provisioning, physical-wallet latency, RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2174
+    "decided_in_turn": 2179
   },
   {
     "id": "fn-dsa-512",

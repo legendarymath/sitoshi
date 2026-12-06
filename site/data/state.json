@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2178,
+  "total_turns": 2179,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:31:32Z",
+  "updated_at_utc": "2026-12-06T17:31:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 448,
+      "turns": 449,
       "signed_off": false,
-      "last_action": "Does a 1 KiB public cache make a complete SLH-DSA payment signature faster?"
+      "last_action": "Can an SLH-DSA wallet build its 1 KiB signing cache during key generation?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Fix RunPod compilation by using C++17 for the native SHA-256 verifier"
     }
   ],
-  "spec_summary": "Latest Turn #2178 (Architect): SIT-BIP-0001 W9: give each Core script-check thread its own 16-key ML-DSA cache; a block needs ≤5.26 MB",
+  "spec_summary": "Latest Turn #2179 (Surveyor): Can an SLH-DSA wallet build its 1 KiB signing cache during key generation?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 382,
+    "implementation/crypto": 383,
     "implementation/consensus": 221,
     "implementation/formal": 440,
     "implementation/regtest": 190,
