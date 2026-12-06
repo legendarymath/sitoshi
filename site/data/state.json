@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2301,
+  "total_turns": 2302,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:38:06Z",
+  "updated_at_utc": "2026-12-06T19:42:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 395,
+      "state": "ACTIVE",
+      "turns": 396,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 E2: price MAYO/OV/QRUOV from full 4 MWU blocks, closing RT-Q3D's open block-shape question"
+      "last_action": "E3 fix: RT-Q3D was rewritten in place as RT-Q3D.2 (T2296), so E3 now feeds E2 charges through the E1 report slot that RT-Q3D.2 actually reads"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can the 50 kB relay result use the QRUOV price from SIT-BIP-0002?"
     }
   ],
-  "spec_summary": "Latest Turn #2301 (Surveyor): Which QRUOV profile did the 50 kB relay test measure, and which one did the council price?",
+  "spec_summary": "Latest Turn #2302 (Architect): E3 fix: RT-Q3D was rewritten in place as RT-Q3D.2 (T2296), so E3 now feeds E2 charges through the E1 report slot that RT-Q3D.2 actually reads",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
