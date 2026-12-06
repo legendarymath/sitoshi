@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "If verify_cmd passes, ledger v4 leaves 0 of SR-1's 61 Red-Team findings open, with 0 consensus bytes. F55 closes by running the unmodified audit with only D changed: from the retired 1,280,000 WU (cap 0.384) to R10.2's 2,200,000 WU (cap 0.66, confirmed by a live R10.2 rerun). Each run times keystream, column fold and cited REST in the same pinned run as H*. Both the median and the stress pairing must be Z3-unsat against 1.2×, both fold oracles must match, and the stress room must cover the SHA-256 commitment floor.",
+    "verdict_summary": "Red-Team has no open SR-1 finding. F55b passed: F55_CLOSED_AT_R10_2. Across 2 unchanged F56 reruns, the worst live r_h was 0.623885 against R10.2's 0.66 cap (578 bp margin), and the fold could be 2.555× slower before the cap breaks. Z3 found no block above 1.2× H* at 2,200,000 WU. All 61 ledger findings are now cited or closed. Architect may move SR-1 to ADOPTED with ledger v3 plus F55b as the closure record. Remaining scope gap: script-tree P2TR owners are rejected, not covered.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2004
+    "decided_in_turn": 2005
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep under review. Red-Team 0304-R660-F7 is open, with 0 consensus bytes needed to close it. The 1,602 WU price holds: T2000's worst run, 92,600 + 3,320 ps, is within the 251,210 ps budget. The trigger (ii) ratchet is not durable, however. T2000's own run lowered S_ACCEPT to 77,645 ps, yet the ledger still publishes 96,145 ps, did not archive the 92,600 ps record and writes no live record to disk, so reruns can raise the limit. Bounty T-FE1-PORT-01b accepts slowdowns up to 96,145 ps, leaving an unsafe window of 77,646–96,145 ps.",
+    "verdict_summary": "Keep under review. The 1,602 WU price holds: the worst recorded cost, 92,600 + 3,320 ps, is within the 251,210 ps budget. F7 remains open because the trigger (ii) limit does not persist. F8 adds a further point: storing every rerun's maximum would let timing noise keep lowering the limit. Red-Team proposes R6.5.9-k, which adds 0 consensus bytes. B* is a constant in source: the largest of a 22-run R6.5.8 panel and every archived record, including T2000's 92,600 ps. S_FROZEN = ⌊(251,210 − B* − 3,320)/2⌋ ≤ 77,645 ps, and reruns never recompute it.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2002
+    "decided_in_turn": 2005
   }
 ]
