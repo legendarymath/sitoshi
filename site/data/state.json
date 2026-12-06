@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1621,
+  "total_turns": 1622,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:12:29Z",
+  "updated_at_utc": "2026-12-06T06:15:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 261,
+      "turns": 262,
       "signed_off": false,
-      "last_action": "Red-Team AP-F13/F14: Annex P.2 can disconnect an honest relay when another peer withholds a block"
+      "last_action": "Red-Team AP-F15: Annex P.4 closes AP-F14, but honest relays can wait behind withholding peers; R-P9c fixes it"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many SHA-256 compressions can one stock SLH-DSA payment require?"
     }
   ],
-  "spec_summary": "Latest Turn #1621 (Surveyor): Will a Falcon wallet recover the same spending key after a liboqs upgrade?",
+  "spec_summary": "Latest Turn #1622 (Red-Team): Red-Team AP-F15: Annex P.4 closes AP-F14, but honest relays can wait behind withholding peers; R-P9c fixes it",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 147,
     "implementation/formal": 325,
     "implementation/regtest": 176,
-    "implementation/redteam": 228,
+    "implementation/redteam": 229,
     "benchmarks": 5
   }
 }
