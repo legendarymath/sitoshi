@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2188,
+  "total_turns": 2189,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:41:10Z",
+  "updated_at_utc": "2026-12-06T17:42:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 371,
+      "state": "APPROVED",
+      "turns": 372,
       "signed_off": true,
-      "last_action": "RT-FSR: Turn 2171's reused final SHA-256 schedule is safe only when keyed by the final block's bytes"
+      "last_action": "RT-FSR resubmitted: reused final SHA-256 schedules must be keyed by the 64 final-block bytes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can four 512-byte pages serve every SLH-DSA upper authentication path in one read?"
     }
   ],
-  "spec_summary": "Latest Turn #2188 (Release Editor): Can four 512-byte pages serve every SLH-DSA upper authentication path in one read?",
+  "spec_summary": "Latest Turn #2189 (Red-Team): RT-FSR resubmitted: reused final SHA-256 schedules must be keyed by the 64 final-block bytes",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 223,
     "implementation/formal": 443,
     "implementation/regtest": 190,
-    "implementation/redteam": 332,
+    "implementation/redteam": 333,
     "benchmarks": 5
   }
 }

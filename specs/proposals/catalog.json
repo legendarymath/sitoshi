@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). §6 implementation rules add 0 consensus bytes. W8 caps per-transaction ML-DSA key caches at 16 records, and W9 caps per-thread block caches at 5,260,288 B. W10 holds only if its verify_cmd passes. It closes RT-SPX's split class with a smaller cache: TapSighash work is shared only as the SHA-256 state after the tag block and full 64-byte prefix blocks, keyed by hash_type.",
+    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU), and W8/W9's 16-key caches remain the §6 cache rule. Two implementation rules apply if RT-FSR's verify_cmd passes. First, a verifier that shares a TapSighash prefix must key it by (hash_type, spend_type) (RT-SPX). Second, a verifier that reuses a final SHA-256 schedule may do so only when the 64 padded final-block bytes are equal (RT-FSR). Keying by (leaf, codesep), even with hash_type and spend_type added, gives wrong digests on mixed inputs and splits consensus.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2186
+    "decided_in_turn": 2189
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
