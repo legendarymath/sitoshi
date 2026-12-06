@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1980 measured a 0.2618045 ms median and 0.314607 ms maximum for 16 stock Falcon-padded-512 sign-and-self-verify operations on x86 with normal library randomness and resident keys. Turn 1971 measured a 44,536-byte signing stack write depth in a separate general-register build with prefetched entropy. Physical-wallet latency, peak RAM, and leakage qualification remain open.",
+    "verdict_summary": "Status stays UNDER_REVIEW. New conformance rule N1 adds 0 consensus bytes and holds if verify_cmd passes. The consensus verify path uses no floating point, checked by an AST scan and a runtime type trace of the stdlib verifier. The squared norm must be accumulated exactly up to 2^35 or saturated. For a junk witness E‖s1‖² = 512(q²−1)/12 ≈ 1.5·2^32, so a wrapping int32 accumulator accepts about half of junk witnesses. liboqs and the stdlib replay must reject every emitted vector. Red-Team's FN-DSA-R1 (T2011) found no repeatable key-dependent signing time on x86 with a hardware FPU.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1985
+    "decided_in_turn": 2014
   },
   {
     "id": "ml-dsa-44",
