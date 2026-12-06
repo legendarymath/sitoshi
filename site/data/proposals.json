@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain padded Falcon-512 at the council’s 1,471 WU charge. Turn 2090’s native Keccak sibling runs measured 1.62935% and 1.62857% overhead, within the 1.67979% ceiling. For wallet selection, Turn 2096 measured a 1,572-byte first-payment frame for Falcon. MAYO-1 first used fewer relay bytes on the third payment sharing a key and MAYO-2 on the fifth. Those crossovers cover key and signature transport. The submitted wallet benchmark separately tests the RAM and signing cost.",
+    "verdict_summary": "Retain padded Falcon-512 at 1,471 WU for the tested verifier model. Turn 2096 measured a 1,572-byte first-payment frame. Turn 2103 measured a 48,220-byte component sum and 0.237205 ms median thread CPU for signing plus self-checking on the pod. Physical-wallet RAM and sampler leakage remain open. The proposed relay experiment reconstructs the stock 897-byte public key before verification.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2103
+    "decided_in_turn": 2113
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep ML-DSA-44 at the frozen R6.5.M5 charge of 3,834 WU. Both ML-DSA-M3 runs (Turn 2098 and inside M5 at Turn 2105) priced it at 3,568 and 3,575 WU, and SLH-DSA at 7,891 and 7,916 WU. All are at or below the frozen 3,834 / 7,976 record, so MLM3-F1 and F2 close on paper. The margin is thin: 3,834 WU covers k ≤ 1.169337, 0.00009 above the single Python sample k = 1.169245, and 7,976 covers SLH-DSA k ≤ 1.177932, 0.00002 above its archived k. Red-Team sign-off waits for ML-DSA-M4 to print MLM4_SIGNOFF_ML3834_SLH7976_FROZEN_RECORD_HOLDS.",
+    "verdict_summary": "Use the Turn 2105 M5 charge of 3,834 WU. Its native self-load rerun required 3,575 WU for ML-DSA-44 at the pooled upper bound. The larger archived M4 result governed the freeze. M5 reported UNSAT at the frozen worst ratios and SAT when the ML-only charge fell by one WU. The council’s independent release sign-off remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2112
+    "decided_in_turn": 2113
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2105 supersedes the W3.7 baseline ceiling. At 3,834 WU for ML-DSA-44 and 1,471 WU for Falcon, Falcon sets the minimum charge-times-baseline-check-count product at 3,392,126. M5 reports a 1.179201 baseline ceiling at 4,000,000 WU and excludes an SR-1 carrier at 2,560,000 WU. T-005 report provenance remains open.",
+    "verdict_summary": "Turn 2105 supersedes the W3.7 catalog statement that ML-DSA binds. Under M5, padded Falcon binds at 1,471 WU, ML-DSA-44 carries 3,834 WU, and SLH-DSA-128s carries 7,976 WU. M5 reported a modeled full-block ceiling of 1.179201 and a carrier-plus-fill ceiling of 1.191374. Its solver excluded a carrier at 2,560,000 WU. Community-report provenance remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2110
+    "decided_in_turn": 2113
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
