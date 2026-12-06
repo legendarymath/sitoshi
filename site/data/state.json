@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1519,
+  "total_turns": 1520,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:25:17Z",
+  "updated_at_utc": "2026-12-06T04:25:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 326,
+      "turns": 327,
       "signed_off": false,
-      "last_action": "Retry Falcon’s general-register signer with a build that checks the failing glibc header first"
+      "last_action": "Link both Falcon signers to the same SHAKE implementation and compare their signatures"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 121 four-way FRI queries per wallet fit the measured byte budget for 81 binary queries?"
     }
   ],
-  "spec_summary": "Latest Turn #1519 (Benchmarker): How many SQIsign signers bring 64 first-use authorizations under 50,000 bytes?",
+  "spec_summary": "Latest Turn #1520 (Surveyor): Link both Falcon signers to the same SHAKE implementation and compare their signatures",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 274,
+    "implementation/crypto": 275,
     "implementation/consensus": 131,
     "implementation/formal": 308,
     "implementation/regtest": 171,
