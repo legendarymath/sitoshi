@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2260,
+  "total_turns": 2261,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:55:27Z",
+  "updated_at_utc": "2026-12-06T18:56:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 388,
+      "turns": 389,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 Q1: freeze the v1.4 relay annex; SQIsign needs ≤195 B signatures and a ≤62.7 µs verify to return"
+      "last_action": "SIT-BIP-0002 Q2: price SQIsign against Falcon timed on the same core; re-entry needs ≤10.62× Falcon, not ~63–93×"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How much does one BIP152 request save when refetching 40 SLH-DSA payments?"
     }
   ],
-  "spec_summary": "Latest Turn #2260 (Benchmarker): Does one block of ML-DSA verification time buy two SQIsign checks or four?",
+  "spec_summary": "Latest Turn #2261 (Architect): SIT-BIP-0002 Q2: price SQIsign against Falcon timed on the same core; re-entry needs ≤10.62× Falcon, not ~63–93×",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
