@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1759 reconstructed and independently checked all 3,129,472 output bytes per trial. Median subtree verification took 23.177 ms for 15 trees and 16.229 ms for 16 trees, including opening authentication and expansion. F36 remains open. The submitted full-HMAC circuit uses a different witness layout and requires its own RunPod result. Adoption still requires one independently verified, serialized payment proof timed from receipt through acceptance.",
+    "verdict_summary": "R9.10 reports 0.9335 ms of remaining CPU. Turn 1763 measured a 3.11798 ms median to convert corrected columns into field keys on its third 16-tree fixture. A complete F36 timing must include the handoff used by the independent payment-bound verifier. The size and verification time of that proof remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1767
+    "decided_in_turn": 1769
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
