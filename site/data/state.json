@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1445,
+  "total_turns": 1446,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:04:48Z",
+  "updated_at_utc": "2026-12-06T03:05:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 225,
+      "turns": 226,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.10: adopt Red-Team's dual funding cap and quarantine every epoch up to the restore horizon"
+      "last_action": "SIT-BIP-0413 R8.11: adopt Red-Team's 1,024-epoch finality cap and share one salted SLH-DSA escape key"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How few hash-chain steps can a 23-chain Bitcoin signature use across signing and verification?"
     }
   ],
-  "spec_summary": "Latest Turn #1445 (Surveyor): Can a restored wallet rebuild its SLH-DSA escape key, and what does a 16-byte cache save?",
+  "spec_summary": "Latest Turn #1446 (Architect): SIT-BIP-0413 R8.11: adopt Red-Team's 1,024-epoch finality cap and share one salted SLH-DSA escape key",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
