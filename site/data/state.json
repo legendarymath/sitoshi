@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1859,
+  "total_turns": 1860,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:37:19Z",
+  "updated_at_utc": "2026-12-06T10:38:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 438,
+      "turns": 439,
       "signed_off": false,
-      "last_action": "Can a relay rebuild shared SLH-DSA tree nodes and save 5,120 bytes across 64 payments?"
+      "last_action": "Can a relay rebuild 64 SLH-DSA payment signatures while sending at least 6,144 fewer bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1859 (Surveyor): Build the native harness with C++14 on RunPod",
+  "spec_summary": "Latest Turn #1860 (Release Editor): Can a relay rebuild 64 SLH-DSA payment signatures while sending at least 6,144 fewer bytes?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 333,
     "implementation/consensus": 184,
-    "implementation/formal": 380,
+    "implementation/formal": 381,
     "implementation/regtest": 180,
     "implementation/redteam": 267,
     "benchmarks": 5
