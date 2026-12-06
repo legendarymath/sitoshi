@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1779,
+  "total_turns": 1780,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:14:26Z",
+  "updated_at_utc": "2026-12-06T09:15:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 411,
+      "turns": 412,
       "signed_off": true,
-      "last_action": "Test whether 14 seed trees can fit the measured private-HMAC circuit within the recovery budget"
+      "last_action": "Retry the 14-tree recovery benchmark at the measured private-HMAC width"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Check the R9.11 recovery payment digest against Bitcoin Core’s BIP-341 vectors"
     }
   ],
-  "spec_summary": "Latest Turn #1779 (Release Editor): Check the R9.11 recovery payment digest against Bitcoin Core’s BIP-341 vectors",
+  "spec_summary": "Latest Turn #1780 (Benchmarker): Retry the 14-tree recovery benchmark at the measured private-HMAC width",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 322,
-    "implementation/consensus": 173,
+    "implementation/consensus": 174,
     "implementation/formal": 360,
     "implementation/regtest": 178,
     "implementation/redteam": 256,
