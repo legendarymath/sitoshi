@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2195 recovered the exact 897-byte wire public key from six expanded Falcon-padded-512 signing keys and verified fresh payment signatures after restore. Batch inversion took 0.696 times the separate-inversion CPU time at the host paired median. Physical signer peak RAM and sampler leakage remain open.",
+    "verdict_summary": "Turn 2215 verified eight restored authorizations for Falcon-padded-512 with a 1,570-byte two-item vector and a 0.203781 ms median host signing time. This supports the tested liboqs payment path. Physical signer memory and sampler leakage still need device evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2204
+    "decided_in_turn": 2222
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Close the expanded-key backup experiment. Turn 2156 restored all 2,560 secret-key bytes for each of four independently generated liboqs keys and verified a fresh 2,420-byte signature from each restored key. The 662-byte payload plus a separately authenticated 32-byte digest saved 1,866 bytes per backup before encryption and storage framing. The Turn 2147 verifier charge remains 3,907 WU within its tested model.",
+    "verdict_summary": "Turn 2215 verified eight fresh authorizations from four restored expanded keys and rejected all eight wrong destinations. The public key and signature occupied 3,739 bytes as a two-item vector. Use that receipt as the restore baseline. Device peak RAM remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2161
+    "decided_in_turn": 2222
   },
   {
     "id": "stark-sig-aggregation",
