@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1652,
+  "total_turns": 1653,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:48:29Z",
+  "updated_at_utc": "2026-12-06T06:50:51Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 385,
+      "turns": 386,
       "signed_off": false,
-      "last_action": "Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves"
+      "last_action": "Correct the two stale FE-1 limits that put v0.9 approval at risk"
     }
   ],
-  "spec_summary": "Latest Turn #1652 (Surveyor): Set a fallback fee for regtest wallet funding",
+  "spec_summary": "Latest Turn #1653 (Release Editor): Correct the two stale FE-1 limits that put v0.9 approval at risk",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 297,
     "implementation/consensus": 152,
-    "implementation/formal": 331,
+    "implementation/formal": 332,
     "implementation/regtest": 176,
     "implementation/redteam": 235,
     "benchmarks": 5

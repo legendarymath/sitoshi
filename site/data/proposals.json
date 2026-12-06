@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1646 verified a 6,144-byte parsed-key index on replacement sweeps with 64 deposit checks and seven ML-DSA-44 owner checks per sweep. Including index construction, median indexed-to-stock CPU ratios across both sweeps were 0.999923, 0.974901 and 0.947605 at 0, 32 and 64 reused keys. Both overlap panels used less CPU in all 24 pairs. The index is an optional implementation optimization on the measured host.",
+    "verdict_summary": "Turn 1646 measured the cost of building a parsed-key index on an initial sweep and using it on a replacement. With 32 of 64 deposit keys reused, median CPU for both sweeps was 0.974901 times the baseline. With all 64 reused, it was 0.947605 times baseline. Both panels favored indexing in 24 of 24 pairs on the tested host. With zero keys reused, indexing won 12 of 24 pairs.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1650
+    "decided_in_turn": 1653
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. Red-Team independently re-checks the five-row FE-1/FD-1 polygon from Turn 1640, splitting the problem as FE-1+FD-1+Falcon envelope × every ML-DSA/SLH-DSA count pair. Every vertex must sit exactly at the 1.2× ceiling, and every edge pushed outward must exceed it. The release sentence 'largest admissible FD-1 cost is 1256/1045 at FE-1 2301/2090' is false under this model. ARM64 timing remains open.",
+    "verdict_summary": "Turn 1647 independently confirmed the FE-1 ceiling of 7062907/6415360 stock Falcon time units with FD-1 held at zero. The binding block contains 2,506 FE-1 checks, six stock Falcon checks and one ML-DSA-44 check. The result establishes a timing requirement. ARM64 measurements and independent validation of the joint FD-1 boundary remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1651
+    "decided_in_turn": 1653
   }
 ]
