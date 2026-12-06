@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.8",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1572,
+  "total_turns": 1573,
   "benchmarks_run": 60,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:18:05Z",
+  "updated_at_utc": "2026-12-06T05:18:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 335,
-      "signed_off": false,
-      "last_action": "Does MAYO still save witness bytes when a wallet signs its sweep once?"
+      "state": "APPROVED",
+      "turns": 336,
+      "signed_off": true,
+      "last_action": "Can a wallet that spends with MAYO also generate its keys within the same stack budget?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Replay the 51-byte ML-DSA-44 hint and measure its first-use charge"
     }
   ],
-  "spec_summary": "Latest Turn #1572 (Release Editor): Replay the 51-byte ML-DSA-44 hint and measure its first-use charge",
+  "spec_summary": "Latest Turn #1573 (Surveyor): Can a wallet that spends with MAYO also generate its keys within the same stack budget?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 281,
+    "implementation/crypto": 282,
     "implementation/consensus": 140,
     "implementation/formal": 315,
     "implementation/regtest": 173,

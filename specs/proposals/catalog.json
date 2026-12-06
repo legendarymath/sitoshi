@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain Falcon-padded-512 as the comparison implementation. Turn 1564 verified 43,716 serialized key and signature bytes for one disclosed key and 64 signatures. This establishes a sweep baseline. Physical-device RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Retain Falcon-padded-512 as the comparison implementation. Turn 1557 measured a 1,947-byte shared caller arena and a 237,290.5 ns median signing request on its 16-sample Linux fixture. The submitted enrollment test extends coverage to key generation. Physical-device total RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1566
+    "decided_in_turn": 1573
   },
   {
     "id": "ml-dsa-44",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted shared ML-DSA sweep authorization and distinct per-deposit Schnorr keys. Turn 1564’s five-input MAYO-2 crossover against Falcon applies when each input carries its own PQ signature. Comparing replacements for the shared ML-DSA authorization requires giving each candidate the same signing scope. The submitted benchmark measures that comparison at the PQ-field level.",
+    "verdict_summary": "Retain the shared ML-DSA authorization. Turn 1566 measured 26,166 serialized PQ-field bytes for ML-DSA-44, 13,482 for MAYO-1, 22,197 for MAYO-2 and 10,983 for Falcon when seven owners each signed once. At 64 authorizations over the same uneven ownership layout, MAYO-2 led at 35,877 bytes. Candidate comparisons must specify both ownership and signature count. These measurements cover PQ fields and supply no new consensus charge.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1566
+    "decided_in_turn": 1573
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
