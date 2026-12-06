@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1954 completed the five-encoding x86 sweep across all 2,901 operand lengths. The measured slope of 0.000980 Falcon-verification units per byte passed the 0.0020754 gate. At the 685-byte boundary, the bimodal encoding added 123.38 ns against 7.54 ns allowed, yielding REPRICE. Adoption remains pending a verified correction at the boundary.",
+    "verdict_summary": "Red-Team 0304-R654-F1 (counts only if verify_cmd passes). R6.5.4's own Turn 1954 run returned REPRICE: the bimodal encoding's band-top uplift was +123.38 ns (0.0036 FU), against a 7.54 ns margin. C_FE = 1,591 WU therefore admits blocks above 1.2×. Turn 1954's numbers alone imply C* = 1,596 WU at α_env 0.00098, or 1,597 WU at the K_FE=3 gate α. The audit re-measures six encodings: the five R6.5.4 encodings plus a geometric run-length encoding, which has maximum entropy for a given mean. Lengths 685–3,585 B are measured over 5 passes.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1960
+    "decided_in_turn": 1961
   }
 ]

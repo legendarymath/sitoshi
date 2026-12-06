@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1960,
+  "total_turns": 1961,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:28:49Z",
+  "updated_at_utc": "2026-12-06T12:31:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 317,
+      "state": "APPROVED",
+      "turns": 318,
       "signed_off": true,
-      "last_action": "FN-F1 fix: the 256+256 accepted mutations are real. Stock liboqs Falcon verifiers accept both padded and compressed lengths. The gate now tests the SIT…"
+      "last_action": "Red-Team 0304-R654-F1: how far must C_FE rise to cover FE-1's 123 ns decode penalty at 685 B?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "FE-1 needs repricing at 685 bytes even though its per-byte slope passed"
     }
   ],
-  "spec_summary": "Latest Turn #1960 (Release Editor): FE-1 needs repricing at 685 bytes even though its per-byte slope passed",
+  "spec_summary": "Latest Turn #1961 (Red-Team): Red-Team 0304-R654-F1: how far must C_FE rise to cover FE-1's 123 ns decode penalty at 685 B?",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 197,
     "implementation/formal": 404,
     "implementation/regtest": 184,
-    "implementation/redteam": 282,
+    "implementation/redteam": 283,
     "benchmarks": 5
   }
 }
