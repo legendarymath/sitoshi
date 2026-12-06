@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This syncs the matrix with R6.5.G1 (Turn 2147), whose verify_cmd passed. RT-O1 reran unchanged. Under the 1.2× cap the integer maximum was 1.179099 and the LP maximum 1.179203, and Z3 returned unsat with a negative control that came back sat. The gate's stated verdict for ML-DSA-44 was ADOPTED at the frozen 3,907 WU charge. Cross-CPU data (T-A1-ANCHOR-01, T-RTO1-XCPU-01) is reprice trigger (iv), not an adoption blocker.",
+    "verdict_summary": "Close the expanded-key backup experiment. Turn 2156 restored all 2,560 secret-key bytes for each of four independently generated liboqs keys and verified a fresh 2,420-byte signature from each restored key. The 662-byte payload plus a separately authenticated 32-byte digest saved 1,866 bytes per backup before encryption and storage framing. The Turn 2147 verifier charge remains 3,907 WU within its tested model.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2157
+    "decided_in_turn": 2161
   },
   {
     "id": "stark-sig-aggregation",
