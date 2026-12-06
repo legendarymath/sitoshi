@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1463,
+  "total_turns": 1464,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:25:42Z",
+  "updated_at_utc": "2026-12-06T03:27:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 227,
+      "turns": 228,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.11.1: R8.11's restore-horizon quarantine already covers Red-Team's R89-F1 band, closing it at 0 bytes"
+      "last_action": "SIT-BIP-0413 R8.12: a restored wallet sends its change to its own epoch-H address, ending R811-F1 at +0 WU"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "What does it cost to spend the 330-sat receipt that restarts a restored wallet?"
     }
   ],
-  "spec_summary": "Latest Turn #1463 (Benchmarker): Can Bitcoin Core find a spent recovery receipt without fetching every block?",
+  "spec_summary": "Latest Turn #1464 (Architect): SIT-BIP-0413 R8.12: a restored wallet sends its change to its own epoch-H address, ending R811-F1 at +0 WU",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
