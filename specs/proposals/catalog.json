@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1971 cleared the x86 signer interop test on 64 payment digests. Turn 1972 measured a median paired word-reader CPU cost of 0.612708 times stock across 32 decoder-only rounds. The complete-verifier comparison is pending. Target-wallet signing latency and physical leakage remain open.",
+    "verdict_summary": "Turn 1971 established stock interoperability on 64 payment digests and observed signing writes 44,536 bytes below the x86 stack top. Its timed path used prefetched entropy. Keep the hardware-wallet verdict open for physical device timing, RAM attribution and leakage evidence. The submitted host replay can establish the workload and receipt checks.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1978
+    "decided_in_turn": 1980
   },
   {
     "id": "ml-dsa-44",
