@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1377 verified all 1,024 funded roots and passed 64 mixed-validity panels. At 1,024 independently keyed inputs, stock liboqs took 440.1416 ms and the cross-key verifier took 122.2248 ms on one pinned core. Both consumed 8,044,544 signature bytes. Retain the ordinary signature format and frozen charge. Single-spend FORS timing is pending.",
+    "verdict_summary": "Turn 1377 verified FIPS 205 pure SHA2-128s with empty context against liboqs on 1,024 distinct keys and passed 64 mixed panels. On one pinned CPU, stock and cross-key verification took 440.1416 ms and 122.2248 ms for 1,024 inputs, with a median paired speedup of 3.60031×. Both consumed 8,044,544 signature bytes. Retain ordinary signature framing and the frozen verification charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1382
+    "decided_in_turn": 1384
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the rejection of the measured 578,212-byte two-input prototype. The new benchmark consumes every ordinary signature and reconstructs each public root. Its timings can supply a comparison for a future proof verifier. The sub-50 KB milestone still requires a serialized aggregate proof and independent verification.",
+    "verdict_summary": "Retain the rejection of the 578,212-byte two-input prototype. Turn 1377 establishes a measured one-core comparison for future proof verifiers, including 30.6143 ms for 256 ordinary signatures and 122.2248 ms for 1,024. The sub-50 KB milestone still requires a serialized aggregate proof and independent verification.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1374
+    "decided_in_turn": 1384
   },
   {
     "id": "xmss-stateful-hash",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0413-R84-F1 is open against R8.4. R8.4.4's recovery leaf has a 65-byte control block whose 32-byte sibling is TapLeafHash(one-time leaf). That hash, and the output key, depend on the R8.4.3 epoch nonce, which R8.4 never backs up. So a seed-only restore after replacing the signer can't find or spend any old-epoch coin. Turn 1376 submits 64 real BIP-341 outputs, three restore paths and a replay of R8.4's model under three nonce-backup policies. The proposed fix is R8.4.6: back up the nonce before the epoch's first address is handed out.",
+    "verdict_summary": "Turn 1375 passed the R8.4 signer-replacement model across 2,477 states. The host-only and reused-epoch controls double-signed, and removing the recovery leaf stranded coins. Keep the restore veto open pending independent review and a complete recovery spend from documented backup material. The submitted branch-backup test covers one prerequisite for that spend.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1381
+    "decided_in_turn": 1384
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
