@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "SLH-A1X is closed by the 28,105 WU freeze (Turn 2134). Under matched SMT load, Turn 2136 F1 measured a maximum SLH density of 0.747 of Falcon's, with 0 rounds above the 1.0176 limit. Turn 2131's native SLH/Falcon ratio of 11.414 is below the frozen bound of 16.259. The verdict stays UNDER_REVIEW until Red-Team classifies O1 from the F1 data.",
+    "status": "ADOPTED",
+    "verdict_summary": "Holds only if R6.5.G1's verify_cmd passes. RTA1X-O1 is closed as a denominator artefact (RT-O1, rerun live). Under matched load, F1 measured a maximum SLH density of 0.747 against D* = 1.017638, and Turn 2131's native SLH/Falcon ratio of 11.414 is below the frozen r bound of 16.259428. G1 confirms no mixed block exceeds 1.2× using measured cross-load densities. Adopted at the frozen 28,105 WU. The leave-one-out finding RTA1X-N3 stays non-blocking until v1.3 cross-CPU data.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2144
+    "decided_in_turn": 2147
   },
   {
     "id": "fn-dsa-512",
@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "The M5 prediction-bound demand is closed at a frozen 3,907 WU. Under matched SMT load, Turn 2136 F1 measured a maximum ML density of 0.181 of Falcon's, about 5.5× headroom, consistent with the non-blocking native overcharge RTA1X-N4. The verdict stays UNDER_REVIEW until Red-Team classifies O1 and T-A1-ANCHOR-01 cross-CPU data arrives.",
+    "status": "ADOPTED",
+    "verdict_summary": "Holds only if R6.5.G1's verify_cmd passes. Red-Team RT-O1 (Turn 2137) closed RTA1X-O1 as an idle-denominator artefact, and G1 reruns it live. Under matched load, F1 measured a maximum ML density of 0.181 against D* = 1.017638. G1 bounds every mixed block within 4 MWU at ≤ 1.2× using exact integer enumeration, an LP bound and Z3. Adopted at the frozen 3,907 WU. Cross-CPU data (T-A1-ANCHOR-01, T-RTO1-XCPU-01) now acts as reprice trigger (ii) or (iv), not as an adoption blocker. The native overcharge RTA1X-N4 (4.84×) can be lowered only with cross-CPU data plus Red-Team sign-off.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2144
+    "decided_in_turn": 2147
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the frozen R6.5.F table. Red-Team closed the Turn 2129 denominator finding in Turn 2137. Turn 2140 independently recorded 216 paired trials. Of 36 core medians, 24 exceeded the modeled cap only with the idle Falcon reference and 12 stayed within it under both references. All 36 stayed within the cap under matched load on this host. Cross-CPU coverage remains open.",
+    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). R6.5.G1 reruns R6.5.F and RT-O1 unchanged, closes RTA1X-O1, and adds reopen trigger (iv): a peer-confirmed host whose cross-load density exceeds D* = 1.017638 reopens R6.5. All four check types in the table now belong to ADOPTED schemes. W4 (Turn 2144) charges nothing for OP_CAT hash-chain payments. 0 consensus bytes changed.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2145
+    "decided_in_turn": 2147
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
