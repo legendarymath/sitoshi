@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.2",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2169,
+  "total_turns": 2170,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:23:32Z",
+  "updated_at_utc": "2026-12-06T17:24:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 373,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0001 W6.1: both OP_CAT one-time leaves already force SIGHASH_DEFAULT, so fee bumps must use CPFP"
+      "state": "APPROVED",
+      "turns": 374,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0001 W7: SQIsign saves sweep bytes but costs ~100× Falcon CPU, so one shared Falcon check stays cheapest"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Request v1.2 with five approvals and audit the failed ML-DSA key-order count"
     }
   ],
-  "spec_summary": "Latest Turn #2169 (Benchmarker): Does sharing the TapSighash prefix still save CPU once every PQ signature is verified?",
+  "spec_summary": "Latest Turn #2170 (Architect): SIT-BIP-0001 W7: SQIsign saves sweep bytes but costs ~100× Falcon CPU, so one shared Falcon check stays cheapest",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,

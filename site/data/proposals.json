@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA sweep authorization. At 256 inputs, Turn 2161 measured median shared-check times of 19.23 µs for ML-DSA, 38.27 µs for padded Falcon and 3,915.44 µs for SQIsign on precomputed digests. The 286-byte SQIsign result establishes a smaller authorization section. Its crossover against per-input Falcon does not establish a verification saving over the adopted shared ML-DSA path.",
+    "verdict_summary": "Retain. Turn 1646 found that indexing parsed keys across a sweep and its replacement cut median CPU to 0.974901× baseline with 32 of 64 keys reused and to 0.947605× with all 64 reused. W7 (pending verify_cmd) prices the shared check with SIT-BIP-0002 rules. One shared Falcon check is charged 1,563 WU and one shared ML-DSA-44 check 3,907 WU. A shared SQIsign check, priced at Falcon density, comes to about 153,400 WU at Turn 2161's native ρ of 104.3. The savings come from sharing one check. SQIsign would need ρ ≤ 1.0619 to earn a sweep row. 0 consensus bytes.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2167
+    "decided_in_turn": 2170
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
