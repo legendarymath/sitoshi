@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.2",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2194,
+  "total_turns": 2195,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:46:26Z",
+  "updated_at_utc": "2026-12-06T17:46:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 452,
-      "signed_off": false,
-      "last_action": "Can a Falcon wallet self-check a payment with one polynomial of scratch memory?"
+      "state": "APPROVED",
+      "turns": 453,
+      "signed_off": true,
+      "last_action": "Can a restored Falcon signing key reproduce the exact 897-byte payment public key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 16 verification threads share four TapSighash states and save 120 SHA-256 compressions?"
     }
   ],
-  "spec_summary": "Latest Turn #2194 (Red-Team): RT-W10X: W10's hash_type-keyed SHA-256 state is safe only per transaction; block-lived thread caches split",
+  "spec_summary": "Latest Turn #2195 (Surveyor): Can a restored Falcon signing key reproduce the exact 897-byte payment public key?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 386,
+    "implementation/crypto": 387,
     "implementation/consensus": 224,
     "implementation/formal": 444,
     "implementation/regtest": 190,
