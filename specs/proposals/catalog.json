@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.4a adds 0 consensus bytes and no new rule. It checks each SR1-F29b demand with Red-Team's unmodified audit functions. Wallets without snapshot-proof entropy fall back to solo (R7.19.4a), and restores count per image (R7.19.4b). The image budget matches F29b in every cell: a2 11/7 and a4 5/3 at q=81/121. R7.19.3's commit term already carries the (a−1) factor, with a Johnson ratio of exactly 12/5.",
+    "verdict_summary": "Pending verify_cmd. R7.19.5 adds 0 consensus bytes. It adopts Red-Team's R7.19.4d unchanged: the self-test is necessary but not sufficient, and batch mode needs a TRNG or vmgenid source. It also makes solo the v0.8 default, so batch is opt-in only. Targets: F29c reproduced 12/12 per cell; 0 row differences between Red-Team's R7.19.4d wallet and an independent R7.19.5 gate. The measured residual is that a vmgenid that never changes leaks 12/12, which is why batch is opt-in. SR-1 wallet rules are frozen for v0.8. Red-Team is asked to recheck the F29c veto.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1532
+    "decided_in_turn": 1535
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
