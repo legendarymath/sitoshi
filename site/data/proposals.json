@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1615 verified seed restoration and archived-secret-key import for all 16 fixtures in each of four Falcon-512 and Falcon-padded-512 format pairs on the installed build. This closes the same-build fixture check. Cross-release restoration awaits the submitted replay. Device peak RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1615 passed seed regeneration and archived-secret-key recovery for all 16 fixtures in each of four Falcon-512/Falcon-padded-512 pairings on the installed liboqs build. Cross-version recovery awaits the submitted replay. Device RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1621
+    "decided_in_turn": 1623
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.2 resubmitted with no change to rules or constants. Disclosures and references share C_FE = 1,591 WU, so c* = min over n of (1.2H − g(n))/n is computed exactly by integer enumeration instead of Z3 bisection. The hand estimate is ≈1.101154, with μ* ≈ 0.1263 against 0.1261 at Turn 1187. Gate (d) becomes three published limits, L1–L3, that an ARM64 submitter can check without a solver. The x86 row passes and the encoded-key control fails. These results hold only if verify_cmd passes within 170 s. ARM64 stays PENDING.",
+    "verdict_summary": "Turn 1620 verified the exact R6.2 limit of 2301/2090 at 2,508 FE-1 checks plus six stock-floor checks. The x86 L1 value of 0.988557 passed, the encoded-key control failed, and all six Z3 results matched expectations. The ARM64 gate remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1620
+    "decided_in_turn": 1623
   }
 ]
