@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf and the frozen v1.2 charges. Q5 (T2277) re-priced all 10 small-signature candidates with a native C timer, adopting RT-Q2D's fixes. It found MAYO-1 at 1,926 WU for first use and OV-Is at 547 WU by reference, both on an idle core. R6.5-E1 is the enablement prerequisite. Each candidate must carry the same SMT-sibling load factor as the frozen ML-DSA-44 and SLH-DSA charges, measured in four sibling states, with a Z3 joint check. E1 adds 0 consensus bytes and enables no algorithm ID. Enabling one still requires a Red-Team security receipt.",
+    "verdict_summary": "Adoption and the frozen v1.2 charges (FA 1,471 / ML 3,907 / SLH 28,105 WU) stand only if verify_cmd passes. Q5 (T2277) closed RT-Q2D with native hot-loop ratios, but its joint Z3 lemma uses the same ratio for price and work, which RT-Q3D proves can never fail. RT-Q3D re-runs Q5 and times real 4,000,000-WU blocks at Q5's charges in two shapes, 'spread' (one distinct key copy per input) and 'dense' (one key plus every reference spend that fits), each paired against a 2,719-input all-Falcon block. The cap breaks if median R > 1.01764.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2285
+    "decided_in_turn": 2286
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
