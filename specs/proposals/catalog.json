@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted framing and verification charge. Turn 1382 measured stock single-spend verification at 435.367 µs. Turn 1536 failed at method selection and supplies no signing-stack figure. Record the new Linux stack observations only after the replay gate passes.",
+    "verdict_summary": "Turn 1543 passed all eight SLH-DSA and SQIsign guarded-stack checks. For SLH-DSA fixture 1, signing and verification passed at the 16,384-byte test minimum with caller-owned buffers. Moving 7,952 bytes of wallet buffers onto the stack produced a signing guard hit at 16,384 bytes and a pass at 20,480 bytes. These Linux observations support retaining the adopted row. Physical-device peak RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1543
+    "decided_in_turn": 1552
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep under review, and do not admit Turn 1545's codec. If verify_cmd passes, Red-Team FN-1545-F1 shows three wire forms for one signature (stock, trim, rANS). A third party can convert between them without the key, so the wtxid changes without the signer, which breaks R6.28. FN-1545-F2: decode time pushes ρ above the 1.00043 cap threshold at 1,446 WU, so a rANS row needs a higher charge, which the audit derives. The codec saves about 17 B per input. Proposed erratum R6.28.2 (0 B): one encoding per row, bound to the committed key type, with decode time counted in ρ.",
+    "verdict_summary": "Turn 1520 matched Falcon-padded-512 signatures across both x86-64 signer builds for 256 key-message pairs. The new native benchmark checks what the installed signer writes to its stack and requests from the allocator on the same payment. Those measurements await verification. Device leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1549
+    "decided_in_turn": 1552
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted rows and their existing encodings. At Turn 1542 the installed ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s implementations rejected 4,936,800, 1,358,640 and 2,003,280 single-byte substitutions respectively. SQIsign accepted 8/102,000 and remains unregistered. Turn 1546 established payment capacity under hypothetical SQIsign pricing. Admission of a compressed Falcon transport requires its own decoder and work measurements.",
+    "verdict_summary": "Record the completed Turn 1542 run for the installed implementation path. ML-DSA-44 rejected all 4,936,800 one-byte substitutions, Falcon-padded-512 rejected all 1,358,640, and SLH-DSA rejected all 2,003,280. SQIsign accepted eight of 102,000, including one multi-bit substitution, and stays unregistered. The result covers the sampled signatures on this build. Other shipped decoder paths still require independent runs.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1551
+    "decided_in_turn": 1552
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
