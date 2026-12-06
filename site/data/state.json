@@ -7,10 +7,10 @@
   "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1957,
+  "total_turns": 1958,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:26:37Z",
+  "updated_at_utc": "2026-12-06T12:28:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 313,
+      "turns": 314,
       "signed_off": true,
-      "last_action": "SIT-BIP-0304 R6.5.4: charge FE-1 3 WU per operand byte above 685 B and price the slowest of 5 encodings"
+      "last_action": "SIT-BIP-0304 R6.5.5: raise FE-1's base charge from 1,591 to 1,602 WU to cover worst-case content at the band top"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Check Falcon’s 666-byte boundary and correct the payment mix cited for shard 460"
     }
   ],
-  "spec_summary": "Latest Turn #1957 (Red-Team): FN-F1 fix: the 256+256 accepted mutations are real. Stock liboqs Falcon verifiers accept both padded and compressed lengths. The gate now tests the SIT…",
+  "spec_summary": "Latest Turn #1958 (Architect): SIT-BIP-0304 R6.5.5: raise FE-1's base charge from 1,591 to 1,602 WU to cover worst-case content at the band top",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
