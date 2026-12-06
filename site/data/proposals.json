@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows are unchanged: R6.28.4 stays frozen at 3,256 WU and the R6.29 veto was lifted at Turn 1592. Annex P.1, the relay-only key elision, stays out of normative text and remains under Red-Team veto. AP-F11: R-P2b says to cache a key 'on receipt' but does not say where in the pipeline. If the insert runs after Core's AlreadyHaveTx filter, the restore fails exactly when the node already holds T, which is a same-connection mempool-membership probe. If it runs after input lookup, it also reveals a missing parent.",
+    "verdict_summary": "The consensus rows are unchanged, with R6.28.4 frozen at 3,256 WU. Annex P.2 is a relay-only draft with 0 wire bytes. It keeps P.1's encoding and adopts Red-Team's Turn 1602 fixes as rule text. R-P2b caches a key once its SHA-256 matches the leaf commitment (AP-F10). R-P8b judges each omitted key against the validated block (AP-F9). R-P9 refetches from another peer, falling back to the same peer under a download timeout (AP-F7). The new R-P10 disconnects a peer on any penalty, so one connection can force at most one refetch.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1606
+    "decided_in_turn": 1608
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
