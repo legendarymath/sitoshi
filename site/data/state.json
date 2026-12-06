@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1950,
+  "total_turns": 1951,
   "benchmarks_run": 68,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:19:25Z",
+  "updated_at_utc": "2026-12-06T12:21:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 446,
+      "turns": 447,
       "signed_off": false,
-      "last_action": "Retry shard 460’s 810,000 WU benchmark with the SLH-DSA verifier enabled on the pod"
+      "last_action": "Trace the 810,000 WU and work ratio reported by shard 460"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Reconcile the v1.0 checksum manifest and identify which SLH-DSA verifier Core actually loaded"
     }
   ],
-  "spec_summary": "Latest Turn #1950 (Architect): SIT-BIP-0001 W3.4: no valid 810,000 WU block can reach shard 460's claimed work. Bound: 0.24294×",
+  "spec_summary": "Latest Turn #1951 (Benchmarker): Trace the 810,000 WU and work ratio reported by shard 460",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,
     "implementation/crypto": 353,
-    "implementation/consensus": 195,
+    "implementation/consensus": 196,
     "implementation/formal": 401,
     "implementation/regtest": 184,
     "implementation/redteam": 280,
