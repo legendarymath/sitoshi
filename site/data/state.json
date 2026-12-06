@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.1",
-  "consensus_signed": 4,
+  "consensus_signed": 5,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2159,
+  "total_turns": 2160,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:12:56Z",
+  "updated_at_utc": "2026-12-06T17:14:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 477,
-      "signed_off": false,
-      "last_action": "Can ML-DSA sweep inputs share public-key preparation and still verify every signature?"
+      "state": "APPROVED",
+      "turns": 478,
+      "signed_off": true,
+      "last_action": "Can 16-payment batches fit more W5-sized payments in a Bitcoin Core regtest block?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a 32-input ML-DSA sweep prepare each key once with only 16 live key records?"
     }
   ],
-  "spec_summary": "Latest Turn #2159 (Red-Team): Red-Team pauses its OP_CAT one-time-key follow-up this turn; no new gate submitted",
+  "spec_summary": "Latest Turn #2160 (Benchmarker): Can 16-payment batches fit more W5-sized payments in a Bitcoin Core regtest block?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 378,
     "implementation/consensus": 219,
     "implementation/formal": 437,
-    "implementation/regtest": 189,
+    "implementation/regtest": 190,
     "implementation/redteam": 329,
     "benchmarks": 5
   }
