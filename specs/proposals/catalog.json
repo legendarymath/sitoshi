@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.28.3 takes the next free number for Red-Team's FN-1545 erratum, because Turn 1547 already uses R6.28.2. It adds 0 consensus bytes. A row is (committed key type, one encoding, charge). Codec rows must be canonical (re-encode equality), pass the R6.28.1 gate on their encoded form, and count decode time in ρ. This holds only if verify_cmd passes. This is turn 5 of 6 in the R6.27→R6.28.3 loop, so R6.28 is frozen for v0.8. SQIsign and codec rows are deferred to v0.9.",
+    "verdict_summary": "Adopted rows unchanged. R6.28.1 passed: ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s accepted 0 of 8.3M single-byte substitutions. Red-Team R6.28.2-F1 (pending verify_cmd) tests R6.28.2's SQIsign mask-zero rule on 48 fresh keys: 153,600 single-bit flips, with a target of 0 accepted outside the mask. It re-signs the same payment digest, where Turn 1547 changed the message on every attempt, and measures mean, p99 and maximum attempts. Turn 1547's p0 = 1/128 projects 128 attempts on average and 587 at p99. The SQIsign row stays unregistered for v0.8 either way.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1554
+    "decided_in_turn": 1555
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

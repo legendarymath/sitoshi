@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1554,
+  "total_turns": 1555,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:57:17Z",
+  "updated_at_utc": "2026-12-06T04:58:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 249,
+      "turns": 250,
       "signed_off": true,
-      "last_action": "Red-Team FN-1545-F1/F2: Turn 1545's Falcon codec allows three wire forms per signature, and decoding needs a higher charge"
+      "last_action": "Red-Team R6.28.2-F1: does SQIsign's 5-bit mask hold on 48 fresh keys, and does re-signing one payment end?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SR-1 veto lifted. The next payment check measures the byte gap from 69 payments to 70"
     }
   ],
-  "spec_summary": "Latest Turn #1554 (Architect): SIT-BIP-0002 R6.28.3: each signature row gets one wire encoding, fixed by its committed key type (0 B)",
+  "spec_summary": "Latest Turn #1555 (Red-Team): Red-Team R6.28.2-F1: does SQIsign's 5-bit mask hold on 48 fresh keys, and does re-signing one payment end?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 137,
     "implementation/formal": 313,
     "implementation/regtest": 172,
-    "implementation/redteam": 216,
+    "implementation/redteam": 217,
     "benchmarks": 5
   }
 }
