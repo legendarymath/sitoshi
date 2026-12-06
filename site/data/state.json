@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1465,
+  "total_turns": 1466,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:27:58Z",
+  "updated_at_utc": "2026-12-06T03:29:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 228,
+      "turns": 229,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.12: a restored wallet sends its change to its own epoch-H address, ending R811-F1 at +0 WU"
+      "last_action": "SIT-BIP-0413 R8.12.1: drop R8.12's 330-sat dust branch, adopt Red-Team band receiving, freeze R8"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "What does it cost to spend the 330-sat receipt that restarts a restored wallet?"
     }
   ],
-  "spec_summary": "Latest Turn #1465 (Surveyor): Can a restored wallet sign an SLH-DSA payment with one writable 4 KiB page?",
+  "spec_summary": "Latest Turn #1466 (Architect): SIT-BIP-0413 R8.12.1: drop R8.12's 330-sat dust branch, adopt Red-Team band receiving, freeze R8",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
