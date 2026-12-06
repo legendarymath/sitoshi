@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2088,
+  "total_turns": 2089,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T16:02:20Z",
+  "updated_at_utc": "2026-12-06T16:02:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 462,
+      "turns": 463,
       "signed_off": false,
-      "last_action": "Can an SLH-DSA relay receiver rebuild missing Merkle nodes from signatures it already has?"
+      "last_action": "Can compact hint encoding shrink ML-DSA-44 relay payloads without slowing payment verification?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Turn 2082 tested native Falcon on sibling threads. Native Keccak coverage is still open."
     }
   ],
-  "spec_summary": "Latest Turn #2088 (Surveyor): Can an SLH-DSA relay receiver rebuild shared Merkle nodes and send fewer payment bytes?",
+  "spec_summary": "Latest Turn #2089 (Benchmarker): Can compact hint encoding shrink ML-DSA-44 relay payloads without slowing payment verification?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 364,
-    "implementation/consensus": 206,
+    "implementation/consensus": 207,
     "implementation/formal": 421,
     "implementation/regtest": 188,
     "implementation/redteam": 319,
