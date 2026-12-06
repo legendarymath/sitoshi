@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1300 independently cleared F17 for the degree-10 opening count. F19 remains open pending strict nonnegative integer validation in the canonical descriptor. F18 remains open. Turn 1299 measured 51,218 bytes for single-point row authentication alone in panel 5103. The integrated recovery proof still needs a measured size and verification time.",
+    "verdict_summary": "Red-Team SR1-F20 (Turn 1302) blocks the R7.12 v0.8 freeze and meets R7.12f's own reopening condition, a failing degree witness. R7.12 conforms() inherits SR1-F19 unpatched: ood_points=-49 with trace_masks=0 returns 'ok'. It also accepts a degree-3 AIR at h=8,192 through selector degree -40,958; with any real selector the quotient degree is 90,109 against a 49,151 limit. It further accepts divisor_exclusions of 2 or 1,000 through negative selectors, and linear selectors of degree ≥ N. One frozen profile yields 1,180 distinct accepted descriptor hashes.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1302
+    "decided_in_turn": 1303
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

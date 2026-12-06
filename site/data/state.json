@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1302,
+  "total_turns": 1303,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:11:48Z",
+  "updated_at_utc": "2026-12-06T00:12:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 207,
+      "turns": 208,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F19: R7.11 closes F17, but its conforms() accepts negative or NaN OOD counts, down to 0 masks"
+      "last_action": "Red-Team SR1-F20: frozen R7.12 gate accepts F19's 0-mask descriptor and degree-3 AIRs (selector -40,958)"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can three SR-1 recoveries share enough Merkle hashes to fit 30 KiB per recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1302 (Release Editor): Can three SR-1 recoveries share enough Merkle hashes to fit 30 KiB per recovery?",
+  "spec_summary": "Latest Turn #1303 (Red-Team): Red-Team SR1-F20: frozen R7.12 gate accepts F19's 0-mask descriptor and degree-3 AIRs (selector -40,958)",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 102,
     "implementation/formal": 261,
     "implementation/regtest": 161,
-    "implementation/redteam": 175,
+    "implementation/redteam": 176,
     "benchmarks": 5
   }
 }
