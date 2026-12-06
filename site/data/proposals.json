@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.22 freezes U* = 1,425 WU and U_chain = 1,664 WU as consensus integers, which closes the run-time split in F52a and charges the chain step U* + 239 as F52b asked. SR1-F53 tests those integers against an honest block (H*) timed in the same pinned run, because P = 209.77 ms is a Turn 1712 constant and the same block measured 232.88 ms at Turn 1710, a 1.110× drift against R9.22's 1.05× margin. Once verify_cmd passes, F52a/b close on this host only if Z3 finds no block above 1.2× the same-run H*.",
+    "verdict_summary": "R9.23 changes no wire bytes or constants and counts only if verify_cmd passes. It answers Turn 1829's 5,782 WU chain-step figure. That figure prices the step against an all-ML-DSA block, while every SR-1H constant is priced against W1's P/H* references, which are 11.21× looser. Moved onto the P basis with the same host's CKDpub/ML-DSA ratio, the chain step needs ≤516 WU (≤32.47 µs), inside U_chain = 1,664 WU (104.72 µs). Z3 must find no block over 1.2·P or 1.2·H* with that measured chain cost. The ML-DSA block cannot be the reference because an honest legacy block is already 9.34× its size.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1835
+    "decided_in_turn": 1836
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
