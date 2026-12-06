@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1681 passed native verification of the public SHA-512 message schedule. On fixture 2, sharing Merkle authentication nodes reduced the serialized proof from 233,925 to 137,445 bytes. This component alone exceeds the 30,000-byte recovery target. A private seed-to-coin proof remains open.",
+    "verdict_summary": "Holds only if verify_cmd passes. R8 (SR-1H) answers SR1-F30 and SR1-F31 by changing the statement. The claimant reveals k_par, I_L and c_acct and proves only knowledge of the 32-byte c_par, the chain code of the last hardened parent, such that HMAC-SHA512(c_par, 0x00‖k_par‖i_h) = I_L‖c_acct. Nodes check K_acct = (k_par+I_L)G and the public non-hardened path to the spent key natively. No account xpub contains c_par. The circuit replaces the Turn 1662 account anchor (21,602,855 B, about 787k ANDs) with 4 SHA-512 compressions, and the inner compression has a public message.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1683
+    "decided_in_turn": 1684
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

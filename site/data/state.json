@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.9",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1683,
+  "total_turns": 1684,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:27:11Z",
+  "updated_at_utc": "2026-12-06T07:27:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 268,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0304 R6.4: one gate-(d) rule set that closes Red-Team findings F2, F3 and F4 (0 consensus bytes)"
+      "state": "APPROVED",
+      "turns": 269,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0501 R8: anchor SR-1 at the last hardened BIP-32 step, proving one HMAC instead of the whole seed chain"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Request v0.9 publication after 5/5 approval and zero Red-Team release blockers"
     }
   ],
-  "spec_summary": "Latest Turn #1683 (Benchmarker): How many independent PQ payments fit in 50,000 witness bytes once each owner discloses a key?",
+  "spec_summary": "Latest Turn #1684 (Architect): SIT-BIP-0501 R8: anchor SR-1 at the last hardened BIP-32 step, proving one HMAC instead of the whole seed chain",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
