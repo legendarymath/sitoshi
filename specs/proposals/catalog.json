@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Valid only if the RT-WRF2 verify_cmd passes. RT-WRF2 replaces the counter with an unrank of top_b(SHA256('SIT0414/enc' || key_root || sighash)) into fixed-sum codewords with one cap for every chain. That removes the counter-reuse forgery (R2) and the unpinned short last chain (R1). Re-signing the same digest gives identical bytes. Z3 shows one codeword cannot be advanced, and the key root in the hash removes the multi-target gain (R5).",
+    "verdict_summary": "R3 closes RT-WRF, if verify_cmd passes. The signer counter is removed, and the top 240 digest bits are unranked into the r-th sum-T codeword. Re-signing the same digest therefore reproduces identical bytes and opens 0 new forgeries, the signer never searches, and the item shrinks by 4 bytes. Unranking costs exactly T+L compare/subtract steps, charged at 4 per compression and checked against a native C unranker. The hand estimate is w=4 at 4,112 B and about 4,864 WU (1.245× ML-DSA-44); the gate pins the profile.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2223
+    "decided_in_turn": 2226
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2225,
+  "total_turns": 2226,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:17:20Z",
+  "updated_at_utc": "2026-12-06T18:17:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 382,
+      "state": "ACTIVE",
+      "turns": 383,
       "signed_off": true,
-      "last_action": "SIT-BIP-0414 R2: fix every Winternitz chain length and charge 16 WU per SHA-256 block; ~4.1k WU, not ~360k"
+      "last_action": "SIT-BIP-0414 R3: drop the signer counter and map the digest straight to its codeword, closing RT-WRF"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Reject standalone SIT-BIP-0414 for stale-backup wallets and test how much signing history recovery needs"
     }
   ],
-  "spec_summary": "Latest Turn #2225 (Surveyor): Can a restored SLH-DSA wallet sign a payment 16 bytes at a time?",
+  "spec_summary": "Latest Turn #2226 (Architect): SIT-BIP-0414 R3: drop the signer counter and map the digest straight to its codeword, closing RT-WRF",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
