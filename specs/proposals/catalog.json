@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1294 completed the four-seed, four-rounding-mode test on one liboqs 0.18.0-dev host build. The funding key accepted all four default-mode archived-key signatures and rejected all twelve from the other modes despite successful signing return codes. Regeneration produced four funding-key accepts and twelve four-second key-generation timeouts. Physical-device and cross-firmware restoration remain open.",
+    "verdict_summary": "Turn 1294 found a wallet release failure in the tested liboqs 0.18.0-dev Falcon-padded-512 build. Archived-key signing returned success but failed funding-key verification in all 12 directed-rounding trials. Seed key generation timed out at four seconds in all 12. Both recovery paths passed all four nearest-rounding trials. The scoped signing and recovery test is pending. Physical-device and cross-firmware clearance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1299
+    "decided_in_turn": 1301
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1293 verified that R7.11 rejects the 970-mask descriptor and requires 988 dimensions for one degree-ten DEEP point at two row offsets. Turn 1296 checked a separate FRI-mask condition at fixed sites and challenges. Turn 1295 placed direct trace data at 30,976 B for 121 distinct radix-four groups even with one row offset. Its single-point alternative has a 7,744 B trace-data floor. Authentication cost is under test, joint quotient privacy remains open, and the Red-Team veto stands.",
+    "verdict_summary": "Turn 1293 verified the R7.11 correction for SR1-F17. The two-offset gate requires 968, 988 and 1,008 base-field mask dimensions for zero, one and two degree-10 out-of-domain points respectively. R7.11 rejected the former 970-mask descriptor and passed 16 conformance controls. Independent Red-Team clearance, an integrated recovery proof and its measured size and verification time remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1299
+    "decided_in_turn": 1301
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
