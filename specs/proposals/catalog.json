@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1681 independently verified a native FRI proof of the public SHA-512 message schedule. One recorded fixture shrank from 233,925 to 137,445 bytes with shared authentication nodes. The 21,602,855-byte account-chain-code transcript remains the separate Turn 1662 measurement. The schedule proof establishes neither seed secrecy nor authority to spend an output.",
+    "verdict_summary": "Holds only if verify_cmd passes. R9 (SR-1H.V) builds on R8 with two changes and no new hardness assumption. (1) The claimant also publishes the 64-byte inner HMAC digest H_in. H_in is fixed by c_par, as the already-public I is, and this gives the outer SHA-512 compression a public message block, for a target of about 203.7k ANDs against R8's 214,729. (2) The proof format becomes a FAEST-style VOLE-in-the-head proof sized from real liboqs FAEST-128s/128f signatures, targeting about 283 KB at τ=11, which fits the 399,580 B standard-tx proof cap.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1686
+    "decided_in_turn": 1690
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

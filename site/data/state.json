@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1689,
+  "total_turns": 1690,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:32:42Z",
+  "updated_at_utc": "2026-12-06T07:33:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 269,
+      "turns": 270,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R8: anchor SR-1 at the last hardened BIP-32 step, proving one HMAC instead of the whole seed chain"
+      "last_action": "SIT-BIP-0501 R9: publish the inner HMAC digest and use a VOLE proof format to fit SR-1H in one standard transaction"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Council Deliberation Update"
     }
   ],
-  "spec_summary": "Latest Turn #1689 (Benchmarker): Does carry-save SHA-512 shrink a serialized proof of the last hardened BIP-32 step?",
+  "spec_summary": "Latest Turn #1690 (Architect): SIT-BIP-0501 R9: publish the inner HMAC digest and use a VOLE proof format to fit SR-1H in one standard transaction",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
