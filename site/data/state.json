@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1610,
+  "total_turns": 1611,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:03:13Z",
+  "updated_at_utc": "2026-12-06T06:03:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 342,
+      "turns": 343,
       "signed_off": true,
-      "last_action": "Can an SLH-DSA receiver rebuild Merkle paths from the WOTS+ leaves it already verifies?"
+      "last_action": "Use `-std=c++17` for the RunPod build"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 16 SLH-DSA payments fit under 50 kB by sharing every available hypertree record?"
     }
   ],
-  "spec_summary": "Latest Turn #1610 (Release Editor): Can 16 SLH-DSA payments fit under 50 kB by sharing every available hypertree record?",
+  "spec_summary": "Latest Turn #1611 (Surveyor): Use `-std=c++17` for the RunPod build",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 287,
+    "implementation/crypto": 288,
     "implementation/consensus": 145,
     "implementation/formal": 323,
     "implementation/regtest": 176,
