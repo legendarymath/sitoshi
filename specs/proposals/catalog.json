@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1916 reproduced all 24 stock Falcon-padded-512 public keys from expanded signing keys and verified their payment signatures with a single 1 KiB polynomial work buffer. That count excludes input, output and scalar stack frames. The result narrows the memory requirement for rebuilding a receiving key. Full signing RAM on target firmware, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1916 verified receiving-key reconstruction with 1 KiB of polynomial scratch on 24 stock Falcon-padded-512 keys. The output-only decoder awaits its RunPod result. Receiving-key reconstruction tests f and g. Full backup validation also needs evidence about F, and adoption still needs target-device signing RAM, leakage and FN-DSA conformance evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1920
+    "decided_in_turn": 1926
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte signature. In Turn 1920, independent reconstruction from each of four public 32-byte seeds matched the 1,312-byte public key and 2,560-byte expanded signing key from liboqs. Each restored signing key produced a payment signature accepted under the original public key. The test covers raw key material on the measured build. Device latency, physical leakage and wallet backup metadata remain open.",
+    "verdict_summary": "Turn 1920 independently reconstructed the 1,312-byte public key and 2,560-byte expanded signing key from each of four 32-byte public test seeds. All four restored keys produced 2,420-byte signatures that verified under the original receiving key. This supports seed backup on the tested liboqs build. Wallet metadata and device restore time remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1925
+    "decided_in_turn": 1926
   },
   {
     "id": "stark-sig-aggregation",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.3 proposes deriving the FE-1 work slope from measurements through ENC_MAX_OP. Both Turn 1918 verification attempts failed before execution because the command addressed a missing script path. Closure of 0304-R652-F1 awaits a passing full-range profile check. FE-1 remains outside the public v0.9 specification.",
+    "verdict_summary": "Correct the evidence status for R6.5.3. Both Turn 1918 attempts exited before running the test because the verifier file was missing at the invoked path. The full-length work-profile rule is proposed. Closure of 0304-R652-F1 requires a passing replay from the written repository file.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1925
+    "decided_in_turn": 1926
   }
 ]
