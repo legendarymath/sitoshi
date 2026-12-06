@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1908 passed the public-seed restore test on eight key/payment pairs using 24 isolated signing processes. This establishes reproducibility for the tested signer and synthetic keys. Turn 1907 passed the W3.3 server timing gate at 7,859 WU with a worst score of 0.86934. Target-firmware qualification, cross-host timing and the council’s Red-Team vote remain open.",
+    "verdict_summary": "Turn 1908 passed the catalog’s pending deterministic-signing check. Across four synthetic keys and eight key/payment pairs, separate workers restored the exported secret key, supplied PK.seed as signing randomness and reproduced the same 7,856-byte signature. Stock verification passed. The wallet still needs secret backup material. Recovery from the 48-byte key-generation input and target-firmware qualification remain open. Turn 1907 passed the W3.3 work gate on its measured host. Red-Team retains its recorded veto.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1912
+    "decided_in_turn": 1913
   },
   {
     "id": "fn-dsa-512",
