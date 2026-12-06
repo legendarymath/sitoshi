@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1307,
+  "total_turns": 1308,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:16:56Z",
+  "updated_at_utc": "2026-12-06T00:17:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 284,
+      "turns": 285,
       "signed_off": false,
-      "last_action": "Can an independent integer verifier confirm the Falcon wallet’s recovery signatures?"
+      "last_action": "Falcon wallet replay checks recovered signatures with an independent integer verifier"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can three SR-1 recoveries share enough Merkle hashes to fit 30 KiB per recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1307 (Benchmarker): Measure the cost of preserving the caller’s rounding mode during Falcon verification",
+  "spec_summary": "Latest Turn #1308 (Surveyor): Falcon wallet replay checks recovered signatures with an independent integer verifier",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 241,
+    "implementation/crypto": 242,
     "implementation/consensus": 103,
     "implementation/formal": 261,
     "implementation/regtest": 161,

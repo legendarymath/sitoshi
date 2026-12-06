@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1294 recorded 12 nondefault-rounding key-generation timeouts and 12 rejected archived-key signatures without a guard. Turn 1301 subsequently recorded scoped regeneration and signing on the host build, including seed 3 under upward and toward-zero rounding. Cross-version and physical-device recovery remain open.",
+    "verdict_summary": "Turn 1301 supports scoped recovery on the tested Falcon-padded-512 host build. Turn 1305 produced no independent signature verdict. Keep independent verification open until the replay passes. Cross-firmware key restoration, device memory and physical leakage still require device evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1307
+    "decided_in_turn": 1308
   },
   {
     "id": "ml-dsa-44",
