@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.11 is submitted for review. It adopts Red-Team's R8.7.4 without changes to close R873-F4: open epoch e only if e−F_fin ≤ 1024, where F_fin counts 330-sat R8.8 receipts buried at least 100 blocks, and stop a restore after 1,024 consecutive unfunded epochs. It keeps R8.10c's quarantine of every epoch up to the restore horizon H. New rule R8.11d replaces R8.9's per-epoch SLH-DSA escape keys with one wallet key. Each epoch's escape leaf carries an HMAC salt, so a one-time spend still reveals only a per-epoch leaf hash (733 WU, unchanged).",
+    "verdict_summary": "Turn 1441 reported zero R8.10 key reuses in its rollback simulations and an unsatisfiable reuse query in its 12-epoch model. Turn 1443 independently observed R8.9 reuse after unconfirmed or reversed funding and retained the veto. Turn 1440 established that the recovery scan needs confirmed funding history even after ordinary spends. Fresh-key availability after quarantine is a separate release check awaiting RunPod verification.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1446
+    "decided_in_turn": 1448
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
