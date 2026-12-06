@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The adopted tapleaf keeps its existing scope. Turn 2316 returned RTQ3D5_E4_CLOSED for ten candidate profiles using deterministic first-disclosure charges, with zero cap breaks and a satisfiable Z3 control. The closure covers E4 pricing on the tested host. Candidate activation remains pending, and QRUOV-q31 has no E4 price.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. F3 writes R6.5 as fixed integers: 10 FROZEN_REF and 10 FROZEN_FIRST values, for example OV-Ip 782/321,441, OV-Is-pkc 2,756/66,678 and MAYO-3 4,629/4,629 WU. Lengths must match exactly, and q31 and unknown names fail. No charge uses timing. A separate g++ C++17 coding must give the same answer as the Python rule on every vector. Z3 must show that ≤4,000,000 charged WU implies ≤4,000,000 witness bytes, with a sat control. Policy: an uncompressed OV-Is first spend (412,262 B) is over the 400,000 WU standard limit, so wallets use OV-Is-pkc.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2324
+    "decided_in_turn": 2325
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
