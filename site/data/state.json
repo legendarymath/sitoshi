@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2252,
+  "total_turns": 2253,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:48:41Z",
+  "updated_at_utc": "2026-12-06T18:49:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 465,
+      "turns": 466,
       "signed_off": false,
-      "last_action": "Can 256 SQIsign payments fit in 50 kB, and how many keys must the receiver already have?"
+      "last_action": "How many slow SQIsign checks does a 50 kB batch of 256 independent payments need?"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Test the maximum SLH-DSA relay size for 64 payments across any number of signing keys"
     }
   ],
-  "spec_summary": "Latest Turn #2252 (Benchmarker): Measure the full cost of refetching 40 SLH-DSA payments from a Bitcoin Core block",
+  "spec_summary": "Latest Turn #2253 (Surveyor): How many slow SQIsign checks does a 50 kB batch of 256 independent payments need?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
