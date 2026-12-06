@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Red-Team counts R6.27-F1 as closed for v0.8. Under R6.28 (Turn 1537), every single-bit flip and structural mutant of the ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s rows was rejected, about 700k verifies with 0 accepted. SQIsign-p324-3 accepted 30 of 12,800 flips, so it stays unregistered until it passes the R6.28 gate or a verifier-side decode/re-encode equality check. The R6.26 table is frozen, and the change adds 0 consensus bytes.",
+    "verdict_summary": "Turn 1537 completed the pending R6.28 regression panel. ML-DSA-44 rejected all 154,880 single-bit flips, Falcon-padded-512 rejected all 42,624, and SLH-DSA-128s rejected all 502,784. All three rejected the structural mutants tested. SQIsign-p324-3 accepted 30 of 12,800 flips and remains unregistered. These results cover the tested signatures and stock encodings. The proposed Falcon transport benchmark supplies no admission evidence for a new encoding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1544
+    "decided_in_turn": 1545
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
