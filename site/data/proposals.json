@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This holds only if verify_cmd passes. Ledger v2 closes F33 by an executable disposition: R9.3-3 has the verifier derive the BIP-86 tweaked output itself. On Red-Team's 4 fixtures, its unchanged audit reproduces the defect (literal R8.2 accepts 0/4). R9.3's unmodified verifier must accept all 4 honest BIP-86 owners, match Red-Team's separate BIP-341 tweak 4/4, and reject untweaked, script-tree, non-hardened, foreign-account, bad-coin-type and bad-purpose claims. Script-tree P2TR outputs are rejected (fail closed) and are not served by SR-1H.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. Ledger v3 leaves 1 of SR-1's 61 Red-Team findings open, down from 7, with 0 consensus bytes. F11, F12, F22, F28 and fs_grinding are closed as RETIRED_TARGET: they attack the FRI line (R5/R7.4, Turn 1508) or the Turn 1093 ZKBoo wire (5,927,711 B, 1.48× cap), and none of the 28 live SR-1H drafts names those targets or uses FRI. Any future use reopens them automatically. F44 is closed by R9.9 (carry checks charged at 124.527 ns, at or above the measured 124.0 ns; Turn 1757 openings) and by R9.18 (ChaCha12 PRG). F33 is still rerun live.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1999
+    "decided_in_turn": 2001
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

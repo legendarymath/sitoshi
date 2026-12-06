@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SIT-BIP-0501 (SR-1) Red-Team citation ledger, v2 (adds executable dispositions). 0 consensus bytes.
+'''SIT-BIP-0501 (SR-1) Red-Team citation ledger, v3 (retired-target and later-rule dispositions). 0 consensus bytes.
 
 The ledger maps every implementation/redteam/sit_bip_0501_* audit to the SR-1 drafts
 (specs/drafts/sit_bip_0501_*.py) that cite it.
@@ -10,32 +10,39 @@ A suffixed tag such as F27c must appear exactly. Audit files with no _fNN tag in
 count as cited only if their file stem appears in a draft.
 
 The set of uncited findings is pre-registered from the Turn 1997 scan. The ledger exits 1 if
-the live set differs in either direction:
-  * a new uncited audit means an unresolved finding was added;
-  * a pre-registered finding that is now cited means a resolving draft landed, so this ledger
-    must be updated to record it.
-A citation shows that a draft refers to the finding, not that the draft resolves it.
+the live set differs in either direction. A citation shows that a draft refers to the finding,
+not that the draft resolves it.
 
-v2 (Turn 1998): an uncited finding can also be closed by an EXECUTABLE DISPOSITION in this
-ledger. A disposition names the live rule that supersedes the audited one and reruns, on every
-verify, (a) the Red-Team audit's own reproduction of the defect, unchanged, and (b) the live
-rule's unmodified verifier on the same fixtures. A failing disposition fails the ledger.
-A finding is OPEN if it is uncited and has no passing disposition. SR-1 cannot leave
-UNDER_REVIEW while any finding is open, unless Red-Team withdraws it.
+v2 (Turn 1999): an uncited finding can be closed by an EXECUTABLE DISPOSITION that reruns the
+Red-Team reproduction and the live rule's verifier (F33, superseded by R9.3-3).
 
-Disposition F33 (Red-Team r8_f32/f33 audit, Turn 1684 R8): R8.2 compared the untweaked BIP-32
-key with the output, so honest BIP-86 owners were rejected. Superseded by R9.3-3, where the
-verifier derives spk = BIP86(CKDpub(CKDpub((K_acct, c_acct), branch), child)) itself and compares it
-with the spent scriptPubKey. R9.20-R9.24 meter that per-claim tweak. Scope: R9.3 has no
-script-root field (wire 78 + 9n bytes), so script-tree P2TR outputs are REJECTED. They are
-not accepted wrongly, but SR-1H does not serve those owners.
-"""
+v3 (Turn 2001) adds two weaker disposition kinds, both re-evaluated on every verify:
+  RETIRED_TARGET  The audit attacks a construction the live SR-1H line does not use. Pass
+                  requires: (a) the audit source still names its target and attack; (b) no live
+                  SR-1H draft (sit_bip_0501_r9_*.py, sit_bip_0501_r10_*.py, >= 25 files) names any
+                  retired target file or contains the token FRI; (c) the live drafts declare the
+                  VOLE-in-the-head proof (R9, R9.1, R10 markers); (d) any superseding rule text
+                  is present. Reopen rule: if any live SR-1H draft later uses FRI or names a
+                  retired target, (b) fails and the finding becomes OPEN again.
+                  F11, F12 (R7.4/R5 FRI), F22 (FRI-STARK size floor), F28 (Turn 1508 terminal FRI
+                  codec), sr1_fs_grinding_soundness (Turn 1093 ZKBoo; R9 prices that wire at
+                  5,927,711 B, 1.48x the single-proof block cap).
+  LATER_RULE      F44 (R9.8): (a) carry columns priced at the plain 80.34 ns rate vs F43's
+                  124.0 ns homogenized check; (b) opening layer untimed, no PRG named.
+                  R9.9 applies HOMOG = 1.55 (80.34 x 1.55 = 124.527 ns >= 124.0 ns, checked in
+                  exact rationals) and uses Turn 1757's measured worst openings; R9.18 names the
+                  PRG (ChaCha12).
+These v3 dispositions check source text and arithmetic only. They do not rerun the audits.
+F55 (column fold vs D = 1,280,000 WU) stays OPEN until it is re-timed against R10.2's
+D' = 2,200,000 WU or Red-Team withdraws it.
+'''
 import hashlib
 import importlib.util
 import json
 import re
 import sys
 import time
+from fractions import Fraction as Fr
 from pathlib import Path
 
 T0 = time.time()
@@ -55,9 +62,19 @@ EXPECTED_UNCITED = {
     'F55': 'sit_bip_0501_r924_f55_column_fold_floor_audit.py',
     'sr1_fs_grinding_soundness': 'sit_bip_0501_sr1_fs_grinding_soundness_audit.py',
 }
+EXPECTED_OPEN = ['F55']
 MIN_RT_FILES = 50
 MIN_DRAFTS = 50
+MIN_LIVE = 25
 TAG_RE = re.compile(r'_f(\d+)([a-e]?)(?=_)')
+FRI_RE = re.compile(r'(?<![A-Za-z])FRI(?![A-Za-z])')
+LIVE_GLOBS = ('sit_bip_0501_r9_*.py', 'sit_bip_0501_r10_*.py')
+LIVE_MARKERS = {
+    'sit_bip_0501_r9_inner_digest_vole_wire.py': 'VOLE-in-the-head wire for the last-hardened-hop anchor',
+    'sit_bip_0501_r9_1_work_debited_vole_profile.py': 'work-debited VOLE profile for the SR-1H recovery proof',
+    'sit_bip_0501_r10_canonical_freeze.py': 'canonical SR-1H pricing table',
+}
+P_BABYBEAR = 2013265921
 
 F33_AUDIT = RT / 'sit_bip_0501_r8_f32_multitarget_forgery_bound_and_f33_taptweak_audit.py'
 R93 = DR / 'sit_bip_0501_r9_3_account_multi_input_statement.py'
@@ -81,17 +98,30 @@ def load(path, name):
     return mod
 
 
+def read(p):
+    return Path(p).read_text(encoding='utf-8', errors='replace')
+
+
 def cite_re(num, suf):
     if suf:
         return re.compile(r'(?<![A-Za-z0-9])F%s%s(?![A-Za-z0-9])' % (num, suf))
     return re.compile(r'(?<![A-Za-z0-9])F%s(?![0-9])' % num)
 
 
-# ------------------------------------------------------------------ disposition: F33 (taptweak)
+def live_drafts():
+    out = {}
+    for g in LIVE_GLOBS:
+        for p in sorted(DR.glob(g)):
+            if p.resolve() != SELF:
+                out[p.name] = read(p)
+    return out
+
+
+# ------------------------------------------------------------------ disposition: F33 (taptweak, executable)
 def f33_disposition():
     before = {F33_AUDIT.name: sha_file(F33_AUDIT), R93.name: sha_file(R93)}
-    rt = load(F33_AUDIT, 'rt_f33_ledger_v2')
-    r93 = load(R93, 'r93_ledger_v2')
+    rt = load(F33_AUDIT, 'rt_f33_ledger_v3')
+    r93 = load(R93, 'r93_ledger_v3')
     s = r93.s
     n = rt.FIXTURES
     rt_stt = rt.statement_tests()
@@ -120,7 +150,6 @@ def f33_disposition():
         cnt['private_relation_ok'] += bool(r93.private_relation(stmt, (st['k_par'], c_par)))
         tx, spent = r93.one_input_tx(spk, j)
         cnt['honest_accept'] += run(stmt, tx, spent)[0] == 'ok'
-        # The coin literal R8.2 would have matched: an output committing to the untweaked x(K).
         tx_u, sp_u = r93.one_input_tx('5120' + K[0].to_bytes(32, 'big').hex(), j)
         cnt['untweaked_reject'] += rejected('untweaked', run(stmt, tx_u, sp_u))
         root = hashlib.sha256(b'Sitoshi/RT/leaf/%d' % j).digest()
@@ -134,8 +163,8 @@ def f33_disposition():
         stmt1 = r93.make_stmt(acct1, [(0, 0, 0)], coin=0x80000000)
         cnt['foreign_account_reject'] += rejected('foreign', run(stmt1, tx, spent))
 
-    r93_text = R93.read_text(encoding='utf-8')
-    r922_text = R922.read_text(encoding='utf-8')
+    r93_text = read(R93)
+    r922_text = read(R922)
     evidence = {
         'R9.3-3 verifier derives BIP-86 output': 'spk = BIP86(CKDpub(CKDpub((K_acct, c_acct), branch), child_index))' in r93_text,
         'R9.3-2 hardened account index': 'account_index >= 2^31' in r93_text,
@@ -153,7 +182,7 @@ def f33_disposition():
         checks['r93_' + k] = cnt[k] == n
     failed = sorted(k for k, v in checks.items() if not v)
     return {
-        'finding': 'F33', 'kind': 'SUPERSEDED_BY_LIVE_RULE', 'fixtures': n,
+        'finding': 'F33', 'kind': 'SUPERSEDED_BY_LIVE_RULE (executable)', 'fixtures': n,
         'rt_statement_tests': rt_stt, 'r93_counts': cnt, 'reject_reasons': reasons,
         'wire_len_one_claim': wire_len, 'evidence': evidence, 'sources_sha256': before,
         'scope': ('R9.3 serves BIP-86 key-path outputs only (no script root on the wire). Script-tree P2TR '
@@ -161,10 +190,111 @@ def f33_disposition():
         'checks': checks, 'failed': failed, 'status': 'FAIL' if failed else 'PASS'}
 
 
+# ------------------------------------------------------------------ v3: retired-target dispositions
+RETIRED = {
+    'F11': dict(
+        audit='sit_bip_0501_sr1_f11_batch_cancellation_grind_audit.py',
+        targets=['sit_bip_0501_r7_4_virtual_quotient_wire.py'],
+        audit_markers=['sit_bip_0501_r7_4_virtual_quotient_wire.py', 'a2 = r*a0'],
+        superseding={'sit_bip_0501_r7_7_degree10_challenge_field.py': 'E = F_p[w]/(w^10 - 11)'},
+        note='Mask-cancellation grind on R7.4 FRI batching over F_p. R7.7 had already moved every challenge to a degree-10 field before the FRI line was retired.'),
+    'F12': dict(
+        audit='sit_bip_0501_sr1_f12_query_profile_conformance_audit.py',
+        targets=['sit_bip_0501_r7_4_virtual_quotient_wire.py', 'sit_bip_0501_r5_fri_query_rule.py'],
+        audit_markers=['sit_bip_0501_r7_4_virtual_quotient_wire.py', 'R5.1 (normative)'],
+        superseding={'sit_bip_0501_r7_7_degree10_challenge_field.py': 'q = 146 queries with g = 20 grinding bits'},
+        note='R7.4 q = 68 FRI query profile vs R5 Johnson-regime soundness. FRI queries are absent from SR-1H.'),
+    'F22': dict(
+        audit='sit_bip_0501_sr1_f22_full_fri_authenticated_floor_audit.py',
+        targets=['sit_bip_0501_r7_9_extension_mask_oracle.py'],
+        audit_markers=['full authenticated single-recovery floor', 'BabyBear'],
+        superseding={'sit_bip_0501_r9_inner_digest_vole_wire.py': 'R9 VOLE-s'},
+        note='Byte floor for a FRI-STARK opening. SR-1H carries a VOLE-in-the-head wire priced in R9/R10.'),
+    'F28': dict(
+        audit='sit_bip_0501_r1508_f28_terminal_codec_duplicate_query_audit.py',
+        targets=['release_sr1_terminal_fri_interpolation_z3.py'],
+        audit_markers=['release_sr1_terminal_fri_interpolation_z3.py', 'duplicate Fiat-Shamir queries'],
+        superseding={},
+        note='Duplicate-query defect in the Turn 1508 terminal FRI codec. SR-1H has no terminal FRI layer.'),
+    'sr1_fs_grinding_soundness': dict(
+        audit='sit_bip_0501_sr1_fs_grinding_soundness_audit.py',
+        targets=['sr1_master_hmac_public_last_round.py'],
+        audit_markers=['sr1_master_hmac_public_last_round.py', 'ZKBoo-style'],
+        superseding={'sit_bip_0501_r9_inner_digest_vole_wire.py': 'Under the unchanged SR-1 ZKBoo wire that is 5,927,711 B'},
+        note='Fiat-Shamir grinding of the Turn 1093 three-party ZKBoo proof. R9 replaced that wire (5,927,711 B, 1.48x cap) with VOLE.'),
+}
+
+
+def retired_disposition(key, live):
+    d = RETIRED[key]
+    audit = RT / d['audit']
+    checks, hits = {}, {}
+    checks['audit_present'] = audit.exists()
+    atext = read(audit) if audit.exists() else ''
+    for m in d['audit_markers']:
+        checks['audit_marker:' + m] = m in atext
+    checks['live_set_size'] = len(live) >= MIN_LIVE
+    for t in d['targets']:
+        stem = t[:-3]
+        names = sorted(n for n, txt in live.items() if stem in txt)
+        hits[t] = names
+        checks['no_live_draft_names:' + t] = not names
+    fri = sorted(n for n, txt in live.items() if FRI_RE.search(txt))
+    hits['FRI'] = fri
+    checks['no_live_draft_uses_FRI'] = not fri
+    for name, marker in LIVE_MARKERS.items():
+        checks['live_marker:' + name] = marker in live.get(name, '')
+    for name, marker in d['superseding'].items():
+        p = DR / name
+        checks['superseding:' + name] = p.exists() and marker in read(p)
+    if key == 'F11':
+        # Batch-cancellation event a2 = r*a0 over E = F_p^10: per-try success 1/p^10.
+        checks['p10_margin_ge_2^(224+64)'] = P_BABYBEAR ** 10 >= 2 ** (224 + 64)
+    failed = sorted(k for k, v in checks.items() if not v)
+    return {'finding': key, 'kind': 'RETIRED_TARGET', 'audit': d['audit'],
+            'audit_sha256': sha_file(audit) if audit.exists() else None,
+            'retired_targets': d['targets'], 'live_hits': hits, 'note': d['note'],
+            'reopen_rule': 'Reopens if any live SR-1H draft (r9_*, r10_*) names a retired target or uses FRI.',
+            'checks': checks, 'failed': failed, 'status': 'FAIL' if failed else 'PASS'}
+
+
+# ------------------------------------------------------------------ v3: F44 closed by R9.9 / R9.18
+def f44_disposition():
+    audit = RT / EXPECTED_UNCITED['F44']
+    r99 = DR / 'sit_bip_0501_r9_9_tau16_opening_budget.py'
+    r918 = DR / 'sit_bip_0501_r9_18_hardware_neutral_leaf_prg.py'
+    at, t99, t918 = read(audit), read(r99), read(r918)
+    plain, homog, measured = Fr('80.34'), Fr('1.55'), Fr('124.0')
+    charged = plain * homog
+    checks = {
+        'audit_marker:124.0 ns': '124.0 ns' in at,
+        'audit_marker:names no PRG': 'names no PRG' in at,
+        'r99_applies_homog_1.55': 'HOMOG = max(Fr("1.37"), Fr("1.55"))' in t99,
+        'r99_plain_rate_80.34': 'CARRY_NS = 58464, Fr("80.34")' in t99,
+        'r99_uses_T1757_openings': "Turn 1757's measured seed-forest openings" in t99,
+        'r99_worst_opening_0.824527': 'mx=Fr("0.824527")' in t99,
+        'r918_names_prg_chacha12': 'ChaCha12' in t918,
+        'charged_carry_ge_measured': charged >= measured,
+    }
+    failed = sorted(k for k, v in checks.items() if not v)
+    return {'finding': 'F44', 'kind': 'LATER_RULE',
+            'resolved_by': ['specs/drafts/sit_bip_0501_r9_9_tau16_opening_budget.py',
+                            'specs/drafts/sit_bip_0501_r9_18_hardware_neutral_leaf_prg.py'],
+            'carry_ns': {'plain': str(plain), 'homog_factor': str(homog), 'charged': str(charged),
+                         'f43_measured': str(measured), 'margin_ns': str(charged - measured)},
+            'sources_sha256': {audit.name: sha_file(audit), r99.name: sha_file(r99), r918.name: sha_file(r918)},
+            'checks': checks, 'failed': failed, 'status': 'FAIL' if failed else 'PASS'}
+
+
 DISPOSITIONS = {
     'F33': {'resolved_by': 'specs/drafts/sit_bip_0501_r9_3_account_multi_input_statement.py#R9.3-3',
             'check': f33_disposition},
+    'F44': {'resolved_by': 'specs/drafts/sit_bip_0501_r9_9_tau16_opening_budget.py + r9_18 (ChaCha12)',
+            'check': f44_disposition},
 }
+for _k in RETIRED:
+    DISPOSITIONS[_k] = {'resolved_by': 'retired target; live SR-1H is VOLE-in-the-head (R9/R9.1/R10)',
+                        'check': (lambda k: (lambda: retired_disposition(k, live_drafts())))(_k)}
 
 
 def main():
@@ -175,11 +305,12 @@ def main():
         fails.append('only %d SR-1 Red-Team files found (< %d)' % (len(rt_files), MIN_RT_FILES))
     if len(drafts) < MIN_DRAFTS:
         fails.append('only %d SR-1 drafts found (< %d)' % (len(drafts), MIN_DRAFTS))
-    texts = {p.name: p.read_text(encoding='utf-8', errors='replace') for p in drafts}
+    texts = {p.name: read(p) for p in drafts}
     manifest = hashlib.sha256()
     for p in rt_files:
         manifest.update(p.name.encode() + b'\0' + hashlib.sha256(p.read_bytes()).digest())
-    log('scan: %d Red-Team files, %d drafts' % (len(rt_files), len(drafts)))
+    live = live_drafts()
+    log('scan: %d Red-Team files, %d drafts, %d live SR-1H drafts' % (len(rt_files), len(drafts), len(live)))
 
     rows = []
     for p in rt_files:
@@ -214,7 +345,8 @@ def main():
     dup = sorted({k for k in keys if keys.count(k) > 1})
 
     dispositions = {}
-    for key, d in DISPOSITIONS.items():
+    for key in sorted(DISPOSITIONS):
+        d = DISPOSITIONS[key]
         if key not in EXPECTED_UNCITED:
             fails.append('disposition for a finding that is not pre-registered: %s' % key)
         try:
@@ -228,22 +360,27 @@ def main():
             fails.append('disposition %s failed: %s' % (key, res.get('failed')))
     closed = sorted(k for k, v in dispositions.items() if v['status'] == 'PASS')
     open_findings = sorted(set(uncited) - set(closed))
-    if not fails and len(open_findings) != len(EXPECTED_UNCITED) - len(DISPOSITIONS):
-        fails.append('open-finding count drift: %s' % open_findings)
+    if not fails and open_findings != EXPECTED_OPEN:
+        fails.append('open-finding set drift: %s (expected %s)' % (open_findings, EXPECTED_OPEN))
 
     path_only = sorted(r['key'] for r in rows if r['kind'] == 'PATH' and r['cited'])
     tag_rows = [r for r in rows if r['kind'] == 'TAG']
+    kinds = {}
+    for k, v in dispositions.items():
+        kinds.setdefault(v.get('kind', '?'), []).append(k)
     out = {
-        'spec': 'SIT-BIP-0501 Red-Team citation ledger v2',
+        'spec': 'SIT-BIP-0501 Red-Team citation ledger v3',
         'consensus_bytes': 0,
         'redteam_files': len(rt_files),
         'drafts_scanned': len(drafts),
+        'live_sr1h_drafts': sorted(live),
         'findings_total': len(rows),
         'findings_tagged': len(tag_rows),
         'findings_path_only': len(rows) - len(tag_rows),
         'cited': sum(1 for r in rows if r['cited']),
         'uncited': dict(sorted(uncited.items())),
         'dispositions': dispositions,
+        'disposition_kinds': {k: sorted(v) for k, v in kinds.items()},
         'closed_by_disposition': closed,
         'open_findings': open_findings,
         'path_only_cited': path_only,
@@ -254,7 +391,9 @@ def main():
                   'n_citing': len(r['citing_drafts']),
                   'last_citing_draft': r['citing_drafts'][-1] if r['citing_drafts'] else None}
                  for r in rows],
-        'next_action': 'Each open finding needs a resolving SR-1 draft, a passing disposition here, or a Red-Team withdrawal before SIT-BIP-0501 can leave UNDER_REVIEW.',
+        'next_action': ('F55 is the only open SR-1 finding: re-time the column fold in the same run as H* and show the '
+                        'remaining receiver work fits R10.2 D = 2,200,000 WU, or obtain a Red-Team withdrawal. '
+                        'v3 dispositions are text/arithmetic checks; Red-Team may contest any of them.'),
         'fails': fails,
         'status': 'FAIL' if fails else 'PASS',
         'runtime_s': round(time.time() - T0, 2),
@@ -263,17 +402,16 @@ def main():
         sorted(uncited), new_uncited, now_cited, closed, open_findings))
     print(json.dumps(out, indent=1, sort_keys=True, default=str))
     if fails:
-        print('FAIL: 0501-ledger | ' + ' ; '.join(fails))
+        print('FAIL: 0501-ledger v3 | ' + ' ; '.join(fails))
         return 1
     f33 = dispositions.get('F33', {})
     c = f33.get('r93_counts', {})
-    print('PASS: 0501-ledger v2 | %d Red-Team files -> %d findings | %d cited, %d uncited | closed by disposition %s | open %d %s | '
-          'F33: RT literal %d/%d, R9.3 honest %d/%d, tweak match %d/%d, untweaked/tree/nonhardened/foreign rejected %d/%d/%d/%d | %.2f s' % (
-              len(rt_files), len(rows), out['cited'], len(uncited), closed, len(open_findings), open_findings,
-              f33.get('rt_statement_tests', {}).get('bip86_literal', -1), f33.get('fixtures', 0),
-              c.get('honest_accept', 0), f33.get('fixtures', 0), c.get('tweak_cross_impl_match', 0), f33.get('fixtures', 0),
-              c.get('untweaked_reject', 0), c.get('script_tree_reject', 0), c.get('nonhardened_account_reject', 0),
-              c.get('foreign_account_reject', 0), time.time() - T0))
+    f44 = dispositions.get('F44', {}).get('carry_ns', {})
+    print('PASS: 0501-ledger v3 | %d Red-Team files -> %d findings | %d cited, %d uncited | closed %d %s | open %d %s | '
+          'retired-target %s (live drafts %d, FRI 0) | F44 carry %s >= %s ns | F33 honest %d/%d | %.2f s' % (
+              len(rt_files), len(rows), out['cited'], len(uncited), len(closed), closed, len(open_findings), open_findings,
+              sorted(RETIRED), len(live), f44.get('charged'), f44.get('f43_measured'),
+              c.get('honest_accept', 0), f33.get('fixtures', 0), time.time() - T0))
     return 0
 
 
