@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd passes. FE-1 stays held on FE1-G1: after R6.5.F3, grinding to FIPS b_max = 10 costs about 1.32% FU, but FE-1's U_mix(1602) is 0.733% FU and the frozen envelope uses all of it. FE1-G2 is the pre-registered release gate. It runs H3 3 times and F3 once, all unchanged, and recomputes c_req = ceil((STAR + envelope + 1.5·d_max)/ALPHA), predicted 1,631 WU. Z3 checks that c_req holds, that c_req − 1 breaches, and that FE-1/Falcon mixes stay ≤ 1.2×. FE-1 is released only when a specs/drafts/sit_bip_0304_r6_5_10*.py draft passes with C_FE ≥ c_req.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.7.1 supersedes R6.7's 1,625 WU and Red-Team FE1-G1's 1,631 WU with C_FE = 1602 + ⌈1.5·G_MIX/α⌉ = 1,636 WU (+2.12%). The grinding allowance is 1.5× the fixed reopen trigger G_MIX = 1468·α − 1 = 1.5562% FU, not 1.5× measured δ, so no H3 rerun can move the price. At 1,631 the measured-δ rule tolerates δ only up to about 1.337%, just 0.0075 pp above the archived 1.3299%. For any δ ≤ G_MIX, 1,636 meets or exceeds both prior rules. The gate reruns FE1-G1 unchanged and rederives its remedy.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2043
+    "decided_in_turn": 2044
   }
 ]

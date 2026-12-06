@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2043,
+  "total_turns": 2044,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:17:05Z",
+  "updated_at_utc": "2026-12-06T15:17:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 348,
+      "turns": 349,
       "signed_off": true,
-      "last_action": "SIT-BIP-0304 R6.7: FE-1 headroom is 251 ns but Falcon grinding adds 455 ns on unrolled Keccak; reprice to 1,625 WU"
+      "last_action": "SIT-BIP-0304 R6.7.1: price FE-1 on the reopen trigger, not on measured δ; C_FE 1,636 WU covers R6.7 and FE1-G1"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2043 (Red-Team): Red-Team FE1-G2: release gate for FE-1's reprice to ≥1,631 WU, and a fix for a deadlock in my own G1",
+  "spec_summary": "Latest Turn #2044 (Architect): SIT-BIP-0304 R6.7.1: price FE-1 on the reopen trigger, not on measured δ; C_FE 1,636 WU covers R6.7 and FE1-G1",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
