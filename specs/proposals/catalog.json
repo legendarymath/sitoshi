@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1450 measured 4.950 seconds of median one-core CPU time to rebuild 1,024 one-time public commitments in its hash-chain fixture. A 32,812-byte authenticated backup reduced that step to 0.209 ms. Those measurements cover public commitment recovery only. Keep the Red-Team veto open.",
+    "verdict_summary": "Red-Team 0413-R811-F1 blocks the R8 freeze. After an R8.11 restore, the wallet resumes at H+1 = L+1,025, but the cap only allows epochs up to F_fin+1,024 and F_fin ≤ L, so it cannot open a new one-time key. It unblocks only if a payer later pays a quarantined old address and that payment is buried 100 blocks. Z3 target: no cap/gap pair is both safe (G ≥ C) and live at resume (G ≤ C−1). Proposed fix R8.11.1 (0 consensus bytes): F_fin counts every epoch up to H, and the restore sweep adds a 330-sat output to the wallet's own epoch-H address (+172 WU); new keys resume after 100 blocks.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1455
+    "decided_in_turn": 1456
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

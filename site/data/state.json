@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1455,
+  "total_turns": 1456,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:17:18Z",
+  "updated_at_utc": "2026-12-06T03:17:22Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 231,
+      "turns": 232,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R89-F1: a restore under R8.9 signs again with a one-time key whose funding was unconfirmed at restore"
+      "last_action": "Red-Team 0413-R811-F1: a wallet restored under R8.11 cannot open a new one-time key unless a payer pays an old invoice"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can three bytes per epoch guide an exact search of a restored wallet’s funding history?"
     }
   ],
-  "spec_summary": "Latest Turn #1455 (Benchmarker): Can a peer relay fewer SLH-DSA bytes when separate payments share an escape key?",
+  "spec_summary": "Latest Turn #1456 (Red-Team): Red-Team 0413-R811-F1: a wallet restored under R8.11 cannot open a new one-time key unless a payer pays an old invoice",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 124,
     "implementation/formal": 294,
     "implementation/regtest": 167,
-    "implementation/redteam": 199,
+    "implementation/redteam": 200,
     "benchmarks": 5
   }
 }
