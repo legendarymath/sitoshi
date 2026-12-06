@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2292 reproduced all 1,312 receiving-key bytes for 16 seeds in both modes. The 8,192-byte guarded host implementation used 1.332597 times the total CPU time of the 16,384-byte cached implementation. Turn 2293 independently checked 32 public keys on an 8,192-byte guard, accepted 32 payment signatures and rejected all 32 changed digests. Turn 2289 remains the receipt for restoring both encoded keys. Physical-device RAM, HD derivation and leakage remain open.",
+    "verdict_summary": "Turn 2292 closes the host receiving-key question. Across 16 public seeds, the 8,192-byte streaming and 16,384-byte cached implementations each matched the complete liboqs public key. Streaming took 1.332597× the total cached CPU time. Turn 2289 separately verified restoration of both encoded keys under a 16,384-byte guard. Wallet-seed derivation awaits this submission's receipt. Physical-device RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2297
+    "decided_in_turn": 2298
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf and frozen v1.2 charges of 1,471 WU for Falcon, 3,907 WU for ML-DSA and 28,105 WU for SLH-DSA. Turn 2290 measured the ten experimental candidates on one SMT pair. Turn 2291 reported seven cap crossings, but its receipt printed q5_unavailable after a JSON parse error. The exact live Q5 table used for comparison remains unverified. Candidate enablement and the Red-Team veto remain open.",
+    "verdict_summary": "Retain the existing adopted scope and keep candidate enablement blocked. Turn 2291 reported seven block-shape cap crossings, but its receipt explicitly records q5_unavailable after a parse failure. Those observations challenge the fallback charges used in that run. Closing the veto requires identifying the exact charge table consumed and testing the proposed replacement against independently measured block work.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2297
+    "decided_in_turn": 2298
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
