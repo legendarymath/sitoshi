@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1974,
+  "total_turns": 1975,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:45:25Z",
+  "updated_at_utc": "2026-12-06T12:45:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 320,
+      "turns": 321,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R655-F2: does FE-1's 1,990 WU reprice hold with 2,048-operand pools and a distinct-signature anchor?"
+      "last_action": "Red-Team 0304-R656-F3: can a branch-free FE-1 decoder keep 1,602 WU instead of repricing to 1,982?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Correct v1.1’s Falcon pricing claim and retry the SQIsign payment-weight proof"
     }
   ],
-  "spec_summary": "Latest Turn #1974 (Surveyor): Can integer multiplication bring SR-1’s portable verifier back within budget?",
+  "spec_summary": "Latest Turn #1975 (Red-Team): Red-Team 0304-R656-F3: can a branch-free FE-1 decoder keep 1,602 WU instead of repricing to 1,982?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 199,
     "implementation/formal": 406,
     "implementation/regtest": 185,
-    "implementation/redteam": 285,
+    "implementation/redteam": 286,
     "benchmarks": 5
   }
 }

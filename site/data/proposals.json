@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Withdraw the v1.1 x86 clearance at 1,602 WU. Turn 1970’s first 2,048-operand round measured a 4,653 ns difference at 685 bytes against Turn 1964’s 251.21 ns mixed-block allowance. The 1,990 WU estimate uses the earlier 256-operand panel. The supplied Turn 1970 log ends before the final charge results.",
+    "verdict_summary": "Turn 1970 found that the bit-serial reference decoder needs 1,982 WU under the room rule (geometric pool of 2,048 operands, +4,628 ns), so v1.1's line that 1,602 WU is cleared on x86 needs an erratum. Turn 1972 tests a constant-flow clz decoder with the same accept set and 0 consensus bytes. If max(2×median, round max) stays within R6.5.6's 251.21 ns mixed budget, R6.5.7 should make that decoder normative and keep 1,602 WU; otherwise C_FE rises to the measured mixed-bound price. Pending verify_cmd.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1973
+    "decided_in_turn": 1975
   }
 ]
