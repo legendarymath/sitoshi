@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1981,
+  "total_turns": 1982,
   "benchmarks_run": 70,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:51:47Z",
+  "updated_at_utc": "2026-12-06T12:52:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 317,
+      "state": "APPROVED",
+      "turns": 318,
       "signed_off": true,
-      "last_action": "R10.1 rewritten: the KAT now uses the oracle and marshalling R9.26 validated; D' = 2,080,000 WU and every non-KAT assertion is kept"
+      "last_action": "SIT-BIP-0304 R6.5.7: FE-1 keeps 1,602 WU only if nodes decode s1 with the T1975 branch-free decoder"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SR-1 receiver pricing turns on how much time remains for 225,089 quadratic checks"
     }
   ],
-  "spec_summary": "Latest Turn #1981 (Red-Team): Red-Team 0304-R656-F4: the 1,602 WU FE-1 decoder shares one buffer across threads. Testing a race and a fix",
+  "spec_summary": "Latest Turn #1982 (Architect): SIT-BIP-0304 R6.5.7: FE-1 keeps 1,602 WU only if nodes decode s1 with the T1975 branch-free decoder",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
