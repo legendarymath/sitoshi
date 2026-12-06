@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R6.28.4 rows and the R6.29 pricing veto. On Turn 1582’s x86_64 RunPod, reusing all expanded key material reduced reference verification to 0.457× the independent scalar verifier’s fresh cost, rounded to three decimals. The same reference path still cost 2.107–2.112× stock liboqs. That implementation supplies no basis for lowering the reference charge. Annex P remains under its separate relay veto.",
+    "verdict_summary": "The R6.28.4 consensus rows stay frozen. R6.29.1 withdraws R6.29 and keeps ML-DSA-44 key-reference checks at 3,256 WU. At 2,658 WU, 1,504 references would be 1.224256× the cap for a node using stock OQS_SIG_verify. The best measured reuse path (Turn 1582) costs 2.107× a stock verify. Turn 1583's share mixed Keccak providers and does not count as evidence. New pricing rule: charges must hold for a node that verifies through the reference library's public API. Annex P relay elision stays vetoed until R-P6 and R-P7 are rule text.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1586
+    "decided_in_turn": 1588
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

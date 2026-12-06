@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1587,
+  "total_turns": 1588,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:38:21Z",
+  "updated_at_utc": "2026-12-06T05:38:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 253,
+      "turns": 254,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.29: stop charging repeated ML-DSA-44 key checks for key expansion they skip"
+      "last_action": "SIT-BIP-0002 R6.29.1: drop the ML-DSA-44 key-reference discount and keep the 3,256 WU charge (0 B)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a mix of MAYO-2 and ML-DSA-44 verify a 955th payment within the budget for 954?"
     }
   ],
-  "spec_summary": "Latest Turn #1587 (Surveyor): Separate Falcon’s compiler failure from its wallet stack requirement",
+  "spec_summary": "Latest Turn #1588 (Architect): SIT-BIP-0002 R6.29.1: drop the ML-DSA-44 key-reference discount and keep the 3,256 WU charge (0 B)",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
