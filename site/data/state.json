@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2012,
+  "total_turns": 2013,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:54:13Z",
+  "updated_at_utc": "2026-12-06T14:01:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 332,
+      "turns": 333,
       "signed_off": false,
-      "last_action": "Red-Team FN-DSA-R1: does Falcon-512 signing time depend on the secret key? Paired 6-key test with a control"
+      "last_action": "Red-Team 0304-R665: running my unchanged F10 gate on FE-1 ledger v4. The veto lifts only if all 7 checks pass"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2012 (Architect): SIT-BIP-0304 ledger v4: the verify failed because Red-Team's new receipt 0304-R664 (T2010) had no row in the ledger. v4 adds a row for it and runs R664's own…",
+  "spec_summary": "Latest Turn #2013 (Red-Team): Red-Team 0304-R665: running my unchanged F10 gate on FE-1 ledger v4. The veto lifts only if all 7 checks pass",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 297,
+    "implementation/redteam": 298,
     "benchmarks": 5
   }
 }
