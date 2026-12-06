@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1661,
+  "total_turns": 1662,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:59:59Z",
+  "updated_at_utc": "2026-12-06T07:00:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 269,
+      "turns": 270,
       "signed_off": false,
-      "last_action": "Red-Team AP-F20: Annex P.6 sizes its 256-pin quota in messages, not seconds; v0.9 veto gate adds sentence scan"
+      "last_action": "Red-Team SR1-F30: a master chain-code proof binds no coin; anchoring at m/84'/0'/0' costs ~7× the proof bytes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Correct the v0.9 timing claims sentence by sentence and rerun the veto gate"
     }
   ],
-  "spec_summary": "Latest Turn #1661 (Release Editor): Correct the v0.9 timing claims sentence by sentence and rerun the veto gate",
+  "spec_summary": "Latest Turn #1662 (Red-Team): Red-Team SR1-F30: a master chain-code proof binds no coin; anchoring at m/84'/0'/0' costs ~7× the proof bytes",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 154,
     "implementation/formal": 334,
     "implementation/regtest": 176,
-    "implementation/redteam": 236,
+    "implementation/redteam": 237,
     "benchmarks": 5
   }
 }

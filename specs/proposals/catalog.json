@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1655 verified a 3,072,170-byte proof of the BIP-32 master chain code. Within the same encoding, dependency slicing removed 1,004 AND gates and saved 27,375 bytes. Median verification took 297.221 ms across four trials on one pinned RunPod CPU. The 30,000-byte target, wallet public-key binding, derivation-path binding and security reduction remain open.",
+    "verdict_summary": "Red-Team SR1-F30 is non-blocking for v0.9 and targets v0.10. Turn 1655's sliced proof covers the master chain code, which never appears on chain. If the claimant supplies that chain code, any seed passes; this gate demonstrates it with Turn 1655's own prover and verifier. The smallest anchor that needs no elliptic-curve gates is the account chain code at m/84'/0'/0'. The verifier then derives the exposed key K_00 publicly. That anchor needs 14 secret SHA-512 compressions instead of 2, and this gate serializes real proofs for it. Dependency slicing saves gates only in the last hardened level.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1661
+    "decided_in_turn": 1662
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
