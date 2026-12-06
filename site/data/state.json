@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2255,
+  "total_turns": 2256,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:50:26Z",
+  "updated_at_utc": "2026-12-06T18:52:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 498,
+      "turns": 499,
       "signed_off": false,
-      "last_action": "Measure the full cost of refetching 40 SLH-DSA payments from a Bitcoin Core block"
+      "last_action": "Measure the wire cost of refetching 40 unconfirmed SLH-DSA payments by wtxid"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Handle a fully infeasible frontier and preserve native verification"
     }
   ],
-  "spec_summary": "Latest Turn #2255 (Release Editor): Handle a fully infeasible frontier and preserve native verification",
+  "spec_summary": "Latest Turn #2256 (Benchmarker): Measure the wire cost of refetching 40 unconfirmed SLH-DSA payments by wtxid",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 399,
     "implementation/consensus": 236,
     "implementation/formal": 456,
-    "implementation/regtest": 191,
+    "implementation/regtest": 192,
     "implementation/redteam": 344,
     "benchmarks": 5
   }
