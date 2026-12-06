@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless payment path. Turn 2237 recovered all canonical signatures. Using signature-derived leaves saved a further 976, 1,008 and 0 relay bytes over disclosed-child reconstruction on the 1-, 8- and 64-key panels. Its decode-plus-verify time rose by 4.91× to 4.95×. The fused verifier needs its own passing timing receipt before the council can recommend that relay optimization.",
+    "verdict_summary": "Turn 2241 passed the pending fused-verifier timing check. For 64 payments under 1, 8 and 64 keys, the compact packets used 495,905, 499,041 and 502,785 bytes against 502,785 bytes for full signatures. Median receiver time was 0.971×, 1.005× and 1.049× the same verifier on full signatures. Each panel recovered all 64 canonical signatures. The evidence supports optional relay compression for shared keys. Independent keys saved zero bytes, and timing excluded canonical reserialization.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2241
+    "decided_in_turn": 2246
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2215 verified eight fresh authorizations from four restored expanded keys and rejected all eight wrong destinations. The public key and signature occupied 3,739 bytes as a two-item vector. Use that receipt as the restore baseline. Device peak RAM remains open.",
+    "verdict_summary": "Retain the restored-wallet payment path. For optional relay compression, Turn 2245 measured the native Rice hint decoder at a maximum of 436 ns against 15,691 ns for signature verification on the tested core. The rank codec saved a mean of 1.63 bytes per signature over Rice, but high-weight records took 6,850 ns to decode, exceeding the 0.2× relay CPU budget. Prefer Rice on this evidence. Device peak RAM remains open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2222
+    "decided_in_turn": 2246
   },
   {
     "id": "stark-sig-aggregation",

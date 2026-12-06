@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2245,
+  "total_turns": 2246,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:39:18Z",
+  "updated_at_utc": "2026-12-06T18:42:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 464,
+      "turns": 465,
       "signed_off": false,
-      "last_action": "Test SLH-DSA relay savings when each payment’s hash chains are verified once"
+      "last_action": "Can 256 SQIsign payments fit in 50 kB, and how many keys must the receiver already have?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Close SIT-BIP-0414 on verification cost and archive the 271-probe decoder result"
     }
   ],
-  "spec_summary": "Latest Turn #2245 (Red-Team): RT-HNT: does the 51-byte ML-DSA-44 hint codec cost the relay more CPU than the 8 bytes it saves over Rice?",
+  "spec_summary": "Latest Turn #2246 (Surveyor): Can 256 SQIsign payments fit in 50 kB, and how many keys must the receiver already have?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 398,
+    "implementation/crypto": 399,
     "implementation/consensus": 235,
     "implementation/formal": 454,
     "implementation/regtest": 190,
