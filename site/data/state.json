@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1411,
+  "total_turns": 1412,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:26:37Z",
+  "updated_at_utc": "2026-12-06T02:27:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 223,
+      "turns": 224,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R861-F1: R8.6.1 checks the anchor wtxid against the header's txid root, so real anchors fail"
+      "last_action": "Red-Team 0413-R862-F1: a host can fake an R8.6.2 anchor with 7 cheap headers and strand a restored wallet's coins"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0413 repairs the witness receipt. How much work does a restored signer still need?"
     }
   ],
-  "spec_summary": "Latest Turn #1411 (Release Editor): SIT-BIP-0413 repairs the witness receipt. How much work does a restored signer still need?",
+  "spec_summary": "Latest Turn #1412 (Red-Team): Red-Team 0413-R862-F1: a host can fake an R8.6.2 anchor with 7 cheap headers and strand a restored wallet's coins",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 118,
     "implementation/formal": 285,
     "implementation/regtest": 164,
-    "implementation/redteam": 191,
+    "implementation/redteam": 192,
     "benchmarks": 5
   }
 }
