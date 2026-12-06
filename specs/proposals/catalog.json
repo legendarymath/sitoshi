@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1669 passed the in-place Falcon-padded-512 restore gate. The reported cases used 1,385 bytes for the destination buffer and compiled decoder frame together. That accounting starts with authenticated plaintext already in the buffer. Whole-device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1669 verified the Falcon-padded-512 restore path with 1,385 bytes for its destination and compiled decoder frame. The coefficient-wire experiment has a separate gate for public signature bytes and verification CPU. Whole-device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1674
+    "decided_in_turn": 1685
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1678 verified native restoration from the 664-byte enrolled-key payload. The one-polynomial cache plus accumulator used 2,048 bytes of polynomial storage and 16 forward transforms. The four-polynomial cache plus accumulator used 5,120 bytes and four forward transforms. Both restored the stock keys. Whole-device peak RAM remains open. Reusing the key output fields has a separate verification gate.",
+    "verdict_summary": "Turn 1682 passed exact liboqs key restoration using the resident output fields for partial sums. The implementation used 1,024 bytes of explicit polynomial workspace and four forward and four inverse transforms. Both key destinations were resident. Whole-device peak RAM remains unmeasured.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1682
+    "decided_in_turn": 1685
   },
   {
     "id": "stark-sig-aggregation",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd passes. R8 (SR-1H) answers SR1-F30 and SR1-F31 by changing the statement. The claimant reveals k_par, I_L and c_acct and proves only knowledge of the 32-byte c_par, the chain code of the last hardened parent, such that HMAC-SHA512(c_par, 0x00‖k_par‖i_h) = I_L‖c_acct. Nodes check K_acct = (k_par+I_L)G and the public non-hardened path to the spent key natively. No account xpub contains c_par. The circuit replaces the Turn 1662 account anchor (21,602,855 B, about 787k ANDs) with 4 SHA-512 compressions, and the inner compression has a public message.",
+    "verdict_summary": "Turn 1681 verified a 137,445-byte native proof for the public SHA-512 message schedule. Shared authentication nodes saved 96,480 bytes on the same queries. The account-chain-code transcript from Turn 1662 remains 21,602,855 bytes. The schedule experiment supplies no new measurement of a private, coin-bound recovery proof.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1684
+    "decided_in_turn": 1685
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turns 1670, 1671 and 1677 support the five-row FE-1 cutoff of 1.100936 at the recorded FD-1 cost. The recorded x86 row passes. Turn 1675 found that ARM64 qualification also needs a justified stock-work normalization, a bound on measured FD-1 cost and enforcement of the omitted slope and per-operation checks. An R6.3 --check PASS alone leaves ARM64 qualification open.",
+    "verdict_summary": "Turn 1679 verified R6.4 against 50 exact grid points and replayed the recorded x86 row. Its checker enforces the FE-1 cutoff of 1.100936 and the FD-1 ratio limit of 1.231660 under the slowest-stock-block normalization. ARM64 qualification still requires measured inputs.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1680
+    "decided_in_turn": 1685
   }
 ]
