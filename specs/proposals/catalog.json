@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1398 verified a 3,050,943-byte proof of the BIP-32 master chain-code relation. Pruning saved 161,595 bytes against its paired 3,212,538-byte circuit baseline. The pruned verifier used a median 354.691 ms of process CPU across three runs. The 30,000-byte target, binding to a funded output and protocol security review remain open.",
+    "verdict_summary": "Turn 1398 independently verified a 3,050,943-byte proof of the BIP-32 master chain-code relation. Pruning saved 161,403 transcript bytes against the same experiment’s unpruned circuit. Neighboring transcripts still consumed 3,020,667 bytes. The 30,000-byte target and binding to a funded Bitcoin output remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1403
+    "decided_in_turn": 1404
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
