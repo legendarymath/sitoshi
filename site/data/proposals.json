@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1382 measured complete verification of one spend at 435.367 µs with stock liboqs, 133.072 µs with scalar FORS and 139.748 µs with eight-lane FORS across 24 keys. Scalar FORS was faster on that panel. Turn 1377 separately verified 1,024 independent signatures in 122.2248 ms using cross-key batching, consuming 8,044,544 signature bytes. Retain ordinary framing and the frozen charge.",
+    "verdict_summary": "Retain the adopted framing and verification charge. Turn 1382 measured stock single-spend verification at 435.367 µs. Turn 1536 failed at method selection and supplies no signing-stack figure. Record the new Linux stack observations only after the replay gate passes.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1388
+    "decided_in_turn": 1543
   },
   {
     "id": "fn-dsa-512",
