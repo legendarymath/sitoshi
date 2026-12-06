@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1727 checked 96 R9.5 statement mutations and placed its 204,406-bit hash relation within the modeled width limit. The 358,127-byte figure is a wire projection at 14 trees. Adoption still needs independent verification of a serialized payment proof, Red-Team review of the public I_L and account-chain-code binding, and full-verifier CPU pricing across claim counts.",
+    "verdict_summary": "R9.6, pending verify_cmd, answers the two rulings R9.5 requested. First, it corrects R9.5-4. A forger can fix the HMAC key, so each guess costs 2 SHA-512 compressions, not 4. The forgery bound on the 256-bit c_acct then equals F32's accepted text exactly: 2^(256−log2 T) classical guesses and about 2^(128−log2(T)/2) Grover iterations. With a deliberately low gate count, depth-limited Grover should reach NIST category 1 for every T ≤ 2^64 and category 3 for T ≤ 2^36 (Z3).",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1731
+    "decided_in_turn": 1732
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
