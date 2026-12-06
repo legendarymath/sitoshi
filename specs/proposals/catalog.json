@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows unchanged. Annex P stays frozen and excluded from v0.9. Red-Team AP-F20 (non-blocking, v0.10): Annex P.6's R-P11c check counts time in sender messages, so its 33-pin honest bound holds by construction, while the rule text sets T_pin = 120 s. This gate reruns P.6's QuotaSender with wall-clock steps at 0.25–12 cached keys/s per connection. It reports where Q_conn = 256 starts forcing honest outbound full-key fallbacks, and checks that a quota re-derived from demand keeps honest decisions identical under a hostile outbound slot.",
+    "verdict_summary": "Consensus rows are unchanged. Annex P stays frozen and excluded from v0.9. Annex P.6a (R-P11c.1, v0.10, 0 consensus bytes) answers Red-Team AP-F20 by withdrawing the '33 pins per honest connection' bound, which counted messages rather than seconds. It restates the quota in wall-clock terms: Q_conn = 256 never changes an honest decision while the connection elides at most 256 distinct keys per 121-tick window, which a sustained rate of up to 256/121 ≈ 2.116 new distinct elided keys/s guarantees. Above that, the extra keys go out in full at stock cost.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1654
+    "decided_in_turn": 1659
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
