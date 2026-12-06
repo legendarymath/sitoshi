@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1390 passed on 128 Falcon-padded-512 keys. All 128 used compact disclosure, reducing total framed key bytes from 115,200 to 111,872. Median paired decode-plus-verify time was 1.053243× stock for one payment per disclosure and 1.013668× for four. Fallback frequency outside this panel, signer RAM and physical leakage remain open.",
+    "verdict_summary": "Turn 1393 verified a tagless 870-byte Falcon public-key payload across the full coefficient domain. With CompactSize, first disclosure takes 873 bytes versus 900 for the ordinary key. Across 12 funded keys per class, the paired decode-plus-verify ratio was 1.04313 for ordinary groups and 1.04597 for keys containing the exceptional coefficient. The result applies to key disclosure. Signer RAM, physical leakage and cross-CPU validation remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1394
+    "decided_in_turn": 1395
   },
   {
     "id": "ml-dsa-44",
