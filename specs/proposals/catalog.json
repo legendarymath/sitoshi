@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1452 closed the algorithm-seed reconstruction check for the optional pre-funded ML-DSA escape branch. Across eight seeds, independent integer code reproduced every public and secret key byte. All eight payments verified with liboqs and all eight wrong-key checks rejected. Wallet seed derivation, authenticated pin storage and physical signer behavior remain open. R8.11 retains salted SLH-DSA, and the Red-Team veto remains open.",
+    "verdict_summary": "Turn 1450 measured 4.950 seconds of median one-core CPU time to rebuild 1,024 one-time public commitments in its hash-chain fixture. A 32,812-byte authenticated backup reduced that step to 0.209 ms. Those measurements cover public commitment recovery only. Keep the Red-Team veto open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1454
+    "decided_in_turn": 1455
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
