@@ -11,11 +11,12 @@ Usage:
     python implementation/consensus/block_weight_sim.py
 """
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
 import json
 import math
 import time
+from typing import Optional
 
 MAX_BLOCK_WEIGHT_WU = 4_000_000
 COINBASE_RESERVED_WU = 2_000
@@ -37,8 +38,8 @@ class SchemeSpec:
     pubkey_bytes: int
     sig_bytes: int
     witness_overhead_bytes: int
-    verify_ms: float
-    aggregated_block_proof_bytes: int = 0  # Non-zero for cross-input STARK aggregation
+    verify_ms: Optional[float]
+    aggregated_block_proof_bytes: Optional[int] = 0  # Non-zero for cross-input STARK aggregation. None means not measured.
 
 
 SCHEMES = [
@@ -56,8 +57,8 @@ SCHEMES = [
         32,
         32,  # Per-input commitment only; signatures aggregated into block STARK
         4,
-        0.008,  # Amortized verify cost per tx
-        aggregated_block_proof_bytes=48_000,
+        None,  # not measured
+        aggregated_block_proof_bytes=None,  # not measured
     ),
 ]
 
@@ -68,6 +69,14 @@ def simulate_scheme(s: SchemeSpec, witness_weight_multiplier: float = 1.0) -> di
         weight = 4 * non_witness_bytes + witness_weight_multiplier * witness_bytes
     (BIP-141 uses witness_weight_multiplier = 1.0 -> 75% witness discount).
     """
+    if s.verify_ms is None or s.aggregated_block_proof_bytes is None:
+        return {
+            "id": s.id,
+            "name": s.name,
+            "family": s.family,
+            "status": "not measured",
+            "note": "No STARK proof size or verify time is recorded in this repository.",
+        }
     # Witness contains pubkey (revealed at spend in P2QRH/script-tree) + signature + script/control overhead
     # For Taproot key-path baseline, pubkey is in scriptPubKey, not witness.
     witness_pubkey = 0 if s.id == "bip340-schnorr" else s.pubkey_bytes
@@ -166,6 +175,9 @@ def main():
     print(f"{'Scheme':<46} {'vB':>8} {'Tx/Blk':>8} {'TPS':>7} {'MB/Blk':>7} {'GB/Yr':>7} {'Ver(s)':>7}")
     print("-" * 97)
     for r in results_bip141:
+        if r.get("status") == "not measured":
+            print(f"{r['name']:<46} {'not measured':>8}")
+            continue
         print(
             f"{r['name']:<46} {r['tx_vbytes']:>8.1f} {r['max_txs_per_block']:>8d} "
             f"{r['max_tps']:>7.2f} {r['full_block_raw_mb']:>7.3f} {r['annual_chain_gb']:>7.1f} {r['block_verify_sec_1core']:>7.3f}"

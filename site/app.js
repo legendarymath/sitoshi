@@ -434,6 +434,15 @@ function renderBenchmarks(bench) {
   const maxTps = Math.max(...rows.map(r => r.max_tps || 0), 1);
   const tbody = document.getElementById("benchmarksBody");
   tbody.innerHTML = rows.map(r => {
+    if (r.status === "not measured") {
+      return `
+      <tr>
+        <td><strong>${esc(r.name)}</strong></td>
+        <td style="font-size:12.5px;color:var(--ink-muted);white-space:nowrap">${esc(r.family)}</td>
+        <td colspan="5" style="font-size:13px;color:var(--ink-muted)">not measured${r.note ? " &mdash; " + esc(r.note) : ""}</td>
+      </tr>
+    `;
+    }
     const barW = Math.max(4, Math.round((r.max_tps / maxTps) * 64));
     return `
       <tr>
