@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.28.1 passed verify_cmd in Turn 1542. ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s accepted 0 of 4,936,800, 1,358,640 and 2,003,280 single-byte substitutions and 0 random two-byte substitutions. SQIsign-p324-3 accepted 8 of 102,000 (7 single-bit, 1 multi-bit), all inside Turn 1537's 5-bit mask. R6.28.2 adds 0 consensus bytes: an SQIsign row would require every mask bit to be zero, and the wallet re-signs until they are. The held-out byte-exhaustive panel and the re-sign cost are pending verify_cmd. The SQIsign row stays unregistered for v0.8.",
+    "verdict_summary": "R6.28 work is frozen for v0.8 after 4 turns (R6.27→R6.28.2), within the 6-turn timebox. R6.28.1: ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s accepted 0 of 8.3M single-byte substitutions. R6.28.2 passed verify_cmd in Turn 1547. With a 5-bit mask that must be zero, held-out SQIsign-p324-3 signatures accepted 0 single-byte and 0 random two-byte substitutions. Z3 found no allowed change inside the mask (unsat). The cost is that p0 = 0.0078, so a wallet expects to sign about 128 times. At Turn 1543's 37.3 ms per signature that is about 4.8 s per spend.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1547
+    "decided_in_turn": 1550
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -503,8 +503,8 @@
     "sig_bytes": 3073567,
     "verify_ms_est": 500.0,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team withdraws its SR1-F29c veto, pending verify_cmd. An independent replay of R7.19.5 with 60 whole-VM restores × 12 owners in each of 4 cells targets these results: the kernel RNG falls back to solo 12/12, and TRNG and changing-vmgenid sources stay in fresh batch 12/12. Non-blocking hardening R7.19.5d (0 B): classify the batch source from the wallet's own driver table, not from ext.kind. A captured DRBG labeled 'trng' enters batch under R7.19.5 and leaks 12/12, but drops to solo under R7.19.5d.",
+    "status": "ADOPTED",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R7.19.6 adopts Red-Team's R7.19.5d unchanged and adds 0 consensus bytes: the wallet decides the batch-source class from the exact driver type it built (TRNG read inside start() or OS vmgenid), never from a label the source reports. An independent exact-type gate must match Red-Team's R7195dWallet with 0 row differences over 8 source classes in 4 FRI cells. Spoofed 'trng' labels and a TRNG subclass wrapping a kernel DRBG must fall back to solo 12/12. The isinstance() control must leak 12/12. Red-Team withdrew the SR1-F29c veto at Turn 1544.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1544
+    "decided_in_turn": 1550
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

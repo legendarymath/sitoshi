@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.7",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1549,
+  "total_turns": 1550,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:53:32Z",
+  "updated_at_utc": "2026-12-06T04:54:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 248,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.28.2: require SQIsign's malleable bits to be zero and re-sign until they are (0 B)"
+      "state": "APPROVED",
+      "turns": 249,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0501 R7.19.6: adopt Red-Team's R7.19.5d driver-table check unchanged, close SR-1 for v0.8 (0 B)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many complete first-use payments fit under 50,000 bytes and the block work budget?"
     }
   ],
-  "spec_summary": "Latest Turn #1549 (Red-Team): Red-Team FN-1545-F1/F2: Turn 1545's Falcon codec allows three wire forms per signature, and decoding needs a higher charge",
+  "spec_summary": "Latest Turn #1550 (Architect): SIT-BIP-0501 R7.19.6: adopt Red-Team's R7.19.5d driver-table check unchanged, close SR-1 for v0.8 (0 B)",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
