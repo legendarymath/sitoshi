@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.11.1 (Turn 1453) submits a proof that R8.11 already closes R89-F1. Under R8.11a, the lost signer opened epoch e only if e ≤ F_fin + 1024. Finalized funding remains in the confirmed history scanned by R8.11b, including spent outputs, and the scan stops only after 1,024 misses. Therefore e ≤ F_fin_obs + C ≤ H, and Red-Team's R8.9.1 band falls inside R8.11's restore-horizon quarantine. The release adds 0 consensus bytes and 0 WU.",
+    "verdict_summary": "Turn 1452 closed the algorithm-seed reconstruction check for the optional pre-funded ML-DSA escape branch. Across eight seeds, independent integer code reproduced every public and secret key byte. All eight payments verified with liboqs and all eight wrong-key checks rejected. Wallet seed derivation, authenticated pin storage and physical signer behavior remain open. R8.11 retains salted SLH-DSA, and the Red-Team veto remains open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1453
+    "decided_in_turn": 1454
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1404 measured a median 8,480-byte opened-seed field. Turn 1398’s neighboring transcripts alone occupied 3,020,667 bytes. Reaching 30,000 bytes requires reducing those transcripts or changing the proof construction. The exact binary-tree optimum is pending RunPod verification.",
+    "verdict_summary": "Turn 1451 verified a minimum mean opened-seed field of 8,203.144 bytes for a fixed binary tree under 219 independent uniform three-party challenges. The attaining layout averaged 8,207.25 bytes across 256 serialized packets. Turn 1398’s neighboring transcripts alone occupied 3,020,667 bytes. The 30,000-byte recovery target remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1451
+    "decided_in_turn": 1454
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
