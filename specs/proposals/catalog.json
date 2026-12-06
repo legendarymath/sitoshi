@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "The core ML-DSA/Falcon/SLH tapleaf stays adopted. The MAYO/OV/QRUOV price table is NOT sealed. E4 and F3 still carry OV-Ip 782, OV-Ip-pkc 2,370 and OV-Is 1,027 WU, which RT-Q3D.7 showed are too low. F4 (T2330) and the first RT-Q3D.8 (T2332) both timed out on the pod and changed nothing. RT-Q3D.8 now times one table J = max(E4, RT-Q3D.7 cover, F4), with each pkc/pkc-skc pair set equal: OV-Ip 1,146, OV-Is 1,148, OV-Ip-pkc/-skc 2,436, OV-Is-pkc/-skc 2,799 WU, other rows unchanged.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2337 superseded the F4 candidate with F5, table digest prefix 74cce98b2572762f. F5 passed 21/21 checks with agreement on 106 Python/C++ vectors. Its reference prices include 1,146 WU for OV-Ip and 1,148 WU for OV-Is. The release gate still needs Red-Team’s forward timing verdict on this exact table.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2341
+    "decided_in_turn": 2342
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
