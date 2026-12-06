@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.9 freezes FE-1's x86 pricing with 0 consensus bytes: C_FE 1,602 WU, K_FE 3 WU per byte above 685 B, branch-free decoding with no shared state (fe1r_decode_acc), and the V4 exact-tail check. Turn 1986 measured a 34.975 ns binding cost against a 251.21 ns U_mix budget. This verdict holds only if verify_cmd passes: it reruns R6.5.8 live, hashes R6.5.4–R6.5.8, and proves the slowdown headroom with Z3. Only the pre-registered triggers reopen R6.5: a conforming host over budget, a non-x86 bounty result over budget, or a decoder counterexample.",
+    "verdict_summary": "The R6.5.9 freeze (C_FE 1,602 WU, K_FE 3 WU per byte, reentrant fe1r_decode_acc) rests on plain gcc -O2/-O3 timings. Red-Team 0304-R659-F5 is retiming the kernel with Core's default hardening flags, where its 8,208 B stack frame pays a canary and page probes. It also covers clang, which builds Core's macOS releases and was never timed because T1981 found no clang. The freeze holds for the tested builds only if every build passes lint and the unpack_signed oracle and 34.975 ns plus the worst 2×median slowdown stays ≤ 251.21 ns. Otherwise R6.5.9-d trigger (i) or (iii) fires.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1989
+    "decided_in_turn": 1992
   }
 ]

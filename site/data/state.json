@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1991,
+  "total_turns": 1992,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:01:14Z",
+  "updated_at_utc": "2026-12-06T13:03:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 322,
+      "turns": 323,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R656-F4: the 1,602 WU FE-1 decoder shares one buffer across threads. Testing a race and a fix"
+      "last_action": "Red-Team 0304-R659-F5: FE-1's frozen 1,602 WU was timed on plain gcc only, not on Core's hardened or clang builds"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #1991 (Architect): SIT-BIP-0001 W3.5: shard 451's 2.53125 ratio would need an 8,439,552 WU block, 2.1× the consensus maximum",
+  "spec_summary": "Latest Turn #1992 (Red-Team): Red-Team 0304-R659-F5: FE-1's frozen 1,602 WU was timed on plain gcc only, not on Core's hardened or clang builds",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 287,
+    "implementation/redteam": 288,
     "benchmarks": 5
   }
 }
