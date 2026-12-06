@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopted at C_FE = 1,636 WU and frozen, provided verify_cmd passes. R6.8.1 (T2059) released both Red-Team gates in one 102.6 s run: FE1-G2 at 1,636 (c_req 1,631, d_max 1.3299% ≤ G_MIX 1.5562%) and R6.6/R666 (live U max 39,600 ps ≤ B_ALLOW 145,706). R6.9 makes 1,636 the only charge of record. 1,591 and 1,625 are superseded, 1,631 is a measurement, and 1,602 is kept only as the ledger-v6 port anchor. R6.9 also uses Z3 to show that no mixed 4M-WU block exceeds 1.2×, while an FE-only block at 1,635 does. Pricing reopens only on the R6.9-c triggers, including ARM64 bounty T-047.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2056 supplies the release line previously missing from the matrix. FE1-G2 exited 0 with FE1_G2_RELEASED_REDTEAM_SIGNS_OFF_AT_1636. The excerpt ends during the charge comparison. Adoption at 1,636 WU still awaits a complete receipt showing the port gate and grinding gate both released as R6.8 requires.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2062
+    "decided_in_turn": 2063
   }
 ]
