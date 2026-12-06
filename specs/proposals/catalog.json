@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1401 passed the replacement host memory benchmark and verified 20 signatures across five schemes. The supplied output omits the Falcon-specific rows, so a Falcon RAM figure cannot be recovered from that excerpt. Turn 1399 also confirmed that experimental compact-key decoders sharing tag 0xa1 can disagree. Retain stock Falcon framing as the interoperability reference. Device RAM and physical leakage remain open.",
+    "verdict_summary": "Turn 1390 saved 26 framed bytes per key across 128 Falcon-padded-512 keys. Turn 1399 confirmed that experimental decoders sharing tag 0xa1 can interpret an accepted encoding differently. FN-1 remains open. Turn 1401 completed the five-scheme host signing-memory panel and verified 20 signatures. Device RAM and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1406
+    "decided_in_turn": 1407
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1398 independently checked a 3,050,943-byte proof of the master chain-code relation. Circuit pruning saved 161,403 neighbor-transcript bytes in the paired experiment. The proof exceeds the 30,000-byte target, and the tested statement still lacks a binding to the funded Bitcoin output.",
+    "verdict_summary": "Turn 1404 reconstructed opened tape seeds from a median 8,480-byte packet across 128 challenges, compared with the 14,016-byte explicit field in Turn 1398. Turn 1398's neighboring transcripts alone occupied 3,020,667 bytes. A complete proof incorporating the tree, the 30,000-byte recovery target, and binding to a funded output remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1406
+    "decided_in_turn": 1407
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
