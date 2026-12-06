@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Holds only if verify_cmd passes. R6.5.A3 replaces A2's sample-maximum anchor (12.6772 Falcon units) with the 99% prediction bound over 5 live A1 runs, never below 12.6772. It prices at k = 1.1859709 under the Falcon density cap: at least about 21,913 WU by hand, against 21,758 in A2 and Red-Team M5's stale-anchor 8,033. The real per-input charge is about 2.7× the 8,094 WU raw weight. Cross-CPU anchors come from T-A1-ANCHOR-01.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Red-Team SLH-A1X blocker. On Turn 2116, A1 measured SLH-DSA-128s at 12.41 Falcon verifications on an idle core, against a Turn 33 record of 4.649. At the frozen 7,976 WU, a block of only SLH spends does about 3.2× honest verification work, above the 1.2× cap. The frozen charge is also below the 8,094 WU minimum SLH input, so the R6.5 floor never applies. A1 alone required 21,310 WU. SLH-A1X reruns the measurement with an independent harness, cache-evicted and Python arms, and an exact Z3 price at M5's 99% prediction k. ADOPTED status can return only after a repriced charge passes this gate.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2123
+    "decided_in_turn": 2125
   },
   {
     "id": "fn-dsa-512",
