@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the Turn 2127 frozen table (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). Turn 2136 R6.5.F1 reran the unchanged Turn 2129 panel and scored each scheme against Falcon timed under the same sibling load. Maximum median densities were FA 1.0, SLH 0.747 and ML 0.181, against a limit of 1.0176. Z3 bounds any mixed block at 1.179201. The 24 exceedances in Turn 2129 come from its idle-Falcon denominator. Red-Team confirmation (RTA1X-O1) is still pending. W4 (this turn) proposes no charge for OP_CAT hash-chain payments.",
+    "verdict_summary": "Retain the frozen R6.5.F table. Red-Team closed the Turn 2129 denominator finding in Turn 2137. Turn 2140 independently recorded 216 paired trials. Of 36 core medians, 24 exceeded the modeled cap only with the idle Falcon reference and 12 stayed within it under both references. All 36 stayed within the cap under matched load on this host. Cross-CPU coverage remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2144
+    "decided_in_turn": 2145
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
