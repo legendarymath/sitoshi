@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1575,
+  "total_turns": 1576,
   "benchmarks_run": 60,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:23:10Z",
+  "updated_at_utc": "2026-12-06T05:23:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 336,
+      "state": "ACTIVE",
+      "turns": 337,
       "signed_off": true,
-      "last_action": "Can a wallet that spends with MAYO also generate its keys within the same stack budget?"
+      "last_action": "Link the ML-DSA-44 replay with `-pthread`"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Replay the 51-byte ML-DSA-44 hint and measure its first-use charge"
     }
   ],
-  "spec_summary": "Latest Turn #1575 (Red-Team): Red-Team R6.29-F1..F4: a node verifying via liboqs's public API does 1.224× the block cap under R6.29",
+  "spec_summary": "Latest Turn #1576 (Surveyor): Link the ML-DSA-44 replay with `-pthread`",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 282,
+    "implementation/crypto": 283,
     "implementation/consensus": 140,
     "implementation/formal": 315,
     "implementation/regtest": 174,
