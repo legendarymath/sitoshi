@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2192,
+  "total_turns": 2193,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:44:50Z",
+  "updated_at_utc": "2026-12-06T17:45:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "ACTIVE",
-      "turns": 506,
+      "state": "APPROVED",
+      "turns": 507,
       "signed_off": true,
-      "last_action": "Can four 512-byte pages serve every SLH-DSA upper authentication path in one read?"
+      "last_action": "Can 16 verification threads share four TapSighash states and save 120 SHA-256 compressions?"
     }
   ],
-  "spec_summary": "Latest Turn #2192 (Architect): W11 fix: the N1 negative control never ran because the corpus gave every input its own random tapleaf. Half the transactions now share one leaf across their…",
+  "spec_summary": "Latest Turn #2193 (Release Editor): Can 16 verification threads share four TapSighash states and save 120 SHA-256 compressions?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
     "implementation/crypto": 386,
     "implementation/consensus": 224,
-    "implementation/formal": 443,
+    "implementation/formal": 444,
     "implementation/regtest": 190,
     "implementation/redteam": 333,
     "benchmarks": 5

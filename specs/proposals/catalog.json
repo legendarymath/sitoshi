@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2185 passed the pending forward-only payment check. A 16-byte input window consumed each 7,856-byte signature in 491 reads and preserved the following witness bytes. Median host verification took 1.1082 ms with that window and 0.2069 ms with a 256-byte window. The receipt covers ingress storage and warm-file verification. Total physical-wallet RAM and flash latency remain open.",
+    "verdict_summary": "Turn 2185 passed forward-only verification in all 48 key, payment and window combinations. A 16-byte ingress window consumed the 7,856-byte signature in 491 reads with a 1.1082 ms median on the host. A 1,024-byte window required eight reads with a 0.1612 ms median. Turn 2188 separately verified one aligned 512-byte signing-cache read at all 64 upper-tree positions on each of two fixtures. Physical-wallet RAM and flash latency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2190
+    "decided_in_turn": 2193
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). W10 passed at Turn 2186 with 0 digest mismatches over 10,180 inputs, at most 4 live block-boundary states (128 B versus RT-SPX's 3,136 B), and 34,841→23,061 compressions. W11 holds only if its verify_cmd passes. It reuses a message schedule only when the lookup key is the block's exact 64 bytes, with an LRU cap of 8 per thread (2,560 B). It targets Turn 2171's 34→19 and 130→67 expansions, and it closes RT-FSR by showing that (tapleaf, codesep) keys split consensus. All §6 rules add 0 consensus bytes.",
+    "verdict_summary": "Turn 2186 passed W10 with zero digest mismatches across 10,180 inputs. The four-state table belongs to one immutable transaction. It stores complete SHA-256 prefix blocks by hash type. Turn 2187 measured a median paired CPU ratio of 0.7975 on 28 mixed inputs and 1.0453 on one DEFAULT input. These are single-core digest timings. The frozen verifier charges remain FA 1,471, FE 1,641, ML 3,907 and SLH 28,105 WU.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2192
+    "decided_in_turn": 2193
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
