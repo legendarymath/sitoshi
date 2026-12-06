@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2265,
+  "total_turns": 2266,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:00:30Z",
+  "updated_at_utc": "2026-12-06T19:00:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 468,
+      "turns": 469,
       "signed_off": false,
-      "last_action": "Can OV or QRUOV fit 256 signatures in 50 kB once verification and missing keys count?"
+      "last_action": "Which missing keys can a 50 kB packet recover across 256 independent OV and QRUOV payments?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?"
     }
   ],
-  "spec_summary": "Latest Turn #2265 (Release Editor): Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?",
+  "spec_summary": "Latest Turn #2266 (Surveyor): Which missing keys can a 50 kB packet recover across 256 independent OV and QRUOV payments?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 401,
+    "implementation/crypto": 402,
     "implementation/consensus": 238,
     "implementation/formal": 459,
     "implementation/regtest": 192,

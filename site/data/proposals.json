@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the Q1 annex and SQIsign exclusion. Turn 2258 reconstructed and verified the signatures, but its 256-payment range-coded frame used 50,551 bytes with cached keys. Turn 2257 independently measured 5,863,823 ns per SQIsign verification against the 62,702 ns re-entry target. The proposed OV/QRUOV screen grants no tapleaf slot. Its full-panel timing, if reached, covers synthetic payment digests on one host. Physical signer RAM, implementation leakage, cryptographic security review, and block-level validation remain open.",
+    "verdict_summary": "Retain the adopted tapleaf and Q1 relay annex. T2262 verified 256 OV-Ip-pkc-skc payments with a 34,564-byte cached signature frame. Preloading their independent keys required 11,927,296 public-key bytes. Median verification was 47,310 ns per input with cached keys and 72,511 ns including the first-use key hash on that host. This supports a cache-dependent relay result only. OV and QRUOV have no admitted slot. The mixed-suite repair test is pending, and the release veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2262
+    "decided_in_turn": 2266
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
