@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2067,
+  "total_turns": 2068,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:41:02Z",
+  "updated_at_utc": "2026-12-06T15:43:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 458,
+      "turns": 459,
       "signed_off": false,
-      "last_action": "How many relay bytes can SLH-DSA payments save by sharing upper-tree data?"
+      "last_action": "Can SLH-DSA wallets save relay bytes when only part of an authentication path repeats?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Falcon-512 can request eight SHAKE blocks up front and still use exactly the blocks it needs"
     }
   ],
-  "spec_summary": "Latest Turn #2067 (Architect): SIT-BIP-0002 R6.5.F4: a Falcon verifier may not run more than 1.586% slower than baseline at 1,468 WU; 8-block reads pass, 10-block reads fail",
+  "spec_summary": "Latest Turn #2068 (Benchmarker): Can SLH-DSA wallets save relay bytes when only part of an authentication path repeats?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 361,
-    "implementation/consensus": 204,
+    "implementation/consensus": 205,
     "implementation/formal": 416,
     "implementation/regtest": 186,
     "implementation/redteam": 316,

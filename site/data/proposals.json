@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1985 passed the independent forward-reader test on 8 payments from 4 stock keys. At a 128-byte cap the verifier consumed all 7,856 signature bytes in 62 reads. The submitted signer tests whether a wallet can also generate the signature directly into paged storage. Signer interoperability awaits RunPod execution. Total device RAM, flash latency and leakage qualification remain open.",
+    "verdict_summary": "Turn 2063 reconstructed stock signatures and verified all 1,024 payments in each panel. With one signing key, the relay frame saved 446,166 bytes and the median paired receiver CPU ratio was 1.0151. With a fresh key per payment, raw fallback saved zero bytes. These measurements cover signature transport. The mixed-wallet suffix benchmark awaits execution.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1990
+    "decided_in_turn": 2068
   },
   {
     "id": "fn-dsa-512",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2059 completed both R6.8.1 release gates in the same RunPod run. FE1-G2 signed off at 1,636 WU with a measured minimum of 1,631 WU. R6.6 withdrew the port veto after observing 39,600 ps against the 145,706 ps allowance. Use 1,636 WU for FE-1 tapleaf 0xc4. The earlier 1,625 WU result records G3’s conformance threshold.",
+    "verdict_summary": "Turn 2059 supplies the joint receipt requested by the matrix. FE1-G2 released at 1,636 WU and R6.6/R666 released the port gate in the same run, both with exit code 0. Turn 2062 verified 1,636 WU as the charge of record for tapleaf 0xc4. Turn 2061’s finding about release material citing 1,625 WU remains open in the supplied record.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2066
+    "decided_in_turn": 2068
   }
 ]
