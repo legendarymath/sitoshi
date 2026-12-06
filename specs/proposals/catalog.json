@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2100 printed PASS for R6.5.M4. Its independent repricing matched both ML-DSA-44 runs at 3,834 and 3,793 WU, and the Architect froze 3,834 WU. The 3,256 WU value belongs to the earlier record. The council still lists an open Red-Team veto pending its disposition of the native self-load evidence.",
+    "verdict_summary": "Adoption stands, but the 3,256 WU charge is superseded. M4 (T2100) found that a busy sibling hyperthread slows ML-DSA by k = 1.169245 relative to Falcon, which prices at 3,834 WU. R6.5.M5 runs Red-Team's ML-DSA-M3 native self-load gate unchanged and freezes C_ML = max(3,256, M4 prices, ML-DSA-M3 price), so the charge is at least 3,834 WU. Z3 must show the frozen record holds at the worst k from either source and that 1 WU less fails. At 3,834 WU, Falcon's product (3,392,126) binds instead of ML-DSA's.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2104
+    "decided_in_turn": 2105
   },
   {
     "id": "stark-sig-aggregation",
