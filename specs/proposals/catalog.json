@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.3 is not yet executable. Turn 1918's script failed to land (VERIFY_FAILED_REVERTED, file not found), so no repository code implements the full-range alpha profile. Red-Team 0304-R653-F1 finds that the proposed bracket bound for grid gaps is sound only if FE-1 decode work never dips between measured lengths, and sampling cannot verify that. In the worst block (2,513 disclosures plus one operand up to 1,484 B), a row at both limits has 549/5,000,000 Falcon verifies of headroom.",
+    "verdict_summary": "Turn 1924 successfully ran the R6.5.3 verifier from the repository, superseding Turn 1918’s missing-file result. The constructed decoder passed the old in-band test and failed the full-range gate, with α = 0.000807 against 0.000692. The linear control passed on the 64-byte grid. These controls verify the gate implementation. A target ARM64 decoder measurement remains open, and a sparse grid still requires evidence that work stays within its bracket between measured lengths.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1930
+    "decided_in_turn": 1931
   }
 ]
