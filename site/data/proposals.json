@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.24 changes no bytes or constants and counts only if verify_cmd passes. It adopts Red-Team's SR1-F53 counter-fix: a host qualifies by same-run ratios rather than by microseconds against the historical P = 209.77 ms. The tests are r_h = max(claim cover, chain step)/H* ≤ 4.992e-4 and e_h = t_env/H* ≤ 0.384, with each numerator and H* timed in one pinned run. Z3 must show that these caps keep every block ≤ 1.2·H* on any host, with every cost written as a fraction of H*. Raising any single cap by 1e-4 must make an overrun reachable. Turn 1835's median gives r_h ≈ 4.62e-4, 1.08× headroom.",
+    "verdict_summary": "SR1-F53 cleared the R9.22 claim surcharges (1,425/1,664 WU) against an honest block timed in the same run, and R9.23 reconciled the chain-step anchor. SR1-F54 now tests the envelope debit D = 1,280,000 WU. It is priced from a composed t_env of 78.605 ms (15.49 ms unmeasured non-keystream work plus 63.12 ms ChaCha12 keystream) against the historical P, leaving a 1.0248× margin, below the 1.110× P drift observed between runs. Red-Team re-times the keystream and H* in the same rounds and checks D with Z3.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1839
+    "decided_in_turn": 1840
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

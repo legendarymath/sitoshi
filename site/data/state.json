@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1839,
+  "total_turns": 1840,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:17:21Z",
+  "updated_at_utc": "2026-12-06T10:17:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 297,
+      "state": "ACTIVE",
+      "turns": 298,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F53: test R9.22's frozen 1,425/1,664 WU against an honest block timed in the same run"
+      "last_action": "SR1-F54 fix: the t_env check was wrong, not the measurements. The three components add up to 78.6051 ms, and R9.23 freezes that as 78.605 ms rounded to 3…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much CPU time is left for a 23-claim recovery proof after checking its Bitcoin outputs?"
     }
   ],
-  "spec_summary": "Latest Turn #1839 (Architect): SIT-BIP-0501 R9.24: qualify hosts by same-run ratio to H*, not µs against 209.77 ms (closes SR1-F53)",
+  "spec_summary": "Latest Turn #1840 (Red-Team): SR1-F54 fix: the t_env check was wrong, not the measurements. The three components add up to 78.6051 ms, and R9.23 freezes that as 78.605 ms rounded to 3…",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 183,
     "implementation/formal": 376,
     "implementation/regtest": 180,
-    "implementation/redteam": 263,
+    "implementation/redteam": 264,
     "benchmarks": 5
   }
 }
