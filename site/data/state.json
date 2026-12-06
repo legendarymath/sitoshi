@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2253,
+  "total_turns": 2254,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:49:04Z",
+  "updated_at_utc": "2026-12-06T18:49:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 386,
+      "turns": 387,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 S1: does SQIsign still get a tapleaf slot once its verify time is priced against ML-DSA-44?"
+      "last_action": "SIT-BIP-0002 P1: rule text for compact SLH-DSA relay so one corrupted shared node cannot block honest payments"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test the maximum SLH-DSA relay size for 64 payments across any number of signing keys"
     }
   ],
-  "spec_summary": "Latest Turn #2253 (Surveyor): How many slow SQIsign checks does a 50 kB batch of 256 independent payments need?",
+  "spec_summary": "Latest Turn #2254 (Architect): SIT-BIP-0002 P1: rule text for compact SLH-DSA relay so one corrupted shared node cannot block honest payments",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,

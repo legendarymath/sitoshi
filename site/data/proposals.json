@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the stateless payment path. A pigeonhole argument shows that, in a compact packet carrying 64 payments under one key, corrupting one shared top-tree entry invalidates at least 32 honest payments. RT-PSN (verify_cmd pending) checks that the liboqs failure set equals each entry's reference set. It also tests receiver policies: caching failing txids or announced wtxids censors those honest payments, while caching only decoded wtxids censors none. The council should recommend the compact or fused relay only with PSN1–PSN3, and the fused verifier still needs its own timing receipt.",
+    "verdict_summary": "Keep the stateless payment path. R6.5-P1 writes RT-PSN's PSN1–PSN3 into relay rule text and holds only if verify_cmd passes. The packet must be canonical (decoding re-encodes to the same bytes), and the reject cache keys only on the decoded wtxid. An announced/decoded mismatch is refetched from another peer and the sender is disconnected. A committed invalid payment is also a disconnect. The gate requires 0 censored honest payments across all 10 poisoned levels in both announce modes. The txid-keyed and announced-keyed controls must censor exactly the fan-out set.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2250
+    "decided_in_turn": 2254
   },
   {
     "id": "fn-dsa-512",
