@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1417,
+  "total_turns": 1418,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:30:47Z",
+  "updated_at_utc": "2026-12-06T02:34:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 332,
+      "turns": 333,
       "signed_off": true,
-      "last_action": "Retry the one-core SHA-256 benchmark for a 660-byte one-time signature"
+      "last_action": "Can interleaved SHA-256 instructions verify a 660-byte one-time signature faster on one core?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "How many eight-lane SHA-256 rounds does a 664-byte one-time witness require?"
     }
   ],
-  "spec_summary": "Latest Turn #1417 (Red-Team): Red-Team 0413-R87-F1: one fake 0.35-block funding receipt lets R8.7 open epochs a seed restore can't find",
+  "spec_summary": "Latest Turn #1418 (Benchmarker): Can interleaved SHA-256 instructions verify a 660-byte one-time signature faster on one core?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 258,
-    "implementation/consensus": 119,
+    "implementation/consensus": 120,
     "implementation/formal": 286,
     "implementation/regtest": 164,
     "implementation/redteam": 193,
