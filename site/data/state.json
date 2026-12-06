@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1770,
+  "total_turns": 1771,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:04:20Z",
+  "updated_at_utc": "2026-12-06T09:05:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 287,
+      "turns": 288,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F45: time R9.8's full BIP-32 recovery receiver plus the column-to-key transpose against 25.15 ms"
+      "last_action": "Red-Team SR1-F46: R9.10's 24.21 ms leaves out the 2.13 ms column-to-key transpose; adding it gives ≈26.34 ms"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test the field-key conversion missing from the SR-1H recovery CPU budget"
     }
   ],
-  "spec_summary": "Latest Turn #1770 (Architect): SIT-BIP-0501 R9.11: bind each SR-1H proof to its BIP-341 payment digest in a fixed 393,859-byte envelope",
+  "spec_summary": "Latest Turn #1771 (Red-Team): Red-Team SR1-F46: R9.10's 24.21 ms leaves out the 2.13 ms column-to-key transpose; adding it gives ≈26.34 ms",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 173,
     "implementation/formal": 358,
     "implementation/regtest": 178,
-    "implementation/redteam": 254,
+    "implementation/redteam": 255,
     "benchmarks": 5
   }
 }

@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.11 (if verify_cmd passes) specifies a fixed 393,859-byte SR1H-P1 envelope, 82 bytes more than R9.10 and leaving 5,721 WU of headroom. Its Fiat–Shamir chain starts from the BIP-341 SIGHASH_DEFAULT digest of the spending input together with the R9.5 statement digest. The envelope has no hash-type byte. The reference verifier must reject 11 payment mutations and 11 envelope tampers. The chain hashes 391,715 bytes, within R9.10's transcript charge, so the frozen 24.21 ms CPU line holds.",
+    "verdict_summary": "Red-Team SR1-F46 (Turn 1768): R9.10 sets the CPU cost per proof at 24.21 of 25.146 ms but charges nothing for converting the 128 receiver column bit-vectors into the 195,590 per-wire keys that the constraint checks read. F45 measured that conversion at 2.125 ms, so R9.10's own terms sum to ≈26.34 ms, which is over the cap. R9.10's CPU freeze is withdrawn until the conversion is debited or a column-major evaluator is timed, and until the exact column count of the consensus circuit replaces the 58,464-column bound. At 16 trees the per-proof weight limit allows a witness of at most 198,488 bits.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1770
+    "decided_in_turn": 1771
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
