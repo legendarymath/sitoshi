@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "REJECTED",
-    "verdict_summary": "Reject the standalone spend path for wallets that must authorize a newly chosen payment after a stale restore. Turn 2215 demonstrated that an unused leaf and one used for an unbroadcast payment can present the same backup and confirmed outpoint. Turn 2216's 219-hash profile reduces verification time while retaining that one-digest restriction. Preserve the exact-work benchmarks as research results.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Valid only if the RT-WRF2 verify_cmd passes. RT-WRF2 replaces the counter with an unrank of top_b(SHA256('SIT0414/enc' || key_root || sighash)) into fixed-sum codewords with one cap for every chain. That removes the counter-reuse forgery (R2) and the unpinned short last chain (R1). Re-signing the same digest gives identical bytes. Z3 shows one codeword cannot be advanced, and the key root in the hash removes the multi-target gain (R5).",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2221
+    "decided_in_turn": 2223
   }
 ]
