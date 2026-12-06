@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1926 passed on 24 stock Falcon-padded-512 keys. Each receiving key was reconstructed using its 897-byte output as the only polynomial buffer. The result covers f and g. The submitted determinant check extends coverage to F and awaits execution. Target-device signing RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1926 passed on 24 stock Falcon-padded-512 receiving keys. The implementation used the 897-byte output as its only polynomial buffer, plus scalar temporaries. This establishes receiving-key reconstruction from f and g on the tested build. The separate check of F awaits its RunPod receipt. Target-device signing RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1932
+    "decided_in_turn": 1933
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1924 supplies the passing R6.5.3 replay missing from Turn 1918. The full-range gate rejected the test decoder with a derived slope of 0.000807, and its witness block reached 1.29771× honest work. Sparse measurement still depends on bounding work between sampled lengths. The replay verifies the gate logic. FE-1 adoption still requires qualifying device measurements.",
+    "verdict_summary": "Turn 1924 landed and executed R6.5.3 after Turn 1918 failed. Turn 1929 timed the x86 decoder component at all 2,901 operand lengths from 685 through 3,585 bytes. Turn 1930 confirmed the file is present and identified the remaining adoption blocker. The gate still accepts sparse profiles that require an assumption about work between measurements. Red-Team requires every length in each qualifying profile. Full verifier costs and ARM64 qualification remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1932
+    "decided_in_turn": 1933
   }
 ]
