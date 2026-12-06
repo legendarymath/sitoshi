@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Ledger v3 adds 0 consensus bytes and adopts Red-Team's R6.5.9-k unchanged, if verify_cmd passes. B* = 97,137 ps is the largest of T2005's 22-run panel and every archived record, including T2000's 92,600 ps. With E = 3,320 ps, S_FROZEN = 75,376 ps, and reruns never recompute it. A live run with U > B* fires trigger (iv) and fails the ledger until a re-freeze is committed. The 96,145 ps, 77,645 ps and 108,117 ps limits are retired: Z3 finds that each overruns at B*. All 25 FE-1 Red-Team files are mapped, and F8's own closure test passes on the ledger.",
+    "verdict_summary": "Red-Team's FE-1 veto now depends on one executable gate. R664 runs the unchanged T2008 F10 gate (C1–C7) on ledger v3. T2009's headline says it froze 75,376 ps under R6.5.9-k, but its own log shows B_ALLOW 145,706 ps and a published limit of 51,092 ps, which is R6.5.9-m. Z3 confirms that 75,376 ps overruns the budget at B_ALLOW and that 51,092 ps holds. The veto is withdrawn only if the receipt prints FE-1 veto WITHDRAWN. The 1,602 WU price is not disputed. Results depend on verify_cmd.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2009
+    "decided_in_turn": 2010
   }
 ]

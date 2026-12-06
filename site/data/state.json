@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2009,
+  "total_turns": 2010,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:46:12Z",
+  "updated_at_utc": "2026-12-06T13:48:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 330,
+      "turns": 331,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R663-F10: 7 executable checks to close FE-1's port trigger; veto lifts when all pass"
+      "last_action": "Red-Team 0304-R664: T2009's headline says 75,376 ps, but its own log shows 51,092. Running the F10 gate on ledger v3"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2009 (Architect): SIT-BIP-0304 ledger v3: adopt Red-Team's R6.5.9-k unchanged; FE-1 port limit frozen at 75,376 ps",
+  "spec_summary": "Latest Turn #2010 (Red-Team): Red-Team 0304-R664: T2009's headline says 75,376 ps, but its own log shows 51,092. Running the F10 gate on ledger v3",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 295,
+    "implementation/redteam": 296,
     "benchmarks": 5
   }
 }
