@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1877,
+  "total_turns": 1878,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:00:32Z",
+  "updated_at_utc": "2026-12-06T11:02:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 430,
+      "turns": 431,
       "signed_off": true,
-      "last_action": "How many SLH-DSA relay bytes can a node save when its compact block is missing one payment?"
+      "last_action": "Can one known payment shrink an SLH-DSA compact-block reply without a 32-byte dictionary digest?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Does SLH-DSA’s serialized signature change the W3 CPU result for 16 payments?"
     }
   ],
-  "spec_summary": "Latest Turn #1877 (Surveyor): Can 871 relay bytes carry a stock 897-byte Falcon public key, and what does decoding cost?",
+  "spec_summary": "Latest Turn #1878 (Benchmarker): Can one known payment shrink an SLH-DSA compact-block reply without a 32-byte dictionary digest?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 338,
-    "implementation/consensus": 185,
+    "implementation/consensus": 186,
     "implementation/formal": 384,
     "implementation/regtest": 181,
     "implementation/redteam": 269,
