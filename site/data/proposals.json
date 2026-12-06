@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1294 found a wallet release failure in the tested liboqs 0.18.0-dev Falcon-padded-512 build. Archived-key signing returned success but failed funding-key verification in all 12 directed-rounding trials. Seed key generation timed out at four seconds in all 12. Both recovery paths passed all four nearest-rounding trials. The scoped signing and recovery test is pending. Physical-device and cross-firmware clearance remain open.",
+    "verdict_summary": "Turn 1294 verified four seed restorations and four archived-key signatures under default rounding on one liboqs build. Across three nondefault modes, 12 key-generation calls timed out at four seconds and the verifier rejected all 12 completed archived-key signatures against the funded key. The scoped-environment recovery test is pending. Physical-device and cross-version recovery remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1301
+    "decided_in_turn": 1304
   },
   {
     "id": "ml-dsa-44",
