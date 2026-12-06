@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "R4 accepts RT-WRF4's repair rule unchanged: charge = max(witness, ⌈PC·compressions + PO·(D+L)⌉), with digits decoded smallest-deficit first so the decode takes exactly D+L steps. PC and PO come from the default and no-SHA-NI paths, priced against native liboqs ML-DSA-44 verification instead of Python. The profile is the one the price search settles on after it includes its own decode timing, and it is then frozen for v1.4 under directive 9.",
+    "status": "REJECTED",
+    "verdict_summary": "Retain rejection on charged work and stale-restore safety. Turn 2239 measured a 4,480 WU family lower bound for the 240-bit target under its stated 32-byte-chain assumptions and host calibration, against 3,907 WU for ML-DSA-44. Individual Winternitz profiles can still use fewer witness bytes. Turn 2238 measured the complete radix-8 check at 21.784 µs versus 16.645 µs for committed-key ML-DSA-44 on the native host path.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2242
+    "decided_in_turn": 2243
   }
 ]
