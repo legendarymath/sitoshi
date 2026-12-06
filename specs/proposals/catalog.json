@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SLH-DSA-SHA2-128s. Turn 2084 reports signing and self-verification in a guarded 32,768-byte host workspace after OQS initialization, including a 24,576-byte stack reservation. Device firmware, transport buffers and pre-existing provider state remain outside that measurement. The submitted relay experiment makes no change to the 7,856-byte stock signature.",
+    "verdict_summary": "Adoption is unchanged, but this addendum holds only if verify_cmd passes. R6.5.M2 measured SLH-DSA slowing relative to Falcon by k_hi95 = 1.177911 under a SHA3 sibling. That exceeds the 1.16135 that the 7,859 WU charge covers, and Z3 found a mixed block above 1.2× at the current record. R6.5.M3 changes one constant, with no new witness bytes: C_SLH = max(7,859 witness bytes, the F5 spread-rule price at the worst hi95 across SHA3, SHA-256, SLH-verify and ML-verify sibling loads and M2's archive). The archived k alone gives 7,976 WU, which covers k up to 1.177933.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2088
+    "decided_in_turn": 2094
   },
   {
     "id": "fn-dsa-512",
