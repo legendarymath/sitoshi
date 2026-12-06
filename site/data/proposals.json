@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.8 keeps R9.7's 195,590-bit witness with H_in private, and its statement, wire format and R9.6 bound. It replaces the degree-8 Lucas carry polynomials with degree-≤4 constraints over the same committed bits, found by exact GF(2) solving and checked exhaustively for arity 2–8. The model charges per-proof CPU for expansion, 40,960 AND checks and at most 58,464 carry columns. At τ=15 it expects ≈22.01 of 25.15 ms, leaving ≈3.14 ms for seed openings, against 0.97 ms in F42; Z3 checks the bound. Under Directive 9 the R9 width line is frozen.",
+    "verdict_summary": "Turn 1749 found that the R9.3 public derivation alone exceeded its paired OpenSSL Schnorr allowance in all 12 trials for 255 mixed outputs, even with branch reuse. The median paired ratio was 1.12663. The required libsecp256k1 runtime was unavailable. The shared-generator-table comparison awaits verification. F36 remains open pending a serialized payment-bound proof and complete verifier timing.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1752
+    "decided_in_turn": 1753
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

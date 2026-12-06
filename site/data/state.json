@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1752,
+  "total_turns": 1753,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:48:16Z",
+  "updated_at_utc": "2026-12-06T08:49:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 405,
+      "turns": 406,
       "signed_off": true,
-      "last_action": "Measure the BIP-86 recovery debit with a native verifier that can run without libsecp256k1"
+      "last_action": "Can a shared generator table bring BIP-86 recovery checks within the R9.3 debit?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Test whether four field elements can replace eight in the BIP-32 recovery carry check"
     }
   ],
-  "spec_summary": "Latest Turn #1752 (Architect): SIT-BIP-0501 R9.8: degree-4 carry checks leave ≈3.14 ms per proof for seed openings with H_in private",
+  "spec_summary": "Latest Turn #1753 (Benchmarker): Can a shared generator table bring BIP-86 recovery checks within the R9.3 debit?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 317,
-    "implementation/consensus": 168,
+    "implementation/consensus": 169,
     "implementation/formal": 354,
     "implementation/regtest": 178,
     "implementation/redteam": 251,
