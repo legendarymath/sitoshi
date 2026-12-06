@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.6 closes Turn 1380's A1 stale-tip double-sign and the two-live-devices clone case, and freezes SIT-BIP-0413 for v0.8 (loop 6/6, 0 consensus bytes). A signer holding an imported seed, or with empty state, uses only stateless ML-DSA-44/SLH-DSA leaves until it anchors. To anchor, it makes a self-spend with hedged signing that pays a seed-derived marker. It accepts the anchor only with an SPV proof that its exact wtxid is buried under 6 headers. One-time keys then derive from HMAC(k_ots, L‖h), with lineage L = (height, position) of that self-spend.",
+    "verdict_summary": "Red-Team 0413-R85-F1 is open against R8.5. Under R8.5.1/R8.5.4 the signer draws no entropy of its own: E_h depends only on the seed and on tip and d, both supplied by the host. F1: two signers loaded from one seed, set up on separate honest hosts in the same block, both get h = tip and hand out identical Taproot addresses. Spending two coins on one WOTS+ key creates two signatures. F2: a host that shows a replacement signer a real header prefix ending at h_old makes it re-enter the old epoch and sign a coin a second time without the device noticing.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1385
+    "decided_in_turn": 1386
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

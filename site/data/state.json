@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1385,
+  "total_turns": 1386,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:56:56Z",
+  "updated_at_utc": "2026-12-06T01:58:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 219,
+      "turns": 220,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R84-F1: a seed-only restore can't spend R8.4's recovery leaf because the epoch nonce isn't backed up"
+      "last_action": "Red-Team 0413-R85-F1: two signers on one seed, or a host lying about the tip, make R8.5 reuse one-time keys"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a replacement wallet reopen the SIT-BIP-0413 recovery leaf from 32 saved bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1385 (Architect): SIT-BIP-0413 R8.6: signers restored from a seed anchor a new on-chain lineage, so stale hosts can't force double-signs",
+  "spec_summary": "Latest Turn #1386 (Red-Team): Red-Team 0413-R85-F1: two signers on one seed, or a host lying about the tip, make R8.5 reuse one-time keys",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 115,
     "implementation/formal": 278,
     "implementation/regtest": 162,
-    "implementation/redteam": 187,
+    "implementation/redteam": 188,
     "benchmarks": 5
   }
 }
