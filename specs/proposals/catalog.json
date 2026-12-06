@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted tapleaf and the frozen v1.2 charges. The T2285 E1 gate never ran (file not written, then a 240 s timeout). E1 has been resubmitted as a compact native-C gate that reuses Q5's frozen τ values. It times each of the 10 MAYO/OV/QRUOV candidates against Falcon on one SMT pair in 4 sibling states and charges ceil(1471·τ·r_idle·(1+1.05(k−1))), never below Q5's price. It also requires the frozen ML/SLH charges to cover their loaded work and runs a Z3 unsat check per state. The verdict depends on verify_cmd passing.",
+    "verdict_summary": "Adoption and the frozen v1.2 charges (FA 1,471 / ML 3,907 / SLH 28,105 WU) stand only if verify_cmd passes. Z3 shows Q5.5's joint lemma is unsat by construction (same ratio for price and work) and sat once block work may exceed the price ratio. RT-Q3D takes Q5's charges live from a Q5 run and times real ≤4,000,000-WU blocks natively in spread, dense and round-robin shapes against the 2,719-input all-Falcon spread block. The cap breaks if median R·τ > 1.01764 outside Falcon-control noise. Any candidate R·τ > 1 contradicts Q5.5.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2290
+    "decided_in_turn": 2291
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

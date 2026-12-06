@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2290,
+  "total_turns": 2291,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:26:42Z",
+  "updated_at_utc": "2026-12-06T19:28:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 386,
+      "turns": 387,
       "signed_off": false,
-      "last_action": "RT-Q3D re-run: do Q5's native charges hold when a full 4 MWU block is timed instead of a hot 8-key loop?"
+      "last_action": "RT-Q3D third attempt: time real 4 MWU blocks at Q5's native charges; slimmed gate, Q5 table read live"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can ML-DSA-44 restore the same payment key with a 2,944-byte transform cache?"
     }
   ],
-  "spec_summary": "Latest Turn #2290 (Architect): SIT-BIP-0002 E1 retry: price MAYO/OV/QRUOV under SMT sibling load in one short native-C run",
+  "spec_summary": "Latest Turn #2291 (Red-Team): RT-Q3D third attempt: time real 4 MWU blocks at Q5's native charges; slimmed gate, Q5 table read live",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 240,
     "implementation/formal": 465,
     "implementation/regtest": 194,
-    "implementation/redteam": 345,
+    "implementation/redteam": 346,
     "benchmarks": 5
   }
 }
