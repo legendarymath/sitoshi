@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team does not clear R8.1. Finding R81-F1: clause (ii) locks only after the final parent is signed. An earlier signed version can be rebroadcast after the final parent expires and then mined, which strands every one-time child; this covers both an RBF predecessor and a send abandoned before the lock, under hash types 0x00 and 0x01. R8.1 accepts these parents on every flag. Finding R81-F2: R8.1's own fixture parent has no output it can bump with CPFP without reusing a one-time key. Proposed W-OTS-TXIDFIX-3 adds (v) a per-input signing journal and (vi) a 330-sat P2TR anchor output (+172 WU).",
+    "verdict_summary": "Turn 1340 verified that R8.1 admitted all 24 tested parents with an earlier signed version and stranded 48 one-time children. The proposed journal and anchor checks excluded all 24. Across 443,523 modeled chains, every chain admitted by the candidate also satisfied R8.1. The R8.1 fixture had zero independently bumpable outputs across 12 cases. R81-F1 and R81-F2 remain open pending review of the revised wallet rule.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1340
+    "decided_in_turn": 1344
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
