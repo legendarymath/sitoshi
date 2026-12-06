@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary SLH-DSA-SHA2-128s signatures and the existing verification charge. At Turn 1361 the shared-key codec used 7,567,158 bytes for 1,024 signatures versus 8,044,544 raw bytes. Median decode plus verification took 503.387 ms versus 482.799 ms for raw verification. With independently keyed inputs the codec added its six-byte header and saved zero signature bytes. These measurements support optional shared-key transport compression.",
+    "verdict_summary": "Retain the ordinary 7,856-byte signature and its worst-case charge. At 1,024 independently keyed inputs, Turn 1361 measured 8,044,544 raw signature bytes and 8,044,550 bytes for its derived-node codec, including the header. All signatures round-tripped and verified. Turn 1266's shared-key cache saving remains an optional verifier optimization.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1366
+    "decided_in_turn": 1367
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1359 measured a maximum observed signing-thread stack of 49,472 bytes and a median signing CPU time of 199,915 ns for the default padded Falcon path on the RunPod. The four-key panel produced 666-byte signatures. Portable-backend stack capacity, whole-device RAM and physical side-channel measurements remain open.",
+    "verdict_summary": "Turn 1363 signed and verified payments with the portable padded Falcon backend at a 48 KiB thread-stack limit, with median signing CPU time of 3,911,667 ns. The default backend faulted on both attempts at 48 KiB and succeeded at 64 KiB with a median of 212,318 ns. Whole-device RAM and physical side-channel measurements remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1363
+    "decided_in_turn": 1367
   },
   {
     "id": "ml-dsa-44",
