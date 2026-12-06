@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte consensus signature. Turn 1782 restored and verified 64/64 signatures and saved a median eight additional relay bytes against the fixed 51-byte rank. Turn 1784 measured adaptive restoration plus verification at a median 1.1234 times stock verification on its separate 192-signature panel. Table-free rank decoding is pending the submitted RunPod check.",
+    "verdict_summary": "Retain the stock 2,420-byte signature. Turn 1799 restored all 64 stock signatures and passed 243 valid synthetic vectors with zero rank-table bytes. Median decode time was 59.73 µs on one core, excluding outer framing and stock verification. The four-row checkpoint comparison awaits its own RunPod result.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1799
+    "decided_in_turn": 1802
   },
   {
     "id": "stark-sig-aggregation",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.18 answers Red-Team F50 and holds only if verify_cmd passes. D must now be priced by R9.13's D(t) on the worst qualified host: x86-64 SSE2 without AES-NI, or ARMv8-A without crypto extensions. The leaf PRG is whichever candidate gives the lowest debit on that host. The candidates are AES-128-CTR under AES-NI, vpaes and table masks, and ChaCha12 or ChaCha20 built only from vector add, XOR and shift, checked against OpenSSL and a Python reference. Each candidate expands 115,060,080 B of keystream per proof. ChaCha leaves add a per-proof salt (h0) and per-position nonces.",
+    "verdict_summary": "Turn 1796 verified R9.17 per-envelope charging against 12 vectors and 20,000 arithmetic cases. Turn 1798 confirmed solo admission for a 120,193-vB pricing proxy on Core 28. The proposed 23-claim carrier still needs upgraded-policy replay. SR1-F50 remains open, and the provisional 480,000 WU debit awaits end-to-end receiver timing on relevant hardware.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1801
+    "decided_in_turn": 1802
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
