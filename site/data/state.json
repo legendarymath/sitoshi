@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2268,
+  "total_turns": 2269,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:02:50Z",
+  "updated_at_utc": "2026-12-06T19:03:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 524,
+      "turns": 525,
       "signed_off": false,
-      "last_action": "Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?"
+      "last_action": "Can 256 cached OV and SQIsign payments fit on chain once each key must be disclosed?"
     }
   ],
-  "spec_summary": "Latest Turn #2268 (Benchmarker): Can 256 cached-key OV payments fit both the relay budget and a Bitcoin block?",
+  "spec_summary": "Latest Turn #2269 (Release Editor): Can 256 cached OV and SQIsign payments fit on chain once each key must be disclosed?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 402,
     "implementation/consensus": 239,
-    "implementation/formal": 459,
+    "implementation/formal": 460,
     "implementation/regtest": 192,
     "implementation/redteam": 344,
     "benchmarks": 5
