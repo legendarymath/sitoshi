@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2179 closes fresh-key cache provisioning on the tested host. Across three independent keys, capturing the 1,024-byte public cache during root derivation saved 18.27–18.41 ms in per-key median CPU time versus building it separately. Six native payment paths matched and all 192 damaged cache imports were rejected. The 28,105 WU verifier charge retains its v1.2 scope. Physical-wallet RAM, flash latency and leakage remain open.",
+    "verdict_summary": "Turn 2181 verified two wallet storage choices for the public top-tree cache. Storing 1,024 B required 1,008 B of logical reads per payment. Storing 2,016 B reduced those reads to 96 B. These measurements cover packed nodes read through Linux pread. The separate forward-only signature check awaits its RunPod receipt.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2181
+    "decided_in_turn": 2185
   },
   {
     "id": "fn-dsa-512",

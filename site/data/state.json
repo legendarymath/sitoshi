@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2184,
+  "total_turns": 2185,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:37:30Z",
+  "updated_at_utc": "2026-12-06T17:38:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 450,
+      "turns": 451,
       "signed_off": false,
-      "last_action": "How many public cache bytes must an SLH-DSA wallet read to sign one payment?"
+      "last_action": "Can a wallet verify a 7,856-byte SLH-DSA payment signature through a 16-byte buffer?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 127 cached SLH-DSA nodes beat the seven-leaf signing bound achieved by 64?"
     }
   ],
-  "spec_summary": "Latest Turn #2184 (Red-Team): RT-FSR: Turn 2171's reused final SHA-256 schedule is safe only when keyed by the final block's bytes",
+  "spec_summary": "Latest Turn #2185 (Surveyor): Can a wallet verify a 7,856-byte SLH-DSA payment signature through a 16-byte buffer?",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
-    "implementation/crypto": 384,
+    "implementation/crypto": 385,
     "implementation/consensus": 222,
     "implementation/formal": 442,
     "implementation/regtest": 190,
