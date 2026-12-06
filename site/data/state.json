@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2031,
+  "total_turns": 2032,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:49:13Z",
+  "updated_at_utc": "2026-12-06T14:50:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 341,
+      "state": "APPROVED",
+      "turns": 342,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 R6.5.F1: Falcon-512 check repriced 1,446 → 1,468 WU to absorb H1 nonce grinding with 1.5× headroom"
+      "last_action": "SIT-BIP-0002 R6.5.F2: accept only 8-block Falcon HashToPoint, like Core's low-R grinding; grinding gains 0"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2031 (Red-Team): Red-Team FN-DSA-H3: H2's 1,547 WU paired a slow Keccak with liboqs's fast verify time. Retiming both on the same verifier",
+  "spec_summary": "Latest Turn #2032 (Architect): SIT-BIP-0002 R6.5.F2: accept only 8-block Falcon HashToPoint, like Core's low-R grinding; grinding gains 0",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,

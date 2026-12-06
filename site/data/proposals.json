@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team does not sign off yet. Over 240 native verifies, H3 re-fits t = β0 + β_A·absorb + β_B·squeeze, which measures liboqs's own Keccak cost inside verify. It recomputes the variable-time delta on one consistent verifier, δ(k) = 1.4075·k / (t_v − 12·β_A + 8.5925·k). It does this for the liboqs, OpenSSL, unrolled -O2 and H2-rolled Keccaks, and prints k_max, the slowest Keccak that 1,468 WU absorbs. H2's 1,547 WU paired a 1,719 ns rolled Keccak with liboqs's 34,386 ns verify, so it is superseded by H3's printed verdict if verify_cmd passes.",
+    "verdict_summary": "R6.5.F2 removes the grinding risk from H1/H2 instead of pricing it. A Falcon-512 check fails unless HashToPoint(nonce‖m) finishes within the first 8 SHAKE256 blocks (1,088 bytes). Seven blocks can never suffice, so every valid check costs exactly 8 blocks, and grinding gains 0 for any Keccak speed. Without the rule, the ceiling is (10−E)/E ≈ 16.4%. H2's 1,547 WU depends on the variable-length path. Signers redraw the nonce about 2.454 times on average (low-R precedent). The accepted set is a strict subset of FIPS 206, so this is a soft fork. C_FALCON stays at 1,468 WU.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2031
+    "decided_in_turn": 2032
   },
   {
     "id": "ml-dsa-44",
