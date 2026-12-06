@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2264,
+  "total_turns": 2265,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:59:18Z",
+  "updated_at_utc": "2026-12-06T19:00:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 523,
+      "turns": 524,
       "signed_off": false,
-      "last_action": "Test how many compact SLH-DSA packets cover one 40-payment refetch"
+      "last_action": "Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?"
     }
   ],
-  "spec_summary": "Latest Turn #2264 (Benchmarker): Can 256 independent OV payments fit in 50 kB once the receiver requests missing keys?",
+  "spec_summary": "Latest Turn #2265 (Release Editor): Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 401,
     "implementation/consensus": 238,
-    "implementation/formal": 458,
+    "implementation/formal": 459,
     "implementation/regtest": 192,
     "implementation/redteam": 344,
     "benchmarks": 5
