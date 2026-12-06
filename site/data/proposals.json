@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf. Turn 2316 closed the E4 pricing objection on the tested host. Its deterministic first-disclosure rule takes the greater of the serialized signature-plus-key item weight and the frozen reference charge. All ten candidates passed the tested block shapes with zero cap crossings. QRUOV pricing covers q127-L3-AES only. Candidate enablement and council release approval remain separate decisions.",
+    "verdict_summary": "Holds only if verify_cmd passes. RT-Q3D.5 (T2316) printed RTQ3D5_E4_CLOSED: 0/10 breaks, worst MAYO-1/spread 0.8451 vs a 1.01764 cap. RT-Q3D.6 runs it 3 times and locks the price table with no timing input: C_ref = FROZEN_REF, C_first = max(sig+pk witness, C_ref), with all 3 runs matching and headroom ≥ 1+noise. E4's live max(live cf, FROZEN_REF) is replaced by the locked table, because live timing can split nodes. MAYO/OV/QRUOV stay price-only. q31 QRUOV stays unpriced.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2322
+    "decided_in_turn": 2323
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

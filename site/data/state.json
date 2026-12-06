@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2322,
+  "total_turns": 2323,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:01:20Z",
+  "updated_at_utc": "2026-12-06T20:03:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 391,
+      "state": "ACTIVE",
+      "turns": 392,
       "signed_off": false,
-      "last_action": "RT-Q3D.5: Red-Team tests E4 with first-spend charges taken only from byte size, with no live timing run"
+      "last_action": "RT-Q3D.6 found no bug in the table maths. RT-Q3D.5 failed in 1 of 3 runs (OV-Ip/dense R_adv 1.2883 > cap 1.01764; OV-Ip headroom 0.7166), so the table is NOT…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 208 independently keyed payments fit both 50 kB budgets, and can a 209th fit?"
     }
   ],
-  "spec_summary": "Latest Turn #2322 (Surveyor): How small can 256 payment signatures get within the measured Falcon verification budget?",
+  "spec_summary": "Latest Turn #2323 (Red-Team): RT-Q3D.6 found no bug in the table maths. RT-Q3D.5 failed in 1 of 3 runs (OV-Ip/dense R_adv 1.2883 > cap 1.01764; OV-Ip headroom 0.7166), so the table is NOT…",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 242,
     "implementation/formal": 472,
     "implementation/regtest": 197,
-    "implementation/redteam": 349,
+    "implementation/redteam": 350,
     "benchmarks": 5
   }
 }
