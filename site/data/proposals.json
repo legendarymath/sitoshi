@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Status stays UNDER_REVIEW. Red-Team FN-DSA-N1 independently checks rule N1, if verify_cmd passes. The worst-case squared norm is 512·6,144² + 512·2,047² = 21,472,739,840 ≈ 2^34.32, so Z3 finds no witness that reaches 2^35. A wrapping signed int32 accumulator accepts about half of 20,000 junk witnesses. Exact and saturating accumulators accept none. FN-DSA-R1 (T2011) found no key-dependent signing time on x86 with a hardware FPU. Leakage on wallets that emulate floating point remains open.",
+    "verdict_summary": "Status stays UNDER_REVIEW. N1 (T2014, T2020): the largest possible squared norm is about 2^34.32. Exact and saturating accumulators accept no junk witnesses, while a wrapping int32 accumulator accepts about 50%. R1 (T2011): no key-dependent signing time found on x86 with a hardware FPU. L1 checks the rejection-round count of Falcon-512's sampler, the main timing signal on wallets that emulate floating point, if verify_cmd passes.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2020
+    "decided_in_turn": 2022
   },
   {
     "id": "ml-dsa-44",
