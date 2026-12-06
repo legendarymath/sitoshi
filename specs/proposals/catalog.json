@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU), and W8/W9's 16-key caches remain the §6 cache rule. Two implementation rules apply if RT-FSR's verify_cmd passes. First, a verifier that shares a TapSighash prefix must key it by (hash_type, spend_type) (RT-SPX). Second, a verifier that reuses a final SHA-256 schedule may do so only when the 64 padded final-block bytes are equal (RT-FSR). Keying by (leaf, codesep), even with hash_type and spend_type added, gives wrong digests on mixed inputs and splits consensus.",
+    "verdict_summary": "Turn 2186 matched all 10,180 reference digests with W10. Turn 2187 measured median cached-to-baseline CPU ratios of 0.798 for 28 mixed inputs, 0.733 for 112 mixed inputs, and 1.045 for one DEFAULT input. These measurements cover TapSighash computation on the tested CPU. The frozen verifier charges stand.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2189
+    "decided_in_turn": 2191
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
