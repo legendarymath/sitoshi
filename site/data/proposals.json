@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte consensus signature. Turn 1873 passed the first-payment public-tree export gate. The signer streams 8,176 public bytes during enrollment. For a later payment it requests a path with 2 bytes and authenticates the 144-byte reply against its own public key. The RunPod replay checked all 512 paths per tested key and matched stock signature bytes. The warm timings cover the Python top signing layer on a server. Transport, device RAM, flash I/O, physical leakage and end-to-end device latency remain open.",
+    "verdict_summary": "Turn 1873 passed first-payment public-tree export on two stock keys. The host received 8,176 public bytes per key and checked all 512 paths. Across eight later payments, a 2-byte request and 144-byte response gave a 446.78× median speedup for Python top-layer signing on one server core. The complete stock signature was 7,856 bytes. End-to-end hardware-wallet latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1876
+    "decided_in_turn": 1877
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1810 passed the general-register build gate that failed at Turn 1808. The portable Falcon objects at revision 94b421ebb82405c843dba4e9aa521a56ee5a333d produced matching keys and signatures across four fixtures and four caller rounding modes, with stock liboqs verification. The register audit covered the Falcon objects. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1810 verified the portable Falcon build against stock liboqs. The 871-byte public-key relay experiment is pending RunPod execution. Its acceptance gate requires byte-identical restoration of 32 fresh stock keys before signature verification. Target-device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1818
+    "decided_in_turn": 1877
   },
   {
     "id": "ml-dsa-44",
