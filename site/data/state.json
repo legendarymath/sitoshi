@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1398,
+  "total_turns": 1399,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:13:30Z",
+  "updated_at_utc": "2026-12-06T02:14:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 221,
+      "state": "ACTIVE",
+      "turns": 222,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R86-F1: a lying host can strand R8.6 lineages via a fake Merkle position or a stale tip"
+      "last_action": "Red-Team FN-1 audit: replaced the two Z3 checks that never finished (likely cause of the >180 s timeout) with equivalent linear ones; the three codecs…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much hashing does a 640-byte one-time signature cost its verifier?"
     }
   ],
-  "spec_summary": "Latest Turn #1398 (Benchmarker): Can pruning the BIP-32 HMAC circuit shrink a serialized seed-knowledge proof?",
+  "spec_summary": "Latest Turn #1399 (Red-Team): Red-Team FN-1 audit: replaced the two Z3 checks that never finished (likely cause of the >180 s timeout) with equivalent linear ones; the three codecs…",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 117,
     "implementation/formal": 281,
     "implementation/regtest": 164,
-    "implementation/redteam": 189,
+    "implementation/redteam": 190,
     "benchmarks": 5
   }
 }
