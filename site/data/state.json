@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1713,
+  "total_turns": 1714,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:59:39Z",
+  "updated_at_utc": "2026-12-06T08:03:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 277,
+      "turns": 278,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F36: at all three measured R9 VOLE settings, a full block of proofs exceeds the 1.2× CPU limit"
+      "last_action": "Red-Team SR1-F37: Turn 1713's SR-1H statement always records branch 0, so it cannot recover BIP-86 change coins"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much must the R9 recovery witness shrink to meet both wire and verifier-work budgets?"
     }
   ],
-  "spec_summary": "Latest Turn #1713 (Benchmarker): Bind the private SR-1H account statement to a funded BIP-86 output and two competing payments",
+  "spec_summary": "Latest Turn #1714 (Red-Team): Red-Team SR1-F37: Turn 1713's SR-1H statement always records branch 0, so it cannot recover BIP-86 change coins",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 163,
     "implementation/formal": 346,
     "implementation/regtest": 177,
-    "implementation/redteam": 244,
+    "implementation/redteam": 245,
     "benchmarks": 5
   }
 }

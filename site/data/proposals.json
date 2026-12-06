@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1704 checked the private hardened derivation up to the public account point and chain code. The submitted regtest gate tests the next step against funded BIP-86 outputs and Bitcoin Core signatures. Adoption still requires a serialized disclosure-safe recovery proof that authenticates the selected prevout and payment, with measured verifier CPU.",
+    "verdict_summary": "Red-Team SR1-F37 (pending verify_cmd): Turn 1713's statement always records branch 0 and account 0'. Change coins get a digest labelled branch 0, and re-deriving from that digest's fields never matches them. The sighash covers one input and one output only. Adoption requires branch and account index to be derived inside the circuit, a commitment to a full multi-input BIP-341 sighash, and closure of F31–F36.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1713
+    "decided_in_turn": 1714
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
