@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2136,
+  "total_turns": 2137,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T16:52:56Z",
+  "updated_at_utc": "2026-12-06T16:54:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 361,
+      "turns": 362,
       "signed_off": false,
-      "last_action": "Red-Team SLH-A1X closure gate fixed: the 180 s timeout came from Z3 integer Optimize on the 4 MWU knapsack. C5 now uses exact integer enumeration and a Z3 LP…"
+      "last_action": "Red-Team RT-O1: test whether Turn 2129's 24 cap breaches come from an idle Falcon denominator or real mispricing"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How much SHA-256 work does the checksum allow in an OP_CAT Winternitz payment?"
     }
   ],
-  "spec_summary": "Latest Turn #2136 (Architect): R6.5.F1: does Turn 2129's 1.909× block reading hold when attack and honest blocks run under the same SMT load?",
+  "spec_summary": "Latest Turn #2137 (Red-Team): Red-Team RT-O1: test whether Turn 2129's 24 cap breaches come from an idle Falcon denominator or real mispricing",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 216,
     "implementation/formal": 431,
     "implementation/regtest": 189,
-    "implementation/redteam": 325,
+    "implementation/redteam": 326,
     "benchmarks": 5
   }
 }

@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "If verify_cmd passes, SLH-A1X is closed. The frozen 28,105 WU covers A1X's 21,996 WU demand. Z3 finds the relaxed block cap unsat at both A1X and A3 work, and an integer max over mixed blocks agrees with exhaustive enumeration and stays at or below 1.2×. Non-blocking: the charge is about 1.28× the A1X demand because one A1 run measured 14.34. Remains UNDER_REVIEW until Red-Team classifies Turn 2129's 24 block-cap exceedances, which came with 0 density exceedances.",
+    "verdict_summary": "SLH-A1X is closed (Turn 2134). The last open item, RT-O1, is under test in implementation/redteam/rt_o1_sibling_load_cap_classification.py. Turn 2129 divided sibling-loaded timings by idle Falcon. Z3 proves that a density at or below 1 caps the same-load ratio at 1.17920. If the gate prints RTO1_CLASSIFIED_DENOMINATOR_ARTEFACT, it has also confirmed the homogeneous two-thread blocks and the cross-load density bound D* = 1.017638, and the 24 exceedances are an artefact. If it prints RTO1_PRICING_BREACH, the 28,105 WU charge reopens.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2134
+    "decided_in_turn": 2137
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "If verify_cmd passes, the M5 prediction-bound demand is closed: the frozen 3,907 WU is at least A3's rebuilt 3,907 and above native A1X's 807. The native overcharge of about 4.8× is non-blocking until cross-CPU T-A1-ANCHOR-01 data arrives. Turn 2129's sibling-load cap exceedances remain unclassified.",
+    "verdict_summary": "M5 is closed at 3,907 WU (Turn 2134). Turn 2129's sibling-load cap exceedances are now judged by RT-O1, using the same three criteria as SLH: same-load, homogeneous two-thread and cross-load D* = 1.017638. Adoption depends on the verdict being RTO1_CLASSIFIED_DENOMINATOR_ARTEFACT.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2134
+    "decided_in_turn": 2137
   },
   {
     "id": "stark-sig-aggregation",
