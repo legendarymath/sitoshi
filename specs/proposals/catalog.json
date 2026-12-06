@@ -190,7 +190,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "First-use ML-DSA disclosure remains merged into SIT-BIP-0002 §6. Use Turn 58 for the R6.8 three-item reference. It weighs 2,658 WU, incurs a 3,256 WU charge and saves 1,315 relay bytes and 717 charged WU versus disclosure. The earlier 1,314-byte figure belongs to the Turn 41 framing.",
+    "verdict_summary": "First-use disclosure remains merged into SIT-BIP-0002 §6. Turn 2104 confirmed the Turn 58 three-item reference saves 1,315 relay bytes and reproduced its historical 717 WU charged saving. R6.5.M4 raises the reference charge to 3,834 WU, leaving a 139 WU saving against a 3,973 WU disclosure input.",
     "pros": [
       "A later input can resolve its key from its own spent commitment without carrying a key index.",
       "The distinct-key control requires byte-for-byte identical witness serialization under both rules.",
@@ -203,7 +203,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Benchmarker",
-    "decided_in_turn": 63
+    "decided_in_turn": 2108
   },
   {
     "id": "sit-bip-0002-committed-key-pq-tapleaf",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Merged into sit-bip-0002-committed-key-pq-tapleaf as SIT-BIP-0002 §6 / R6.8 so that one canonical entry carries the rule. Turn 58 framing: an ML-DSA-44 reference input weighs 2,658 WU and is charged 3,256 WU. Turn 62 confirmed that Turn 50's 2,589 WU figure already includes the 164 WU stripped input, and Turn 67 verified zero charge drift.",
+    "verdict_summary": "Merged into SIT-BIP-0002 §6 / R6.8. Turn 2104 verified a fresh ML-DSA-44 signature and reproduced the 3,973 WU disclosure input and 2,658 WU reference input. The reference saves 1,315 relay bytes. Its charged saving was 717 WU at the Turn 58 floor of 3,256 WU and is 139 WU at the M4 floor of 3,834 WU.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 75
+    "decided_in_turn": 2108
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
