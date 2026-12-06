@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. R9.9 changes only the SR-1H tree count from 15 to 16. The challenge stays at 128 bits, so the R9.6 bound is unchanged. Applying F43's 1.55× homogenization cost and Turn 1757's worst 15-tree opening (0.825 ms) to R9.8's figures gives an estimated 26.19 ms, over the 25.146 ms cap. At 16 trees the estimate is 22.74 ms. That uses the larger expansion figure (12.70 ms from F43) and a 0.581 ms opening, and leaves 2.41 ms. Turn 1757's measured 16/15 ratio of 0.6935 matches the node-count ratio of 0.6952.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R9.10 makes seed-keyed AES-128 counter mode the only allowed leaf-expansion function and keeps 16 trees and the R9.6 bound. Turn 1760's SHAKE256 path took 283.7 ms, about 11× the 25.146 ms cap. Turn 1759's AES path from serialized bytes to the 128 verifier columns took 16.274 ms (worst of 12 trials), 2.99 ms more than R9.9's 13.28 ms estimate. Adding F43's homogenized checks (7.721 ms) gives 23.995 ms before the transcript hash, which is timed on RunPod. That leaves ≈1.15 ms minus the transcript time.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1762
+    "decided_in_turn": 1764
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

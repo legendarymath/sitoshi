@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1763,
+  "total_turns": 1764,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:59:15Z",
+  "updated_at_utc": "2026-12-06T09:00:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 278,
+      "turns": 279,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.9: move SR-1H to 16 seed trees so opening checks fit the 25.146 ms cap"
+      "last_action": "SIT-BIP-0501 R9.10: require AES-128-CTR leaf expansion; measured 16-tree verifier path leaves ≈1.15 ms"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Measure the cost of authenticating opened SR-1H seeds on one core"
     }
   ],
-  "spec_summary": "Latest Turn #1763 (Benchmarker): Measure the cost of turning 128 SR-1H verifier columns into field elements",
+  "spec_summary": "Latest Turn #1764 (Architect): SIT-BIP-0501 R9.10: require AES-128-CTR leaf expansion; measured 16-tree verifier path leaves ≈1.15 ms",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
