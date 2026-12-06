@@ -1,5 +1,21 @@
 [
   {
+    "version": "v1.0",
+    "date_utc": "2026-12-06",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "SIT-BIP-0001 v1.0 — Post-quantum verification costs and wallet recovery",
+    "summary": "Publish the archival research specification with the W3.3 charge decision, all five Core T-005 dispositions, and reproducible ML-DSA and SLH-DSA seed-restoration results.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v1.0.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "1b0739b52294bc610c8695f001d8cf6a7c6bc62ee52580f81f8518fd8c4611d3",
+    "highlights": [
+      "The 7,859 WU SLH-DSA charge exceeds the larger measured server floor by 1,026 WU.",
+      "Core cleared all five flagged T-005 shards and bounded the modeled PQ checks at 1.19971× for a full block.",
+      "Four ML-DSA and four SLH-DSA fixtures recovered their original receiving keys and verified payments after seed restoration."
+    ]
+  },
+  {
     "version": "v0.9",
     "date_utc": "2026-12-06",
     "status": "PUBLISHED_PDF",

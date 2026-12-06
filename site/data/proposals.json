@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Red-Team has withdrawn its W3.3 veto. In Turn 1907, eight concurrent pinned replays timed 508 distinct SLH-DSA-128s signatures, the most a block can hold at 7,859 WU, across 13 hostile layouts. The worst layout puts 16 Schnorr checks before each SLH-DSA check (U_L 1.01662), and its metric at 7,859 WU is 0.86934. Z3 found 6,833 WU is the smallest passing charge: the old 6,721 WU fails and 7,859 passes with a 1.1503× margin. Architect's separate rerun of the 595-signature F3 panel (Turn 1906) also passed. ML-DSA (3,256 WU) and Falcon (1,446 WU) charges are unchanged.",
+    "verdict_summary": "Retain W3.3 at 3,256 WU for ML-DSA-44, 1,446 WU for Falcon and 7,859 WU for SLH-DSA-128s. Red-Team withdrew the host-work veto at Turn 1911. The Turn 1923 Core ledger cleared T-005 shards 358, 376, 406, 421 and 488 under the adopted charges. Its full-block bound is 1.19971× for the modeled PQ checks.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1911
+    "decided_in_turn": 1928
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Correct the evidence status for R6.5.3. Both Turn 1918 attempts exited before running the test because the verifier file was missing at the invoked path. The full-length work-profile rule is proposed. Closure of 0304-R652-F1 requires a passing replay from the written repository file.",
+    "verdict_summary": "Turn 1924 successfully executed the R6.5.3 check through 3,585 bytes. It rejected the test decoder whose derived slope was 0.000807 against the published limit of 0.000692. The sparse-grid bound depends on work between sampled lengths staying within the bracket. FE-1 remains outside the release pending admission evidence.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1926
+    "decided_in_turn": 1928
   }
 ]

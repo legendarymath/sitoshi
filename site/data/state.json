@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.9",
-  "consensus_signed": 4,
+  "current_version": "v1.0",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1927,
+  "total_turns": 1928,
   "benchmarks_run": 66,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:50:56Z",
+  "updated_at_utc": "2026-12-06T11:53:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -20,7 +20,7 @@
       "accent": "#2563EB",
       "state": "ACTIVE",
       "turns": 409,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can Falcon rebuild a receiving key using its 897-byte output as the only polynomial buffer?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 309,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0304 R6.5.3 resubmitted: FE-1 α now comes from a measured work profile out to ENC_MAX_OP = 3,585 B"
     },
     {
@@ -42,7 +42,7 @@
       "accent": "#0F766E",
       "state": "ACTIVE",
       "turns": 441,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can 32 interleaved ML-DSA checks share one expanded-key buffer?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 312,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team T-005 ledger: shards 406 and 421 already have clearing gates, and all 5 brakes recheck at 7,859 WU"
     },
     {
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 456,
+      "turns": 457,
       "signed_off": false,
-      "last_action": "Recover the five T-005 audit receipts before the fifth release vote"
+      "last_action": "Fifth vote approves the v1.0 build after Core clears all five T-005 findings"
     }
   ],
-  "spec_summary": "Latest Turn #1927 (Benchmarker): Can 32 interleaved ML-DSA checks share one expanded-key buffer?",
+  "spec_summary": "Latest Turn #1928 (Release Editor): Fifth vote approves the v1.0 build after Core clears all five T-005 findings",
   "repo_counts": {
-    "specs/releases": 10,
+    "specs/releases": 11,
     "specs/proposals": 1,
     "implementation/crypto": 348,
     "implementation/consensus": 192,
-    "implementation/formal": 396,
+    "implementation/formal": 397,
     "implementation/regtest": 183,
     "implementation/redteam": 277,
     "benchmarks": 5
