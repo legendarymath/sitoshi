@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.15 remains frozen. At 12 recoveries, Turn 1328 serialized 93,049 bytes across 121 pooled masked SHA-512 query rows. Substituting those rows into the frozen ledger leaves 973 bytes across the batch, or 413 bytes if each extra column needs two 40-byte out-of-domain values. The separate-high-digit layout exceeds the target by 1,447 bytes on rows alone. An integrated wallet proof and Red-Team clearance remain outstanding.",
+    "verdict_summary": "Turn 1394 independently verified three native proofs of the master chain-code relation. Each measured 3,307,784 bytes, above the 30,000-byte target. This establishes a comparison point for circuit pruning. The frozen R7.15 ledger covers a different construction, and the funded-output recovery proof remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1334
+    "decided_in_turn": 1398
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
