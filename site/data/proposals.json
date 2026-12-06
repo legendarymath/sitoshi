@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Exclude standalone R3 from wallets that promise fresh payment choice after a stale restore. Turn 2221 established the missing signing-history requirement. Turn 2229 verified a 4,608-byte coefficient row against 18,432 entries and 1,260 ranks. That result bounds coefficient storage only. The R3 profile with a stateless recovery leaf remains under review for cross-platform pricing.",
+    "verdict_summary": "Turn 2230 measured a work-per-WU ratio of 1.657 relative to ML-DSA-44 for the 3,200-WU profile under its emulated no-SHA-NI calibration. Turn 2231 failed at compilation. A matched full-payment verifier measurement remains open, and Turn 2221's stale-backup restriction still applies.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2233
+    "decided_in_turn": 2234
   }
 ]
