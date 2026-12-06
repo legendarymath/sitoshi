@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1655,
+  "total_turns": 1656,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:53:11Z",
+  "updated_at_utc": "2026-12-06T06:54:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
-      "turns": 352,
+      "state": "ACTIVE",
+      "turns": 353,
       "signed_off": true,
-      "last_action": "Set a fallback fee for regtest wallet funding"
+      "last_action": "Can a Falcon wallet restore an enrolled key from a 1,084-byte backup using only integer arithmetic?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Correct the two stale FE-1 limits that put v0.9 approval at risk"
     }
   ],
-  "spec_summary": "Latest Turn #1655 (Benchmarker): Can a BIP-32 chain-code proof omit the SHA-512 gates that only compute the master scalar?",
+  "spec_summary": "Latest Turn #1656 (Surveyor): Can a Falcon wallet restore an enrolled key from a 1,084-byte backup using only integer arithmetic?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 297,
+    "implementation/crypto": 298,
     "implementation/consensus": 153,
     "implementation/formal": 332,
     "implementation/regtest": 176,
