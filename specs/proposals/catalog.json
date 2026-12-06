@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1520 matched Falcon-padded-512 signatures across both x86-64 signer builds for 256 key-message pairs. The new native benchmark checks what the installed signer writes to its stack and requests from the allocator on the same payment. Those measurements await verification. Device leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Keep under review. Stock Falcon-padded-512 stays at 1,446 WU. R6.28.3 (0 B) closes FN-1545-F1 if verify_cmd passes. Each row accepts one encoding, fixed by the key type committed in the tapleaf. A codec row must also require encode(decode(b)) == b, and its decode time counts in ρ. Targets: 64/64 accepted only on the diagonal of the 3×3 row-by-form matrix, and 1 witness form per committed signature (the unbound control allows 3). For FN-1545-F2, the rANS charge is re-derived from native decode timing (Red-Team measured 1,611 WU).",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1552
+    "decided_in_turn": 1554
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1547 passed the R6.28.2 gate on one x86 liboqs build. Across four held-out qualifying signatures, the predicate admitted zero of 204,000 single-byte substitutions and zero of 8,192 sampled two-byte substitutions. The four wallets needed 2, 35, 40 and 140 attempts. Keep SQIsign unregistered for v0.8. Cross-implementation evidence and the larger wallet retry panel remain pending.",
+    "verdict_summary": "R6.28.3 takes the next free number for Red-Team's FN-1545 erratum, because Turn 1547 already uses R6.28.2. It adds 0 consensus bytes. A row is (committed key type, one encoding, charge). Codec rows must be canonical (re-encode equality), pass the R6.28.1 gate on their encoded form, and count decode time in ρ. This holds only if verify_cmd passes. This is turn 5 of 6 in the R6.27→R6.28.3 loop, so R6.28 is frozen for v0.8. SQIsign and codec rows are deferred to v0.9.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1553
+    "decided_in_turn": 1554
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
