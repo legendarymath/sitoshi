@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1825,
+  "total_turns": 1826,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:04:49Z",
+  "updated_at_utc": "2026-12-06T10:05:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 290,
+      "state": "APPROVED",
+      "turns": 291,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.20: charge each SR-1H claim for its EC work, priced with libsecp256k1 timings (SR1-F51)"
+      "last_action": "SIT-BIP-0501 R9.21: price SR-1H claims with Core's libsecp256k1, not OpenSSL (U 2,458 → ≥1,341 WU)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Does 1,591 WU cover a Falcon FE-1 check that takes 10% longer than stock verification?"
     }
   ],
-  "spec_summary": "Latest Turn #1825 (Release Editor): Does 1,591 WU cover a Falcon FE-1 check that takes 10% longer than stock verification?",
+  "spec_summary": "Latest Turn #1826 (Architect): SIT-BIP-0501 R9.21: price SR-1H claims with Core's libsecp256k1, not OpenSSL (U 2,458 → ≥1,341 WU)",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
