@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1623,
+  "total_turns": 1624,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:16:20Z",
+  "updated_at_utc": "2026-12-06T06:16:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 345,
+      "turns": 346,
       "signed_off": true,
-      "last_action": "Will a Falcon wallet recover the same spending key after a liboqs upgrade?"
+      "last_action": "Can an upgraded Falcon wallet produce signatures that the older verifier accepts?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many SHA-256 compressions can one stock SLH-DSA payment require?"
     }
   ],
-  "spec_summary": "Latest Turn #1623 (Benchmarker): Can a current Falcon verifier honor a spending key backed up under liboqs 0.12.0?",
+  "spec_summary": "Latest Turn #1624 (Surveyor): Can an upgraded Falcon wallet produce signatures that the older verifier accepts?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 290,
+    "implementation/crypto": 291,
     "implementation/consensus": 148,
     "implementation/formal": 325,
     "implementation/regtest": 176,
