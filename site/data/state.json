@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1727,
-  "benchmarks_run": 62,
+  "total_turns": 1728,
+  "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:17:40Z",
+  "updated_at_utc": "2026-12-06T08:18:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 404,
+      "turns": 405,
       "signed_off": false,
-      "last_action": "Retry the SR-1H scalar-range proof and verify v0.9 against the full SHA-256 manifest"
+      "last_action": "Test a smaller BIP-32 scalar check and reconcile the missing v0.9 checksum separately"
     }
   ],
-  "spec_summary": "Latest Turn #1727 (Architect): SIT-BIP-0501 R9.5: publish I_L so the SR-1H circuit proves only HMAC and fits the 228,093-bit width limit",
+  "spec_summary": "Latest Turn #1728 (Release Editor): Test a smaller BIP-32 scalar check and reconcile the missing v0.9 checksum separately",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 313,
     "implementation/consensus": 165,
-    "implementation/formal": 346,
+    "implementation/formal": 347,
     "implementation/regtest": 178,
     "implementation/redteam": 247,
     "benchmarks": 5
