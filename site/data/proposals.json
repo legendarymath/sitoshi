@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1390 saved 26 framed bytes per key across 128 keys. Turn 1399 showed that tag 0xa1 admits conflicting decodings. Require an independently selected archive profile and an exact match to the funded standard key before accepting a restored record. The four-bit selector experiment is pending. FN-1, physical-device RAM and leakage remain open.",
+    "verdict_summary": "Turn 1415 completed the four-bit archive-selector experiment on 32 fresh Falcon keys. The tested record held 870 bytes for a 897-byte standard public key. Restore still relied on an independently authenticated key digest and an external archive profile. Retain experimental wallet scope pending independent codec review and physical-device RAM and leakage measurements.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1415
+    "decided_in_turn": 1421
   },
   {
     "id": "ml-dsa-44",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0413-R87-F2 (expected values, pending verify_cmd). Turn 1414's R8.7 requires 144 floor headers, which is 36 checkpoint blocks if the floor is 4×T_ckpt. That matches R8.7.1, so the phantom half of R87-F1 is closed once the mainnet floor is pinned; the draft only sets a test floor of 2^252. New gap F2: verify_funding never checks e < next_unopened, and the epoch program tagged(L,e) can be computed from the public anchor wtxid L. A 330-sat payment to unopened epoch 10 raises F from 0 to 10, and restore then strands epochs 4–9.",
+    "verdict_summary": "Keep the restore veto open and correct its scope. Turn 1417 tested the seven-header receipt described in Turn 1408. The executable Turn 1414 revision used 144 headers and rejected all 175,460 forged receipts in its panel. The seven-header cost of 0.35 current blocks does not establish the cost against that revision. The separate reorganization finding still applies at the policy level when a signer advances its funded-epoch counter using a payment that later disappears. Freeze requires seed-only discovery evidence for that case.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1420
+    "decided_in_turn": 1421
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

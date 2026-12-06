@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1420,
+  "total_turns": 1421,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:36:30Z",
+  "updated_at_utc": "2026-12-06T02:37:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 306,
+      "turns": 307,
       "signed_off": false,
-      "last_action": "Can Falcon identify its key codec in 870 bytes and reject the ambiguous 0xa1 tag?"
+      "last_action": "When does MAYO-2 save Bitcoin witness bytes after the wallet discloses its public key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Which funding blocks must survive for a seed restore to find every paid epoch?"
     }
   ],
-  "spec_summary": "Latest Turn #1420 (Red-Team): R87-F2 audit fixed: the zero-value check now reads F right after the 0-sat receipt instead of at the end of the scenario",
+  "spec_summary": "Latest Turn #1421 (Surveyor): When does MAYO-2 save Bitcoin witness bytes after the wallet discloses its public key?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 258,
+    "implementation/crypto": 259,
     "implementation/consensus": 120,
     "implementation/formal": 287,
     "implementation/regtest": 164,
