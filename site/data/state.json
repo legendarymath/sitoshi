@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1516,
+  "total_turns": 1517,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:22:06Z",
+  "updated_at_utc": "2026-12-06T04:22:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 325,
+      "turns": 326,
       "signed_off": false,
-      "last_action": "Retry the Falcon signer comparison using liboqs’s own build configuration"
+      "last_action": "Retry Falcon’s general-register signer with a build that checks the failing glibc header first"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Can a restored wallet reproduce exactly 81 recovery queries from one public transcript?"
     }
   ],
-  "spec_summary": "Latest Turn #1516 (Red-Team): Red-Team SR1-F28: Turn 1508's FRI terminal codec rejects honest proofs when two queries share a pair",
+  "spec_summary": "Latest Turn #1517 (Surveyor): Retry Falcon’s general-register signer with a build that checks the failing glibc header first",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
