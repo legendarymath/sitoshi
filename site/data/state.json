@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1470,
+  "total_turns": 1471,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:33:08Z",
+  "updated_at_utc": "2026-12-06T03:34:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 318,
+      "turns": 319,
       "signed_off": false,
-      "last_action": "Can an SLH-DSA wallet reuse the authentication path it computes while checking a restored key?"
+      "last_action": "Can a one-page SLH-DSA signer keep the restore path and emit the same payment signature?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can four public BIP-32 words shorten the SIT-BIP-0501 recovery transcript?"
     }
   ],
-  "spec_summary": "Latest Turn #1470 (Architect): SIT-BIP-0501 R2: one bit per secret AND keeps MPC/VOLE-in-the-head seed proofs above 30 KB",
+  "spec_summary": "Latest Turn #1471 (Surveyor): Can a one-page SLH-DSA signer keep the restore path and emit the same payment signature?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 269,
+    "implementation/crypto": 270,
     "implementation/consensus": 125,
     "implementation/formal": 297,
     "implementation/regtest": 169,
