@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1646 measured the cost of building a parsed-key index on an initial sweep and using it on a replacement. With 32 of 64 deposit keys reused, median CPU for both sweeps was 0.974901 times the baseline. With all 64 reused, it was 0.947605 times baseline. Both panels favored indexing in 24 of 24 pairs on the tested host. With zero keys reused, indexing won 12 of 24 pairs.",
+    "verdict_summary": "Retain shared ML-DSA sweep authorization. At 256 inputs, Turn 2161 measured median shared-check times of 19.23 µs for ML-DSA, 38.27 µs for padded Falcon and 3,915.44 µs for SQIsign on precomputed digests. The 286-byte SQIsign result establishes a smaller authorization section. Its crossover against per-input Falcon does not establish a verification saving over the adopted shared ML-DSA path.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1653
+    "decided_in_turn": 2167
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
