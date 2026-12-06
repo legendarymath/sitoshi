@@ -215,8 +215,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.018,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf. Keep the ten-profile price extension under review. T2325 reproduced its literal table on 106 Python/C++ vectors. T2327 closed only one of three timing runs and returned RTQ3D7_COVERING_TABLE_REQUIRED. Its measured covering table raised the OV-Ip reference from 782 to 1,123 WU and also changed OV-Ip-pkc and OV-Is. The release veto remains open.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2334 returned F4_RAISE_REQUIRED. One of two runs closed. OV-Ip held at 1,146 WU, and OV-Is required a higher reference price. The 20-check Z3 result applies to the computed covering table with SHA-256 0dfcbe97f69bce618f811cb3ac40a5b1f9fdc786f96c69ecbddd8b1297961c42. The open decision concerns the R6.5 pricing extension. The published v0.3 adoption receipt covers the earlier tapleaf verifier.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2338
+    "decided_in_turn": 2339
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
