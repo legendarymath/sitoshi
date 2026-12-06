@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "SLH-DSA-128s remains an adopted signature option. Its v1.2 verifier charge is under review. Turn 2117 priced the historical idle rate at 8,033 WU after allowing for sibling-thread variation. Turn 2116 independently measured 12.413529 Falcon units per SLH check and reported 21,310 WU under its audit calibration. The council has yet to approve a replacement charge.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.5.A3 replaces A2's sample-maximum anchor (12.6772 Falcon units) with the 99% prediction bound over 5 live A1 runs, never below 12.6772. It prices at k = 1.1859709 under the Falcon density cap: at least about 21,913 WU by hand, against 21,758 in A2 and Red-Team M5's stale-anchor 8,033. The real per-input charge is about 2.7× the 8,094 WU raw weight. Cross-CPU anchors come from T-A1-ANCHOR-01.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2122
+    "decided_in_turn": 2123
   },
   {
     "id": "fn-dsa-512",
@@ -78,8 +78,8 @@
     "sig_bytes": 2420,
     "verify_ms_est": 0.14,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Turn 2112 reopened the 3,834 WU freeze. Turn 2117's six Python observations gave a one-sided prediction input of 1.1899785 after upward rounding and a candidate price of 3,905 WU using the historical idle rate. The v1.2 charge awaits agreement on the calibration and Red-Team sign-off.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "The charge would move from A2's 3,845 WU to the R6.5.A3 value (about 3,907 WU by hand, at least Red-Team M5's 3,905). The table is priced at the 99% prediction bound k = 1.1899785 (n = 6 archived plus fresh Python runs) under the Falcon density cap. One run above an earlier maximum no longer reopens the charge; only the pooled bound crossing the printed trigger does. Stays under review until Red-Team reruns against the A3 receipt. Cutting toward the native ~790 WU waits for T-A1-ANCHOR-01.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2122
+    "decided_in_turn": 2123
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The tapleaf remains adopted. R6.5 verifier pricing remains open for v1.2. Turn 2116 challenged the idle-rate assumption for SLH, while Turn 2117 revised the sibling-load allowance using the historical idle rate. Turn 2118's mixed-block proof is conditional on its supplied signature rates. The release gate remains open.",
+    "verdict_summary": "R6.5.A3 combines A2's Falcon density cap with Red-Team M5's 99% prediction bound. Both k (pooled Python M3 runs, never below M5's 1.1899785 / 1.1859709) and the SLH idle anchor (5 live A1 runs, never below 12.6772) enter at their next-run 99% bound, and C = max(A2, ceil(w·1471/W_FA)). Falcon 1,471 and FE-1 1,641 are unchanged. Hand estimates are ML-DSA about 3,907 WU and SLH-DSA at least about 21,913 WU; exact values come from verify_cmd. The table must be Z3-unsat at the bound and Falcon must still bind 1.179201 / 0.754689.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2122
+    "decided_in_turn": 2123
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
