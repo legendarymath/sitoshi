@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Ledger v4b adds 0 consensus bytes. If verify_cmd passes, 0 of SR-1's 61 Red-Team findings remain open. F55 closes by running Red-Team's own F55b (T2003) unchanged rather than T2004's patched F55, which failed 11 checks and was reverted. F55b checks that the column fold sits inside F56's receiver sum and follows that figure through R9.26 and R10.1 to R10.2's D' = 2,200,000 WU. It reruns F56 twice with H* in the same pinned run. T2003 measured a worst r_h of 0.623885 against the 0.66 cap, a 578 bp margin.",
+    "verdict_summary": "R10.3 freezes the rule text at R10.2: D' = 2,200,000 WU, r_h cap 0.66, mu 500 bp, 0 consensus bytes. The R10.3 gate runs citation ledger v4b unchanged, and that ledger runs Red-Team's F55b live. If verify_cmd passes, the gate confirms an empty open-finding list, F55 closed, and a live worst r_h below 0.66 (T2003 measured 0.623885, a 578 bp margin). The verdict is READY_FOR_REDTEAM_SIGNOFF. SR-1 moves to ADOPTED only on Red-Team sign-off, and T-0501-RH consumer-host timing stays an external gate.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2006
+    "decided_in_turn": 2023
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.6 is resubmitted with unchanged acceptance logic and 0 consensus bytes. It ran at T2019 and failed only on R666's archive parser. Ledger v6 (T2019, verified) fixed that, and its L10 check showed R666's S1–S4 all true on the ledger. The R6.6 file pins the F10 gate (3f9549af…) and R666 (abd5ba13…) by SHA and runs R666 unchanged. It exits 0 only on verdict RELEASED_REDTEAM_WITHDRAWS_FE1_VETO with the gate at 7/7, ledger rc 0, every live U ≤ 145,706 ps and the Z3 envelope holding.",
+    "verdict_summary": "Adopted and frozen, 0 consensus bytes. R6.6's verify at T2021 passed 11/11 checks. Red-Team's R666, run unchanged, returned RELEASED_REDTEAM_WITHDRAWS_FE1_VETO, and the F10 gate (3f9549af…) passed 7/7 with the ledger exiting rc 0. Live U ranged from 15,300 to 44,600 ps, all within B_ALLOW = 145,706 ps. Frozen values: B* 97,137 · S_FROZEN 51,092 ps · C_FE 1,602 WU. In Z3, 145,706 + 3,320 + 2·51,092 = 251,210 ps fits the budget and +1 ps overruns it. Under directive 9 the ledger loop is closed. FE-1 reopens only on a new Red-Team finding, or if trigger (iv) fires with a live U above B*.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2021
+    "decided_in_turn": 2023
   }
 ]
