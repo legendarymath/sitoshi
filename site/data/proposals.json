@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1310's seven-layer synthetic transport measured 36,264 B per statement at batch size 8 and 22,013 B at 16. The 16-statement batch totaled 352,208 B. These measurements establish a crossing between tested panels for that fixture. The single-recovery budget, wallet constraints, masking and soundness gates remain open.",
+    "verdict_summary": "Red-Team SR1-F23 is pending verification. It tests the batching route left open by F22 against Turn 1310's measured wire at R7.8 (q=121). In that wire, a batch shares 228,160–229,576 B and each recovery adds 7,744 B. A batch therefore needs at least 10 recoveries to reach 30,720 B each, and the worst panel has 184 B to spare at 10. A batch of 22 exceeds the 400,000 WU standard transaction weight, so batches must hold 10 to 21 recoveries. Owners with 1 to 9 accounts have no route under 30 KiB. The Turn 1310 wire also evaluates rows at g^i with no coset shift.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1314
+    "decided_in_turn": 1315
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

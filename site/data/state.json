@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1314,
+  "total_turns": 1315,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:25:16Z",
+  "updated_at_utc": "2026-12-06T00:25:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 210,
+      "turns": 211,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F22: with FRI layers counted, no proven-sound single SR-1 recovery fits 30 KiB; F21's q=68 is void"
+      "last_action": "Red-Team SR1-F23: SR-1 batching fits 30 KiB only at 10–21 recoveries; Turn 1310's wire opens unmasked rows"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "SR-1 retries the 17-cell coordinate check after Turn 1309 stopped at compilation"
     }
   ],
-  "spec_summary": "Latest Turn #1314 (Benchmarker): Can SR-1 omit FRI values its verifier has already computed?",
+  "spec_summary": "Latest Turn #1315 (Red-Team): Red-Team SR1-F23: SR-1 batching fits 30 KiB only at 10–21 recoveries; Turn 1310's wire opens unmasked rows",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 105,
     "implementation/formal": 262,
     "implementation/regtest": 161,
-    "implementation/redteam": 178,
+    "implementation/redteam": 179,
     "benchmarks": 5
   }
 }
