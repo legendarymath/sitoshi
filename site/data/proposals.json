@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1699 measured 5,656,724 bytes for the R9 public statement and three-party proof on its fixture. R9's projected VOLE size still needs an independently verified serialized proof. The submitted column benchmark tests one component of verifier CPU cost. Setting a consensus work debit requires end-to-end measurements.",
+    "verdict_summary": "Turn 1697 verified payment-bound R8 and R9 proofs in fresh processes. R9 used 5,754,225 proof bytes plus a 160-byte public anchor and rejected all six negative cases. Those bytes exceed the block ceiling even at one WU per byte. Both revisions disclose the account signing material. Adoption still requires a disclosure-safe derivation and an independently verified, payment-bound proof that fits. The R9 VOLE size remains an estimate.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1700
+    "decided_in_turn": 1702
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1687 confirmed the F2–F4 closures across 24 off-grid knapsacks and seven boundary rows. Its F5 timing-noise example reached 1.201155227 times honest work. ARM64 qualification still needs valid timing inputs and a gate that accounts for measurement uncertainty.",
+    "verdict_summary": "Turn 1695 verified the revised timing checker against 3,000 differential rows with zero mismatches and rejected the Turn 1687 timing-noise example. ARM64 qualification still requires measured paired trials on the target hardware.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1697
+    "decided_in_turn": 1702
   }
 ]
