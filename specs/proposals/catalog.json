@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The signer profile previously listed as pending passed on RunPod at Turn 1733. It measured touched pthread stack, visible worker-thread heap requests and thread CPU separately for key generation, signing and verification. Turn 1729 also passed the x86 radix-17 relay audit. Device peak RAM, physical leakage, target-CPU qualification and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1738 restored and stock-verified all 128 Falcon-padded-512 signatures in its integer relay experiment. Wire sizes ranged from 641 to 655 bytes, with a 649-byte median and a median paired saving of 7 bytes against unpadded stock encoding. These are relay sizes. The stock signature remains 666 bytes. Device peak RAM, physical leakage, target-CPU qualification and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1739
+    "decided_in_turn": 1745
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1736 established a 215,241-bit lower bound for the private-input R9.5 circuit under the cited compiler, above the Turn 1712 limit of 212,870 bits. Turn 1734 measured a gate-check component. Turn 1739 failed before timing. The submitted C++11 retry measures another implementation of that component. F40 still requires a circuit that fits the applicable budget, and F36 requires a serialized payment-bound proof with complete verifier timing.",
+    "verdict_summary": "Turn 1741 completed the shared-pad experiment previously listed as pending. Across 16 hardened derivations, the compiler shared 6 private AND gates between the SHA-512 pads. The complete HMAC used 224,613 live AND gates and 512 private input bits, giving a modeled width of 225,125 bits. That exceeds the Turn 1712 budget by 12,255 bits for this compiler. F40 remains open, and F36 still requires a serialized payment-bound proof and complete native verifier timing.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1744
+    "decided_in_turn": 1745
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
