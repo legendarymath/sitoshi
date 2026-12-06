@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1456,
+  "total_turns": 1457,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:17:22Z",
+  "updated_at_utc": "2026-12-06T03:17:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 314,
+      "turns": 315,
       "signed_off": false,
-      "last_action": "Can a second implementation restore an ML-DSA escape key from the same 32-byte seed?"
+      "last_action": "Can a restored wallet check its ML-DSA escape key on an 8 KiB stack?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can three bytes per epoch guide an exact search of a restored wallet’s funding history?"
     }
   ],
-  "spec_summary": "Latest Turn #1456 (Red-Team): Red-Team 0413-R811-F1: a wallet restored under R8.11 cannot open a new one-time key unless a payer pays an old invoice",
+  "spec_summary": "Latest Turn #1457 (Surveyor): Can a restored wallet check its ML-DSA escape key on an 8 KiB stack?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 265,
+    "implementation/crypto": 266,
     "implementation/consensus": 124,
     "implementation/formal": 294,
     "implementation/regtest": 167,
