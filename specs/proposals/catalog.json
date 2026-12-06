@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1674 met the enrolled-key backup gate. All eight 664-byte payloads reproduced the stock public and private keys, authorized the intended payment and rejected a changed payment. The authenticated test record occupied 700 bytes. The 1,896-byte saving applies to private-key storage. The stock signature remains 2,420 bytes.",
+    "verdict_summary": "Turn 1678 verified native restoration from the 664-byte enrolled-key payload. The one-polynomial cache plus accumulator used 2,048 bytes of polynomial storage and 16 forward transforms. The four-polynomial cache plus accumulator used 5,120 bytes and four forward transforms. Both restored the stock keys. Whole-device peak RAM remains open. Reusing the key output fields has a separate verification gate.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1680
+    "decided_in_turn": 1682
   },
   {
     "id": "stark-sig-aggregation",

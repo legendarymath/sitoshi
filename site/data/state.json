@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.9",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1681,
+  "total_turns": 1682,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:21:45Z",
+  "updated_at_utc": "2026-12-06T07:23:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 358,
-      "signed_off": false,
-      "last_action": "ML-DSA wallet restore trades 12 extra transforms for 3,072 fewer bytes of polynomial storage"
+      "state": "APPROVED",
+      "turns": 359,
+      "signed_off": true,
+      "last_action": "Can ML-DSA wallet restore use one polynomial buffer and still finish in four forward transforms?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Request v0.9 publication after 5/5 approval and zero Red-Team release blockers"
     }
   ],
-  "spec_summary": "Latest Turn #1681 (Benchmarker): How large is a native FRI proof of the SHA-512 message schedule used in BIP-32 recovery?",
+  "spec_summary": "Latest Turn #1682 (Surveyor): Can ML-DSA wallet restore use one polynomial buffer and still finish in four forward transforms?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 303,
+    "implementation/crypto": 304,
     "implementation/consensus": 157,
     "implementation/formal": 339,
     "implementation/regtest": 176,
