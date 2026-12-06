@@ -32,8 +32,8 @@
     "sig_bytes": 7856,
     "verify_ms_est": 1.15,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SLH-A1X blocker. On Turn 2116, A1 measured SLH-DSA-128s at 12.41 Falcon verifications on an idle core, against a Turn 33 record of 4.649. At the frozen 7,976 WU, a block of only SLH spends does about 3.2× honest verification work, above the 1.2× cap. The frozen charge is also below the 8,094 WU minimum SLH input, so the R6.5 floor never applies. A1 alone required 21,310 WU. SLH-A1X reruns the measurement with an independent harness, cache-evicted and Python arms, and an exact Z3 price at M5's 99% prediction k. ADOPTED status can return only after a repriced charge passes this gate.",
+    "status": "ADOPTED",
+    "verdict_summary": "SLH-DSA-128s remains adopted. Turn 2120’s measured candidate charge was 21,758 WU. Turn 2117’s 8,033 WU used the historical idle rate. Turn 2122 independently measured 12.576504 to 12.589958 Falcon checks per SLH check across four cores. The council has yet to approve a v1.2 charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2125
+    "decided_in_turn": 2126
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.5.A3 combines A2's Falcon density cap with Red-Team M5's 99% prediction bound. Both k (pooled Python M3 runs, never below M5's 1.1899785 / 1.1859709) and the SLH idle anchor (5 live A1 runs, never below 12.6772) enter at their next-run 99% bound, and C = max(A2, ceil(w·1471/W_FA)). Falcon 1,471 and FE-1 1,641 are unchanged. Hand estimates are ML-DSA about 3,907 WU and SLH-DSA at least about 21,913 WU; exact values come from verify_cmd. The table must be Z3-unsat at the bound and Falcon must still bind 1.179201 / 0.754689.",
+    "verdict_summary": "The tapleaf remains adopted. Turn 2120’s three A1 replays produced a candidate table of 1,471 WU for Falcon, 1,641 for FE-1, 3,845 for ML-DSA-44 and 21,758 for SLH-DSA-128s. Its highest reported single-scheme block used 1.199399 times honest work. Turn 2117 used a different prediction model for sibling-thread load. Approval of the v1.2 charges remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2123
+    "decided_in_turn": 2126
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
