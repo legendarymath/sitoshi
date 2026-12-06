@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1459,
+  "total_turns": 1460,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:20:58Z",
+  "updated_at_utc": "2026-12-06T03:22:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 315,
+      "turns": 316,
       "signed_off": false,
-      "last_action": "Can a restored wallet check its ML-DSA escape key on an 8 KiB stack?"
+      "last_action": "Can an 8 KiB wallet stack produce a complete SLH-DSA escape signature?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can nine bits record both SHA-512 carry chains for one BIP-32 recovery round?"
     }
   ],
-  "spec_summary": "Latest Turn #1459 (Benchmarker): Can a restored wallet use its change output as the SIT-BIP-0413 funding receipt?",
+  "spec_summary": "Latest Turn #1460 (Surveyor): Can an 8 KiB wallet stack produce a complete SLH-DSA escape signature?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 266,
+    "implementation/crypto": 267,
     "implementation/consensus": 124,
     "implementation/formal": 295,
     "implementation/regtest": 168,
