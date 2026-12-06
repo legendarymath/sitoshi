@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2084,
+  "total_turns": 2085,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:58:37Z",
+  "updated_at_utc": "2026-12-06T15:59:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 461,
+      "turns": 462,
       "signed_off": false,
-      "last_action": "Does batching deposits change the UTXO snapshot cost of a 32-byte PQ commitment?"
+      "last_action": "Can an SLH-DSA relay receiver rebuild missing Merkle nodes from signatures it already has?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Why splitting 256 deposits added 8,407 snapshot bytes and 10,694 WU"
     }
   ],
-  "spec_summary": "Latest Turn #2084 (Surveyor): Can an SLH-DSA wallet sign and check a payment inside one 32 KiB workspace?",
+  "spec_summary": "Latest Turn #2085 (Benchmarker): Can an SLH-DSA relay receiver rebuild missing Merkle nodes from signatures it already has?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 363,
-    "implementation/consensus": 205,
+    "implementation/consensus": 206,
     "implementation/formal": 420,
     "implementation/regtest": 188,
     "implementation/redteam": 319,
