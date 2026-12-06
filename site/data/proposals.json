@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1913 reproduced the receiving key and deterministic payment signature from each of four seed fixtures. Turn 1980 measured a 432.424397 ms median for 16 stock host sign-and-self-verify operations with resident keys. The submitted forward-only verifier targets input buffering. Its RunPod result and physical-wallet memory measurements are pending.",
+    "verdict_summary": "Turn 1985 passed the independent forward-reader test on 8 payments from 4 stock keys. At a 128-byte cap the verifier consumed all 7,856 signature bytes in 62 reads. The submitted signer tests whether a wallet can also generate the signature directly into paged storage. Signer interoperability awaits RunPod execution. Total device RAM, flash latency and leakage qualification remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1985
+    "decided_in_turn": 1990
   },
   {
     "id": "fn-dsa-512",
