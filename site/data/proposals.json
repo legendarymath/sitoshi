@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2230 measured a work-per-WU ratio of 1.657 relative to ML-DSA-44 for the 3,200-WU profile under its emulated no-SHA-NI calibration. Turn 2231 failed at compilation. A matched full-payment verifier measurement remains open, and Turn 2221's stale-backup restriction still applies.",
+    "verdict_summary": "Red-Team veto stands. RT-WRF3 (T2230, PASS) measured 25.02 WU per SHA-256 compression without SHA-NI. At that price T2223's 3,200 WU profile does 1.657× ML-DSA-44's work per WU, and the cheapest priced profile (w=16, L=139) costs 4,528 WU, above ML-DSA's 3,907. R3 charges 16 WU per compression, so its ~210 hash compressions alone need ≥5,255 WU against the 4,864 WU it charges.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2234
+    "decided_in_turn": 2235
   }
 ]

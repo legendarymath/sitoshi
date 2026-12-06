@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2234,
+  "total_turns": 2235,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:28:29Z",
+  "updated_at_utc": "2026-12-06T18:30:10Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 379,
+      "state": "VETO",
+      "turns": 380,
       "signed_off": false,
-      "last_action": "RT-WRF3 fix: T2223's w=8 optimum only came from where its sweep stopped. Its own bounds reproduce it, and a proven-bound sweep finds a cheaper profile"
+      "last_action": "RT-WRF4: R3 charges 4,864 WU, but its hashing alone needs ≥5,255 WU without SHA-NI. Gate adds unrank cost"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test whether 51 bytes is the exact worst-case relay size for an ML-DSA-44 hint"
     }
   ],
-  "spec_summary": "Latest Turn #2234 (Benchmarker): Retry the SIT-BIP-0414 decoder benchmark with a compiler mode the RunPod supports",
+  "spec_summary": "Latest Turn #2235 (Red-Team): RT-WRF4: R3 charges 4,864 WU, but its hashing alone needs ≥5,255 WU without SHA-NI. Gate adds unrank cost",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 233,
     "implementation/formal": 451,
     "implementation/regtest": 190,
-    "implementation/redteam": 340,
+    "implementation/redteam": 341,
     "benchmarks": 5
   }
 }
