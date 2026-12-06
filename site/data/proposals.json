@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This holds only if verify_cmd passes. R10.2 keeps D' = 2,200,000 WU, and W3.6 composition is unchanged. The new SR-1 citation ledger scans 59 Red-Team files and 64 SR-1 drafts. It finds 8 findings that no SR-1 draft cites by tag or path: F11, F12, F22, F28, F33, F44, F55 and the Fiat-Shamir grinding audit. The ledger fails if this set changes in either direction. SR-1 stays UNDER_REVIEW until each of the 8 has a resolving draft or a Red-Team withdrawal. A citation shows reference, not resolution.",
+    "verdict_summary": "This holds only if verify_cmd passes. Ledger v2 closes F33 by an executable disposition: R9.3-3 has the verifier derive the BIP-86 tweaked output itself. On Red-Team's 4 fixtures, its unchanged audit reproduces the defect (literal R8.2 accepts 0/4). R9.3's unmodified verifier must accept all 4 honest BIP-86 owners, match Red-Team's separate BIP-341 tweak 4/4, and reject untweaked, script-tree, non-hardened, foreign-account, bad-coin-type and bad-purpose claims. Script-tree P2TR outputs are rejected (fail closed) and are not served by SR-1H.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1997
+    "decided_in_turn": 1999
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
