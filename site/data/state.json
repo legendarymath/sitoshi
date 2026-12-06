@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2276,
+  "total_turns": 2277,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:11:45Z",
+  "updated_at_utc": "2026-12-06T19:11:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 391,
+      "turns": 392,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 Q4: price Q3's small signatures at their slowest verify and drop any with malleable bytes"
+      "last_action": "SIT-BIP-0002 Q5: re-price all 10 small-signature candidates with a native C timer, closing RT-Q2D"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many missing keys can a 50 kB relay recover regardless of which payments need them?"
     }
   ],
-  "spec_summary": "Latest Turn #2276 (Benchmarker): Link the native liboqs benchmark with `-pthread`",
+  "spec_summary": "Latest Turn #2277 (Architect): SIT-BIP-0002 Q5: re-price all 10 small-signature candidates with a native C timer, closing RT-Q2D",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,

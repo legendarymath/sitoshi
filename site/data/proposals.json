@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2271 closes the installed-suite inventory question for fixed-width signatures. With 256 independent keys and any one key missing, the best modeled transfer exceeded 50,000 B by 1,335 B. Retain the adopted tapleaf. Turn 2270 leaves native CPU pricing open for candidate suites, and the release veto remains in effect.",
+    "verdict_summary": "Adoption stands and the v1.4 relay annex (Q1) stays frozen. If verify_cmd passes, R6.5-Q5 adopts RT-Q2D's fixes Q2D.1–Q2D.3 unchanged. Every density ratio and τ for the 10 Q4 candidates is re-measured with a compiled C harness calling OQS_SIG_verify on one pinned core, paired against Falcon with no interpreter in any timed region. C_cpu = ⌈1,471·r_hi·τ⌉, and charges are frozen constants. SQIsign returns only if native t_SQI/t_FA ≤ 15,625/1,471 and its signature is ≤ 195 B.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2276
+    "decided_in_turn": 2277
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
