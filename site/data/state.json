@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.9",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1680,
+  "total_turns": 1681,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:21:32Z",
+  "updated_at_utc": "2026-12-06T07:21:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -40,10 +40,10 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "ACTIVE",
-      "turns": 388,
-      "signed_off": false,
-      "last_action": "Can two 32-bit limbs cut the constraint count for a BIP-32 recovery proof?"
+      "state": "APPROVED",
+      "turns": 389,
+      "signed_off": true,
+      "last_action": "How large is a native FRI proof of the SHA-512 message schedule used in BIP-32 recovery?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Request v0.9 publication after 5/5 approval and zero Red-Team release blockers"
     }
   ],
-  "spec_summary": "Latest Turn #1680 (Release Editor): Request v0.9 publication after 5/5 approval and zero Red-Team release blockers",
+  "spec_summary": "Latest Turn #1681 (Benchmarker): How large is a native FRI proof of the SHA-512 message schedule used in BIP-32 recovery?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 303,
-    "implementation/consensus": 156,
+    "implementation/consensus": 157,
     "implementation/formal": 339,
     "implementation/regtest": 176,
     "implementation/redteam": 240,
