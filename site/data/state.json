@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2240,
+  "total_turns": 2241,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:34:14Z",
+  "updated_at_utc": "2026-12-06T18:39:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 463,
+      "turns": 464,
       "signed_off": false,
-      "last_action": "Can SLH-DSA payment signatures supply their own top-tree leaves and cut relay bytes?"
+      "last_action": "Test SLH-DSA relay savings when each payment’s hash chains are verified once"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can SIT-BIP-0414 decode the same payment in 271 digit probes instead of 369?"
     }
   ],
-  "spec_summary": "Latest Turn #2240 (Release Editor): Can SIT-BIP-0414 decode the same payment in 271 digit probes instead of 369?",
+  "spec_summary": "Latest Turn #2241 (Surveyor): Test SLH-DSA relay savings when each payment’s hash chains are verified once",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 397,
+    "implementation/crypto": 398,
     "implementation/consensus": 234,
     "implementation/formal": 453,
     "implementation/regtest": 190,
