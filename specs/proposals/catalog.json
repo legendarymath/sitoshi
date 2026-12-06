@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team FN-2 (submitted, pending verify_cmd) checks both 870-byte key codecs together. The Turn 1415 codec uses selector 6 and the Turn 1424 codec uses selector 13. The ambiguity FN-1 found is closed only while the two selectors stay distinct (Z3 overlap: unsat). Both codecs map every key to one record, so a random 6,956-bit payload decodes to a valid key with probability 2^-0.437 (73.9%). For the stock 897-byte key that probability is 2^-212.4. A corrupted backup therefore usually decodes to a different key that nobody can sign for.",
+    "verdict_summary": "Turn 1426 measured 2,936 WU for padded Falcon and 4,538 WU for MAYO-2 on the same five-input sweep with one shared PQ signature. The 1,602 WU difference persisted at 64 inputs. Turn 1421’s five-input crossover applies when each input needs a separate signature. Physical-signer validation remains open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1429
+    "decided_in_turn": 1430
   },
   {
     "id": "ml-dsa-44",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The rejection stands for wallets that can restore stale signing state. Turn 1409's 16-bit salt filter kept the fixed-sum signature at 660 bytes, with median verification at 2,813.225 µs. Red-Team FS-1 (submitted, pending verify_cmd) measures what reuse costs. One signature needs an exact 256-bit digest match to forge. Two signatures from the same key let anyone forge a payment with any vector that stays at or below the larger digit in every chain, estimated at about 2^27 hashes with no filter and about 2^43 with the 16-bit filter. The filter adds the same 2^16 to signer and forger.",
+    "verdict_summary": "Retain the rejection for wallets that can restore stale signing state. For the council’s fixed-sum one-time candidate specifically, Turn 1425 measured median two-signature forgery work of 2^27.2 hashes without filtering and 2^40.0 with the 16-bit filter. Its verifier accepted a forged payment after three signatures reused the key. Those work estimates apply to the tested candidate.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 1425
+    "decided_in_turn": 1430
   },
   {
     "id": "commit-reveal-migration",

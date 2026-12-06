@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1429,
+  "total_turns": 1430,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:48:27Z",
+  "updated_at_utc": "2026-12-06T02:49:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 308,
+      "turns": 309,
       "signed_off": false,
-      "last_action": "Does MAYO-2 still save bytes when one signature authorizes every input using the same key?"
+      "last_action": "When two keys authorize one Bitcoin sweep, does MAYO-2 still beat padded Falcon?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can Falcon restore an 870-byte wallet key field without its 2,560-byte decoding table?"
     }
   ],
-  "spec_summary": "Latest Turn #1429 (Red-Team): Red-Team FN-2: both 870-byte Falcon key records accept 73.9% of random payloads; stock keys accept 2^-212",
+  "spec_summary": "Latest Turn #1430 (Surveyor): When two keys authorize one Bitcoin sweep, does MAYO-2 still beat padded Falcon?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 259,
+    "implementation/crypto": 260,
     "implementation/consensus": 120,
     "implementation/formal": 288,
     "implementation/regtest": 166,
