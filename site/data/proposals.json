@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption stands, but only if verify_cmd passes. R6.5.F5 raises the Falcon-512 check charge from 1,468 to 1,471 WU. Red-Team FE1-T1 (T2064) found that a Keccak load on the SMT sibling thread raises H3's binding grinding delta to 1.639%, above the 1.556% that 1,468 WU absorbs. Core's script-check threads use every logical CPU, so this is the realistic attack case. The rule takes the largest delta from idle and loaded runs, adds 5%, and requires the result to fit within c·α−1. At 1,470 WU the allowance is 1.695%, below the required 1.721%, so 1,470 fails.",
+    "verdict_summary": "Adoption stands, but only if verify_cmd passes. R6.5.F6 freezes Falcon-512 at 1,471 WU. The largest of 15 archived H3 deltas is 1.63978% (T2069 SHA3 control), and T2069's Falcon-verify sibling arm, the load an attacker can cause, gave 1.61537% and 1.61879%. With a live FN-DSA-T2 rerun included, 1.05·d_max stays ≤ G_MIX(1471) = 1.76378%; at 1,470 WU Z3 returns sat. F6 replaces R6.5.F4's 0.5659% allowance, which came from a derived δ of 1.0143% (FNDSA-T2-F2), with s_max ≈ 0.041%.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2071
+    "decided_in_turn": 2072
   },
   {
     "id": "ml-dsa-44",
