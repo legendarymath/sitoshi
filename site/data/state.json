@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1647,
+  "total_turns": 1648,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:44:48Z",
+  "updated_at_utc": "2026-12-06T06:46:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 384,
+      "turns": 385,
       "signed_off": false,
-      "last_action": "Exclude Annex P from v0.9 and correct the FE-1 timing limit for mixed blocks"
+      "last_action": "Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves"
     }
   ],
-  "spec_summary": "Latest Turn #1647 (Red-Team): Red-Team lifts its v0.9 veto: Turn 1645 passed with 0 blockers; gate checks FE-1 limit over 1.3B block mixes",
+  "spec_summary": "Latest Turn #1648 (Release Editor): Test whether a 160-byte SLH-DSA wallet cache can cap top-path reconstruction at 64 leaves",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 296,
     "implementation/consensus": 151,
-    "implementation/formal": 330,
+    "implementation/formal": 331,
     "implementation/regtest": 176,
     "implementation/redteam": 234,
     "benchmarks": 5
