@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1629,
+  "total_turns": 1630,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:25:33Z",
+  "updated_at_utc": "2026-12-06T06:25:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 263,
+      "turns": 264,
       "signed_off": false,
-      "last_action": "Red-Team AP-F16/F17: the getpqkey fix for AP-F13 leaks the mempool and parks misses unbounded unless scoped"
+      "last_action": "Red-Team T-018: no R6.5-charged PQ block can exceed 1.2× verify work; 19,682× and 2.99× claims face source audit"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Separate Falcon key recovery from signing to locate the four-mode replay timeout"
     }
   ],
-  "spec_summary": "Latest Turn #1629 (Benchmarker): How much CPU does a shared PQ signature save once every deposit still needs a Schnorr check?",
+  "spec_summary": "Latest Turn #1630 (Red-Team): Red-Team T-018: no R6.5-charged PQ block can exceed 1.2× verify work; 19,682× and 2.99× claims face source audit",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 148,
     "implementation/formal": 326,
     "implementation/regtest": 176,
-    "implementation/redteam": 230,
+    "implementation/redteam": 231,
     "benchmarks": 5
   }
 }
