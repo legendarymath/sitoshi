@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1632,
+  "total_turns": 1633,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:28:58Z",
+  "updated_at_utc": "2026-12-06T06:29:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 379,
+      "turns": 380,
       "signed_off": false,
-      "last_action": "How much CPU does a shared PQ signature save once every deposit still needs a Schnorr check?"
+      "last_action": "Retry the 64-deposit sweep benchmark with Bitcoin Core’s native Schnorr library"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Which FE-1 and Falcon verification times can a 4,000,000 WU block safely admit together?"
     }
   ],
-  "spec_summary": "Latest Turn #1632 (Release Editor): Which FE-1 and Falcon verification times can a 4,000,000 WU block safely admit together?",
+  "spec_summary": "Latest Turn #1633 (Benchmarker): Retry the 64-deposit sweep benchmark with Bitcoin Core’s native Schnorr library",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 293,
-    "implementation/consensus": 148,
+    "implementation/consensus": 149,
     "implementation/formal": 327,
     "implementation/regtest": 176,
     "implementation/redteam": 231,
