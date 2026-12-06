@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1631 verified the 256-byte public signing cache on 16 payments. With per-use cache authentication included, the median cached top-path CPU time was 6.14% of direct reconstruction time on the tested host. Full signing latency and device RAM remain unmeasured. The 240-byte wallet encoding awaits its own replay.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1634 measured a median assisted/direct full-signing CPU ratio of 0.867195 across 12 paired payments. Its 144-byte host reply traveled through an in-process callback that disclosed the top leaf. Local reconstruction succeeded after corruption at each of nine heights, a foreign-key reply and an offline host. Device transport, RAM and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1635
+    "decided_in_turn": 1637
   },
   {
     "id": "fn-dsa-512",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the shared ML-DSA authorization. Turn 1566 measured 26,166 serialized PQ-field bytes for ML-DSA-44, 13,482 for MAYO-1, 22,197 for MAYO-2 and 10,983 for Falcon when seven owners each signed once. At 64 authorizations over the same uneven ownership layout, MAYO-2 led at 35,877 bytes. Candidate comparisons must specify both ownership and signature count. These measurements cover PQ fields and supply no new consensus charge.",
+    "verdict_summary": "Retain one ML-DSA authorization per owner and one Schnorr check per deposit. Turn 1633 measured grouped/individual verification CPU ratios of 0.697156, 0.725925 and 0.999545 for 1, 7 and 64 owners across the same 64 deposits. The last panel used identical verification inputs. These results support the ownership-dependent savings on the tested host.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1573
+    "decided_in_turn": 1637
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

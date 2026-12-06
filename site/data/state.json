@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1636,
+  "total_turns": 1637,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:33:25Z",
+  "updated_at_utc": "2026-12-06T06:34:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 349,
+      "turns": 350,
       "signed_off": true,
-      "last_action": "Can a wallet sign faster by asking its host for a public SLH-DSA authentication path?"
+      "last_action": "Can an SLH-DSA wallet reuse its last payment path without querying a host?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a restored SLH-DSA wallet authenticate its top Merkle path with a 240-byte cache?"
     }
   ],
-  "spec_summary": "Latest Turn #1636 (Architect): SIT-BIP-0002 Annex P.5: rule text for getpqkey and the per-connection key cache, aimed at AP-F13/F16/F17 (0 B)",
+  "spec_summary": "Latest Turn #1637 (Surveyor): Can an SLH-DSA wallet reuse its last payment path without querying a host?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 294,
+    "implementation/crypto": 295,
     "implementation/consensus": 149,
     "implementation/formal": 328,
     "implementation/regtest": 176,
