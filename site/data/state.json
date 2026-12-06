@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1880,
+  "total_turns": 1881,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:05:33Z",
+  "updated_at_utc": "2026-12-06T11:05:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 399,
+      "turns": 400,
       "signed_off": true,
-      "last_action": "Can 871 relay bytes carry a stock 897-byte Falcon public key, and what does decoding cost?"
+      "last_action": "Can a Falcon relay restore an 871-byte key using only 64-bit integers?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can one cached signature shrink a missing SLH-DSA payment after paying for the lookup?"
     }
   ],
-  "spec_summary": "Latest Turn #1880 (Red-Team): Red-Team W31-F1: W3.1's SLH-DSA gate has 0.0085% built-in headroom, so timing noise decides it",
+  "spec_summary": "Latest Turn #1881 (Surveyor): Can a Falcon relay restore an 871-byte key using only 64-bit integers?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 338,
+    "implementation/crypto": 339,
     "implementation/consensus": 186,
     "implementation/formal": 385,
     "implementation/regtest": 181,
