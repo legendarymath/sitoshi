@@ -555,8 +555,8 @@
     "sig_bytes": 708,
     "verify_ms_est": 2.9,
     "soft_fork": true,
-    "status": "PROPOSED",
-    "verdict_summary": "Holds only if RT-WGR's verify_cmd passes. The signer searches a 4-byte counter until the 22 radix-4096 digits sum to 43,005, about 13.6k digest hashes. Every valid signature then costs exactly 47,085 verify steps, below the classic mean of ≈53.2k and the classic maximum of 94,185. Consensus can therefore charge an exact constant, and digest search changes verifier work by 0. The witness drops from 768 B to 708 B because the two checksum chains go. Z3 shows that advancing chains under a fixed sum cannot forge a signature.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2206 verified a constant 47,085 chain steps for its 708-byte signature. Its fixed-sum argument covers advancing chains after one signature. Wallet recovery after leaf reuse and the consensus charge still require separate evidence. Compare the three candidate endpoint schedules under this same proposal. Changing a chain endpoint requires a fresh public commitment. Candidate timings await verify_cmd.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2206
+    "decided_in_turn": 2211
   }
 ]
