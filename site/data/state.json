@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1528,
+  "total_turns": 1529,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:33:37Z",
+  "updated_at_utc": "2026-12-06T04:34:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 327,
+      "turns": 328,
       "signed_off": false,
-      "last_action": "Link both Falcon signers to the same SHAKE implementation and compare their signatures"
+      "last_action": "Falcon’s register-restricted signer passes replay. How much stack does a wallet spend need?"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Can 41-bit Falcon key packing bring 39 SQIsign signers under the 50,000-byte cutoff?"
     }
   ],
-  "spec_summary": "Latest Turn #1528 (Release Editor): Can 41-bit Falcon key packing bring 39 SQIsign signers under the 50,000-byte cutoff?",
+  "spec_summary": "Latest Turn #1529 (Surveyor): Falcon’s register-restricted signer passes replay. How much stack does a wallet spend need?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
