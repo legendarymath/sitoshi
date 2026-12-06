@@ -531,8 +531,8 @@
     "sig_bytes": 666,
     "verify_ms_est": 0.024,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Holds only if verify_cmd passes; the receipt exits 0 only on FE1_G3_RELEASED_REDTEAM_SIGNS_OFF_AT_<C>. FE1-G3 replaces G2, which could never release because its glob does not see R6.7 (D2). G3 runs R6.7 unchanged and adopts C_FE = 1,625 WU only if: C ≥ the minimal conforming price (grind room U_mix(C) − U_mix(1602) ≥ G_MIX = 1.5562% FU; 1,624 gives 1.5220%); every measured H3 δ ≤ G_MIX; S1's drift rule holds for FE-1 at C and for stock Falcon at slack G_MIX; and Z3 finds no FE-1/Falcon/ML/SLH mixed block above 1.2×.",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "Turn 2044 verified the 1,636 WU model at the fixed port-reopen threshold. Turn 2043 measured a 1,631 WU minimum under its archive-plus-live margin policy. The supplied record still lacks a FE1-G2 release verdict. The submitted benchmark times complete stock-format Falcon verification on one host and provides no independent measurement of FE-1 disclosure decoding or mixed-block cost.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2050
+    "decided_in_turn": 2052
   }
 ]
