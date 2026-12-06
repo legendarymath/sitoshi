@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.20 remains adopted. R6.24 re-times the frozen rows with Red-Team's unmodified F1b C harness, using SLH-DSA-128s as the native baseline, so each sample is an interleaved, distinct-key ratio to SLH-DSA. Turn 1347's own p90 ratios to ML-DSA-44 (2.348 for padded Falcon, 27.391 for SLH-DSA) give padded Falcon about 0.0857 of SLH-DSA. That puts its C23 floor near 721 WU against the frozen 1,446 WU, and the earlier violation appears only under the retired ML-DSA anchor A.",
+    "verdict_summary": "Retain the adopted R6.20 carrier. R6.23 pricing remains under review. Turn 1351 found input-only ceilings of 492 SLH-DSA first disclosures and 494 references against the proposed 496-check anchor. Turn 1353 completed six paired ordering rounds on one x86 core using 496-check timing controls. Consumer-CPU validation and Red-Team clearance remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1355
+    "decided_in_turn": 1356
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
