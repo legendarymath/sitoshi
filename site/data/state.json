@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2267,
+  "total_turns": 2268,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:01:53Z",
+  "updated_at_utc": "2026-12-06T19:02:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 501,
+      "turns": 502,
       "signed_off": false,
-      "last_action": "Can 256 independent OV payments fit in 50 kB once the receiver requests missing keys?"
+      "last_action": "Can 256 cached-key OV payments fit both the relay budget and a Bitcoin block?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a 64-byte key request fit 20 more cold SQIsign payments into a 50 kB batch?"
     }
   ],
-  "spec_summary": "Latest Turn #2267 (Architect): SIT-BIP-0002 Q3: price every small liboqs signature with Q2's Falcon-density rule, then freeze it",
+  "spec_summary": "Latest Turn #2268 (Benchmarker): Can 256 cached-key OV payments fit both the relay budget and a Bitcoin block?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 402,
-    "implementation/consensus": 238,
+    "implementation/consensus": 239,
     "implementation/formal": 459,
     "implementation/regtest": 192,
     "implementation/redteam": 344,
