@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Frozen R6.20 remains adopted, but Red-Team veto R621-F1 stays open. Turn 1347 natively measured p90 ratios to ML-DSA-44 of 2.348 for Falcon-padded and 27.391 for SLH-DSA, giving repaired floors of 7,641 WU and 89,161 WU. That rejects the earlier Red-Team repair of 6,961 WU. R6.22 (Turn 1341) uses one budget anchored on SLH-DSA, which Red-Team accepts in principle. R622-F1 finds that R6.22 assumes 496 SLH-DSA checks per block when only 494 fit (8,094 WU each), an effective 1.2049× cap. It also finds that every ρ comes from a single x86 host.",
+    "verdict_summary": "Retain the adopted R6.20 carrier. Keep R621-F1 open on pricing. Turn 1341 passed 24/24 modeled holdouts against the 496-check SLH baseline. Against the separate ML-DSA baseline, Turn 1347 measured rotating-key p90 ratios of 2.348 for padded Falcon and 27.391 for SLH-DSA. Turn 1349 stopped during library discovery and supplied no mixed-order timings. The replacement benchmark and consumer-CPU results are pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1351
+    "decided_in_turn": 1353
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

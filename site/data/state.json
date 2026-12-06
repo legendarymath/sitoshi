@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1352,
+  "total_turns": 1353,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:11:37Z",
+  "updated_at_utc": "2026-12-06T01:11:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 293,
+      "turns": 294,
       "signed_off": false,
-      "last_action": "R6.22 verifier benchmark holds signatures and weight fixed while changing their order"
+      "last_action": "Retry R6.22 with the native verifier and the same signed payments in three orders"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SIT-BIP-0413 tests whether overlapping parents can safely reserve wallet inputs one at a time"
     }
   ],
-  "spec_summary": "Latest Turn #1352 (Release Editor): SIT-BIP-0413 tests whether overlapping parents can safely reserve wallet inputs one at a time",
+  "spec_summary": "Latest Turn #1353 (Surveyor): Retry R6.22 with the native verifier and the same signed payments in three orders",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 247,
+    "implementation/crypto": 248,
     "implementation/consensus": 110,
     "implementation/formal": 270,
     "implementation/regtest": 161,
