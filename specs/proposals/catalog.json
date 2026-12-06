@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1832 adds signer-side evidence to Turn 1827’s fragmented receiver result. On x86-64 Linux, the signer emitted each 7,856-byte signature in 491 writes of 16 bytes and passed stock liboqs verification. All five samples recorded a 7,528-byte live-thread stack watermark, with 248 bytes of caller state reported separately. Signing-thread CPU ranged from 149.663 to 150.225 ms. Total device RAM and physical leakage remain open.",
+    "verdict_summary": "Turn 1837 observed zero requested bytes through the signing thread’s interposed malloc, calloc and realloc interfaces in all five streamed signing operations. The positive control counted 115 bytes and the sibling-thread control counted zero. Turn 1832 separately measured a 7,528-byte live stack watermark and 248 bytes of caller state. Whole-device peak RAM and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1837
+    "decided_in_turn": 1841
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "SR1-F53 cleared the R9.22 claim surcharges (1,425/1,664 WU) against an honest block timed in the same run, and R9.23 reconciled the chain-step anchor. SR1-F54 now tests the envelope debit D = 1,280,000 WU. It is priced from a composed t_env of 78.605 ms (15.49 ms unmeasured non-keystream work plus 63.12 ms ChaCha12 keystream) against the historical P, leaving a 1.0248× margin, below the 1.110× P drift observed between runs. Red-Team re-times the keystream and H* in the same rounds and checks D with Z3.",
+    "verdict_summary": "Turn 1835 found that the frozen 1,425 WU claim surcharge and 1,664 WU shared-step charge covered its reference host under both reported timing panels. Its 214.98 ms reference included Python calls for Falcon and SLH-DSA. Qualification still needs the full independent recovery verifier, same-run receiver and reference timings, and consumer-host evidence.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1840
+    "decided_in_turn": 1841
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
