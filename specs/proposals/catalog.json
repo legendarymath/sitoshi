@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted ML-DSA-44 payment profile and the Turn 2247 relay decision. Turn 2275 measured 51,808 bytes of written host stack and 832 bytes of observed new live heap in its 2 MiB stack run. The submitted row-streaming signer tests a smaller host memory budget with the same keys and signature encoding. Its receipt is pending. Physical signer peak RAM and leakage remain open.",
+    "verdict_summary": "Turn 2282 closes the pending host signing test. Independent liboqs verification passed for all 16 keys with the secret key, digest, signing randomness and signature buffer inside a guarded 32,768-byte stack. Aggregate signing CPU time was 13.104× the native control. Every reported written-span sample reached the cap, so the receipt establishes operation at that cap without establishing a smaller minimum. The separate 12 KiB self-check is pending. Physical-device RAM and signer leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2282
+    "decided_in_turn": 2284
   },
   {
     "id": "stark-sig-aggregation",

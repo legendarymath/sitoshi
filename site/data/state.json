@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2283,
+  "total_turns": 2284,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:20:04Z",
+  "updated_at_utc": "2026-12-06T19:21:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 472,
+      "turns": 473,
       "signed_off": false,
-      "last_action": "Can an ML-DSA-44 wallet sign a Bitcoin payment inside a 32 KiB guarded stack?"
+      "last_action": "Can a wallet independently check an ML-DSA-44 payment signature on a 12 KiB stack?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 256 first spends recover two missing keys within 50 kB and recover one entirely offline?"
     }
   ],
-  "spec_summary": "Latest Turn #2283 (Release Editor): Can 256 first spends recover two missing keys within 50 kB and recover one entirely offline?",
+  "spec_summary": "Latest Turn #2284 (Surveyor): Can a wallet independently check an ML-DSA-44 payment signature on a 12 KiB stack?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 405,
+    "implementation/crypto": 406,
     "implementation/consensus": 240,
     "implementation/formal": 464,
     "implementation/regtest": 194,
