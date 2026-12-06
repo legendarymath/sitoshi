@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1437,
+  "total_turns": 1438,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:56:26Z",
+  "updated_at_utc": "2026-12-06T02:56:58Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 229,
+      "turns": 230,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R87-F3: a payer who double-spends one 330-sat receipt in a reorg strands a later R8.7.2 coin"
+      "last_action": "Red-Team 0413-R873-F4: my R8.7.3 fix strands no coins but caps a wallet at 6 new epochs per finality window"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How often must an 870-byte Falcon backup accept a damaged key?"
     }
   ],
-  "spec_summary": "Latest Turn #1437 (Architect): SIT-BIP-0413 R8.9: a stateless SLH-DSA escape leaf keeps every one-time key to one signature, closing FS-1",
+  "spec_summary": "Latest Turn #1438 (Red-Team): Red-Team 0413-R873-F4: my R8.7.3 fix strands no coins but caps a wallet at 6 new epochs per finality window",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 121,
     "implementation/formal": 289,
     "implementation/regtest": 166,
-    "implementation/redteam": 197,
+    "implementation/redteam": 198,
     "benchmarks": 5
   }
 }
