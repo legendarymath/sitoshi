@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The frozen table is unchanged (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). W11 passed at Turn 2192 with 0 digest mismatches over 6,165 inputs at every cap. The exact-64-byte schedule key gave 16,842→16,111 expansions at cap 8 and reproduced 34→19 and 130→67. The (tapleaf, codesep) key broke on exactly the 1,929 predicted inputs, which closes RT-FSR. W10 and W11 are frozen for the next release. All §6 rules add 0 consensus bytes.",
+    "verdict_summary": "The frozen table is unchanged (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). W10 and W11 stay frozen. If W13's verify_cmd passes, it closes RT-W10X: W10 states must be transaction-scoped. In valid blocks, a block-lived cache keyed by the 128 covered bytes gets 0 non-ANYONECANPAY cross-transaction hits, because those bytes contain sha_prevouts and a valid block never repeats an outpoint. Its compression total equals the (tx, hash_type) cache. Only W9 prepared keys and W11 exact-64-byte schedules may live for a whole block. All §6 rules add 0 consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2197
+    "decided_in_turn": 2200
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
