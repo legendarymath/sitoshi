@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf and the hold on candidate enablement. Turn 2307 passed 25/25 E4 checks. Turn 2310 recorded zero cap crossings for the ten E2 candidates on its host, but its q31-SHAKE probe required an estimated 31,134 reference WU at the tested calibration versus 3,424 WU borrowed from q127-AES. Keep prices profile-specific and the Red-Team veto open.",
+    "verdict_summary": "Retain the adopted tapleaf scope. Turn 2312 passed 21/21 E5 checks with zero crossings at the frozen E4 reference prices. Its first-disclosure inputs used the greater of the live E2 first price and the frozen reference price. Turn 2310 separately found zero crossings for ten E2 candidates in its maximum-key test and found that q31 needs its own price. Candidate enablement remains under Red-Team veto.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2317
+    "decided_in_turn": 2318
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
