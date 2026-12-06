@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1712 confirmed SR1-F36 on RunPod. At 13 trees, the native column kernel took 35.45 ms against a 25.17 ms allowance and required a 563,410 WU debit. The 11-tree profile also exceeded the work allowance. At 16 trees, the serialized opening occupied 411,260 bytes, exceeding the 399,580-byte payload allowance. These results cover the three measured profiles. The 14-tree candidate from Turn 1710 still needs a complete native verifier measurement on a payment-bound private statement.",
+    "verdict_summary": "Turn 1709 verified 572,591 AND gates with shared HMAC pads versus 916,736 with separate pads for four siblings. The submitted BIP-86 gate tests terminal script linkage and accounts for disclosure of each internal key. Adoption still requires a serialized proof binding the privately derived keys to the selected prevouts and the payment, plus independent verification and block-work measurements.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1716
+    "decided_in_turn": 1717
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
