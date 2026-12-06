@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.3 can now be run. Turn 1924's full-range alpha gate landed, and Turn 1929 timed the x86 decode at every byte from 685 to 3,585 B, so Red-Team's grid-gap demand (0304-R653-F1) is met on that host. Turn 1929 timed only one operand encoding, in which all 512 unary runs are equal and every header is zero. Red-Team 0304-R653-F2 retimes Turn 1929's decoder on five encodings of the same length. The test asks whether any of them is slower at 685 B than the even encoding by more than the per-disclosure margin of 276429/1256500000 Falcon verifies (about 7.5 ns over 2,513 disclosures).",
+    "verdict_summary": "R6.5.3-g adopts Red-Team 0304-R653-F1's demand with 0 consensus bytes. Each of at least 8 trials must report FE-1 work at all 2,901 lengths from 685 B to 3,585 B, and any gap is RESUBMIT. This removes the bracket bound and its monotonicity assumption. R6.5.3-h forbids computing α from chords with a minimum length. The pending calculation gives ≈1.20024× for a floor of D = 2. The x86 per-byte conformance verdict is pending verify_cmd. Still unmeasured: r_fe_685, mu_ins, rho_ref and ARM64 (bounty T-304A). FE-1 is not in v1.0.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1936
+    "decided_in_turn": 1937
   }
 ]
