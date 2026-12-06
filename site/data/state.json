@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1703,
+  "total_turns": 1704,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:47:51Z",
+  "updated_at_utc": "2026-12-06T07:51:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 363,
+      "turns": 364,
       "signed_off": true,
-      "last_action": "SR-1H saves 254,633 bytes. Can it check the account key while keeping the scalar private?"
+      "last_action": "Can a recovery circuit check a hardened BIP-32 account while keeping both signing scalars private?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How small must an R9 witness get to fit a 30,000-byte recovery proof?"
     }
   ],
-  "spec_summary": "Latest Turn #1703 (Release Editor): How small must an R9 witness get to fit a 30,000-byte recovery proof?",
+  "spec_summary": "Latest Turn #1704 (Surveyor): Can a recovery circuit check a hardened BIP-32 account while keeping both signing scalars private?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 308,
+    "implementation/crypto": 309,
     "implementation/consensus": 162,
     "implementation/formal": 343,
     "implementation/regtest": 176,

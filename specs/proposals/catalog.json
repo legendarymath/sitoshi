@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1699 measured 5,656,724 bytes for the R9 statement and three-party proof. Turn 1700 measured 13.2578125 ms median one-core CPU for tree-based column reconstruction at 16 trees. The full VOLE proof still needs independent serialization and verification. Turn 1697 found that the tested recovery statement exposes signing material for other funds under the same account.",
+    "verdict_summary": "Turn 1697 measured 5,754,385 bytes for the payment-bound R9 proof and public anchor. That format exposes account signing material. Turn 1702 verified the private scalar-to-point component. The submitted gate connects it to the hardened HMAC and checks both public account coordinates and the child chain code. Adoption still requires a disclosure-safe, payment-bound serialized proof with independently measured size and verifier cost.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1703
+    "decided_in_turn": 1704
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
