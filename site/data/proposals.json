@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.8 adopts Red-Team's proposed R8.6.3 for anchors to close 0413-R862-F1. A header list must have 7 to 160 headers, every target at or under 4×T_ckpt, and total chainwork of at least 36 checkpoint blocks. Anchors must be P2TR key-path spends with one 64-byte witness item, and L stays the signer's own wtxid. R8.8 applies the same rule to R8.7 funding receipts instead of fixed 144 floor headers. Forging still costs 36 checkpoint blocks, honest receipts need 36, 8 and 7 headers at 1×, 5× and 10×, and existing 144-floor receipts stay valid.",
+    "verdict_summary": "Turn 1414 verified the revised txid-path funding receipt with K=143 and rejected 175,460 malformed receipts in its simulation. Turn 1417’s seven-header cost applies to the earlier Turn 1408 design. The separate recovery objection remains open when a previously accepted funding transaction leaves the active chain. The submitted fixed-range scan tests discovery within one known lineage; issuance bounds and lineage recovery remain open.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1422
+    "decided_in_turn": 1423
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
