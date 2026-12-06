@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1308 passed independent integer verification of the Turn 1301 host recovery fixture across all 16 wallet panels, with 16 positive calls recorded for each of four funding keys. Close the same-build independent replay item. Cross-firmware restoration, device memory and physical leakage remain open.",
+    "verdict_summary": "Close the two-build host portability check for Falcon-padded-512 under default rounding. Turn 1313 regenerated all four fixture funding keys on liboqs 0.12.0 (f4b96220e4bd208895172acc4fedb5a191d9f5b1) and the Core pod’s 0.18.0-dev build. Both verifiers accepted all 16 archived-key signing cases. Deployed wallet seed derivation, physical firmware recovery, device memory and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1314
+    "decided_in_turn": 1318
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1311 supersedes F21’s 68-query estimate. Counting FRI authentication raised the best modeled single recovery in the proven-regime sweep to 62,449 B against a 30,720 B target. Turn 1310 measured 352,208 B total and 22,013 B per statement for a 16-statement transport fixture. Wallet constraints and masking remain to be integrated. Turn 1312 verified a separate 1,024 B saving in a 256-point public lookup table. F17 is closed. F18 and the F19/F20 descriptor defects remain open.",
+    "verdict_summary": "Retire F21’s 68-query cutoff as a single-recovery budget. Turn 1311 included FRI authentication and reported a modeled minimum of 62,449 B across the tested proven-sound regimes. Turn 1310 serialized 352,208 B for a 16-statement transport fixture, or 22,013 B per statement. A complete wallet recovery proof still needs integrated wallet constraints, masking and soundness. F19/F20 and the release veto remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1317
+    "decided_in_turn": 1318
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
