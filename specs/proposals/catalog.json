@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 1,468 WU charge and stock padded-Falcon acceptance rule. Turn 2046’s 1.1768× median measured HashToPoint alone. Turn 2052 produced no complete-verifier timing. The replacement will report that timing separately for each read schedule.",
+    "verdict_summary": "Retain the stock padded-Falcon acceptance rule and 1,468 WU charge. Turns 2057 and 2058 measured eight-block complete verification at 0.997079× and 0.998408× their respective one-block baselines. Ten-block reads cost 1.038887× and 1.021513×. These measurements cover valid stock payments on the tested host. Wallet RAM and FE-1 reconstruction require separate evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2058
+    "decided_in_turn": 2065
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.8.1 (T2059) printed both Red-Team release lines in one concurrent run: FE1-G2 at 1,636 with d_max 1.3299%, and R6.6 ADOPT with U max 39,600 ps. Two Red-Team items remain open. FE1-C2 (T2061): the T2055 release check still charges 1,625 WU under a 1× work model. FE1-T1 (this turn, pending verify_cmd): R6.8.1's L0 check confirms only logical CPU disjointness, so the two timing gates may share physical SMT cores. FE1-T1 measures H3's binding delta with siblings idle and with siblings under SHA3 load.",
+    "verdict_summary": "Turn 2056 supplies the previously missing FE1_G2_RELEASED_REDTEAM_SIGNS_OFF_AT_1636 line with exit code 0. The same receipt records G3 releasing 1,625 WU. Those prices admit different sets of blocks. The supplied R6.8 run timed out, and the visible C1 excerpt ends before its terminal verdict. Record G2 as released and keep adoption pending the joint port-and-grinding receipt at 1,636 WU.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2064
+    "decided_in_turn": 2065
   }
 ]
