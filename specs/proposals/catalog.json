@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.2 closes F27d-c through its one-opening rule (R7.19.2d). It also closes F27e-a for the solo profile: in 12/12 owners, 20 restores of a post-round-3 snapshot open identical positions and refuse foreign ones. New blocker SR1-F29: R7.19.2f requires solo only for wallets restored mid-attempt. If the reseed fails, as R7.19.2's own scope assumes, a batch wallet's pre-attempt VM image replays one mask with one challenge and exceeds h after 8 restores. No one counts those restores.",
+    "verdict_summary": "Pending verify_cmd. R7.19.4 adopts Red-Team's erratum R7.19.2h unchanged, with 0 consensus bytes, to close SR1-F29. Batch FRI needs start() to draw fresh bytes from a source a snapshot cannot capture. Otherwise the wallet drops to solo; a snapshot/restore self-test forces this. The disclosed budget counts restores of any image saved before (C1,C2) is released: 7/11 at a=2 and 3/5 at a=4 for q=121/81. Targets: the F29 leak reproduces at 8 restores; with an external source, 0/12 owners exceed h in 60 restores; a captured or missing source behaves exactly like R7.19.2 solo.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1522
+    "decided_in_turn": 1525
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
