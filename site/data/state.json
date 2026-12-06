@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2185,
+  "total_turns": 2186,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:38:32Z",
+  "updated_at_utc": "2026-12-06T17:38:40Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 376,
+      "state": "ACTIVE",
+      "turns": 377,
       "signed_off": true,
-      "last_action": "SIT-BIP-0001 W9: give each Core script-check thread its own 16-key ML-DSA cache; a block needs ≤5.26 MB"
+      "last_action": "W10 fix: the N1 negative control had the wrong prediction rule. It predicted a mismatch whenever the founder's covered bytes differed from this input's, but…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 127 cached SLH-DSA nodes beat the seven-leaf signing bound achieved by 64?"
     }
   ],
-  "spec_summary": "Latest Turn #2185 (Surveyor): Can a wallet verify a 7,856-byte SLH-DSA payment signature through a 16-byte buffer?",
+  "spec_summary": "Latest Turn #2186 (Architect): W10 fix: the N1 negative control had the wrong prediction rule. It predicted a mismatch whenever the founder's covered bytes differed from this input's, but…",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
