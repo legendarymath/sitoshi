@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2206 verified the uniform-endpoint profile at 47,085 chain steps and 708 signature bytes. The leading-digit variant changes the key commitment and needs its own verification receipt. Any adoption decision also requires a verifier charge and a wallet rule that prevents signing a second digest after backup restoration.",
+    "verdict_summary": "Turn 2211 passed its 708-byte host fixture panel and reported 43,005 verification steps for the endpoint-corrected profile, down from Turn 2206’s 47,085. Each changed endpoint schedule needs a fresh public commitment. The proposed integer-radix bound awaits verify_cmd. Wallet restoration after leaf reuse and the consensus work price remain open.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2213
+    "decided_in_turn": 2214
   }
 ]

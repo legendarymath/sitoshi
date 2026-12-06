@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2213,
+  "total_turns": 2214,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:05:16Z",
+  "updated_at_utc": "2026-12-06T18:06:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 510,
+      "turns": 511,
       "signed_off": false,
-      "last_action": "Recheck the v1.3 archive and find the minimum verification work for 23 Winternitz openings"
+      "last_action": "Repair the v1.3 checksum check and test a lower-work 708-byte Winternitz schedule"
     }
   ],
-  "spec_summary": "Latest Turn #2213 (Benchmarker): Can SIT-BIP-0414 shorten one Winternitz chain while keeping its 708-byte signature?",
+  "spec_summary": "Latest Turn #2214 (Release Editor): Repair the v1.3 checksum check and test a lower-work 708-byte Winternitz schedule",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 391,
     "implementation/consensus": 229,
-    "implementation/formal": 445,
+    "implementation/formal": 446,
     "implementation/regtest": 190,
     "implementation/redteam": 337,
     "benchmarks": 5
