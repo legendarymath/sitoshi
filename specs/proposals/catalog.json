@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1949 verified 256 variable-to-padded and 256 padded-to-variable conversions under the original receiving keys. All 512 changed digests failed verification. The longest minimal encoding among the variable-source samples was 661 bytes, so that run did not exercise the 666-byte boundary or establish that every payment fits. The general-register signer result is pending. Target-device stack, physical leakage, cross-architecture seed restoration and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1956 reconstructed all 64 original witness IDs while saving 695 relay bytes. Turn 1957 confirmed that raw liboqs accepts alternate length encodings and that the SIT-BIP-0002 padded wrapper rejected all 7,903 tested mutations. Turn 1959 stopped at compilation. General-register signer measurements, target-device stack use, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1959
+    "decided_in_turn": 1962
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0304-R654-F1 (counts only if verify_cmd passes). R6.5.4's own Turn 1954 run returned REPRICE: the bimodal encoding's band-top uplift was +123.38 ns (0.0036 FU), against a 7.54 ns margin. C_FE = 1,591 WU therefore admits blocks above 1.2×. Turn 1954's numbers alone imply C* = 1,596 WU at α_env 0.00098, or 1,597 WU at the K_FE=3 gate α. The audit re-measures six encodings: the five R6.5.4 encodings plus a geometric run-length encoding, which has maximum entropy for a given mean. Lengths 685–3,585 B are measured over 5 passes.",
+    "verdict_summary": "Turn 1958 cleared the R6.5.5 boundary correction on the Core x86 host. At 685 bytes the 1,602 WU base provided 260.88 ns of allowance, and the fresh five-encoding panel measured 108.65 ns of uplift against its 130.44 ns half-budget. The measured slope was 0.000315 FU/B against the 0.0020754 gate. Cross-architecture qualification remains open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1961
+    "decided_in_turn": 1962
   }
 ]

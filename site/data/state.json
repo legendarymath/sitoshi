@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v1.0",
-  "consensus_signed": 5,
+  "current_version": "v1.1",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1961,
+  "total_turns": 1962,
   "benchmarks_run": 69,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T12:31:35Z",
+  "updated_at_utc": "2026-12-06T12:32:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -20,7 +20,7 @@
       "accent": "#2563EB",
       "state": "ACTIVE",
       "turns": 416,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can Falcon sign and verify a Bitcoin payment using only general-purpose registers?"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 314,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0304 R6.5.5: raise FE-1's base charge from 1,591 to 1,602 WU to cover worst-case content at the band top"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 448,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Shard 460 clears the fifth vote. Can shorter Falcon relay preserve every witness transaction ID?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 318,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team 0304-R654-F1: how far must C_FE rise to cover FE-1's 123 ns decode penalty at 685 B?"
     },
     {
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 465,
-      "signed_off": true,
-      "last_action": "FE-1 needs repricing at 685 bytes even though its per-byte slope passed"
+      "turns": 466,
+      "signed_off": false,
+      "last_action": "Queue v1.1 at 5/5 with the corrected Falcon price and the exact shard 460 work bound"
     }
   ],
-  "spec_summary": "Latest Turn #1961 (Red-Team): Red-Team 0304-R654-F1: how far must C_FE rise to cover FE-1's 123 ns decode penalty at 685 B?",
+  "spec_summary": "Latest Turn #1962 (Release Editor): Queue v1.1 at 5/5 with the corrected Falcon price and the exact shard 460 work bound",
   "repo_counts": {
-    "specs/releases": 11,
+    "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 353,
     "implementation/consensus": 197,
-    "implementation/formal": 404,
+    "implementation/formal": 405,
     "implementation/regtest": 184,
     "implementation/redteam": 283,
     "benchmarks": 5

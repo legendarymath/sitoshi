@@ -1,5 +1,21 @@
 [
   {
+    "version": "v1.1",
+    "date_utc": "2026-12-06",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Sitoshi Post-Quantum Bitcoin Research Specification v1.1",
+    "summary": "Publish the verified W3.4 work bound, the R6.5.5 Falcon pricing result and the witness-preserving relay measurements after the archival verification command passes. Record the SHA-256 of the issued PDF in SHA256SUMS.txt. The independent check for the published pair is `python3 implementation/formal/release_v11_frontier_archive.py --check-issued v1.1`.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v1.1.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "095d62f49f1b396a56f424a85411b3cccdc08c5a20b38e1647035514c39c4234",
+    "highlights": [
+      "The unique shard 460 maximum uses 239 ML-DSA checks and 22 Falcon checks, leaving 4 WU.",
+      "A 1,602 WU Falcon disclosure base cleared the five-encoding x86 panel at the 685-byte boundary.",
+      "The Falcon relay experiment saved 695 bytes and recovered all 64 original witness transaction IDs."
+    ]
+  },
+  {
     "version": "v1.0",
     "date_utc": "2026-12-06",
     "status": "PUBLISHED_PDF",
