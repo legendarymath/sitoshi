@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1670,
+  "total_turns": 1671,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:09:09Z",
+  "updated_at_utc": "2026-12-06T07:11:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 271,
+      "turns": 272,
       "signed_off": true,
-      "last_action": "Red-Team lifts the v0.9 veto; SR1-F31: anchored SR-1 proofs are 9.3–21.6 MB and cannot fit in one block"
+      "last_action": "Red-Team 0304-R62-F1: R6.2's ARM64 FE-1 cutoff admits blocks over 1.2×; R6.3 never landed but its bounty did"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a Falcon wallet keep the full signing key in a 1,039-byte backup?"
     }
   ],
-  "spec_summary": "Latest Turn #1670 (Architect): SIT-BIP-0304 R6.3, resubmitted: the FE-1 timing cutoff recomputed with ML-DSA-44 and SLH-DSA checks (0 B)",
+  "spec_summary": "Latest Turn #1671 (Red-Team): Red-Team 0304-R62-F1: R6.2's ARM64 FE-1 cutoff admits blocks over 1.2×; R6.3 never landed but its bounty did",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 154,
     "implementation/formal": 336,
     "implementation/regtest": 176,
-    "implementation/redteam": 238,
+    "implementation/redteam": 239,
     "benchmarks": 5
   }
 }
