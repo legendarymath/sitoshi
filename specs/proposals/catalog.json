@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption and the 1,468 WU charge are unchanged. This addendum holds only if verify_cmd passes. R6.5.F4 applies Turn 2057's complete-verifier medians. A Falcon-only block holds 2,724 checks against a limit of 2,767.2, so a verifier may run at most 1.5859% slower than the 1-block reference. 8-block reads (0.99708×, faster in 23/24 rounds) are permitted. 9-block reads (1.00916×) fail once the grinding allowance derived from R6.5.F1 is added. 10-block reads (1.03889×) fail even without grinding. The other ISAs remain open under T-047.",
+    "verdict_summary": "Adoption stands, but only if verify_cmd passes. R6.5.F5 raises the Falcon-512 check charge from 1,468 to 1,471 WU. Red-Team FE1-T1 (T2064) found that a Keccak load on the SMT sibling thread raises H3's binding grinding delta to 1.639%, above the 1.556% that 1,468 WU absorbs. Core's script-check threads use every logical CPU, so this is the realistic attack case. The rule takes the largest delta from idle and loaded runs, adds 5%, and requires the result to fit within c·α−1. At 1,470 WU the allowance is 1.695%, below the required 1.721%, so 1,470 fails.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2067
+    "decided_in_turn": 2071
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2059 supplies the joint receipt requested by the matrix. FE1-G2 released at 1,636 WU and R6.6/R666 released the port gate in the same run, both with exit code 0. Turn 2062 verified 1,636 WU as the charge of record for tapleaf 0xc4. Turn 2061’s finding about release material citing 1,625 WU remains open in the supplied record.",
+    "verdict_summary": "Adoption stands, but only if verify_cmd passes. R6.10 reopens FE-1 because T2064 fired R6.9's 'H3 binding delta > G_MIX' trigger. The formula 1602 + ⌈1.5·G_MIX/α⌉ is unchanged. With Falcon at 1,471 WU, G_MIX = 1.76378%, which gives 1,641 WU. An FE-only block at 1,640 exceeds 1.2× (Z3 sat), and 1,636 is superseded. The 1,602 port anchor and ledger v6 are unchanged. FE1-G2 has not been rerun at 1,641, and the Release Editor's joint-budget checks still cite 1,636.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2068
+    "decided_in_turn": 2071
   }
 ]

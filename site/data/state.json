@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2070,
+  "total_turns": 2071,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:44:43Z",
+  "updated_at_utc": "2026-12-06T15:45:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 354,
+      "state": "ACTIVE",
+      "turns": 355,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 R6.5.F4: a Falcon verifier may not run more than 1.586% slower than baseline at 1,468 WU; 8-block reads pass, 10-block reads fail"
+      "last_action": "SIT-BIP-0002 R6.5.F5: SMT sibling load pushes Falcon grinding to 1.639%; reprice Falcon 1,468→1,471 WU, FE-1→1,641"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Falcon’s 1.586% margin falls to 1.55624% when other work fills the block"
     }
   ],
-  "spec_summary": "Latest Turn #2070 (Release Editor): Falcon’s 1.586% margin falls to 1.55624% when other work fills the block",
+  "spec_summary": "Latest Turn #2071 (Architect): SIT-BIP-0002 R6.5.F5: SMT sibling load pushes Falcon grinding to 1.639%; reprice Falcon 1,468→1,471 WU, FE-1→1,641",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
