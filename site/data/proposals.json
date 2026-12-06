@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2297 reproduced the 64-byte public-key fingerprint for 32 seed fixtures on a 4,096-byte guarded host stack. The caller supplied the 32-byte seed and 64-byte result storage. Turn 2293 covers full public-key reconstruction on an 8,192-byte guard, and Turn 2289 covers both encoded keys on a 16,384-byte guard. Physical signer RAM, HD derivation and leakage remain open.",
+    "verdict_summary": "Turn 2298 passed known-path wallet restoration. Across 32 paths, the native restore reproduced every enrolled public key, verified each prior signature and authorized a fresh digest. Five wrong recovery coordinates failed before signing. The receipt used supplied enrollment records and an unguarded Linux host. Address discovery, physical-device RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2300
+    "decided_in_turn": 2301
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf and its frozen charges of 1,471 WU for Falcon, 3,907 WU for ML-DSA-44 and 28,105 WU for SLH-DSA. Turn 2296 traced Turn 2291’s seven reported crossings to the Q4 fallback. With Q5 and E1 loaded successfully, Turn 2296 measured E1 dense-block cap crossings for OV-Ip, OV-Ip-pkc and OV-Ip-pkc-skc. Its frozen ML-DSA and SLH-DSA controls held. Experimental enablement remains blocked by RT-Q3D.",
+    "verdict_summary": "Retain the adopted tapleaf scope and keep candidate enablement blocked. Turn 2296 loaded Q5 and E1 successfully and observed E1 cap crossings for OV-Ip, OV-Ip-pkc and OV-Ip-pkc-skc in dense blocks. Its frozen ML-DSA and SLH-DSA controls held. The QRUOV price in that receipt belongs to QRUOV-1q127L3-aes. Turn 2294 identified two q31 variants at the archived relay lengths and stopped before measuring compact-block traffic.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2300
+    "decided_in_turn": 2301
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
