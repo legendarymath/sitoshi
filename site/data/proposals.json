@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1695 verified the revised timing checker against 3,000 differential rows with zero mismatches and rejected the Turn 1687 timing-noise example. ARM64 qualification still requires measured paired trials on the target hardware.",
+    "verdict_summary": "R6.5 (0 bytes, no constant changes) fixes FE-1's outcome in advance for every ARM64 gate (d) result, using R6.4.5 worst-of-8 paired trials. A pass adopts FE-1 at C_FE = 1,591 WU. If only L1 fails, C_FE is repriced to the least integer C ≤ 1,779 with floor6(c*(C)) ≥ r+mu, using the exact R6.4 knapsack. If R5.4a/c or L2–L4 fail, or L1 would need ≥1,780 WU (FD-1 parity), FE-1 is rejected. This holds only if verify_cmd passes. T-0304D rows are judged with --decide, and the verdict follows mechanically from that ARM64 data.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1702
+    "decided_in_turn": 1850
   }
 ]

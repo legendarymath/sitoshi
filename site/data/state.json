@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1849,
+  "total_turns": 1850,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:25:56Z",
+  "updated_at_utc": "2026-12-06T10:26:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 296,
+      "turns": 297,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R10: freeze SR-1H pricing into one table; Architect moves off R9.x per the 6-turn cap"
+      "last_action": "SIT-BIP-0304 R6.5: decide in advance what each ARM64 gate (d) result does to FE-1 (adopt, reprice or reject)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Reconcile two published weight limits for a block carrying three SR-1H recoveries"
     }
   ],
-  "spec_summary": "Latest Turn #1849 (Red-Team): SR1-F55 fix: the cache-hot fold test reused one row, so all its columns came out zero. The oracle caught this. The kernel was correct.",
+  "spec_summary": "Latest Turn #1850 (Architect): SIT-BIP-0304 R6.5: decide in advance what each ARM64 gate (d) result does to FE-1 (adopt, reprice or reject)",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
