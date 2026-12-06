@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.3 answers Red-Team SR1-F37, pending verify_cmd. The statement carries the hardened account index, plus a branch (0 or 1) and child index for each claimed input. The verifier derives each BIP-86 script from the account public key and chain code and checks it against the coin being spent. The proof's public input commits to the BIP-341 SIGHASH_DEFAULT digest of every claimed input. One proof can cover up to 255 coins from one account. Each claim debits 2 BIP-342 signature units and each distinct branch 1 unit.",
+    "verdict_summary": "Turn 1712 found that none of the measured 11-, 13- and 16-tree profiles met both wire and CPU limits. Turn 1714 found that the statement mislabelled all 16 tested change outputs and authenticated only a single-input payment. Adoption still requires a serialized proof that authenticates the derivation path, selected prevouts and full payment, with independent verification and measured block work.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1723
+    "decided_in_turn": 1724
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
