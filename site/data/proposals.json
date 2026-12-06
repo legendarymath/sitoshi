@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1484 closed the SR1-F25 joint-custody text issue and opened SR1-F26 on owner-held retries. Turn 1487 measured 111,917 B for shared Merkle openings across 12 owners, with 12,582,912 B of owner digest uploads. The solo ledger remains 268,282 B. The paired-leaf comparison awaits RunPod verification, and retry safety and complete private proof size remain open.",
+    "verdict_summary": "Turn 1484 verified SR1-F26 on the owner-held retry path. Keep the veto open. The submitted test measures owner upload bytes separately from verifier opening bytes at the modeled domain size. A passing result can select a Merkle layout under the stated upload budget. The 30 KiB claim still requires a complete private proof and independent verification of retry safety.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1489
+    "decided_in_turn": 1490
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
