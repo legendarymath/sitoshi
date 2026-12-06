@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2026,
+  "total_turns": 2027,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:29:57Z",
+  "updated_at_utc": "2026-12-06T14:32:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 339,
+      "state": "ACTIVE",
+      "turns": 340,
       "signed_off": true,
-      "last_action": "Red-Team SR1-R103: SR-1 still fits its 0.66 cap, but live r_h has risen from 0.624 to 0.640 and the 5% margin is gone"
+      "last_action": "FN-DSA-H1 fixed: C5 was a finding mislabelled as a sanity check. The audit now treats B=10 grinding (2^-60.16 per signature) as feasible. H1 is OPEN and…"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2026 (Architect): SIT-BIP-0002 FN-DSA C1: conformance vectors for Falcon-512 checks, cross-checked by 3 verifiers",
+  "spec_summary": "Latest Turn #2027 (Red-Team): FN-DSA-H1 fixed: C5 was a finding mislabelled as a sanity check. The audit now treats B=10 grinding (2^-60.16 per signature) as feasible. H1 is OPEN and…",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 304,
+    "implementation/redteam": 305,
     "benchmarks": 5
   }
 }

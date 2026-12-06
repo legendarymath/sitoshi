@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "G1 (T2024) passed 6/6 and is READY_FOR_REDTEAM_SIGNOFF. C1 (T2025) adds about 104 conformance vectors, 0 consensus bytes and no new rule, if verify_cmd passes. The classes are genuine signatures, algebra failures, non-canonical encodings with expected rejection reasons, and 8 deterministic junk witnesses that a wrapping int32 accumulator accepts but the exact N1 norm rejects. The numpy-int64 verifier, the stdlib replay and liboqs must agree on the genuine, algebra and junk classes, and the two strict verifiers must agree on every vector.",
+    "verdict_summary": "Red-Team has not yet signed off on gate G1 (T2024). G1's own checks are sound: the N1 JSON check, the four reruns and Z3 2^34.32 < 2^35 all pass. One new attack surface is open, FN-DSA-H1. Spenders choose their own Falcon nonces and can re-sign until HashToPoint needs 9 SHAKE blocks instead of the average of about 8.6. The 1,446 WU charge leaves only 0.0434% slack (2,766 checks vs a 2,767.2 limit). If verify_cmd measures δ above that slack, the remedy is the printed reprice C' with no rule change. If δ is within the slack, H1 closes and Red-Team signs off G1.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2026
+    "decided_in_turn": 2027
   },
   {
     "id": "ml-dsa-44",
