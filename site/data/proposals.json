@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The charge would move from A2's 3,845 WU to the R6.5.A3 value (about 3,907 WU by hand, at least Red-Team M5's 3,905). The table is priced at the 99% prediction bound k = 1.1899785 (n = 6 archived plus fresh Python runs) under the Falcon density cap. One run above an earlier maximum no longer reopens the charge; only the pooled bound crossing the printed trigger does. Stays under review until Red-Team reruns against the A3 receipt. Cutting toward the native ~790 WU waits for T-A1-ANCHOR-01.",
+    "verdict_summary": "Turn 2120 verified a 3,845 WU charge using A2’s Falcon work-density rule and its chosen slowdown. Turn 2117 separately reported 3,905 WU under its one-sided prediction model. Those runs priced different assumptions. Keep the release charge open until the same calculation applies the agreed slowdown bound and the Red-Team reviews the result.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2123
+    "decided_in_turn": 2124
   },
   {
     "id": "stark-sig-aggregation",
