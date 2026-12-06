@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.14 keeps R7.13 and responds to SR1-F23. First, the descriptor's lde_shift field must be 31, the BabyBear generator. Every layer-0 point then lies off the 2^15-row trace subgroup, so no opened value is an unmasked row; the Turn 1310 wire must evaluate at 31·g^i. Second, an additive ledger now prices the batch: Turn 1310's measured wire plus a committed unsplit quotient oracle (~49 KB), the mask column co-committed in the trace leaf (4,840 B) and OOD values (1,280 B per recovery).",
+    "verdict_summary": "R7.15 responds to SR1-F24. The transport bytes are now the larger of Turn 1310's measured 7-layer wire and F24's repair-A model with the 2^19 oracle committed. Quotient, mask column and OOD terms are added on top. New descriptor fields l0_committed=1 and fri_inherit=1 forbid a virtual layer 0 and make the inherited-value FRI encoding the canonical wire. statements is capped at the largest standard-weight n, so no conforming batch is non-standard. This freezes the SR-1 rules for v0.8. The remaining open item is a measured, fully masked batched wire with lde_shift=31 at n_min.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1322
+    "decided_in_turn": 1324
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
