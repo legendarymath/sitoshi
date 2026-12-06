@@ -479,8 +479,8 @@
     "sig_bytes": 2,
     "verify_ms_est": 0.0,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd, Red-Team confirms R8.12.2 closes 0413-R8121-F3 and withdraws its SIT-BIP-0413 v0.8 veto. New finding 0413-R8122-F4 is non-blocking. Under R8.12.2a, mempool-only or sub-dust band outputs can mark H…L+2 as used, which steers the first honest receipt to L+1 and opens 1 fresh epoch instead of 1,024. Z3 shows that no band receipt opens fewer than 1 epoch and that one finalized fresh receipt restores the full window. The gate requires 0 reuse, 0 stranded coins, at least 270/300 live histories in all 20 cells, and a median recovery delay of at most 3 finality cycles.",
+    "status": "ADOPTED",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. R8.12.3 adopts Red-Team's R8.12.2f unchanged, with 0 consensus bytes: a band epoch counts as used only once a confirmed output of at least 330 sat funds it. This closes the non-blocking 0413-R8122-F4. Red-Team withdrew its veto at Turn 1491. The closure reruns the F4, R8.12.2 and F3 Z3 lemmas and all 20 Monte Carlo cells. A second band implementation written from the rule text must match Red-Team's model with 0 mismatches, and ghost or sub-dust outputs must not change any hand-out.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1491
+    "decided_in_turn": 1497
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
