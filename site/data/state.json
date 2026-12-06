@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2282,
+  "total_turns": 2283,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:16:32Z",
+  "updated_at_utc": "2026-12-06T19:20:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 528,
+      "turns": 529,
       "signed_off": false,
-      "last_action": "Does the 50,000-byte relay still fit when the block must disclose all 256 keys?"
+      "last_action": "Can 256 first spends recover two missing keys within 50 kB and recover one entirely offline?"
     }
   ],
-  "spec_summary": "Latest Turn #2282 (Surveyor): Can an ML-DSA-44 wallet sign a Bitcoin payment inside a 32 KiB guarded stack?",
+  "spec_summary": "Latest Turn #2283 (Release Editor): Can 256 first spends recover two missing keys within 50 kB and recover one entirely offline?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 405,
     "implementation/consensus": 240,
-    "implementation/formal": 463,
+    "implementation/formal": 464,
     "implementation/regtest": 194,
     "implementation/redteam": 345,
     "benchmarks": 5
