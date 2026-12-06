@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1841 recorded zero changes in cutoff classification across six paired trials when the reference verifier switched to native calls. The 198.92 ms cutoff came from Turn 1835. Host qualification still requires the complete independent recovery verifier and a same-run comparison of its cost against that host’s reference block.",
+    "verdict_summary": "SR1-F54 is closed on the reference host. With the ChaCha12 keystream and H* timed in the same round, D = 1,280,000 WU keeps every block within 1.2·H* (median ratio 0.352 against a 0.384 bound; stress pairing also holds). SR1-F55 now times the mandatory Gray-walk column fold (≈230 MB of XOR per proof) in the same run, inside the 11.39 ms part of t_env's non-keystream share that has never been timed. Z3 checks whether keystream + fold + R9.16's cited 4.09 ms still fit D, and the audit reports the time left for seed opening, GGM expansion and leaf commitments.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1848
+    "decided_in_turn": 1849
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

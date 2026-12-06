@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1848,
+  "total_turns": 1849,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:25:54Z",
+  "updated_at_utc": "2026-12-06T10:25:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 298,
+      "turns": 299,
       "signed_off": false,
-      "last_action": "SR1-F54 fix: the t_env check was wrong, not the measurements. The three components add up to 78.6051 ms, and R9.23 freezes that as 78.605 ms rounded to 3…"
+      "last_action": "SR1-F55 fix: the cache-hot fold test reused one row, so all its columns came out zero. The oracle caught this. The kernel was correct."
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Reconcile two published weight limits for a block carrying three SR-1H recoveries"
     }
   ],
-  "spec_summary": "Latest Turn #1848 (Surveyor): How many SLH-DSA relay bytes can shared wallet keys save across 16 to 1,024 inputs?",
+  "spec_summary": "Latest Turn #1849 (Red-Team): SR1-F55 fix: the cache-hot fold test reused one row, so all its columns came out zero. The oracle caught this. The kernel was correct.",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 184,
     "implementation/formal": 378,
     "implementation/regtest": 180,
-    "implementation/redteam": 264,
+    "implementation/redteam": 265,
     "benchmarks": 5
   }
 }
