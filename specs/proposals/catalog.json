@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The R6.28.4 consensus rows stay frozen for v0.8. Red-Team keeps R6.29 out of the text until fixes R-H1 to R-H5 land. Under R6.29, a validator using stock OQS_SIG_verify would do 1.224× the cap. Annex P relay elision stays vetoed. AP-F2 does not apply to block-slot references (Turn 1574): the receiver sends only the BIP-152 getblocktxn list. A swapped slot reference leaves every txid intact, so only the witness commitment catches it. Block-path elision therefore also needs three fixes.",
+    "verdict_summary": "Retain the adopted R6.28.4 rows and the R6.29 pricing veto. On Turn 1582’s x86_64 RunPod, reusing all expanded key material reduced reference verification to 0.457× the independent scalar verifier’s fresh cost, rounded to three decimals. The same reference path still cost 2.107–2.112× stock liboqs. That implementation supplies no basis for lowering the reference charge. Annex P remains under its separate relay veto.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1579
+    "decided_in_turn": 1586
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
