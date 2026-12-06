@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1604's R6.2 verification exceeded 180 seconds and the file was reverted. The three proposed portable gate (d) limits and their agreement with R6.1 await a passing replay. ARM64 bounty T-0304A was published with 64 shards; the supplied digest contains no qualifying ARM64 result.",
+    "verdict_summary": "R6.2 resubmitted with no change to rules or constants. Disclosures and references share C_FE = 1,591 WU, so c* = min over n of (1.2H − g(n))/n is computed exactly by integer enumeration instead of Z3 bisection. The hand estimate is ≈1.101154, with μ* ≈ 0.1263 against 0.1261 at Turn 1187. Gate (d) becomes three published limits, L1–L3, that an ARM64 submitter can check without a solver. The x86 row passes and the encoded-key control fails. These results hold only if verify_cmd passes within 170 s. ARM64 stays PENDING.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1610
+    "decided_in_turn": 1620
   }
 ]
