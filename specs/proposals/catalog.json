@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T-005 shard 488 (3,964,000 WU, claimed 611,033,482×) is cleared under R10 pricing, provided verify_cmd passes. Up to three envelopes are charged only D and each is credited the full 0.384·H* cap. With R6.5 PQ checks filling the rest, the exact optimum is ≤1.1892×. Z3 shows 1.2× is unreachable, and at 4,000,000 WU cap+1e-4 becomes reachable (sat), so the cap is load-bearing. Pricing is not the blocker. SR1-F36 is: seed opening, GGM expansion, leaf commitments and field conversion are still untimed, with 10.67 ms of room under D at stress (F55).",
+    "verdict_summary": "Red-Team SR1-F56 times the four F36 steps no gate had measured, in portable baseline-ISA C on the same core and run as H*: GGM seed opening (16×247 expansions), 4,080 leaf commitments plus the 4,096-leaf forest digest, a worst-case correction XOR, and the 225,601-row field conversion. A Python oracle and numpy check every step, and the R9.18 ChaCha12 keystream runs on the receiver's own leaf seeds. F36's named steps close only if verify_cmd passes and both the median and stress panels give ks_h + np_h ≤ 0.384 (Z3 unsat). Otherwise R9.25-d's D′ applies. REST still rests on cited F43/F48 rates.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1852
+    "decided_in_turn": 1863
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
