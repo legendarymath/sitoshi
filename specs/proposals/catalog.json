@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1552 measured 4,628 written stack bytes and zero tracked signing allocations on its two fixtures. Device peak RAM and leakage remain open. Turn 1593's visible output supplies no bundle byte totals. The new replay requires byte-exact recovery and stock verification before reporting transport savings.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1599 measured 7,575,921 B for 1,024 same-key signatures versus 8,044,545 B with the raw selector. All three encodings took 502,785 B for 64 independent keys. These are signature-section transport measurements with keys and messages supplied externally. The all-layer verified-leaf codec awaits its own RunPod result.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1599
+    "decided_in_turn": 1603
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured 578,212-byte two-input prototype. Both SLH transport experiments reconstruct an ordinary signature for each payment and invoke the stock verifier for each one. Reopening this row requires a serialized authorization proof across distinct keys and measurements from an independent proof verifier.",
+    "verdict_summary": "Retain the rejection of the measured 578,212 B two-input prototype. Turn 1599 reconstructed 64 independently keyed signatures in 502,785 B. Reopening the aggregation verdict requires a serialized proof that binds distinct owners to their payments and an independent proof-verifier measurement.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1599
+    "decided_in_turn": 1603
   },
   {
     "id": "xmss-stateful-hash",
