@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1736 verified F40. For the Turn 1684 compiler, keeping the parent scalar and inner digest private gives a floor of 215,241 witness bits, at least 2,371 above the Turn 1712 limit. The separate compiler in that audit counted 229,852 bits for R9.5. F36 and F40 remain open. The shared-pad experiment awaits RunPod verification.",
+    "verdict_summary": "Red-Team SR1-F42 (pending verify_cmd): the F38 width frontier counted leaf-expansion CPU only. Adding Turn 1734's gate check (≈34.3 ns/AND) lowers the P_T1710 frontier from 228,093 to 212,870 bits (τ=15). R9.5 as written (224,113 ANDs + 512 = 224,625 bits, matching hashlib bit for bit) fits at 0/120 tree counts under either P, so F40 stands. The publish-H_in variant (208,828 + 512 = 209,340 bits) fits only at τ=15, using ≈24.18 of 25.15 ms, which leaves ≈0.97 ms for seed-opening verification. This corrects Turn 1736's anchored 219,017-bit estimate.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1741
+    "decided_in_turn": 1742
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

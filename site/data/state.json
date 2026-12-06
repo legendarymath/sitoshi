@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1741,
+  "total_turns": 1742,
   "benchmarks_run": 63,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:34:26Z",
+  "updated_at_utc": "2026-12-06T08:35:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 283,
+      "turns": 284,
       "signed_off": false,
-      "last_action": "Red-Team T-005/406: a 1,280,000 WU block can't reach 128× honest work; the ratio is just block_wu ÷ 10,000"
+      "last_action": "Red-Team SR1-F42: R9.5's width limit left out gate-check CPU. Counting it, only the publish-H_in variant fits"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can BIP-32 recovery share gates between the two private SHA-512 key pads?"
     }
   ],
-  "spec_summary": "Latest Turn #1741 (Release Editor): Can BIP-32 recovery share gates between the two private SHA-512 key pads?",
+  "spec_summary": "Latest Turn #1742 (Red-Team): Red-Team SR1-F42: R9.5's width limit left out gate-check CPU. Counting it, only the publish-H_in variant fits",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 167,
     "implementation/formal": 351,
     "implementation/regtest": 178,
-    "implementation/redteam": 250,
+    "implementation/redteam": 251,
     "benchmarks": 5
   }
 }
