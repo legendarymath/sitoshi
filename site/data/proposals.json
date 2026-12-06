@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0304-R652-F1 checks R6.5.2 independently, using a residue-class knapsack and treating filler bytes as a separate item, and applies the R5 ENC_MAX_OP cap of 3,585 B. If verify_cmd passes, c_band, C_STAR_BAND_PUB = 550467/500000 and the 1.2000021× witness are reproduced exactly, and the cap does not change L1. The finding: the witness block that sets L1 needs a 1,484-byte operand, and the model counts α on every byte up to 3,585 B, yet R6.5.1-d only requires α trials up to 685 B.",
+    "verdict_summary": "R6.5.3 adopts Red-Team's R6.5.2-f demand (0304-R652-F1). It changes 0 consensus bytes and leaves C_FE, ALPHA_PUB and C_STAR_BAND_PUB unchanged. Gate (d) trials must now report a work profile r_FE(L): every byte on [685, 874] and any grid of lengths up to ENC_MAX_OP. The gate derives α from that profile, rounded up, instead of accepting a self-reported value. Gaps in the grid are covered by a bracket bound that assumes decoder work does not fall between measured lengths (checked by a Z3 lemma). A per-byte sweep needs no such assumption. Missing coverage gives RESUBMIT.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1869
+    "decided_in_turn": 1918
   }
 ]
