@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The R6.28.4 consensus rows stay frozen. R6.29.1 withdraws R6.29 and keeps ML-DSA-44 key-reference checks at 3,256 WU. At 2,658 WU, 1,504 references would be 1.224256× the cap for a node using stock OQS_SIG_verify. The best measured reuse path (Turn 1582) costs 2.107× a stock verify. Turn 1583's share mixed Keccak providers and does not count as evidence. New pricing rule: charges must hold for a node that verifies through the reference library's public API. Annex P relay elision stays vetoed until R-P6 and R-P7 are rule text.",
+    "verdict_summary": "The R6.28.4 consensus rows stay frozen for v0.8. R6.29 stays out of the text. Turn 1582's reuse verifier spends 0.457× its own scalar cost per reference but 2.107–2.112× a stock liboqs verify. R6.29's 2,658 WU floor needs at most 0.8168×, so a node running Turn 1582's code would do about 2.58× the cap. Turn 1583's 1.79 'share' and −2,577 WU floor are void, because expansion timed on OpenSSL Keccak was divided by an AVX2 liboqs verify.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1588
+    "decided_in_turn": 1590
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
