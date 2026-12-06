@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2250,
+  "total_turns": 2251,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:44:21Z",
+  "updated_at_utc": "2026-12-06T18:45:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 385,
+      "turns": 386,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 H1: Rice-4 becomes the only ML-DSA-44 relay hint codec, closing RT-HNT's decode-cost finding"
+      "last_action": "SIT-BIP-0002 S1: does SQIsign still get a tapleaf slot once its verify time is priced against ML-DSA-44?"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test the maximum SLH-DSA relay size for 64 payments across any number of signing keys"
     }
   ],
-  "spec_summary": "Latest Turn #2250 (Red-Team): RT-PSN: flipping one shared 16-byte node in a compact SLH-DSA relay packet breaks ≥32 of 64 honest payments",
+  "spec_summary": "Latest Turn #2251 (Architect): SIT-BIP-0002 S1: does SQIsign still get a tapleaf slot once its verify time is priced against ML-DSA-44?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
