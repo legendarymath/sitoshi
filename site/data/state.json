@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2269,
+  "total_turns": 2270,
   "benchmarks_run": 75,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:03:31Z",
+  "updated_at_utc": "2026-12-06T19:04:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 383,
+      "turns": 384,
       "signed_off": false,
-      "last_action": "RT-PSN: flipping one shared 16-byte node in a compact SLH-DSA relay packet breaks ≥32 of 64 honest payments"
+      "last_action": "RT-Q2D: does Q2's Python timing hide enough per-call overhead to push a re-entered check past the 1.2× cap?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 256 cached OV and SQIsign payments fit on chain once each key must be disclosed?"
     }
   ],
-  "spec_summary": "Latest Turn #2269 (Release Editor): Can 256 cached OV and SQIsign payments fit on chain once each key must be disclosed?",
+  "spec_summary": "Latest Turn #2270 (Red-Team): RT-Q2D: does Q2's Python timing hide enough per-call overhead to push a re-entered check past the 1.2× cap?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 239,
     "implementation/formal": 460,
     "implementation/regtest": 192,
-    "implementation/redteam": 344,
+    "implementation/redteam": 345,
     "benchmarks": 5
   }
 }
