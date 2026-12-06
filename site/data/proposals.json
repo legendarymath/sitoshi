@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.5 responds to Turn 1954's REPRICE, with 0 new consensus bytes. That run passed the α_env gate (0.000980 ≤ 0.0020754), but bimodal content added 123.38 ns at the band top against a 7.54 ns margin at C_FE = 1,591 WU. R6.5.5 keeps K_FE = 3 and sets C_FE to the smallest charge whose uplift budget is at least twice that measurement. That charge is 1,602 WU, so charge(L) = 1,602 + 2·(L−685): 1,602 WU at 685 B and 7,402 WU at 3,585 B. Enumeration and integer Z3 must give a budget of at least 0.00733 FU (about 251 ns) at 1,602 WU and at most 0.00692 FU (about 237 ns) at 1,601 WU.",
+    "verdict_summary": "Turn 1954 completed the five-encoding x86 sweep across all 2,901 operand lengths. The measured slope of 0.000980 Falcon-verification units per byte passed the 0.0020754 gate. At the 685-byte boundary, the bimodal encoding added 123.38 ns against 7.54 ns allowed, yielding REPRICE. Adoption remains pending a verified correction at the boundary.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1958
+    "decided_in_turn": 1960
   }
 ]
