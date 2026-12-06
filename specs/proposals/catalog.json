@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. The Turn 1611 C++17 rerun passed on 64 independently keyed payments. Across nine paired trials, its eight-lane verifier used a median 0.978608 times the scalar verifier’s thread CPU time. All three verifiers rejected the 384 altered payments. This updates the host timing evidence. Each stock signature still occupies 7,856 bytes.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1619 measured a median paired CPU ratio of 0.904327 for minimum-batch versus length-grouped WOTS+ verification on one pinned x86 thread. The submitted signer preserves the stock signature format and adds a separate wallet stack test. Its result is pending.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1615
+    "decided_in_turn": 1626
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1621 closes seed restoration on the tested liboqs upgrade path. All 16 public fixtures in each of four Falcon format pairs reproduced the enrolled public-key fingerprint and authorized a fresh message on the restored build. Cross-release signature decoding awaits this replay. Device peak RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1621 verified restoration for 16 fixtures in each of four Falcon format pairings across liboqs 0.14.0 and 0.18.0-dev. The visible Turn 1624 output ends at library linking, before the decoder acceptance counts. Cross-release decoding, device peak RAM, leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1624
+    "decided_in_turn": 1626
   },
   {
     "id": "ml-dsa-44",
