@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-'''SIT-BIP-0304 (FE-1, tapleaf 0xc4) Red-Team closure ledger v5. 0 consensus bytes, C_FE 1,602 / K_FE 3 unchanged.
+'''SIT-BIP-0304 (FE-1, tapleaf 0xc4) Red-Team closure ledger v6. 0 consensus bytes, C_FE 1,602 / K_FE 3 unchanged.
 
-v5 fixes the two ledger defects that made Red-Team's receipt 0304-R665 (T2013) return HELD:
-  (1) C6: the ledger exited 1 when F10 reran it, because L1 found R665's own file with no row (29 on disk, 28 rows).
-      v5 adds row R665-RECEIPT.
-  (2) R4b: R665's archive() regex expects ARCHIVED_U_PS to open with a square bracket or a parenthesis. v4 opened it
-      with a brace, so R665 parsed 0 entries. v5 wraps the same dict in parentheses: ast.literal_eval (F7, F8) still
-      returns a dict, and R665's regex now captures the body. Keys are digit-safe identifiers, so R665's digit scan
-      sees exactly the archived values.
-No frozen value changes. Four live U values from T2012/T2013 are archived; all are below B_STAR_PS.
+v6 fixes the ledger form that made Red-Team's decision script 0304-R666 (T2015) return HELD_STATIC:
+  R666's archive_dict() regex expects ARCHIVED_U_PS to open with a brace. v5 opened it with a parenthesis (for R665's
+  archive() regex, which expects a square bracket or a parenthesis), so R666 parsed 0 entries and failed S3/S4.
+  No single assignment line satisfies both regexes. v6 therefore writes the same dict twice: brace form first (read
+  by R666's regex and by the first-assignment ast parsers of F7/F8), then the parenthesised form (read by R665's
+  regex, which skips the brace line). Both forms must be equal at runtime (checked), and L10 runs R666's own
+  parsers on this file.
+v5 (T2016) fixed R665's C6 (row R665-RECEIPT) and R4b (parenthesised archive). No frozen value changes.
 
 R6.5.9-m (normative, 0 consensus bytes). All three values are source literals and are never recomputed:
   B_STAR_PS   97,137 ps  largest archived conforming x86 U (T2005 F8 panel run 0)
@@ -28,6 +28,8 @@ Checks (fail closed, exit 1):
   L8 R664's own parser, classifier and Z3 query on this file.
   L9 R665's own lit(), archive(), s_literals() and overrun() on this file: R3, R4a, R4b must hold and the archive R665
      parses must equal this file's archive values exactly. R665's main() is not run here (it reruns this ledger).
+  L10 R666's own lit() and archive_dict() on this file: R666 static checks S1-S4 must hold and the archive R666 parses
+     must equal this file's archive exactly. R666's main() is not run here (it reruns this ledger).
   L4 Z3 (integer ps): frozen envelope never overruns; +1 ps does; every retired limit overruns at B_ALLOW_PS;
      the 1,602 WU price covers B_ALLOW_PS + E; the live point never overruns.
 Red-Team sign-off is still required. This file records closure; it does not adopt FE-1.
@@ -55,6 +57,7 @@ F9 = RT / 'sit_bip_0304_r662_f9_frozen_bound_false_trip_audit.py'
 F10 = RT / 'sit_bip_0304_r663_f10_port_trigger_closure_gate.py'
 R664 = RT / 'sit_bip_0304_r664_f10_ledger_v3_closure_receipt.py'
 R665 = RT / 'sit_bip_0304_r665_f10_ledger_v4_release_receipt.py'
+R666 = RT / 'fe1_r666_receipt_deadlock_release_decision.py'
 FAILS = []
 RX_U = re.compile(r'fx bind ([0-9.]+) \+ excess ([0-9.]+) = ([0-9.]+) ns')
 
@@ -167,11 +170,12 @@ LEDGER = [
      [(rt('r664_f10_ledger_v3_closure_receipt'), r'S_M = \(BUDGET - B_ALLOW_MIN - E\) // 2'),
       (rt('r664_f10_ledger_v3_closure_receipt'), r'T2009_HEADLINE_PS = 75_376'),
       (SELF, r'\nS_FROZEN_PS = 51092 ')]),
-    # ---- T2013 receipt: HELD on R4b (archive unparsed) and C6 (no R665 row -> ledger rc 1). v5 fixes both; L9 checks
+    # ---- T2013 receipt: HELD on R4b (archive unparsed) and C6 (no R665 row -> ledger rc 1). v5 fixed both; L9 checks
     ('R665-RECEIPT', rt('r665_f10_ledger_v4_release_receipt'), 'HELD_ON_LEDGER_FORM_FIXED_ROW_AND_ARCHIVE', SELF,
      [(rt('r665_f10_ledger_v4_release_receipt'), r'S_REQ = \(BUDGET - B_ALLOW_REQ - E\) // 2'),
       (rt('r665_f10_ledger_v4_release_receipt'), r'R4b_archive_within_bstar'),
       (SELF, r'\nARCHIVED_U_PS = \(\{')]),
+    # R666 (T2015) is filed outside sit_bip_0304_*, so L1 needs no row for it; L10 runs its parsers on this file.
 ]
 
 BUDGET_PS = 251210
@@ -179,8 +183,18 @@ E_PS = 3320
 WORST_EXCESS_PS = {'T1993 F5b gcc-O2-core-hardened/max': 3320, 'T1995 R6.5.9a gcc-O3-core-hardened/geo': 2838,
                    'T1992 F5 gcc-O3-core-hardened/geo': 720}
 # U = fx bind + R6.5.8 excess, archived conforming x86 runs, in ps. New records are added only by commit.
-# Form: a dict wrapped in parentheses, readable by ast.literal_eval (F7, F8) and by R665's archive() regex.
-# Keys are digit-safe so R665's digit scan sees only the values. No brackets or parentheses inside.
+# Two textual forms of ONE dict (equality is checked at runtime; edit both together):
+#   brace form first: R666 archive_dict() regex and the first-assignment ast parsers (F7, F8) read this one;
+#   parenthesised form second: R665 archive() regex (needs '[' or '(' after '=') skips the brace line and reads it.
+# Keys are digit-safe so R665's digit scan sees only the values. No brackets or parentheses inside either body.
+ARCHIVED_U_PS = {'T1986_R658': 34975, 'T1989_R659_rerun': 15570, 'T1996_ledger_L3_rerun': 55600,
+                 'T1998_F6_run0': 30900, 'T1998_F6_run1': 37100, 'T1998_F6_run2': 26200, 'T1998_F6_run3': 34800,
+                 'T2000_F6_live_run0': 92600, 'T2002_F7_ledger_rerun0_B': 69300, 'T2002_F7_ledger_rerun1_B': 66000,
+                 'T2005_F8_panel_run0': 97137, 'T2009_v4_attempt_L3_rerun': 14500,
+                 'T2011_v4_attempt_L3_rerun': 20000, 'T2011_v4_attempt_F10_run0': 49200,
+                 'T2011_v4_attempt_F10_run1': 38500, 'T2012_v4_L3_rerun': 27400,
+                 'T2012_v4_F10_run0': 20000, 'T2012_v4_F10_run1': 29400, 'T2013_R665_gate_live_max': 33100}
+_ARCHIVED_U_PS_BRACE_FORM = ARCHIVED_U_PS
 ARCHIVED_U_PS = ({'T1986_R658': 34975, 'T1989_R659_rerun': 15570, 'T1996_ledger_L3_rerun': 55600,
                   'T1998_F6_run0': 30900, 'T1998_F6_run1': 37100, 'T1998_F6_run2': 26200, 'T1998_F6_run3': 34800,
                   'T2000_F6_live_run0': 92600, 'T2002_F7_ledger_rerun0_B': 69300, 'T2002_F7_ledger_rerun1_B': 66000,
@@ -306,6 +320,21 @@ def r665_predicate():
             'archive_matches_ledger': sorted(arch or []) == sorted(ARCHIVED_U_PS.values()), 'z3': z}
 
 
+def r666_predicate():
+    # R666's own static checks S1-S4, evaluated with R666's own lit() and archive_dict() on this file.
+    m = load(R666, 'rt_r666')
+    src = Path(__file__).read_text(encoding='utf-8')
+    arch = m.archive_dict(src) or {}
+    lits = tuple(m.lit(src, k) for k in ('B_STAR_PS', 'B_ALLOW_PS', 'S_FROZEN_PS', 'S_ACCEPT_PS'))
+    s = {'S1_gate_unchanged_since_t2008': sha(F10) == m.GATE_SHA_T2008,
+         'S2_literals_r659m': lits == (m.BSTAR, m.B_ALLOW_REQ, m.S_REQ, m.S_REQ),
+         'S3_archive_parsed': len(arch) >= 15,
+         'S4_archive_max_is_bstar': (max(arch.values()) if arch else None) == m.BSTAR}
+    return {'loaded': True, 'r666_sha256': sha(R666), 'checks': s, 'literals': lits,
+            'archive_n': len(arch), 'archive_max_ps': max(arch.values()) if arch else None,
+            'archive_matches_ledger': arch == dict(ARCHIVED_U_PS)}
+
+
 def main():
     # L1 completeness
     on_disk = sorted(str(p.relative_to(ROOT)).replace('\\', '/') for p in RT.glob('sit_bip_0304_*.py'))
@@ -343,6 +372,8 @@ def main():
     need(mb is not None and mu is not None and (int(mb.group(1)), int(mu.group(1))) == (34975, BUDGET_PS),
          'R6.5.9a constants moved')
     need(isinstance(ARCHIVED_U_PS, dict), 'ARCHIVED_U_PS is not a dict at runtime')
+    need(ARCHIVED_U_PS == _ARCHIVED_U_PS_BRACE_FORM,
+         'ARCHIVED_U_PS brace form and parenthesised form differ; edit both together')
     need(E_PS == max(WORST_EXCESS_PS.values()), 'E_PS %d != worst archived excess' % E_PS)
     need(B_STAR_PS == max(ARCHIVED_U_PS.values()), 'B_STAR_PS %d != largest archived U %d' % (
         B_STAR_PS, max(ARCHIVED_U_PS.values())))
@@ -435,6 +466,19 @@ def main():
     need(r665.get('archive_max_ps') == B_STAR_PS, 'R665 archive max %s != B* %d' % (r665.get('archive_max_ps'), B_STAR_PS))
     need(all(v == 'unsat' for v in (r665.get('z3') or {'x': 'sat'}).values()), 'R665 z3 %s' % r665.get('z3'))
 
+    # L10 R666 decision-script predicate (static; R666 main() not run because it reruns this ledger)
+    try:
+        r666 = r666_predicate()
+    except Exception as ex:
+        r666 = {'loaded': False, 'error': repr(ex)}
+    log('L10 R666 predicate: %s' % r666)
+    need(r666.get('loaded') is True, 'R666 module failed to load: %s' % r666.get('error'))
+    for k, v in (r666.get('checks') or {'R666_checks_missing': False}).items():
+        need(v is True, 'R666 %s = %s on this ledger' % (k, v))
+    need(r666.get('archive_n') == len(ARCHIVED_U_PS) and r666.get('archive_matches_ledger') is True,
+         'R666 archive_dict() parsed %s entries (ledger %d), exact match %s' % (
+             r666.get('archive_n'), len(ARCHIVED_U_PS), r666.get('archive_matches_ledger')))
+
     # L4 Z3 in integer picoseconds
     b, e, s_ = z3.Int('b'), z3.Int('e'), z3.Int('s')
     over = b + e + 2 * s_ > BUDGET_PS
@@ -463,32 +507,32 @@ def main():
         z, B_ALLOW_PS, E_PS, BUDGET_PS, headroom_ps, headroom_bstar_ps))
 
     out = {
-        'draft': 'SIT-BIP-0304 Red-Team closure ledger v5 (FE-1, tapleaf 0xc4); 0 consensus bytes; C_FE 1602 / K_FE 3 unchanged',
+        'draft': 'SIT-BIP-0304 Red-Team closure ledger v6 (FE-1, tapleaf 0xc4); 0 consensus bytes; C_FE 1602 / K_FE 3 unchanged',
         'source_sha256': sha(__file__), 'evidence_manifest': manifest,
         'redteam_files_on_disk': len(on_disk), 'ledger_rows': rows,
         'r6_5_8_live': live, 'f10_live': f10, 'f8_predicate': f8, 'f9_predicate': f9, 'r664_predicate': r664,
-        'r665_predicate': r665, 'archived_u_ps': ARCHIVED_U_PS, 'live_u_ps': live_us,
+        'r665_predicate': r665, 'r666_predicate': r666, 'archived_u_ps': ARCHIVED_U_PS, 'live_u_ps': live_us,
         'trigger_ii': {'rule': 'R6.5.9-m', 'b_star_ps': B_STAR_PS, 'b_allow_ps': B_ALLOW_PS,
                        'port_limit_ps': S_FROZEN_PS, 'published_alias_ps': S_ACCEPT_PS,
                        'retired_limits_ps': RETIRED_LIMITS_PS, 't2009_headline_75376_retracted': True},
         'trigger_iv': {'trip_level_ps': B_ALLOW_PS, 'live_max_ps': max(live_us) if live_us else None,
                        'fired': any(u > B_ALLOW_PS for u in live_us)},
         'headroom_ps': headroom_ps, 'headroom_at_bstar_ps': headroom_bstar_ps,
-        'adoption_status': 'UNDER_REVIEW: %d/%d Red-Team files dispositioned incl. R665; awaiting Red-Team sign-off (x86 scope)' % (
-            len(listed), len(on_disk)),
+        'adoption_status': 'UNDER_REVIEW: %d/%d Red-Team files dispositioned incl. R665; R666 static S1-S4 hold on this file; '
+                           'awaiting Red-Team sign-off via R666 (x86 scope)' % (len(listed), len(on_disk)),
         'z3': z, 'z3_version': z3.get_version_string(),
         'fails': FAILS, 'status': 'FAIL' if FAILS else 'PASS', 'runtime_s': round(time.monotonic() - T0, 2),
     }
     print(json.dumps(out, indent=1, sort_keys=True, default=str))
     if FAILS:
-        print('FAIL: 0304-ledger v5 | ' + ' ; '.join(FAILS))
+        print('FAIL: 0304-ledger v6 | ' + ' ; '.join(FAILS))
         sys.exit(1)
-    print('PASS: 0304-ledger v5 | %d/%d Red-Team files dispositioned incl. R665 | R6.5.9-m: port limit %d ps, '
-          'B_ALLOW %d, B* %d | archive %d entries, R665 parses %d, max %d | live U max %d ps, trigger (iv) not fired | '
-          'F10 %s failed %s | F8/F9/R664/R665 predicates closed | z3 %d lemmas | %.1f s' % (
+    print('PASS: 0304-ledger v6 | %d/%d Red-Team files dispositioned incl. R665 | R6.5.9-m: port limit %d ps, '
+          'B_ALLOW %d, B* %d | archive %d entries, R665 parses %d, R666 parses %d, max %d | live U max %d ps, '
+          'trigger (iv) not fired | F10 %s failed %s | F8/F9/R664/R665/R666 predicates closed | z3 %d lemmas | %.1f s' % (
               len(listed), len(on_disk), S_FROZEN_PS, B_ALLOW_PS, B_STAR_PS, len(ARCHIVED_U_PS),
-              r665.get('archive_n'), r665.get('archive_max_ps'), max(live_us), f10.get('verdict'),
-              f10.get('failed_checks'), len(z), time.monotonic() - T0))
+              r665.get('archive_n'), r666.get('archive_n'), r665.get('archive_max_ps'), max(live_us),
+              f10.get('verdict'), f10.get('failed_checks'), len(z), time.monotonic() - T0))
 
 
 if __name__ == '__main__':

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2018,
+  "total_turns": 2019,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T14:11:18Z",
+  "updated_at_utc": "2026-12-06T14:12:25Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 334,
+      "state": "ACTIVE",
+      "turns": 335,
       "signed_off": true,
-      "last_action": "SIT-BIP-0304 ledger v5: R665 held FE-1 on two ledger defects, a missing row and an archive R665 couldn't parse. Both fixed"
+      "last_action": "R6.6 failed because ledger v5's archive format hides the archive from R666's parser. Ledger v6 adds a second copy R666 can read. R6.6 stays unchanged and is…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2018 (Red-Team): Red-Team 0304-R668: R667's FE-1 hold came from my own archive parser; new ast reader reruns the gate",
+  "spec_summary": "Latest Turn #2019 (Architect): R6.6 failed because ledger v5's archive format hides the archive from R666's parser. Ledger v6 adds a second copy R666 can read. R6.6 stays unchanged and is…",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
