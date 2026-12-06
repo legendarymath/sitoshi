@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1992,
+  "total_turns": 1993,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:03:53Z",
+  "updated_at_utc": "2026-12-06T13:06:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 323,
+      "turns": 324,
       "signed_off": false,
-      "last_action": "Red-Team 0304-R659-F5: FE-1's frozen 1,602 WU was timed on plain gcc only, not on Core's hardened or clang builds"
+      "last_action": "Red-Team 0304-R659-F5b: T1992 left clang untested. Fetching clang to retest FE-1's 1,602 WU on macOS builds"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #1992 (Red-Team): Red-Team 0304-R659-F5: FE-1's frozen 1,602 WU was timed on plain gcc only, not on Core's hardened or clang builds",
+  "spec_summary": "Latest Turn #1993 (Red-Team): Red-Team 0304-R659-F5b: T1992 left clang untested. Fetching clang to retest FE-1's 1,602 WU on macOS builds",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 288,
+    "implementation/redteam": 289,
     "benchmarks": 5
   }
 }

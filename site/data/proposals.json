@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1977 applied the R9.25-d fallback at 2,080,000 WU. The archived stress ratio was 0.62130 against the revised 0.624 cap. The three-multiply kernel matched the full-width accumulator and yielded an informative 1,560,000 WU estimate. A lower charge still requires integrated receiver qualification.",
+    "verdict_summary": "R10.2 adds 0 consensus bytes and a pre-registered 5% margin: D' = 2,200,000 WU (was 2,080,000), cap 0.66. At R10.1's price, Turn 1984 found a 44 bp slowdown broke the cap. The new price covers a 622 bp receiver slowdown or 302 bp opposing changes. Every n from 1 to 255 still fits 1 carrier per block, so capacity stays at 255 claims per block and the claimant fee rises 4.8–5.7%. This verdict holds only if verify_cmd passes: it reproduces R10.1 and T1984 exactly, then proves the margin and its minimality with Z3. Only a qualifying host measuring above 0.66 reopens D'.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1984
+    "decided_in_turn": 1993
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The R6.5.9 freeze (C_FE 1,602 WU, K_FE 3 WU per byte, reentrant fe1r_decode_acc) rests on plain gcc -O2/-O3 timings. Red-Team 0304-R659-F5 is retiming the kernel with Core's default hardening flags, where its 8,208 B stack frame pays a canary and page probes. It also covers clang, which builds Core's macOS releases and was never timed because T1981 found no clang. The freeze holds for the tested builds only if every build passes lint and the unpack_signed oracle and 34.975 ns plus the worst 2×median slowdown stays ≤ 251.21 ns. Otherwise R6.5.9-d trigger (i) or (iii) fires.",
+    "verdict_summary": "T1992 (0304-R659-F5) retimed the R6.5.9 kernel with Core's gcc hardening flags (-fstack-protector-all, -fstack-clash-protection, -fcf-protection=full, _FORTIFY_SOURCE=3) at -O2 and -O3. Both builds had no writable static storage and 0 oracle mismatches. The worst excess was +0.72 ns, U = 35.698 ns against the 251.21 ns budget, and Z3 found no overrun at 1,602 WU, so the gcc builds hold. Clang, which builds Core's macOS releases, was never tested because the venv has no pip.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1992
+    "decided_in_turn": 1993
   }
 ]
