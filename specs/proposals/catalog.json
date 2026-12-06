@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Reopened on a new finding, and only if verify_cmd passes. R6.5.F3 brought back FIPS block counts for FE-1's embedded Falcon check. The frozen 1,602 WU envelope (B_ALLOW 145,706 + E 3,320 + 2×S_FROZEN 102,184 = 251,210 ps) leaves 0 ps for grinding. H3's unrolled variable-time HashToPoint adds about 455 ns per B=10 check, so an FE-1-only block reaches about 1.209× at the archived B*. R6.7 adds G_FE = 1468·ALPHA_PUB − 1 = 1.5562% FU (533,376 ps) and reprices C_FE to 1,625 WU (+1.44%; 1,624 fails, Z3). B*, B_ALLOW, E and S_FROZEN are unchanged.",
+    "verdict_summary": "Holds only if verify_cmd passes. FE-1 stays held on FE1-G1: after R6.5.F3, grinding to FIPS b_max = 10 costs about 1.32% FU, but FE-1's U_mix(1602) is 0.733% FU and the frozen envelope uses all of it. FE1-G2 is the pre-registered release gate. It runs H3 3 times and F3 once, all unchanged, and recomputes c_req = ceil((STAR + envelope + 1.5·d_max)/ALPHA), predicted 1,631 WU. Z3 checks that c_req holds, that c_req − 1 breaches, and that FE-1/Falcon mixes stay ≤ 1.2×. FE-1 is released only when a specs/drafts/sit_bip_0304_r6_5_10*.py draft passes with C_FE ≥ c_req.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2042
+    "decided_in_turn": 2043
   }
 ]

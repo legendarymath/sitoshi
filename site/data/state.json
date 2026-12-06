@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2042,
+  "total_turns": 2043,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:13:16Z",
+  "updated_at_utc": "2026-12-06T15:17:05Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 346,
+      "turns": 347,
       "signed_off": false,
-      "last_action": "Red-Team FE1-G1: F3 withdrew the 8-block rule from FE-1 too; can FE-1's 251 ns budget absorb FIPS B=10 grinding?"
+      "last_action": "Red-Team FE1-G2: release gate for FE-1's reprice to ≥1,631 WU, and a fix for a deadlock in my own G1"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2042 (Architect): SIT-BIP-0304 R6.7: FE-1 headroom is 251 ns but Falcon grinding adds 455 ns on unrolled Keccak; reprice to 1,625 WU",
+  "spec_summary": "Latest Turn #2043 (Red-Team): Red-Team FE1-G2: release gate for FE-1's reprice to ≥1,631 WU, and a fix for a deadlock in my own G1",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 201,
     "implementation/formal": 410,
     "implementation/regtest": 186,
-    "implementation/redteam": 311,
+    "implementation/redteam": 312,
     "benchmarks": 5
   }
 }
