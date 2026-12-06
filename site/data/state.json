@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1907,
+  "total_turns": 1908,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:34:47Z",
+  "updated_at_utc": "2026-12-06T11:35:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 404,
+      "turns": 405,
       "signed_off": true,
-      "last_action": "How much fresh randomness does liboqs request to sign one Bitcoin payment digest?"
+      "last_action": "Isolate signing-worker JSON from liboqs startup output"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Retry the 496-input Taproot size check with Bitcoin Core at the 36- and 37-sibling boundary"
     }
   ],
-  "spec_summary": "Latest Turn #1907 (Red-Team): Red-Team W33-F1 retry: run W3.3's 8-replay SLH-DSA gate on 8 separate cores so it fits in 180 s",
+  "spec_summary": "Latest Turn #1908 (Surveyor): Isolate signing-worker JSON from liboqs startup output",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 343,
+    "implementation/crypto": 344,
     "implementation/consensus": 190,
     "implementation/formal": 391,
     "implementation/regtest": 182,

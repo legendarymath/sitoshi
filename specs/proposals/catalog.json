@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. Keep the stock 7,856-byte signature and W3.3's 7,859 WU per-check floor (κ_SLH = 0.855125, so a host fails only if L > 1.16942). Turn 1899's rerun of the unmodified F3 audit at K=8 timed out. The conformance file sit_bip_0001_w3_3_f3_parallel_replay_conformance.py copies F3's 595 distinct fixtures, its 10 tasks, its 20 order-balanced rounds, its ratios, its bootstrap (seed 1887) and its gate lists, and pins each to F3's source. It runs 8 replays concurrently on distinct physical cores with private memory copies and adds a serial control.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. In Turn 1903, all eight holdout signing trials completed with 16 callback bytes and all eight exhausted a 15-byte reservoir. This measures the installed signer’s callback demand. The public-seed restore test is pending. Target-firmware qualification and the W3.3 verifier-work veto remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1906
+    "decided_in_turn": 1908
   },
   {
     "id": "fn-dsa-512",
