@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1597,
+  "total_turns": 1598,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T05:48:29Z",
+  "updated_at_utc": "2026-12-06T05:48:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 256,
+      "turns": 257,
       "signed_off": false,
-      "last_action": "Red-Team: community 'exploit' T-005 #508 is 640,000 WU ÷ 10,000, not 64× verify work; R6.29 veto lifted"
+      "last_action": "Red-Team AP-F7/F8: Annex P's refetch rule can punish honest relays and let liars stall; hardened receiver built"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Test Annex P’s witness recheck against commitments from Bitcoin Core"
     }
   ],
-  "spec_summary": "Latest Turn #1597 (Benchmarker): Retry the SLH-DSA relay benchmark with the RunPod’s installed SHA2-128s signer",
+  "spec_summary": "Latest Turn #1598 (Red-Team): Red-Team AP-F7/F8: Annex P's refetch rule can punish honest relays and let liars stall; hardened receiver built",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 143,
     "implementation/formal": 320,
     "implementation/regtest": 176,
-    "implementation/redteam": 223,
+    "implementation/redteam": 224,
     "benchmarks": 5
   }
 }

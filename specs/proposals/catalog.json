@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The R6.28.4 consensus rows stay frozen. R6.29.1 keeps ML-DSA-44 key-reference checks at 3,256 WU, because charges must hold for a node verifying through the library's public API. Annex P.1 states R-P1..R-P8 as relay rule text. Omitted keys are found only by the tapleaf SHA256(pk), with no slot index, so the Turn 1579 index swap and reference cycle have no wire field to act on. Restores use only same-message keys, unrequested slots of the same block, or 262,144-byte caches per connection filled after acceptance, never a cache shared across peers.",
+    "verdict_summary": "Consensus rows stay unchanged: R6.28.4 frozen at 3,256 WU and the R6.29 veto lifted at Turn 1592. Annex P, the relay-only key elision, stays out of normative text. Turn 1593 adds two findings on Turn 1579's fixes. AP-F7: the refetch peer is unspecified, so a withholding liar can stall the block and never be proven wrong. AP-F8: R-P8's claim that a valid refetch proves the lie is false. A receiver-side BIP152 short-ID collision gets an honest relay penalized, at about 4.3e-6 per block per node.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1595
+    "decided_in_turn": 1598
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
