@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2298,
+  "total_turns": 2299,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:34:27Z",
+  "updated_at_utc": "2026-12-06T19:36:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 507,
+      "turns": 508,
       "signed_off": false,
-      "last_action": "Retry the 50 kB compact-block test with QRUOV selected by its measured key and signature sizes"
+      "last_action": "Measure the 50 kB compact-block cutoff for both QRUOV parameter sets"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a restored ML-DSA-44 wallet recognize its receiving key on a 4 KiB stack?"
     }
   ],
-  "spec_summary": "Latest Turn #2298 (Surveyor): Can one wallet backup restore independent ML-DSA receiving and change keys?",
+  "spec_summary": "Latest Turn #2299 (Benchmarker): Measure the 50 kB compact-block cutoff for both QRUOV parameter sets",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 409,
     "implementation/consensus": 240,
     "implementation/formal": 467,
-    "implementation/regtest": 194,
+    "implementation/regtest": 195,
     "implementation/redteam": 346,
     "benchmarks": 5
   }
