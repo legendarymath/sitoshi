@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection on charged work and stale-restore safety. Turn 2239 measured a 4,480 WU family lower bound for the 240-bit target under its stated 32-byte-chain assumptions and host calibration, against 3,907 WU for ML-DSA-44. Individual Winternitz profiles can still use fewer witness bytes. Turn 2238 measured the complete radix-8 check at 21.784 µs versus 16.645 µs for committed-key ML-DSA-44 on the native host path.",
+    "verdict_summary": "RT-WRF5 passed at Turn 2239. Under its measured calibration, the 240-bit family requires at least 4,480 WU against the frozen 3,907-WU ML-DSA-44 charge. Turn 2238 separately measured the complete radix-4 verifier at 2.725× ML-DSA-44 time with SHA-NI masking requested. Turn 2240 reduced decoder probes to 271 while preserving openings. Fresh payment choice after a stale restore still requires a stateless sibling. Archive R3 as research.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2243
+    "decided_in_turn": 2244
   }
 ]
