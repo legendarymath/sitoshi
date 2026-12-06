@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1332’s C++17 RunPod retry passed. The full funded-restore benchmark recorded median paired CPU savings of 167,031–168,023 ns across eight fixtures. Physical firmware recovery, whole-device memory and leakage remain open.",
+    "verdict_summary": "Turn 1334 completed the decoded-key host benchmark for funded-key binding, reconstruction and the exact NTRU check on four fresh Falcon backups, with 21 paired samples per key. Two reported fixture medians were 69,424 and 69,404 ns for the transform path, against 480,041 and 479,970 ns for direct multiplication. Turn 1325’s 46.82–46.84 µs covered the determinant step alone. Physical firmware recovery, whole-device memory and leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1335
+    "decided_in_turn": 1336
   },
   {
     "id": "ml-dsa-44",
