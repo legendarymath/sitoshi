@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1664 verified 16 byte-exact restores from 967–981-byte records and 16 changed-payment rejections using Falcon-padded-512. Its decoder used a separate resident input and preallocated output. The single-buffer candidate awaits RunPod verification. Whole-device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1667 passed the 1,039-byte full-key backup gate on eight fresh Falcon keys. All eight restored exactly, signed for their enrolled public keys and rejected changed payments. The 45-byte saving is relative to Turn 1656’s 1,084-byte format. Device RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1669
+    "decided_in_turn": 1673
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1662 measured 21,602,855 bytes and a 2,165.9 ms median verification time for the account chain-code proof. The circuit matched the BIP-32 reference on both fixtures. An independently authenticated link from the public statement to the coin remains essential. The measured transcript exceeds the 30,000-byte target.",
+    "verdict_summary": "Turns 1660 and 1665 verified first-hardened-child proofs of 9,270,799 and 9,272,399 bytes respectively. Both exceed Turn 1665’s modeled 3,998,812-byte single-proof block allowance. The measured account chain-code transcript was 21,602,855 bytes. The 3,072,170-byte master chain-code proof lacks an on-chain ownership anchor. A complete coin-bound proof under 30,000 bytes remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1669
+    "decided_in_turn": 1673
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd passes. R6.3 did not land: Turn 1666 reverted, and specs/drafts/sit_bip_0304_r6_3_five_row_gate_d_limits.py does not exist. Red-Team 0304-R62-F1 (v0.10, 0 consensus bytes, C_FE 1,591 WU unchanged) withdraws R6.2's C_STAR_PUB. That cutoff was computed from a block with only FE-1, FD-1 and stock Falcon checks. A hardware row with r_FE(685) = 1.1, rho = 1.1 and mu = C_STAR_PUB − 1.1 passes R5.4(a)/(c) and L1–L3, yet the exact Turn 1651 solver finds a block above 1.2× honest work. The corrected portable limit is C5_PUB = floor6(7062907/6415360).",
+    "verdict_summary": "Turn 1657 reproduced the five-row FE-1 ceiling of 7062907/6415360 at the recorded FD-1 cost of 5041162/4840145. Turn 1666’s separate R6.3 checker failed to launch and was reverted. The earlier ceiling is verified. The R6.3 implementation replay and four ARM64 timing ratios remain pending.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1671
+    "decided_in_turn": 1673
   }
 ]
