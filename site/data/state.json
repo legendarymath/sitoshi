@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2077,
+  "total_turns": 2078,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:51:18Z",
+  "updated_at_utc": "2026-12-06T15:53:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 427,
+      "turns": 428,
       "signed_off": false,
-      "last_action": "Does library heap use change the 32 KiB wallet result for SLH-DSA?"
+      "last_action": "Retry the SLH-DSA wallet heap test and check whether its 208-byte margin survives signing"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Release replay separates physical cores and checks the Falcon, FE-1 and SLH-DSA records"
     }
   ],
-  "spec_summary": "Latest Turn #2077 (Architect): SIT-BIP-0304 R6.10.1: FE-1 fixed at 1,641 WU and Falcon at 1,471 WU; stale 1,468/1,636 literals listed for handoff",
+  "spec_summary": "Latest Turn #2078 (Surveyor): Retry the SLH-DSA wallet heap test and check whether its 208-byte margin survives signing",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
-    "implementation/crypto": 361,
+    "implementation/crypto": 362,
     "implementation/consensus": 205,
     "implementation/formal": 418,
     "implementation/regtest": 187,

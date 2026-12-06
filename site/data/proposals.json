@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption. Turn 2065 completed three stock signatures, three self-checks and three changed-message rejections at the 32 KiB setting. Its 24,576-byte stack reservation and 7,984 caller bytes cover fewer costs than a device RAM budget. The submitted heap trace tests the remaining margin. Device RAM, signing latency on hardware and leakage qualification remain open.",
+    "verdict_summary": "Retain adoption. Turn 2065 verified three SLH-DSA payments with a 24,576-byte stack reservation and 7,984 bytes of caller buffers. Turn 2074 failed during library loading and supplies no heap result. A 32 KiB device qualification remains open. The replacement reports signed byte margins so a measured overrun remains visible even when every signature verifies.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2074
+    "decided_in_turn": 2078
   },
   {
     "id": "fn-dsa-512",
