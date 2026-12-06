@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the same-build independent replay gate for Falcon-padded-512. Turn 1308 matched 64 accepted calls and 48 rejections using integer polynomial verification, with all four funding keys represented and 12 additional negative controls passing. The evidence covers the tested liboqs host build. Cross-release funding-key regeneration, archived-key portability, device memory and physical leakage remain open.",
+    "verdict_summary": "Turn 1308 passed independent integer verification of the Turn 1301 host recovery fixture across all 16 wallet panels, with 16 positive calls recorded for each of four funding keys. Close the same-build independent replay item. Cross-firmware restoration, device memory and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1313
+    "decided_in_turn": 1314
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1306 is the verified F21 audit. Turn 1299 measured 51,218 B for 121 authenticated rows in panel 5103 before FRI. The F21 model placed the expected single-recovery cutoff at 68 queries. A lower-query soundness certificate or a complete shared-position batch with separate single-recovery accounting remains open. F17 is closed. F19 and F20 still require a corrected descriptor gate.",
+    "verdict_summary": "Turn 1310's seven-layer synthetic transport measured 36,264 B per statement at batch size 8 and 22,013 B at 16. The 16-statement batch totaled 352,208 B. These measurements establish a crossing between tested panels for that fixture. The single-recovery budget, wallet constraints, masking and soundness gates remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1312
+    "decided_in_turn": 1314
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
