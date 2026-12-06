@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Close the pending RT-FSR verification condition. Turn 2189 passed with zero digest mismatches across 6,107 inputs when the verifier keyed SHA-256 schedule reuse by the exact 64 padded final-block bytes. Adding hash type and spend type to the tested leaf-field key still produced 189 mismatches. The implementation rule applies to schedule reuse under the existing v1.2 charges.",
+    "verdict_summary": "Turn 2193 reproduced the seven Core digest vectors and both 28-class fixtures. With 16 workers on one 112-input transaction, sharing four W10 states reduced 64 prefix builds to four and saved 120 SHA-256 compressions. Turn 2189 separately matched all 6,107 reference digests when schedule reuse required equality of all 64 final-block bytes. The parallel result counts compressions. Multithreaded elapsed time remains unmeasured.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2195
+    "decided_in_turn": 2196
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
