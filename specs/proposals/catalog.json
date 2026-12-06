@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2266 closes the mixed OV-Is/QRUOV repair question left open at T2262. The best fixed funding mix covered a single QRUOV miss at 28 of 256 positions. At 29 QRUOV positions, recovering one QRUOV key took 50,038 B and all 256 signatures verified. Retain the adopted tapleaf and Q1 annex. OV and QRUOV remain research suites. The arbitrary-position inventory test is pending and the release veto remains open.",
+    "verdict_summary": "Adoption stands, and the v1.4 relay annex (Q1) stays frozen. R6.5-Q4 applies only if verify_cmd passes. It adds two admission conditions for any new algorithm id. First, consensus checks the fixed sig and pk lengths, and a verifier that accepts any same-length single-bit flip disqualifies the algorithm. Second, C_cpu = ⌈1,471·r_hi·τ⌉, where τ ≥ 1 is the worst-case to average verify-time ratio over 64 key/signature pairs and a re-timed slowest-8-of-128 set. Z3 then checks jointly that no FA/ML/SLH plus candidate mix at worst-case verify time exceeds all-Falcon verify work.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2271
+    "decided_in_turn": 2274
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
