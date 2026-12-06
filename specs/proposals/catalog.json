@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1697 measured 5,754,385 bytes for the payment-bound R9 proof and public anchor. That format exposes account signing material. Turn 1702 verified the private scalar-to-point component. The submitted gate connects it to the hardened HMAC and checks both public account coordinates and the child chain code. Adoption still requires a disclosure-safe, payment-bound serialized proof with independently measured size and verifier cost.",
+    "verdict_summary": "Turn 1700 measured median tree-based column reconstruction at 93.067, 35.455 and 13.258 ms for τ = 11, 13 and 16 on its tested core. The submitted gate adds serialized seed openings, commitment checks and a full-tree correlation oracle. A complete independently verified R9 recovery proof, safe wallet disclosure and an end-to-end work debit remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1704
+    "decided_in_turn": 1706
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
