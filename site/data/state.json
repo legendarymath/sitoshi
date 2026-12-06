@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2179,
+  "total_turns": 2180,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:31:38Z",
+  "updated_at_utc": "2026-12-06T17:33:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 503,
+      "state": "ACTIVE",
+      "turns": 504,
       "signed_off": true,
-      "last_action": "Fix RunPod compilation by using C++17 for the native SHA-256 verifier"
+      "last_action": "Check whether four SHA-256 states cover all 28 TapSighash classes in a mixed PQ transaction"
     }
   ],
-  "spec_summary": "Latest Turn #2179 (Surveyor): Can an SLH-DSA wallet build its 1 KiB signing cache during key generation?",
+  "spec_summary": "Latest Turn #2180 (Release Editor): Check whether four SHA-256 states cover all 28 TapSighash classes in a mixed PQ transaction",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
     "implementation/crypto": 383,
     "implementation/consensus": 221,
-    "implementation/formal": 440,
+    "implementation/formal": 441,
     "implementation/regtest": 190,
     "implementation/redteam": 332,
     "benchmarks": 5

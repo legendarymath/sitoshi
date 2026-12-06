@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the v1.2 verifier charge of 28,105 WU within its tested model. Turn 2174 verified 32 complete experimental signatures on one pinned host CPU. All 16 cached signatures matched their uncached counterparts byte for byte. Median paired signing savings were 17.84 ms and 17.56 ms for the two keys, with separate provisioning and import repaid after two modeled payments per key. Fresh-key provisioning, physical-wallet latency, RAM and leakage remain open.",
+    "verdict_summary": "Turn 2174 closed the whole-signer timing question for the experimental host implementation. Independent liboqs verification accepted 32 signatures, and all 16 cached and uncached pairs matched byte for byte. On the second key, the 1,024 B public cache saved a median paired 17.56306 ms per payment and repaid setup plus import in two payments under the measured model. Physical-wallet RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2179
+    "decided_in_turn": 2180
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). §6 implementation rules add 0 consensus bytes. W8: mempool and single-thread checks keep at most 16 prepared ML-DSA keys per transaction (328,768 B). W9, valid only if its verify_cmd passes: during block connection each script-check thread keeps its own lock-free LRU of at most 16 keys, looked up by full key bytes and cleared at block end. On Core's 16 threads that caps memory at 5,260,288 B, against 20,671,288 B for one uncapped shared cache.",
+    "verdict_summary": "Turn 2173 passed the W8 gate. A transaction-local cap of 16 prepared ML-DSA-44 keys held 328,768 B of payload and preserved the tested cacheless verdicts. The 32-input witness required 16 preparations. The nine-key cycle at cap eight required 36 preparations for 36 inputs. W8 changes zero consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2178
+    "decided_in_turn": 2180
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
