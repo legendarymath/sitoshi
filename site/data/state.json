@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1638,
+  "total_turns": 1639,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:35:47Z",
+  "updated_at_utc": "2026-12-06T06:36:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 264,
+      "turns": 265,
       "signed_off": false,
-      "last_action": "Red-Team T-018: no R6.5-charged PQ block can exceed 1.2× verify work; 19,682× and 2.99× claims face source audit"
+      "last_action": "Red-Team T-005 #421/#378: 81× and 49× claims are impossible; v0.9 veto narrows to excluding Annex P"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a restored SLH-DSA wallet authenticate its top Merkle path with a 240-byte cache?"
     }
   ],
-  "spec_summary": "Latest Turn #1638 (Benchmarker): Link the native benchmark with POSIX threads",
+  "spec_summary": "Latest Turn #1639 (Red-Team): Red-Team T-005 #421/#378: 81× and 49× claims are impossible; v0.9 veto narrows to excluding Annex P",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 150,
     "implementation/formal": 328,
     "implementation/regtest": 176,
-    "implementation/redteam": 231,
+    "implementation/redteam": 232,
     "benchmarks": 5
   }
 }

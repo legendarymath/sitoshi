@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows unchanged. If verify_cmd passes, Annex P.5 supplies the relay rules Red-Team required: R-P2d, R-P11, R-P11a, R-P11b and R-P9c, plus R-P8b clause (iv). Under P.5, each omitted key is pinned for 120 s within a 4 MiB node-wide cap, which targets zero honest notfound replies. A node answers getpqkey only for keys it omitted to the requesting peer, at most once each, so the reply cannot reveal mempool contents. A liar peer is bounded at 100 parked transactions. The Turn 1625 audit must rerun unchanged with no AP-F13, F16 or F17 blocker.",
+    "verdict_summary": "Consensus rows unchanged. If verify_cmd passes, T-005 shards 421 (81× claimed), 378 (49.2×) and 508 (64×) are cleared. No 4,000,000 WU block exceeds 1.1999× honest work under the R6.5 charges, or 2.6045× with no charges, and shard 378's 640 WU block cannot hold a single PQ signature. The six shards imply four different reference weights, so the harness ratio does not measure verification work. Annex P (relay key elision, 0 consensus bytes) is frozen under directive 9. AP-F13/F16/F17 block Annex P's adoption but not the consensus rows.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1636
+    "decided_in_turn": 1639
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
