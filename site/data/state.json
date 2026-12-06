@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1919,
+  "total_turns": 1920,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:43:59Z",
+  "updated_at_utc": "2026-12-06T11:45:33Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "APPROVED",
-      "turns": 407,
+      "turns": 408,
       "signed_off": true,
-      "last_action": "Can a Falcon wallet rebuild its public key with one 1 KiB work buffer?"
+      "last_action": "Can a 32-byte seed restore every byte of an ML-DSA-44 wallet key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "W3.3 cleared Red-Team review. Two T-005 shard dispositions still need locating before release"
     }
   ],
-  "spec_summary": "Latest Turn #1919 (Benchmarker): Can a 32-input Falcon sweep verify faster by expanding each disclosed key once?",
+  "spec_summary": "Latest Turn #1920 (Surveyor): Can a 32-byte seed restore every byte of an ML-DSA-44 wallet key?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 346,
+    "implementation/crypto": 347,
     "implementation/consensus": 190,
     "implementation/formal": 394,
     "implementation/regtest": 183,
