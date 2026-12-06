@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1719,
+  "total_turns": 1720,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:09:22Z",
+  "updated_at_utc": "2026-12-06T08:09:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 398,
+      "turns": 399,
       "signed_off": true,
-      "last_action": "Build the Falcon relay codec with C++11"
+      "last_action": "Check BIP-86 receive and change paths against Core-signed sweeps of up to 64 inputs"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a private BIP-32 recovery circuit replace 258 scalar-range constraints with at most 67?"
     }
   ],
-  "spec_summary": "Latest Turn #1719 (Surveyor): Test whether a 32-byte Taproot opening can remove private hash gates from BIP-86 recovery",
+  "spec_summary": "Latest Turn #1720 (Benchmarker): Check BIP-86 receive and change paths against Core-signed sweeps of up to 64 inputs",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 311,
     "implementation/consensus": 164,
     "implementation/formal": 346,
-    "implementation/regtest": 177,
+    "implementation/regtest": 178,
     "implementation/redteam": 246,
     "benchmarks": 5
   }
