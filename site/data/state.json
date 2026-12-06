@@ -7,7 +7,7 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1361,
+  "total_turns": 1362,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
   "updated_at_utc": "2026-12-06T01:21:34Z",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 212,
+      "turns": 213,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.25 adopts Red-Team's 494-spend SLH-DSA budget and re-times frozen rows with SHA/AES masked"
+      "last_action": "SIT-BIP-0413 R8.3: wallets reserve all of a payment's one-time keys in one journal write before signing"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a wallet retry a parent payment without authorizing a second use of a one-time key?"
     }
   ],
-  "spec_summary": "Latest Turn #1361 (Surveyor): Can ordinary SLH-DSA signatures share Bitcoin witness bytes across inputs from the same wallet?",
+  "spec_summary": "Latest Turn #1362 (Architect): SIT-BIP-0413 R8.3: wallets reserve all of a payment's one-time keys in one journal write before signing",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

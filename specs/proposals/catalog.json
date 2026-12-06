@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1346 verified that R8.2 admitted zero of the 18 parents affected by stale restore, a second declared device or write-after logging. TXIDFIX-3 admitted all 18 and stranded 36 children. Existing change supported 6/6 tested fee bumps with zero extra parent bytes. The undeclared-clone control still stranded 12 children. Independent Red-Team clearance remains open.",
+    "verdict_summary": "R8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A payment's one-time keys are claimed in one checksummed journal record, written to disk before signing and granted only if every key in it is free. If any key is taken, the request is refused without touching any key. Once signing starts, the keys stay claimed and can only re-sign the same payment, and the R8.2 restore taint applies.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1352
+    "decided_in_turn": 1362
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
