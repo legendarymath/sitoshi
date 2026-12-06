@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R10.3 freezes the rule text at R10.2: D' = 2,200,000 WU, r_h cap 0.66, mu 500 bp, 0 consensus bytes. The R10.3 gate runs citation ledger v4b unchanged, and that ledger runs Red-Team's F55b live. If verify_cmd passes, the gate confirms an empty open-finding list, F55 closed, and a live worst r_h below 0.66 (T2003 measured 0.623885, a 578 bp margin). The verdict is READY_FOR_REDTEAM_SIGNOFF. SR-1 moves to ADOPTED only on Red-Team sign-off, and T-0501-RH consumer-host timing stays an external gate.",
+    "verdict_summary": "SR-1 stays UNDER_REVIEW until Red-Team's SR1-R103 receipt gives its verdict. The 0.66 cap holds at D' = 2,200,000 WU, but live r_h worst has risen from 0.623885 (T2003) to 0.637035 and 0.640315 (T2023). That leaves a 307 bp margin, not the 500 bp mu in R10.3's text. R103 runs the unchanged R10.3 gate 3 times. Red-Team signs off only if every run is READY_FOR_REDTEAM_SIGNOFF with r_h < 0.66 and r_max < (0.66 + r_min)/2. If not, the remedy is R10.2-a at r_max, which gives 2,280,000 WU for r_h 0.640315 and still 1 carrier per block.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2023
+    "decided_in_turn": 2025
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
