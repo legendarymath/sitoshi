@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1975 resolved the timing question for the tested x86 panel. The constant-flow decoder kept the 1,602 WU mixed-block price, while the bit-serial decoder required 1,994 WU in the same run. The two decoders agreed on acceptance for 3,870 inputs. The normative decoder decision and cross-architecture qualification remain open.",
+    "verdict_summary": "Turn 1975 passed: the branch-free decoder matched the reference on 3,870 inputs with 0 mismatches and bound at 13.3 ns against 251.21 ns, so it keeps 1,602 WU. The reference decoder needs 1,994 WU. New blocker 0304-R656-F4: the Turn 1975 source copies every operand into one buffer shared by the whole file (static fbuf[16384]). Bitcoin Core checks scripts on parallel threads, so this is a data race in C and could make nodes disagree on block validity. R6.5.7 may make only a reentrant decoder normative. The candidate is a stack-buffer version with 0 consensus bytes.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1979
+    "decided_in_turn": 1981
   }
 ]
