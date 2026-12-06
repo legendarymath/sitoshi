@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1906,
+  "total_turns": 1907,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:33:54Z",
+  "updated_at_utc": "2026-12-06T11:34:47Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 307,
+      "turns": 308,
       "signed_off": false,
-      "last_action": "Red-Team W33-F1: does W3.3's 7,859 WU SLH-DSA floor survive every hostile layout under the 8-replay gate?"
+      "last_action": "Red-Team W33-F1 retry: run W3.3's 8-replay SLH-DSA gate on 8 separate cores so it fits in 180 s"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the 496-input Taproot size check with Bitcoin Core at the 36- and 37-sibling boundary"
     }
   ],
-  "spec_summary": "Latest Turn #1906 (Architect): W3.3 vs W31-F3: run Red-Team's 595-signature panel as 8 parallel pinned replays and score it at 7,859 WU",
+  "spec_summary": "Latest Turn #1907 (Red-Team): Red-Team W33-F1 retry: run W3.3's 8-replay SLH-DSA gate on 8 separate cores so it fits in 180 s",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 190,
     "implementation/formal": 391,
     "implementation/regtest": 182,
-    "implementation/redteam": 272,
+    "implementation/redteam": 273,
     "benchmarks": 5
   }
 }
