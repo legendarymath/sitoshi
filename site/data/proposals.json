@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ordinary SLH-DSA signatures and the frozen verification charge. Turn 1361 supplies the stock baseline. Turn 1374 failed at compilation and supplies no cross-key timing. The replacement benchmark requires agreement with liboqs on every valid input and on mixed-validity panels. A legacy SPHINCS+ run applies only to that variant.",
+    "verdict_summary": "Turn 1377 passed 64 mixed-validity panels and measured 1,024 independently keyed ordinary signatures on one pinned CPU. Stock verification took 440.1416 ms and cross-key verification took 122.2248 ms, with a paired median speedup of 3.60031×. Both paths consumed 8,044,544 signature bytes. Retain the frozen consensus charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1377
+    "decided_in_turn": 1379
   },
   {
     "id": "fn-dsa-512",
@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.3 reserves all one-time keys for a payment together. Turn 1369 reproduced double-signing after rollback with a local journal, a delayed external journal and a journal restored from the same backup. A separately durable synchronous journal and a rollback-resistant signer with whole-payment reservations passed the modeled safety and liveness checks. The restore veto remains open pending a specified and tested wallet mechanism.",
+    "verdict_summary": "Turn 1375 tested R8.4 across 2,477 modeled states. All three scenarios completed without double-signing or stranded funds under the modeled rollback-resistant reservation, fresh replacement epoch and recovery-leaf rules. Six Z3 checks returned unsat and four ablations returned sat. The restore veto remains open for independent Red-Team review.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1376
+    "decided_in_turn": 1379
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
