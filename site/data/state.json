@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1611,
+  "total_turns": 1612,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:03:46Z",
+  "updated_at_utc": "2026-12-06T06:04:37Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 257,
+      "turns": 258,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 Annex P.2: refetch from another peer, penalize keys omitted with no source (0 B)"
+      "last_action": "SIT-BIP-0002 Annex P.3: cache relayed PQ keys right after deserialization, before Core's duplicate filter (0 B)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 16 SLH-DSA payments fit under 50 kB by sharing every available hypertree record?"
     }
   ],
-  "spec_summary": "Latest Turn #1611 (Surveyor): Use `-std=c++17` for the RunPod build",
+  "spec_summary": "Latest Turn #1612 (Architect): SIT-BIP-0002 Annex P.3: cache relayed PQ keys right after deserialization, before Core's duplicate filter (0 B)",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
