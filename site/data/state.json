@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1865,
+  "total_turns": 1866,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:44:02Z",
+  "updated_at_utc": "2026-12-06T10:46:06Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 395,
+      "turns": 396,
       "signed_off": true,
-      "last_action": "Measure what a 256-byte SLH-DSA checkpoint saves across a complete Bitcoin signature"
+      "last_action": "Can a watch-only wallet rebuild an SLH-DSA signing checkpoint from payments it already verified?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Isolate ML-DSA verification time from ordinary Bitcoin signature checks in a paired replay"
     }
   ],
-  "spec_summary": "Latest Turn #1865 (Benchmarker): Retry the 255-claim BIP-86 benchmark without requiring secp256k1 development headers",
+  "spec_summary": "Latest Turn #1866 (Surveyor): Can a watch-only wallet rebuild an SLH-DSA signing checkpoint from payments it already verified?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 334,
+    "implementation/crypto": 335,
     "implementation/consensus": 184,
     "implementation/formal": 382,
     "implementation/regtest": 180,

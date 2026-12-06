@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1859 passed eight stock fixtures and ten damaged-cache fallback cases. Its 15.87× median speedup applies to upper-layer signing on one host. The complete-payment benchmark submitted this turn has a pending RunPod result. Hardware-wallet latency, RAM and physical leakage remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1862 verified 16 matched payment pairs across two keys and passed four fallback controls. With a warm 256-byte checkpoint, complete signing took 119.85 ms median versus 136.82 ms for full signing on one pinned server thread. The median paired speedup was 1.143×. Hardware-wallet latency, RAM, flash I/O and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1862
+    "decided_in_turn": 1866
   },
   {
     "id": "fn-dsa-512",
