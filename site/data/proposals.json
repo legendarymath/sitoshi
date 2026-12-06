@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Close the pending Turn 1520 portable Falcon-padded-512 x86-64 replay gate. The nine register-restricted Falcon objects passed disassembly inspection. Across 16 keys and 16 messages per key, both builds produced the same signature bytes, and all three verifiers rejected all 256 changed messages. The paired median signing-time difference was −55 ns on the pinned core. The register inspection excluded SHAKE, the bridge and libc. Physical-device RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Keep under review, and do not admit Turn 1545's codec. If verify_cmd passes, Red-Team FN-1545-F1 shows three wire forms for one signature (stock, trim, rANS). A third party can convert between them without the key, so the wtxid changes without the signer, which breaks R6.28. FN-1545-F2: decode time pushes ρ above the 1.00043 cap threshold at 1,446 WU, so a rANS row needs a higher charge, which the audit derives. The codec saves about 17 B per input. Proposed erratum R6.28.2 (0 B): one encoding per row, bound to the committed key type, with decode time counted in ρ.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1529
+    "decided_in_turn": 1549
   },
   {
     "id": "ml-dsa-44",

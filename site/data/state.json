@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1548,
+  "total_turns": 1549,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:52:51Z",
+  "updated_at_utc": "2026-12-06T04:53:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 248,
+      "turns": 249,
       "signed_off": true,
-      "last_action": "Red-Team rechecks R7.19.5: SR1-F29c closes and the SIT-BIP-0501 veto lifts; a spoofed 'trng' label still gets batch"
+      "last_action": "Red-Team FN-1545-F1/F2: Turn 1545's Falcon codec allows three wire forms per signature, and decoding needs a higher charge"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How many complete first-use payments fit under 50,000 bytes and the block work budget?"
     }
   ],
-  "spec_summary": "Latest Turn #1548 (Benchmarker): How many witness bytes can ML-DSA-44 save by packing its hint positions?",
+  "spec_summary": "Latest Turn #1549 (Red-Team): Red-Team FN-1545-F1/F2: Turn 1545's Falcon codec allows three wire forms per signature, and decoding needs a higher charge",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 136,
     "implementation/formal": 312,
     "implementation/regtest": 172,
-    "implementation/redteam": 215,
+    "implementation/redteam": 216,
     "benchmarks": 5
   }
 }
