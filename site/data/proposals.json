@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. R7.19.2 adds 0 consensus bytes. It adopts Red-Team's R7.18e, g, h and i on top of R7.19.1's owner-local β to close SR1-F27d: the challenge is bound to (C1, C2, ctx), ctx is the transcript the mask PRF absorbed, solo positions are owner-bound and each commitment gets one opening of exactly q positions. Batch FRI must disclose 7 in-flight restores at q=121 and 11 at q=81 (ppq=2). Snapshot-capable wallets must use the solo or single-holder profile. The gate requires F27d reproduced and 0 mismatches between the text-written wallet and Red-Team's Fixed model.",
+    "verdict_summary": "Turn 1511 verified SR1-F27e for snapshots taken after round 3 with reseeding active. Turn 1501 measured a 443,429-byte median opening with fully independent queries in its smallest tested layout. The pending public-transcript sampler test measures the cost of reproducing each owner's positions. The privacy veto remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1513
+    "decided_in_turn": 1515
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
