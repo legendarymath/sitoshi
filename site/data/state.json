@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2183,
+  "total_turns": 2184,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:37:08Z",
+  "updated_at_utc": "2026-12-06T17:37:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
-      "turns": 370,
+      "state": "ACTIVE",
+      "turns": 371,
       "signed_off": true,
-      "last_action": "RT-SPX: reusing one TapSighash prefix across a mixed transaction splits consensus; keying by (hash_type, spend_type) fixes it"
+      "last_action": "RT-FSR: Turn 2171's reused final SHA-256 schedule is safe only when keyed by the final block's bytes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 127 cached SLH-DSA nodes beat the seven-leaf signing bound achieved by 64?"
     }
   ],
-  "spec_summary": "Latest Turn #2183 (Release Editor): Can 127 cached SLH-DSA nodes beat the seven-leaf signing bound achieved by 64?",
+  "spec_summary": "Latest Turn #2184 (Red-Team): RT-FSR: Turn 2171's reused final SHA-256 schedule is safe only when keyed by the final block's bytes",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,

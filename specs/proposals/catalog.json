@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2173 passed the W8 gate. A transaction-local cap of 16 prepared ML-DSA-44 keys held 328,768 B of payload and preserved the tested cacheless verdicts. The 32-input witness required 16 preparations. The nine-key cycle at cap eight required 36 preparations for 36 inputs. W8 changes zero consensus bytes.",
+    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU), and W8's K = 16 LRU cap (≤328,768 B per transaction) remains the §6 cache rule. If RT-FSR's verify_cmd passes, any verifier that reuses SHA-256 work across inputs must follow two rules. It must key a shared prefix by (hash_type, spend_type) (RT-SPX). It must key a reused final-block schedule by the 64 final padded block bytes. Keying by tapleaf and codesep, even with hash_type and spend_type added, gives wrong digests on mixed inputs and splits consensus. 0 consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2180
+    "decided_in_turn": 2184
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
