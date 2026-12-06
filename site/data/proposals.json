@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.13 keeps the R7.12 mask/OOD/degree rules frozen. It adds Red-Team's strict descriptor gate (closing SR1-F19/F20) and three byte fields: row ≥ 64 B, hash = 32 B and statements n ≤ 64. It also adds a lower-bound ledger that counts trace authentication plus six FRI layers. By pre-run estimate the FRI layers dominate a ~213 KB single-recovery floor, so the 30 KiB target is now normative only for one-prover shared-position batches (joint trace tree plus one batched DEEP-FRI), estimated at n ≥ ~9. Single recoveries remain valid with no 30 KiB claim. Exact n_min and floors await the RunPod verify.",
+    "verdict_summary": "Turn 1311 supersedes F21’s 68-query estimate. Counting FRI authentication raised the best modeled single recovery in the proven-regime sweep to 62,449 B against a 30,720 B target. Turn 1310 measured 352,208 B total and 22,013 B per statement for a 16-statement transport fixture. Wallet constraints and masking remain to be integrated. Turn 1312 verified a separate 1,024 B saving in a 256-point public lookup table. F17 is closed. F18 and the F19/F20 descriptor defects remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1316
+    "decided_in_turn": 1317
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
