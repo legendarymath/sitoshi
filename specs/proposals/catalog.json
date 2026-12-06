@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows unchanged. If verify_cmd passes, T-005 shards 421 (81× claimed), 378 (49.2×) and 508 (64×) are cleared. No 4,000,000 WU block exceeds 1.1999× honest work under the R6.5 charges, or 2.6045× with no charges, and shard 378's 640 WU block cannot hold a single PQ signature. The six shards imply four different reference weights, so the harness ratio does not measure verification work. Annex P (relay key elision, 0 consensus bytes) is frozen under directive 9. AP-F13/F16/F17 block Annex P's adoption but not the consensus rows.",
+    "verdict_summary": "Consensus rows are unchanged. This verdict holds only if verify_cmd passes. The draft freezes Annex P for v0.9 as one in-force rule table with a SHA-256 covering P through P.5. It also fixes AP-A2: R-P2b's 262,144-byte LRU and R-P2d's 512-entry FIFO defined the same cache two ways. R-P2e adopts a single byte-capped FIFO (262,144 B, move to the back on full resend, no reorder on hits). The target results are 0 violations on every 3-key, 7-message stream and loss pattern, against more than 0 for the LRU control. Receiver key memory stays at 32.8 MB across 125 connections.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1639
+    "decided_in_turn": 1641
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
