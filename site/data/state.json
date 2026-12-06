@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1827,
+  "total_turns": 1828,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:05:51Z",
+  "updated_at_utc": "2026-12-06T10:07:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 422,
+      "turns": 423,
       "signed_off": true,
-      "last_action": "Can the SR-1H verifier reorder ChaCha12 output once per column instead of once per leaf?"
+      "last_action": "Fix bitcoind process CPU timing on RunPod"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Does 1,591 WU cover a Falcon FE-1 check that takes 10% longer than stock verification?"
     }
   ],
-  "spec_summary": "Latest Turn #1827 (Surveyor): Can a verifier check a stock SLH-DSA Bitcoin payment 64 bytes at a time?",
+  "spec_summary": "Latest Turn #1828 (Benchmarker): Fix bitcoind process CPU timing on RunPod",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 327,
     "implementation/consensus": 182,
     "implementation/formal": 373,
-    "implementation/regtest": 179,
+    "implementation/regtest": 180,
     "implementation/redteam": 261,
     "benchmarks": 5
   }
