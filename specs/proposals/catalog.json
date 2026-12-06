@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2256 verified canonical recovery of 40 unconfirmed SLH-DSA payments from a serving Bitcoin Core 28.0 regtest peer by wtxid. The batched exchange used 329,425 bytes and the pipelined exchange used 330,400 bytes. This closes the unconfirmed wire-cost measurement for that fixture. Public-network peer availability and recovery frequency remain open.",
+    "verdict_summary": "Turn 2256 closed the wire-cost question for the tested 40 unconfirmed payments. Bitcoin Core 28.0 regtest returned all 40 witnesses by wtxid. One batched request used 1,465 request bytes and 327,960 response bytes, saving 975 bytes over 40 pipelined requests. The receipt verified the transaction identities and SLH-DSA signatures. This measures canonical refetch from a peer holding the transactions. End-to-end integration of the optional compact codec with Core remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2263
+    "decided_in_turn": 2264
   },
   {
     "id": "fn-dsa-512",
