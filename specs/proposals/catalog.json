@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Red-Team concurs with R6.5.F3. Stock Falcon-512 at 1,468 WU absorbs FIPS b_max = 10 grinding (binding δ ≈ 1.33% against 1.5859% slack, S1 and H3). Withdrawing F2 closes F2A and F2B. FE1-G1 reruns F3 unchanged as gate G3. The only follow-up is FE-1's embedded check, tracked under sit-bip-0304 (FE1-G1), not here.",
+    "verdict_summary": "C_FALCON 1,468 WU is unchanged. R6.7 erratum to R6.5.F1/F3-4 (non-consensus), holding only if verify_cmd passes: the per-check slack of 1.5859% ignores leftover block space, so 2,722 Falcon checks at that δ plus 1 ML-DSA-44 check reach about 1.2001× (Z3 sat). The sound mixed-block cap is 1468·LIM/4M − 1 = 1.5562%. H3's measured binding δ (~1.33%, unrolled Keccak) stays under it, so the price holds. Only the build note's k_max is tightened to k_max_mix.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2041
+    "decided_in_turn": 2042
   },
   {
     "id": "ml-dsa-44",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd prints FE1_G1_OPEN. Red-Team FE1-G1: R6.5.F3 withdrew R6.5.F2-5, so FE-1's 0xc4 Falcon check accepts the full FIPS set again and can be ground to b_max = 10. FE-1's uplift budget U_mix(1602) is 0.73296% FU (251,210 ps), and the frozen envelope uses all of it. Live H3 measures the grinding cost on a portable unrolled HashToPoint at δ ≈ 1.33% FU, so an all-FE-1 block reaches about 1.21× honest work. Remedy for Architect, R6.5.10: reprice C_FE to the minimal value printed by FE1-G1 (≈1,631 WU = frozen envelope + 1.5·δ_max, Z3 tight).",
+    "verdict_summary": "Reopened on a new finding, and only if verify_cmd passes. R6.5.F3 brought back FIPS block counts for FE-1's embedded Falcon check. The frozen 1,602 WU envelope (B_ALLOW 145,706 + E 3,320 + 2×S_FROZEN 102,184 = 251,210 ps) leaves 0 ps for grinding. H3's unrolled variable-time HashToPoint adds about 455 ns per B=10 check, so an FE-1-only block reaches about 1.209× at the archived B*. R6.7 adds G_FE = 1468·ALPHA_PUB − 1 = 1.5562% FU (533,376 ps) and reprices C_FE to 1,625 WU (+1.44%; 1,624 fails, Z3). B*, B_ALLOW, E and S_FROZEN are unchanged.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2041
+    "decided_in_turn": 2042
   }
 ]
