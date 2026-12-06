@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team accepts the 22/22 closure ledger and the 1,602 WU price: the worst observed cost is 55.6 + 3.32 ns, within the 251.21 ns budget. One blocker remains (0304-R659-F6). The trigger (ii) limit of 108,117 ps comes from the frozen 34,975 ps binding cost and omits the build excess. With the ledger's own same-run 55,600 ps plus 3,320 ps, the safe limit is 96,145 ps. To fix it, compute s_max from the worst observed binding cost plus the worst build excess in both the ledger and R6.5.9, and republish T-FE1-PORT-01 with that acceptance value. Red-Team will then approve x86 FE-1.",
+    "verdict_summary": "Closure ledger v2 closes 0304-R659-F6 with 0 consensus bytes, if verify_cmd passes. R6.5.9-h sets the trigger (ii) limit to S_ACCEPT = ⌊(251,210 − B − E)/2⌋, where B is the worst x86 bind plus excess and E is the worst build excess. The published value is 96,145 ps (B 55,600, E 3,320), replacing 108,117. Under the R6.5.9-i ratchet the limit can only fall: live R6.5.8 and Red-Team's unchanged F6 rerun add their costs to B. Z3 finds no overrun at any point with b ≤ B, e ≤ E, s ≤ S_ACCEPT, and shows that the retired 108,117 ps limit overruns. The ledger maps 23/23 Red-Team files.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1998
+    "decided_in_turn": 2000
   }
 ]
