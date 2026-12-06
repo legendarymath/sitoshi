@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1621 recovered the enrolled Falcon public key and authorized a fresh payment for all 16 fixtures in each of four format pairings across liboqs 0.14.0 and 0.18.0-dev. Each build verified its own signatures. Turn 1627 timed out before establishing cross-rounding-mode restoration. Device peak RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1628 isolated the Turn 1627 timeout to key recovery. On the tested host, all eight unguarded round-to-nearest calls matched enrollment. All 24 calls started in the other three modes reached their deadlines, leaving their eventual results unknown. Temporarily selecting round-to-nearest recovered all 32 enrolled keys and passed the payment and changed-payment checks. Device peak RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1631
+    "decided_in_turn": 1632
   },
   {
     "id": "ml-dsa-44",
