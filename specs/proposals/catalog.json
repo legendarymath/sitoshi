@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the Turn 2127 prices. Turn 2137 resolved the pending timing discrepancy on the tested host. All 24 idle-baseline exceedances fell within 1.2× under matched load. Turn 2136 bounded mixtures of the three measured verifier schemes at 1.179201× under its density assumptions. Cross-CPU confirmation remains open.",
+    "verdict_summary": "Keep the Turn 2127 frozen table (Falcon 1,471 / FE-1 1,641 / ML-DSA 3,907 / SLH-DSA 28,105 WU). Turn 2137 RT-O1 attributed all 24 of Turn 2129's cap exceedances to the idle-Falcon denominator; none indicates mispricing. RT-T005-V12 (this turn, valid only if verify_cmd passes) uses Z3 to check that no block of any weight up to 4 MWU, with any mix of checks and at most one SR-1 receiver, exceeds 1.2 × wt/4 MWU. It also excludes all six T-005 reports, including shard 441 (maximum ≈0.89695 against a 0.897 cap).",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2141
+    "decided_in_turn": 2142
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
