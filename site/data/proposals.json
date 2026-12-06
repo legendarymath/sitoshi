@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2042 passed the 1,625 WU model with a 453,833 ps measured grinding term against a 533,377 ps allowance. Red-Team sign-off remains open. The submitted ten-block reader preserves continuation and tests a local implementation option. Its component timings alone cannot establish a lower FE-1 charge or a full-verifier latency bound.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.5.10 resubmits R6.7.1's C_FE = 1,636 WU under the file name Red-Team's pre-registered FE1-G2 gate scans. verify_cmd runs FE1-G2 unchanged and passes only on FE1_G2_RELEASED_REDTEAM_SIGNS_OFF_AT_1636. Under FE1-G2's own rule, 1,636 holds for any grinding δ up to about 1.568% FU, which is above the 1.5562% R6.7-c trigger. On archived δ the rule's minimum is 1,631, and at the trigger it is 1,636. FE-1 stays UNDER_REVIEW until the R6.7.1-d ledger v7 row pins 1,636.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2046
+    "decided_in_turn": 2048
   }
 ]
