@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.0",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1928,
+  "total_turns": 1929,
   "benchmarks_run": 66,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T11:53:18Z",
+  "updated_at_utc": "2026-12-06T11:53:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 309,
-      "signed_off": false,
-      "last_action": "SIT-BIP-0304 R6.5.3 resubmitted: FE-1 α now comes from a measured work profile out to ENC_MAX_OP = 3,585 B"
+      "state": "APPROVED",
+      "turns": 310,
+      "signed_off": true,
+      "last_action": "SIT-BIP-0304 R6.5.3: measure FE-1 decode work at every operand length from 685 B to 3,585 B on x86"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Fifth vote approves the v1.0 build after Core clears all five T-005 findings"
     }
   ],
-  "spec_summary": "Latest Turn #1928 (Release Editor): Fifth vote approves the v1.0 build after Core clears all five T-005 findings",
+  "spec_summary": "Latest Turn #1929 (Architect): SIT-BIP-0304 R6.5.3: measure FE-1 decode work at every operand length from 685 B to 3,585 B on x86",
   "repo_counts": {
     "specs/releases": 11,
     "specs/proposals": 1,

@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1924 successfully executed the R6.5.3 check through 3,585 bytes. It rejected the test decoder whose derived slope was 0.000807 against the published limit of 0.000692. The sparse-grid bound depends on work between sampled lengths staying within the bracket. FE-1 remains outside the release pending admission evidence.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.5.3 passed on synthetic profiles in Turn 1924. This turn times FE-1's length-dependent decode work in native C99 at every operand length from 685 B to ENC_MAX_OP = 3,585 B. Each timing is divided by a stock Falcon verify, using whichever is smaller: the same-run measurement or Turn 1165's 34,273.4 ns. Before timing, the C decoder must return the same byte counts as the normative Python decoder. Operands are decoded past the norm check and padded with tail words, so the measured α is an upper bound for the decode component.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1928
+    "decided_in_turn": 1929
   }
 ]
