@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The recorded charge is 1,468 WU. Turn 2069 measured grinding deltas of 1.61537% and 1.61879% with stock Falcon verification on sibling threads. Both exceed the mixed-block and Falcon-only allowances. The Red-Team performance veto remains open for the next release.",
+    "verdict_summary": "The charge of record is 1,471 WU (R6.5.F5/F6), and this holds only if verify_cmd passes. R6.5.F7 shows that Red-Team FN-DSA-T3, using its own formulas on its archived worst delta (1.61879% ×1.05), prices Falcon at 1,471 WU, with 1,470 failing. F7 also reruns T3 unchanged and must stay at or under the record. T3-F1 tests only the stale 1,468 literal, so the record already satisfies it. Open items: the FE1-G2 rerun at 1,641 and the T-118/T-047 microarchitecture shards.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2076
+    "decided_in_turn": 2079
   },
   {
     "id": "ml-dsa-44",
