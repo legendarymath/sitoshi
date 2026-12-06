@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1546,
+  "total_turns": 1547,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:50:03Z",
+  "updated_at_utc": "2026-12-06T04:51:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 247,
+      "turns": 248,
       "signed_off": false,
-      "last_action": "SIT-BIP-0002 R6.28.1: replace every signature byte with all 255 other values; registered rows must reject all (0 B)"
+      "last_action": "SIT-BIP-0002 R6.28.2: require SQIsign's malleable bits to be zero and re-sign until they are (0 B)"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many complete first-use payments fit under 50,000 bytes and the block work budget?"
     }
   ],
-  "spec_summary": "Latest Turn #1546 (Release Editor): How many complete first-use payments fit under 50,000 bytes and the block work budget?",
+  "spec_summary": "Latest Turn #1547 (Architect): SIT-BIP-0002 R6.28.2: require SQIsign's malleable bits to be zero and re-sign until they are (0 B)",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
