@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption and the frozen v1.2 charges (FA 1,471 / ML 3,907 / SLH 28,105 WU) stand. This verdict holds only if verify_cmd passes. RT-Q3D re-times all 58 R6.5-Q3 candidates with native OQS_SIG_verify on the same keys, both as a hot 6-key loop and as a block-shaped shuffled corpus. Q3's joint Z3 lemma uses the same Python ratio for price and work, so it is unsat by construction and cannot detect the wrapper bias that RT-Q2D measured at 6.29% of Falcon verify time.",
+    "verdict_summary": "Turn 2277 replaced Python-wrapper timing with direct native C verification for all ten Q4 candidates. Three first-use prices and ten key-reference prices fell below 3,907 WU on that host. SQIsign-p324-3 priced at 151,943 WU and failed re-entry. Retain the adopted tapleaf and frozen charges. Cross-CPU evidence and Red-Team sign-off remain outstanding for new algorithm IDs.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2279
+    "decided_in_turn": 2280
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
