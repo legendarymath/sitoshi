@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1691 passed the public-key packing gate for Falcon-padded-512. All 128 stock 897-byte public keys were reconstructed exactly from 872 bytes. Across the 128 payments, the two framed items occupied 197,632 bytes versus 200,832 stock. Median paired expansion-plus-verification CPU was 1.037808 times stock on the tested x86 core. This supports the codec comparison. Device leakage, peak RAM, block pricing and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1715 reconstructed the Falcon first-disclosure witness from a radix-17 relay encoding. The two framed items occupied 1,543 bytes versus 1,569 stock, with median paired decode-plus-verify CPU at 1.111223 times stock on the tested core. This is a relay saving. Device peak RAM, leakage, block pricing and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1697
+    "decided_in_turn": 1719
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F38 (pending verify_cmd): in a binary VOLE, R9.1's private-parent route fails. The widest witness that fits both the 399,580-byte cap and the CPU debit cap is 228,093 bits at τ=14, out of 120 tree counts checked. One private secp256k1 fixed-base multiplication costs at least 501,573 AND bits (generous count), so the private statement needs at least 705,723 bits, 3.09× the limit. R9.4 must prove the curve step in a field where it is native, joined to the GF(2) HMAC section by a measured bit-decomposition bridge, and price the full verifier under F36. F31–F37 remain open.",
+    "verdict_summary": "Turn 1709 measured 572,591 AND gates for four sibling derivations with shared HMAC pads. Turn 1712 found that none of the three measured VOLE profiles met both the wire and work gates. Turn 1714 also identified missing change-branch and multi-input payment binding. The terminal-opening retry tests one component. Adoption still requires independent verification of a serialized, payment-bound private proof and a full-verifier work bound.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1718
+    "decided_in_turn": 1719
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

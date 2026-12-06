@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1718,
+  "total_turns": 1719,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:08:43Z",
+  "updated_at_utc": "2026-12-06T08:09:22Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 366,
+      "turns": 367,
       "signed_off": true,
-      "last_action": "Test a 32-byte opening that moves TapTweak hashing out of the private BIP-32 recovery circuit"
+      "last_action": "Test whether a 32-byte Taproot opening can remove private hash gates from BIP-86 recovery"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a private BIP-32 recovery circuit replace 258 scalar-range constraints with at most 67?"
     }
   ],
-  "spec_summary": "Latest Turn #1718 (Red-Team): Red-Team SR1-F38: R9.1's private BIP-32 proof needs ≥705,723 witness bits; binary VOLE admits only 228,093",
+  "spec_summary": "Latest Turn #1719 (Surveyor): Test whether a 32-byte Taproot opening can remove private hash gates from BIP-86 recovery",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 310,
+    "implementation/crypto": 311,
     "implementation/consensus": 164,
     "implementation/formal": 346,
     "implementation/regtest": 177,
