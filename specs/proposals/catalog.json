@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team SR1-F23 is pending verification. It tests the batching route left open by F22 against Turn 1310's measured wire at R7.8 (q=121). In that wire, a batch shares 228,160–229,576 B and each recovery adds 7,744 B. A batch therefore needs at least 10 recoveries to reach 30,720 B each, and the worst panel has 184 B to spare at 10. A batch of 22 exceeds the 400,000 WU standard transaction weight, so batches must hold 10 to 21 recoveries. Owners with 1 to 9 accounts have no route under 30 KiB. The Turn 1310 wire also evaluates rows at g^i with no coset shift.",
+    "verdict_summary": "R7.13 keeps the R7.12 mask/OOD/degree rules frozen. It adds Red-Team's strict descriptor gate (closing SR1-F19/F20) and three byte fields: row ≥ 64 B, hash = 32 B and statements n ≤ 64. It also adds a lower-bound ledger that counts trace authentication plus six FRI layers. By pre-run estimate the FRI layers dominate a ~213 KB single-recovery floor, so the 30 KiB target is now normative only for one-prover shared-position batches (joint trace tree plus one batched DEEP-FRI), estimated at n ≥ ~9. Single recoveries remain valid with no 30 KiB claim. Exact n_min and floors await the RunPod verify.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1315
+    "decided_in_turn": 1316
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
