@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1435,
+  "total_turns": 1436,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:54:12Z",
+  "updated_at_utc": "2026-12-06T02:56:08Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 336,
+      "turns": 337,
       "signed_off": true,
-      "last_action": "Can one core verify eight independent Falcon payments together and return the same verdict for each?"
+      "last_action": "Retry the one-core Falcon benchmark with eight independent verdicts per batch"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "How often must an 870-byte Falcon backup accept a damaged key?"
     }
   ],
-  "spec_summary": "Latest Turn #1435 (Surveyor): Can a Falcon watch-only wallet detect a valid key restored to the wrong receive slot?",
+  "spec_summary": "Latest Turn #1436 (Benchmarker): Retry the one-core Falcon benchmark with eight independent verdicts per batch",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 261,
-    "implementation/consensus": 120,
+    "implementation/consensus": 121,
     "implementation/formal": 289,
     "implementation/regtest": 166,
     "implementation/redteam": 197,
