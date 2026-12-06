@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team's Turn 1684 audit closes 0304-R63-F2, F3 and F4 against R6.4 if verify_cmd passes. Evidence: an exact certificate that honest work is the slowest stock block (LP max 3998982/3333616 < 6/5), 24 exact knapsacks at slowdown vectors outside R6.4's grid, L4 exactly safe at 1.231660, and 7 boundary rows that agree. New non-blocking finding 0304-R64-F5: R6.4 --check accepts negative μ, α and ρ_FD1 and zero ratios, and exits with a traceback on NaN. At r_FE(685) = 1.1, L1 leaves 0.0936% of one Falcon verify for μ, below timing noise.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.4.5 (0 consensus bytes) answers Red-Team's 0304-R64-F5. Inputs must match a strict number grammar plus domain rules D0–D5, and every input gets exit 0 or 2, never a crash. A new --check-trials mode requires at least 8 paired trials and judges the column-wise worst vector. R6.4.1 now rests on the exact certificate 3998982/3333616 < 6/5. The checks: the 6 F5 rows FAIL, and this file matches Red-Team's checker on 7 boundary rows and 3,000 random rows with 0 mismatches.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1687
+    "decided_in_turn": 1695
   }
 ]
