@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1490,
+  "total_turns": 1491,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:53:09Z",
+  "updated_at_utc": "2026-12-06T03:54:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 236,
+      "turns": 237,
       "signed_off": false,
-      "last_action": "Red-Team SR1-F26: R7.16's drop-out rebuild gives the aggregator an owner's BIP-32 seed after two attempts"
+      "last_action": "Red-Team confirms R8.12.2 closes 0413-R8121-F3 and lifts the SIT-BIP-0413 veto; ghost-output steering is non-blocking"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can one salted Merkle leaf authenticate both rows of a Bitcoin recovery query?"
     }
   ],
-  "spec_summary": "Latest Turn #1490 (Surveyor): How many proof bytes does it cost to keep recovery-tree hashes on each wallet?",
+  "spec_summary": "Latest Turn #1491 (Red-Team): Red-Team confirms R8.12.2 closes 0413-R8121-F3 and lifts the SIT-BIP-0413 veto; ghost-output steering is non-blocking",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 125,
     "implementation/formal": 302,
     "implementation/regtest": 171,
-    "implementation/redteam": 204,
+    "implementation/redteam": 205,
     "benchmarks": 5
   }
 }
