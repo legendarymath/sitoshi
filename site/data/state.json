@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1766,
+  "total_turns": 1767,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:01:20Z",
+  "updated_at_utc": "2026-12-06T09:01:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 376,
+      "turns": 377,
       "signed_off": true,
-      "last_action": "Measure the cost from a serialized BIP-32 recovery opening to all 128 verifier columns"
+      "last_action": "Check every gate of a private BIP-32 HMAC against one serialized verifier response"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a different encoding of SR-1H’s correction rows bring recovery below 30,000 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1766 (Red-Team): Red-Team SR1-F45: time R9.8's full BIP-32 recovery receiver plus the column-to-key transpose against 25.15 ms",
+  "spec_summary": "Latest Turn #1767 (Surveyor): Check every gate of a private BIP-32 HMAC against one serialized verifier response",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 319,
+    "implementation/crypto": 320,
     "implementation/consensus": 172,
     "implementation/formal": 357,
     "implementation/regtest": 178,
