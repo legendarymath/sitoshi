@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1657 reproduced the five-row FE-1 ceiling of 7062907/6415360 at the recorded FD-1 cost of 5041162/4840145. Turn 1666’s separate R6.3 checker failed to launch and was reverted. The earlier ceiling is verified. The R6.3 implementation replay and four ARM64 timing ratios remain pending.",
+    "verdict_summary": "Holds only if verify_cmd passes. 0304-R62-F1 is closed: R6.3 (Turn 1670) publishes C_STAR_PUB = 137617/125000, equal to Red-Team's C5_PUB = floor6(7062907/6415360). Three non-blocking v0.10 findings remain. F2: R6.3.1 measures honest work in stock Falcon units with x86 ML-DSA/SLH-DSA ratios built in. The fix is to define honest work on each platform as the slowest of the three stock reference blocks; a Z3 lemma (m/1024 + s/496 ≤ 3998982/3333616 < 6/5) then shows the cutoff needs no ARM64 ML-DSA or SLH-DSA timing. F3: the FD-1 cost ratio is fixed at the x86 value 5041162/4840145.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1673
+    "decided_in_turn": 1675
   }
 ]
