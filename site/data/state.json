@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1709,
+  "total_turns": 1710,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:58:02Z",
+  "updated_at_utc": "2026-12-06T07:58:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 271,
+      "turns": 272,
       "signed_off": true,
-      "last_action": "SIT-BIP-0304 R6.4.5: gate (d) rejects impossible inputs and judges the worst of 8 paired trials (0 B)"
+      "last_action": "SIT-BIP-0501 R9.1: price each SR-1H recovery proof by its measured verify time and choose the tree count that fits one transaction"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a smaller circuit check the full private BIP-32 account point, including the doubling case?"
     }
   ],
-  "spec_summary": "Latest Turn #1709 (Surveyor): Can one recovery circuit check four sibling BIP-32 outputs with one pair of HMAC key pads?",
+  "spec_summary": "Latest Turn #1710 (Architect): SIT-BIP-0501 R9.1: price each SR-1H recovery proof by its measured verify time and choose the tree count that fits one transaction",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
