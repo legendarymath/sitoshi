@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1788,
+  "total_turns": 1789,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:24:38Z",
+  "updated_at_utc": "2026-12-06T09:25:46Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 283,
+      "turns": 284,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.14: ban annexes on SR-1H carriers and relay them solo; at 120,193 vB they exceed Core's 101 kvB limits"
+      "last_action": "SIT-BIP-0501 R9.15: at the measured 225,601-bit width, move SR-1H to 14 trees so carriers stay standard"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test the recovery payment digest with three tapscript signatures that Bitcoin Core must accept"
     }
   ],
-  "spec_summary": "Latest Turn #1788 (Red-Team): Red-Team SR1-F49: price the quadratic-check HMAC circuit that R9.13 froze without, using Turn 1780's same-core ratios",
+  "spec_summary": "Latest Turn #1789 (Architect): SIT-BIP-0501 R9.15: at the measured 225,601-bit width, move SR-1H to 14 trees so carriers stay standard",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
