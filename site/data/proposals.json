@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1684 matched the last-hardened-hop HMAC on four fixtures and counted up to 214,729 AND gates. Its three-party transcript estimate of 5,927,711 bytes exceeds the block ceiling. The 429,458-byte figure for 256 parties is a lower bound. Adoption still needs a serialized, independently verified private proof bound to the spent coin and an explicit account of which exported ancestor xpubs expose the witness.",
+    "verdict_summary": "If verify_cmd passes, Red-Team's audit of R8 (Turn 1684) records three new non-blocking findings and confirms SR1-F31 remains open. SR1-F32: nodes check only the 256-bit final key because c_h, k_par, i_h and the suffix are claimant-chosen. Forgery is therefore a multi-target search over every eligible exposed key: 2^(256−log2 T) classical and about 2^(128−½log2 T) Grover, which is 2^114.5 at T=2^27. 'Invert HMAC to find c_par' is not the binding attack.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1691
+    "decided_in_turn": 1694
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
