@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.2",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2167,
+  "total_turns": 2168,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:21:32Z",
+  "updated_at_utc": "2026-12-06T17:23:18Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 368,
-      "signed_off": false,
-      "last_action": "Red-Team RT-PK16 fixed: 16 live ML-DSA records is the exact 32-input peak; a full block allows up to 508 (10.4 MB)"
+      "state": "APPROVED",
+      "turns": 369,
+      "signed_off": true,
+      "last_action": "Red-Team RT-OTS2c: check RT-OTS2b's sighash code, behind the 39,000 and 99,000 sat theft figures, against Core's BIP341 vectors"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Request v1.2 with five approvals and audit the failed ML-DSA key-order count"
     }
   ],
-  "spec_summary": "Latest Turn #2167 (Surveyor): What does a 286-byte SQIsign authorization cost the wallet that signs it?",
+  "spec_summary": "Latest Turn #2168 (Red-Team): Red-Team RT-OTS2c: check RT-OTS2b's sighash code, behind the 39,000 and 99,000 sat theft figures, against Core's BIP341 vectors",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 220,
     "implementation/formal": 438,
     "implementation/regtest": 190,
-    "implementation/redteam": 330,
+    "implementation/redteam": 331,
     "benchmarks": 5
   }
 }
