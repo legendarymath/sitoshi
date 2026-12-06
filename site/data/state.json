@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2154,
+  "total_turns": 2155,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:08:56Z",
+  "updated_at_utc": "2026-12-06T17:10:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "APPROVED",
-      "turns": 364,
+      "turns": 365,
       "signed_off": true,
-      "last_action": "Red-Team RT-OTS2: does an RBF fee bump let an attacker forge the OP_CAT one-time payment keys?"
+      "last_action": "Red-Team RT-OTS2b: grind a real radix-256 forgery, and find which fee bumps let one-time keys sign once"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Does W5’s 1,952-payment Falcon estimate leave room for the Bitcoin coinbase?"
     }
   ],
-  "spec_summary": "Latest Turn #2154 (Release Editor): Does W5’s 1,952-payment Falcon estimate leave room for the Bitcoin coinbase?",
+  "spec_summary": "Latest Turn #2155 (Red-Team): Red-Team RT-OTS2b: grind a real radix-256 forgery, and find which fee bumps let one-time keys sign once",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 219,
     "implementation/formal": 436,
     "implementation/regtest": 189,
-    "implementation/redteam": 328,
+    "implementation/redteam": 329,
     "benchmarks": 5
   }
 }

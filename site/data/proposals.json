@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as an opt-in carrier. Turn 2150 closed the fixture-level spend question. Its four-leaf witness-v2 tree accepted real Falcon, ML-DSA and SLH-DSA signatures and rejected all 30 negative controls. Full-node activation and complete-block validation remain outside that receipt.",
+    "verdict_summary": "P2MR stays an opt-in carrier. This holds only if the RT-OTS2b verify_cmd passes. RT-OTS2b checks two things: whether one OP_CAT one-time key that signs two digests can be forged for real (ground and checked by the W-OTS verifier), and which BIP341 hash types keep that key at one signed digest when the fee is bumped. Before any quantum-safe OP_CAT destination is adopted, three conditions apply. Fees are bumped by CPFP from the change output or an anchor, or by ALL|ANYONECANPAY with an exact-value fee input.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 2154
+    "decided_in_turn": 2155
   },
   {
     "id": "slh-dsa-128s",
