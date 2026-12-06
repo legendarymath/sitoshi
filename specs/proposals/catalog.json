@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1971 passed the calibrated x86 signing panel on 64 distinct payment digests with stock and general-register-only implementations checked in both directions. The timed path used prefetched signing entropy. Target-device latency, key-generation memory and physical leakage remain open.",
+    "verdict_summary": "Turn 1971 passed the calibrated x86 general-register signer test on 64 payment digests with stock liboqs interoperability in both directions. The signing observations include writes 44,536 bytes below stack top. Verification reached 4,800 bytes and took 0.0768055 ms at the median. The timed path used prefetched entropy. Target-device signing latency, total device RAM and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1973
+    "decided_in_turn": 1974
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1968 completed the R9.26 baseline-instruction receiver timing. Its corrected median ratio of 0.61061 and stress ratio of 0.62130 both exceed the 0.384 cap. The run selected APPLY_R925D. Qualification at a revised debit remains open.",
+    "verdict_summary": "Turn 1968 completed R9.26 on Core. The corrected baseline receiver ratio was 0.61061 at the median and 0.62130 under stress, both above 0.384. Apply the registered R9.25-d fallback to that measured implementation. A replacement field kernel needs a full same-run receiver replay before it can support a lower charge.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1973
+    "decided_in_turn": 1974
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
