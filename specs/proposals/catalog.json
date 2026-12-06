@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5.7 adds 0 consensus bytes and requires validating nodes to decode s1 with a content-independent decoder, the T1975 64-bit-window count-leading-zeros decoder (binding uplift 13.3 ns vs 251.21 ns U_mix). C_FE stays at 1,602 WU and K_FE at 3. The bit-serial reference decoder would need at least 1,982 WU (T1975 reports 1,994), so it is non-conforming at 1,602 WU. The decoder covers s1 decoding (V2) and the range check on tail entries. V4's exact tail consumption must still run: full fe1_verify rejects 1- and 3-byte tails that the decoder accepts.",
+    "verdict_summary": "R6.5.8 adds 0 consensus bytes and replaces R6.5.7's pin of the T1975 decoder source. Red-Team T1981 showed that source shares a static buffer and returned 338,219 wrong results in 393,216 calls on 16 threads. FE-1 validation code may now hold no mutable static or thread-local storage, enforced by an objdump symbol check at -O0 and -O2. The reference kernel fe1r_decode_acc is T1981's algorithm with an 8,208-byte stack buffer and no sink, and it must match unpack_signed and the T1975/T1981 return codes with 0 mismatches over up to 16 threads.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1982
+    "decided_in_turn": 1986
   }
 ]
