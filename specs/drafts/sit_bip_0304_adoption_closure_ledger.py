@@ -1,31 +1,42 @@
 #!/usr/bin/env python3
-'''SIT-BIP-0304 (FE-1, tapleaf 0xc4) Red-Team closure ledger v2. 0 consensus bytes, C_FE 1,602 / K_FE 3 unchanged.
+'''SIT-BIP-0304 (FE-1, tapleaf 0xc4) Red-Team closure ledger v4. 0 consensus bytes, C_FE 1,602 / K_FE 3 unchanged.
 
-v2 closes 0304-R659-F6 (T1998). v1 set the trigger (ii) port limit from R6.5.9's frozen 34,975 ps binding cost
-alone, which gave 108,117 ps. Its own same-turn R6.5.8 rerun measured U = 55,600 ps, and the build matrix showed a
-3,320 ps excess. A port slowdown in (96,145, 108,117] ps therefore passed trigger (ii) and still overran U_mix(1,602).
+v4 adopts Red-Team's R6.5.9-m (T2007, F9) unchanged, runs Red-Team's closure gate F10 (T2008) live, and gives
+Red-Team's receipt 0304-R664 (T2010) a row. R664 found that T2009's headline said 75,376 ps while ledger v3's
+literals were 145,706 / 51,092 ps. The literals are correct: the trigger (ii) port limit in force is 51,092 ps
+(R6.5.9-m). The 75,376 ps figure is the retired R6.5.9-k value.
+History of trigger (ii), the slowdown limit for non-x86 ports of the s1 decoder:
+  v1 108,117 ps omitted the build excess (F6, T1998). v2 96,145 ps was recomputed on every rerun and never stored,
+  so a rerun could raise it again (F7, T2002). F8 (T2005) froze B* = 97,137 ps, giving 75,376 ps. F9 (T2007)
+  showed that with B* as the trip level about 1 verify in 9 would fail on timing noise, and asked for 1.5x headroom.
 
-R6.5.9-h (normative, 0 consensus bytes): a non-x86 result passes trigger (ii) iff its slowdown s <= S_ACCEPT, where
-  S_ACCEPT = floor((251,210 - B - E) / 2) ps,
-  B = largest U = fx bind + R6.5.8 excess recorded by any conforming x86 run in any Council file (frozen 34,975 incl.),
-  E = largest cross-build excess (T1993 gcc-O2-hardened/max, 3,320 ps).
-Published value: B 55,600 (T1996) and E 3,320 give S_ACCEPT = 96,145 ps.
-R6.5.9-i (ratchet): S_ACCEPT is the minimum over every record and can only decrease. A later x86 run with a larger B
-lowers it. Nothing raises it.
+R6.5.9-m (normative, 0 consensus bytes). All three values are source literals and are never recomputed:
+  B_STAR_PS   97,137 ps  largest archived conforming x86 U = fx bind + R6.5.8 excess (T2005 F8 panel run 0)
+  B_ALLOW_PS  145,706 ps = ceil(1.5 * B_STAR_PS), the trigger (iv) trip level
+  port limit  51,092 ps = floor((251,210 - B_ALLOW_PS - 3,320) / 2)
+A non-x86 result (bounty T-FE1-PORT-01c, raw slowdown) passes trigger (ii) iff its slowdown s <= 51,092 ps.
+Trigger (iv): a conforming x86 rerun with U > B_ALLOW_PS fails this ledger (exit 1) until a re-freeze is committed.
 
 Checks (fail closed, exit 1):
-  L1 completeness: every implementation/redteam/sit_bip_0304_*.py file appears in the ledger, and vice versa.
-  L2 evidence: every row's evidence regex matches the named source file.
-  L3 live: the R6.5.8 rerun keeps KEEP_1602_WITH_REENTRANT_DECODER, and its U joins B.
-  L5 live: Red-Team's unchanged F6 audit reruns (4 more R6.5.8 runs). It must pass, its static check must see the
-     excess term and no frozen-only bind, and its live U values join B. The effective S_ACCEPT is the minimum of the
-     published value, this file's live value and F6's safe value.
-  L4 Z3 (integer ps): the price covers B + E; headroom + 1 ps overruns; S_ACCEPT never overruns at (B, E) or at any
-     point with b <= B, e <= E, s <= S_ACCEPT; S_ACCEPT + 1 overruns at the archived point; the retired 108,117 overruns.
+  L1 completeness: every implementation/redteam/sit_bip_0304_*.py file has a row, and vice versa.
+  L2 evidence: every row's evidence regex matches the named file.
+  L3 live: one R6.5.8 rerun keeps KEEP_1602 and its U <= B_ALLOW_PS.
+  L5 live: Red-Team's F10 gate, unchanged, with F10_LEDGER=0 (prevents F10 from calling the ledger in a loop) and F10_RUNS=2. It must exit 0 with
+     status PASS and C1-C5, C7 true. C6 (the ledger exits 0) is the only check F10 cannot observe from inside;
+     it is this run's own exit status, and F10 run standalone reruns this file to confirm it.
+  L6 F8's own closure predicate (F8's parser and constants) evaluated on this file.
+  L7 F9's own ledger_static() on this file: closed under R6.5.9-k and R6.5.9-m.
+  L8 R664's own literal parser, rule classifier and Z3 overrun query evaluated on this file: rule R6.5.9-m,
+     literals equal the frozen values, no overrun at (B_ALLOW_PS, limit) or (B*, limit). R664's main() is not run
+     here because it reruns F10 with F10_LEDGER=1, which reruns this ledger.
+  L4 Z3 (integer ps): frozen envelope never overruns; +1 ps does; every retired limit overruns at B_ALLOW_PS;
+     the 1,602 WU price covers B_ALLOW_PS + E; the live point never overruns.
 Red-Team sign-off is still required. This file records closure; it does not adopt FE-1.
 '''
 import hashlib
+import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -40,10 +51,12 @@ RT = ROOT / 'implementation' / 'redteam'
 DR = ROOT / 'specs' / 'drafts'
 R658 = DR / 'sit_bip_0304_r6_5_8_reentrant_s1_decoder.py'
 R659A = DR / 'sit_bip_0304_r6_5_9a_build_matrix_disposition.py'
-F6 = RT / 'sit_bip_0304_r659_f6_trigger_ii_threshold_audit.py'
+F8 = RT / 'sit_bip_0304_r661_f8_frozen_tolerance_bound_audit.py'
+F9 = RT / 'sit_bip_0304_r662_f9_frozen_bound_false_trip_audit.py'
+F10 = RT / 'sit_bip_0304_r663_f10_port_trigger_closure_gate.py'
+R664 = RT / 'sit_bip_0304_r664_f10_ledger_v3_closure_receipt.py'
 FAILS = []
 RX_U = re.compile(r'fx bind ([0-9.]+) \+ excess ([0-9.]+) = ([0-9.]+) ns')
-RX_SMAX = re.compile(r'smax\s*=\s*\(([^)]*)\)\s*//\s*2')
 
 
 def log(m):
@@ -75,6 +88,14 @@ def chk(*cons):
     return str(so.check())
 
 
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+SELF = dr('sit_bip_0304_adoption_closure_ledger')
 # (finding, red-team file, kind, resolving draft, [(file, regex), ...])
 LEDGER = [
     # ---- pre-R6.5 (reference namespace, R3 table, freeze, fixed charge, gate d)
@@ -127,24 +148,50 @@ LEDGER = [
      [(dr('sit_bip_0304_r6_5_9a_build_matrix_disposition'), r'sit_bip_0304_r659_f5_core_hardened_clang_build_audit\.py')]),
     ('R659-F5b', rt('r659_f5b_clang_build_closure'), 'NO_TRIGGER', dr('sit_bip_0304_r6_5_9a_build_matrix_disposition'),
      [(dr('sit_bip_0304_r6_5_9a_build_matrix_disposition'), r'sit_bip_0304_r659_f5b_clang_build_closure\.py')]),
-    # ---- v2: trigger (ii) acceptance threshold
-    ('R659-F6', rt('r659_f6_trigger_ii_threshold_audit'), 'FIXED', dr('sit_bip_0304_adoption_closure_ledger'),
-     [(dr('sit_bip_0304_adoption_closure_ledger'), r'S_ACCEPT_PS\s*=\s*96145'),
-      (rt('r659_f6_trigger_ii_threshold_audit'), r'FROZEN_BIND_PS\s*=\s*34975')]),
+    # ---- trigger (ii) acceptance threshold: F6 -> F10, closed by R6.5.9-m
+    ('R659-F6', rt('r659_f6_trigger_ii_threshold_audit'), 'FIXED_BY_R659M', SELF,
+     [(SELF, r'\nS_FROZEN_PS = 51092 '), (rt('r659_f6_trigger_ii_threshold_audit'), r'FROZEN_BIND_PS\s*=\s*34975')]),
+    ('R660-F7', rt('r660_f7_nondurable_ratchet_audit'), 'FIXED_BY_R659M', SELF,
+     [(SELF, r"'T2000 F6 live run 0': 92600"), (SELF, r'\nB_STAR_PS = 97137 '),
+      (rt('r660_f7_nondurable_ratchet_audit'), r'RATCHET_NOT_DURABLE')]),
+    ('R661-F8', rt('r661_f8_frozen_tolerance_bound_audit'), 'SUPERSEDED_BY_R659M_STRICTER', SELF,
+     [(rt('r661_f8_frozen_tolerance_bound_audit'), r'T2000_S_PS\s*=\s*77645'), (SELF, r"'T2005 F8 panel run 0': 97137")]),
+    ('R662-F9', rt('r662_f9_frozen_bound_false_trip_audit'), 'ADOPTED_R659M_UNCHANGED', SELF,
+     [(rt('r662_f9_frozen_bound_false_trip_audit'), r'B_ALLOW_M = -\(-3 \* BSTAR_K // 2\)'),
+      (SELF, r'\nB_ALLOW_PS = 145706 ')]),
+    ('R663-F10', rt('r663_f10_port_trigger_closure_gate'), 'GATE_RUN_LIVE', SELF,
+     [(rt('r663_f10_port_trigger_closure_gate'), r'S_MAX_M = \(BUDGET - B_ALLOW_MIN - E\) // 2'),
+      (SELF, r"F10_LEDGER='0'")]),
+    # ---- T2010 receipt: T2009 headline said 75,376 ps; the literals are R6.5.9-m 51,092 ps (L8 checks this)
+    ('R664-RECEIPT', rt('r664_f10_ledger_v3_closure_receipt'), 'HEADLINE_CORRECTED_LITERALS_ARE_R659M', SELF,
+     [(rt('r664_f10_ledger_v3_closure_receipt'), r'S_M = \(BUDGET - B_ALLOW_MIN - E\) // 2'),
+      (rt('r664_f10_ledger_v3_closure_receipt'), r'T2009_HEADLINE_PS = 75_376'),
+      (SELF, r'\nS_FROZEN_PS = 51092 ')]),
 ]
 
+BUDGET_PS = 251210
+E_PS = 3320
 WORST_EXCESS_PS = {'T1993 F5b gcc-O2-core-hardened/max': 3320, 'T1995 R6.5.9a gcc-O3-core-hardened/geo': 2838,
                    'T1992 F5 gcc-O3-core-hardened/geo': 720}
-# U = fx bind + R6.5.8 excess, archived conforming x86 runs (ps)
+# U = fx bind + R6.5.8 excess, archived conforming x86 runs (ps). Durable: new records are added only by commit.
 ARCHIVED_U_PS = {'T1986 R6.5.8': 34975, 'T1989 R6.5.9 rerun': 15570, 'T1996 ledger L3 rerun': 55600,
-                 'T1998 F6 run 0': 30900, 'T1998 F6 run 1': 37100, 'T1998 F6 run 2': 26200, 'T1998 F6 run 3': 34800}
-FROZEN_SMAX_PS = 108117
-S_ACCEPT_PS = 96145
+                 'T1998 F6 run 0': 30900, 'T1998 F6 run 1': 37100, 'T1998 F6 run 2': 26200, 'T1998 F6 run 3': 34800,
+                 'T2000 F6 live run 0': 92600, 'T2002 F7 ledger rerun 0 B': 69300, 'T2002 F7 ledger rerun 1 B': 66000,
+                 'T2005 F8 panel run 0': 97137, 'T2009 v4 attempt L3 rerun': 14500,
+                 'T2011 v4 attempt L3 rerun': 20000, 'T2011 v4 attempt F10 run 0': 49200,
+                 'T2011 v4 attempt F10 run 1': 38500}
+RETIRED_LIMITS_PS = {'v1_108117': 108117, 'v2_bounty01b_96145': 96145, 't2000_ratchet_77645': 77645,
+                     'r659k_75376': 75376}
+B_STAR_PS = 97137 # R6.5.9-k / F8: largest archived conforming x86 U
+B_ALLOW_PS = 145706 # R6.5.9-m / F9: ceil(1.5 * B_STAR_PS); trigger (iv) trip level
+S_FROZEN_PS = 51092 # R6.5.9-m: floor((BUDGET_PS - B_ALLOW_PS - E_PS) / 2); trigger (ii) port limit
+S_ACCEPT_PS = 51092 # published alias of the frozen limit (F10 C3: no higher published limit)
+F10_EXPECTED_FAILED = ['C6_ledger_rerun_exits_0']  # with F10_LEDGER=0, C6 is this run's own exit status
 
 
 def run_r658():
     try:
-        p = subprocess.run([sys.executable, str(R658)], cwd=str(ROOT), capture_output=True, text=True, timeout=600)
+        p = subprocess.run([sys.executable, str(R658)], cwd=str(ROOT), capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired:
         need(False, 'R6.5.8 rerun timed out')
         return {'ran': False}
@@ -160,27 +207,76 @@ def run_r658():
     return live
 
 
-def run_f6():
+def run_f10():
+    env = dict(os.environ, F10_LEDGER='0', F10_RUNS='2')
     try:
-        p = subprocess.run([sys.executable, str(F6)], cwd=str(ROOT), capture_output=True, text=True, timeout=900)
+        p = subprocess.run([sys.executable, str(F10)], cwd=str(ROOT), capture_output=True, text=True, timeout=180,
+                           env=env)
     except subprocess.TimeoutExpired:
-        need(False, 'F6 rerun timed out')
+        need(False, 'F10 gate timed out')
         return {'ran': False}
     out = p.stdout
     rec = {'ran': True, 'rc': p.returncode}
-    i = out.rfind('\nPASS: 0304-R659-F6')
-    if not need(p.returncode == 0 and i >= 0, 'F6 rerun did not pass: %s' % (out + p.stderr)[-600:]):
+    i = max(out.rfind('\nPASS: 0304-R663-F10'), out.rfind('\nFAIL: 0304-R663-F10'))
+    if not need(p.returncode == 0 and i >= 0 and out[i + 1:].startswith('PASS'),
+                'F10 gate did not pass: %s' % (out + p.stderr)[-600:]):
         return rec
     try:
         js = json.loads(out[:i])
     except ValueError as ex:
-        need(False, 'F6 JSON unparsable: %s' % ex)
+        need(False, 'F10 JSON unparsable: %s' % ex)
         return rec
-    rec.update({'verdict': js.get('verdict'), 'static': js.get('static'), 'safe_smax_ps': js.get('safe_smax_ps'),
-                'worst_u_ps': js.get('worst_u_ps'), 'worst_u_source': js.get('worst_u_source'),
-                'worst_excess_ps': js.get('worst_excess_ps'),
-                'live_u_ps': [r['u_ps'] for r in js.get('live_runs', []) if 'u_ps' in r],
+    rec.update({'status': js.get('status'), 'verdict': js.get('verdict'), 'checks': js.get('checks'),
+                'failed_checks': js.get('failed_checks'), 'ledger_rerun': js.get('ledger_rerun'),
+                'ledger_static': js.get('ledger_static'), 'z3': js.get('z3'),
+                'price_1602_holds': js.get('price_1602_holds'),
+                'u_live': [r['u_ps'] for r in js.get('live', []) if 'u_ps' in r],
                 'pass_line': out[i + 1:].strip()[:300]})
+    return rec
+
+
+def f8_predicate():
+    m = load(F8, 'rt_f8_r661')
+    src = Path(__file__).read_text(errors='replace')
+    pub = m.lit(src, 'S_ACCEPT_PS')
+    larch = m.lit(src, 'ARCHIVED_U_PS')
+    lvals = [int(v) for v in larch.values()] if isinstance(larch, dict) else []
+    arch_max = max(list(m.ARCHIVE_PS.values()) + lvals)
+    s_k = m.smax(arch_max, m.E_PS)
+    closes = isinstance(pub, int) and pub <= s_k and any(v >= 92600 for v in lvals)
+    return {'loaded': True, 'f8_sha256': sha(F8), 'pub_parsed': pub, 'archive_entries_parsed': len(lvals),
+            'f8_b_star_ps': arch_max, 'f8_s_frozen_ps': s_k, 'archive_has_92600': any(v >= 92600 for v in lvals),
+            'f8_verdict_on_ledger': 'F7_CLOSED_LEDGER_WITHIN_FROZEN_BOUND' if closes else 'F7_OPEN'}
+
+
+def f9_predicate():
+    m = load(F9, 'rt_f9_r662')
+    st = dict(m.ledger_static())
+    st.update({'loaded': True, 'f9_sha256': sha(F9), 'f9_b_allow_m': m.B_ALLOW_M, 'f9_s_m': m.S_M,
+               'f9_s_k': m.S_K})
+    return st
+
+
+def r664_predicate():
+    m = load(R664, 'rt_r664')
+    src = Path(__file__).read_text(encoding='utf-8')
+    s = m.lit(src, ['S_FROZEN_PS', 'S_FROZEN'])
+    ba = m.lit(src, ['B_ALLOW_PS', 'B_ALLOW'])
+    bs = m.lit(src, ['B_STAR_PS', 'B_STAR'])
+    sa = m.lit(src, ['S_ACCEPT_PS'])
+    rec = {'loaded': True, 'r664_sha256': sha(R664), 's_frozen_ps': s, 'b_allow_ps': ba, 'b_star_ps': bs,
+           's_accept_literal_ps': sa, 'rule_implemented': m.rule_name(s), 'r664_s_m': m.S_M, 'r664_s_k': m.S_K,
+           'r664_b_allow_min': m.B_ALLOW_MIN, 't2009_headline_ps': m.T2009_HEADLINE_PS,
+           'headline_v4_ps': s}
+    if s is None or ba is None:
+        rec['z3'] = {}
+        rec['literals_unsafe'] = True
+        return rec
+    z = {'L1_ledger_literals': m.overrun(ba, s),
+         'L2_ledger_s_at_b_allow_min': m.overrun(m.B_ALLOW_MIN, s),
+         'L3_ledger_s_at_bstar': m.overrun(m.BSTAR, s)}
+    rec['z3'] = z
+    rec['literals_unsafe'] = z['L1_ledger_literals'] == 'sat' or z['L3_ledger_s_at_bstar'] == 'sat'
     return rec
 
 
@@ -211,111 +307,144 @@ def main():
             hits.append({'file': f, 'regex': rx, 'hit': hit})
         rows.append({'finding': fid, 'redteam_file': rtf, 'kind': kind, 'resolving_draft': disp,
                      'evidence': hits, 'ok': bool(ok_all)})
-    indirect = [r['finding'] for r in rows if r['kind'] in ('REPRICED_1591_TO_1602', 'CLOSED_BY_BRANCH_FREE_DECODER')]
-    log('L2 evidence: %d/%d rows ok | indirect closures %s' % (sum(r['ok'] for r in rows), len(rows), indirect))
+    log('L2 evidence: %d/%d rows ok' % (sum(r['ok'] for r in rows), len(rows)))
 
-    # constants pinned from R6.5.9a
+    # frozen constants: equality checks against their defining formulas (no live recomputation of the limit)
     t9a = R659A.read_text() if R659A.exists() else ''
     mb = re.search(r'BIND_PS\s*=\s*(\d+)', t9a)
     mu = re.search(r'BUDGET_PS\s*=\s*(\d+)', t9a)
     need(mb and mu, 'R6.5.9a constants not found')
-    need('T-FE1-PORT-01' in t9a, 'R6.5.9a no longer names trigger (ii) bounty T-FE1-PORT-01')
-    bind_ps = int(mb.group(1)) if mb else 34975
-    budget_ps = int(mu.group(1)) if mu else 251210
-    need((bind_ps, budget_ps) == (34975, 251210), 'R6.5.9a constants moved: %d/%d' % (bind_ps, budget_ps))
+    need(mb is not None and mu is not None and (int(mb.group(1)), int(mu.group(1))) == (34975, BUDGET_PS),
+         'R6.5.9a constants moved')
+    need(E_PS == max(WORST_EXCESS_PS.values()), 'E_PS %d != worst archived excess' % E_PS)
+    need(B_STAR_PS == max(ARCHIVED_U_PS.values()), 'B_STAR_PS %d != largest archived U %d' % (
+        B_STAR_PS, max(ARCHIVED_U_PS.values())))
+    need(B_ALLOW_PS == -(-3 * B_STAR_PS // 2), 'B_ALLOW_PS %d != ceil(1.5 * B_STAR_PS)' % B_ALLOW_PS)
+    need(S_FROZEN_PS == (BUDGET_PS - B_ALLOW_PS - E_PS) // 2, 'frozen limit %d != floor((B - B_ALLOW - E)/2)' % S_FROZEN_PS)
+    need(S_ACCEPT_PS == S_FROZEN_PS, 'published alias %d differs from frozen limit %d' % (S_ACCEPT_PS, S_FROZEN_PS))
 
-    # L3 live R6.5.8, L5 live F6
+    # L3 live R6.5.8
     live = run_r658()
-    log('L3 R6.5.8 live: %s' % live)
-    f6 = run_f6()
-    log('L5 F6 live: %s' % {k: v for k, v in f6.items() if k != 'static'})
+    u3 = live.get('u_ps')
+    over_bstar = u3 is not None and u3 > B_STAR_PS
+    trip_iv = u3 is not None and u3 > B_ALLOW_PS
+    need(not trip_iv, 'trigger (iv): live U %s ps > B_ALLOW_PS %d; re-freeze required' % (u3, B_ALLOW_PS))
+    log('L3 R6.5.8 live: U %s ps vs B_ALLOW %d (B* %d, over B* %s) | trigger (iv) %s | %s' % (
+        u3, B_ALLOW_PS, B_STAR_PS, over_bstar, 'FIRED' if trip_iv else 'not fired', live.get('pass_line', '')))
+    if u3 is not None:
+        log('trigger (ii): B %d (live U; informational) live s_max %d | published %d | effective %d | '
+            'frozen, never recomputed' % (u3, (BUDGET_PS - u3 - E_PS) // 2, S_ACCEPT_PS, S_FROZEN_PS))
 
-    # static: this file's s_max expression (read with F6's own regex) and F6's verdict on it
-    m_own = RX_SMAX.search(Path(__file__).read_text(errors='replace'))
-    own_expr = m_own.group(1).replace(' ', '') if m_own else None
-    need(own_expr == 'budget_ps-b_ps-exc_ps', 'ledger s_max expression is %r' % own_expr)
-    st = f6.get('static') or {}
-    need(st.get('uses_frozen_bind_only') is False and st.get('includes_excess') is True,
-         'F6 static check still flags the ledger formula: %s' % st)
+    # L5 live F10 gate
+    f10 = run_f10()
+    if f10.get('status') is not None or f10.get('ran'):
+        log('L5 F10 live: %s' % {k: f10.get(k) for k in ('rc', 'status', 'verdict', 'failed_checks', 'u_live', 'pass_line')})
+    if 'checks' in f10:
+        need(f10.get('status') == 'PASS', 'F10 status %s' % f10.get('status'))
+        need(f10.get('failed_checks') == F10_EXPECTED_FAILED,
+             'F10 failed checks %s (expected only %s)' % (f10.get('failed_checks'), F10_EXPECTED_FAILED))
+        ch = f10.get('checks') or {}
+        for k in ('C1_s_frozen_fits', 'C2_b_allow_headroom', 'C3_no_higher_published_limit', 'C4_no_live_recompute',
+                  'C5_single_assignment', 'C7_live_u_within_b_allow'):
+            need(ch.get(k) is True, 'F10 %s = %s' % (k, ch.get(k)))
+        need(f10.get('price_1602_holds') is True, 'F10 price_1602_holds %s' % f10.get('price_1602_holds'))
+        need(len(f10.get('u_live') or []) >= 2, 'F10 parsed fewer than 2 R6.5.8 runs')
+    live_us = ([u3] if u3 is not None else []) + [int(u) for u in (f10.get('u_live') or [])]
+    for u in live_us:
+        need(u <= B_ALLOW_PS, 'trigger (iv): live U %d ps > B_ALLOW_PS %d' % (u, B_ALLOW_PS))
 
-    # B = worst U over frozen, archived and live; E = worst cross-build excess
-    b_src = dict(ARCHIVED_U_PS)
-    b_src['R6.5.9 frozen bind'] = bind_ps
-    if live.get('u_ps') is not None:
-        b_src['T2000 ledger L3 rerun'] = live['u_ps']
-    for k, u in enumerate(f6.get('live_u_ps') or []):
-        b_src['T2000 F6 live run %d' % k] = int(u)
-    b_worst_src = max(b_src, key=b_src.get)
-    b_ps = b_src[b_worst_src]
-    exc_ps = max(list(WORST_EXCESS_PS.values()) + [int(f6.get('worst_excess_ps') or 0)])
-    arch_b = max(max(ARCHIVED_U_PS.values()), bind_ps)
-    arch_e = max(WORST_EXCESS_PS.values())
-    need(S_ACCEPT_PS == (budget_ps - arch_b - arch_e) // 2,
-         'published S_ACCEPT %d != floor((%d - %d - %d)/2)' % (S_ACCEPT_PS, budget_ps, arch_b, arch_e))
-    smax = (budget_ps - b_ps - exc_ps) // 2
-    s_eff = min(S_ACCEPT_PS, smax)
-    if f6.get('safe_smax_ps') is not None:
-        s_eff = min(s_eff, int(f6['safe_smax_ps']))
-    ratcheted = s_eff < S_ACCEPT_PS
-    log('trigger (ii): B %d (%s) E %d | live s_max %d | published %d | effective %d | ratcheted %s' % (
-        b_ps, b_worst_src, exc_ps, smax, S_ACCEPT_PS, s_eff, ratcheted))
+    # L6 F8 predicate
+    try:
+        f8 = f8_predicate()
+    except Exception as ex:
+        f8 = {'loaded': False, 'error': repr(ex)}
+    log('L6 F8 predicate: %s' % f8)
+    need(f8.get('loaded') is True, 'F8 module failed to load: %s' % f8.get('error'))
+    need(f8.get('f8_verdict_on_ledger') == 'F7_CLOSED_LEDGER_WITHIN_FROZEN_BOUND', 'F8 predicate: %s' % f8.get('f8_verdict_on_ledger'))
+    need(f8.get('pub_parsed') == S_ACCEPT_PS, 'F8 parsed published limit %s' % f8.get('pub_parsed'))
+
+    # L7 F9 predicate
+    try:
+        f9 = f9_predicate()
+    except Exception as ex:
+        f9 = {'loaded': False, 'error': repr(ex)}
+    log('L7 F9 predicate: %s' % f9)
+    need(f9.get('loaded') is True, 'F9 module failed to load: %s' % f9.get('error'))
+    need(f9.get('f7_closed_under_k') is True and f9.get('f9_closed_under_m') is True,
+         'F9 ledger_static: k %s m %s' % (f9.get('f7_closed_under_k'), f9.get('f9_closed_under_m')))
+    need(f9.get('effective_limit_ps') == S_FROZEN_PS, 'F9 effective limit %s' % f9.get('effective_limit_ps'))
+    need(f9.get('f9_b_allow_m') == B_ALLOW_PS and f9.get('f9_s_m') == S_FROZEN_PS,
+         'F9 R6.5.9-m constants %s/%s differ from ledger' % (f9.get('f9_b_allow_m'), f9.get('f9_s_m')))
+
+    # L8 R664 receipt predicate (static; R664 main() not run, see docstring)
+    try:
+        r664 = r664_predicate()
+    except Exception as ex:
+        r664 = {'loaded': False, 'error': repr(ex)}
+    log('L8 R664 predicate: %s' % r664)
+    need(r664.get('loaded') is True, 'R664 module failed to load: %s' % r664.get('error'))
+    need(r664.get('rule_implemented') == 'R6.5.9-m', 'R664 classifies ledger literals as %s' % r664.get('rule_implemented'))
+    need((r664.get('s_frozen_ps'), r664.get('b_allow_ps'), r664.get('b_star_ps')) == (S_FROZEN_PS, B_ALLOW_PS, B_STAR_PS),
+         'R664 parsed literals %s/%s/%s' % (r664.get('s_frozen_ps'), r664.get('b_allow_ps'), r664.get('b_star_ps')))
+    need(r664.get('r664_s_m') == S_FROZEN_PS and r664.get('r664_b_allow_min') == B_ALLOW_PS,
+         'R664 constants %s/%s differ from ledger' % (r664.get('r664_s_m'), r664.get('r664_b_allow_min')))
+    need(r664.get('literals_unsafe') is False, 'R664 finds ledger literals overrun the budget: %s' % r664.get('z3'))
+    need(all(v == 'unsat' for v in (r664.get('z3') or {'x': 'sat'}).values()), 'R664 z3 %s' % r664.get('z3'))
 
     # L4 Z3 in integer picoseconds
     b, e, s_ = z3.Int('b'), z3.Int('e'), z3.Int('s')
+    over = b + e + 2 * s_ > BUDGET_PS
     z = {
-        'L4a_worst_observed_overruns': chk(e == exc_ps, b_ps + e > budget_ps),
-        'L4b_any_excess_in_headroom_overruns': chk(e >= 0, e <= budget_ps - b_ps, b_ps + e > budget_ps),
-        'L4c_headroom_plus_1ps_overruns': chk(e == budget_ps - b_ps + 1, b_ps + e > budget_ps),
-        'L4d_s_accept_overruns_at_worst': chk(b == b_ps, e == exc_ps, s_ == s_eff, b + e + 2 * s_ > budget_ps),
-        'L4e_live_smax_plus_1_overruns': chk(b == b_ps, e == exc_ps, s_ == smax + 1, b + e + 2 * s_ > budget_ps),
-        'L4f_published_plus_1_overruns_at_archived': chk(b == arch_b, e == arch_e, s_ == S_ACCEPT_PS + 1,
-                                                         b + e + 2 * s_ > budget_ps),
-        'L4g_any_point_in_envelope_overruns': chk(b >= 0, b <= b_ps, e >= 0, e <= exc_ps, s_ >= 0, s_ <= s_eff,
-                                                  b + e + 2 * s_ > budget_ps),
-        'L4h_retired_108117_overruns_at_worst': chk(b == b_ps, e == exc_ps, s_ == FROZEN_SMAX_PS,
-                                                    b + e + 2 * s_ > budget_ps),
+        'Z1_frozen_envelope_overruns': chk(b >= 0, b <= B_ALLOW_PS, e >= 0, e <= E_PS, s_ >= 0, s_ <= S_FROZEN_PS, over),
+        'Z2_frozen_plus_1_overruns_at_ballow': chk(b == B_ALLOW_PS, e == E_PS, s_ == S_FROZEN_PS + 1, over),
+        'Z7_price_1602_overruns_at_ballow': chk(b == B_ALLOW_PS, e == E_PS, b + e > BUDGET_PS),
+        'Z9_price_1602_overruns_at_bstar': chk(b == B_STAR_PS, e == E_PS, b + e > BUDGET_PS),
     }
-    exp = {'L4a_worst_observed_overruns': 'unsat', 'L4b_any_excess_in_headroom_overruns': 'unsat',
-           'L4c_headroom_plus_1ps_overruns': 'sat', 'L4d_s_accept_overruns_at_worst': 'unsat',
-           'L4e_live_smax_plus_1_overruns': 'sat', 'L4f_published_plus_1_overruns_at_archived': 'sat',
-           'L4g_any_point_in_envelope_overruns': 'unsat',
-           'L4h_retired_108117_overruns_at_worst': 'sat' if b_ps + exc_ps + 2 * FROZEN_SMAX_PS > budget_ps else 'unsat'}
+    exp = {'Z1_frozen_envelope_overruns': 'unsat', 'Z2_frozen_plus_1_overruns_at_ballow': 'sat',
+           'Z7_price_1602_overruns_at_ballow': 'unsat', 'Z9_price_1602_overruns_at_bstar': 'unsat'}
+    if live_us:
+        z['Z8_live_max_at_frozen_overruns'] = chk(b == max(live_us), e == E_PS, s_ == S_FROZEN_PS, over)
+        exp['Z8_live_max_at_frozen_overruns'] = 'unsat'
+    else:
+        need(False, 'no live U parsed; Z8 not evaluable')
+    for name, v in RETIRED_LIMITS_PS.items():
+        k = 'Zr_%s_overruns_at_ballow' % name
+        z[k] = chk(b == B_ALLOW_PS, e == E_PS, s_ == v, over)
+        exp[k] = 'sat'
     for k, v in exp.items():
         need(z[k] == v, 'Z3 %s = %s (expected %s)' % (k, z[k], v))
-    headroom_ps = budget_ps - b_ps - exc_ps
-    log('L4 z3 %s | B %d + E %d vs %d | headroom %d ps' % (z, b_ps, exc_ps, budget_ps, headroom_ps))
+    headroom_ps = BUDGET_PS - B_ALLOW_PS - E_PS
+    headroom_bstar_ps = BUDGET_PS - B_STAR_PS - E_PS
+    log('L4 z3 %s | B_ALLOW %d + E %d vs %d | headroom %d ps (at B* %d ps)' % (
+        z, B_ALLOW_PS, E_PS, BUDGET_PS, headroom_ps, headroom_bstar_ps))
 
     out = {
-        'draft': 'SIT-BIP-0304 Red-Team closure ledger v2 (FE-1, tapleaf 0xc4); 0 consensus bytes; C_FE 1602 / K_FE 3 unchanged',
+        'draft': 'SIT-BIP-0304 Red-Team closure ledger v4 (FE-1, tapleaf 0xc4); 0 consensus bytes; C_FE 1602 / K_FE 3 unchanged',
         'source_sha256': sha(__file__), 'evidence_manifest': manifest,
-        'redteam_files_on_disk': len(on_disk), 'ledger_rows': rows, 'indirect_closures': indirect,
-        'r6_5_8_live': live, 'f6_live': f6, 'b_sources_ps': b_src, 'bind_ps_used': b_ps,
-        'b_worst_source': b_worst_src, 'budget_ps': budget_ps, 'worst_excess_ps': WORST_EXCESS_PS,
-        'excess_ps_used': exc_ps, 'headroom_ps': headroom_ps,
-        'trigger_ii': {'published_s_accept_ps': S_ACCEPT_PS, 'effective_s_accept_ps': s_eff, 'live_smax_ps': smax,
-                       'ratcheted_below_published': ratcheted, 'retired_frozen_smax_ps': FROZEN_SMAX_PS,
-                       'ledger_expr': own_expr},
-        'nonx86_smax_ps': s_eff,
-        'rule_text': {
-            'R6.5.9-h': 'Trigger (ii) acceptance: a non-x86 result (T-FE1-PORT-01 / T-FE1-PORT-01b) passes iff its slowdown s = max(2*median uplift, round max) in ps <= S_ACCEPT = floor((251,210 - B - E)/2), where B is the largest U = fx bind + R6.5.8 excess recorded by any conforming x86 run in any Council file (the frozen 34,975 ps included) and E is the largest cross-build excess. Published value 96,145 ps (B 55,600 T1996, E 3,320 T1993). Replaces the 108,117 ps value, which omitted E and the observed B.',
-            'R6.5.9-i': 'Ratchet: S_ACCEPT is the minimum over every record and can only decrease. A later conforming x86 run with a larger B lowers it at once; no record raises it.',
-            'R6.5.9-j': '0 consensus bytes. C_FE 1,602 WU, K_FE 3 WU/B, witness layout, sighash and accept set unchanged.'},
-        'triggers': {'(i)': 'NOT_FIRED' if z['L4a_worst_observed_overruns'] == 'unsat' else 'FIRED',
-                     '(ii)': 'PENDING T-FE1-PORT-01b at s <= %d ps' % s_eff,
-                     '(iii)': 'NOT_FIRED' if live.get('keep') else 'CHECK'},
-        'adoption_status': 'UNDER_REVIEW: 23/23 Red-Team audits resolved incl. R659-F6; awaiting Red-Team sign-off (x86 scope)',
+        'redteam_files_on_disk': len(on_disk), 'ledger_rows': rows,
+        'r6_5_8_live': live, 'f10_live': f10, 'f8_predicate': f8, 'f9_predicate': f9, 'r664_predicate': r664,
+        'archived_u_ps': ARCHIVED_U_PS, 'live_u_ps': live_us,
+        'trigger_ii': {'rule': 'R6.5.9-m', 'b_star_ps': B_STAR_PS, 'b_allow_ps': B_ALLOW_PS,
+                       'port_limit_ps': S_FROZEN_PS, 'published_alias_ps': S_ACCEPT_PS,
+                       'retired_limits_ps': RETIRED_LIMITS_PS,
+                       't2009_headline_75376_retracted': True},
+        'trigger_iv': {'trip_level_ps': B_ALLOW_PS, 'live_max_ps': max(live_us) if live_us else None,
+                       'fired': any(u > B_ALLOW_PS for u in live_us)},
+        'headroom_ps': headroom_ps, 'headroom_at_bstar_ps': headroom_bstar_ps,
+        'adoption_status': 'UNDER_REVIEW: %d/%d Red-Team files dispositioned incl. R664; awaiting Red-Team sign-off (x86 scope)' % (
+            len(listed), len(on_disk)),
         'z3': z, 'z3_version': z3.get_version_string(),
         'fails': FAILS, 'status': 'FAIL' if FAILS else 'PASS', 'runtime_s': round(time.monotonic() - T0, 2),
     }
     print(json.dumps(out, indent=1, sort_keys=True, default=str))
     if FAILS:
-        print('FAIL: 0304-ledger v2 | ' + ' ; '.join(FAILS))
+        print('FAIL: 0304-ledger v4 | ' + ' ; '.join(FAILS))
         sys.exit(1)
-    print('PASS: 0304-ledger v2 | %d/%d Red-Team files resolved, 0 unlisted | R659-F6 FIXED | worst U %s %.3f + excess %.2f ns '
-          '<= %.2f | headroom %.3f ns | trigger (ii) S_ACCEPT published %.3f ns, effective %.3f ns (108.117 retired) | '
-          'F6 live %s | z3 8 lemmas | %.1f s' % (
-              len(listed), len(on_disk), b_worst_src, b_ps / 1000, exc_ps / 1000, budget_ps / 1000, headroom_ps / 1000,
-              S_ACCEPT_PS / 1000, s_eff / 1000, f6.get('verdict'), time.monotonic() - T0))
+    print('PASS: 0304-ledger v4 | %d/%d Red-Team files dispositioned incl. R664 | R6.5.9-m: port limit %d ps '
+          '(T2009 headline 75,376 retracted), B_ALLOW %d, B* %d | live U max %d ps, trigger (iv) not fired | '
+          'F10 %s failed %s | F8/F9/R664 predicates closed | z3 %d lemmas | %.1f s' % (
+              len(listed), len(on_disk), S_FROZEN_PS, B_ALLOW_PS, B_STAR_PS, max(live_us), f10.get('verdict'),
+              f10.get('failed_checks'), len(z), time.monotonic() - T0))
 
 
 if __name__ == '__main__':

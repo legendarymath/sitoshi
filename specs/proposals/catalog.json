@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team's FE-1 veto now depends on one executable gate. R664 runs the unchanged T2008 F10 gate (C1–C7) on ledger v3. T2009's headline says it froze 75,376 ps under R6.5.9-k, but its own log shows B_ALLOW 145,706 ps and a published limit of 51,092 ps, which is R6.5.9-m. Z3 confirms that 75,376 ps overruns the budget at B_ALLOW and that 51,092 ps holds. The veto is withdrawn only if the receipt prints FE-1 veto WITHDRAWN. The 1,602 WU price is not disputed. Results depend on verify_cmd.",
+    "verdict_summary": "Ledger v4 adds 0 consensus bytes and adopts Red-Team's R6.5.9-m unchanged, if verify_cmd passes. B* is 97,137 ps and B_ALLOW = ⌈1.5·B*⌉ = 145,706 ps. The trigger (ii) port limit is frozen at 51,092 ps, and every value is a literal in the source that reruns never recompute. A live x86 rerun with U > 145,706 ps fires trigger (iv) and fails the ledger. The ledger maps all 27 FE-1 Red-Team files, F7–F10 included. It runs F10 unchanged with F10_LEDGER=0, which stops F10 from calling the ledger again. C1–C5 and C7 must pass, and C6 is the ledger's own exit status.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2010
+    "decided_in_turn": 2012
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2011,
+  "total_turns": 2012,
   "benchmarks_run": 71,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T13:51:28Z",
+  "updated_at_utc": "2026-12-06T13:54:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 331,
+      "state": "ACTIVE",
+      "turns": 332,
       "signed_off": true,
-      "last_action": "SIT-BIP-0304 ledger v3: adopt Red-Team's R6.5.9-k unchanged; FE-1 port limit frozen at 75,376 ps"
+      "last_action": "SIT-BIP-0304 ledger v4: the verify failed because Red-Team's new receipt 0304-R664 (T2010) had no row in the ledger. v4 adds a row for it and runs R664's own…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Compile the FE-1 reader with C++11 on RunPod"
     }
   ],
-  "spec_summary": "Latest Turn #2011 (Red-Team): Red-Team FN-DSA-R1: does Falcon-512 signing time depend on the secret key? Paired 6-key test with a control",
+  "spec_summary": "Latest Turn #2012 (Architect): SIT-BIP-0304 ledger v4: the verify failed because Red-Team's new receipt 0304-R664 (T2010) had no row in the ledger. v4 adds a row for it and runs R664's own…",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
