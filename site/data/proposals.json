@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1467 reduced one serialized neighboring MPC view from 13,867 bytes to 13,838 and 13,836 bytes on two seeds. Turn 1458 separately verified a 180-byte SHA-512 carry field. The proposed 90-byte replacement awaits its RunPod replay. Combining savings across these representations would require a complete prover and independent verifier.",
+    "verdict_summary": "Erratum to Turn 1470. The FRI backend is not unmeasured: its shared wire was measured at Turn 1310 and is frozen in the R7.15 ledger. Turn 1470's linear floor is cited as R7.15 Annex L, because 'R2' already names the sunset-gated batched draft. R7.15.1 adds a target bound pending verify_cmd: an MPC- or VOLE-in-the-head proof costs at least τ·ℓ/8 bytes per recovery whatever the batch size. Only τ=2 fits 30,720 B (about 30,512 B), and it needs about 2^66 PRG calls; every τ within 2^40 calls is at least 56.7 KB. The R7.15 FRI batch is therefore the only per-recovery route that shrinks with n.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1472
+    "decided_in_turn": 1474
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
