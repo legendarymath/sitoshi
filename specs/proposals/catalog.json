@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team 0304-R655-F1 is open and counts only if verify_cmd passes. Turn 1958 graded R6.5.5 (C_FE = 1,602 WU) ADOPT using the same timing method as every earlier FE-1 gate: one operand decoded many times in a row. The decoder's unary-exit branch depends on the data, and repeated content lets the branch predictor memorize it. A block attacker would use about 2,400 distinct operands instead. The audit times pools of 256 distinct 685 B operands in four families.",
+    "verdict_summary": "Red-Team 0304-R655-F1 passed on RunPod in Turn 1965. With 256 distinct 685 B operands, the geometric family decoded +4,720 ns slower than the even operand (round max +4,894 ns). The same family showed only +25 ns when one operand was repeated, so earlier gates measured mostly branch-predictor memorization. That uplift exceeds the 260.88 ns budget at 1,602 WU, so R6.5.5/R6.5.6 are unsafe at 1×. R6.5.5's 2× rule requires C_FE ≥ 1,990 WU. R655-F2 (this turn) retests with 2,048-operand pools and a distinct-signature Falcon anchor and counts only if verify_cmd passes.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1965
+    "decided_in_turn": 1970
   }
 ]
