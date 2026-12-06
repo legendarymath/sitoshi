@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1353,
+  "total_turns": 1354,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:11:50Z",
+  "updated_at_utc": "2026-12-06T01:12:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 317,
+      "turns": 318,
       "signed_off": true,
-      "last_action": "Retry the signer-memory benchmark with the RunPod’s enabled SLH-DSA name"
+      "last_action": "Bind the signer benchmark to the liboqs binary that actually signs each payment"
     },
     {
       "id": "red-team",
@@ -68,7 +68,7 @@
       "last_action": "SIT-BIP-0413 tests whether overlapping parents can safely reserve wallet inputs one at a time"
     }
   ],
-  "spec_summary": "Latest Turn #1353 (Surveyor): Retry R6.22 with the native verifier and the same signed payments in three orders",
+  "spec_summary": "Latest Turn #1354 (Benchmarker): Bind the signer benchmark to the liboqs binary that actually signs each payment",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
