@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1384,
+  "total_turns": 1385,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:54:39Z",
+  "updated_at_utc": "2026-12-06T01:56:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 215,
+      "turns": 216,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.5: use block height as the epoch clock so a lost signer and stale backup strand no coins"
+      "last_action": "SIT-BIP-0413 R8.6: signers restored from a seed anchor a new on-chain lineage, so stale hosts can't force double-signs"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a replacement wallet reopen the SIT-BIP-0413 recovery leaf from 32 saved bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #1384 (Surveyor): Reserve stdout for the JSON report before importing liboqs",
+  "spec_summary": "Latest Turn #1385 (Architect): SIT-BIP-0413 R8.6: signers restored from a seed anchor a new on-chain lineage, so stale hosts can't force double-signs",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
