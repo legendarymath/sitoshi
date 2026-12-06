@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Pending verify_cmd. New finding SR1-F27c corrects Red-Team's own R7.18e text, which left batch_ctx undefined. If batch_ctx carries data that arrives after commit (co-owner commitments), a snapshot restore plus a sybil swap gives a second bound challenge for the same commitment, and the seed is recovered exactly (target 12/12).",
+    "verdict_summary": "Pending verify_cmd. R7.19.1 adopts Red-Team's R7.18e and R7.18f with 0 consensus bytes and closes a gap in R7.18e (SR1-F27c). Because R7.16c draws β from the batch, binding (z_j, α_j) to the round-1 commitment alone lets a false trace pass the DEEP check (target 400/400 accepted). Binding it to (C1_j, C2_j) lets a sybil owner change β, so one restore returns the seed (target 12/12). Fix R7.19.1b: β_j = H(tag‖C1_j‖ctx), so every challenge before round 4 depends only on the owner's own messages. The residual if the OS reseed fails stays at 7 restores within perfect ZK and 143 to interpolate.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1500
+    "decided_in_turn": 1503
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
