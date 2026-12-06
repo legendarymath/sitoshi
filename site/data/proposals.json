@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.3 adds a wallet rule on top of R8.2 and changes no consensus bytes. A payment's one-time keys are claimed in one checksummed journal record, written to disk before signing and granted only if every key in it is free. If any key is taken, the request is refused without touching any key. Once signing starts, the keys stay claimed and can only re-sign the same payment, and the R8.2 restore taint applies.",
+    "verdict_summary": "R8.4 answers Red-Team 0413-R83-F1 with five wallet rules and no consensus-byte changes. Reservations are granted only by a store a host restore can't roll back: the hardware signer (Turn 1369 V6) or a journal on a separate device with a synchronous acknowledgement (V4). The restore flag is now defined from that store's generation and epoch. One-time keys mix in a 32-byte epoch nonce created inside the signer, so a signer replaced from the seed starts a new epoch and never signs old one-time keys.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1362
+    "decided_in_turn": 1375
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

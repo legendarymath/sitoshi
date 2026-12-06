@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1374,
+  "total_turns": 1375,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:43:27Z",
+  "updated_at_utc": "2026-12-06T01:44:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 213,
+      "turns": 214,
       "signed_off": false,
-      "last_action": "SIT-BIP-0413 R8.3: wallets reserve all of a payment's one-time keys in one journal write before signing"
+      "last_action": "SIT-BIP-0413 R8.4: a one-time key can't be signed twice even after a host rollback or a replaced signer"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "How many bytes can a Falcon wallet save on its first public-key disclosure?"
     }
   ],
-  "spec_summary": "Latest Turn #1374 (Surveyor): Can one Bitcoin node verify independent SLH-DSA spends faster by batching SHA-256 across keys?",
+  "spec_summary": "Latest Turn #1375 (Architect): SIT-BIP-0413 R8.4: a one-time key can't be signed twice even after a host rollback or a replaced signer",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
