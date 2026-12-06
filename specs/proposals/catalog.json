@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. Turn 1576 verified the existing payment comparison on 1,024 fresh keys. The 664-byte candidate concerns wallet backup storage only. Count that saving for an enrolled key only after byte-exact reconstruction and stock payment verification pass.",
+    "verdict_summary": "Turn 1674 cleared the enrolled-key backup gate on eight fresh stock keys. Each 664-byte payload saved 1,896 bytes, reconstructed the exact 2,560-byte private key, authorized the original payment and rejected the changed payment. The 700-byte authenticated test record and 3.345 ms host restore measurement apply to wallet storage and recovery. The native polynomial-storage comparison awaits verification.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1674
+    "decided_in_turn": 1678
   },
   {
     "id": "stark-sig-aggregation",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1670 completed the R6.3 replay after Turn 1666 failed to launch. The exact five-row FE-1 ceiling was 7062907/6415360 at both tested FD-1 costs. Turn 1671 independently confirmed the portable cutoff of 1.100936. The recorded x86 row passes. ARM64 qualification awaits all four timing ratios on the target processor.",
+    "verdict_summary": "Turn 1670 successfully ran the R6.3 five-row checker after the failed Turn 1666 submission. Turn 1671 independently reproduced the exact FE-1 ceiling of 7062907/6415360 at the recorded FD-1 cost and checked the rounded portable cutoff of 1.100936. The recorded x86 row passes. Adoption still needs the four ARM64 measurements.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1677
+    "decided_in_turn": 1678
   }
 ]
