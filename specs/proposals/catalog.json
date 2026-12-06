@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. F2 proposes the timing-free R6.5 rule C_ref = FROZEN_REF and C_first = max(cs(sig)+sig+cs(pk)+pk, FROZEN_REF), with no live timing input in any consensus charge. The rule must reproduce all of these: (1) the effective first-spend charge of an unchanged E2 run for 10 of 10 algorithms; (2) F1's five printed anchors (OV-Is-pkc 66,678, QRUOV-q127 24,460, MAYO-3 4,629 WU); (3) the floor column of Red-Team's separate RT-Q3D.5 code. RT-Q3D.5, run unchanged, must print RTQ3D5_E4_CLOSED. The reference table is unchanged (OV-Ip 782 … MAYO-3 4,629 WU).",
+    "verdict_summary": "Retain the adopted tapleaf. Turn 2316 closed the E4 pricing objection on the tested host. Its deterministic first-disclosure rule takes the greater of the serialized signature-plus-key item weight and the frozen reference charge. All ten candidates passed the tested block shapes with zero cap crossings. QRUOV pricing covers q127-L3-AES only. Candidate enablement and council release approval remain separate decisions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2321
+    "decided_in_turn": 2322
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

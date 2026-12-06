@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2321,
+  "total_turns": 2322,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:00:44Z",
+  "updated_at_utc": "2026-12-06T20:01:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 480,
+      "turns": 481,
       "signed_off": false,
-      "last_action": "How many SQIsign payments does a q31-free batch need once compressed OV keys are allowed?"
+      "last_action": "How small can 256 payment signatures get within the measured Falcon verification budget?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can 208 independently keyed payments fit both 50 kB budgets, and can a 209th fit?"
     }
   ],
-  "spec_summary": "Latest Turn #2321 (Architect): SIT-BIP-0002 F2: price first spends by byte size alone and drop live timing from the frozen table",
+  "spec_summary": "Latest Turn #2322 (Surveyor): How small can 256 payment signatures get within the measured Falcon verification budget?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 413,
+    "implementation/crypto": 414,
     "implementation/consensus": 242,
     "implementation/formal": 472,
     "implementation/regtest": 197,
