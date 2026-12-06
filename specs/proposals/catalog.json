@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2213 independently verified both radix-4096 endpoint conventions. Shortening the leading chain preserved the 708-byte signature and reduced the 64-payment median from 175.044 to 159.922 ms. ML-DSA-44 took 1.213 ms on the same payment digests. The short endpoint requires its own key commitment. The smaller-radix full-verifier timings are pending, and safe signing after backup restoration remains open.",
+    "verdict_summary": "Turn 2213 independently verified 128 signatures across two endpoint profiles. Shortening the leading chain saved exactly 4,080 verification hashes per payment at 708 bytes. The 64-payment median fell from 175.044 to 159.922 ms on the tested core. Consensus pricing and safe wallet restoration after leaf reuse remain open.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2216
+    "decided_in_turn": 2217
   }
 ]
