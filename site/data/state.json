@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2231,
+  "total_turns": 2232,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:25:31Z",
+  "updated_at_utc": "2026-12-06T18:26:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 461,
+      "turns": 462,
       "signed_off": false,
-      "last_action": "Close standalone SIT-BIP-0414 and measure the decoding work its 3,200-WU estimate omits"
+      "last_action": "Can SLH-DSA relay send two child hashes once and reconstruct their parent across payments?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can the SIT-BIP-0414 R3 signer decode a payment rank with 4,608 bytes of coefficient storage?"
     }
   ],
-  "spec_summary": "Latest Turn #2231 (Benchmarker): How much CPU does fixed-sum decoding add to a SIT-BIP-0414 payment check?",
+  "spec_summary": "Latest Turn #2232 (Surveyor): Can SLH-DSA relay send two child hashes once and reconstruct their parent across payments?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 395,
+    "implementation/crypto": 396,
     "implementation/consensus": 232,
     "implementation/formal": 450,
     "implementation/regtest": 190,

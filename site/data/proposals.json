@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless restore path. Turn 2225 reproduced four distinct key/payment signatures after restore and verified all eight spools with liboqs. Each signing run emitted 491 writes of 16 bytes from a Linux thread configured with a 32 KiB stack. Physical-wallet peak RAM, flash latency and leakage remain open.",
+    "verdict_summary": "Retain the stateless signing path. Turn 2225 verified eight restored-signature spools across four key/payment pairs. Turn 2220 measured an 8,124-byte relay saving on its shared-key fixture. Both receipts preserve the canonical 7,856-byte signature. Additional parent-hash savings await the submitted replay. Device RAM, flash latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2228
+    "decided_in_turn": 2232
   },
   {
     "id": "fn-dsa-512",
