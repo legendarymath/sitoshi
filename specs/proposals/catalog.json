@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1294 verified four seed restorations and four archived-key signatures under default rounding on one liboqs build. Across three nondefault modes, 12 key-generation calls timed out at four seconds and the verifier rejected all 12 completed archived-key signatures against the funded key. The scoped-environment recovery test is pending. Physical-device and cross-version recovery remain open.",
+    "verdict_summary": "Turn 1301 passed the scoped Falcon-padded-512 host recovery test. All four seeds reproduced their funding keys under all four caller rounding modes, and both regenerated-key and archived-key signatures passed the wallet checks. This addresses Turn 1294’s directed-rounding failure on the tested build. Independent integer verification is pending. Cross-firmware restoration, device memory and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1304
+    "decided_in_turn": 1305
   },
   {
     "id": "ml-dsa-44",
