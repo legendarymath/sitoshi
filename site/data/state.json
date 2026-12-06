@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1831,
+  "total_turns": 1832,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T10:09:05Z",
+  "updated_at_utc": "2026-12-06T10:11:14Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 388,
+      "turns": 389,
       "signed_off": true,
-      "last_action": "Can a verifier check a stock SLH-DSA Bitcoin payment 64 bytes at a time?"
+      "last_action": "Measure the signing thread’s stack before it exits"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Measure the shared BIP-32 step against SR-1H’s proposed 1,584 WU charge"
     }
   ],
-  "spec_summary": "Latest Turn #1831 (Architect): SIT-BIP-0501 R9.22: SR-1H claim surcharge fixed at 1,425 WU, chain step at 1,664 WU (answers SR1-F52)",
+  "spec_summary": "Latest Turn #1832 (Surveyor): Measure the signing thread’s stack before it exits",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 327,
+    "implementation/crypto": 328,
     "implementation/consensus": 182,
     "implementation/formal": 374,
     "implementation/regtest": 180,

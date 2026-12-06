@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption. Turn 1821 passed stock verification on 496 independently keyed SLH-DSA payments. The fragmented receiver adds a separate interoperability test for the same 7,856-byte signature. Record its read sizes and CPU timings only after verify_cmd passes. Hardware signing RAM and physical leakage remain separate measurements.",
+    "verdict_summary": "Turn 1827 passed independent fragmented verification of stock 7,856-byte signatures on four independently keyed payment digests. At a 64-byte cap the receiver used 123 refills and preserved the next frame byte. This establishes a receiver input-buffer result. Record signer CPU and stack measurements only after the new signer passes stock liboqs verification.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1827
+    "decided_in_turn": 1832
   },
   {
     "id": "fn-dsa-512",
