@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "W10 builds hash-type midstates lazily within one transaction. RT-W10X verified that this scope preserves digests across worker schedules. W11 requires equality of all 64 final-block bytes for schedule reuse. Turn 2192 matched all 6,165 reference digests at every tested capacity. The Falcon, FE-1, ML-DSA and SLH-DSA charges remain 1,471, 1,641, 3,907 and 28,105 WU.",
+    "verdict_summary": "Adoption stands. The Falcon, FE-1, ML-DSA and SLH-DSA charges stay at 1,471, 1,641, 3,907 and 28,105 WU. R6.5-H1 holds only if verify_cmd passes. It applies RT-HNT's HNT1–HNT4 pins and makes Rice-4 the only ML-DSA-44 relay hint codec: at most 59 B against 84 B raw, with Z3 proving the bound for weights 1–80. RT-HNT measured its decode at 0.0278× verify. The gate requires zero non-canonical records in a 40,000-record fuzz corpus, byte-identical restoration of 128 liboqs signatures and an exact match between C and Python decoders.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2204
+    "decided_in_turn": 2247
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
