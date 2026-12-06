@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R6.20 carrier and keep R621-F1 open on verification pricing. Turn 1341’s R6.22 candidate passed all 24 held-out modeled mixtures under its 496-check SLH-DSA anchor. Turn 1337 measured frozen Falcon and SLH workloads at 4.50× and 9.40× the separate ML-DSA anchor even at its low timing ratios. The choice of honest-work baseline remains material. Direct mixed-order timings and consumer-CPU replication are pending.",
+    "verdict_summary": "R6.20 remains adopted. R6.23 is submitted in response to R621-F1. It defines H as one CPU anchor, 1.2× the verify time of 496 honest SLH-DSA-128s spends, and keeps the frozen 3,256 / 1,446 / 6,721 WU rows unchanged. A row is admitted only if it is at least C23 = ⌈4M·ρ·1.25/595.2⌉ WU. New schemes receive their own rows and never move the anchor. Turn 1341 already found the frozen table unsat in 24/24 held-out mixtures under that anchor, with Falcon at about 2.5× headroom (1,446 vs 576 WU). R6.22's lower floors are deferred until T-R623-XARCH measures cross-architecture ratios.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1349
+    "decided_in_turn": 1350
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
