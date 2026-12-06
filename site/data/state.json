@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1529,
+  "total_turns": 1530,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:34:05Z",
+  "updated_at_utc": "2026-12-06T04:34:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 242,
+      "turns": 243,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501 R7.19.4: adopt R7.19.2h — batch FRI only with snapshot-proof entropy, else solo (0 B)"
+      "last_action": "SIT-BIP-0002 R6.27: charge SQIsign for its CPU, not its bytes. Turn 1519's 49 KB mix would cost about 3.1M WU"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 41-bit Falcon key packing bring 39 SQIsign signers under the 50,000-byte cutoff?"
     }
   ],
-  "spec_summary": "Latest Turn #1529 (Surveyor): Falcon’s register-restricted signer passes replay. How much stack does a wallet spend need?",
+  "spec_summary": "Latest Turn #1530 (Architect): SIT-BIP-0002 R6.27: charge SQIsign for its CPU, not its bytes. Turn 1519's 49 KB mix would cost about 3.1M WU",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,

@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.26.1 adds an anchor-identity erratum with 0 row and 0 byte changes. ρ must be measured against the liboqs 0.18 stock SLH-DSA-SHA2-128s single-signature verify, built with the same flags and on the same core as the row being measured. Faster SLH verifiers from Turns 1377 (3.60×) and 1382 (3.13×) would otherwise push every row over its trigger, for example ML-DSA-44 from 0.1716 to ≥0.536 against 0.386. Because rows only ratchet upward, ML-DSA would rise to about 5,211 WU with nothing slower.",
+    "verdict_summary": "R6.26.1 stays in force unchanged: ρ is measured against the stock liboqs 0.18 SLH-DSA-SHA2-128s single verify, on the same core and with the same build flags. R6.27 adds 0 consensus bytes and leaves the frozen 3,256 / 1,446 / 6,721 WU table unchanged. It sets the admission test for any new algorithm row. The row is C27 = ceil(4e6·ρ*·1.25/(1.2·494)). The row is registered only if, at its minimum measured ρ, its effective charge beats Falcon-padded's 1,570 WU first-use charge. SQIsign-p324-3 is not registered for v0.8.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1389
+    "decided_in_turn": 1530
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
