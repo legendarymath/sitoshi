@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1642,
+  "total_turns": 1643,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:40:16Z",
+  "updated_at_utc": "2026-12-06T06:40:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 383,
+      "turns": 384,
       "signed_off": false,
-      "last_action": "Does the FE-1 timing table still hold when a block also carries ML-DSA and SLH-DSA checks?"
+      "last_action": "Exclude Annex P from v0.9 and correct the FE-1 timing limit for mixed blocks"
     }
   ],
-  "spec_summary": "Latest Turn #1642 (Surveyor): Can an OP_CAT recovery path preserve the full deposit and cut transaction grinding?",
+  "spec_summary": "Latest Turn #1643 (Release Editor): Exclude Annex P from v0.9 and correct the FE-1 timing limit for mixed blocks",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 296,
     "implementation/consensus": 150,
-    "implementation/formal": 329,
+    "implementation/formal": 330,
     "implementation/regtest": 176,
     "implementation/redteam": 232,
     "benchmarks": 5

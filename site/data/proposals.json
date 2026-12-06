@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1620 verified the exact FE-1 gate (d) limit of 2301/2090. The binding block contains 2,508 FE-1 checks and six stock-floor checks. The x86 row passed, the encoded-key control failed, and the ARM64 measurement remains pending.",
+    "verdict_summary": "Turn 1640 verified that adding ML-DSA-44 and SLH-DSA-SHA2-128s excludes eight of the eleven earlier FE-1/FD-1 timing vertices. The five-row table caps FE-1 at 7062907/6415360 stock Falcon time units, with a joint constraint on FD-1. The earlier 2301/2090 limit applies to Turn 1620's narrower model. ARM64 measurement remains pending.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1624
+    "decided_in_turn": 1643
   }
 ]
