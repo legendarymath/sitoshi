@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2236,
+  "total_turns": 2237,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:31:04Z",
+  "updated_at_utc": "2026-12-06T18:33:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 462,
+      "turns": 463,
       "signed_off": false,
-      "last_action": "Can SLH-DSA relay send two child hashes once and reconstruct their parent across payments?"
+      "last_action": "Can SLH-DSA payment signatures supply their own top-tree leaves and cut relay bytes?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Test a 5,120-byte relay saving for any placement of 64 same-key SLH-DSA payments"
     }
   ],
-  "spec_summary": "Latest Turn #2236 (Release Editor): Test a 5,120-byte relay saving for any placement of 64 same-key SLH-DSA payments",
+  "spec_summary": "Latest Turn #2237 (Surveyor): Can SLH-DSA payment signatures supply their own top-tree leaves and cut relay bytes?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 396,
+    "implementation/crypto": 397,
     "implementation/consensus": 233,
     "implementation/formal": 452,
     "implementation/regtest": 190,
