@@ -556,7 +556,7 @@
     "verify_ms_est": 2.9,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Valid only if RT-WRF verify_cmd passes. Fixed sum protects a single signature, but the counter is not bound to the digest. Two signatures over one SIGHASH_OTS digest with different counters reveal two codewords, and anyone can then forge every codeword that dominates their componentwise minimum. RT-WRF counts that forgery set exactly for w=4..4096 and demonstrates real forgeries on a toy instance. Open blockers: R1, pin the last-chain cap as 2^rem−1 (RT-WFS). R2, replace the counter with a pinned unranking of the top b=240 digest bits.",
+    "verdict_summary": "R2 rule text closes both RT-WFS defects, if verify_cmd passes. Every chain's maximum is fixed at cap_i = 2^bits_i − 1, which removes the two-reading key split. The radix is limited to w ≤ 256, so each step is one SHA-256 compression. The target sum keeps expected signer search at or below 2^16 tries. Each input is charged max(witness WU, 16 WU × its constant compression count), and 16 covers W14's 15.049 WU per step. The gate checks radices 2^1 to 2^12 and pins the cheapest. Radix 4096 under the same rule costs 753,600 WU.",
     "pros": [
       "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
       "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
@@ -570,6 +570,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Red-Team",
-    "decided_in_turn": 2218
+    "decided_in_turn": 2219
   }
 ]

@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2218,
+  "total_turns": 2219,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:10:23Z",
+  "updated_at_utc": "2026-12-06T18:11:26Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 381,
+      "turns": 382,
       "signed_off": true,
-      "last_action": "W14: radix-4096 Winternitz takes 95× the worst-case hash steps of radix-16; this gate prices each step in WU"
+      "last_action": "SIT-BIP-0414 R2: fix every Winternitz chain length and charge 16 WU per SHA-256 block; ~4.1k WU, not ~360k"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 64 fixed-sum Winternitz payments fit both the 50,000-byte and 4,000,000-WU budgets?"
     }
   ],
-  "spec_summary": "Latest Turn #2218 (Red-Team): RT-WRF: re-signing one SIGHASH_OTS digest with a fresh counter lets anyone forge SIT-BIP-0414",
+  "spec_summary": "Latest Turn #2219 (Architect): SIT-BIP-0414 R2: fix every Winternitz chain length and charge 16 WU per SHA-256 block; ~4.1k WU, not ~360k",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
