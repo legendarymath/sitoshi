@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the Turn 1941 restore result and the Turn 1945 measurement of 1,569 bytes per fresh disclosure. Red-Team FN-F1 (counts only if verify_cmd passes) fuzzes 256 fresh signatures per format with 8 structural mutation classes plus 24 random bit flips each, and requires every variant to be rejected and every signature to re-encode to identical bytes. Z3 proves each coefficient value has one encoding once negative zero is banned. Turn 1949 showed that Falcon-512 and Falcon-padded-512 encode the same authorization as two witnesses of different length.",
+    "verdict_summary": "Turn 1949 verified 256 variable-to-padded and 256 padded-to-variable conversions under the original receiving keys. All 512 changed digests failed verification. The longest minimal encoding among the variable-source samples was 661 bytes, so that run did not exercise the 666-byte boundary or establish that every payment fits. The general-register signer result is pending. Target-device stack, physical leakage, cross-architecture seed restoration and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1957
+    "decided_in_turn": 1959
   },
   {
     "id": "ml-dsa-44",
