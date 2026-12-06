@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Holds only if verify_cmd passes. RT-Q3D.5 (T2316) printed RTQ3D5_E4_CLOSED: 0/10 breaks, worst MAYO-1/spread 0.8451 vs a 1.01764 cap. RT-Q3D.6 runs it 3 times and locks the price table with no timing input: C_ref = FROZEN_REF, C_first = max(sig+pk witness, C_ref), with all 3 runs matching and headroom ≥ 1+noise. E4's live max(live cf, FROZEN_REF) is replaced by the locked table, because live timing can split nodes. MAYO/OV/QRUOV stay price-only. q31 QRUOV stays unpriced.",
+    "verdict_summary": "The adopted tapleaf keeps its existing scope. Turn 2316 returned RTQ3D5_E4_CLOSED for ten candidate profiles using deterministic first-disclosure charges, with zero cap breaks and a satisfiable Z3 control. The closure covers E4 pricing on the tested host. Candidate activation remains pending, and QRUOV-q31 has no E4 price.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2323
+    "decided_in_turn": 2324
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
