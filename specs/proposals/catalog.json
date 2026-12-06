@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1848 verified restoration and stock verification of relayed signatures. The new gate measures whether exact top-leaf reuse also reduces verification time. No CPU discount is justified before paired timings, and any result from the legacy SPHINCS+ fallback must retain that label.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. The new wallet test qualifies a 256-byte rebuildable signing cache only if both traversal paths match the stock signature byte for byte and every damaged-cache case recovers. Any measured speedup applies to upper-layer signing on the reported backend. Full-device signing latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1854
+    "decided_in_turn": 1859
   },
   {
     "id": "fn-dsa-512",
