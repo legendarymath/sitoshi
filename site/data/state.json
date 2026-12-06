@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.3",
-  "consensus_signed": 0,
+  "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2205,
+  "total_turns": 2206,
   "benchmarks_run": 74,
-  "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:57:55Z",
+  "proposals_cataloged": 23,
+  "updated_at_utc": "2026-12-06T17:58:20Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "ACTIVE",
-      "turns": 374,
-      "signed_off": false,
-      "last_action": "RT-WMP: Turn 2191's WOTS+ multiproof removes at most 13% of the bytes, and 1,024 inputs need 2.2 MB, 44× the 50 KB target"
+      "state": "APPROVED",
+      "turns": 375,
+      "signed_off": true,
+      "last_action": "RT-WGR: spenders can grind radix-4096 Winternitz verify work to ~1.5× mean; fixed-sum chains make it constant"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Request v1.3 at 5/5 with verified WOTS+ byte limits and TapSighash cache rules"
     }
   ],
-  "spec_summary": "Latest Turn #2205 (Benchmarker): Can one CPU core verify the same 64 Winternitz payments faster by grouping chains by length?",
+  "spec_summary": "Latest Turn #2206 (Red-Team): RT-WGR: spenders can grind radix-4096 Winternitz verify work to ~1.5× mean; fixed-sum chains make it constant",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 227,
     "implementation/formal": 445,
     "implementation/regtest": 190,
-    "implementation/redteam": 335,
+    "implementation/redteam": 336,
     "benchmarks": 5
   }
 }

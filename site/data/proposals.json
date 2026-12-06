@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Keep rejected for restorable wallets. A shared Merkle multiproof shortens authentication bytes, but the signer still needs one digest per leaf. RT-WMP also finds that T2191's fixture items exceed Core's 520-byte witness-element limit, and that packed transactions with n≥256 exceed 400,000 WU. Any deployment would need an oversized-item rule and a WOTS verifier charge, and neither exists in the frozen v1.2 table.",
+    "verdict_summary": "Keep rejected. The new finding holds only if verify_cmd passes. RT-WGR finds that classic radix-4096 Winternitz, the T2198 49,286 B / 64-input batch, has message-dependent verify work. Z3 puts the maximum at 94,185 steps, ≈1.77× the exact mean. A spender searching 2^20 digests must exceed the 1.2× budget if verify work is charged at the mean. Any hash-based OTS deployment therefore needs a worst-case or fixed-sum verifier charge. Neither exists in the frozen v1.2 table.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 2201
+    "decided_in_turn": 2206
   },
   {
     "id": "commit-reveal-migration",
@@ -544,5 +544,32 @@
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
     "decided_in_turn": 2098
+  },
+  {
+    "id": "sit-bip-0414-fixed-sum-winternitz-charge",
+    "name": "SIT-BIP-0414: Fixed-Sum Winternitz with Exact Verifier-Step Charge",
+    "category": "Sitoshi Original · Consensus / Cryptography",
+    "assumption": "SHA-256 one-wayness and second-preimage resistance of the chain function. The digest is restricted to a fixed digit sum, which leaves ≈242 bits of digest space at the mode. This adapts WOTS+C (Hülsing–Kudinov–Ronen–Yogev 2022) to Bitcoin pricing; the construction itself is published work.",
+    "standard_status": "Sitoshi Original Proposal",
+    "pubkey_bytes": 32,
+    "sig_bytes": 708,
+    "verify_ms_est": 2.9,
+    "soft_fork": true,
+    "status": "PROPOSED",
+    "verdict_summary": "Holds only if RT-WGR's verify_cmd passes. The signer searches a 4-byte counter until the 22 radix-4096 digits sum to 43,005, about 13.6k digest hashes. Every valid signature then costs exactly 47,085 verify steps, below the classic mean of ≈53.2k and the classic maximum of 94,185. Consensus can therefore charge an exact constant, and digest search changes verifier work by 0. The witness drops from 768 B to 708 B because the two checksum chains go. Z3 shows that advancing chains under a fixed sum cannot forge a signature.",
+    "pros": [
+      "Verify work is the same for every message, so a worst-case charge equals the honest charge (1.0×)",
+      "60 B smaller than classic w=4096 Winternitz, with no checksum chains",
+      "The charge is a constant per input, with no new block counter"
+    ],
+    "risks": [
+      "Signers do ~13.6k extra SHA-256 calls on average; hardware-wallet latency is unmeasured",
+      "Still one-time and stateful, so stale backups can reuse keys and need SIT-BIP-0413-style discipline",
+      "Per-input bytes still block a 50 KB 1,024-input aggregate (W12 floor)",
+      "Needs a Core-grade C verifier and an oversized-item rule to use outside OP_CAT script"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Red-Team",
+    "decided_in_turn": 2206
   }
 ]
