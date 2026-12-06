@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.26.1 stays in force unchanged: ρ is measured against the stock liboqs 0.18 SLH-DSA-SHA2-128s single verify, on the same core and with the same build flags. R6.27 adds 0 consensus bytes and leaves the frozen 3,256 / 1,446 / 6,721 WU table unchanged. It sets the admission test for any new algorithm row. The row is C27 = ceil(4e6·ρ*·1.25/(1.2·494)). The row is registered only if, at its minimum measured ρ, its effective charge beats Falcon-padded's 1,570 WU first-use charge. SQIsign-p324-3 is not registered for v0.8.",
+    "verdict_summary": "R6.26.1 and R6.27 stay unchanged. R6.28 adds 0 consensus bytes and answers R6.27-F1. A row is registered only if, on 8 signatures across 4 keys, verify rejects every single-bit flip, truncation, extension, all-zero signature and random signature. Any canonical-encoding predicate runs before verify and is charged in ρ. A learned bit mask counts only with 0 held-out residual; otherwise the verifier must check decode/re-encode equality. Held-out per-input grinding ρ must be ≤1.25ρ*. The ML-DSA-44, Falcon-padded-512 and SLH-DSA-128s regression panel is pending verify_cmd.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1530
+    "decided_in_turn": 1537
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

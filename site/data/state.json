@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1536,
+  "total_turns": 1537,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T04:41:04Z",
+  "updated_at_utc": "2026-12-06T04:43:11Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 245,
+      "turns": 246,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501 R7.19.5: adopt Red-Team's R7.19.4d unchanged, make solo the v0.8 default, freeze SR-1 (0 B)"
+      "last_action": "SIT-BIP-0002 R6.28: algorithm rows must reject every bit-flipped signature. R6.27-F1's SQIsign flips fail this gate"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can 41-bit Falcon key packing bring 39 SQIsign signers under the 50,000-byte cutoff?"
     }
   ],
-  "spec_summary": "Latest Turn #1536 (Surveyor): How much thread stack do SLH-DSA and SQIsign need to sign a Bitcoin payment?",
+  "spec_summary": "Latest Turn #1537 (Architect): SIT-BIP-0002 R6.28: algorithm rows must reject every bit-flipped signature. R6.27-F1's SQIsign flips fail this gate",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
