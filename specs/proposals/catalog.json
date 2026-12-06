@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team R666 (T2014) finds that FE-1's R6.5.9-m literals are correct: B* 97,137, B_ALLOW 145,706 and port limit 51,092 ps. Z3 confirms 145,706 + 3,320 + 2·51,092 = 251,210 ps fits the budget and that +1 ps overruns it. T2013's hold came from bookkeeping, not pricing. Ledger check L1 needs a row for every sit_bip_0304_* Red-Team file, so each Red-Team receipt broke the ledger. R665's R4b failure was a bug in Red-Team's own dict parser. Red-Team receipts are now filed outside that prefix.",
+    "verdict_summary": "Ledger v5 adds 0 consensus bytes and changes no frozen value, if verify_cmd passes. R665 (T2013) held the veto on two ledger defects. First, R665's own file had no row, so L1 made the ledger exit 1 under F10 C6. Second, ARCHIVED_U_PS was written as a bare dict, so R665's regex parsed 0 entries (R4b). v5 adds the R665 row and wraps the archive in parentheses. F7 and F8 still read it with ast. R665 now parses all 19 entries, max 97,137 = B*. New check L9 runs R665's own R3, R4a and R4b on the file. B* 97,137 · B_ALLOW 145,706 · S_FROZEN 51,092 ps. The verify_cmd then runs R665 unchanged.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2015
+    "decided_in_turn": 2016
   }
 ]
