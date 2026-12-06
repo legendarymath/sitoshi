@@ -23,6 +23,67 @@ import sys
 import time
 
 
+def recovery_delay_blocks(t_q, block_sec):
+    """Whole blocks the attacker must wait after the reveal before publishing.
+
+    T_q and block_sec are seconds. The delay is integer division. It is a
+    model assumption about when a recovered key can be used, not a measurement
+    of quantum hardware.
+    """
+    if block_sec <= 0:
+        raise ValueError("block_sec must be positive")
+    if t_q < 0:
+        raise ValueError("T_q must be non-negative")
+    return t_q // block_sec
+
+
+def check_scenario(sc):
+    from z3 import Int, Solver, unsat  # type: ignore
+
+    s = Solver()
+    t_commit = Int("t_commit_block")
+    t_reveal = Int("t_reveal_block")
+    t_att_commit = Int("t_attacker_commit_block")
+    reorg_depth = Int("reorg_depth")
+    delay = recovery_delay_blocks(sc["T_q"], sc["block_sec"])
+
+    # Protocol rules:
+    # 1. Honest reveal happens at or after commit + k blocks.
+    s.add(t_commit >= 0)
+    s.add(t_reveal >= t_commit + sc["k"])
+    # 2. The public key is revealed at t_reveal. Recovery takes T_q seconds,
+    #    modeled as `delay` further blocks. A reorg of depth <= R_max can
+    #    place the attacker's commit that many blocks earlier than the block
+    #    where the recovered key is first usable.
+    s.add(reorg_depth >= 0, reorg_depth <= sc["R_max"])
+    s.add(t_att_commit >= t_reveal - reorg_depth + delay)
+
+    # Attack victory condition: attacker's commit precedes (or ties) honest commit in chain history!
+    s.add(t_att_commit <= t_commit)
+
+    res = s.check()
+    safe = res == unsat
+    counterexample = None
+    if not safe:
+        m = s.model()
+        counterexample = {
+            "honest_commit_block": m[t_commit].as_long(),
+            "honest_reveal_block": m[t_reveal].as_long(),
+            "attacker_commit_block": m[t_att_commit].as_long(),
+            "reorg_depth": m[reorg_depth].as_long(),
+            "recovery_delay_blocks": delay,
+        }
+    return {
+        "scenario": sc["name"],
+        "commit_depth_k": sc["k"],
+        "max_reorg_R": sc["R_max"],
+        "quantum_recovery_sec": sc["T_q"],
+        "recovery_delay_blocks": delay,
+        "z3_result": "PROVEN_SAFE (UNSAT)" if safe else "ATTACK_FOUND (SAT)",
+        "counterexample": counterexample,
+    }
+
+
 def run_z3_check():
     try:
         from z3 import Int, Real, Solver, And, Or, unsat  # type: ignore
@@ -35,50 +96,16 @@ def run_z3_check():
         {"name": "Fast CRQC (T_q = 10s),  k = 6, max_reorg = 3", "T_q": 10, "k": 6, "R_max": 3, "block_sec": 600},
         {"name": "Fast CRQC (T_q = 10s),  k = 2, max_reorg = 3 (VULNERABLE!)", "T_q": 10, "k": 2, "R_max": 3, "block_sec": 600},
         {"name": "Instant CRQC (T_q = 0s), k = 12, max_reorg = 6", "T_q": 0, "k": 12, "R_max": 6, "block_sec": 600},
+        # Same k and R. Only T_q changes. floor(599/600)=0 leaves an attack; floor(600/600)=1 does not.
+        {"name": "Boundary (T_q = 599s), k = 6, max_reorg = 6", "T_q": 599, "k": 6, "R_max": 6, "block_sec": 600},
+        {"name": "Boundary (T_q = 600s), k = 6, max_reorg = 6", "T_q": 600, "k": 6, "R_max": 6, "block_sec": 600},
     ]
 
     report = []
     for sc in scenarios:
-        s = Solver()
-        t_commit = Int("t_commit_block")
-        t_reveal = Int("t_reveal_block")
-        t_att_commit = Int("t_attacker_commit_block")
-        reorg_depth = Int("reorg_depth")
-
-        # Protocol rules:
-        # 1. Honest reveal happens at or after commit + k blocks.
-        s.add(t_commit >= 0)
-        s.add(t_reveal >= t_commit + sc["k"])
-        # 2. Attacker cannot learn classical pubkey before t_reveal (SHA-256 preimage security),
-        #    so attacker's forged commit can only enter chain at height >= t_reveal - reorg_depth
-        #    if attacker reorgs back up to R_max blocks!
-        s.add(reorg_depth >= 0, reorg_depth <= sc["R_max"])
-        s.add(t_att_commit >= t_reveal - reorg_depth)
-
-        # Attack victory condition: attacker's commit precedes (or ties) honest commit in chain history!
-        s.add(t_att_commit <= t_commit)
-
-        res = s.check()
-        safe = res == unsat
-        counterexample = None
-        if not safe:
-            m = s.model()
-            counterexample = {
-                "honest_commit_block": m[t_commit].as_long(),
-                "honest_reveal_block": m[t_reveal].as_long(),
-                "attacker_commit_block": m[t_att_commit].as_long(),
-                "reorg_depth": m[reorg_depth].as_long(),
-            }
-
-        row = {
-            "scenario": sc["name"],
-            "commit_depth_k": sc["k"],
-            "max_reorg_R": sc["R_max"],
-            "quantum_recovery_sec": sc["T_q"],
-            "z3_result": "PROVEN_SAFE (UNSAT)" if safe else "ATTACK_FOUND (SAT)",
-            "counterexample": counterexample,
-        }
+        row = check_scenario(sc)
         report.append(row)
+        safe = row["z3_result"].startswith("PROVEN_SAFE")
         print(f"[{'SAFE' if safe else 'VULN'}] {sc['name']} -> {row['z3_result']}")
 
     out_path = Path(__file__).resolve().parents[2] / "benchmarks" / "formal_migration_z3.json"
