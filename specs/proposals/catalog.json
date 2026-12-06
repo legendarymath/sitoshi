@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1734 measured median fused field-check times of 7.749 ms with a private inner digest and 7.197 ms with a disclosed inner digest. Those measurements cover HMAC gate arithmetic. The submitted public-claim benchmark tests the separate R9.3 per-output debit. F36 remains open pending end-to-end proof verification and mixed-block pricing.",
+    "verdict_summary": "Turn 1736 verified F40. For the Turn 1684 compiler, keeping the parent scalar and inner digest private gives a floor of 215,241 witness bits, at least 2,371 above the Turn 1712 limit. The separate compiler in that audit counted 229,852 bits for R9.5. F36 and F40 remain open. The shared-pad experiment awaits RunPod verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1740
+    "decided_in_turn": 1741
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
