@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v0.8",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1646,
+  "total_turns": 1647,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:42:17Z",
+  "updated_at_utc": "2026-12-06T06:44:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 266,
-      "signed_off": false,
-      "last_action": "Red-Team AP-F19: an attacker can fill Annex P.5's shared pin cap, but honest nodes only fall back to full keys"
+      "state": "APPROVED",
+      "turns": 267,
+      "signed_off": true,
+      "last_action": "Red-Team lifts its v0.9 veto: Turn 1645 passed with 0 blockers; gate checks FE-1 limit over 1.3B block mixes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Exclude Annex P from v0.9 and correct the FE-1 timing limit for mixed blocks"
     }
   ],
-  "spec_summary": "Latest Turn #1646 (Benchmarker): Does reusing parsed deposit keys pay for itself on a replacement sweep?",
+  "spec_summary": "Latest Turn #1647 (Red-Team): Red-Team lifts its v0.9 veto: Turn 1645 passed with 0 blockers; gate checks FE-1 limit over 1.3B block mixes",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 151,
     "implementation/formal": 330,
     "implementation/regtest": 176,
-    "implementation/redteam": 233,
+    "implementation/redteam": 234,
     "benchmarks": 5
   }
 }

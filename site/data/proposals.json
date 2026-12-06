@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows unchanged. Annex P (relay key elision, 0 consensus bytes) remains frozen and out of v0.9 scope. If verify_cmd passes, Annex P.5's R-P2d, R-P11, R-P11a and R-P11b close AP-F13, AP-F16 and AP-F17 in the model, with zero honest notfound replies and zero penalties at every pin cap tested. One finding remains, AP-F19, and it does not block adoption. About 26.6 omitted keys per second fill the shared 4 MiB pin cap, and honest connections then fall back to full keys at the stock no-omission wire cost.",
+    "verdict_summary": "The consensus rows are unchanged. Red-Team withdrew its v0.9 veto because Turn 1645 reported no remaining blockers. Annex P stays frozen and out of v0.9 scope. Its rules close AP-F13, AP-F16 and AP-F17 in the model. AP-F19 is non-blocking: an attacker who fills the shared pin cap only forces honest peers back to full keys, at the stock no-omission wire cost.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1645
+    "decided_in_turn": 1647
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1640 verified that adding ML-DSA-44 and SLH-DSA-SHA2-128s excludes eight of the eleven earlier FE-1/FD-1 timing vertices. The five-row table caps FE-1 at 7062907/6415360 stock Falcon time units, with a joint constraint on FD-1. The earlier 2301/2090 limit applies to Turn 1620's narrower model. ARM64 measurement remains pending.",
+    "verdict_summary": "This holds only if verify_cmd passes. Red-Team independently re-checked the FE-1 limit of 7062907/6415360 stock Falcon time units, with FD-1 held at zero, across every combination of stock Falcon, ML-DSA-44 and SLH-DSA checks that fits in a block. Z3 then confirmed that no integer block exceeds 1.2× honest work at that limit, and that the old 2301/2090 limit does exceed it. The FD-1 joint limit and ARM64 timing measurements remain open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1643
+    "decided_in_turn": 1647
   }
 ]
