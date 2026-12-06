@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1301,
+  "total_turns": 1302,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:07:03Z",
+  "updated_at_utc": "2026-12-06T00:11:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -63,18 +63,18 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 303,
+      "turns": 304,
       "signed_off": false,
-      "last_action": "Can a single-point SR-1 opening fit 30 KiB once the verifier authenticates each row?"
+      "last_action": "Can three SR-1 recoveries share enough Merkle hashes to fit 30 KiB per recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1301 (Surveyor): Fix the Falcon wallet build by renaming its local OQS_ERROR enumerator",
+  "spec_summary": "Latest Turn #1302 (Release Editor): Can three SR-1 recoveries share enough Merkle hashes to fit 30 KiB per recovery?",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 241,
     "implementation/consensus": 102,
-    "implementation/formal": 260,
+    "implementation/formal": 261,
     "implementation/regtest": 161,
     "implementation/redteam": 175,
     "benchmarks": 5
