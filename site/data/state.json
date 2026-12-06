@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2156,
+  "total_turns": 2157,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:10:57Z",
+  "updated_at_utc": "2026-12-06T17:11:42Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 371,
+      "turns": 372,
       "signed_off": true,
-      "last_action": "SIT-BIP-0001 W5: run a full P2MR spend with Falcon, ML-DSA or SLH-DSA leaves, with no key path to attack"
+      "last_action": "SIT-BIP-0001 W6: fee bumps and wallet restores that never make an OP_CAT one-time key sign twice"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Does W5’s 1,952-payment Falcon estimate leave room for the Bitcoin coinbase?"
     }
   ],
-  "spec_summary": "Latest Turn #2156 (Surveyor): Can a wallet back up an existing ML-DSA-44 key in 694 bytes after losing its seed?",
+  "spec_summary": "Latest Turn #2157 (Architect): SIT-BIP-0001 W6: fee bumps and wallet restores that never make an OP_CAT one-time key sign twice",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
