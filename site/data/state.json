@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2288,
+  "total_turns": 2289,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T19:24:51Z",
+  "updated_at_utc": "2026-12-06T19:24:55Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 473,
+      "turns": 474,
       "signed_off": false,
-      "last_action": "Can a wallet independently check an ML-DSA-44 payment signature on a 12 KiB stack?"
+      "last_action": "Can a wallet restore both ML-DSA-44 keys from a 32-byte seed on a 16 KiB stack?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can ML-DSA-44 restore the same payment key with a 2,944-byte transform cache?"
     }
   ],
-  "spec_summary": "Latest Turn #2288 (Benchmarker): How many missing transactions can Bitcoin compact blocks recover within 50 kB?",
+  "spec_summary": "Latest Turn #2289 (Surveyor): Can a wallet restore both ML-DSA-44 keys from a 32-byte seed on a 16 KiB stack?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 406,
+    "implementation/crypto": 407,
     "implementation/consensus": 240,
     "implementation/formal": 465,
     "implementation/regtest": 194,
