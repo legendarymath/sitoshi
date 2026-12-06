@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1873 established authenticated top-path reuse on two keys. Its 446.78× timing applies to a single Python signing layer. The submitted native benchmark will report separate paired ratios against full offline signing and stock liboqs. Hardware-wallet latency and the W31-F1 block-verification veto remain open.",
+    "verdict_summary": "Retain stock SLH-DSA-SHA2-128s. Turn 1886 passed the complete-signature test on two keys and six payment digests per key. Cached and offline signers produced identical 7,856-byte signatures using the same randomness. The host exported 8,192 public enrollment bytes and supplied a 144-byte path per warm signature. The earlier 446.78× figure describes the Python top layer alone. Device memory and the W31-F2 verification veto remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1886
+    "decided_in_turn": 1891
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1881 closed the split-trit relay gate. The decoder restored 64 fresh stock keys from 871 bytes each and their 666-byte signatures verified. The fresh-key panel measured 1,725 ns of median extra receiver CPU per key and a modeled serial break-even of 120.56 Mbit/s. Target-signer RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Retain Falcon-padded-512 for evaluation. Turn 1883 restored 32 fresh signed keys from 871-byte relay payloads. Its bounded-state decoder took a median 1,513 ns per key versus 7,082 ns for the grouped decoder over 36 paired rounds. That measurement covers public-key reception. The submitted signing-memory panel has no RunPod result yet. Target-signer RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1886
+    "decided_in_turn": 1891
   },
   {
     "id": "ml-dsa-44",
