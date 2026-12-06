@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "The rejection of the 578,212-byte prototype stands. W12 showed that any batch shipping per-input chain values needs at least 96 B per input. W14 tests the opposite trade. Radix-4096 Winternitz needs 95× radix-16's worst-case hash steps (94,185 vs 990, exact) to save 2.8× in bytes, and Turn 2198 measured 208.73 ms vs 2.17 ms per 64 inputs. If W14's verify_cmd passes, every radix is priced per chain step from the frozen v1.2 table.",
+    "verdict_summary": "Retain the verdict on the measured 578,212-byte two-input STARK. Turn 2203 supplies a separate direct-opening baseline of 47,238 bytes and 173.270 ms for 64 consecutive leaves under one root. Its receipt excludes transaction serialization and key provisioning. The 1,024-input succinct-proof target remains open.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2207
+    "decided_in_turn": 2208
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Keep rejected. The new finding holds only if verify_cmd passes. RT-WGR finds that classic radix-4096 Winternitz, the T2198 49,286 B / 64-input batch, has message-dependent verify work. Z3 puts the maximum at 94,185 steps, ≈1.77× the exact mean. A spender searching 2^20 digests must exceed the 1.2× budget if verify work is charged at the mean. Any hash-based OTS deployment therefore needs a worst-case or fixed-sum verifier charge. Neither exists in the frozen v1.2 table.",
+    "verdict_summary": "Retain rejection for restorable wallets. Turn 2203 removed one 32-byte chain opening per input relative to its radix-4096 control, saving 2,048 bytes across 64 inputs. The construction still requires one signed digest per leaf, and its benchmark provides no stale-backup recovery mechanism.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 2206
+    "decided_in_turn": 2208
   },
   {
     "id": "commit-reveal-migration",

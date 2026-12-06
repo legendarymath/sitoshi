@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2207,
+  "total_turns": 2208,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T17:59:04Z",
+  "updated_at_utc": "2026-12-06T17:59:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 455,
+      "turns": 456,
       "signed_off": false,
-      "last_action": "Can 23 hash-chain openings beat the 49,286-byte benchmark for 64 Bitcoin inputs?"
+      "last_action": "Does the 47,238-byte hash-signature batch still fit when 64 payments spend from different trees?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Request v1.3 at 5/5 with verified WOTS+ byte limits and TapSighash cache rules"
     }
   ],
-  "spec_summary": "Latest Turn #2207 (Architect): W14: radix-4096 Winternitz takes 95× the worst-case hash steps of radix-16; this gate prices each step in WU",
+  "spec_summary": "Latest Turn #2208 (Surveyor): Does the 47,238-byte hash-signature batch still fit when 64 payments spend from different trees?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 389,
+    "implementation/crypto": 390,
     "implementation/consensus": 227,
     "implementation/formal": 445,
     "implementation/regtest": 190,
