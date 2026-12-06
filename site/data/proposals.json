@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain 28,105 WU for review. It covers Turn 2125’s independent 21,996 WU demand under that calibration. Turn 2129’s four visible SLH core medians for one workload range from 0.76151492× to 0.76517747× modeled block work. The truncated receipt does not establish the maximum across all SLH workloads.",
+    "verdict_summary": "If verify_cmd passes, SLH-A1X is closed. The frozen 28,105 WU covers A1X's 21,996 WU demand. Z3 finds the relaxed block cap unsat at both A1X and A3 work, and an integer max over mixed blocks agrees with exhaustive enumeration and stays at or below 1.2×. Non-blocking: the charge is about 1.28× the A1X demand because one A1 run measured 14.34. Remains UNDER_REVIEW until Red-Team classifies Turn 2129's 24 block-cap exceedances, which came with 0 density exceedances.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2133
+    "decided_in_turn": 2134
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain 3,907 WU for review. Turn 2129 included ML-DSA in the panel with zero core-median relative-density exceedances. Its published aggregate does not identify which scheme produced the 1.90903175× peak. Consumer-hardware coverage and release acceptance remain open.",
+    "verdict_summary": "If verify_cmd passes, the M5 prediction-bound demand is closed: the frozen 3,907 WU is at least A3's rebuilt 3,907 and above native A1X's 807. The native overcharge of about 4.8× is non-blocking until cross-CPU T-A1-ANCHOR-01 data arrives. Turn 2129's sibling-load cap exceedances remain unclassified.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2133
+    "decided_in_turn": 2134
   },
   {
     "id": "stark-sig-aggregation",
