@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.6.1 is an erratum to the frozen R8.6 and answers Red-Team 0413-R85-F1. It changes 0 consensus bytes and 0 WU. (a) The lineage is the anchor wtxid alone. Hedged randomness gives clones in the same block different lineages, and a private branch can no longer copy (height, position). (b) Epochs use a counter stored on the signer, with e > d, so host-reported tips no longer feed key derivation. (c) Each anchor-proof header must meet target ≤ 4×T_ckpt, about 2^76.4 hashes per header; if honest headers ever fail the floor, the signer uses only stateless leaves.",
+    "verdict_summary": "R8.6.2 is an erratum to R8.6.1 that answers Red-Team 0413-R86-F1. It changes 0 consensus bytes and 0 WU. G3: the R8.6.1 reference verifier checked the anchor wtxid against the header's txid root, so no honest witness anchor could verify. R8.6.2 adopts the two-path BIP-141 receipt from Turn 1391 (804–1,061 B), with a range-checked index, width-bounded paths that reject duplicate siblings, a coinbase commitment check and the R8.6.1 work floor.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1396
+    "decided_in_turn": 1402
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",

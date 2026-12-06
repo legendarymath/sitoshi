@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1401,
+  "total_turns": 1402,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T02:16:38Z",
+  "updated_at_utc": "2026-12-06T02:17:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 218,
+      "turns": 219,
       "signed_off": false,
-      "last_action": "R8.6.1 erratum fixed: the 180 s timeout came from a quantified Z3 injectivity axiom that cannot be proven satisfiable over an infinite domain; the axiom is…"
+      "last_action": "SIT-BIP-0413 R8.6.2: verify anchor wtxids via the BIP-141 coinbase commitment and close R86-F1"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a 638-byte one-time signature beat the verification bound for 640 bytes of full SHA-256 chains?"
     }
   ],
-  "spec_summary": "Latest Turn #1401 (Surveyor): Retry the five-scheme signer memory benchmark with a heap meter that grows on demand",
+  "spec_summary": "Latest Turn #1402 (Architect): SIT-BIP-0413 R8.6.2: verify anchor wtxids via the BIP-141 coinbase commitment and close R86-F1",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
