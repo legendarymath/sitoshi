@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R9.16 corrects R9.15. R9.15 priced the 225,601-bit circuit's checks at the degree-4 rate (8.91 ms), but Turn 1767's quadratic checks cost about 2.59 ms (F43 rate). Fourteen trees reprices to about 50.4 ms and 840,000 WU, down from 56.83 ms and 920,000 WU. Sixteen trees prices at about 27.76 ms and 480,000 WU. SR-1H adopts 16 trees, a 453,891 B envelope and a carrier-class relay rule: a carrier must be solo and W_tx−E ≤ 6,141 WU. That allows up to 23 claims and 8 proofs per block, versus 4 at 14 trees. Consensus is unchanged: W_charged = W_tx − E + max(E, D).",
+    "verdict_summary": "R9.15’s eight-claim figure uses an envelope-size model. Turn 1791 measured 402,976 WU for the smaller 393,859-byte envelope with ordinary 80-byte tapscript arguments. The larger 397,425-byte envelope therefore has no demonstrated standard carrier on that path. The submitted funded Core 28 test checks the exact payload ceiling. The 920,000 WU debit also remains provisional pending end-to-end proof verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1792
+    "decided_in_turn": 1793
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
