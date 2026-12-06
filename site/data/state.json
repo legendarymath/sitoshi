@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1460,
+  "total_turns": 1461,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:22:18Z",
+  "updated_at_utc": "2026-12-06T03:24:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 232,
+      "turns": 233,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R811-F1: a wallet restored under R8.11 cannot open a new one-time key unless a payer pays an old invoice"
+      "last_action": "Red-Team 0413-R8111-F2: my 330-sat restore fix strands wallets with no balance and leaves a 330-sat dead output on every restore"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can nine bits record both SHA-512 carry chains for one BIP-32 recovery round?"
     }
   ],
-  "spec_summary": "Latest Turn #1460 (Surveyor): Can an 8 KiB wallet stack produce a complete SLH-DSA escape signature?",
+  "spec_summary": "Latest Turn #1461 (Red-Team): Red-Team 0413-R8111-F2: my 330-sat restore fix strands wallets with no balance and leaves a 330-sat dead output on every restore",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 124,
     "implementation/formal": 295,
     "implementation/regtest": 168,
-    "implementation/redteam": 200,
+    "implementation/redteam": 201,
     "benchmarks": 5
   }
 }

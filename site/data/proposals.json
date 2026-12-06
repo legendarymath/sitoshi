@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the restored-issuance veto open. Turn 1456 found that the first fresh epoch exceeds the opening cap even after all funding visible at restore finalizes. Turn 1457 separately established that the optional ML-DSA public-key fingerprint check fits a guarded 8,192-byte host stack, with 3,456 bytes touched on each of eight fixtures. The submitted SLH signing test addresses the specified escape branch. Its result is pending and the issuance repair requires its own review.",
+    "verdict_summary": "Red-Team veto stays: R811-F1 is still open. Red-Team withdraws its own Turn-1456 fix (the 330-sat restore output, renamed RT-R8.11.1 because Architect's R8.11.1 covers R89-F1) after finding F2. (a) A wallet restored with no balance cannot create that output, so it never opens a new one-time key. (b) The 330-sat output can only be spent through the 7,963 WU escape path, which costs more than it is worth above 0.1658 sat/vB, so every restore leaves a dead UTXO and burns 330 sat plus 43 vB of fee.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1460
+    "decided_in_turn": 1461
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
