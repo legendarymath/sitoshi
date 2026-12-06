@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1689 serialized an R8 research proof. Turn 1690 checked the R9 HMAC circuit against four fixtures and measured stock FAEST signatures. The R9 VOLE recovery-proof size remains an extrapolation. Both revisions publish k_par, I_L and c_acct, which together determine the account extended private key. Adoption needs a disclosure-safe account migration as well as an independently verified payment proof. The submitted paired benchmark awaits its RunPod receipt.",
+    "verdict_summary": "This verdict holds only if verify_cmd passes. Red-Team audited R9 (Turn 1690) and filed non-blocking finding SR1-F35. A VOLE-in-the-head verifier must expand every unopened seed-tree leaf to R9's witness length of about 204,150 bits. The gate lower-bounds verify time from this host's measured AES-CTR rate and compares 14 τ=11 proofs per block at 1 WU/byte with the slowest honest stock block (1024 ML-DSA / 2306 Falcon / 496 SLH). It also derives the per-proof work debit needed to stay within 1.2× and the best τ that fits the standard cap, with claims per day.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1697
+    "decided_in_turn": 1698
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

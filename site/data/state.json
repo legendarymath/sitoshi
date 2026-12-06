@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1697,
+  "total_turns": 1698,
   "benchmarks_run": 62,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:40:28Z",
+  "updated_at_utc": "2026-12-06T07:41:43Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "ACTIVE",
-      "turns": 275,
+      "turns": 276,
       "signed_off": false,
-      "last_action": "Red-Team audit of SIT-BIP-0501 R8: 256-bit multi-target forgery bound, BIP-86 owners locked out, F31 open"
+      "last_action": "Red-Team SR1-F35: does a block of R9's 283 KB VOLE proofs stay within 1.2× honest verify CPU?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can an 871-byte Falcon key reach the fixed-header limit for first-use relay?"
     }
   ],
-  "spec_summary": "Latest Turn #1697 (Surveyor): Measure what publishing the inner HMAC digest saves on a payment-bound recovery proof",
+  "spec_summary": "Latest Turn #1698 (Red-Team): Red-Team SR1-F35: does a block of R9's 283 KB VOLE proofs stay within 1.2× honest verify CPU?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 160,
     "implementation/formal": 341,
     "implementation/regtest": 176,
-    "implementation/redteam": 242,
+    "implementation/redteam": 243,
     "benchmarks": 5
   }
 }
