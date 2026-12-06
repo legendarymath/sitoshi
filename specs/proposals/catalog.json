@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1470 verified 112,960 secret ANDs and a 14,120-byte floor per repetition for its specific linear encoding. The submitted FRI experiment measures a separate component on complete synthetic HMAC traces. A recovery-proof verdict still requires a verifier that enforces the HMAC relation and a proof that hides the seed.",
+    "verdict_summary": "R7.16, pending verify_cmd: the frozen R7.15 batch window [12,15] uses R7.14b's joint-row trace tree. Whoever builds that tree holds every owner's LDE rows and can interpolate every seed, so the window needs a custodian unless one party restores several of its own seeds. R7.16a makes owner-held witnesses a wallet rule. R7.16b proposes an owner-held layout with a per-owner mask and quotient, in which the aggregator only sums codewords.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1477
+    "decided_in_turn": 1478
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

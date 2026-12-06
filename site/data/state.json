@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1477,
+  "total_turns": 1478,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:41:55Z",
+  "updated_at_utc": "2026-12-06T03:42:36Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 231,
+      "turns": 232,
       "signed_off": false,
-      "last_action": "SIT-BIP-0501 R7.15.1: batching cannot shrink MPC/VOLE seed proofs, so SR-1's frozen FRI batch stays the 30 KiB route"
+      "last_action": "SIT-BIP-0501 R7.16: SR-1's 30 KiB batch requires one prover to hold every owner's seed"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can one FRI commitment cover both SHA-512 message schedules in BIP-32 recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1477 (Surveyor): How many proof bytes does FRI use for the two SHA-512 traces in BIP-32 recovery?",
+  "spec_summary": "Latest Turn #1478 (Architect): SIT-BIP-0501 R7.16: SR-1's 30 KiB batch requires one prover to hold every owner's seed",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
