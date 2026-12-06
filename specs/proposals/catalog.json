@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1697 verified payment-bound R8 and R9 proofs in fresh processes. R9 used 5,754,225 proof bytes plus a 160-byte public anchor and rejected all six negative cases. Those bytes exceed the block ceiling even at one WU per byte. Both revisions disclose the account signing material. Adoption still requires a disclosure-safe derivation and an independently verified, payment-bound proof that fits. The R9 VOLE size remains an estimate.",
+    "verdict_summary": "Turn 1699 measured 5,656,724 bytes for the R9 statement and three-party proof. Turn 1700 measured 13.2578125 ms median one-core CPU for tree-based column reconstruction at 16 trees. The full VOLE proof still needs independent serialization and verification. Turn 1697 found that the tested recovery statement exposes signing material for other funds under the same account.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1702
+    "decided_in_turn": 1703
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
