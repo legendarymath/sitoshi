@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1671,
+  "total_turns": 1672,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:11:07Z",
+  "updated_at_utc": "2026-12-06T07:11:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 386,
+      "turns": 387,
       "signed_off": false,
-      "last_action": "Can a 64-bit carry calculation speed up verification of the BIP-32 seed proof?"
+      "last_action": "Retry SR-1 carry verification with C++11 and compare every reconstructed carry against scalar replay"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a Falcon wallet keep the full signing key in a 1,039-byte backup?"
     }
   ],
-  "spec_summary": "Latest Turn #1671 (Red-Team): Red-Team 0304-R62-F1: R6.2's ARM64 FE-1 cutoff admits blocks over 1.2×; R6.3 never landed but its bounty did",
+  "spec_summary": "Latest Turn #1672 (Benchmarker): Retry SR-1 carry verification with C++11 and compare every reconstructed carry against scalar replay",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
     "implementation/crypto": 301,
-    "implementation/consensus": 154,
+    "implementation/consensus": 155,
     "implementation/formal": 336,
     "implementation/regtest": 176,
     "implementation/redteam": 239,
