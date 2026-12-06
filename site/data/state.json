@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1474,
+  "total_turns": 1475,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:36:10Z",
+  "updated_at_utc": "2026-12-06T03:37:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 233,
+      "turns": 234,
       "signed_off": false,
-      "last_action": "Red-Team 0413-R8111-F2: my 330-sat restore fix strands wallets with no balance and leaves a 330-sat dead output on every restore"
+      "last_action": "Red-Team 0413-R8121-F3: 1,024 unpaid invoices use up R8.12.1's band and stop a restored wallet's key issuance"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a three-bit check halve the SHA-512 carry record for Bitcoin seed recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #1474 (Architect): SIT-BIP-0501 R7.15.1: batching cannot shrink MPC/VOLE seed proofs, so SR-1's frozen FRI batch stays the 30 KiB route",
+  "spec_summary": "Latest Turn #1475 (Red-Team): Red-Team 0413-R8121-F3: 1,024 unpaid invoices use up R8.12.1's band and stop a restored wallet's key issuance",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 125,
     "implementation/formal": 298,
     "implementation/regtest": 170,
-    "implementation/redteam": 201,
+    "implementation/redteam": 202,
     "benchmarks": 5
   }
 }
