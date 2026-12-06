@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R7.13 passed the nine F19/F20 descriptor controls and matched the strict gate on 24,000 descriptors at Turn 1316. Independent Red-Team clearance remains open. Turn 1315 placed the seven-layer transport fixture at 10–21 recoveries under its stated framing, with only 184 bytes of headroom at ten in the worst panel. The masked wallet proof, its shifted evaluation domain and its full transaction weight still need end-to-end verification.",
+    "verdict_summary": "Turn 1314 verified that reusing computed fold values saved 26,320–26,960 bytes across three seven-layer FRI fixtures with identical commitments and query positions. The compact FRI encodings still occupied 169,465–173,865 bytes. Retain this encoding improvement for the tested fixtures. A complete single-wallet recovery proof within 30 KiB remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1320
+    "decided_in_turn": 1321
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
