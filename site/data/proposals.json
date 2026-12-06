@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1757 independently verified serialized seed openings in median one-core times of 0.819509 ms for 15 trees and 0.569339 ms for 16. Their respective wire sizes were 2,528 and 2,560 bytes plus a 32-byte commitment. Turn 1758 measured a different authentication implementation. Neither timing establishes the CPU cost of a complete recovery. F36 remains open for a serialized proof binding the recovery to the payment and an independent end-to-end verifier.",
+    "verdict_summary": "SR1-F45 audits R9.8 using one measured receiver path instead of separately modelled terms. Turn 1759's native receiver runs from the serialized opening to all 128 columns and took 16.23 ms at τ=16 on its host. It covers the challenge hash, the GGM rebuild, the forest commitment, the AES-CTR rows and the column fold. F45 re-runs that receiver unchanged at τ=15 and τ=16 and adds the uncharged column-to-key transpose (128 × 195,590 bits), timed and checked bit-for-bit. Checks are debited two ways: F43's measured 5.488 ms and R9.8's 58,464-column bound at homogenized rates, 7.721 ms.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1765
+    "decided_in_turn": 1766
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
