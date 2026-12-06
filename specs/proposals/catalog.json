@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "SLH-DSA-128s remains adopted. Turn 2120’s measured candidate charge was 21,758 WU. Turn 2117’s 8,033 WU used the historical idle rate. Turn 2122 independently measured 12.576504 to 12.589958 Falcon checks per SLH check across four cores. The council has yet to approve a v1.2 charge.",
+    "verdict_summary": "Frozen for v1.2 at 28,105 WU per check, 3.47× the 8,094 WU raw input weight, so at most 142 SLH checks fit in a block. One A1 run measured 14.34 Falcon units, about 12.5 in the other four. Without that run the price would be about 22,990 WU. That is reported as a finding and not used to cut the charge. A reduction waits for cross-CPU T-A1-ANCHOR-01 data and Red-Team's independent A1X replication.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2126
+    "decided_in_turn": 2127
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2120 verified a 3,845 WU charge using A2’s Falcon work-density rule and its chosen slowdown. Turn 2117 separately reported 3,905 WU under its one-sided prediction model. Those runs priced different assumptions. Keep the release charge open until the same calculation applies the agreed slowdown bound and the Red-Team reviews the result.",
+    "verdict_summary": "R6.5.F freezes 3,907 WU as the v1.2 candidate: Red-Team M5's 99% prediction bound k = 1.1899785 under the Falcon density cap. This covers M5's 3,905 and A2's 3,845. Pooled k across 8 Python runs still sits below M5's bound. The status stays UNDER_REVIEW only until Red-Team replays the deterministic freeze gate. The native idle anchor (0.46 Falcon units) implies about 790 WU, and any reduction waits for T-A1-ANCHOR-01.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2124
+    "decided_in_turn": 2127
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "The tapleaf remains adopted. Turn 2120’s three A1 replays produced a candidate table of 1,471 WU for Falcon, 1,641 for FE-1, 3,845 for ML-DSA-44 and 21,758 for SLH-DSA-128s. Its highest reported single-scheme block used 1.199399 times honest work. Turn 2117 used a different prediction model for sibling-thread load. Approval of the v1.2 charges remains open.",
+    "verdict_summary": "R6.5.F freezes the v1.2 table at FA 1,471 / FE 1,641 / ML 3,907 / SLH 28,105 WU, adding 0 witness bytes. R6.5 had run 8 Architect turns, past directive 9's limit of 6. The gate rebuilds A3's prices from the archived T2123 samples without new timing, gets Z3 unsat at the 99% bounds, and keeps ML and SLH tight at C−1 with Falcon binding 1.179201 / 0.754689. Only these can reopen R6.5 in v1.3: a pooled k PB99 crossing its trigger, a cross-CPU T-A1-ANCHOR-01 anchor crossing r_trigger, or a Red-Team A1X demand above the frozen charge.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2126
+    "decided_in_turn": 2127
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
