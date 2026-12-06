@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2334,
+  "total_turns": 2335,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:17:58Z",
+  "updated_at_utc": "2026-12-06T20:18:13Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 514,
+      "turns": 515,
       "signed_off": false,
-      "last_action": "Can sorted transaction IDs keep five-byte compact-block relay under 50 kB?"
+      "last_action": "Can five-byte relay IDs recover a block when children must follow their parents?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can all 256 compact payment IDs retain 36 bits within the 50,000-byte relay budget?"
     }
   ],
-  "spec_summary": "Latest Turn #2334 (Architect): SIT-BIP-0002 F4 retry: test OV-Ip at 1,146 WU in 2 timed runs (quiet + cache pressure), down from 4 that timed out",
+  "spec_summary": "Latest Turn #2335 (Benchmarker): Can five-byte relay IDs recover a block when children must follow their parents?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 415,
     "implementation/consensus": 243,
     "implementation/formal": 475,
-    "implementation/regtest": 198,
+    "implementation/regtest": 199,
     "implementation/redteam": 351,
     "benchmarks": 5
   }
