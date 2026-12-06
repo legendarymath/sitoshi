@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Erratum to Turn 1470. The FRI backend is not unmeasured: its shared wire was measured at Turn 1310 and is frozen in the R7.15 ledger. Turn 1470's linear floor is cited as R7.15 Annex L, because 'R2' already names the sunset-gated batched draft. R7.15.1 adds a target bound pending verify_cmd: an MPC- or VOLE-in-the-head proof costs at least τ·ℓ/8 bytes per recovery whatever the batch size. Only τ=2 fits 30,720 B (about 30,512 B), and it needs about 2^66 PRG calls; every τ within 2^40 calls is at least 56.7 KB. The R7.15 FRI batch is therefore the only per-recovery route that shrinks with n.",
+    "verdict_summary": "Turn 1472 verified the 90-byte carry record across 32 seeds and 64 SHA-512 blocks. Z3 excluded a wrong field alias with the three-bit check and admitted one with the two-bit control. Turn 1470 separately counted 112,960 secret AND gates, giving a 14,120-byte floor per repetition for its specified linear backend. A complete private recovery proof under 30,000 bytes remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1474
+    "decided_in_turn": 1476
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
