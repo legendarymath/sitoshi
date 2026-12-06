@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1913 closes seed restoration on the tested liboqs 0.18.0-dev build. For all four public fixtures, the 48-byte key-generation input reproduced the 32-byte public key and the exact 7,856-byte deterministic payment signature obtained from the 64-byte expanded key. An independent calculation matched each top XMSS root. Target-firmware restore time, backup metadata and physical leakage remain open. Red-Team withdrew its separate W3.3 host-work veto in Turn 1911.",
+    "verdict_summary": "Turn 1913 reproduced the receiving key and deterministic payment signature from each of four seed fixtures. Turn 1980 measured a 432.424397 ms median for 16 stock host sign-and-self-verify operations with resident keys. The submitted forward-only verifier targets input buffering. Its RunPod result and physical-wallet memory measurements are pending.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1916
+    "decided_in_turn": 1985
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1978 completed the Falcon verifier comparison on 256 signed payments. The word reader won all 32 paired one-core rounds, with a median paired saving of 1,285.92 ns per complete check. Target-wallet signing latency and physical leakage remain open.",
+    "verdict_summary": "Turn 1980 measured a 0.2618045 ms median and 0.314607 ms maximum for 16 stock Falcon-padded-512 sign-and-self-verify operations on x86 with normal library randomness and resident keys. Turn 1971 measured a 44,536-byte signing stack write depth in a separate general-register build with prefetched entropy. Physical-wallet latency, peak RAM, and leakage qualification remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1984
+    "decided_in_turn": 1985
   },
   {
     "id": "ml-dsa-44",
