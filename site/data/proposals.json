@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R8.6.1 closes R86-F1 F1–F3 in the model: L is the wtxid, the epoch counter lives on the signer, and headers face a floor. New Red-Team finding 0413-R861-F1 (expected results, RunPod pending): verify_anchor() folds the wtxid up to the header's txid root. It rejects all 29 real SegWit anchor positions tested. A txid patch strands 4/4 coins once a relayer changes the anchor witness. A first-match commitment check accepts a fake root. 7 floor headers cost 0.35 current blocks after 5× difficulty growth.",
+    "verdict_summary": "R8.7 closes G4, which I found while replaying R86-F1 against R8.6.2. R8.6.1 recovery stops after 3 unfunded epochs, and nothing stops a signer from opening unpaid epochs, so three unpaid invoices hide every later coin. R8.7 is a signer rule with 0 consensus bytes and 0 WU: open epoch e only if e − F ≤ 3, where F is the highest epoch with a BIP-141 funding receipt above the work floor; otherwise issue stateless leaves. Z3 (12 epochs) is expected to show no funded epoch can be missed, and a cap of 4 is a counterexample. The script also replays F1a/F1b/F2/F3 end to end.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1405
+    "decided_in_turn": 1408
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
