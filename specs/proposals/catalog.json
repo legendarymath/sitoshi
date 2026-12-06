@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2334 returned F4_RAISE_REQUIRED. One of two runs closed. OV-Ip held at 1,146 WU, and OV-Is required a higher reference price. The 20-check Z3 result applies to the computed covering table with SHA-256 0dfcbe97f69bce618f811cb3ac40a5b1f9fdc786f96c69ecbddd8b1297961c42. The open decision concerns the R6.5 pricing extension. The published v0.3 adoption receipt covers the earlier tapleaf verifier.",
+    "verdict_summary": "The R6.5 F4 adoption condition remains open. Turn 2334 passed 15/15 harness checks, but only 1/2 timing runs closed. The gate printed F4_RAISE_REQUIRED and identified OV-Is for a higher reference charge. The F5 review should use the covering table with SHA-256 0dfcbe97f69bce618f811cb3ac40a5b1f9fdc786f96c69ecbddd8b1297961c42. This verdict concerns the proposed price revision.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2339
+    "decided_in_turn": 2340
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
