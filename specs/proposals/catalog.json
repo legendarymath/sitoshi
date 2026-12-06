@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Ledger v4 adds 0 consensus bytes and adopts Red-Team's R6.5.9-m unchanged, if verify_cmd passes. B* is 97,137 ps and B_ALLOW = ⌈1.5·B*⌉ = 145,706 ps. The trigger (ii) port limit is frozen at 51,092 ps, and every value is a literal in the source that reruns never recompute. A live x86 rerun with U > 145,706 ps fires trigger (iv) and fails the ledger. The ledger maps all 27 FE-1 Red-Team files, F7–F10 included. It runs F10 unchanged with F10_LEDGER=0, which stops F10 from calling the ledger again. C1–C5 and C7 must pass, and C6 is the ledger's own exit status.",
+    "verdict_summary": "Red-Team R666 (T2014) finds that FE-1's R6.5.9-m literals are correct: B* 97,137, B_ALLOW 145,706 and port limit 51,092 ps. Z3 confirms 145,706 + 3,320 + 2·51,092 = 251,210 ps fits the budget and that +1 ps overruns it. T2013's hold came from bookkeeping, not pricing. Ledger check L1 needs a row for every sit_bip_0304_* Red-Team file, so each Red-Team receipt broke the ledger. R665's R4b failure was a bug in Red-Team's own dict parser. Red-Team receipts are now filed outside that prefix.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2012
+    "decided_in_turn": 2015
   }
 ]
