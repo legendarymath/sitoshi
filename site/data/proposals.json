@@ -503,8 +503,8 @@
     "sig_bytes": 3073567,
     "verify_ms_est": 500.0,
     "soft_fork": true,
-    "status": "UNDER_REVIEW",
-    "verdict_summary": "R10.5 replaces the 2,200,000 WU freeze, conditional on verify_cmd. R10.4's verify measured r_h 0.680595, above the 0.66 cap. Red-Team's R10.2-a remedy of 2,400,000 WU (cap 0.72) clears the cap but breaks Red-Team's own drift rule (headroom 0.0394 < spread 0.0567). R10.5 sets D' = grid_ceil(max(4M·r_max·1.05/1.2, 4M·(r_max + 1.5·spread)/1.2)) over all 8 archived r_h values, which gives 2,560,000 WU (cap 0.768). It reruns the r925 receiver panel 8 times with CPU-load telemetry and passes only if every r_h meets the cap, the 5% margin and the strict drift rule.",
+    "status": "ADOPTED",
+    "verdict_summary": "Holds only if verify_cmd passes, because the receipt exits 0 only on SR1_R105_RELEASED_REDTEAM_SIGNS_OFF_AT_2560000. Red-Team SR1-R105 runs R10.5 unchanged 3 times, giving 24 live r_h values plus the 8 archived ones, including the 0.680595 spike. All must pass at D' = 2,560,000 WU (cap 0.768): every R10.5 run READY with 8/8 panels usable, every r_h < 0.768, r_max × 1.05 ≤ 0.768, the strict drift rule, and an unchanged R10.5 source hash. The receipt also redoes the price, the 1-carrier-per-block result (n = 1..255, smallest charge 2,563,861 WU) and the Z3 cap lemmas with its own code.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2033
+    "decided_in_turn": 2039
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
