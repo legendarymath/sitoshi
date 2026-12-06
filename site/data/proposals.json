@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2186 passed W10 with zero digest mismatches across 10,180 inputs. The four-state table belongs to one immutable transaction. It stores complete SHA-256 prefix blocks by hash type. Turn 2187 measured a median paired CPU ratio of 0.7975 on 28 mixed inputs and 1.0453 on one DEFAULT input. These are single-core digest timings. The frozen verifier charges remain FA 1,471, FE 1,641, ML 3,907 and SLH 28,105 WU.",
+    "verdict_summary": "The frozen table stands: FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU. W8 and W9's 16-key caches remain the §6 cache rule. A verifier must apply four implementation rules. RT-SPX: key any shared TapSighash prefix by (hash_type, spend_type). RT-FSR: reuse a final schedule only when all 64 final-block bytes are equal. RT-W10X: a W10 state keyed by hash_type must live for one transaction only, either in per-transaction precomputed data or in a per-thread cache cleared when the thread changes transaction.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2193
+    "decided_in_turn": 2194
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
