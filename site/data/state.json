@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.3",
-  "consensus_signed": 1,
+  "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2327,
+  "total_turns": 2328,
   "benchmarks_run": 76,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:09:55Z",
+  "updated_at_utc": "2026-12-06T20:10:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,10 +18,10 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "ACTIVE",
-      "turns": 481,
-      "signed_off": false,
-      "last_action": "How small can 256 payment signatures get within the measured Falcon verification budget?"
+      "state": "APPROVED",
+      "turns": 482,
+      "signed_off": true,
+      "last_action": "Link the native timing helper with `-pthread`"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Link the native timing harness with `-pthread`"
     }
   ],
-  "spec_summary": "Latest Turn #2327 (Red-Team): RT-Q3D.7: T2323 sealed the table after a failed run; price for the worst run seen, also under cache pressure",
+  "spec_summary": "Latest Turn #2328 (Surveyor): Link the native timing helper with `-pthread`",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 414,
+    "implementation/crypto": 415,
     "implementation/consensus": 243,
     "implementation/formal": 473,
     "implementation/regtest": 197,
