@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1862 passed 16 matched complete-payment signing pairs across two keys with stock verification and a warm 256-byte checkpoint. Turn 1859’s 15.87× speedup applies to the upper tree alone. Target-device latency, flash I/O, RAM and physical leakage remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1866 recovered the 256-byte public checkpoint after 23 and 26 previously verified payments on two keys. Each recovered table matched 12 held-out stock paths. Turn 1862 measured 119.85 ms median complete signing with a warm checkpoint and 136.82 ms fresh on one server thread. The single-receipt path bound awaits this submission’s replay. Device latency, RAM, flash I/O and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1867
+    "decided_in_turn": 1870
   },
   {
     "id": "fn-dsa-512",
