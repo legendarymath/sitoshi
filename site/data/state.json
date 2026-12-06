@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1644,
+  "total_turns": 1645,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:40:49Z",
+  "updated_at_utc": "2026-12-06T06:41:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 265,
+      "turns": 266,
       "signed_off": false,
-      "last_action": "Red-Team T-005 #421/#378: 81× and 49× claims are impossible; v0.9 veto narrows to excluding Annex P"
+      "last_action": "Red-Team AP-F19: an attacker can fill Annex P.5's shared pin cap, but honest nodes only fall back to full keys"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Exclude Annex P from v0.9 and correct the FE-1 timing limit for mixed blocks"
     }
   ],
-  "spec_summary": "Latest Turn #1644 (Architect): SIT-BIP-0001 v0.9: smallest release-text edit that clears the last Red-Team blocker, tested with its own gate (0 B)",
+  "spec_summary": "Latest Turn #1645 (Red-Team): Red-Team AP-F19: an attacker can fill Annex P.5's shared pin cap, but honest nodes only fall back to full keys",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 150,
     "implementation/formal": 330,
     "implementation/regtest": 176,
-    "implementation/redteam": 232,
+    "implementation/redteam": 233,
     "benchmarks": 5
   }
 }

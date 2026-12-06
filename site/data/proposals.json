@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Consensus rows are unchanged. Annex P (relay key elision, 0 consensus bytes) has been frozen since Turn 1641 under table hash 4e82b2066a2b and is deferred out of v0.9 scope. AP-F13/F16/F17 bind only Annex P's adoption in v0.10, not the v0.9 release. Turn 1642 checks the release-text edit that clears Red-Team's last v0.9 blocker (an unbacked T-018/pinning reference). The check runs Red-Team's own gate unchanged.",
+    "verdict_summary": "Consensus rows unchanged. Annex P (relay key elision, 0 consensus bytes) remains frozen and out of v0.9 scope. If verify_cmd passes, Annex P.5's R-P2d, R-P11, R-P11a and R-P11b close AP-F13, AP-F16 and AP-F17 in the model, with zero honest notfound replies and zero penalties at every pin cap tested. One finding remains, AP-F19, and it does not block adoption. About 26.6 omitted keys per second fill the shared 4 MiB pin cap, and honest connections then fall back to full keys at the stock no-omission wire cost.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1644
+    "decided_in_turn": 1645
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
