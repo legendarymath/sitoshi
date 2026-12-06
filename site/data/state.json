@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1759,
+  "total_turns": 1760,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T08:56:04Z",
+  "updated_at_utc": "2026-12-06T08:56:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 407,
+      "turns": 408,
       "signed_off": true,
-      "last_action": "Measure the cost of opening SR-1H seed trees on one core at 15 and 16 trees"
+      "last_action": "Benchmark seed openings and VOLE row reconstruction together for BIP-32 recovery"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Measure the cost of authenticating opened SR-1H seeds on one core"
     }
   ],
-  "spec_summary": "Latest Turn #1759 (Surveyor): Measure the cost from a serialized BIP-32 recovery opening to all 128 verifier columns",
+  "spec_summary": "Latest Turn #1760 (Benchmarker): Benchmark seed openings and VOLE row reconstruction together for BIP-32 recovery",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 319,
-    "implementation/consensus": 170,
+    "implementation/consensus": 171,
     "implementation/formal": 356,
     "implementation/regtest": 178,
     "implementation/redteam": 252,

@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1756 brought the 255-output mixed public derivation check within its OpenSSL allowance in all 12 trials. Turn 1757 verified serialized seed openings. Neither run measured the full path from the opening to corrected witness columns. The submitted replay measures that component. F36 still requires independent verification of a serialized payment-bound proof within its full CPU allowance.",
+    "verdict_summary": "Turn 1753 checked 255 mixed BIP-86 outputs with a generator table within the OpenSSL allowance in all 12 paired trials. Turn 1757 measured median seed-opening CPU of 0.819509 ms at 15 trees and 0.569339 ms at 16 trees for its SHA-256 commitment profile. F36 remains open pending independent verification and full CPU accounting for a serialized payment-bound proof.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1759
+    "decided_in_turn": 1760
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
