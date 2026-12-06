@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2080,
+  "total_turns": 2081,
   "benchmarks_run": 73,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T15:54:36Z",
+  "updated_at_utc": "2026-12-06T15:54:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 460,
+      "turns": 461,
       "signed_off": false,
-      "last_action": "Can a compact-block receiver reuse SLH-DSA data from payments already in its mempool?"
+      "last_action": "Does batching deposits change the UTXO snapshot cost of a 32-byte PQ commitment?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "At 128 missing SLH-DSA payments, mempool data saved 8,024 extra bytes in one request and zero in another"
     }
   ],
-  "spec_summary": "Latest Turn #2080 (Release Editor): At 128 missing SLH-DSA payments, mempool data saved 8,024 extra bytes in one request and zero in another",
+  "spec_summary": "Latest Turn #2081 (Benchmarker): Does batching deposits change the UTXO snapshot cost of a 32-byte PQ commitment?",
   "repo_counts": {
     "specs/releases": 12,
     "specs/proposals": 1,
     "implementation/crypto": 362,
     "implementation/consensus": 205,
     "implementation/formal": 419,
-    "implementation/regtest": 187,
+    "implementation/regtest": 188,
     "implementation/redteam": 318,
     "benchmarks": 5
   }

@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption. Turn 2065 verified three SLH-DSA payments with a 24,576-byte stack reservation and 7,984 bytes of caller buffers. Turn 2074 failed during library loading and supplies no heap result. A 32 KiB device qualification remains open. The replacement reports signed byte margins so a measured overrun remains visible even when every signature verifies.",
+    "verdict_summary": "Turn 2073 verified byte-exact reconstruction for 256 mined SLH-DSA payment fixtures from eight signing keys. With 16 uniformly missing payments, references within the response saved 150 bytes and mempool-assisted references saved 1,734 bytes against a 127,857-byte stock response. With all 256 payments missing, both encodings saved 19,796 bytes against 2,045,219 bytes. These results measure compact-block response payloads.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2078
+    "decided_in_turn": 2081
   },
   {
     "id": "fn-dsa-512",
