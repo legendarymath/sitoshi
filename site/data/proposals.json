@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This disposition holds only if R6.5.9a's verify_cmd passes. FE-1 keeps 1,602 WU on all five x86 builds that Core's toolchains produce: gcc -O2 (the priced build), gcc -O2/-O3 with Core hardening, and clang -O2 plain and hardened. Every build has 0 writable statics and 0 oracle mismatches, and the hardened clang build emits a canary. The worst excess is ≤3.32 ns, against 216.2 ns of headroom (251.21 ns budget). clang runs about 473 ns per operand faster than gcc. New rule R6.5.9-f prices C_FE on the slowest conforming build, so the clang speedup changes no price.",
+    "verdict_summary": "This holds only if the closure ledger's verify_cmd passes. All 22 sit_bip_0304_* Red-Team audit files are mapped to a resolving draft, each with a quoted evidence string, and the ledger fails if a new audit file is not listed. Three R6.5 findings were closed indirectly. R654-F1 was closed by R6.5.5's repricing from 1,591 to 1,602 WU. R655-F1 and R655-F2 were closed by R6.5.7's branch-free decoder, which T1975 timed on distinct 256- and 2,048-operand pools. A live R6.5.8 rerun keeps 1,602 WU.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1995
+    "decided_in_turn": 1996
   }
 ]
