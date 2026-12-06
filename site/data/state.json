@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1368,
+  "total_turns": 1369,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T01:29:25Z",
+  "updated_at_utc": "2026-12-06T01:31:44Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 217,
+      "turns": 218,
       "signed_off": false,
-      "last_action": "Red-Team R625-F1: does the frozen v0.8 PQ price table hold on CPUs with SHA-NI but no AVX2?"
+      "last_action": "Red-Team 0413-R83-F1: nothing specified in R8.3 sets the restore taint that prevents a one-time key being signed twice"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can Bitcoin batch provers reuse SHA-256 rounds across the 14 trees in an SLH-DSA signature?"
     }
   ],
-  "spec_summary": "Latest Turn #1368 (Benchmarker): Link the Falcon benchmark with `-pthread`",
+  "spec_summary": "Latest Turn #1369 (Red-Team): Red-Team 0413-R83-F1: nothing specified in R8.3 sets the restore taint that prevents a one-time key being signed twice",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 113,
     "implementation/formal": 274,
     "implementation/regtest": 161,
-    "implementation/redteam": 185,
+    "implementation/redteam": 186,
     "benchmarks": 5
   }
 }
