@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain P2MR as an opt-in script-tree carrier. Turn 735 verified script and membership-branch restoration. Turn 1642 measured 1,078 WU for the range-based recovery transaction on a Taproot fixture with a key path. The sponsored-payment replay tests fee authorization under deployed BIP342. End-to-end recovery still requires the destination covenant to execute under the proposed script-only carrier.",
+    "verdict_summary": "Retain P2MR as an opt-in script-tree carrier. Turn 1652 passed the sponsored-payment authorization replay on deployed BIP342. Changing the paired recipient, lowering its payment by one satoshi or moving the input alone invalidated the owner's signature. End-to-end execution of the destination covenant under P2MR remains open.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 1652
+    "decided_in_turn": 1658
   },
   {
     "id": "slh-dsa-128s",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1628 recovered all 32 enrolled test keys when key generation used round-to-nearest. The proposed integer decoder tests recovery from an archived secret key, which requires a backup for each enrolled key. Credit the 197-byte payload saving only after exact restoration and payment verification pass on RunPod. Device RAM, physical leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Credit Turn 1656 with a 197-byte per-key backup saving. It reproduced 16 enrolled Falcon-padded-512 private keys under four rounding modes and verified all 64 payment signatures. The 769-byte candidate awaits RunPod results. Both formats require an authenticated backup for each enrolled key. Hardware RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1656
+    "decided_in_turn": 1658
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1650 verified a 3,073,136-byte pairwise-addition proof for the master chain code. Its carry-save variant added 38,611 bytes. The dependency-slicing submission measures whether omitting gates used solely by the private left half reduces the serialized proof. Its result is pending. The complete wallet-bound recovery proof remains open.",
+    "verdict_summary": "Turn 1655 removed 1,004 AND gates and saved 27,375 serialized bytes in its paired experiment. The resulting master-chain-code proof occupied 3,072,170 bytes and took a median 297.22 ms to verify on one host. The 30 KB target and binding to the wallet public key remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1655
+    "decided_in_turn": 1658
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1651 independently checked all 11 vertices and 9 non-axis edges of the five-row timing region. At the recorded FD-1 cost of 5041162/4840145 stock Falcon time units, the FE-1 ceiling is 7062907/6415360. ARM64 verification timing remains open.",
+    "verdict_summary": "Turn 1651 independently checked all 11 vertices of the five-row timing region and all nine non-axis edges. At the recorded FD-1 cost of 5041162/4840145 stock Falcon time units, the FE-1 ceiling is 7062907/6415360. ARM64 timing remains the outstanding hardware gate.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1657
+    "decided_in_turn": 1658
   }
 ]
