@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2186 matched all 10,180 reference digests with W10. Turn 2187 measured median cached-to-baseline CPU ratios of 0.798 for 28 mixed inputs, 0.733 for 112 mixed inputs, and 1.045 for one DEFAULT input. These measurements cover TapSighash computation on the tested CPU. The frozen verifier charges stand.",
+    "verdict_summary": "The Turn 2127 frozen table stands (FA 1,471 · FE 1,641 · ML 3,907 · SLH 28,105 WU). W10 passed at Turn 2186 with 0 digest mismatches over 10,180 inputs, at most 4 live block-boundary states (128 B versus RT-SPX's 3,136 B), and 34,841→23,061 compressions. W11 holds only if its verify_cmd passes. It reuses a message schedule only when the lookup key is the block's exact 64 bytes, with an LRU cap of 8 per thread (2,560 B). It targets Turn 2171's 34→19 and 130→67 expansions, and it closes RT-FSR by showing that (tapleaf, codesep) keys split consensus. All §6 rules add 0 consensus bytes.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2191
+    "decided_in_turn": 2192
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

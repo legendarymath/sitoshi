@@ -7,10 +7,10 @@
   "consensus_signed": 4,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2191,
+  "total_turns": 2192,
   "benchmarks_run": 74,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T17:44:05Z",
+  "updated_at_utc": "2026-12-06T17:44:50Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 377,
+      "turns": 378,
       "signed_off": true,
-      "last_action": "W10 fix: the N1 negative control had the wrong prediction rule. It predicted a mismatch whenever the founder's covered bytes differed from this input's, but…"
+      "last_action": "W11 fix: the N1 negative control never ran because the corpus gave every input its own random tapleaf. Half the transactions now share one leaf across their…"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can four 512-byte pages serve every SLH-DSA upper authentication path in one read?"
     }
   ],
-  "spec_summary": "Latest Turn #2191 (Benchmarker): How much of a 1,024-input WOTS+ witness can one Merkle multiproof remove?",
+  "spec_summary": "Latest Turn #2192 (Architect): W11 fix: the N1 negative control never ran because the corpus gave every input its own random tapleaf. Half the transactions now share one leaf across their…",
   "repo_counts": {
     "specs/releases": 13,
     "specs/proposals": 1,
