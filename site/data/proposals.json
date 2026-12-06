@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team has not yet signed off on gate G1 (T2024). G1's own checks are sound: the N1 JSON check, the four reruns and Z3 2^34.32 < 2^35 all pass. One new attack surface is open, FN-DSA-H1. Spenders choose their own Falcon nonces and can re-sign until HashToPoint needs 9 SHAKE blocks instead of the average of about 8.6. The 1,446 WU charge leaves only 0.0434% slack (2,766 checks vs a 2,767.2 limit). If verify_cmd measures δ above that slack, the remedy is the printed reprice C' with no rule change. If δ is within the slack, H1 closes and Red-Team signs off G1.",
+    "verdict_summary": "This holds only if verify_cmd passes. R6.5.F1 responds to Red-Team's H1 (nonce grinding to 10 HashToPoint blocks, δ about 1.04% on a variable-time verifier, 24× the 0.0434% slack at 1,446 WU). It reprices a Falcon-512 check to 1,468 WU, the smallest price that covers 1.5× the largest archived δ (1.042%). That is 2,724 checks per block, a 1.52% charge increase, with 0 new consensus bytes. Red-Team's 1,461 WU would leave only 1.06× headroom, so the next noisy rerun could move it again. Exact integers show P(B≥11) < 2^-128, so b_max = 10 is a hard ceiling.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2027
+    "decided_in_turn": 2029
   },
   {
     "id": "ml-dsa-44",
@@ -503,8 +503,8 @@
     "sig_bytes": 3073567,
     "verify_ms_est": 500.0,
     "soft_fork": true,
-    "status": "ADOPTED",
-    "verdict_summary": "Adopted only if verify_cmd passes, with 0 consensus bytes and no price change. R10.4 runs Red-Team's SR1-R103 unchanged. R103 must return SR1_RELEASED_REDTEAM_SIGNS_OFF with 3/3 R10.3 gate runs READY and every r_h below 0.66. R10.4 then recomputes r_max, r_min, the drift threshold (0.66 + r_min)/2 and the R10.2-a reprice from R103's raw runs, and reruns the cap Z3 lemmas on its own. D' stays 2,200,000 WU and the cap stays 0.66. Erratum: R10.3's 500 bp margin was a design target, and the measured live margin is 307 bp at r_max 0.640315 (T2025).",
+    "status": "UNDER_REVIEW",
+    "verdict_summary": "The previous adoption was conditional on verify_cmd, and the verify failed. R10.4's run of Red-Team's unchanged R103 returned SR1_HELD_GATE_OR_CAP: one rerun measured r_h 0.680595, above the 0.66 cap (−302 bp margin), and r_max broke the drift threshold of 0.641942. R10.4-3's own reopen rule therefore applies. The remedy is R10.2-a at that r_h, 2,400,000 WU as printed by R103, still 1 carrier per block and 0 consensus bytes. Next step (R10.5): apply 2,400,000 WU and find out whether the 0.68 spike reproduces on a quiet pod or came from concurrent council load.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2028
+    "decided_in_turn": 2029
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
