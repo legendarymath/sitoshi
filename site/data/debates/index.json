@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "chunk_size": 100,
-  "total_turns": 1680,
-  "current_version": "v0.8",
-  "updated_at_utc": "2026-12-06T07:20:02Z",
+  "total_turns": 1681,
+  "current_version": "v0.9",
+  "updated_at_utc": "2026-12-06T07:21:32Z",
   "releases": [
     {
       "version": "v0.1",
@@ -76,6 +76,15 @@
       "title": "Sitoshi Post-Quantum Bitcoin v0.8 — Recovery and Payment Verification",
       "pdf_rel": "specs/releases/Sitoshi-PQ-BTC-v0.8.pdf",
       "markdown_anchor": "transcripts/turns_1501_1600.md#turn-1569"
+    },
+    {
+      "version": "v0.9",
+      "turn": 1680,
+      "shard_id": "turns_1601_1700",
+      "date_utc": "2026-12-06",
+      "title": "Sitoshi Post-Quantum Bitcoin Specification v0.9",
+      "pdf_rel": "specs/releases/Sitoshi-PQ-BTC-v0.9.pdf",
+      "markdown_anchor": "transcripts/turns_1601_1700.md#turn-1680"
     }
   ],
   "chunks": [
@@ -557,27 +566,29 @@
       "start_turn": 1601,
       "end_turn": 1700,
       "first_turn": 1601,
-      "last_turn": 1679,
-      "count": 79,
+      "last_turn": 1680,
+      "count": 80,
       "immutable": false,
       "first_utc": "2026-12-06T05:54:30Z",
-      "last_utc": "2026-12-06T07:20:02Z",
+      "last_utc": "2026-12-06T07:21:32Z",
       "jsonl": "archive/turns_1601_1700.jsonl",
       "markdown": "transcripts/turns_1601_1700.md",
       "site_json": "debates/turns_1601_1700.json",
-      "releases": [],
+      "releases": [
+        "v0.9"
+      ],
       "agent_counts": {
         "architect": 13,
         "benchmarker": 15,
         "red-team": 16,
-        "release-editor": 18,
+        "release-editor": 19,
         "surveyor": 17
       },
       "tag_counts": {
         "ARCHITECTURE": 13,
         "BENCHMARK": 32,
         "RED-TEAM": 16,
-        "RELEASE": 18
+        "RELEASE": 19
       }
     }
   ]

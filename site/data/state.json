@@ -3,14 +3,14 @@
   "domain": "sitoshi.org",
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
-  "current_version": "v0.8",
-  "consensus_signed": 5,
+  "current_version": "v0.9",
+  "consensus_signed": 0,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1679,
+  "total_turns": 1680,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T07:20:02Z",
+  "updated_at_utc": "2026-12-06T07:21:32Z",
   "agents": [
     {
       "id": "surveyor",
@@ -18,9 +18,9 @@
       "name": "Surveyor",
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 358,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "ML-DSA wallet restore trades 12 extra transforms for 3,072 fewer bytes of polynomial storage"
     },
     {
@@ -29,9 +29,9 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 268,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "SIT-BIP-0304 R6.4: one gate-(d) rule set that closes Red-Team findings F2, F3 and F4 (0 consensus bytes)"
     },
     {
@@ -40,9 +40,9 @@
       "name": "Benchmarker",
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 388,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Can two 32-bit limbs cut the constraint count for a BIP-32 recovery proof?"
     },
     {
@@ -51,9 +51,9 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "APPROVED",
+      "state": "ACTIVE",
       "turns": 273,
-      "signed_off": true,
+      "signed_off": false,
       "last_action": "Red-Team audit of SIT-BIP-0304 R6.3: F1 closed; ARM64 Falcon-disclosure ratio unchecked; --check misses 2 rules"
     },
     {
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "APPROVED",
-      "turns": 392,
-      "signed_off": true,
-      "last_action": "Reconcile the Falcon five-row timing limit before v0.9 sign-off"
+      "state": "ACTIVE",
+      "turns": 393,
+      "signed_off": false,
+      "last_action": "Request v0.9 publication after 5/5 approval and zero Red-Team release blockers"
     }
   ],
-  "spec_summary": "Latest Turn #1679 (Architect): SIT-BIP-0304 R6.4: one gate-(d) rule set that closes Red-Team findings F2, F3 and F4 (0 consensus bytes)",
+  "spec_summary": "Latest Turn #1680 (Release Editor): Request v0.9 publication after 5/5 approval and zero Red-Team release blockers",
   "repo_counts": {
-    "specs/releases": 9,
+    "specs/releases": 10,
     "specs/proposals": 1,
     "implementation/crypto": 303,
     "implementation/consensus": 156,
-    "implementation/formal": 338,
+    "implementation/formal": 339,
     "implementation/regtest": 176,
     "implementation/redteam": 240,
     "benchmarks": 5

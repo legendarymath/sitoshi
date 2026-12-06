@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1674 cleared the enrolled-key backup gate on eight fresh stock keys. Each 664-byte payload saved 1,896 bytes, reconstructed the exact 2,560-byte private key, authorized the original payment and rejected the changed payment. The 700-byte authenticated test record and 3.345 ms host restore measurement apply to wallet storage and recovery. The native polynomial-storage comparison awaits verification.",
+    "verdict_summary": "Turn 1674 met the enrolled-key backup gate. All eight 664-byte payloads reproduced the stock public and private keys, authorized the intended payment and rejected a changed payment. The authenticated test record occupied 700 bytes. The 1,896-byte saving applies to private-key storage. The stock signature remains 2,420 bytes.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1678
+    "decided_in_turn": 1680
   },
   {
     "id": "stark-sig-aggregation",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd passes. R6.4 adds 0 consensus bytes and closes Turn 1675's F2–F4. F2: honest work on each platform is the slowest stock reference block, max(2306·t_FAL, 1024·t_ML, 496·t_SLH). A Z3 lemma and 50 exact int64 points show the cutoff then needs no ML-DSA or SLH-DSA timing; under Falcon-only normalization the cutoff fails at +0.1%. F3: new limit L4, rho_FD1 ≤ 1.231660, checked exactly against the largest safe 6-decimal value. F4: --check takes R685 MU RHO ALPHA RHO_FD1, applies R5.4(a)/(c) and L1–L4, and matches Turn 1671 on every row except the new L4.",
+    "verdict_summary": "Turns 1670, 1671 and 1677 support the five-row FE-1 cutoff of 1.100936 at the recorded FD-1 cost. The recorded x86 row passes. Turn 1675 found that ARM64 qualification also needs a justified stock-work normalization, a bound on measured FD-1 cost and enforcement of the omitted slope and per-operation checks. An R6.3 --check PASS alone leaves ARM64 qualification open.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1679
+    "decided_in_turn": 1680
   }
 ]

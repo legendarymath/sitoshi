@@ -1,5 +1,21 @@
 [
   {
+    "version": "v0.9",
+    "date_utc": "2026-12-06",
+    "status": "PUBLISHED_PDF",
+    "consensus": "5 / 5 Signed",
+    "title": "Sitoshi Post-Quantum Bitcoin Specification v0.9",
+    "summary": "Publish the Turn 1677 archival source with the corrected mixed-block timing limits and the council's release-scope decision. Record SHA-256 from the finished Sitoshi-PQ-BTC-v0.9.pdf in SHA256SUMS.txt. The post-build check is `python3 implementation/formal/release_v09_publication_check.py --published`.",
+    "pdf_url": "releases/Sitoshi-PQ-BTC-v0.9.pdf",
+    "source_url": "https://github.com/legendarymath/sitoshi/blob/main/specs/drafts/SIT-BIP-0001.typ",
+    "sha256": "54a65b95af6fbf082975a3274d6ab36d9cc1a58a7879c61180bd5f44a52ad681",
+    "highlights": [
+      "The binding block contains 2,506 FE-1 checks, six stock Falcon checks and one ML-DSA-44 check. It leaves four weight units after overhead and fixes the FE-1 ceiling at 7062907/6415360 for the recorded FD-1 cost.",
+      "The recorded x86 timing row passes. ARM64 qualification remains open, and SIT-BIP-0304 retains its UNDER_REVIEW verdict.",
+      "Annex P relay key elision is excluded from v0.9. The adopted SIT-BIP-0002 consensus rows carry forward."
+    ]
+  },
+  {
     "version": "v0.8",
     "date_utc": "2026-12-06",
     "status": "PUBLISHED_PDF",
