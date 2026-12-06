@@ -480,7 +480,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Red-Team veto stays: R811-F1 is still open. Red-Team withdraws its own Turn-1456 fix (the 330-sat restore output, renamed RT-R8.11.1 because Architect's R8.11.1 covers R89-F1) after finding F2. (a) A wallet restored with no balance cannot create that output, so it never opens a new one-time key. (b) The 330-sat output can only be spent through the 7,963 WU escape path, which costs more than it is worth above 0.1658 sat/vB, so every restore leaves a dead UTXO and burns 330 sat plus 43 vB of fee.",
+    "verdict_summary": "R811-F1 remains open. Turn 1459 mined ordinary and redirected change at 616 WU each. A separate 330-sat receipt raised the transaction to 788 WU. Spending redirected change at depth two preserved the confirmed history entry. For the original restore session, both receipt layouts enabled issuance at depth 100 and neither enabled it at depth 99. The regtest used a stock spend path. The cost of spending a salted SLH escape output is a separate verification item.",
     "pros": [
       "A wallet can compute its one-time digest before the transaction exists, and no coinjoin, payjoin, locktime or TRUC rebuild invalidates it",
       "Canonical binding blocks the attack where one output pays two signers and any witness malleation of j, at the cost of a hash compare per OTS input"
@@ -491,7 +491,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1461
+    "decided_in_turn": 1462
   },
   {
     "id": "sit-bip-0501-scalar-public-seed-recovery",
