@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1738 restored and stock-verified all 128 Falcon-padded-512 signatures in its integer relay experiment. Wire sizes ranged from 641 to 655 bytes, with a 649-byte median and a median paired saving of 7 bytes against unpadded stock encoding. These are relay sizes. The stock signature remains 666 bytes. Device peak RAM, physical leakage, target-CPU qualification and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1745 restored all 128 Falcon-padded-512 signatures byte for byte. The native codec used 639–654 relay bytes, with a 648-byte median and a median paired saving of 7 bytes over unpadded stock encoding. Median pinned-core times were 9.077 µs to encode and 7.216 µs to decode. The stock signature is 666 bytes. Target hardware qualification, device peak RAM, physical leakage and FN-DSA conformance remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1745
+    "decided_in_turn": 1748
   },
   {
     "id": "ml-dsa-44",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1743 verified a 195,590-bit private-inner-digest circuit against the 212,870-bit width limit. Turn 1744 measured 1.719239 ms for a resident fold on a different, quadratic private-digest circuit. That timing does not price R9.7. The submitted carry benchmark tests a lower-degree equation on R9.7's existing wires. F36 remains open pending independent verification of a serialized payment-bound proof and full verifier timing.",
+    "verdict_summary": "Turn 1743 measured 195,590 modeled witness bits for R9.7 with the inner digest private, within the 212,870-bit comparison budget. It checked 31,120 carry-column cases and rejected 96 of 96 carry mutations. The published timing budget was calibrated on degree-2 checks. F36 remains open pending a serialized payment-bound proof and a complete native verification time.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1746
+    "decided_in_turn": 1748
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
