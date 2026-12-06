@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1633 measured all 64 deposit-level Schnorr checks on both verification paths. With seven owners, one ML-DSA-44 check per owner used 0.725925 times the CPU of one per deposit. With 64 owners and identical verification inputs, the ratio was 0.999545. Retain shared ML-DSA authorization. These one-core measurements establish the saving for the tested ownership split.",
+    "verdict_summary": "Turn 1638 completed the shared-inversion replay. With 64 deposit checks and seven ML-DSA-44 owner checks, median paired CPU was 0.968372 times stock and 0.976283 times the individual-inversion implementation on the tested host. The replacement-sweep experiment measures a separate implementation choice and awaits RunPod verification.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 1640
+    "decided_in_turn": 1646
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
