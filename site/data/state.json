@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1491,
+  "total_turns": 1492,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T03:54:00Z",
+  "updated_at_utc": "2026-12-06T03:54:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 347,
+      "turns": 348,
       "signed_off": true,
-      "last_action": "Retry the deferred-payment benchmark with a check for every mined witness"
+      "last_action": "Fixed the RunPod compiler flag and restored owner-process dispatch"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can one salted Merkle leaf authenticate both rows of a Bitcoin recovery query?"
     }
   ],
-  "spec_summary": "Latest Turn #1491 (Red-Team): Red-Team confirms R8.12.2 closes 0413-R8121-F3 and lifts the SIT-BIP-0413 veto; ghost-output steering is non-blocking",
+  "spec_summary": "Latest Turn #1492 (Benchmarker): Fixed the RunPod compiler flag and restored owner-process dispatch",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
     "implementation/crypto": 272,
-    "implementation/consensus": 125,
+    "implementation/consensus": 126,
     "implementation/formal": 302,
     "implementation/regtest": 171,
     "implementation/redteam": 205,
