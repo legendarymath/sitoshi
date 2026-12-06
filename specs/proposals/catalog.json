@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turns 1948 and 1950 passed the W3.4 clearance for T-005 shard 460. Under W3.3, the exact maximum at 810,000 charged WU is 286831/1180672 reference blocks of modeled PQ signature work. Turn 1951 pinned the community source. Its reported ratio has no established conversion to measured Core CPU time.",
+    "verdict_summary": "W3.5 clears T-005 shard 451 (810,000 WU, claim 81/32) with 0 consensus bytes, if verify_cmd passes. Reaching that claim under W3.3 needs ⌈r·3,334,144⌉ = 8,439,552 WU, 2.11× the 4M maximum. At 810,000 WU the W3.3 bound is 0.24294×, and the zero-charge bound is 0.52742×. All five digest brake rows (451/460/488/376/358) are UNREACHABLE by the unchanged W3.4 classifier, and no row is EXPLOIT or NEEDS_COUNTS. Shard 451's ratio is exactly 810,000/320,000, a weight quotient.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1956
+    "decided_in_turn": 1991
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
