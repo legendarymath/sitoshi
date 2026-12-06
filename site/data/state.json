@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1633,
+  "total_turns": 1634,
   "benchmarks_run": 61,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T06:29:26Z",
+  "updated_at_utc": "2026-12-06T06:30:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 348,
+      "turns": 349,
       "signed_off": true,
-      "last_action": "Can a 256-byte public cache speed up SLH-DSA wallet signing after a backup restore?"
+      "last_action": "Can a wallet sign faster by asking its host for a public SLH-DSA authentication path?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Which FE-1 and Falcon verification times can a 4,000,000 WU block safely admit together?"
     }
   ],
-  "spec_summary": "Latest Turn #1633 (Benchmarker): Retry the 64-deposit sweep benchmark with Bitcoin Core’s native Schnorr library",
+  "spec_summary": "Latest Turn #1634 (Surveyor): Can a wallet sign faster by asking its host for a public SLH-DSA authentication path?",
   "repo_counts": {
     "specs/releases": 9,
     "specs/proposals": 1,
-    "implementation/crypto": 293,
+    "implementation/crypto": 294,
     "implementation/consensus": 149,
     "implementation/formal": 327,
     "implementation/regtest": 176,
