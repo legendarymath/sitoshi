@@ -1,43 +1,40 @@
 #!/usr/bin/env python3
-'''RT-Q3D: block-shaped native re-timing of SIT-BIP-0002 R6.5-Q5 charges.
+'''RT-Q3D.2: block-shaped native re-timing of SIT-BIP-0002 R6.5-Q5 and R6.5-E1 charges.
 
-Q5 (T2277) prices each small-signature candidate as C = ceil(1471 * r_hi * tau) where r_hi is a
-hot-loop native ratio over 8 keys. Its joint Z3 lemma uses the same r on the price side and the
-work side, so it is unsat by construction (proved below). This gate measures what the lemma
-cannot: real blocks filled to <= 4,000,000 WU at Q5's live charges, timed natively.
-
-Shapes (each input carries its own signature and message copy; order shuffled):
-  spread : floor(B/C_first) first-use inputs, each with its own key copy in distinct memory
-  dense  : 1 key disclosed + floor((B-C_first)/C_ref) references to it
-  rr     : m in [2,8] keys disclosed + references round-robin across them
-Baseline: 2,719-input all-Falcon spread block (the block behind the 1.179201x multiple).
-R = T_block / T_FA_spread (paired per round, median over rounds). R_adv = R * tau (grinding).
-Cap breaks if R_adv > (1.2/1.179201) * (1+noise); Q5.5's claim fails if R_adv > 1+noise.
-noise = max |T_FA_spread2/T_FA_spread - 1| over rounds (independent Falcon corpus).
-Fix RT-Q3D.1: C_fix = ceil(1471 * max(r_hi, rho_shapes) * tau), rho = per-verify block ratio.
-Exit 0 iff the harness is valid (all verifies pass, negatives reject, Z3 checks as expected).
-The verdict is reported, not used as the exit code.
+Why .2: the T2291 run printed src=q5_unavailable. Q5 was started after this process pinned itself
+to one core, and Q5 stdout begins with a non-JSON liboqs-python line, so json.loads failed and the
+gate fell back to the stale Q4 table with tau=1. Its 7 cap breaks priced Q4, not Q5.
+This version:
+  * takes Q5 frozen charges and tau (T2277) by AST-parsing the constants E1 already freezes
+    (no execution, no re-timing can move them); a live Q5 run only reports drift and r_hi;
+  * runs Q5 and E1 as subprocesses BEFORE pinning and parses the indented JSON block robustly;
+  * times every candidate at the Q5 charge and at the E1 (SMT-loaded) charge, plus ML-DSA-44 and
+    SLH-DSA-128s at frozen v1.2 charges, in spread / dense / rr blocks of <= 4,000,000 WU;
+  * prices the composed fix RT-Q3D.2:
+    C_ref = max(sig witness, Q5, E1, ceil(1471 * tau * max(r_hi, rho_block_max) * load_factor_E1)).
+Cap breaks if median R*tau > (1.2/1.179201)*(1+noise), R = block time / all-Falcon spread block time.
+Exit 0 iff the harness is valid; verdicts are reported, not used as the exit code.
 '''
-import ctypes as ct, json, math, os, random, statistics, subprocess, sys, tempfile, time, warnings
+import ast, ctypes as ct, hashlib, json, os, random, statistics, subprocess, sys, tempfile, time, warnings
 warnings.filterwarnings('ignore')
 from fractions import Fraction as Fr
 from pathlib import Path
 import oqs
 from z3 import Real, Solver, get_version_string
 
+NL = chr(10)
 ROOT = Path(__file__).resolve().parents[2]
 Q5 = ROOT / 'specs' / 'drafts' / 'sit_bip_0002_r6_5_q5_native_density_freeze.py'
+E1 = ROOT / 'specs' / 'drafts' / 'sit_bip_0002_r6_5_e1_smt_loaded_enablement_gate.py'
 B = 4_000_000
 FA, FA_W = 'Falcon-padded-512', 1471
 ML, ML_FIRST, ML_REF = 'ML-DSA-44', 3973, 3907
 SLH_W = 28105
 HONEST_FA = Fr(1179201, 1000000)
 R_CAP = Fr(6, 5) / HONEST_FA
+N_FA = B // FA_W
 ROUNDS = 5
-Q4_FIRST = {'MAYO-1': 1926, 'MAYO-2': 3171, 'MAYO-3': 3673}
-Q4_REF = {'MAYO-2': 812, 'OV-Ip': 1051, 'OV-Is': 1076, 'MAYO-1': 1600, 'OV-Ip-pkc-skc': 1859,
-          'OV-Ip-pkc': 1863, 'OV-Is-pkc-skc': 2069, 'OV-Is-pkc': 2075, 'QRUOV-1q127L3-aes': 2584,
-          'MAYO-3': 3407}
+LOAD_COEF = Fr(105, 100)
 
 NATIVE = r'''
 #include <oqs/oqs.h>
@@ -60,7 +57,7 @@ int64_t run_block(void *v, size_t n, void **pk, void **sg, const size_t *sl, voi
 
 def die(msg, extra=None):
     print(json.dumps({'harness_failure': msg, 'extra': extra}, default=str))
-    print('FAIL: RT-Q3D harness | ' + msg)
+    print('FAIL: RT-Q3D.2 harness | ' + msg)
     sys.exit(1)
 
 
@@ -87,6 +84,17 @@ def f(x, d=4):
     return None if x is None else round(float(x), d)
 
 
+def fr_or_none(x):
+    return None if x is None else Fr(str(x))
+
+
+def sha(p):
+    try:
+        return hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    except Exception:
+        return None
+
+
 def details(a):
     with oqs.Signature(a) as s:
         d = s.details
@@ -100,18 +108,33 @@ def slh_alg(en):
     return None
 
 
-def q5_table():
+def frozen_q5():
+    want = {'Q5_REF', 'Q5_FIRST', 'TAU_Q5'}
+    out = {}
     try:
-        p = subprocess.run([sys.executable, str(Q5)], cwd=str(ROOT), capture_output=True, text=True, timeout=300)
-        lines = p.stdout.strip().splitlines()
-        if lines and lines[-1].startswith(('PASS', 'FAIL')):
-            lines = lines[:-1]
-        rep = json.loads('\n'.join(lines))
-        if rep.get('table'):
-            return rep, 'q5_live_rc%d' % p.returncode
+        tree = ast.parse(E1.read_text(encoding='utf-8'))
+    except Exception:
+        return out
+    for node in tree.body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id in want):
+            out[node.targets[0].id] = ast.literal_eval(node.value)
+    return out
+
+
+def run_report(path, timeout=300):
+    try:
+        p = subprocess.run([sys.executable, str(path)], cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
     except Exception as e:
-        return None, 'q5_unavailable:%s' % str(e)[:60]
-    return None, 'q5_no_table'
+        return None, 'run_error:' + str(e)[:60], ''
+    lines = p.stdout.splitlines()
+    tail = lines[-1][:200] if lines else ''
+    try:
+        a = lines.index('{')
+        b = len(lines) - 1 - lines[::-1].index('}')
+        return json.loads(NL.join(lines[a:b + 1])), 'live_rc%d' % p.returncode, tail
+    except Exception as e:
+        return None, 'parse_error_rc%d:%s' % (p.returncode, str(e)[:60]), tail
 
 
 def build_lib(tmp):
@@ -209,7 +232,6 @@ def z3_checks():
 
 def main():
     T0 = time.time()
-    core = pin()
     en = set(oqs.get_enabled_sig_mechanisms())
     SLH = slh_alg(en)
     if FA not in en or ML not in en or SLH is None:
@@ -217,57 +239,72 @@ def main():
     taut, split = z3_checks()
     if taut != 'unsat' or split != 'sat':
         die('z3 premise', {'tautology': taut, 'split': split})
-    rep, src = q5_table()
-    rows = {}
-    if rep:
-        for r in rep['table']:
-            a = r['alg']
-            if a in en:
-                rh = r.get('r_hi_native_vs_falcon')
-                rows[a] = dict(cf=int(r['charge_first_q5_wu']), cr=int(r['charge_ref_q5_wu']),
-                               tau=Fr(str(r.get('tau', 1))), rhi=Fr(str(rh)) if rh is not None else None,
-                               wr=cs(int(r['sig_B'])) + int(r['sig_B']))
-    else:
-        for a, cr in Q4_REF.items():
-            if a in en:
-                sl, pl = details(a)
-                rows[a] = dict(cf=max(cs(sl) + sl + cs(pl) + pl, Q4_FIRST.get(a, 0)), cr=cr, tau=Fr(1), rhi=None, wr=cs(sl) + sl)
-    if not rows:
-        die('no candidate rows', src)
-    ml_r = Fr(str(rep['ml_over_fa_native_max'])) if rep and rep.get('ml_over_fa_native_max') else None
-    slh_r = Fr(str(rep['slh_over_fa_native_max'])) if rep and rep.get('slh_over_fa_native_max') else None
-    anchors = {ML: dict(cf=ML_FIRST, cr=ML_REF, tau=Fr(1), rhi=ml_r, wr=ML_REF, frozen=True),
-               SLH: dict(cf=SLH_W, cr=SLH_W, tau=Fr(1), rhi=slh_r, wr=SLH_W, frozen=True)}
+    fz = frozen_q5()
+    if set(fz) != {'Q5_REF', 'Q5_FIRST', 'TAU_Q5'}:
+        die('frozen Q5 constants not found in E1 source', sorted(fz))
+    q5rep, q5src, q5tail = run_report(Q5)
+    e1rep, e1src, e1tail = run_report(E1)
+    core = pin()
+    live = {r['alg']: r for r in (q5rep or {}).get('table', []) if isinstance(r, dict) and 'alg' in r}
+    drift = {a: [int(fz['Q5_REF'][a]), int(live[a]['charge_ref_q5_wu'])] for a in fz['Q5_REF']
+             if a in live and 'charge_ref_q5_wu' in live[a] and int(live[a]['charge_ref_q5_wu']) != int(fz['Q5_REF'][a])}
+    e1 = {}
+    for r in (e1rep or {}).get('table', []):
+        try:
+            e1[r['alg']] = dict(cf=int(r['charge_first_e1_wu']), cr=int(r['charge_ref_e1_wu']),
+                                lf=Fr(str(r['load_factor'])))
+        except Exception:
+            pass
+    cands = {}
+    for a, ref in fz['Q5_REF'].items():
+        if a not in en:
+            continue
+        sl, pl = details(a)
+        wf, wr = cs(sl) + sl + cs(pl) + pl, cs(sl) + sl
+        cr = max(int(ref), wr)
+        cf = max(wf, int(fz['Q5_FIRST'].get(a, 0)), cr)
+        sets = {'Q5': (cf, cr)}
+        if a in e1:
+            sets['E1'] = (max(e1[a]['cf'], wf, cr), max(e1[a]['cr'], wr))
+        cands[a] = dict(tau=Fr(str(fz['TAU_Q5'][a])), wf=wf, wr=wr,
+                        rhi=fr_or_none(live.get(a, {}).get('r_hi_native_vs_falcon')), sets=sets)
+    if not cands:
+        die('no Q5 candidate enabled in liboqs')
+    ml_r = fr_or_none((q5rep or {}).get('ml_over_fa_native_max'))
+    slh_r = fr_or_none((q5rep or {}).get('slh_over_fa_native_max'))
+    ml_k = fr_or_none((e1rep or {}).get('ml_k'))
+    slh_k = fr_or_none((e1rep or {}).get('slh_k'))
 
-    tmp = tempfile.mkdtemp(prefix='q3d_')
+    tmp = tempfile.mkdtemp(prefix='q3d2_')
     try:
         lib = build_lib(tmp)
     except Exception as e:
         die('native build failed: %s' % str(e)[:80])
-    handles = {}
-    blocks = []
+    handles, blocks, pair_blocks = {}, [], {}
     fa_pks, fa_bk = pool(FA, 8, 8, 1)
     fa2_pks, fa2_bk = pool(FA, 8, 8, 2)
     handles[FA] = lib.sig_new(FA.encode())
     fa_blocks = shapes('FA', FA, handles[FA], fa_pks, fa_bk, FA_W, FA_W, 10)
-    fa_ctrl = Block('FA', FA, 'spread_ctrl', handles[FA], fa2_pks, fa2_bk, B // FA_W, B // FA_W, lambda i: i, (B // FA_W) * FA_W, 13)
+    fa_ctrl = Block('FA', FA, 'spread_ctrl', handles[FA], fa2_pks, fa2_bk, N_FA, N_FA, lambda i: i, N_FA * FA_W, 13)
     blocks += fa_blocks + [fa_ctrl]
     fa_spread = fa_blocks[0]
-    cand_blocks = {}
-    allrows = dict(rows)
-    allrows.update(anchors)
-    for k, (a, r) in enumerate(allrows.items()):
-        nk, per = (2, 2) if a == SLH else (4, 8)
+    fa_same = {b.shape: b for b in fa_blocks}
+    jobs = [(a, 4, 8, sorted(set(c['sets'].values()))) for a, c in cands.items()]
+    jobs += [(ML, 4, 8, [(ML_FIRST, ML_REF)]), (SLH, 2, 2, [(SLH_W, SLH_W)])]
+    for k, (a, nk, per, pairs) in enumerate(jobs):
         pks, bk = pool(a, nk, per, 100 + k)
         handles[a] = lib.sig_new(a.encode())
         if not handles[a]:
             die('OQS_SIG_new failed: ' + a)
-        bl = shapes(a, a, handles[a], pks, bk, r['cf'], r['cr'], 1000 + 10 * k)
-        for b in bl:
-            if b.charged > B:
-                die('block over weight: %s/%s' % (a, b.shape))
-        cand_blocks[a] = bl
-        blocks += bl
+        for j, (cf, cr) in enumerate(pairs):
+            bl = shapes(a, a, handles[a], pks, bk, cf, cr, 1000 + 100 * k + 10 * j)
+            if not bl:
+                die('no block fits for %s at %d/%d' % (a, cf, cr))
+            for b in bl:
+                if b.charged > B:
+                    die('block over weight: %s/%s' % (a, b.shape))
+            pair_blocks[(a, cf, cr)] = bl
+            blocks += bl
     for b in blocks:
         b.run(lib)
     for rd in range(ROUNDS):
@@ -275,67 +312,106 @@ def main():
         random.Random(7000 + rd).shuffle(order)
         for b in order:
             b.t.append(b.run(lib))
-
-    ctrl = [Fr(c, s) for c, s in zip(fa_ctrl.t, fa_spread.t)]
-    noise = max(abs(x - 1) for x in ctrl)
-    fa_same = {b.shape: b for b in fa_blocks}
-    fa_per = [Fr(t, fa_spread.n) for t in fa_spread.t]
-    table, breaks_cap, breaks_q55 = [], [], []
-    for a, bl in cand_blocks.items():
-        r = allrows[a]
-        tau = r['tau']
-        shp, rhos = [], []
-        for b in bl:
-            R = statistics.median([Fr(t, s) for t, s in zip(b.t, fa_spread.t)])
-            Rs = statistics.median([Fr(t, s) for t, s in zip(b.t, fa_same[b.shape].t)])
-            rho = statistics.median([Fr(t, b.n) / fp for t, fp in zip(b.t, fa_per)])
-            Radv = R * tau
-            if Radv > R_CAP * (1 + noise):
-                v = 'BREAKS_1.2x_CAP'
-            elif Radv > 1 + noise:
-                v = 'EXCEEDS_ALL_FALCON'
-            else:
-                v = 'HOLDS'
-            if v == 'BREAKS_1.2x_CAP':
-                breaks_cap.append('%s/%s' % (a, b.shape))
-            if v != 'HOLDS':
-                breaks_q55.append('%s/%s' % (a, b.shape))
-            rhos.append(rho)
-            shp.append({'shape': b.shape, 'inputs': b.n, 'charged_wu': b.charged,
-                        'R_vs_fa_spread': f(R), 'R_vs_fa_same_shape': f(Rs), 'R_adv': f(Radv),
-                        'rho_per_verify': f(rho), 'verdict': v})
-        worst = max(rhos)
-        base = max([worst] + ([r['rhi']] if r['rhi'] is not None else []))
-        cfix = ceil_fr(FA_W * base * tau)
-        cref_fix = max(r['wr'], cfix)
-        table.append({'alg': a, 'frozen_v12': bool(r.get('frozen')), 'tau': f(tau),
-                      'r_hot_q5': f(r['rhi']), 'rho_block_max': f(worst),
-                      'block_over_hot': f(worst / r['rhi']) if r['rhi'] else None,
-                      'charge_first_q5': r['cf'], 'charge_ref_q5': r['cr'],
-                      'charge_ref_rtq3d1': max(r['cr'], cref_fix), 'raise_wu': max(0, cref_fix - r['cr']),
-                      'shapes': shp})
     for h in handles.values():
         lib.sig_free(h)
-    raised = sorted([(t['alg'], t['charge_ref_q5'], t['charge_ref_rtq3d1']) for t in table if t['raise_wu'] > 0])
-    if breaks_cap:
-        verdict = 'RTQ3D_BREAKS_CAP'
-    elif breaks_q55:
-        verdict = 'RTQ3D_Q55_CLAIM_FAILS_CAP_HOLDS'
-    else:
-        verdict = 'RTQ3D_Q5_HOLDS_BLOCK_SHAPED'
-    report = {'gate': 'RT-Q3D (block-shaped native re-timing of R6.5-Q5)', 'charges_source': src,
-              'pinned_cpu': core, 'rounds': ROUNDS, 'R_cap': f(R_CAP, 6),
+
+    noise = max(abs(Fr(c, s) - 1) for c, s in zip(fa_ctrl.t, fa_spread.t))
+    fa_per = [Fr(t, fa_spread.n) for t in fa_spread.t]
+
+    def judge(b, tau):
+        R = statistics.median([Fr(t, s) for t, s in zip(b.t, fa_spread.t)])
+        Rs = statistics.median([Fr(t, s) for t, s in zip(b.t, fa_same[b.shape].t)])
+        rho = statistics.median([Fr(t, b.n) / fp for t, fp in zip(b.t, fa_per)])
+        Radv = R * tau
+        if Radv > R_CAP * (1 + noise):
+            v = 'BREAKS_1.2x_CAP'
+        elif Radv > 1 + noise:
+            v = 'EXCEEDS_ALL_FALCON'
+        else:
+            v = 'HOLDS'
+        return ({'shape': b.shape, 'inputs': b.n, 'charged_wu': b.charged, 'R_vs_fa_spread': f(R),
+                 'R_vs_fa_same_shape': f(Rs), 'R_adv': f(Radv), 'rho_per_verify': f(rho), 'verdict': v}, rho, v)
+
+    sets_out = {s: {'breaks_cap': [], 'exceeds_all_falcon': []} for s in ('Q5', 'E1', 'FROZEN_V12')}
+    table = []
+    for a, c in cands.items():
+        by_set, rhos = {}, []
+        for sname, (cf, cr) in c['sets'].items():
+            shp = []
+            for b in pair_blocks[(a, cf, cr)]:
+                d, rho, v = judge(b, c['tau'])
+                rhos.append(rho)
+                shp.append(d)
+                tag = '%s/%s' % (a, b.shape)
+                if v == 'BREAKS_1.2x_CAP':
+                    sets_out[sname]['breaks_cap'].append(tag)
+                if v != 'HOLDS':
+                    sets_out[sname]['exceeds_all_falcon'].append(tag)
+            by_set[sname] = {'charge_first_wu': cf, 'charge_ref_wu': cr, 'shapes': shp}
+        rho_max = max(rhos)
+        base = max([rho_max] + ([c['rhi']] if c['rhi'] is not None else []))
+        lf = e1[a]['lf'] if a in e1 else Fr(1)
+        cfix = ceil_fr(FA_W * base * c['tau'] * lf)
+        cr_fix = max([c['wr'], cfix] + [p[1] for p in c['sets'].values()])
+        cf_fix = max([c['wf'], cr_fix] + [p[0] for p in c['sets'].values()])
+        pred = Fr(B // cr_fix) * base * c['tau'] * lf / N_FA
+        if pred > Fr(B, FA_W * N_FA):
+            die('fix charge self-check failed: ' + a, f(pred, 6))
+        table.append({'alg': a, 'tau_q5': f(c['tau']), 'r_hot_q5_live': f(c['rhi']), 'rho_block_max': f(rho_max),
+                      'block_over_hot': f(rho_max / c['rhi']) if c['rhi'] else None,
+                      'load_factor_e1': f(lf), 'charge_first_q5_wu': c['sets']['Q5'][0],
+                      'charge_ref_q5_wu': c['sets']['Q5'][1],
+                      'charge_ref_e1_wu': c['sets']['E1'][1] if 'E1' in c['sets'] else None,
+                      'charge_ref_rtq3d2_wu': cr_fix, 'charge_first_rtq3d2_wu': cf_fix,
+                      'pred_multiple_vs_all_falcon_at_fix': f(pred, 6), 'by_set': by_set})
+    anchors = []
+    for a, cf, cr, rl, kk in ((ML, ML_FIRST, ML_REF, ml_r, ml_k), (SLH, SLH_W, SLH_W, slh_r, slh_k)):
+        shp, rhos = [], []
+        for b in pair_blocks[(a, cf, cr)]:
+            d, rho, v = judge(b, Fr(1))
+            rhos.append(rho)
+            shp.append(d)
+            tag = '%s/%s' % (a, b.shape)
+            if v == 'BREAKS_1.2x_CAP':
+                sets_out['FROZEN_V12']['breaks_cap'].append(tag)
+            if v != 'HOLDS':
+                sets_out['FROZEN_V12']['exceeds_all_falcon'].append(tag)
+        rho_max = max(rhos)
+        base = max([rho_max] + ([rl] if rl is not None else []))
+        lf = 1 + LOAD_COEF * (kk - 1) if (kk is not None and kk > 1) else Fr(1)
+        need = ceil_fr(FA_W * base * lf)
+        anchors.append({'alg': a, 'frozen_ref_wu': cr, 'rho_block_max': f(rho_max), 'r_hot_q5_live': f(rl),
+                        'k_e1': f(kk), 'need_wu_rtq3d2': need, 'frozen_covers': cr >= need, 'shapes': shp})
+
+    status = {}
+    for s, v in sets_out.items():
+        if s == 'E1' and not e1:
+            status[s] = 'NOT_RUN'
+        else:
+            status[s] = 'BREAKS_CAP' if v['breaks_cap'] else ('EXCEEDS_ALL_FALCON' if v['exceeds_all_falcon'] else 'HOLDS')
+    frozen_short = [x['alg'] for x in anchors if not x['frozen_covers']]
+    raises = sorted((t['alg'], t['charge_ref_q5_wu'], t['charge_ref_e1_wu'], t['charge_ref_rtq3d2_wu']) for t in table
+                    if t['charge_ref_rtq3d2_wu'] > max(t['charge_ref_q5_wu'], t['charge_ref_e1_wu'] or 0))
+    pareto_ref = sorted((t['charge_ref_rtq3d2_wu'], t['alg']) for t in table if t['charge_ref_rtq3d2_wu'] < ML_REF)
+    pareto_first = sorted((t['charge_first_rtq3d2_wu'], t['alg']) for t in table if t['charge_first_rtq3d2_wu'] < ML_REF)
+    verdict = 'RTQ3D2 ' + ' '.join('%s:%s' % (k, v) for k, v in status.items())
+    report = {'gate': 'RT-Q3D.2 (block-shaped native re-timing of R6.5-Q5 and R6.5-E1)',
+              't2291_note': 'T2291 priced stale Q4 charges with tau=1 (Q5 JSON parse failed after pinning); its breaks are not Q5 evidence.',
+              'charges_source': {'q5_frozen': 'ast:E1 constants', 'q5_live': q5src, 'q5_tail': q5tail,
+                                 'e1_live': e1src, 'e1_tail': e1tail, 'q5_sha16': sha(Q5), 'e1_sha16': sha(E1)},
+              'q5_live_vs_frozen_ref_drift': drift, 'pinned_cpu': core, 'rounds': ROUNDS, 'R_cap': f(R_CAP, 6),
               'fa_spread_block_ms_median': round(statistics.median(fa_spread.t) / 1e6, 3),
-              'fa_dense_over_spread': f(statistics.median([Fr(d, s) for d, s in zip(fa_same['dense'].t, fa_spread.t)])),
               'falcon_ctrl_noise': f(noise),
               'z3': {'q5_lemma_same_ratio': taut, 'split_price_work_ratio': split, 'version': get_version_string()},
-              'table': table, 'breaks_cap': breaks_cap, 'exceeds_all_falcon': breaks_q55,
-              'rtq3d1_raises': raised, 'verdict': verdict,
-              'scope': 'One host, one pinned core, liboqs via compiled C. Key copies are byte copies of 2-8 real keys in distinct memory; signatures honest, adversarial grind applied via Q5 tau. ML-DSA/SLH-DSA use tau=1 and frozen v1.2 charges. Not a Core acceptance test. Cross-CPU via T-Q3D-NATIVE-XCPU.',
+              'status_by_charge_set': status, 'sets': sets_out, 'table': table, 'anchors_v12': anchors,
+              'frozen_v12_short': frozen_short, 'rtq3d2_raises_q5_e1_fix': raises,
+              'pareto_ref_after_fix': pareto_ref, 'pareto_first_after_fix': pareto_first, 'verdict': verdict,
+              'scope': 'One host, one pinned core, liboqs via compiled C. Key copies are byte copies of 2-8 real keys in distinct memory; signatures honest; grind applied via frozen Q5 tau; E1 load factor applied only in the fix rule. Not a Core acceptance test.',
               'runtime_s': round(time.time() - T0, 2)}
     print(json.dumps(report, indent=1, default=str))
-    print('RECEIPT: RT-Q3D | %s | src %s | cap-breaks %d %s | over-all-Falcon %d | RT-Q3D.1 raises %s | noise %.4f | z3 lemma %s split %s' % (
-        verdict, src, len(breaks_cap), breaks_cap[:6], len(breaks_q55), raised[:6], float(noise), taut, split))
+    print('RECEIPT: RT-Q3D.2 | %s | q5 %s e1 %s | Q5 breaks %s | E1 breaks %s | v12 short %s | raises %s | pareto ref %s | noise %.4f | z3 %s/%s' % (
+        verdict, q5src, e1src, sets_out['Q5']['breaks_cap'][:8], sets_out['E1']['breaks_cap'][:8], frozen_short,
+        raises[:10], pareto_ref[:10], float(noise), taut, split))
 
 
 if __name__ == '__main__':

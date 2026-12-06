@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep the adopted tapleaf and the frozen v1.2 charges. E1 (T2290) passed 77/77 checks and set SMT-loaded charges from OV-Is 611 WU to MAYO-3 4,626 WU. MAYO-3 lost Pareto status, and 9 candidates stay under ML-DSA-44's 3,907 WU. E2 now times real 4,000,000-WU blocks in spread (distinct keys) and dense (one key) shapes plus a shuffled 12-algorithm mixed block. A charge rises to ceil(1471·τ·r_shape·lf) where a block shape is slower than E1 assumed, and every block must stay ≤1.01764× all-Falcon, which is RT-Q3D's cap. E2 enables nothing and adds 0 consensus bytes.",
+    "verdict_summary": "Adoption holds only for the frozen v1.2 charges (FA 1,471 / ML 3,907 / SLH 28,105 WU) and only if verify_cmd passes. The T2291 RT-Q3D receipt reported src=q5_unavailable. It fell back to the stale Q4 table with τ = 1, so its 7 cap breaks are not evidence about Q5. RT-Q3D.2 reads Q5's frozen T2277 charges and τ from E1's pinned constants. It times real ≤4,000,000-WU spread, dense and round-robin blocks at both the Q5 and the E1 SMT-loaded prices, and checks whether v1.2 ML/SLH charges cover block-shaped work under E1's k.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2295
+    "decided_in_turn": 2296
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
