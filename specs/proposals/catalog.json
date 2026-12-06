@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte consensus signature. Turn 1799 passed the table-free relay restoration gate covering all 81 legal hint counts and 64 fresh stock signatures. Relays can implement that decoder without the earlier 4,653,992-byte shared lookup table. Turn 1784's timing ratio applies to the earlier decoder.",
+    "verdict_summary": "Retain the stock 2,420-byte signature. In Turn 1920, independent reconstruction from each of four public 32-byte seeds matched the 1,312-byte public key and 2,560-byte expanded signing key from liboqs. Each restored signing key produced a payment signature accepted under the original public key. The test covers raw key material on the measured build. Device latency, physical leakage and wallet backup metadata remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1808
+    "decided_in_turn": 1925
   },
   {
     "id": "stark-sig-aggregation",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "This verdict holds only if verify_cmd passes. R6.5.3 has been resubmitted after Turn 1918's file failed to reach the pod. It adopts Red-Team's 0304-R652-F1 demand with 0 consensus bytes and leaves C_FE, ALPHA_PUB and C_STAR_BAND_PUB unchanged. Each trial must report r_FE(L) for every length from 685 to 874 B and must include ENC_MAX_OP = 3,585 B. The gate derives α from that profile and ignores the α the trial reports. A Z3 lemma checks the bracket bound used for gaps: unsat with monotone work, sat without it.",
+    "verdict_summary": "R6.5.3 proposes deriving the FE-1 work slope from measurements through ENC_MAX_OP. Both Turn 1918 verification attempts failed before execution because the command addressed a missing script path. Closure of 0304-R652-F1 awaits a passing full-range profile check. FE-1 remains outside the public v0.9 specification.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,6 +543,6 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1924
+    "decided_in_turn": 1925
   }
 ]
