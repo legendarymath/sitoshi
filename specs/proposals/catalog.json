@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain standard ML-DSA-44 framing. Turn 945 found a 2,387-byte minimum worst-case unframed signature when the prefix stays fixed and the codec must represent every syntactically valid hint pattern. Turn 940’s Rice cap is already within 5 bytes of that limit. On 32 real signatures, ranking saved a median 41 framed bytes and added a paired median 357,706.5 ns in Python/liboqs. Close hint-only compression as a route to the sub-666-byte target.",
+    "verdict_summary": "Retain standard ML-DSA-44 framing. In the completed ML-DSA portion of Turn 1529, both disposable payments signed and verified at 65,536 B, the smallest tested Linux thread stack that passed with either buffer placement. With the 6,324 B of wallet buffers on the stack, the 32,768 B probe hit the guard during signing. Physical-device peak RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 951
+    "decided_in_turn": 1536
   },
   {
     "id": "stark-sig-aggregation",
