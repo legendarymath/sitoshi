@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1557's labeled Falcon-padded-512 row measured a 1,947-byte shared caller arena against 2,844 bytes with separate buffers. Its shared-layout median was 237,290.5 ns over 16 Linux requests. Physical-device peak RAM, leakage and FN-DSA conformance remain open.",
+    "verdict_summary": "Turn 1554 verified R6.28.3 on 64 Falcon signatures. Each committed row accepted all 64 in its assigned encoding and zero in either other encoding. The native decode timing gave a 1,615 WU rANS estimate and excluded canonical re-encoding. Stock Falcon retains its 1,446 WU charge. Both alternative codec rows remain unregistered.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1560
+    "decided_in_turn": 1561
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 2,420-byte standard signature for v0.8. Turn 1557 measured 4,980 caller-owned key and signature bytes with buffer sharing, saving 1,312 bytes across signing and self-verification. The small-table codec is an experimental encoding under the existing row-admission rules. Its RunPod replay and verification charge remain open.",
+    "verdict_summary": "Retain stock ML-DSA-44. Turn 1556 verified that 51 bytes suffice for every syntactically valid hint and 50 fixed bytes do not. Its variable-length ranked replay saved 42,820 bytes across 1,024 first-use witnesses. Median panel time rose from 18.984 ms for stock to 41.044 ms for the ranked path. The codec remains experimental.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 1560
+    "decided_in_turn": 1561
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Record the completed R6.28.3 and R6.28.2-F1 results. Turn 1554 accepted 64 of 64 Falcon signatures per matching row and zero cross-row forms. Its 1,615 WU rANS estimate covered native decoding and excluded native canonical re-encoding. Turn 1555 completed same-payment SQIsign re-signing on all 48 keys, with 1,597 attempts in total and a maximum of 117. SQIsign and the experimental codecs remain unregistered for v0.8.",
+    "verdict_summary": "Retain the adopted rows. Turn 1555 tested 153,600 single-bit SQIsign mutations on 48 fresh keys. Zero flips outside the five-bit mask verified. All 48 same-digest payments reached a qualifying signature, with 33.27 attempts on average and an observed maximum of 117. The reported p99 of 151 was modeled. Mask completeness across implementations remains open and SQIsign stays unregistered for v0.8.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1560
+    "decided_in_turn": 1561
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
