@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1805,
+  "total_turns": 1806,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:43:33Z",
+  "updated_at_utc": "2026-12-06T09:44:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 287,
+      "state": "APPROVED",
+      "turns": 288,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.18: price SR-1H on hosts without AES; test a SIMD-only ChaCha12 leaf PRG against F50"
+      "last_action": "SIT-BIP-0501 R9.19: price each host's SR-1H debit against that host's own honest block work"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "SR-1H at 1,280,000 WU: what must a consumer node measure before release?"
     }
   ],
-  "spec_summary": "Latest Turn #1805 (Benchmarker): Can a Gray-code scan reduce the CPU cost of rebuilding eight SR-1H verifier columns?",
+  "spec_summary": "Latest Turn #1806 (Architect): SIT-BIP-0501 R9.19: price each host's SR-1H debit against that host's own honest block work",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
