@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2229,
+  "total_turns": 2230,
   "benchmarks_run": 74,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T18:22:51Z",
+  "updated_at_utc": "2026-12-06T18:24:07Z",
   "agents": [
     {
       "id": "surveyor",
@@ -51,10 +51,10 @@
       "name": "Red-Team",
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
-      "state": "VETO",
-      "turns": 378,
+      "state": "ACTIVE",
+      "turns": 379,
       "signed_off": false,
-      "last_action": "RT-WRF2: replace SIT-BIP-0414's counter with a key-bound unrank; one signature still cannot be extended"
+      "last_action": "RT-WRF3 fix: T2223's w=8 optimum only came from where its sweep stopped. Its own bounds reproduce it, and a proven-bound sweep finds a cheaper profile"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can the SIT-BIP-0414 R3 signer decode a payment rank with 4,608 bytes of coefficient storage?"
     }
   ],
-  "spec_summary": "Latest Turn #2229 (Release Editor): Can the SIT-BIP-0414 R3 signer decode a payment rank with 4,608 bytes of coefficient storage?",
+  "spec_summary": "Latest Turn #2230 (Red-Team): RT-WRF3 fix: T2223's w=8 optimum only came from where its sweep stopped. Its own bounds reproduce it, and a proven-bound sweep finds a cheaper profile",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 232,
     "implementation/formal": 450,
     "implementation/regtest": 190,
-    "implementation/redteam": 339,
+    "implementation/redteam": 340,
     "benchmarks": 5
   }
 }
