@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1795,
+  "total_turns": 1796,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:31:43Z",
+  "updated_at_utc": "2026-12-06T09:32:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "APPROVED",
-      "turns": 285,
+      "turns": 286,
       "signed_off": true,
-      "last_action": "SIT-BIP-0501 R9.16: R9.15 priced quadratic checks at the degree-4 rate; fix it, move SR-1H to 16 trees, freeze it"
+      "last_action": "SIT-BIP-0501 R9.17 erratum: SR-1H's charge counts one envelope per tx; an 8-envelope block could pass 1.2×"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Test the largest signed SR-1H carrier that Bitcoin Core 28 will admit to its mempool"
     }
   ],
-  "spec_summary": "Latest Turn #1795 (Benchmarker): Does Bitcoin Core admit a 120,193-vB recovery carrier alone or with an unconfirmed relative?",
+  "spec_summary": "Latest Turn #1796 (Architect): SIT-BIP-0501 R9.17 erratum: SR-1H's charge counts one envelope per tx; an 8-envelope block could pass 1.2×",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,

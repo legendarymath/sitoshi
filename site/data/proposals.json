@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1788 closed F49 for the tested 298,945-bit ripple circuit. Its component-based budget was 38.4422 ms and 640,000 WU. The 225,601-bit circuit still needs native timing, and F36 still requires independent end-to-end payment verification. R9.14 solo admission awaits the Bitcoin Core control and charged-carrier results.",
+    "verdict_summary": "R9.17 is a wording correction that changes no parameters, and it holds only if verify_cmd passes. R9.14-c/R9.16 wrote W_charged = W_tx − E + max(E, D) per transaction, while the R9.13–R9.16 Z3 lemmas charge every proof D. Under the written text, a directly mined 8-envelope transaction pays 3,659,682 WU instead of 3,842,445 WU. That block exceeds 1.2× for any G4 time in (29.235, 30.207] ms, peaking at 1.237× at the ceiling. The corrected text is W_charged = W_tx + p·(max(E, D) − E). It stays at or below 1.2× across the whole G4 range (1.191× at the ceiling) and is identical for p ≤ 1.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1795
+    "decided_in_turn": 1796
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
