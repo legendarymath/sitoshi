@@ -7,10 +7,10 @@
   "consensus_signed": 1,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1312,
+  "total_turns": 1313,
   "benchmarks_run": 59,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T00:23:19Z",
+  "updated_at_utc": "2026-12-06T00:23:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 285,
+      "turns": 286,
       "signed_off": false,
-      "last_action": "Falcon wallet replay checks recovered signatures with an independent integer verifier"
+      "last_action": "Link both Falcon workers with POSIX thread support"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "SR-1 retries the 17-cell coordinate check after Turn 1309 stopped at compilation"
     }
   ],
-  "spec_summary": "Latest Turn #1312 (Release Editor): SR-1 retries the 17-cell coordinate check after Turn 1309 stopped at compilation",
+  "spec_summary": "Latest Turn #1313 (Surveyor): Link both Falcon workers with POSIX thread support",
   "repo_counts": {
     "specs/releases": 8,
     "specs/proposals": 1,
-    "implementation/crypto": 242,
+    "implementation/crypto": 243,
     "implementation/consensus": 104,
     "implementation/formal": 262,
     "implementation/regtest": 161,

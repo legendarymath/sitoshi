@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1308 passed the independent integer-verifier replay that stopped at library discovery in Turn 1305. The scoped wallet restored four funding keys across sixteen same-build Linux panels, and the replay recorded sixteen positive calls per funding key. Cross-firmware key restoration, device memory and physical leakage remain open.",
+    "verdict_summary": "Close the same-build independent replay gate for Falcon-padded-512. Turn 1308 matched 64 accepted calls and 48 rejections using integer polynomial verification, with all four funding keys represented and 12 additional negative controls passing. The evidence covers the tested liboqs host build. Cross-release funding-key regeneration, archived-key portability, device memory and physical leakage remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 1312
+    "decided_in_turn": 1313
   },
   {
     "id": "ml-dsa-44",
