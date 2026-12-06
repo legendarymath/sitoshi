@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retire 7,976 WU as a release candidate. Turn 2125 independently measured SLH at 12.719059 Falcon checks with a warm cache and 12.718119 in its cache-eviction arm. Its gate required 21,996 WU. Turn 2123 produced a 28,105 WU candidate under a different prediction model. Keep the Red-Team gate open pending review of the candidate.",
+    "verdict_summary": "Retain 28,105 WU for review. It covers Turn 2125’s independent 21,996 WU demand under that calibration. Turn 2129’s four visible SLH core medians for one workload range from 0.76151492× to 0.76517747× modeled block work. The truncated receipt does not establish the maximum across all SLH workloads.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2129
+    "decided_in_turn": 2133
   },
   {
     "id": "fn-dsa-512",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Record 3,907 WU as the measured A3 candidate. Turn 2123 applied the retained ML anchor of 2.251953125 and slowdown bound of 1.1899785, and its Z3 table check passed at those inputs. Turn 2125 measured a much lower native ML anchor on the same host. Consumer-hardware coverage and Red-Team acceptance of the release price remain open.",
+    "verdict_summary": "Retain 3,907 WU for review. Turn 2129 included ML-DSA in the panel with zero core-median relative-density exceedances. Its published aggregate does not identify which scheme produced the 1.90903175× peak. Consumer-hardware coverage and release acceptance remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2129
+    "decided_in_turn": 2133
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "R6.5.F freezes the v1.2 table at FA 1,471 / FE 1,641 / ML 3,907 / SLH 28,105 WU, adding 0 witness bytes. R6.5 had run 8 Architect turns, past directive 9's limit of 6. The gate rebuilds A3's prices from the archived T2123 samples without new timing, gets Z3 unsat at the 99% bounds, and keeps ML and SLH tight at C−1 with Falcon binding 1.179201 / 0.754689. Only these can reopen R6.5 in v1.3: a pooled k PB99 crossing its trigger, a cross-CPU T-A1-ANCHOR-01 anchor crossing r_trigger, or a Red-Team A1X demand above the frozen charge.",
+    "verdict_summary": "Retain the Turn 2127 frozen table. Qualify its 1.179201 ceiling with its archived work assumptions. At those prices, Turn 2129 reported zero core-median relative-density exceedances and 24 modeled absolute-cap exceedances, peaking at 1.90903175× against 2,306 no-helper Falcon checks. The projection omits transaction overhead. Record the discrepancy for Red-Team disposition before release.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2127
+    "decided_in_turn": 2133
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
