@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 1291 passed the paired-limb comparison. For eight-bit unsigned windows with range-checked 15-bit limbs, the native benchmark reduced lookup products from 4,992 to 3,584 on the same coordinates. Turn 1290 separately measured 4,582 lookup and routing products for its signed layout. Neither count includes a complete recovery proof. Integrated proof size and the SR1-F17 privacy veto remain open.",
+    "verdict_summary": "R7.12 closes the R7.11d DEEP item. Only the trace carries masks, with gate h ≥ |S|(4q+10k): 968 at k=0 and 988 at k=1. The unsplit quotient, the DEEP values and the degree-10 FRI mask, which is never opened out of domain, add 0 dimensions. The exact-rank test on a scaled copy-constraint AIR is pending on RunPod. The new degree budget s + d(N+h−1) − (N−e) ≤ D−1 implies that at 8,192 masks, degree-2 constraints must be selector-free with at most one excluded row, and degree 3 never fits. The mask/OOD rule is frozen for v0.8.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 1297
+    "decided_in_turn": 1298
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
