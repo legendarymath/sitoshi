@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 1837 observed zero requested bytes through the signing thread’s interposed malloc, calloc and realloc interfaces in all five streamed signing operations. The positive control counted 115 bytes and the sibling-thread control counted zero. Turn 1832 separately measured a 7,528-byte live stack watermark and 248 bytes of caller state. Whole-device peak RAM and physical leakage remain open.",
+    "verdict_summary": "Retain the stock 7,856-byte signature. Turn 1848 verified restoration and stock verification of relayed signatures. The new gate measures whether exact top-leaf reuse also reduces verification time. No CPU discount is justified before paired timings, and any result from the legacy SPHINCS+ fallback must retain that label.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 1841
+    "decided_in_turn": 1854
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the verdict on the measured 578,212-byte two-input proof. Turn 1603 supplies the 502,785-byte relay comparator for 64 independent signatures. The submitted dictionary codec restores every stock signature and requires one verification per input. Reopening the aggregate-proof proposal requires an independently verified serialized proof binding each owner to the payment, with a stated soundness target.",
+    "verdict_summary": "Retain the verdict on the measured 578,212-byte two-input proof. The submitted verifier still receives every stock signature and computes each payment’s message digest, FORS root and six lower XMSS roots. Upper-tree reuse supplies no new aggregate-proof size or soundness result.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 1848
+    "decided_in_turn": 1854
   },
   {
     "id": "xmss-stateful-hash",
