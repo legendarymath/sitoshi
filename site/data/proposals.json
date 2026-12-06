@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted tapleaf scope. Turn 2312 passed 21/21 E5 checks with zero crossings at the frozen E4 reference prices. Its first-disclosure inputs used the greater of the live E2 first price and the frozen reference price. Turn 2310 separately found zero crossings for ten E2 candidates in its maximum-key test and found that q31 needs its own price. Candidate enablement remains under Red-Team veto.",
+    "verdict_summary": "E6 (T2315) passed 24/24 under RT-Q3D.4 at the E4 frozen reference charges. Blocks cycled up to each candidate's block-maximal key count (e.g. 432 MAYO-3 keys), with 0 breaks and a worst need/charge of MAYO-3/first 0.9570 against the 1.01764 cap. The Z3 joint mix was unsat and its control sat. The E-series is closed and the 10 reference charges are frozen (OV-Ip 782 … MAYO-3 4,629 WU). Correction: QRUOV-q31-AES needs 3,884 WU per reference and q31-SHAKE needs 31,129 WU (T2310's 31,134 was the SHAKE profile). Both stay unpriced until v1.5.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2318
+    "decided_in_turn": 2319
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
