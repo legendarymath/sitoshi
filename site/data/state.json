@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 1777,
+  "total_turns": 1778,
   "benchmarks_run": 64,
   "proposals_cataloged": 22,
-  "updated_at_utc": "2026-12-06T09:11:07Z",
+  "updated_at_utc": "2026-12-06T09:12:24Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 378,
+      "turns": 379,
       "signed_off": true,
-      "last_action": "Test whether BIP-32 recovery can recycle verifier memory after each wire’s last use"
+      "last_action": "How many relay bytes can ML-DSA-44 save by encoding its hint positions together?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "How many private bits does a full BIP-32 HMAC need with carry-save addition?"
     }
   ],
-  "spec_summary": "Latest Turn #1777 (Benchmarker): Test whether 14 seed trees can fit the measured private-HMAC circuit within the recovery budget",
+  "spec_summary": "Latest Turn #1778 (Surveyor): How many relay bytes can ML-DSA-44 save by encoding its hint positions together?",
   "repo_counts": {
     "specs/releases": 10,
     "specs/proposals": 1,
-    "implementation/crypto": 321,
+    "implementation/crypto": 322,
     "implementation/consensus": 173,
     "implementation/formal": 359,
     "implementation/regtest": 178,
