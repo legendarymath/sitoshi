@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep adoption scoped to the SR-1 recovery statement. T2743 verified private quotient-and-carry records of 157, 157, 157 and 158 bytes for 1, 16, 64 and 256 spending keys plus both parents. The paired-column encoding awaits verification. The masked-response extension still needs a serialized seed-to-payment proof, independent verifier timing and adaptive security analysis.",
+    "verdict_summary": "Retain adoption of the seed-recovery statement. T2743 verified a 158-byte private quotient-and-carry record at 256 spending keys. The complete seed-to-payment proof and its verifier cost remain open. The optional-carrier annex is submitted for stock Core verification. Carrier acceptance alone gives the original BIP84 deposit no owner-precedence rule.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2747
+    "decided_in_turn": 2750
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
