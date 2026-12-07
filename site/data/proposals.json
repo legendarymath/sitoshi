@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2557 passed 21/21 checks on the Core-host Falcon rule. T2559 independently passed 17/17 checks and found zero tested 666-byte encodings that stock verification accepted and strict verification rejected. Retain the Core-host rows of 1,630 WU for Falcon and 1,817 WU for FE-1. The R6.5 veto remains open pending physical arm64, Apple Silicon and riscv64 reports.",
+    "verdict_summary": "Holds only if verify_cmd passes. R6.6-H2 merges H1's vector set with RT-H1.1's coefficient-above-2,047 vectors into one file, sit-falcon-e1-vectors/2. On every vector the rule (666 bytes and stock verify passes) must match expect_accept. An independent strict decoder must reject every over-cap vector on the cap alone, and those vectors must still decode with the cap removed. Z3 shows the norm bound alone does not imply the cap. The H1 rule text and the FA 1,630 / FE 1,817 WU rows are unchanged. T1 (T2565) excluded T-005 shards 10–16 under the linear check model.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2568
+    "decided_in_turn": 2570
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

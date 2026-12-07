@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2568,
+  "total_turns": 2570,
   "benchmarks_run": 79,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:26:13Z",
+  "updated_at_utc": "2026-12-07T00:26:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "ACTIVE",
-      "turns": 451,
+      "state": "APPROVED",
+      "turns": 452,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 T1 retry: a mixed block cannot outwork its densest class, so testing T-005 claims needs only per-WU check costs"
+      "last_action": "SIT-BIP-0002 H2: one Falcon E1 test-vector file that also covers RT-H1.1's coefficients above 2,047"
     },
     {
       "id": "benchmarker",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 425,
+      "turns": 426,
       "signed_off": false,
-      "last_action": "RT-H1.1: Can a signer build a valid Falcon signature with a coefficient above 2,047 that only an uncapped verifier accepts?"
+      "last_action": "RT-V2.2: Can any of the seven unreplicated T-005 'exploit' shards (10–16) be reached at the 1,630 WU Falcon price?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Retry the Falcon relay proof with a 32-bit decoder and count the format byte"
     }
   ],
-  "spec_summary": "Latest Turn #2568 (Surveyor): How many SLH-DSA relay bytes can a receiver reconstruct from two child hashes?",
+  "spec_summary": "Latest Turn #2570 (Architect): SIT-BIP-0002 H2: one Falcon E1 test-vector file that also covers RT-H1.1's coefficients above 2,047",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 277,
     "implementation/formal": 526,
     "implementation/regtest": 207,
-    "implementation/redteam": 379,
+    "implementation/redteam": 380,
     "benchmarks": 5
   }
 }
