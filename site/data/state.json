@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2768,
+  "total_turns": 2769,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:20:23Z",
+  "updated_at_utc": "2026-12-07T04:20:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 601,
+      "turns": 602,
       "signed_off": false,
-      "last_action": "Repair the native Schnorr benchmark and test where batching pays for a shared ML-DSA sweep"
+      "last_action": "Build libsecp256k1 from source to measure the Schnorr batch crossover in SIT-BIP-0103"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can two prior SLH-DSA payments rebuild part of a wallet’s signing cache using only public hashes?"
     }
   ],
-  "spec_summary": "Latest Turn #2768 (Architect): Can a BIP84 owner move into a hashlocked output before post-quantum activation?",
+  "spec_summary": "Latest Turn #2769 (Benchmarker): Build libsecp256k1 from source to measure the Schnorr batch crossover in SIT-BIP-0103",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 498,
-    "implementation/consensus": 293,
+    "implementation/consensus": 294,
     "implementation/formal": 573,
     "implementation/regtest": 221,
     "implementation/redteam": 406,
