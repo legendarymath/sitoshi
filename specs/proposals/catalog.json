@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "T2202 measured 49,190 proof bytes for 64 inputs, and RT-WFS found that verification exceeded the block budget under both calibrations. The submitted shared-key SLH experiment measures a separate authorization format.",
+    "verdict_summary": "Retain the rejection of the tested STARK profile. T2202 measured 49,190 proof bytes for 64 inputs and RT-WFS found verification over budget. T2714's smallest 64-payment frame used 1,043,589 bytes and depended on a shared SLH-DSA key. Its verifier measured no consensus work charge.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2714
+    "decided_in_turn": 2717
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto. T2701 verified two honest 301,362-BIP141-WU controls. Shard 91 still needs a confirmed report weight definition, a designated honest control and report-linked candidate CPU measured over the same interval. The BIP84 experiment supplies no block timing evidence.",
+    "verdict_summary": "Keep the R6.5 veto open. T2713 verified which honest sibling Core connected and reported zero candidate CPU pairs. Shard 91 still needs candidate and designated-control CPU measurements covering the same validation interval under the report's weight definition.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2716
+    "decided_in_turn": 2717
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
