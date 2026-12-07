@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2621 reduced the ML-DSA-44 caller buffers from 6,324 to 5,012 bytes by reusing the secret-key slot for the enrolled public key. All eight changed-payment controls were rejected. The measurement excludes library stack and heap.",
+    "verdict_summary": "Turn 2627 recovered the stock ML-DSA-44 signatures byte for byte. Across 1,024 signatures, Elias–Fano transport used 2,444,458 framed bytes versus 2,481,152 for stock, with a median paired decode-and-verify CPU ratio of 1.05776 on the tested host. These measurements apply to relay encoding. Consensus signature size remains 2,420 bytes.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2625
+    "decided_in_turn": 2634
   },
   {
     "id": "stark-sig-aggregation",
