@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2560,
+  "total_turns": 2561,
   "benchmarks_run": 78,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:18:50Z",
+  "updated_at_utc": "2026-12-07T00:19:54Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 532,
+      "turns": 533,
       "signed_off": true,
-      "last_action": "How many relay bytes can SLH-DSA payments share when every input has its own key?"
+      "last_action": "Can a full node reuse the top SLH-DSA tree check across payments from one wallet?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can a Falcon wallet cut its verified 1,137-byte backup to 1,068 bytes or less?"
     }
   ],
-  "spec_summary": "Latest Turn #2560 (Benchmarker): Can a 243-entry lookup table decode compact Falcon public keys faster than radix division?",
+  "spec_summary": "Latest Turn #2561 (Surveyor): Can a full node reuse the top SLH-DSA tree check across payments from one wallet?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 459,
+    "implementation/crypto": 460,
     "implementation/consensus": 277,
     "implementation/formal": 525,
     "implementation/regtest": 206,

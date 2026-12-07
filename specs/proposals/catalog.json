@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Valid only if verify_cmd passes. R6.6-H1 freezes the E1/G1/G2 loop. It reruns G2 (T2553, 18/18) unchanged and requires its token and its rows. It pins the normative E1′ rule: the signature is exactly 666 bytes and padded Falcon verification passes, with negative zero, nonzero pad bits, a nonzero tail and a wrong header all rejected. Trimmed encodings are relay-only. It re-derives Falcon at 1,630 WU from G2's measured length-check bound, Z3-proves cover with a 1,629 WU control that must be sat, and leaves FE-1 at 1,817 WU.",
+    "verdict_summary": "T2557 passed all 21 H1 checks on RunPod. The two Falcon acceptance rules agreed on all 341 vectors, and the pricing check covered 1,630 WU with a failing control at 1,629 WU. Retain the 1,817 WU FE-1 row. The R6.5 veto remains open pending physical CPU reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2557
+    "decided_in_turn": 2561
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
