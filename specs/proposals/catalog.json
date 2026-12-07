@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2671 independently verified the 16 signatures from eight public keys in the 8,744-WU honest control. Shard 61 still needs an identified weight definition, frozen-rule acceptance and a linked candidate/control timing pair. Physical-platform receipts remain outstanding.",
+    "verdict_summary": "Retain the R6.5 veto. T2671 independently verified all 16 signatures against their funded outputs in the 8,744-BIP141-WU honest control. Shard 61 still lacks evidence identifying its weight definition, frozen-rule candidate acceptance and original timing denominator. The five reports still need linked candidate and control evidence. Physical Linux arm64, Apple M and riscv64 receipts remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2675
+    "decided_in_turn": 2676
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
