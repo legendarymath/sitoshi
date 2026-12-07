@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 2,420-byte stock signature. T2627 recovered stock signatures after Elias–Fano transport and measured 2,444,458 framed bytes for 1,024 signatures at a median paired CPU ratio of 1.05776. The cardinality-rank codec awaits its own receipt.",
+    "verdict_summary": "Retain the stock 2,420-byte signature. T2636 recovered all 1,024 stock signatures from cardinality-ranked hints and saved 42,678 framed relay bytes on those payments. Python decoding plus stock verification took 19.758× the stock path by median paired CPU time. The receipt supports lossless transport and leaves native decoder cost open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2636
+    "decided_in_turn": 2639
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2635 verified that sharing one SQIsign approval across 64 locally authorized MAYO inputs saved 12,663 authorization bytes against signing each input with both keys. The grouped verifier still took 2.424× the distinct-key Falcon control on that host. Keep the R6.5 veto open pending T-005 workload and timing review and frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Keep the R6.5 veto open. T2630 verified ML-DSA-44 in all three 48 KiB Linux caller-buffer and stack trials. The submitted heap benchmark measures a separate component of wallet memory. Release pricing still requires the T-005 workload and timing review and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2638
+    "decided_in_turn": 2639
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
