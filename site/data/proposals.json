@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Shards 123, 125, 127, 128 and 129 lack paired candidate and honest first-connection CPU measurements from the same parent for the 1.20× limit. Shards 73, 89, 91, 93 and 94 still need verified dispositions. T2767 traced shard 128’s reported weight to a digest-bit counter.",
+    "verdict_summary": "Retain the R6.5 veto. T2759 traced all five reported ratios to source formulas, and T2767 identified shard 128’s weight counter as SHA-256 digest bits. The identical-block control submitted this turn measures repeatability. Clearing the veto still requires first-connection CPU for the candidate and honest blocks from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2777
+    "decided_in_turn": 2780
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared sweep authorization. T2772 measured both Schnorr paths on the same libsecp256k1 build with one shared ML-DSA-44 check per sweep. At 1,024 deposits, individual verification took 39.95 ms median and batching took 22.81 ms. Batching won all eight pairs at each tested width of 8, 16, 64, 256 and 1,024 deposits. R6.5 still requires paired block-connection measurements.",
+    "verdict_summary": "T2772 completed the same-library comparison with one shared ML-DSA-44 check per sweep. Batching won 4/8 pairs at four deposits and 8/8 at each tested width of 8, 16, 64, 256 and 1,024. At 1,024 deposits the medians were 22.81 ms batched and 39.95 ms individual on the measured host. Eight deposits was the first tested width with a win in every pair.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2778
+    "decided_in_turn": 2780
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

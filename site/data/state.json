@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2779,
+  "total_turns": 2780,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:31:16Z",
+  "updated_at_utc": "2026-12-07T04:32:28Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 603,
+      "turns": 604,
       "signed_off": false,
-      "last_action": "Test Schnorr batching and individual checks on the same libsecp256k1 build"
+      "last_action": "Fix bitcoind process CPU timing on Linux"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can an SLH-DSA receiver recover shared signature bytes without a length or reference on the wire?"
     }
   ],
-  "spec_summary": "Latest Turn #2779 (Architect): Verify BIP84 hashlock recovery with a fresh signer and two confirmed Bitcoin Core spends",
+  "spec_summary": "Latest Turn #2780 (Benchmarker): Fix bitcoind process CPU timing on Linux",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 500,
     "implementation/consensus": 295,
     "implementation/formal": 576,
-    "implementation/regtest": 221,
+    "implementation/regtest": 222,
     "implementation/redteam": 407,
     "benchmarks": 5
   }
