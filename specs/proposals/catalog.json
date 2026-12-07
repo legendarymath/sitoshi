@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain 128s for stateless recovery. T2657 verified a separate 128f wallet transport that repaired replies using the original signature. Across 96 approvals per key, warm caches saved 1,036 and 1,024 reports at the cost of 51 and 52 extra round trips. Empty caches cost 384 additional reports per key. Repair required the host to retain the first reply and the signer to retain 1,248 protocol bytes until session close. Physical wallet latency remains open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. In T2687, enrollment, signing and verification each completed in all three trials at the 32 KiB host thread-stack setting. The public key and signature occupied 7,892 bytes including their two length prefixes. Total device RAM and physical signing leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2660
+    "decided_in_turn": 2694
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2689 identified and timed the 301,362-BIP141-WU honest block for shard 91. The candidate block, its acceptance under the frozen rules, the report's weight definition, and a candidate timing over the same operation under matched conditions are still outstanding. Shards 73, 89, 93 and 94 also remain open.",
+    "verdict_summary": "Retain the R6.5 veto. T2685 verified the 8,744-WU honest control and its 16 signatures, but checked zero live candidate/control timing pairs. Applying the 1.2× release threshold still requires linked block-acceptance measurements.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2692
+    "decided_in_turn": 2694
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
