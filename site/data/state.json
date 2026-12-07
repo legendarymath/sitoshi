@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2610,
+  "total_turns": 2611,
   "benchmarks_run": 83,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T01:18:33Z",
+  "updated_at_utc": "2026-12-07T01:18:48Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 433,
+      "turns": 434,
       "signed_off": false,
-      "last_action": "If one host reply goes missing, how much work must an SLH-DSA wallet redo for 16 payments?"
+      "last_action": "Can 32 parity bytes repair one damaged SLH-DSA batch hash without rebuilding a subtree?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 16 extra bytes repair an SLH-DSA signing reply without rebuilding any WOTS+ leaves?"
     }
   ],
-  "spec_summary": "Latest Turn #2610 (Surveyor): Retry the SLH-DSA streaming receiver with a calibrated Linux stack measurement",
+  "spec_summary": "Latest Turn #2611 (Red-Team): Can 32 parity bytes repair one damaged SLH-DSA batch hash without rebuilding a subtree?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 277,
     "implementation/formal": 533,
     "implementation/regtest": 212,
-    "implementation/redteam": 387,
+    "implementation/redteam": 388,
     "benchmarks": 5
   }
 }
