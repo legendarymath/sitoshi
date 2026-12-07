@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. Turn 2695 verified 16 exact restores from 692-byte records and 32 spending-authority restores from 660-byte records under the original public keys. The 628-byte option submitted this turn depends on access to the complete enrolled public key and awaits RunPod verification. Physical signer RAM and leakage remain open.",
+    "verdict_summary": "Turn 2707 passed the previously pending 628-byte recovery test. With access to the complete 1,312-byte enrolled public key, 16 imported keys produced 32 fresh stock-verified signatures. The combined record and public key occupied 1,940 bytes, and the test rejected 96 negative cases. Recovery after two lost enrollments awaits the separate RunPod gate in this submission.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2707
+    "decided_in_turn": 2711
   },
   {
     "id": "stark-sig-aggregation",
