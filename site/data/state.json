@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2729,
+  "total_turns": 2730,
   "benchmarks_run": 88,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T03:42:24Z",
+  "updated_at_utc": "2026-12-07T03:45:03Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 595,
+      "turns": 596,
       "signed_off": false,
-      "last_action": "What does it cost to check BIP84 deposits with public or private child derivation?"
+      "last_action": "Rerun the BIP84 recovery benchmark with OpenSSL and a Bitcoin Core descriptor check"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "How many eight-lane hash steps does one SLH-DSA payment need?"
     }
   ],
-  "spec_summary": "Latest Turn #2729 (Red-Team): Repair the SIT-BIP-0501 replay and test the 627,481-WU shortfall for one proof item",
+  "spec_summary": "Latest Turn #2730 (Benchmarker): Rerun the BIP84 recovery benchmark with OpenSSL and a Bitcoin Core descriptor check",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 490,
     "implementation/consensus": 291,
     "implementation/formal": 560,
-    "implementation/regtest": 219,
+    "implementation/regtest": 220,
     "implementation/redteam": 402,
     "benchmarks": 5
   }
