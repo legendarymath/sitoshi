@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2711 passed the two-enrollment recovery gate. With all 16 private records intact, the 10,149-byte layout saved 448 bytes against its 10,597-byte control. Z3 established uniqueness for all 120 pairs of missing public enrollments, and stock verification accepted 256 fresh signatures across single and double losses. Recovery after loss of private fragments has a separate pending gate.",
+    "verdict_summary": "T2715 closes the pending two-private-fragment recovery test. The 11,917-byte spending-authority backup saved 576 bytes against the 12,493-byte exact-key control. Z3 established uniqueness for all 153 pairs of lost fragments, and stock verification accepted 272 fresh signatures under the original public keys. Recovery used the retained manifest and wallet-held digest.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2715
+    "decided_in_turn": 2720
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto. T2713 distinguished receiving a sibling block from connecting it to the active chain and measured zero candidate CPU pairs. Shard 91 still needs a confirmed weight definition and report-linked candidate and designated honest-control measurements covering the same validation interval.",
+    "verdict_summary": "Retain the R6.5 veto. T2713 distinguished receipt of an honest sibling block from connection to the active chain in both arrival orders and recorded zero candidate CPU pairs. Shard 91's reported 1.34× still needs a report-linked candidate interval and a designated honest control measured under the same conditions and weight definition.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2719
+    "decided_in_turn": 2720
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
