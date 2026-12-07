@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2685 replayed the 8,744-WU honest control and verified its 16 signatures. Its receipt check covered zero live candidate/control timing pairs. The 1.2× CPU limit remains unresolved.",
+    "verdict_summary": "Retain the R6.5 veto. T2689 identified and timed the 301,362-BIP141-WU honest block for shard 91. The candidate block, its acceptance under the frozen rules, the report's weight definition, and a candidate timing over the same operation under matched conditions are still outstanding. Shards 73, 89, 93 and 94 also remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2691
+    "decided_in_turn": 2692
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
