@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. T2682 restored 12 imported keys under three reconstruction schedules. One row used 2,048 live polynomial bytes at 131,815.25 ns median of key medians. Four rows used 5,120 bytes at 93,812.75 ns. These figures cover host reconstruction. Physical signer RAM and signing leakage remain open.",
+    "verdict_summary": "Retain stock ML-DSA-44. Turn 2695 verified 16 exact restores from 692-byte records and 32 spending-authority restores from 660-byte records under the original public keys. The 628-byte option submitted this turn depends on access to the complete enrolled public key and awaits RunPod verification. Physical signer RAM and leakage remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2687
+    "decided_in_turn": 2707
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2701 measured median Core process CPU of 36,603,254 ns with shared funding and 36,758,253 ns with distinct funding. Both measurements cover honest controls. Shard 91 still needs its weight definition, a designated control, and report-linked candidate CPU over the same acceptance interval. Shards 73, 89, 93 and 94 also remain open.",
+    "verdict_summary": "Retain the R6.5 veto. Turn 2701 replayed two 301,362-BIP141-WU honest blocks. Median Core process CPU was 36,603,254 ns with one funding key and 36,758,253 ns with 647 distinct keys. Shard 91 still needs its weight definition confirmed and candidate CPU linked to a designated honest control over the same interval.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2706
+    "decided_in_turn": 2707
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
