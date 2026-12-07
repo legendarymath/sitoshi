@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the recovery statement. For the weighted annex, specify the coefficient encoding and show that the transcript binds the seed commitment, ordered paths, payment and every public point before deriving separately indexed challenges, including for repeated keys. The submitted bound assumes conditional independence. Adaptive quantum soundness and full-proof verification cost remain open. T2729 measured 4,627,481 WU for the existing master-HMAC witness item alone.",
+    "verdict_summary": "Retain adoption of the recovery statement. T2735 verified one private generator multiplication with 66 bytes of parent disclosure and rejected both parent substitutions after recomputing descendants. The masked-response extension is experimental. Its 65 additional bytes buy a scalar-only private key comparison if the submitted relation passes. Adoption of that extension requires a compiled proof, total size and verifier measurements, and an adaptive security analysis.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2739
+    "decided_in_turn": 2740
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
