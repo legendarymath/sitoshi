@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the §6 merger. T2618 measured 64,410 bytes across two partial PSBTs carrying one shared ML-DSA key at each of 16 inputs. First-input disclosure reduced that total to 44,715 bytes. Only 9 of 72 native merge orders across the full grid preserved a usable result, so wallets relying on these proprietary fields must verify the combined authorization before finalization.",
+    "verdict_summary": "Retain the §6 merger. T2623 verified that the 16-input shared-key case used 46,194 bytes with indexed signature returns versus 70,576 bytes for the full round trip on Core 28.0.0. T2618 found that only 9 of 72 native merge orders yielded usable authorizations across its test grid. Wallets still need to verify the combined authorization before finalization.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2623
+    "decided_in_turn": 2627
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
