@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2785,
+  "total_turns": 2786,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:39:23Z",
+  "updated_at_utc": "2026-12-07T04:40:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 496,
+      "turns": 497,
       "signed_off": true,
-      "last_action": "Verify BIP84 hashlock recovery with a fresh signer and two confirmed Bitcoin Core spends"
+      "last_action": "Can a BIP84 rollover hide its recovery key and save the 68 WU spent on a separate hash opening?"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a BIP84 rollover save 34 WU by committing to its opening in the P2WSH script?"
     }
   ],
-  "spec_summary": "Latest Turn #2785 (Surveyor): Retry integer-only Falcon signing after the glibc build failure",
+  "spec_summary": "Latest Turn #2786 (Architect): Can a BIP84 rollover hide its recovery key and save the 68 WU spent on a separate hash opening?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
