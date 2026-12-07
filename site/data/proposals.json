@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2659 independently rebuilt the same 3,997,871-WU honest block twice. The submitted shard 61 control targets exactly 8,744 BIP141 WU and awaits execution. The report's weight definition, frozen-rule candidate acceptance, paired timings and physical Linux arm64, Apple M and riscv64 receipts remain open.",
+    "verdict_summary": "VETO on R6.5. T2664 establishes that mempool state and the CPU accounting interval change the honest reference. T2665 produced no verified internal timing. To close the five T-005 reports, record a frozen-rule acceptance or rejection for each workload. For every accepted workload, pair candidate and designated honest-block timings on the same clock with matched mempool state and accounting boundaries. Frozen-row receipts remain outstanding on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2666
+    "decided_in_turn": 2667
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
