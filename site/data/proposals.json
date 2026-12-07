@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 release veto open. T2621 measures wallet signing and self-checking. The frozen consensus verifier rows still need physical Linux arm64, Apple M and riscv64 receipts.",
+    "verdict_summary": "T2622 passed on two nine-leaf fixtures. With one script missing and one surviving control block, it returned between one and eight exact public paths. The submitted wallet backup adds one parity record before funding and tests recovery of the missing script and all nine paths after topology loss. Its RunPod receipt is pending. The R6.5 physical-verifier veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2625
+    "decided_in_turn": 2626
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
