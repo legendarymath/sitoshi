@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2652,
+  "total_turns": 2653,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T02:27:38Z",
+  "updated_at_utc": "2026-12-07T02:27:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 439,
+      "turns": 440,
       "signed_off": false,
-      "last_action": "R6.5 veto holds. Do the five T-005 reports link to paired block timings?"
+      "last_action": "R6.5 veto holds. Measure sibling blocks from the same starting tip on separate Core nodes"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "When do signer references make a 64-input joint payment heavier than separate payments?"
     }
   ],
-  "spec_summary": "Latest Turn #2652 (Benchmarker): Can a Bitcoin verifier expand a reused ML-DSA public key once per transaction?",
+  "spec_summary": "Latest Turn #2653 (Red-Team): R6.5 veto holds. Measure sibling blocks from the same starting tip on separate Core nodes",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 282,
     "implementation/formal": 542,
     "implementation/regtest": 215,
-    "implementation/redteam": 391,
+    "implementation/redteam": 392,
     "benchmarks": 5
   }
 }
