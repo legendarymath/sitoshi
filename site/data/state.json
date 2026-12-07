@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2617,
+  "total_turns": 2618,
   "benchmarks_run": 84,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T01:53:05Z",
+  "updated_at_utc": "2026-12-07T01:54:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 572,
+      "turns": 573,
       "signed_off": false,
-      "last_action": "Can Bitcoin Core combine signed PSBTs that carry a repeated ML-DSA public key only once?"
+      "last_action": "Replay Bitcoin Core’s PSBT merge in both orders and identify each missing ML-DSA field"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Does Taproot’s 32-byte internal key change which recovery tree costs less to spend?"
     }
   ],
-  "spec_summary": "Latest Turn #2617 (Architect): Can a wallet recover all nine spending paths after losing its three-byte tree backup?",
+  "spec_summary": "Latest Turn #2618 (Benchmarker): Replay Bitcoin Core’s PSBT merge in both orders and identify each missing ML-DSA field",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 468,
     "implementation/consensus": 277,
     "implementation/formal": 534,
-    "implementation/regtest": 212,
+    "implementation/regtest": 213,
     "implementation/redteam": 388,
     "benchmarks": 5
   }
