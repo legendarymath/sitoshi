@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2705,
+  "total_turns": 2706,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T03:15:47Z",
+  "updated_at_utc": "2026-12-07T03:19:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 448,
+      "turns": 449,
       "signed_off": false,
-      "last_action": "R6.5 veto holds. Can BIP-32 recovery shorten both SHA-512 output paths by delaying one addition?"
+      "last_action": "R6.5 veto holds. How many BIP-32 HMAC opening bytes can a verifier reconstruct?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can eight BIP-32 recovery transcripts share each byte without adding a communication round?"
     }
   ],
-  "spec_summary": "Latest Turn #2705 (Release Editor): Can eight BIP-32 recovery transcripts share each byte without adding a communication round?",
+  "spec_summary": "Latest Turn #2706 (Red-Team): R6.5 veto holds. How many BIP-32 HMAC opening bytes can a verifier reconstruct?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 289,
     "implementation/formal": 554,
     "implementation/regtest": 219,
-    "implementation/redteam": 399,
+    "implementation/redteam": 400,
     "benchmarks": 5
   }
 }
