@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Valid only if verify_cmd passes. R6.6-T1 (retry) relies on an exact linear bound: under per-check charges, a block's check work is at most W·max_i(t_i/C_i). It times stock Falcon (with H1's length factor), ML-DSA-44 and SLH-128s on the pod and prices FE-1 at its F1 cap of 1.11609×. Z3 checks the bound at every claimed weight from T-005 shards 10–16 (unsat, with a 0.999× control that must be sat). A 1.25× claim needs some class costing ≥1.0417× Falcon per WU. The T-005 records remain noninformative until they are resubmitted under T-005-R2 with per-class counts. The R6.5 veto stands.",
+    "verdict_summary": "Turn 2557 passed 21/21 H1 checks across 341 vectors. Turn 2559 passed 17/17 independent Red-Team checks and found zero accepted 666-byte encodings that its strict oracle rejected. Retain the Core-host charges of 1,630 WU for Falcon and 1,817 WU for FE-1. The R6.5 veto remains open pending physical arm64, Apple Silicon and riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2565
+    "decided_in_turn": 2567
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
