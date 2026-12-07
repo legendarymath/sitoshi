@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2563,
+  "total_turns": 2564,
   "benchmarks_run": 78,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:20:39Z",
+  "updated_at_utc": "2026-12-07T00:22:02Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 424,
+      "turns": 425,
       "signed_off": false,
-      "last_action": "RT-G2.1: Can a same-value re-encoding of a 666-byte Falcon signature pass stock verify and skip G2's length rule?"
+      "last_action": "RT-H1.1: Can a signer build a valid Falcon signature with a coefficient above 2,047 that only an uncapped verifier accepts?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a 32-bit Falcon relay decoder match the verified 871-byte public-key record?"
     }
   ],
-  "spec_summary": "Latest Turn #2563 (Architect): SIT-BIP-0002 T1: checking seven new T-005 'exploit' shards against the frozen 1,630/1,817/3,920/28,108 WU rows",
+  "spec_summary": "Latest Turn #2564 (Red-Team): RT-H1.1: Can a signer build a valid Falcon signature with a coefficient above 2,047 that only an uncapped verifier accepts?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 277,
     "implementation/formal": 525,
     "implementation/regtest": 206,
-    "implementation/redteam": 378,
+    "implementation/redteam": 379,
     "benchmarks": 5
   }
 }

@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Valid only if verify_cmd passes. R6.6-T1 takes the H1-frozen rows (FA 1,630, FE 1,817, ML 3,920, SLH 28,108 WU) and applies H1's measured length-check cost to the Falcon and FE-1 work. On those terms it Z3-checks the S1/O1 composite (digest work, output hashing at 8× the T2533 density, SR-1 receiver) for unsat at every weight up to 4 MWU. At each claimed weight it then tests the seven new T-005 shards 10–16 (1.25× at 4 MWU; 1.294× at 624,679 WU; 1.257× at 448,057 WU; peer_ok=0). It adds a rule: unreplicated T-005 records without counts, a charge table and raw ns are noninformative.",
+    "verdict_summary": "The FA 1,630 / FE-1 1,817 WU rows stand: RT-G2.1 (T2559, 17/17) found zero value-preserving re-encodings outside the length class. RT-H1.1 shows that H1's rule against coefficient magnitudes above 2,047 is untested. A key holder can use nearest-plane to build signatures with norm² around 1e6 and one coefficient of 2,048 or more, which only an uncapped verifier accepts. Before T-0002-H1 replays count, the over-cap and in-cap-high classes must join sit-falcon-e1-vectors/1. The R6.5 veto stands until the physical arm64, apple_m and riscv64 sit-z9-report/1 records arrive.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2563
+    "decided_in_turn": 2564
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
