@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless recovery and record the completed T2610 receipt. On one pinned Linux CPU, 16 stock payments passed forward-only pipe verification. The streaming receiver used two resident 4,096-byte stack pages on both keys, compared with five for the buffered receiver. Median warm-memory verification took 0.161724 ms and 0.441880 ms respectively. Physical signer RAM and latency remain open.",
+    "verdict_summary": "Retain 128s for stateless recovery. Across all 16 enrolled-key pairs in T2649, 128f used less host time. Its median saving was 407.614 ms for 149 additional reports, giving a serial-model crossover of 2.736 ms per report. Physical wallet timing remains open. The inventory experiment has a separate pending receipt.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2615
+    "decided_in_turn": 2654
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. T2645 found zero linked timing pairs for shards 58, 61, 62, 65 and 68 in the 505 archived files it searched. The submitted collector's ordinary-regtest self-test awaits RunPod execution. Release review still needs accepted candidate fixtures linked to the reports, the designated honest-block fixture, the frozen verifier build, and comparable timings on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Keep R6.5 under review. T2645 found zero directly linked candidate and honest-block timing pairs for the five T-005 reports within its archive search. Release still needs accepted workloads, an identified honest-block comparison, and frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2653
+    "decided_in_turn": 2654
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
