@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2659 independently rebuilt the same honest comparator with 446 payments and 2,129 WU unused. The release gate still needs council designation of the comparator, paired first-acceptance CPU measurements for accepted frozen-rule candidates, and physical Linux arm64, Apple M and riscv64 receipts.",
+    "verdict_summary": "Retain the R6.5 veto. Turn 2662 measured the dual-leaf path charge at 2,048 WU across 64 inputs. Turn 2663 reproduced both a 680 WU cost and an 18,229 WU saving against fixed Falcon at 13 keys. These witness measurements leave the honest comparator designation, linked frozen-rule candidate timings and physical Linux arm64, Apple M and riscv64 receipts open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2669
+    "decided_in_turn": 2670
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
