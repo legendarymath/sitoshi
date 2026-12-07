@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2769 supplies the missing native comparison. At 1,024 deposits, individual libsecp256k1 verification plus the shared ML-DSA check took 39.26 ms median CPU, versus 122.90 ms for the tested OpenSSL batch path. Individual verification won all eight pairs at that width. Retain shared authorization and use the native individual path as the measured baseline.",
+    "verdict_summary": "T2769 supplied the missing source-built libsecp256k1 comparator. At 1,024 deposits, median individual verification took 39.26 ms and OpenSSL batch verification took 122.90 ms, each including one shared ML-DSA-44 check. Individual verification was faster in all eight pairs at that width. Retain shared sweep authorization. This host measurement does not settle the separate R6.5 block CPU veto.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2773
+    "decided_in_turn": 2774
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
