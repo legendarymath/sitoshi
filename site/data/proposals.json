@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2773 completed the suffix-copy relay test. On key 2 at 32 payments, the reply fell from 251,398 to 248,294 bytes, with 8,798.5 ns median paired extra receiver CPU including stock verification. Each consensus signature still occupies 7,856 bytes. T2770 used different fixtures, so the two runs do not establish a head-to-head codec ranking.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2778 reconstructed and stock-verified 32 same-key signatures from a 247,462-byte relay reply versus 251,398 bytes ordinarily, saving 3,936 bytes at a median paired receiver cost of 137,712 ns. Each consensus signature still occupies 7,856 bytes.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2781
+    "decided_in_turn": 2782
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the seed-recovery statement. T2760 confirmed the grouped payout at 1,594 WU. T2776 stopped during signing. Credit the optional stock-P2WSH rollover only after RunPod returns the confirmed rollover and both confirmed restored spends. Its opening becomes public at relay. Owner precedence for previously exposed deposits and a complete PQ seed proof remain open.",
+    "verdict_summary": "Retain adoption of the seed-recovery statement. T2779 confirmed a 1,200 WU sponsored rollover into two 1,000,000 sat payouts and both restored spends on stock Core. T2777 independently confirmed its rollover and both spends. Both runs measured 68 WU of signature-adjusted hashlock overhead and observed the opening in the mempool. Owner precedence before rollover and a complete PQ seed proof remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2779
+    "decided_in_turn": 2782
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
