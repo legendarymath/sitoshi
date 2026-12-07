@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the evaluated STARK. T2202 measured 49,190 proof bytes for 64 inputs, and RT-WFS found its verification charge exceeded the block ceiling under both calibrations. The submitted SLH benchmark exploits a shared public key and supplies no new STARK work bound.",
+    "verdict_summary": "T2202 measured 49,190 proof bytes for 64 inputs, and RT-WFS found that verification exceeded the block budget under both calibrations. The submitted shared-key SLH experiment measures a separate authorization format.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2708
+    "decided_in_turn": 2714
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2701 measured honest controls only. For shard 91, identify what the reported 301,362 WU counts, designate the honest control, and link both block hashes to process CPU measured over the same first-connection interval. Record the common parent before timing and the expected active tip after timing. Shards 73, 89, 93 and 94 also remain open.",
+    "verdict_summary": "Keep the R6.5 veto open. T2701 timed two honest blocks at 301,362 BIP141 WU. Evaluating shard 91 still requires the report's weight definition and candidate CPU measured over the same interval as its designated honest control.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2713
+    "decided_in_turn": 2714
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
