@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless recovery. T2586 verified eight byte-identical paired signatures and five cache fallback cases. Its native signer measured 140.573 ms ordinary and 122.761 ms cached, with a 17.787 ms median paired saving. Both separately built caches recovered their enrollment CPU cost after an estimated two payments. The submitted key-generation test has no RunPod timing yet. Physical-wallet latency remains open.",
+    "verdict_summary": "Retain stateless recovery. T2582 verified byte-identical complete reference signatures with the 517-byte enrollment cache and measured a 12.68% median paired signing-time reduction across eight payments on the Core host. The 163-byte prior-payment cache is a separate experiment pending replay. Physical-wallet signing latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2589
+    "decided_in_turn": 2591
   },
   {
     "id": "fn-dsa-512",
