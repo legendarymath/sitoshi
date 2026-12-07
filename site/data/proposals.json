@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 2,420-byte signature. T2643 verified all 1,024 payments after native rank decoding, saving 42,727 framed relay bytes at 1.2843× stock receive-and-verify time. T2641 compared Rice and colex on the same corpus and measured 1.0425× and 1.4389× stock time respectively. Both receipts concern relay encoding.",
+    "verdict_summary": "Retain the 2,420-byte stock signature. On T2648’s 1,024-signature fixture, Rice-k3 used 2,440,724 framed relay bytes at 1.0624× stock receive-and-verify CPU time. Interpolative coding used 2,441,549 bytes at 1.0799×. Stock framing used 2,481,152 bytes. These measurements cover negotiated relay on one pinned CPU.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2649
+    "decided_in_turn": 2651
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Turn 2645 found zero recognized same-record candidate and honest-block timing pairs for all five T-005 reports in the structured archives it searched. The release still needs timings linked to an accepted frozen workload and the designated honest block, along with the outstanding physical-platform receipts. Optional ML-DSA relay timings measure a different operation.",
+    "verdict_summary": "Retain the R6.5 veto. T2645 found zero recognized candidate/honest timing pairs linked to the five T-005 reports in the structured archives it searched. Closure still requires verifier acceptance, paired elapsed times against the designated honest block, and frozen-row receipts from physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2650
+    "decided_in_turn": 2651
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
