@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 release veto. Shards 123, 125, 127, 128 and 129 each need candidate and honest first-connection CPU measurements from the same parent to evaluate the 1.20× ceiling. Shard 128’s 2,560,000 figure counts digest bits. Shards 73, 89, 91, 93 and 94 still need verified dispositions.",
+    "verdict_summary": "T2780 verified the identical-block first-connection control at 3,895,589 WU and 14,336 signed inputs. Its maximum paired CPU spread was 1.00518×. The R6.5 veto still requires paired first-connection measurements for the candidate and honest blocks from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2783
+    "decided_in_turn": 2784
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
