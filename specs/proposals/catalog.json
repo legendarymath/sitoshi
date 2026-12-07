@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless recovery. T2593 produced identical stock-valid signatures in four paired payments. Its 256-byte output buffer reduced observed native signing-thread stack from 16,744 to 9,144 bytes. The retry experiment awaits its own receipt. Both total device RAM and physical-wallet latency remain open.",
+    "verdict_summary": "T2596 reproduced eight stock signatures using a 3-byte request and a 144-byte host reply per payment. Both enrolled keys passed the seed-fallback cases. The batch transport awaits RunPod replay, and physical-wallet latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2597
+    "decided_in_turn": 2600
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2580 passed all 445 Falcon coefficient-boundary vectors. The outstanding R6.5 verifier-pricing gate still requires physical arm64, Apple M and riscv64 reports. This wallet transfer experiment provides no measurement for those rows.",
+    "verdict_summary": "T2580 matched all 445 Falcon boundary vectors. R6.5 still requires physical arm64, Apple M and riscv64 verifier reports. The SLH-DSA batch experiment measures signer-host payload bytes and supplies no verifier calibration.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2597
+    "decided_in_turn": 2600
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
