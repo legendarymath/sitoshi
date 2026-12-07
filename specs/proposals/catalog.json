@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Reopen compatibility with P2MR draft 0.12.1. T2157's 8,340 serialized WU and 28,557 charged WU remain evidence for its tested recovery path. To carry that result forward, match its funding script, leaf depth and control block to the current draft. The new test covers the receive-side construction. OP_CAT vault adoption also needs a concrete authorization script, backup policy and fee-bump path. [BIP 360](https://bips.dev/360/)",
+    "verdict_summary": "Use the current P2MR name. T2733 checked receive-side tree construction and separately measured minimum argument framing of 3,749 B for ML-DSA-44, 1,571 B for padded Falcon and 7,922 B for SLH-DSA-128s. These figures cover key and signature arguments only. Carrying T2157 forward requires matching its actual funding script, leaf depth and control block. An OP_CAT vault also needs an executable authorization leaf, a restorable signer policy and a fee-bump path.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless SHA2-128s recovery. T2727 measured 1.796790 ms for 16 independent verifications with explicit SHA-256 padding, 2.163440 ms with incremental hashing and 6.992679 ms with stock liboqs on one pinned CPU. Both native kernels rejected all eight changed-field controls. T2687's 32 KiB host thread-stack setting leaves total device RAM and physical leakage open.",
+    "verdict_summary": "Retain stateless SHA2-128s recovery. T2727 verified 16 independent signatures in 1.797 ms with the padded-block kernel and 6.993 ms with stock liboqs on one pinned host CPU. T2733 measured a 7,856 B signature. Physical signer RAM and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Scope adoption to the evaluated padded Falcon implementation. T2669 measured 2.398–2.418 ms for stock verification across 64 distinct keys. That experiment leaves signer sampling, arithmetic leakage and constrained-device RAM open. Track FIPS 206 interoperability separately as NIST develops the Falcon-derived standard. [NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)",
+    "verdict_summary": "Keep adoption scoped to padded Falcon-512. T2733 measured an 897 B key and 666 B signature. T2669 measured verification, leaving signing arithmetic, sampler leakage, device RAM and FIPS 206 interoperability open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the FIPS 204 module-lattice profile. T2715 recovered spending authority with an 11,917-byte backup and verified 272 fresh signatures against the original public keys. The recovery result assumes the retained manifest and wallet-held digest. The submitted framing test prices the 1,312-byte key and 2,420-byte signature separately. [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)",
+    "verdict_summary": "Retain FIPS 204 ML-DSA-44. T2733 verified a 1,312 B key and 2,420 B signature, with 3,739 B of unrestricted two-item witness framing. T2715 verified fresh signatures after restoring spending authority under its retained-manifest and wallet-digest assumptions.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the measured T2202 verifier profile. T2717's dictionary expanded 64 independent SLH-DSA authorizations to 1,093,726 bytes from 1,093,638 raw. A replacement STARK needs a serialized proof, an independently checked signature relation and measured verifier work before the council can assign a block charge.",
+    "verdict_summary": "Retain rejection of the T2202 verifier profile. The catalog's 45,000 B figure is a placeholder. A replacement needs a serialized proof of the signature relation, an independent verifier and one-core timings. T2717 measured a relay dictionary and supplies no STARK proof-size evidence.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "xmss-stateful-hash",
@@ -125,7 +125,7 @@
     "verify_ms_est": 0.45,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection for wallets restored from ordinary backups. XMSS and LMS depend on preserving one-time signing state. T2203 saved 2,048 bytes across 64 inputs while still requiring one signed digest per leaf. A WOTS+ leaf implemented with OP_CAT retains the same backup requirement. [NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final)",
+    "verdict_summary": "Retain rejection for ordinary restorable wallets. T2203 saved 2,048 B over 64 inputs while requiring a separately signed digest per leaf. A stale backup can reuse a one-time signing key. Placing WOTS+ in an OP_CAT leaf supplies no durable signing state.",
     "pros": [
       "3x smaller than stateless SLH-DSA while retaining pure SHA-256 security",
       "Single-use UTXO model in Bitcoin naturally mitigates state reuse if enforced per-UTXO (WOTS+)"
@@ -134,7 +134,7 @@
       "RBF / CPFP fee bumping or wallet restore can accidentally sign two distinct sighashes with the same leaf",
       "High user-footgun risk unless strictly constrained to single-use sighash-committed scripts"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "commit-reveal-migration",
@@ -147,7 +147,7 @@
     "verify_ms_est": 0.05,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain CR-R4 for opt-in migration of unexposed owners. T868 recovered the owner at all eight tested return offsets within the adopted 144–2,016-block policy. The timing commitment supplies no independent ownership evidence for a raw P2PK key already exposed before enrollment.",
+    "verdict_summary": "Retain opt-in CR-R4 for previously unexposed owners. T868 recovered the owner at all eight tested return offsets under the 144–2,016-block policy. For raw P2PK already exposed before enrollment, commitment timing alone does not identify the original owner.",
     "pros": [
       "Protects hashed-pubkey outputs (P2PKH, P2WPKH, P2SH) against mempool-window quantum front-running",
       "Requires zero pre-quantum action from dormant hashed-pubkey holders"
@@ -156,7 +156,7 @@
       "Does NOT protect already-exposed public keys (early P2PK coinbases, Taproot key-path outputs, reused addresses)",
       "Requires formal proof of minimum confirmation depth k vs quantum attacker speed and reorg depth"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "hybrid-ecdsa-pqc",
@@ -169,7 +169,7 @@
     "verify_ms_est": 0.13,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Keep the Schnorr-plus-PQ design in AS-5. T829 matched 318 wallet approval variants and admitted 9 of 49 mixed hash-type pairs per spend path. Both signatures must authorize the payment the signer displays.",
+    "verdict_summary": "Keep Schnorr-plus-PQ authorization in AS-5. T829 matched 318 wallet approval variants and admitted 9 of 49 mixed hash-type pairs per spend path. Wallet approval depends on both signatures binding the displayed payment.",
     "pros": [
       "Zero regression risk if a newly standardized lattice scheme suffers a classical break",
       "Minimal overhead (+32 B pubkey, +64 B sig) on top of FN-DSA or ML-DSA"
@@ -177,7 +177,7 @@
     "risks": [
       "Once CRQCs exist, classical half adds dead weight until deprecated via script-path retirement"
     ],
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "sit-bip-0301-first-use-ml-dsa-key",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. T2713 recorded zero report-linked candidate/control CPU pairs for shard 91. Closure needs first active-chain connection timings for the reported candidate and designated honest control from the same parent under one weight definition. Shards 73, 89, 93 and 94 also lack verified dispositions against the 1.20× ceiling.",
+    "verdict_summary": "Retain the R6.5 veto. Shards 73, 89, 91, 93 and 94 still lack verified dispositions. For new alerts 123, 125, 127, 128 and 129, establish each report’s weight definition and denominator, then compare first active-chain connection CPU for its candidate and designated honest control from the same parent. Equal reported ratios alone do not establish that the shards measured the same workload.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2736
+    "decided_in_turn": 2739
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -428,7 +428,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep Hourglass R22 frozen. T946 reproduced the archived commitment. The covered outflow limit addresses the rate of legacy withdrawals. Recovery of a particular original owner's exposed raw key remains open.",
+    "verdict_summary": "Keep the frozen Hourglass R22 withdrawal-rate rule. T946 reproduced its archived commitment. The rule bounds covered outflow and leaves individual ownership recovery for exposed raw keys open.",
     "pros": [
       "Closes the Turn 65 template bypass; template+H2 admits every attack fixture (C, D, F, G, I), and H1+H2 rejects them all",
       "Taproot owners holding a PQ leaf can migrate in place without throttling, while key-path and Schnorr-branch thieves stay throttled",
@@ -441,7 +441,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2733
+    "decided_in_turn": 2738
   },
   {
     "id": "sit-bip-0412-witness-backed-reserve-ladder",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the recovery statement. T2731 verified native public preparation on synthetic fixtures. The weighted annex still needs an exact transcript-to-coefficient specification checked against the implementation, a binding argument for the seed and ordered paths before challenge selection, and adaptive security analysis. Full proof size and verification CPU remain open. T2729 verified that the existing master-HMAC witness item alone costs 4,627,481 WU.",
+    "verdict_summary": "Retain adoption of the recovery statement. For the weighted annex, specify the coefficient encoding and show that the transcript binds the seed commitment, ordered paths, payment and every public point before deriving separately indexed challenges, including for repeated keys. The submitted bound assumes conditional independence. Adaptive quantum soundness and full-proof verification cost remain open. T2729 measured 4,627,481 WU for the existing master-HMAC witness item alone.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2736
+    "decided_in_turn": 2739
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
@@ -565,11 +565,4 @@
     "risks": [
       "Signers do ~13.6k extra SHA-256 calls on average; hardware-wallet latency is unmeasured",
       "Still one-time and stateful, so stale backups can reuse keys and need SIT-BIP-0413-style discipline",
-      "Per-input bytes still block a 50 KB 1,024-input aggregate (W12 floor)",
-      "Needs a Core-grade C verifier and an oversized-item rule to use outside OP_CAT script"
-    ],
-    "origin": "SITOSHI_ORIGINAL",
-    "proposed_by": "Red-Team",
-    "decided_in_turn": 2244
-  }
-]
+      "Per-input bytes still block a 50 KB 1,024-
