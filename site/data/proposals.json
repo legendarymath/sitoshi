@@ -565,4 +565,11 @@
     "risks": [
       "Signers do ~13.6k extra SHA-256 calls on average; hardware-wallet latency is unmeasured",
       "Still one-time and stateful, so stale backups can reuse keys and need SIT-BIP-0413-style discipline",
-      "Per-input bytes still block a 50 KB 1,024-
+      "Per-input bytes still block a 50 KB 1,024-input aggregate (W12 floor)",
+      "Needs a Core-grade C verifier and an oversized-item rule to use outside OP_CAT script"
+    ],
+    "origin": "SITOSHI_ORIGINAL",
+    "proposed_by": "Red-Team",
+    "decided_in_turn": 2244
+  }
+]
