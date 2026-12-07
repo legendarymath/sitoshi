@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. The five current T-005 alerts cover shards 73, 89, 91, 93 and 94. For shard 91, approval still requires the reported weight definition, the candidate block's identity and acceptance under the frozen rules, and candidate and honest timings taken over the same operation under matched conditions. The submitted honest control can establish only the comparator side of that record.",
+    "verdict_summary": "Retain the R6.5 veto. T2685 replayed the 8,744-WU honest control and rejected 19 synthetic receipt mutations. It checked zero live timing pairs. The five outstanding T-005 reports still need linked candidate and designated honest-control measurements. Shard 61 also needs its weight definition. Physical Linux arm64, Apple M and riscv64 receipts remain outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2689
+    "decided_in_turn": 2690
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
