@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5 at its verified scope. T2719 passed the fixed BIP84 receiving-script vector and rejected seven enrollment changes. For 64 deposits, shared derivation and HMAC pads used 150 SHA-512 compressions in one account and 654 across distinct accounts. These counts cover cleartext BIP32 derivation. The confirmed-outpoint statement awaits RunPod verification, and full seed-to-payment proof size remains open.",
+    "verdict_summary": "Retain R10.5 at its verified scope. T2719 repaired the T2716 import failure, matched the fixed BIP84 receiving script and rejected seven enrollment changes. Its cleartext 64-distinct-account panel used 654 SHA-512 compressions with shared paths and pads. T2709 measured 4,627,476 bytes for the separate master-commitment proof. The size of a proof linking the seed to enrolled outputs remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2721
+    "decided_in_turn": 2723
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
