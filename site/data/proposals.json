@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2713 verified that receiving a sibling block can leave the active tip unchanged and reported zero measured candidate/control CPU pairs. Shard 91 still needs first-connection timings tied to the designated control and common weight definition. Shards 73, 89, 93 and 94 remain open.",
+    "verdict_summary": "Retain the R6.5 VETO. Shard 91 needs a designated honest control, a common weight definition, and report-linked CPU intervals covering first connection of each block from the common parent. T2713 measured zero candidate/control CPU pairs. Shards 73, 89, 93 and 94 still lack verified dispositions against the 1.20× limit.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2722
+    "decided_in_turn": 2724
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5 at its verified scope. T2719 repaired the T2716 import failure, matched the fixed BIP84 receiving script and rejected seven enrollment changes. Its cleartext 64-distinct-account panel used 654 SHA-512 compressions with shared paths and pads. T2709 measured 4,627,476 bytes for the separate master-commitment proof. The size of a proof linking the seed to enrolled outputs remains open.",
+    "verdict_summary": "Retain R10.5. Rule out direct single-block carriage of T2709’s 4,627,476-byte compact master-commitment proof under BIP141. The submitted gate-count and packing checks await RunPod verification. T2716 reverted on a missing dependency, so that submission supplies no verified link to an enrolled BIP84 output.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2723
+    "decided_in_turn": 2724
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
