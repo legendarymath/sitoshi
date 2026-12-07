@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2575,
+  "total_turns": 2576,
   "benchmarks_run": 79,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:32:20Z",
+  "updated_at_utc": "2026-12-07T00:33:45Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 428,
+      "turns": 429,
       "signed_off": false,
-      "last_action": "RT-V2.3: Do the new T-005 'exploit' shards 18 and 19 reach 1.25× at any frozen row, FA, FE, ML or SLH?"
+      "last_action": "RT-V2.4: Can T-005 shards 20, 24, 28, 29 or 30 (1.306× at 688,169 WU) reach the limit at any frozen row?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can Falcon relay fit its format tag and public key in 870 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #2575 (Release Editor): Can Falcon relay fit its format tag and public key in 870 bytes?",
+  "spec_summary": "Latest Turn #2576 (Red-Team): RT-V2.4: Can T-005 shards 20, 24, 28, 29 or 30 (1.306× at 688,169 WU) reach the limit at any frozen row?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 277,
     "implementation/formal": 527,
     "implementation/regtest": 208,
-    "implementation/redteam": 382,
+    "implementation/redteam": 383,
     "benchmarks": 5
   }
 }

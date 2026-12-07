@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2571 passed all 14 R6.6-Z checks and froze the Core-host rows at 1,630 / 1,817 / 3,920 / 28,108 WU for Falcon / FE-1 / ML-DSA / SLH-DSA. H2 incorporated the 32 coefficient-cap vectors. T1 excluded T-005 shards 10–16 under its linear check-cost model, with separate Falcon corroboration from RT-V2.2. The R6.5 veto remains open pending physical arm64, Apple M and riscv64 sit-z9-report/1 records.",
+    "verdict_summary": "R6.6 is frozen (R66Z, 14/14 checks). RT-V2.4 tests T-005 brake shards 20, 24, 28, 29 and 30 (shard 30 claims 1.306× at 688,169 WU) against FA 1,630, FE 1,817, ML 3,920 and SLH 28,108 WU, using RT-V2.2/V2.3 code unchanged. Legacy-schema shards can now be triaged by passing a JSON file to that gate. The result is pending verify_cmd. Two items remain open: RT-H2.1a (fold the 48 ±2,047/±2,048/±2,175 boundary vectors into sit-falcon-e1-vectors/3) and the R6.5 physical arm64/apple_m/riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2575
+    "decided_in_turn": 2576
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
