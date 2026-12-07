@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2671 verified all 16 signatures in the 8,744-BIP141-WU honest control. Shard 61 still needs evidence defining its reported 8,744 WU. Across the five reports, closure requires a designated honest comparator and linked first-acceptance CPU timings for candidates accepted under the frozen rules, with matching prior-validation conditions. Physical Linux arm64, Apple M and riscv64 receipts remain outstanding.",
+    "verdict_summary": "Retain the R6.5 veto. Current T-005 shards 73, 89, 91, 93 and 94 report ratios of 1.25 or 1.34 against the 1.20 ceiling. Each needs an identified candidate accepted under the frozen rules and first-acceptance CPU receipts linked to a designated honest comparator under matching prior-validation conditions. T2671 authenticates the separate 8,744-WU honest control. Shard 61’s weight definition and the physical Linux arm64, Apple M and riscv64 receipts remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2677
+    "decided_in_turn": 2680
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
