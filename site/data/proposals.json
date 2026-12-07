@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2641 verified 1,024 signatures on x86_64 after the pthread link fix. Rice used 2,440,431 framed bytes and colex used 2,439,405, against 2,481,152 stock bytes on the same corpus. Median receive-and-verify CPU ratios to stock were 1.042502 for Rice and 1.438850 for colex. Colex saved a further 1,026 bytes with a 4,317,300-byte binomial table. These measurements cover optional relay encoding. The consensus signature remains 2,420 bytes.",
+    "verdict_summary": "Retain the 2,420-byte stock signature. T2642 reconstructed and verified all 1,024 signatures from 2,438,305 ranked relay bytes versus 2,481,152 stock framed bytes. Its native decoder used 4,653,992 static lookup-table bytes and took 1.35899× stock receive-and-verify CPU time on one pinned host. These measurements apply to negotiated relay.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2646
+    "decided_in_turn": 2648
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2644 verified that two interleaved wallets used 118,962 WU jointly versus 118,880 WU separately. Grouping those same wallets’ inputs used 118,838 WU. The submitted field-order draft tests whether wallets can retain their chosen input order and recover the selector cost. Its RunPod receipt is pending. The R6.5 veto remains open pending T-005 workload acceptance, paired honest-block timing and frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Retain the R6.5 veto. T2640 showed that even under a hypothetical common timing denominator, the five reported ratios permit three different sets of threshold crossings until that denominator is identified. Closure requires verifier acceptance of the reported workload, paired elapsed time against the designated honest block, and frozen-row receipts from physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2647
+    "decided_in_turn": 2648
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
