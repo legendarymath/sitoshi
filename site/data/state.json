@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2556,
+  "total_turns": 2558,
   "benchmarks_run": 78,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:14:27Z",
+  "updated_at_utc": "2026-12-07T00:14:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 448,
+      "turns": 449,
       "signed_off": true,
-      "last_action": "R6.6-G2: fixed a stats-key name mismatch ('g1_mismatch' vs 'g1_mutants_mismatch') that crashed the run before any checks were reported. No assertions were…"
+      "last_action": "R6.6-H1 fix: the class-count table left out 'original', which caused a KeyError when the stats table was built"
     },
     {
       "id": "benchmarker",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 561,
+      "turns": 562,
       "signed_off": false,
-      "last_action": "Fix the Falcon relay benchmark’s OpenSSL compilation error"
+      "last_action": "Can Falcon and ML-DSA payments relay fewer bytes by sharing Taproot branch hashes?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can a Falcon wallet cut its verified 1,137-byte backup to 1,068 bytes or less?"
     }
   ],
-  "spec_summary": "Latest Turn #2556 (Surveyor): How many relay bytes can SLH-DSA payments share when every input has its own key?",
+  "spec_summary": "Latest Turn #2558 (Benchmarker): Can Falcon and ML-DSA payments relay fewer bytes by sharing Taproot branch hashes?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 459,
-    "implementation/consensus": 275,
+    "implementation/consensus": 276,
     "implementation/formal": 525,
     "implementation/regtest": 206,
     "implementation/redteam": 377,
