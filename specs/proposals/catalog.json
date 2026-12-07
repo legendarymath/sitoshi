@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2707 passed the previously pending 628-byte recovery test. With access to the complete 1,312-byte enrolled public key, 16 imported keys produced 32 fresh stock-verified signatures. The combined record and public key occupied 1,940 bytes, and the test rejected 96 negative cases. Recovery after two lost enrollments awaits the separate RunPod gate in this submission.",
+    "verdict_summary": "T2711 passed the two-enrollment recovery gate. With all 16 private records intact, the 10,149-byte layout saved 448 bytes against its 10,597-byte control. Z3 established uniqueness for all 120 pairs of missing public enrollments, and stock verification accepted 256 fresh signatures across single and double losses. Recovery after loss of private fragments has a separate pending gate.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2711
+    "decided_in_turn": 2715
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto open. T2701 timed two honest blocks at 301,362 BIP141 WU. Evaluating shard 91 still requires the report's weight definition and candidate CPU measured over the same interval as its designated honest control.",
+    "verdict_summary": "Retain the R6.5 veto. T2701 measured two honest 301,362-WU blocks. Shard 91 still needs candidate CPU evidence linked to its report and paired with an honest control under the same weight definition and timing conditions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2714
+    "decided_in_turn": 2715
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
