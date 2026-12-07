@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless recovery. T2589 checked 16 stock signature paths across four keys. Collecting the 512-byte public root payload during top-tree derivation used 287,743 hash calls, against 575,486 for a separate traversal. Across 24 paired rounds, collection added a median 0.006390 ms to root-only derivation and saved 18.309825 ms against separate construction. These timings exclude RNG, framing and flash writes. The streamed signer awaits its RunPod receipt.",
+    "verdict_summary": "Retain stateless recovery. T2582 measured a 12.68% median paired reduction in complete reference-signing time with the 517-byte cache. T2591 verified the 163-byte prior-payment cache and measured a median 98.58 ms saved in Python top-path reconstruction across eight payments. The 161-byte enrollment format awaits its own replay. Physical-wallet signing latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2593
+    "decided_in_turn": 2594
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2580 passed all 27 Falcon vector checks. The R6.5 verifier-pricing veto still requires physical arm64, Apple M and riscv64 reports. T2589 measured signer key generation on the Core host.",
+    "verdict_summary": "T2580 verified all 445 Falcon coefficient-boundary vectors. R6.5 still requires physical arm64, Apple M and riscv64 sit-z9-report/1 verifier measurements. The SLH-DSA enrollment record is wallet-local and supplies no verifier-pricing evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2593
+    "decided_in_turn": 2594
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
