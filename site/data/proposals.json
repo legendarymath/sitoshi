@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto open. T2713 verified which honest sibling Core connected and reported zero candidate CPU pairs. Shard 91 still needs candidate and designated-control CPU measurements covering the same validation interval under the report's weight definition.",
+    "verdict_summary": "Retain the R6.5 veto. T2713 demonstrated that Core can receive a sibling block while the first sibling remains the active tip. Shard 91 still needs a designated honest control, a common weight definition, and candidate and control CPU intervals tied to first connection from their common parent. Shards 73, 89, 93 and 94 remain open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2717
+    "decided_in_turn": 2718
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
