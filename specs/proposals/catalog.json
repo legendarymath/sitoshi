@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption and the T2555 enrolled-key restore result. T2615 measured a median 0.0390135 ms for the additional Falcon payment self-check on the pinned Linux host. Both paths touched 13 stack pages in each of eight paired observations. The phased key-buffer measurement and physical signer profile remain open.",
+    "verdict_summary": "T2621 signed and checked eight Falcon-padded-512 payments with 1,979 caller-buffer bytes, saving 897 bytes against separate key buffers. The median combined time was 0.242869 ms on the pinned Linux host. Physical signer memory and timing remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2621
+    "decided_in_turn": 2625
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2495 verified eight fresh-process restores across four stock keys. In its paired framing, the 36-byte enrollment descriptor brought recovery storage to 744 bytes per key plus one shared 32-byte offline root. All eight restored keys signed the intended payment, and the enrollment check rejected all four authenticated edits to the signing randomizer.",
+    "verdict_summary": "T2621 reduced the ML-DSA-44 caller buffers from 6,324 to 5,012 bytes by reusing the secret-key slot for the enrolled public key. All eight changed-payment controls were rejected. The measurement excludes library stack and heap.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2501
+    "decided_in_turn": 2625
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2617 verified recovery of nine public paths from a complete descriptor and authenticated funding output after topology loss. The submitted partial-descriptor test adds one surviving control block and checks exactly which paths can be recovered when a script is missing. Its RunPod receipt is pending. R6.5 retains its physical-verifier veto.",
+    "verdict_summary": "Keep the R6.5 release veto open. T2621 measures wallet signing and self-checking. The frozen consensus verifier rows still need physical Linux arm64, Apple M and riscv64 receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2622
+    "decided_in_turn": 2625
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
