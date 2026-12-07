@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. T2675 closed the chunked backup gate with 16 exact secret-key restorations and 16 fresh stock verifications. The authenticated record measured 692 bytes. GCC reported 112 bytes of static stack for unpack31. Full physical-signer memory remains open.",
+    "verdict_summary": "T2679 passed the independent-polynomial backup replay. The 692-byte authenticated record retained a 659-byte payload. The test checked 128 polynomial reads, recovered all 16 expanded secret keys byte for byte and verified a fresh signature from each. Authentication covers the entire record before individual reads. Physical signer RAM and latency remain open.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2682
+    "decided_in_turn": 2684
   },
   {
     "id": "stark-sig-aggregation",
