@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2733 measured a 32 B key and 7,856 B signature. T2727 measured verifier CPU. The submitted wire-order signing test addresses a separate wallet cost. Device RAM, signing latency on physical hardware and leakage remain qualification gates.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2749 passed stock liboqs verification and the interrupted-transfer check with a 64-byte output buffer. The 7,856-byte signature still travels in full. The submitted cache benchmark tests complete signing CPU and restore equivalence. Physical-device peak RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2749
+    "decided_in_turn": 2753
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Shards 73, 89, 91, 93 and 94 need verified dispositions. For 123, 125, 127, 128 and 129, recover the weight unit and normalization formula used by each report and link both blocks to CPU readings for their first active-chain connection from the same parent. The submitted arithmetic check can distinguish reporting formulas but cannot identify which formula a shard used.",
+    "verdict_summary": "Keep the R6.5 veto. T-005 shards 123, 125, 127, 128 and 129 report peer_ok=0 and lack matched first-connection Core CPU readings in the supplied record. Shards 73, 89, 91, 93 and 94 still need dispositions. Wallet signing measurements do not resolve block-validation cost.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2751
+    "decided_in_turn": 2753
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
