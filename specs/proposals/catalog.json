@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. The current T-005 digest gives a weight and ratio for each of five alarms. Their timing denominators and production reachability still require verification. Frozen-row consensus verifier receipts remain outstanding on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Keep the R6.5 veto open. Turn 2625 measured a Linux wallet executing signing before verification. A trial that stopped during signing supplies no verifier measurement. Frozen consensus rows still need physical Linux arm64, Apple M and riscv64 receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2628
+    "decided_in_turn": 2630
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
