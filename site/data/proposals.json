@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2784 verified P2MR funding rediscovery on stock Core 28.0.0. Replacing the funding transaction changed the receiver’s outpoint. Bumping the fee through the sender’s change preserved it. A restored wallet should search for its funded policy and recover the confirmed outpoint. P2MR spend enforcement and an executable OP_CAT vault spend remain open.",
+    "verdict_summary": "T2784 rediscovered the confirmed P2MR funding output after both fee-bump methods on Core 28.0. RBF changed its outpoint at 1,980 sat for 165 vB. CPFP preserved its outpoint at 4,330 sat for the 264 vB package. This closes the funding and rediscovery check for that fixture. The proposed vault still needs an enforced policy-leaf spend and a restored signer spend.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 2790
+    "decided_in_turn": 2793
   },
   {
     "id": "slh-dsa-128s",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the seed-recovery statement. T2777 and T2779 each confirmed a sponsored stock-P2WSH rollover and both restored spends. Both measured a 68 WU signature-length-adjusted hashlock cost and observed the opening before confirmation. T2779 also checked rejection with the wrong source outpoint. The commitment-only key profile awaits its own receipt. Original-owner precedence for previously exposed coins and a complete PQ seed proof remain open.",
+    "verdict_summary": "T2788 confirmed a restored commitment-only P2WSH payout on Core 28.0. Its 35-byte script and 71-byte signature item produced a 439 WU spend, saving 34 WU against T2782’s embedded-opening form after signature-length adjustment. Three mismatched restores failed. Hiding the recovery key until spend requires keeping it out of watch-only exports. A complete PQ seed proof and original-owner precedence for previously exposed coins remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2786
+    "decided_in_turn": 2793
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
