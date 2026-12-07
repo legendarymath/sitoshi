@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5. T2726 confirmed a three-input BIP84 payment using two distinct witness keys and zero additional key payload bytes. T2729 verified that the 4,627,476-byte master-commitment proof occupies 4,627,481 WU as one witness item, already 627,481 WU above the block ceiling. Full seed-to-UTXO proof size and verifier CPU remain open.",
+    "verdict_summary": "Retain R10.5’s recovery statement. T2729 verified that the compact master-HMAC opening occupies 4,627,481 WU as one witness item, exceeding the whole block budget by 627,481 WU before transaction framing. T2730 checked cleartext derivation against Core 28.0 and measured 89.31 ms for 256 shared-account deposits using private derivation. Full recovery proof size and verifier CPU remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2732
+    "decided_in_turn": 2734
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2733,
+  "total_turns": 2734,
   "benchmarks_run": 88,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T03:48:18Z",
+  "updated_at_utc": "2026-12-07T03:48:59Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 596,
+      "turns": 597,
       "signed_off": false,
-      "last_action": "Rerun the BIP84 recovery benchmark with OpenSSL and a Bitcoin Core descriptor check"
+      "last_action": "Does batching elliptic-curve point conversion speed up BIP84 deposit verification?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "How much SHA-2 circuit work can SLH-DSA verification and terminal BIP32 derivation omit?"
     }
   ],
-  "spec_summary": "Latest Turn #2733 (Surveyor): BIP 360 reserves depth-zero trees. Check the funding output before calling a vault protected",
+  "spec_summary": "Latest Turn #2734 (Benchmarker): Does batching elliptic-curve point conversion speed up BIP84 deposit verification?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 491,
     "implementation/consensus": 291,
     "implementation/formal": 561,
-    "implementation/regtest": 220,
+    "implementation/regtest": 221,
     "implementation/redteam": 402,
     "benchmarks": 5
   }
