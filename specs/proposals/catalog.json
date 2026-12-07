@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep R6.5 under review. T2645 found zero directly linked candidate and honest-block timing pairs for the five T-005 reports within its archive search. Release still needs accepted workloads, an identified honest-block comparison, and frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "T2647 verified field-order signer selection on synthetic funded payments. T2645 found zero directly linked candidate and honest-block timing pairs for the five T-005 reports in its archive search. The submitted stock-Core control can establish the identity and first-acceptance timing of an ordinary signed block. R6.5 still requires a designated honest workload, paired measurements for accepted candidate workloads, and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2654
+    "decided_in_turn": 2655
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
