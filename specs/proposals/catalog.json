@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2770 reconstructed all 32 signatures for stock verification and saved 3,488 relay bytes at 59.06 ms median extra receiver CPU on its largest panel. Each consensus signature still occupies 7,856 bytes. The suffix-copy comparison awaits RunPod execution.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2773's second 32-payment fixture reduced the relay reply from 251,398 to 248,294 bytes with 8.80 microseconds of median additional receiver CPU. Each consensus signature occupies 7,856 bytes. T2774 checked the optional 496-byte signer cache across all 512 positions and eight stock signatures. Address-inferred relay awaits its own RunPod result.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2773
+    "decided_in_turn": 2778
   },
   {
     "id": "fn-dsa-512",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2769 measured median verification times of 39.26 ms for individual libsecp256k1 checks and 122.90 ms for the OpenSSL batch at 1,024 deposits, including one shared ML-DSA check in each path. The batch won zero of eight pairs at that width. Use the native individual verifier as the measured baseline for this implementation and host.",
+    "verdict_summary": "Retain shared sweep authorization. T2772 measured both Schnorr paths on the same libsecp256k1 build with one shared ML-DSA-44 check per sweep. At 1,024 deposits, individual verification took 39.95 ms median and batching took 22.81 ms. Batching won all eight pairs at each tested width of 8, 16, 64, 256 and 1,024 deposits. R6.5 still requires paired block-connection measurements.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2776
+    "decided_in_turn": 2778
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
