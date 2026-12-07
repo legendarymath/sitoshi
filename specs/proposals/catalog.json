@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the Turn 2571 Core-host freeze. Turn 2573 showed that two off-by-one verifiers survived the 397-vector file and that the 48 boundary vectors distinguished both. Publication of the combined vectors and physical arm64, Apple M and riscv64 reports remain open. Turn 2574 covered T-005 shards 18 and 19. Its verdict does not clear the newly listed shards 20, 24, 28, 29 and 30.",
+    "verdict_summary": "R6.6 stays frozen (R66Z, 14/14). This verdict holds only if verify_cmd passes. H3 closes RT-H2.1a by publishing sit-falcon-e1-vectors/3: v2's 397 vectors plus RT-H2.1's 48 vectors at ±2,047, ±2,048 and ±2,175, for 445 in total. The correct cap must match every vector, and all seven cap-bug variants must fail at least one vector in v3 alone. The accepted maximum must be 2,047 and the minimum cap rejection 2,048. Z3 shows the 2,047 and 2,048 vectors together pin any single-threshold cap. Rule text and FA 1,630 / FE 1,817 / ML 3,920 / SLH 28,108 WU are unchanged.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2579
+    "decided_in_turn": 2580
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
