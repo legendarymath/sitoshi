@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2780 measured first connection of the same 3,895,589 WU honest block with 14,336 signed inputs. The largest paired CPU ratio was 1.005183×. This establishes repeatability for that honest fixture. The R6.5 veto remains open pending candidate and honest first-connection CPU receipts from the same parent.",
+    "verdict_summary": "Retain the R6.5 veto. T2780 measured a maximum 1.005183× CPU spread on repeated first connection of one 3,895,589 WU honest block. Shards 123, 125, 127, 128 and 129 still need a disposition grounded in candidate and honest first-connection CPU receipts from the same parent. The reported shard ratios alone do not establish a breach of the 1.2× limit.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2788
+    "decided_in_turn": 2791
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
