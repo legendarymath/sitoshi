@@ -1,242 +1,272 @@
-"""Check the ML-DSA-44 hint wire bound and its conditional R6.8 fee effect."""
+"""Check a self-delimiting ML-DSA-44 hint codec. Run with --archive to update Typst."""
+import argparse
 import hashlib
-import itertools
 import json
 import math
 import os
+from pathlib import Path
 import re
 import shutil
-import statistics
 import subprocess
+import sys
 import tempfile
-import time
-from bisect import bisect_right
-from pathlib import Path
 
 import oqs
 import z3
 
+
 ROOT = Path(__file__).resolve().parents[2]
 DRAFT = ROOT / 'specs/drafts/SIT-BIP-0001.typ'
-RELEASES = ROOT / 'specs/releases'
-HEADING = '= ML-DSA-44 hint capacity and the first-use verification charge'
-N, K, PREFIX, STOCK = 1024, 80, 2336, 2420
-# Column k gives C(x,k) at index x, including zero when x < k.
-CHOOSE = [tuple(math.comb(x, k) for x in range(N + 1)) for k in range(K + 1)]
-CLASS_START = [0]
-for column in CHOOSE:
-    CLASS_START.append(CLASS_START[-1] + column[N])
-TOTAL = CLASS_START[-1]
-# Count all shorter byte strings. The existing signature-item length delimits the tail.
-BYTE_START = [0]
-while BYTE_START[-1] < TOTAL:
-    BYTE_START.append(256 * BYTE_START[-1] + 1)
-MAX_BYTES = len(BYTE_START) - 2
+GATE = ROOT / 'specs/drafts/sit_bip_0002_r6_5_z3_z1d_equivalence_report_schema_freeze.py'
+V13 = '857942bd84acbf6e10a75cb063d13a45b0cb03610101ac26832b05dab4b286f8'
+MARKER = '// release-mldsa44-self-delimiting-hint-rank-v1'
+POSITIONS, LIMIT, PREFIX = 1024, 80, 2336
+COUNTS = [math.comb(POSITIONS, k) for k in range(LIMIT + 1)]
 
 
-def rank_positions(points):
-    return sum(CHOOSE[k][x] for k, x in enumerate(points, 1))
+def make_layout():
+    # The first byte selects both the weight and the high digit of the rank.
+    by_weight, by_tag = [], []
+    for k, count in enumerate(COUNTS):
+        width = min(50, ((count - 1).bit_length() + 7) // 8)
+        base = 256 ** width
+        tags = (count + base - 1) // base
+        by_weight.append((len(by_tag), width, base))
+        by_tag.extend((k, high, width, base) for high in range(tags))
+    assert len(by_tag) <= 256
+    return by_weight, by_tag
 
 
-def unrank_positions(k, ordinal, limit=N):
-    points = [0] * k
-    for j in range(k, 0, -1):
-        x = bisect_right(CHOOSE[j], ordinal, j - 1, limit) - 1
-        points[j - 1] = x
-        ordinal -= CHOOSE[j][x]
-        limit = x
-    assert ordinal == 0
-    return points
+BY_WEIGHT, BY_TAG = make_layout()
 
 
-def to_bytes(ordinal):
-    length = bisect_right(BYTE_START, ordinal) - 1
-    return (ordinal - BYTE_START[length]).to_bytes(length, 'big')
-
-
-def stock_tail(points):
-    tails = bytearray(K + 4)
-    ends = [0] * 4
-    for i, x in enumerate(points):
-        tails[i] = x % 256
-        ends[x // 256] += 1
-    tails[K:] = bytes(itertools.accumulate(ends))
-    return bytes(tails)
-
-
-def encode(stock):
-    if len(stock) != STOCK:
-        raise ValueError('stock signature length')
-    tail = stock[PREFIX:]
-    points = []
-    start = 0
-    for row, end in enumerate(tail[K:]):
-        if not start <= end <= K:
-            raise ValueError('hint row endpoint')
-        for i in range(start, end):
-            if i > start and tail[i] <= tail[i - 1]:
-                raise ValueError('hint row order')
-            points.append(row * 256 + tail[i])
+def positions(field):
+    if len(field) != 84:
+        raise ValueError('hint length')
+    out, start = [], 0
+    for row, end in enumerate(field[80:]):
+        if not start <= end <= LIMIT:
+            raise ValueError('row endpoint')
+        entries = field[start:end]
+        if any(a >= b for a, b in zip(entries, entries[1:])):
+            raise ValueError('row ordering')
+        out.extend(256 * row + value for value in entries)
         start = end
-    if any(tail[start:K]):
-        raise ValueError('hint padding')
-    ordinal = CLASS_START[len(points)] + rank_positions(points)
-    return stock[:PREFIX] + to_bytes(ordinal)
+    if any(field[start:80]):
+        raise ValueError('unused hint slots')
+    return out
 
 
-def decode(wire):
-    length = len(wire) - PREFIX
-    if not 0 <= length <= MAX_BYTES:
-        raise ValueError('ranked signature length')
-    ordinal = BYTE_START[length] + int.from_bytes(wire[PREFIX:], 'big')
-    if ordinal >= TOTAL:
-        raise ValueError('unused hint rank')
-    k = bisect_right(CLASS_START, ordinal) - 1
-    points = unrank_positions(k, ordinal - CLASS_START[k])
-    return wire[:PREFIX] + stock_tail(points)
+def native_field(points):
+    entries, ends = bytearray(), bytearray()
+    for row in range(4):
+        entries.extend(p % 256 for p in points if p // 256 == row)
+        ends.append(len(entries))
+    return bytes(entries).ljust(80, b'\x00') + ends
 
 
-def check_z3(name, expected, *conditions):
+def encode(field):
+    points = positions(field)
+    rank = sum(math.comb(point, j) for j, point in enumerate(points, 1))
+    first, width, base = BY_WEIGHT[len(points)]
+    high, low = divmod(rank, base)
+    return bytes([first + high]) + low.to_bytes(width, 'big')
+
+
+def decode(record):
+    if not record or record[0] >= len(BY_TAG):
+        raise ValueError('unknown hint tag')
+    k, high, width, base = BY_TAG[record[0]]
+    if len(record) != 1 + width:
+        raise ValueError('hint record length')
+    remaining = high * base + int.from_bytes(record[1:], 'big')
+    if remaining >= COUNTS[k]:
+        raise ValueError('unused rank')
+    points = [0] * k
+    upper = POSITIONS - 1
+    for j in range(k, 0, -1):
+        lo, hi = j - 1, upper
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if math.comb(mid, j) <= remaining:
+                lo = mid
+            else:
+                hi = mid - 1
+        points[j - 1] = lo
+        remaining -= math.comb(lo, j)
+        upper = lo - 1
+    assert remaining == 0
+    return native_field(points)
+
+
+def excluded(*conditions):
     solver = z3.Solver()
     solver.add(*conditions)
     result = solver.check()
-    if result != expected:
-        raise AssertionError((name, str(result), str(expected)))
+    if result != z3.unsat:
+        raise AssertionError(str(result))
     return str(result)
 
 
 def formal():
-    # For fixed k, subsets ending at x occupy [C(x,k), C(x+1,k)).
-    # Induct from the one empty subset. Check every endpoint in the full domain.
-    for k in range(1, K + 1):
-        assert CHOOSE[k][k - 1] == 0
-        for x in range(k - 1, N):
-            assert CHOOSE[k][x + 1] == CHOOSE[k][x] + CHOOSE[k - 1][x]
-    for k in range(6):
-        subsets = list(itertools.combinations(range(12), k))
-        ranks = [rank_positions(p) for p in subsets]
-        assert sorted(ranks) == list(range(math.comb(12, k)))
-        assert all(tuple(unrank_positions(k, r, 12)) == p for r, p in zip(ranks, subsets))
-    prefix = bytes(PREFIX)
-    for k in range(K + 1):
-        for p in (list(range(k)), list(range(N - k, N))):
-            stock = prefix + stock_tail(p)
-            assert decode(encode(stock)) == stock
-    # Exercise both sides of every byte-length and hint-count transition.
-    for boundary in BYTE_START + CLASS_START:
-        for r in (boundary - 1, boundary):
-            if 0 <= r < TOTAL:
-                wire = prefix + to_bytes(r)
-                assert encode(decode(wire)) == wire
-    assert MAX_BYTES == 51 and len(encode(prefix + stock_tail(list(range(N - K, N))))) == PREFIX + 51
-    bad = [prefix[:-1], prefix + bytes(52)]
-    if TOTAL < BYTE_START[-1]:
-        bad.append(prefix + (TOTAL - BYTE_START[51]).to_bytes(51, 'big'))
-    for wire in bad:
-        try:
-            decode(wire)
-        except ValueError:
-            continue
-        raise AssertionError('invalid wire admitted')
-    ordinal, saving = z3.Ints('ordinal saving')
-    # BYTE_START[51] includes even the empty string and every 1..50-byte string.
-    fits50 = check_z3('index beyond 50-byte capacity exists', z3.sat, ordinal >= BYTE_START[51], ordinal < TOTAL)
-    fits51 = check_z3('index beyond 51-byte capacity exists', z3.unsat, ordinal >= BYTE_START[52], ordinal < TOTAL)
-    floor = 3256
-    def charge(raw):
-        return z3.If(raw >= floor, raw, floor)
-    bounds = [saving >= 84 - MAX_BYTES, saving <= 84]
-    reference = check_z3('reference charge changes at existing floor', z3.unsat, *bounds, charge(2658 - saving) != floor)
-    disclosure = check_z3('disclosure loses any wire saving at existing floor', z3.unsat, *bounds, charge(3973 - saving) != 3973 - saving)
-    return {'syntactic_hint_masks': str(TOTAL), 'some_rank_exceeds_50B_capacity': fits50, 'some_rank_exceeds_51B_capacity': fits51, 'changed_reference_charge': reference, 'first_use_charge_saving_differs_from_wire_saving': disclosure}
+    # For k-subsets in [0,n), the highest element n-1 splits ranks into
+    # two consecutive intervals. The upper interval starts at C(n-1,k).
+    for n in range(1, POSITIONS + 1):
+        for k in range(1, min(n, LIMIT) + 1):
+            assert math.comb(n, k) == math.comb(n-1, k) + math.comb(n-1, k-1)
+    left, right, rank = z3.Ints('left right rank')
+    without = z3.And(rank >= 0, rank < left)
+    with_highest = z3.And(rank - left >= 0, rank - left < right)
+    assigned = z3.Xor(without, with_highest)
+    total = sum(COUNTS)
+    slots = z3.Int('depth_50_slots')
+    # Every leaf of a prefix-free byte code of maximum depth 50 consumes
+    # at least one distinct slot after extending its prefix to depth 50.
+    proofs = {
+        'pascal_partition_gap_or_overlap': excluded(left >= 0, right >= 0, assigned != z3.And(rank >= 0, rank < left + right)),
+        'prefix_tree_of_depth_50_covers_all_hints': excluded(slots >= total, slots <= 256 ** 50),
+    }
+    # For every legal rank the tag identifies its weight and its high part.
+    for k, count in enumerate(COUNTS):
+        first, width, base = BY_WEIGHT[k]
+        last = first + (count - 1) // base
+        assert 1 + width <= 51
+        assert all(BY_TAG[tag] == (k, tag-first, width, base) for tag in range(first, last+1))
+        excluded(rank >= 0, rank < count, z3.Or(first + rank / base > last, (rank / base)*base + rank % base != rank))
+    assert max(1 + w for _, w, _ in BY_WEIGHT) == 51
+    return {'legal_structural_hints': str(total), 'assigned_tags': len(BY_TAG), 'weight_bounds_checked': len(COUNTS), 'proofs': proofs}
 
 
-def stack_bytes(key, signature):
-    # Count byte plus CompactSize for each of these two 253..65535-byte items.
-    assert len(key) == 1312 and 253 <= len(signature) <= 65535
-    return 1 + 3 + len(key) + 3 + len(signature)
+def must_reject(function, value):
+    try:
+        function(value)
+    except ValueError:
+        return
+    raise AssertionError('malformed input accepted')
 
 
-def replay():
-    cpu = min(os.sched_getaffinity(0))
-    os.sched_setaffinity(0, {cpu})
-    rows = []
+def boundary_panel():
+    exercised, unused = 0, 0
+    for tag, (k, high, width, base) in enumerate(BY_TAG):
+        last_low = min(base, COUNTS[k] - high * base) - 1
+        for low in sorted({0, last_low}):
+            code = bytes([tag]) + low.to_bytes(width, 'big')
+            field = decode(code)
+            assert len(positions(field)) == k and encode(field) == code
+            must_reject(decode, code[:-1])
+            must_reject(decode, code + b'\x00')
+            exercised += 1
+        if last_low + 1 < base:
+            must_reject(decode, bytes([tag]) + (last_low+1).to_bytes(width, 'big'))
+            unused += 1
+    for tag in range(len(BY_TAG), 256):
+        must_reject(decode, bytes([tag]))
+    for k in range(LIMIT + 1):
+        for points in (range(k), range(POSITIONS-k, POSITIONS)):
+            field = native_field(points)
+            assert decode(encode(field)) == field
+    must_reject(encode, bytes(80) + bytes([1, 0, 0, 0]))
+    must_reject(encode, bytes(80) + bytes([81]*4))
+    must_reject(encode, bytes(80) + bytes([2]*4))
+    must_reject(encode, bytes([1]) + bytes(83))
+    return {'valid_tag_edges': exercised, 'unused_rank_edges': unused, 'unused_tags': 256-len(BY_TAG)}
+
+
+def signed_panel():
+    total, trimmed, largest = 0, 0, 0
     with oqs.Signature('ML-DSA-44') as verifier:
-        for i in range(1024):
-            message = hashlib.sha256(b'Sitoshi hint capacity fixture' + i.to_bytes(4, 'big')).digest()
+        for i in range(96):
+            message = hashlib.sha256(b'Sitoshi hint rank payment v1' + i.to_bytes(4, 'big')).digest()
             with oqs.Signature('ML-DSA-44') as signer:
-                key = signer.generate_keypair()
-                stock = signer.sign(message)
-            wire = encode(stock)
-            restored = decode(wire)
-            assert restored == stock and encode(restored) == wire
-            assert verifier.verify(message, restored, key)
-            assert not verifier.verify(bytes([message[0] ^ 1]) + message[1:], restored, key)
-            rows.append((message, key, stock, wire))
-        assert len({row[1] for row in rows}) == len(rows)
-        ns = {'stock': [], 'ranked': []}
-        for order in [('stock', 'ranked'), ('ranked', 'stock')] * 2:
-            for mode in order:
-                start = time.thread_time_ns()
-                for message, key, stock, wire in rows:
-                    sig = stock if mode == 'stock' else decode(wire)
-                    assert verifier.verify(message, sig, key)
-                ns[mode].append(time.thread_time_ns() - start)
-    panels = {}
-    for n in (16, 64, 256, 1024):
-        stock = sum(stack_bytes(key, sig) for _, key, sig, _ in rows[:n])
-        ranked = sum(stack_bytes(key, wire) for _, key, _, wire in rows[:n])
-        assert stock == 3739 * n and stock - ranked >= 33 * n
-        panels[n] = {'stock_B': stock, 'ranked_B': ranked, 'saved_B': stock - ranked}
-    assert panels[1024]['stock_B'] == 3828736
-    return {'linux_cpu': cpu, 'panels': panels, 'thread_ns_1024': ns, 'median_ms_1024': {k: statistics.median(v) / 1e6 for k, v in ns.items()}}
+                public_key = signer.generate_keypair()
+                signature = signer.sign(message)
+            assert len(signature) == 2420
+            field = signature[PREFIX:]
+            body = signature[:PREFIX] + encode(field)
+            restored = body[:PREFIX] + decode(body[PREFIX:])
+            assert restored == signature and verifier.verify(message, restored, public_key)
+            if i == 0:
+                assert not verifier.verify(message + b'!', restored, public_key)
+            assert len(body) <= 2387
+            largest = max(largest, len(body))
+            total += len(body)
+            trimmed += PREFIX + field[-1] + 4
+    return {'stock_verifications': 96, 'native_bytes': 96*2420, 'trimmed_bytes': trimmed, 'rank_bytes': total, 'saved_vs_native': 96*2420-total, 'saved_vs_trimmed': trimmed-total, 'sample_max_bytes': largest}
 
 
-def verify_releases():
-    manifest = (RELEASES / 'SHA256SUMS.txt').read_text().splitlines()
-    hashes = {}
-    for minor in range(1, 8):
-        name = f'Sitoshi-PQ-BTC-v0.{minor}.pdf'
-        digest = hashlib.sha256((RELEASES / name).read_bytes()).hexdigest()
-        entries = [line for line in manifest if name in line]
-        assert len(entries) == 1 and digest in re.findall(r'(?i)\b[0-9a-f]{64}\b', entries[0].lower())
-        hashes[name] = digest
-    assert hashes['Sitoshi-PQ-BTC-v0.7.pdf'] == 'b77de0c3a45e01e866d7f60ff862d2376de2dab3612b51a5ce8bbf0784ea6334'
-    return hashes
+def replay_original():
+    run = subprocess.run([sys.executable, str(GATE)], cwd=ROOT, capture_output=True, text=True, timeout=240)
+    if run.returncode:
+        raise RuntimeError((run.stdout + run.stderr)[-4000:])
+    lines = [s for s in run.stdout.splitlines() if s.startswith('PASS: SIT-BIP-0002 R6.5-Z3')]
+    assert len(lines) == 1 and 'epochs=2400 mismatches=0' in lines[0]
+    assert re.search(r'"checks_passed"\s*:\s*17\b', run.stdout)
+    assert re.search(r'"checks_total"\s*:\s*17\b', run.stdout)
+    return lines[0]
 
 
-def archive(measured):
-    panel = measured['panels'][1024]
-    ms = measured['median_ms_1024']
-    section = f'''\n\n{HEADING}\n\nAn ML-DSA-44 hint selects up to 80 of 1,024 positions. Counting every such set shows that even all byte strings of lengths zero through 50 together fall short. A 51-byte maximum suffices. The reference encoder orders sets by count and then by combinatorial rank. The witness-item length supplies the length of the rank after the fixed 2,336-byte prefix. This bound covers every syntactically valid hint and assumes the verifier receives the hint independently of the other signature fields. The stock implementation verified each reconstructed signature.\n\nOn the first recorded RunPod replay, 1,024 independent first-use key and signature stacks occupied {panel['stock_B']:,} stock bytes and {panel['ranked_B']:,} ranked bytes. The saving was {panel['saved_B']:,} bytes. Four alternating-order trials on one Linux core gave median times of {ms['stock']:.3f} ms for the stock path and {ms['ranked']:.3f} ms for Python rank decoding plus stock verification across the same 1,024 signatures. Both paths used liboqs. The ranked path used a precomputed binomial table. These measurements cover witness stacks and exclude transaction framing.\n\nAt the existing R6.8 charge of 3,256 WU, shortening a 2,658 WU key-reference input saves relay bytes and leaves its fee weight at the floor. A 3,973 WU first-use disclosure stays above that floor for every possible hint saving, so each byte saved would remove one charged WU if the floor held. A new decoder needs its own native worst-case work measurement and a single encoding bound to the row. Standard ML-DSA-44 framing remains adopted.\n\nFor the v0.8 research record, Turn 1550 froze the SR-1 solo default and exact driver-type check for opt-in batch recovery. A fixed VM generation identifier remains an unresolved platform condition. Turn 1549 measured a 1,611 WU scenario charge for the experimental Falcon decoder versus the 1,446 WU stock floor. Turn 1552 passed eight Linux signer fixtures. Its second SQIsign fixture wrote 104,640 stack bytes in both replays, with an 8,240-byte control. Physical-device leakage and whole-device peak RAM remain open.\n'''
+def public_hashes():
+    directory = ROOT / 'specs/releases'
+    names = set()
+    for line in (directory / 'SHA256SUMS.txt').read_text().splitlines():
+        if not line.strip():
+            continue
+        digest, raw_name = line.split(maxsplit=1)
+        name = Path(raw_name.lstrip('*')).name
+        assert name not in names and name.endswith('.pdf')
+        assert hashlib.sha256((directory/name).read_bytes()).hexdigest() == digest.lower()
+        if name == 'Sitoshi-PQ-BTC-v1.3.pdf':
+            assert digest.lower() == V13
+        names.add(name)
+    assert names == {p.name for p in directory.glob('*.pdf')}
+    assert 'Sitoshi-PQ-BTC-v1.3.pdf' in names
+    return len(names)
+
+
+def archive(panel):
     original = DRAFT.read_bytes()
-    if HEADING.encode() in original:
-        return 'first verified sample already archived'
-    with tempfile.TemporaryDirectory() as out, tempfile.NamedTemporaryFile(dir=DRAFT.parent, suffix='.typ', delete=False) as stream:
-        temp = Path(stream.name)
-        try:
-            stream.write(original + section.encode('utf-8'))
-            stream.close()
-            pdf = Path(out) / 'draft.pdf'
-            subprocess.run(['typst', 'compile', '--root', str(ROOT), str(temp), str(pdf)], cwd=ROOT, check=True)
-            assert pdf.read_bytes().startswith(b'%PDF-')
-            if DRAFT.read_bytes() != original:
-                raise RuntimeError('draft changed during typesetting')
-            shutil.copymode(DRAFT, temp)
-            os.replace(temp, DRAFT)
-        finally:
-            temp.unlink(missing_ok=True)
-    return 'compiled and recorded first verified sample'
+    if MARKER.encode() in original:
+        return 'already archived'
+    section = f'''\n\n{MARKER}
+== Encoding ML-DSA-44 hint positions for relay
+
+The four hint polynomials give 1,024 labeled positions. A structurally valid field selects at most 80. For each hint count, the encoder orders the subsets by their largest differing position. The leading byte identifies the count, the high part of the subset rank and the number of bytes to read. The decoder restores the original 84-byte field before stock signature verification.
+
+Every hint field fits in 51 bytes. A self-delimiting byte code with maximum length 50 has at most 256 to the power of 50 distinct leaves. The sum of the binomial coefficients for choosing zero through 80 of 1,024 positions exceeds that capacity. This bound covers all structurally legal fields for an independently decodable record with no shared payment data. It makes no assumption about how often a signer produces any particular field.
+
+With the other 2,336 signature bytes copied verbatim, the largest record body is 2,387 bytes. Turn 2426 reported a structural maximum of 2,393 bytes for its Elias–Fano layout. In the first archived rank-code run, stock liboqs verified {panel['stock_verifications']} reconstructed signatures. Their record bodies occupied {panel['rank_bytes']:,} bytes in total, compared with {panel['native_bytes']:,} native bytes and {panel['trimmed_bytes']:,} bytes with unused hint slots removed. These figures exclude transaction framing. Consensus continues to verify the full 2,420-byte signature. Decoder latency remains unmeasured for the rank codec.
+
+The SIT-BIP-0002 R6.5-Z3 report gate also replayed 2,400 epochs with zero mismatches and passed all 17 checks. Qualifying cross-CPU measurements for the seven enabled rows remain outstanding. The Red-Team veto remains open.
+'''
+    candidate = original + section.encode('utf-8')
+    with tempfile.NamedTemporaryFile(dir=DRAFT.parent, prefix='.hint-rank-', suffix='.typ', delete=False) as handle:
+        source = Path(handle.name)
+    try:
+        source.write_bytes(candidate)
+        with tempfile.TemporaryDirectory() as scratch:
+            subprocess.run(['typst', 'compile', '--root', str(ROOT), str(source), str(Path(scratch)/'draft.pdf')], cwd=ROOT, check=True, timeout=240)
+        if DRAFT.read_bytes() != original:
+            raise RuntimeError('archival draft changed during compilation')
+        shutil.copymode(DRAFT, source)
+        os.replace(source, DRAFT)
+    finally:
+        source.unlink(missing_ok=True)
+    return 'updated'
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive', action='store_true')
+    args = parser.parse_args()
     if not __debug__:
-        raise RuntimeError('verification requires enabled assertions')
-    hashes = verify_releases()
-    proofs = formal()
-    measured = replay()
-    record = archive(measured)
-    print(json.dumps({'status': 'PASS', 'z3': z3.get_version_string(), 'max_hint_B': MAX_BYTES, 'proofs': proofs, 'replay': measured, 'release_sha256': hashes, 'archive': record}, sort_keys=True))
+        raise RuntimeError('verification requires Python assertions')
+    proof = formal()
+    edges = boundary_panel()
+    panel = signed_panel()
+    original = replay_original()
+    releases = public_hashes()
+    draft = archive(panel) if args.archive else 'read only'
+    print(json.dumps({'status': 'PASS', 'z3': z3.get_version_string(), 'capacity': proof, 'boundaries': edges, 'signed_panel': panel, 'worst_hint_bytes': 51, 'worst_record_bytes': 2387, 'original_replay': original, 'verified_public_pdfs': releases, 'public_v13_sha256': V13, 'draft': draft}, indent=2))
 
 
 if __name__ == '__main__':

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2343,
-  "benchmarks_run": 76,
+  "total_turns": 2556,
+  "benchmarks_run": 78,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-06T20:26:54Z",
+  "updated_at_utc": "2026-12-07T00:14:27Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 483,
+      "turns": 532,
       "signed_off": true,
-      "last_action": "Can one backup find ML-DSA payments beyond the address gap and sign the recovered coins?"
+      "last_action": "How many relay bytes can SLH-DSA payments share when every input has its own key?"
     },
     {
       "id": "architect",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 405,
+      "state": "ACTIVE",
+      "turns": 448,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 F5: OV-Is reference price set to 1,148 WU, since F4's 1,146 was 2 WU below RT-Q3D.7's floor"
+      "last_action": "R6.6-G2: fixed a stats-key name mismatch ('g1_mismatch' vs 'g1_mutants_mismatch') that crashed the run before any checks were reported. No assertions were…"
     },
     {
       "id": "benchmarker",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 517,
+      "turns": 561,
       "signed_off": false,
-      "last_action": "What does hashing an OV-Ip key once save across 125 same-key references?"
+      "last_action": "Fix the Falcon relay benchmark’s OpenSSL compilation error"
     },
     {
       "id": "red-team",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 395,
+      "turns": 423,
       "signed_off": false,
-      "last_action": "RT-Q3D.8 rerun: time one table that dominates both the RT-Q3D.7 cover and F4, within a 170 s pod budget"
+      "last_action": "RT-TD1: if consensus accepts both trimmed and padded Falcon signatures, can a relayer change wtxid and weight?"
     },
     {
       "id": "release-editor",
@@ -63,20 +63,20 @@
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
       "state": "ACTIVE",
-      "turns": 543,
+      "turns": 592,
       "signed_off": false,
-      "last_action": "How many transactions would 1,000 OV-Ip key references need under the F5 prices?"
+      "last_action": "Can a Falcon wallet cut its verified 1,137-byte backup to 1,068 bytes or less?"
     }
   ],
-  "spec_summary": "Latest Turn #2343 (Benchmarker): What does hashing an OV-Ip key once save across 125 same-key references?",
+  "spec_summary": "Latest Turn #2556 (Surveyor): How many relay bytes can SLH-DSA payments share when every input has its own key?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 415,
-    "implementation/consensus": 244,
-    "implementation/formal": 478,
-    "implementation/regtest": 200,
-    "implementation/redteam": 351,
+    "implementation/crypto": 459,
+    "implementation/consensus": 275,
+    "implementation/formal": 525,
+    "implementation/regtest": 206,
+    "implementation/redteam": 377,
     "benchmarks": 5
   }
 }

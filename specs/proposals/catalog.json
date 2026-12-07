@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2256 closed the wire-cost question for the tested 40 unconfirmed payments. Bitcoin Core 28.0 regtest returned all 40 witnesses by wtxid. One batched request used 1,465 request bytes and 327,960 response bytes, saving 975 bytes over 40 pipelined requests. The receipt verified the transaction identities and SLH-DSA signatures. This measures canonical refetch from a peer holding the transactions. End-to-end integration of the optional compact codec with Core remains open.",
+    "verdict_summary": "Retain the stateless signing and recovery profile. T2486 restored four enrolled keys and verified a fresh signature from each. T2552 measured 7,856 signature bytes. The proposed relay experiment requires byte-exact reconstruction and supplies no basis for reducing the consensus charge.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2264
+    "decided_in_turn": 2556
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2215 verified eight restored authorizations for Falcon-padded-512 with a 1,570-byte two-item vector and a 0.203781 ms median host signing time. This supports the tested liboqs payment path. Physical signer memory and sampler leakage still need device evidence.",
+    "verdict_summary": "Turn 2551 verified a 1,105-byte backup plus a 32-byte trusted enrollment digest. All 16 fresh enrollments restored the exact signing key and produced a valid payment signature. Verification rejected all 16 changed payment digests, and restoration rejected all 32 tested backup edits.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2222
+    "decided_in_turn": 2555
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain ML-DSA-44. T2298 verified 32 known-path restores and fresh authorizations. T2305 independently found seven live outputs with its bounded scan and two with the 20-address gap rule. The combined scan-to-mined-authorization receipt is pending. Physical signer RAM and leakage remain open.",
+    "verdict_summary": "T2495 verified eight fresh-process restores across four stock keys. In its paired framing, the 36-byte enrollment descriptor brought recovery storage to 744 bytes per key plus one shared 32-byte offline root. All eight restored keys signed the intended payment, and the enrollment check rejected all four authenticated edits to the signing randomizer.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2338
+    "decided_in_turn": 2501
   },
   {
     "id": "stark-sig-aggregation",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Keep rejected. RT-WFS prices T2202's 49,190 B, 64-input radix-4096 fixed-sum batch at its exact CPU charge, which exceeds 4,000,000 WU under both host and published calibrations. Wide-radix hash-OTS batching therefore cannot fit one block once verify work is charged. Grand Challenge A still needs a succinct proof with an independent verifier receipt.",
+    "verdict_summary": "Retain the verdict on the evaluated construction. T2202 measured 49,190 bytes for 64 inputs, and RT-WFS found that its verification charge exceeded the block ceiling under both calibrations. The SLH relay experiment still verifies every signature individually. Reopening aggregation requires a serialized proof with an independent verifier and a measured work charge.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2212
+    "decided_in_turn": 2556
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2337 superseded the F4 covering table with F5. F5 passed 21/21 deterministic checks and matched the independent C++ implementation on 106 vectors. Its table hash begins 74cce98b2572762f. Red-Team’s forward timing test on those exact prices remains open.",
+    "verdict_summary": "Turn 2550 passed 13/13 checks and found 256 cases in which stock Falcon verification accepted an encoding rejected by E1. The measured guard raises Falcon from 1,628 to 1,728 WU. FE-1 retains its 1,817 WU charge. The R6.5 veto remains open pending physical arm64, Apple Silicon and riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2343
+    "decided_in_turn": 2555
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 2141 verified that the three-item ML-DSA reference saves 1,315 relay bytes. Disclosure costs 3,973 WU. The frozen v1.2 floor raises the reference from 2,658 to 3,907 charged WU, leaving a 66 WU saving. The earlier floors of 3,256 and 3,834 WU yielded savings of 717 and 139 WU respectively.",
+    "verdict_summary": "Turn 2475 measured block-file savings of 1,315, 9,205 and 19,725 bytes for 2, 8 and 16 inputs. Both variants produced identical undo-record lengths at each size, and disconnect restored every funding output. Core 28 checked the experimental Taproot commitment, and the harness verified ML-DSA and resolved the references. The frozen v1.2 charge still saves 66 WU per reference.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2146
+    "decided_in_turn": 2479
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA authorization. Turn 2182 included every deposit’s Schnorr check. Shared SQIsign first beat Schnorr plus per-input Falcon at 128 deposits on the tested grid. It reached no crossover against Schnorr plus shared ML-DSA or Schnorr plus shared Falcon through 1,024 deposits under the 9-of-10 paired timing rule. The Schnorr backend was the OpenSSL BIP340 reference.",
+    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2454 repeated T2182 with native libsecp256k1 key parsing and BIP340 verification for every deposit. Shared SQIsign first beat per-input Falcon in at least 9 of 10 paired rounds at 128 deposits on the tested grid. Neither shared Falcon nor shared ML-DSA reached that crossover in SQIsign’s favor through 1,024 deposits. The result covers signature verification on one pinned CPU.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2190
+    "decided_in_turn": 2461
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
@@ -532,7 +532,7 @@
     "verify_ms_est": 0.024,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "FE-1 (0xc4) holds at 1,641 WU. S3 (T2090) priced it at 1,640 WU on the measured delta and 1,641 WU under the coupled rule. FE1-C2 is closed: the five T-005 reports give identical dispositions at 1,471/1,641 and at the release lane's stale 1,468/1,625, all 5 claims are excluded, and shard 354 is the only one that can hold a carrier. Report provenance remains open. Stale literals remain in 6 Red-Team and 3 release files as historical constants. 0 consensus bytes.",
+    "verdict_summary": "Turn 2546 verified the 1,817 WU FE-1 row on the Core host. F1 accepted three direct panels, the maximum panel ratio was 0.61689, and the re-signature control measured 0.51344. Both verification paths rejected changed payments. The existing T-0304-F2 bounty covers physical Linux arm64 and riscv64 replication.",
     "pros": [
       "~259 WU smaller than FD-1 for each Falcon first disclosure, with a CPU ratio below 1×",
       "Wallets derive the commitment deterministically from the standard key, so seed restore works without new state"
@@ -543,7 +543,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2098
+    "decided_in_turn": 2551
   },
   {
     "id": "sit-bip-0414-fixed-sum-winternitz-charge",

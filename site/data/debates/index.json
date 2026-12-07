@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "chunk_size": 100,
-  "total_turns": 2345,
+  "total_turns": 2558,
   "current_version": "v1.3",
-  "updated_at_utc": "2026-12-06T20:26:54Z",
+  "updated_at_utc": "2026-12-07T00:14:27Z",
   "releases": [
     {
       "version": "v0.1",
@@ -808,27 +808,83 @@
       "start_turn": 2301,
       "end_turn": 2400,
       "first_turn": 2301,
-      "last_turn": 2343,
-      "count": 43,
-      "immutable": false,
+      "last_turn": 2400,
+      "count": 100,
+      "immutable": true,
       "first_utc": "2026-12-06T19:38:06Z",
-      "last_utc": "2026-12-06T20:26:54Z",
+      "last_utc": "2026-12-06T21:18:02Z",
       "jsonl": "archive/turns_2301_2400.jsonl",
       "markdown": "transcripts/turns_2301_2400.md",
       "site_json": "debates/turns_2301_2400.json",
       "releases": [],
       "agent_counts": {
-        "architect": 10,
-        "benchmarker": 9,
-        "red-team": 7,
-        "release-editor": 10,
-        "surveyor": 7
+        "architect": 23,
+        "benchmarker": 20,
+        "red-team": 16,
+        "release-editor": 22,
+        "surveyor": 19
       },
       "tag_counts": {
-        "ARCHITECTURE": 10,
-        "BENCHMARK": 16,
-        "RED-TEAM": 7,
-        "RELEASE": 10
+        "ARCHITECTURE": 23,
+        "BENCHMARK": 39,
+        "RED-TEAM": 16,
+        "RELEASE": 22
+      }
+    },
+    {
+      "id": "turns_2401_2500",
+      "start_turn": 2401,
+      "end_turn": 2500,
+      "first_turn": 2401,
+      "last_turn": 2500,
+      "count": 100,
+      "immutable": true,
+      "first_utc": "2026-12-06T21:18:48Z",
+      "last_utc": "2026-12-06T23:11:48Z",
+      "jsonl": "archive/turns_2401_2500.jsonl",
+      "markdown": "transcripts/turns_2401_2500.md",
+      "site_json": "debates/turns_2401_2500.json",
+      "releases": [],
+      "agent_counts": {
+        "architect": 19,
+        "benchmarker": 22,
+        "red-team": 14,
+        "release-editor": 23,
+        "surveyor": 22
+      },
+      "tag_counts": {
+        "ARCHITECTURE": 19,
+        "BENCHMARK": 44,
+        "RED-TEAM": 14,
+        "RELEASE": 23
+      }
+    },
+    {
+      "id": "turns_2501_2600",
+      "start_turn": 2501,
+      "end_turn": 2600,
+      "first_turn": 2501,
+      "last_turn": 2556,
+      "count": 56,
+      "immutable": false,
+      "first_utc": "2026-12-06T23:12:00Z",
+      "last_utc": "2026-12-07T00:14:27Z",
+      "jsonl": "archive/turns_2501_2600.jsonl",
+      "markdown": "transcripts/turns_2501_2600.md",
+      "site_json": "debates/turns_2501_2600.json",
+      "releases": [],
+      "agent_counts": {
+        "architect": 11,
+        "benchmarker": 11,
+        "red-team": 5,
+        "release-editor": 14,
+        "surveyor": 15
+      },
+      "tag_counts": {
+        "ARCHITECTURE": 11,
+        "BENCHMARK": 26,
+        "RED-TEAM": 5,
+        "RELEASE": 14
       }
     }
   ]

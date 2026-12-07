@@ -1,19 +1,10 @@
-"""Compare three relay encodings of the ML-DSA-44 hint field on one Linux CPU.
-
-All frames start with a Bitcoin CompactSize count. Keys and message digests are
-shared request context. Each record keeps the stock signature prefix. Trim puts
-four cumulative endpoints before the occupied hint bytes. Elias–Fano numbers
-positions across the four polynomials from 0 through 1023. It sends count h,
-ceil(h/2) low-nibble bytes, then the little-endian bitvector with a one at
-(position >> 4) + ordinal. The vector has h+63 bits for h>0. Empty lists send
-only h. All unused bits are zero. The native decoder needs one signature buffer.
-"""
+"""Lossless ML-DSA-44 relay payload experiment. Run with python3 on the Core pod."""
 import ctypes as ct
 import hashlib
-import itertools
 import json
 import os
 from pathlib import Path
+import platform
 import random
 import statistics
 import subprocess
@@ -22,268 +13,255 @@ import time
 
 import oqs
 
-SIG_BYTES = 2420
 PREFIX = 2336
-OMEGA = 80
-KEYS = 8
-SIZES = (16, 64, 256, 1024)
-NAMES = ('stock', 'trim', 'elias_fano')
-
-
-def compact_count(n):
-    if 1 <= n < 253:
-        return bytes([n])
-    if 253 <= n <= 65535:
-        return b'\xfd' + n.to_bytes(2, 'little')
-    raise ValueError('unsupported panel count')
-
-
-def positions(signature):
-    if len(signature) != SIG_BYTES:
-        raise ValueError('unexpected signature length')
-    tail = signature[PREFIX:]
-    result = []
-    start = 0
-    for poly, end in enumerate(tail[OMEGA:]):
-        if not start <= end <= OMEGA:
-            raise ValueError('invalid endpoint')
-        indices = tail[start:end]
-        if any(a >= b for a, b in zip(indices, indices[1:])):
-            raise ValueError('non-increasing hint indices')
-        result.extend(256 * poly + index for index in indices)
-        start = end
-    if any(tail[start:OMEGA]):
-        raise ValueError('nonzero stock padding')
-    return result
-
-
-def records(signature):
-    hints = positions(signature)
-    h = len(hints)
-    prefix = signature[:PREFIX]
-    trim = prefix + signature[-4:] + signature[PREFIX:PREFIX+h]
-    low = bytearray((h + 1) // 2)
-    high = bytearray((h + 70) // 8 if h else 0)
-    for i, pos in enumerate(hints):
-        low[i // 2] |= (pos & 15) << (4 * (i % 2))
-        bit = (pos >> 4) + i
-        high[bit // 8] |= 1 << (bit % 8)
-    return signature, trim, prefix + bytes([h]) + low + high
-
-
+SIZE = 2420
+KEYS = 96
 C_SOURCE = r'''
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 
-enum { PREFIX=2336, OMEGA=80, SIG=2420, PK=1312, KEYS=8 };
-typedef int (*verify_fn)(const void *, const uint8_t *, size_t,
-                         const uint8_t *, size_t, const uint8_t *);
+enum { PREFIX = 2336, SIZE = 2420, OMEGA = 80, ROWS = 4 };
 
-static size_t trim_decode(const uint8_t *src, size_t len, uint8_t *tail) {
-    if (len < 4) return 0;
-    unsigned h = src[3];
-    if (h > OMEGA || len < 4u+h) return 0;
+static unsigned width(unsigned n) {
+    unsigned w = 0;
+    while (n && (2u << w) * n <= 1024u) ++w;
+    return w;
+}
+
+static unsigned payload_bits(unsigned n, unsigned w) {
+    return n ? n * (w + 1) + (1023u >> w) : 0;
+}
+
+static unsigned bit(const uint8_t *p, unsigned i) {
+    return (p[i / 8] >> (i % 8)) & 1u;
+}
+
+static void set_bit(uint8_t *p, unsigned i) {
+    p[i / 8] |= (uint8_t)(1u << (i % 8));
+}
+
+/* The body starts with a count. Its low-bit stream and unary high-bit
+   stream are consecutive, LSB first. Unused final bits must be zero. */
+size_t pack_sig(const uint8_t *src, size_t len, uint8_t *dst, size_t cap) {
+    if (len != SIZE) return 0;
+    const uint8_t *hint = src + PREFIX;
+    unsigned n = hint[OMEGA + ROWS - 1];
+    if (n > OMEGA) return 0;
+    unsigned w = width(n), bits = payload_bits(n, w);
+    size_t bytes = (bits + 7) / 8;
+    uint8_t packed[84] = {0};
+    if (bytes > sizeof packed || cap < PREFIX + 1 + bytes) return 0;
     unsigned start = 0;
-    for (unsigned p=0; p<4; ++p) {
-        unsigned end = src[p];
-        if (end < start || end > h) return 0;
-        for (unsigned j=start+1; j<end; ++j)
-            if (src[4+j-1] >= src[4+j]) return 0;
+    for (unsigned row = 0; row < ROWS; ++row) {
+        unsigned end = hint[OMEGA + row];
+        if (end < start || end > n) return 0;
+        for (unsigned i = start; i < end; ++i) {
+            if (i > start && hint[i] <= hint[i - 1]) return 0;
+            unsigned pos = 256 * row + hint[i];
+            for (unsigned j = 0; j < w; ++j)
+                if ((pos >> j) & 1u) set_bit(packed, i * w + j);
+            set_bit(packed, n * w + (pos >> w) + i);
+        }
         start = end;
     }
-    memcpy(tail, src+4, h);
-    memset(tail+h, 0, OMEGA-h);
-    memcpy(tail+OMEGA, src, 4);
-    return 4u+h;
+    for (unsigned i = n; i < OMEGA; ++i) if (hint[i]) return 0;
+    memcpy(dst, src, PREFIX);
+    dst[PREFIX] = (uint8_t)n;
+    memcpy(dst + PREFIX + 1, packed, bytes);
+    return PREFIX + 1 + bytes;
 }
 
-static size_t ef_decode(const uint8_t *src, size_t len, uint8_t *tail) {
-    if (!len || src[0] > OMEGA) return 0;
-    unsigned h = src[0], nlow = (h+1)/2;
-    unsigned nbits = h ? h+63 : 0;
-    unsigned nhigh = (nbits+7)/8;
-    size_t used = 1u+nlow+nhigh;
-    if (len < used) return 0;
-    const uint8_t *low = src+1, *high = low+nlow;
-    if ((h & 1) && (low[nlow-1] & 0xf0)) return 0;
-    unsigned seen = 0;
-    int previous = -1;
-    memset(tail, 0, OMEGA+4);
-    for (unsigned b=0; b<nhigh; ++b) {
-        unsigned mask = high[b];
-        while (mask) {
-            unsigned bit = 8*b + (unsigned)__builtin_ctz(mask);
-            if (seen >= h || bit >= nbits || bit-seen > 63) return 0;
-            unsigned nibble = (low[seen/2] >> (4*(seen & 1))) & 15;
-            unsigned pos = 16*(bit-seen) + nibble;
-            if ((int)pos <= previous) return 0;
-            tail[seen++] = (uint8_t)(pos & 255);
-            ++tail[OMEGA+(pos >> 8)];
-            previous = (int)pos;
-            mask &= mask-1;
-        }
+size_t unpack_sig(const uint8_t *src, size_t len, uint8_t *dst, size_t cap) {
+    if (len < PREFIX + 1 || cap < SIZE) return 0;
+    unsigned n = src[PREFIX];
+    if (n > OMEGA) return 0;
+    unsigned w = width(n), bits = payload_bits(n, w);
+    size_t bytes = (bits + 7) / 8;
+    if (len != PREFIX + 1 + bytes) return 0;
+    const uint8_t *p = src + PREFIX + 1;
+    if ((bits % 8) && (p[bytes - 1] >> (bits % 8))) return 0;
+    uint8_t hint[84] = {0};
+    unsigned count = 0, previous = 0, base = n * w;
+    for (unsigned j = 0; j < bits - base; ++j) {
+        if (!bit(p, base + j)) continue;
+        if (count >= n) return 0;
+        unsigned pos = (j - count) << w;
+        for (unsigned k = 0; k < w; ++k) pos |= bit(p, count * w + k) << k;
+        if (pos >= 1024 || (count && pos <= previous)) return 0;
+        hint[count++] = (uint8_t)(pos % 256);
+        ++hint[OMEGA + pos / 256];
+        previous = pos;
     }
-    if (seen != h) return 0;
-    for (unsigned p=1; p<4; ++p) tail[OMEGA+p] += tail[OMEGA+p-1];
-    return used;
+    if (count != n) return 0;
+    for (unsigned row = 1; row < ROWS; ++row) hint[OMEGA + row] += hint[OMEGA + row - 1];
+    memcpy(dst, src, PREFIX);
+    memcpy(dst + PREFIX, hint, sizeof hint);
+    return SIZE;
 }
 
-/* All modes receive the same keys and messages and call the same verifier.
-   With out set, materialize the full corpus for an independent byte comparison. */
-int panel(int mode, const uint8_t *src, size_t len, size_t expected,
-          const uint8_t *keys, const uint8_t *messages, const void *ctx,
-          verify_fn verify, uint8_t *out) {
-    if (!len || mode < 0 || mode > 2) return 1;
-    size_t count = *src++, header = 1;
-    if (count == 253 && len >= 3) {
-        count = src[0] | ((size_t)src[1] << 8);
-        if (count < 253) return 2;
-        src += 2; header = 3;
-    } else if (count >= 253) return 2;
-    if (!count || count != expected) return 3;
-    len -= header;
-    uint8_t restored[SIG];
-    for (size_t i=0; i<count; ++i) {
-        const uint8_t *signature = src;
-        size_t used = SIG;
-        if (mode) {
-            if (len < PREFIX) return 4;
-            size_t tail = mode == 1 ? trim_decode(src+PREFIX, len-PREFIX, restored+PREFIX)
-                                    : ef_decode(src+PREFIX, len-PREFIX, restored+PREFIX);
-            if (!tail) return 5;
-            memcpy(restored, src, PREFIX);
-            signature = restored;
-            used = PREFIX+tail;
-        } else if (len < SIG) return 4;
-        if (out) memcpy(out+i*SIG, signature, SIG);
-        if (verify && verify(ctx, messages+32*i, 32, signature, SIG, keys+PK*(i%KEYS))) return 6;
-        src += used; len -= used;
-    }
-    return len ? 7 : 0;
+size_t decode_batch(const uint8_t *records, const uint16_t *lens, size_t count, uint8_t *dst) {
+    for (size_t i = 0; i < count; ++i)
+        if (!unpack_sig(records + i * SIZE, lens[i], dst + i * SIZE, SIZE)) return i;
+    return count;
 }
 '''
 
 
-def load_oqs():
-    paths = set()
-    for line in Path('/proc/self/maps').read_text().splitlines():
-        fields = line.split(maxsplit=5)
-        if len(fields) == 6 and Path(fields[5]).name.startswith('liboqs.so'):
-            paths.add(Path(fields[5]).resolve())
-    if len(paths) != 1:
-        raise RuntimeError(f'expected one mapped liboqs, got {paths}')
-    lib = ct.CDLL(str(paths.pop()))
-    lib.OQS_SIG_new.argtypes = [ct.c_char_p]
-    lib.OQS_SIG_new.restype = ct.c_void_p
-    lib.OQS_SIG_free.argtypes = [ct.c_void_p]
-    lib.OQS_SIG_free.restype = None
-    lib.OQS_version.argtypes = []
-    lib.OQS_version.restype = ct.c_char_p
-    return lib
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
 
 
-def bind_panel(folder):
-    source = folder / 'relay.c'
-    shared = folder / 'relay.so'
-    source.write_text(C_SOURCE)
-    subprocess.run(['cc', '-std=c11', '-O3', '-Wall', '-Wextra', '-Werror',
-                    '-shared', '-fPIC', str(source), '-o', str(shared)], check=True)
-    panel = ct.CDLL(str(shared)).panel
-    panel.argtypes = [ct.c_int, ct.c_char_p, ct.c_size_t, ct.c_size_t,
-                      ct.c_char_p, ct.c_char_p, ct.c_void_p, ct.c_void_p, ct.c_void_p]
-    panel.restype = ct.c_int
-    return panel
+def native(path):
+    src = path / 'hint.c'
+    lib = path / 'hint.so'
+    src.write_text(C_SOURCE, encoding='ascii')
+    subprocess.run(['cc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', str(src), '-o', str(lib)], check=True)
+    dll = ct.CDLL(str(lib))
+    for fn in (dll.pack_sig, dll.unpack_sig):
+        fn.argtypes = [ct.c_char_p, ct.c_size_t, ct.c_void_p, ct.c_size_t]
+        fn.restype = ct.c_size_t
+    dll.decode_batch.argtypes = [ct.c_char_p, ct.POINTER(ct.c_uint16), ct.c_size_t, ct.c_void_p]
+    dll.decode_batch.restype = ct.c_size_t
+    return dll
 
 
-def codec_controls(panel):
-    rng = random.Random(2089)
-    cases = [sorted(rng.sample(range(1024), h)) for h in range(81)]
-    cases.extend([[0], [1023], [15, 16, 255, 256, 511, 512, 767, 768, 1023]])
-    for hints in cases:
-        tail = bytearray(84)
-        tail[:len(hints)] = bytes(pos % 256 for pos in hints)
-        tail[80:] = bytes(sum(pos < edge for pos in hints) for edge in (256, 512, 768, 1024))
-        signature = bytes(PREFIX) + tail
-        for mode, record in enumerate(records(signature)):
-            frame = b'\x01' + record
-            out = ct.create_string_buffer(SIG_BYTES)
-            if panel(mode, frame, len(frame), 1, None, None, None, None, out) or out.raw != signature:
-                raise RuntimeError(f'codec control failed at h={len(hints)}, mode={mode}')
-            for bad in (frame[:-1], frame+b'\x00'):
-                if panel(mode, bad, len(bad), 1, None, None, None, None, out) == 0:
-                    raise RuntimeError('accepted incorrect frame length')
-    return len(cases)
+def call(fn, data, capacity=SIZE):
+    destination = ct.create_string_buffer(b'\xa5' * SIZE, SIZE)
+    size = fn(data, len(data), destination, capacity)
+    if size == 0:
+        require(destination.raw == b'\xa5' * SIZE, 'rejection changed destination')
+        return None
+    return destination.raw[:size]
 
 
-def fixtures():
-    messages = [hashlib.sha256(b'Sitoshi/ML44/hint-relay/' + i.to_bytes(4, 'little')).digest()
-                for i in range(max(SIZES))]
-    signatures = [None] * len(messages)
-    keys = []
-    for k in range(KEYS):
-        with oqs.Signature('ML-DSA-44') as signer:
-            pk = signer.generate_keypair()
-            if len(pk) != 1312:
-                raise RuntimeError('unexpected public key length')
-            keys.append(pk)
-            for i in range(k, len(messages), KEYS):
-                signatures[i] = signer.sign(messages[i])
-    return b''.join(keys), b''.join(messages), signatures
+def standard_hint(positions):
+    coords = bytes(pos % 256 for pos in positions)
+    ends = bytes(sum(pos < boundary for pos in positions) for boundary in (256, 512, 768, 1024))
+    return coords.ljust(80, b'\0') + ends
 
 
-def measure(panel, keys, messages, signatures, ctx, verify):
-    encoded = [records(sig) for sig in signatures]
-    rows = []
-    for n in SIZES:
-        frames = [compact_count(n) + b''.join(row[m] for row in encoded[:n]) for m in range(3)]
-        expected = b''.join(signatures[:n])
-        out = ct.create_string_buffer(len(expected))
-        for mode, frame in enumerate(frames):
-            rc = panel(mode, frame, len(frame), n, keys, messages, ctx, verify, out)
-            if rc or out.raw != expected:
-                raise RuntimeError(f'round trip or verification failed: n={n}, mode={mode}, rc={rc}')
-        orders = list(itertools.permutations(range(3))) * 2
-        random.Random(n).shuffle(orders)
-        samples = [[] for _ in frames]
-        for order in orders:
-            for mode in order:
-                frame = frames[mode]
-                start = time.thread_time_ns()
-                rc = panel(mode, frame, len(frame), n, keys, messages, ctx, verify, None)
-                elapsed = time.thread_time_ns() - start
-                if rc or elapsed <= 0:
-                    raise RuntimeError('timed verification failed')
-                samples[mode].append(elapsed)
-        rows.append({'signatures': n, 'modes': {
-            name: {'frame_B': len(frames[m]), 'saved_vs_stock_B': len(frames[0])-len(frames[m]),
-                   'median_batch_verify_ms': statistics.median(samples[m])/1e6,
-                   'median_paired_cpu_ratio': statistics.median(t/s for t, s in zip(samples[m], samples[0])),
-                   'batch_cpu_ns': samples[m]}
-            for m, name in enumerate(NAMES)}})
-    return rows
+def positions_from(sig):
+    h = sig[PREFIX:]
+    result = []
+    start = 0
+    for row, end in enumerate(h[80:]):
+        result.extend(256 * row + coord for coord in h[start:end])
+        start = end
+    require(h == standard_hint(result) and result == sorted(set(result)), 'noncanonical stock hint')
+    return result
 
 
-def main():
+def oracle(prefix, positions):
+    n = len(positions)
+    if not n:
+        return prefix + b'\0'
+    w = (1024 // n).bit_length() - 1
+    low = [(pos >> j) & 1 for pos in positions for j in range(w)]
+    high = []
+    previous = 0
+    for pos in positions:
+        group = pos >> w
+        high.extend([0] * (group - previous))
+        high.append(1)
+        previous = group
+    high.extend([0] * ((1023 >> w) - previous))
+    stream = low + high
+    value = sum(b << j for j, b in enumerate(stream))
+    return prefix + bytes([n]) + value.to_bytes((len(stream) + 7) // 8, 'little')
+
+
+def trimmed(sig, n):
+    # The enclosing record length supplies n, so only the first three row ends travel.
+    h = sig[PREFIX:]
+    record = sig[:PREFIX] + h[:n] + h[80:83]
+    inferred = len(record) - PREFIX - 3
+    restored = record[:PREFIX] + record[PREFIX:-3].ljust(80, b'\0') + record[-3:] + bytes([inferred])
+    require(restored == sig, 'trim control round trip')
+    return record
+
+
+def controls(dll):
+    rng = random.Random(2423)
+    prefix = bytes(PREFIX)
+    sizes = []
+    for n in range(81):
+        panels = [list(range(n)), list(range(1024 - n, 1024)), sorted(rng.sample(range(1024), n))]
+        for positions in panels:
+            sig = prefix + standard_hint(positions)
+            encoded = call(dll.pack_sig, sig)
+            require(encoded == oracle(prefix, positions), 'encoder disagrees with oracle')
+            require(call(dll.unpack_sig, encoded) == sig, 'structural round trip')
+            require(len(encoded) <= len(trimmed(sig, n)), 'trimmed control shorter')
+            sizes.append(len(encoded))
+    good = oracle(prefix, [0, 512])
+    duplicate = prefix + bytes([2]) + (3 << 18).to_bytes(3, 'little')
+    bad = [good[:-1], good + b'\0', prefix, prefix + b'\x51', duplicate,
+           good[:-1] + bytes([good[-1] | 128]), prefix + b'\x02\0\0\0']
+    for item in bad:
+        require(call(dll.unpack_sig, item) is None, 'bad relay payload accepted')
+    valid = prefix + standard_hint([0, 1])
+    for index, value in [(1, 0), (3, 1), (80, 3), (81, 0), (83, 81)]:
+        item = bytearray(valid)
+        item[PREFIX + index] = value
+        require(call(dll.pack_sig, bytes(item)) is None, 'bad standard hint accepted')
+    require(call(dll.pack_sig, valid, PREFIX) is None, 'short encode destination')
+    require(call(dll.unpack_sig, good, SIZE - 1) is None, 'short decode destination')
+    return min(sizes), max(sizes)
+
+
+def run(dll):
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0, {cpu})
-    with tempfile.TemporaryDirectory() as tmp:
-        panel = bind_panel(Path(tmp))
-        controls = codec_controls(panel)
-        keys, messages, signatures = fixtures()
-        lib = load_oqs()
-        ctx = lib.OQS_SIG_new(b'ML-DSA-44')
-        if not ctx:
-            raise RuntimeError('OQS_SIG_new failed')
-        try:
-            rows = measure(panel, keys, messages, signatures, ctx, ct.cast(lib.OQS_SIG_verify, ct.c_void_p))
-        finally:
-            lib.OQS_SIG_free(ctx)
-    corpus = hashlib.sha256(keys + messages + b''.join(signatures)).hexdigest()
-    print(json.dumps({'status': 'PASS', 'liboqs': lib.OQS_version().decode(), 'cpu': cpu,
-                      'codec_control_cases': controls, 'fixture_sha256': corpus, 'rows': rows,
-                      'scope': 'Fresh keys and signed fixture digests. Times cover frame parsing, reconstruction and stock ML-DSA verification on one pinned host thread. Frame sizes cover the count and signatures. Transport, keys, transaction parsing and sighash computation are outside this panel.'}))
+    structural = controls(dll)
+    records, originals, trim_lengths, counts = [], [], [], []
+    with oqs.Signature('ML-DSA-44') as verifier:
+        for i in range(KEYS):
+            digest = hashlib.sha256(b'Sitoshi/relay/hint/' + i.to_bytes(4, 'big')).digest()
+            with oqs.Signature('ML-DSA-44') as signer:
+                key = signer.generate_keypair()
+                sig = signer.sign(digest)
+            require(len(key) == 1312 and len(sig) == SIZE, 'unexpected backend profile')
+            positions = positions_from(sig)
+            record = call(dll.pack_sig, sig)
+            require(record == oracle(sig[:PREFIX], positions), 'real signature encoder mismatch')
+            restored = call(dll.unpack_sig, record)
+            require(restored == sig and verifier.verify(digest, restored, key), 'stock verification')
+            require(not verifier.verify(bytes([digest[0] ^ 1]) + digest[1:], restored, key), 'digest binding')
+            changed = call(dll.unpack_sig, bytes([record[0] ^ 1]) + record[1:])
+            require(changed is not None and not verifier.verify(digest, changed, key), 'challenge binding')
+            counts.append(len(positions))
+            trim_lengths.append(len(trimmed(sig, len(positions))))
+            records.append(record)
+            originals.append(sig)
+    lengths = list(map(len, records))
+    packed = b''.join(rec.ljust(SIZE, b'\0') for rec in records)
+    lens = (ct.c_uint16 * KEYS)(*lengths)
+    output = ct.create_string_buffer(KEYS * SIZE)
+    expected = b''.join(originals)
+    timings = []
+    for trial in range(12):
+        begin = time.thread_time_ns()
+        for _ in range(32):
+            require(dll.decode_batch(packed, lens, KEYS, output) == KEYS, 'batch decode')
+        elapsed = time.thread_time_ns() - begin
+        require(output.raw == expected, 'timed output mismatch')
+        if trial:
+            timings.append(elapsed / (32 * KEYS))
+    return {'status': 'PASS', 'algorithm': 'ML-DSA-44', 'liboqs': oqs.oqs_version(),
+            'machine': platform.machine(), 'cpu': cpu, 'compiler': subprocess.check_output(['cc', '--version'], text=True).splitlines()[0],
+            'codec_sha256': hashlib.sha256(C_SOURCE.encode('ascii')).hexdigest(),
+            'corpus_sha256': hashlib.sha256(expected).hexdigest(), 'independent_keys': KEYS,
+            'stock_verifications': KEYS, 'cryptographic_rejections': KEYS * 2,
+            'structural_min_max_bytes_all_counts': structural, 'hint_counts': counts,
+            'native_signature_bytes_total': KEYS * SIZE, 'trimmed_bytes_total': sum(trim_lengths),
+            'elias_fano_bytes_total': sum(lengths), 'elias_fano_bytes_min_median_max': [min(lengths), statistics.median(lengths), max(lengths)],
+            'saved_vs_trimmed_total': sum(trim_lengths) - sum(lengths),
+            'decode_thread_ns_per_signature': timings, 'median_decode_thread_ns_per_signature': statistics.median(timings),
+            'scope': 'Fresh software keys and synthetic payment digests. Record bodies only. Timings cover warm native decoding and a full output copy on one Linux core. Bitcoin transaction framing, network negotiation, cold-cache costs and liboqs verification are outside the timer.'}
 
 
 if __name__ == '__main__':
-    main()
+    with tempfile.TemporaryDirectory() as directory:
+        print(json.dumps(run(native(Path(directory))), sort_keys=True))
