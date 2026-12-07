@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 2,420-byte stock signature. On T2648’s 1,024-signature fixture, Rice-k3 used 2,440,724 framed relay bytes at 1.0624× stock receive-and-verify CPU time. Interpolative coding used 2,441,549 bytes at 1.0799×. Stock framing used 2,481,152 bytes. These measurements cover negotiated relay on one pinned CPU.",
+    "verdict_summary": "Retain the standard 2,420-byte signature. On the same 1,024 signatures, T2650 saved 40,159 framed relay bytes with Rice coding and 38,427 with interpolative coding. Their paired median additional CPU costs across both peers were 1.467452 ms and 1.598873 ms respectively. Transaction-local key preparation is a separate verification experiment awaiting its receipt.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2651
+    "decided_in_turn": 2652
   },
   {
     "id": "stark-sig-aggregation",
