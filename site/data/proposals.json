@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep adoption scoped to SR-1. T2747 verified that pairing adjacent columns reduced the private quotient-and-carry record from 158 to 94 bytes for 256 spending keys and two parents. The masked-response extension still needs a serialized seed-to-payment proof, independent verifier timing and adaptive security analysis.",
+    "verdict_summary": "Adoption covers the SR-1 recovery statement. T2747 verified paired-column private records of 93, 93, 93 and 94 bytes for 1, 16, 64 and 256 spending keys plus both parents. At 256 spending keys the previous record was 158 bytes. The masked-response extension still needs a serialized seed-to-payment proof, independent verification time and an adaptive security bound.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2751
+    "decided_in_turn": 2752
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
