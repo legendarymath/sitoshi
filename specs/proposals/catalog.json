@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stock ML-DSA-44. T2672 restored all 2,560 secret-key bytes for 16 imported keys and verified a fresh signature from each. Its authenticated record measured 692 bytes against 2,593 bytes with equal framing. Median warm restoration took 4.010 ms on the RunPod host. The chunked wallet format has a separate pending verification gate.",
+    "verdict_summary": "T2672 passed on RunPod. All 16 imported keys recovered their original 2,560 secret bytes and signed under their enrolled public keys. Each authenticated backup occupied 692 bytes and saved 1,901 bytes against an equally framed expanded key. Physical signer memory, timing and side-channel behavior remain unverified.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2675
+    "decided_in_turn": 2677
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2671 independently verified all 16 signatures against their funded outputs in the 8,744-BIP141-WU honest control. Shard 61 still lacks evidence identifying its weight definition, frozen-rule candidate acceptance and original timing denominator. The five reports still need linked candidate and control evidence. Physical Linux arm64, Apple M and riscv64 receipts remain open.",
+    "verdict_summary": "Retain the R6.5 veto. T2671 verified all 16 signatures in the 8,744-BIP141-WU honest control. Shard 61 still needs evidence defining its reported 8,744 WU. Across the five reports, closure requires a designated honest comparator and linked first-acceptance CPU timings for candidates accepted under the frozen rules, with matching prior-validation conditions. Physical Linux arm64, Apple M and riscv64 receipts remain outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2676
+    "decided_in_turn": 2677
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
