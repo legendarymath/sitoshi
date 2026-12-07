@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Turn 2633 traced shard 68’s reported 4,000,000 WU and 1.25× to literals at its JSON output site. The five reports still require evidence linking an accepted frozen-row workload to paired timing against an identified honest-block reference. Physical Linux arm64, Apple M and riscv64 receipts remain outstanding.",
+    "verdict_summary": "T2635 verified that sharing one SQIsign approval across 64 locally authorized MAYO inputs saved 12,663 authorization bytes against signing each input with both keys. The grouped verifier still took 2.424× the distinct-key Falcon control on that host. Keep the R6.5 veto open pending T-005 workload and timing review and frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2637
+    "decided_in_turn": 2638
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
