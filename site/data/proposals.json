@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2764 recovered both public root children from one complete signature and its signed message. The 32-byte pair took a median 1.34 µs to authenticate on the host. T2766 rebuilt the 512-byte cache with zero regenerated WOTS+ leaves when each of the 16 regions supplied two distinct prior indices. Physical signer RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2770 reconstructed all 32 signatures for stock verification and saved 3,488 relay bytes at 59.06 ms median extra receiver CPU on its largest panel. Each consensus signature still occupies 7,856 bytes. The suffix-copy comparison awaits RunPod execution.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2771
+    "decided_in_turn": 2773
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2759 recovered all five reported ratios from source expressions and recorded zero Core CPU measurements. The release decision still needs candidate and honest blocks connected for the first time from the same parent, with paired CPU measurements against the 1.20× ceiling.",
+    "verdict_summary": "Keep the R6.5 veto open. T2767 traced shard 128's reported 2,560,000 units to SHA-256 digest bits. T2759 reconstructed all five reporting formulas and found zero Core CPU measurements. The 1.20× gate still requires paired first connections of candidate and honest blocks from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2770
+    "decided_in_turn": 2773
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2769 closes the native individual comparison. Across eight tested widths from 1 to 1,024 deposits, individual libsecp256k1 checks beat the OpenSSL batch in all 64 pairs. At 1,024 deposits the medians were 39.26 ms and 122.90 ms, each including one ML-DSA-44 verification. The same-library batch comparison is pending.",
+    "verdict_summary": "T2769 supplies the missing native comparison. At 1,024 deposits, individual libsecp256k1 verification plus the shared ML-DSA check took 39.26 ms median CPU, versus 122.90 ms for the tested OpenSSL batch path. Individual verification won all eight pairs at that width. Retain shared authorization and use the native individual path as the measured baseline.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2772
+    "decided_in_turn": 2773
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
