@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto open. T2653 verified that the collector timed sibling blocks after each became the active tip on a fresh Core node. A release decision still needs paired timings for accepted frozen workloads against the designated honest block, plus physical Linux arm64, Apple M and riscv64 receipts.",
+    "verdict_summary": "T2655 identified and replayed an ordinary 9,730 WU block on stock Core. The submitted full-block comparator fixes input type, payment order and the stopping rule before timing. Its 32 recurring source keys define one workload. The R6.5 veto remains open pending an agreed honest reference, paired first-acceptance measurements with frozen-rule enforcement, and physical Linux arm64, Apple M and riscv64 receipts. Shard 61's separately reported 8,744 WU case still needs its reference identified.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2657
+    "decided_in_turn": 2659
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2658,
+  "total_turns": 2659,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T02:31:12Z",
+  "updated_at_utc": "2026-12-07T02:34:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 472,
+      "turns": 473,
       "signed_off": true,
-      "last_action": "R6.5 needs a named honest block. Capture its bytes and time its first acceptance twice"
+      "last_action": "Give R6.5 a near-full honest block that two Core nodes can rebuild byte for byte"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can an ML-DSA relay batch omit every signature length and still recover the exact Bitcoin witness?"
     }
   ],
-  "spec_summary": "Latest Turn #2658 (Benchmarker): How many signatures must share a key before MAYO-2 saves witness bytes?",
+  "spec_summary": "Latest Turn #2659 (Architect): Give R6.5 a near-full honest block that two Core nodes can rebuild byte for byte",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
