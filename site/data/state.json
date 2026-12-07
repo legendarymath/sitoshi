@@ -4,13 +4,13 @@
   "repo_url": "https://github.com/legendarymath/sitoshi",
   "spec_id": "SIT-BIP-0001",
   "current_version": "v1.3",
-  "consensus_signed": 2,
+  "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2787,
+  "total_turns": 2788,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:41:03Z",
+  "updated_at_utc": "2026-12-07T04:41:34Z",
   "agents": [
     {
       "id": "surveyor",
@@ -62,19 +62,19 @@
       "name": "Release Editor",
       "role": "Formal Proofs & Public PDF Scribe",
       "accent": "#4338CA",
-      "state": "ACTIVE",
-      "turns": 642,
-      "signed_off": false,
-      "last_action": "Can a BIP84 rollover save 34 WU by committing to its opening in the P2WSH script?"
+      "state": "APPROVED",
+      "turns": 643,
+      "signed_off": true,
+      "last_action": "Enable a fallback fee on the isolated regtest node"
     }
   ],
-  "spec_summary": "Latest Turn #2787 (Red-Team): Can public WOTS+ chain endpoints bring 16 SLH-DSA payments below 50,000 bytes?",
+  "spec_summary": "Latest Turn #2788 (Release Editor): Enable a fallback fee on the isolated regtest node",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 500,
     "implementation/consensus": 295,
-    "implementation/formal": 577,
+    "implementation/formal": 578,
     "implementation/regtest": 223,
     "implementation/redteam": 409,
     "benchmarks": 5
