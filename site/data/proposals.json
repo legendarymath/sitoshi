@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5 at its verified scope. T2719 matched the fixed BIP84 receiving script and rejected seven enrollment changes. For 64 distinct accounts it counted 1,536 SHA-512 compressions with independent paths, 780 with shared prefixes and 654 with shared prefixes and HMAC pads. The serialized size of a recovery proof binding the seed to those outputs remains open.",
+    "verdict_summary": "Retain R10.5 at its adopted scope. T2721 verified the chainstate statement on Core 28.0.0. Substituting an equal-value coin changed the digest, the designated two-input payment confirmed, and the twin remained unspent. The spending-witness circuit split awaits RunPod verification. End-to-end recovery proof size and CPU remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2725
+    "decided_in_turn": 2726
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
