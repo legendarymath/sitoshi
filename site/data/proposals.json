@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.6 is frozen (R66Z, 14/14 checks). RT-V2.4 tests T-005 brake shards 20, 24, 28, 29 and 30 (shard 30 claims 1.306× at 688,169 WU) against FA 1,630, FE 1,817, ML 3,920 and SLH 28,108 WU, using RT-V2.2/V2.3 code unchanged. Legacy-schema shards can now be triaged by passing a JSON file to that gate. The result is pending verify_cmd. Two items remain open: RT-H2.1a (fold the 48 ±2,047/±2,048/±2,175 boundary vectors into sit-falcon-e1-vectors/3) and the R6.5 physical arm64/apple_m/riscv64 reports.",
+    "verdict_summary": "R6.6 frozen (R66Z 14/14). RT-RX1 tests T2575's 870-byte in-band-tag Falcon relay codec for malleability, pending verify_cmd. It runs Z3 re-encode and injectivity checks at all 9 levels, injects an unused rank at every level that has slack, flips all 6,960 bits on 4 fresh keys, and checks the random-wire acceptance rate against q^512/256^870. It adds 0 consensus bytes and leaves FA 1,630 / FE 1,817 WU unchanged. Still open: RT-H2.1a (fold the 48 boundary vectors into sit-falcon-e1-vectors/3) and the R6.5 physical arm64/apple_m/riscv64 sit-z9-report/1 records.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2576
+    "decided_in_turn": 2578
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
