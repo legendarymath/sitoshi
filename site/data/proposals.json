@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the release veto. R6.5 still needs physical Linux arm64, Apple M and riscv64 verifier-pricing reports against the frozen rows. Turn 2604 measured wallet subtree repair on the Core pod. The proposed parity check concerns wallet transport and supplies no physical pricing receipt.",
+    "verdict_summary": "R6.5 pricing still requires physical Linux arm64, Apple M and riscv64 reports in sit-z9-report/1 format. T2604 verified wallet-side subtree repair on two enrolled keys. The submitted tree-construction check concerns serialized witness weight for new deposits. Its RunPod receipt is pending.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2611
+    "decided_in_turn": 2612
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
