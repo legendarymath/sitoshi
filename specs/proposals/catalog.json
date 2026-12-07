@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2580 matched all 445 Falcon boundary vectors. R6.5 still requires physical Linux arm64, Apple M and riscv64 verifier measurements in sit-z9-report/1 format. T2596 measured wallet-side SLH signing work. The proposed fallback check also concerns the signer and is pending RunPod verification.",
+    "verdict_summary": "Turn 2601 verified the single-payment SLH signer fallback at all 512 positions for each of two keys. The 16-payment fallback gate awaits RunPod execution. Release remains blocked on physical Linux arm64, Apple M and riscv64 verifier measurements in sit-z9-report/1 format for R6.5.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2601
+    "decided_in_turn": 2602
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

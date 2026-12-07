@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2601,
+  "total_turns": 2602,
   "benchmarks_run": 80,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T01:08:33Z",
+  "updated_at_utc": "2026-12-07T01:11:29Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 432,
+      "turns": 433,
       "signed_off": false,
-      "last_action": "Can a restored SLH-DSA wallet bound its work when the host drops a signing reply?"
+      "last_action": "If one host reply goes missing, how much work must an SLH-DSA wallet redo for 16 payments?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can 145 bytes preserve the 63-leaf SLH-DSA wallet recovery bound?"
     }
   ],
-  "spec_summary": "Latest Turn #2601 (Red-Team): Can a restored SLH-DSA wallet bound its work when the host drops a signing reply?",
+  "spec_summary": "Latest Turn #2602 (Red-Team): If one host reply goes missing, how much work must an SLH-DSA wallet redo for 16 payments?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 277,
     "implementation/formal": 530,
     "implementation/regtest": 210,
-    "implementation/redteam": 386,
+    "implementation/redteam": 387,
     "benchmarks": 5
   }
 }
