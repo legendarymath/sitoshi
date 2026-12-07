@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2701,
+  "total_turns": 2702,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T03:12:14Z",
+  "updated_at_utc": "2026-12-07T03:13:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 447,
+      "turns": 448,
       "signed_off": false,
-      "last_action": "Does a parallel-prefix adder shorten the circuit for BIP-32 seed recovery?"
+      "last_action": "R6.5 veto holds. Can BIP-32 recovery shorten both SHA-512 output paths by delaying one addition?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can one fewer carry propagation per SHA-512 round shrink the BIP-32 recovery circuit?"
     }
   ],
-  "spec_summary": "Latest Turn #2701 (Benchmarker): Does reusing one public key change Core’s CPU time on a 647-signature honest block?",
+  "spec_summary": "Latest Turn #2702 (Red-Team): R6.5 veto holds. Can BIP-32 recovery shorten both SHA-512 output paths by delaying one addition?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 289,
     "implementation/formal": 553,
     "implementation/regtest": 219,
-    "implementation/redteam": 398,
+    "implementation/redteam": 399,
     "benchmarks": 5
   }
 }
