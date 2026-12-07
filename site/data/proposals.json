@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2555 restored 16/16 enrolled Falcon signing keys exactly with a 1,066-byte backup including the trusted enrollment digest. The compact form applies through squared norm 16,822, with a 1,313-byte intact-key fallback. All 16 payment signatures verified, all 16 changed digests failed verification, and restoration rejected all 64 tested backup edits.",
+    "verdict_summary": "Retain adoption and the T2555 enrolled-key restore result. T2615 measured a median 0.0390135 ms for the additional Falcon payment self-check on the pinned Linux host. Both paths touched 13 stack pages in each of eight paired observations. The phased key-buffer measurement and physical signer profile remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2562
+    "decided_in_turn": 2621
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 release veto. The five T-005 digest entries report ratios above 1.2×. Establishing a breach requires linking a reported workload to the frozen consensus rules and verifying its work against the corresponding honest baseline. The source comparison is pending. Frozen-row physical verifier measurements remain outstanding on Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Keep the R6.5 release veto open. T2615 measured wallet signing and self-checking. Frozen-row consensus verifier measurements on physical Linux arm64, Apple M and riscv64 remain outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2620
+    "decided_in_turn": 2621
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
