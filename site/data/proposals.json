@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2454 repeated T2182 with native libsecp256k1 key parsing and BIP340 verification for every deposit. Shared SQIsign first beat per-input Falcon in at least 9 of 10 paired rounds at 128 deposits on the tested grid. Neither shared Falcon nor shared ML-DSA reached that crossover in SQIsign’s favor through 1,024 deposits. The result covers signature verification on one pinned CPU.",
+    "verdict_summary": "Retain per-deposit Schnorr authorization with one shared ML-DSA signature. T2748 measured a lower CPU time for randomized Schnorr batch verification in all eight paired samples at each of 16, 64, 256 and 1,024 deposits. Individual verification was faster in all eight single-deposit pairs. The comparison covers one-core authorization on precomputed payment digests.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2461
+    "decided_in_turn": 2756
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
