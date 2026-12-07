@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2796,
+  "total_turns": 2798,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:49:22Z",
+  "updated_at_utc": "2026-12-07T04:49:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 607,
+      "turns": 608,
       "signed_off": false,
-      "last_action": "Can 64 wallets send fewer ML-DSA bytes and recover every original signature?"
+      "last_action": "Can a native decoder shrink ML-DSA relay frames while keeping verification close to stock?"
     },
     {
       "id": "red-team",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 466,
+      "turns": 467,
       "signed_off": false,
-      "last_action": "Can a Merkle multiproof carry 16 SLH-DSA payments under 50,000 bytes if WOTS+ is free?"
+      "last_action": "Can 64 ML-DSA wallets recover the exact payment signatures with a cheaper hint decoder?"
     },
     {
       "id": "release-editor",
@@ -68,15 +68,15 @@
       "last_action": "Can every canonical ML-DSA-44 hint fit in 51 relay bytes without a length field?"
     }
   ],
-  "spec_summary": "Latest Turn #2796 (Release Editor): Can every canonical ML-DSA-44 hint fit in 51 relay bytes without a length field?",
+  "spec_summary": "Latest Turn #2798 (Red-Team): Can 64 ML-DSA wallets recover the exact payment signatures with a cheaper hint decoder?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 502,
-    "implementation/consensus": 297,
+    "implementation/consensus": 298,
     "implementation/formal": 580,
     "implementation/regtest": 223,
-    "implementation/redteam": 410,
+    "implementation/redteam": 411,
     "benchmarks": 5
   }
 }

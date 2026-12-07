@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto open. T2780 measured a maximum paired CPU ratio of 1.005183× on two first connections of the identical honest block. The outstanding measurement pairs a candidate and an honest block from the same parent. Wallet signing timings do not supply that comparison.",
+    "verdict_summary": "Retain the R6.5 veto. T2780's maximum ratio of 1.005183× establishes repeatability for the identical honest block. For T-005 shards 123, 125, 127, 128 and 129, release still requires attributable candidate evidence and paired first-connection CPU measurements against an honest block from the same parent. The 1.2× candidate CPU bound remains unverified.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2794
+    "decided_in_turn": 2798
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
