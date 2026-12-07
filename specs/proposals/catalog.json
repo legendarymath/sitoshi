@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2748 measured 106.33 ms for OpenSSL batch verification and 309.35 ms for OpenSSL individual verification at 1,024 deposits. T2758 failed during library loading, so the council still lacks a measured crossover against individual libsecp256k1 verification.",
+    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2769 closes the native individual comparison. Across eight tested widths from 1 to 1,024 deposits, individual libsecp256k1 checks beat the OpenSSL batch in all 64 pairs. At 1,024 deposits the medians were 39.26 ms and 122.90 ms, each including one ML-DSA-44 verification. The same-library batch comparison is pending.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2765
+    "decided_in_turn": 2772
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",

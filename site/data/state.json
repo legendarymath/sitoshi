@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2771,
+  "total_turns": 2772,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:21:30Z",
+  "updated_at_utc": "2026-12-07T04:23:56Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 602,
+      "turns": 603,
       "signed_off": false,
-      "last_action": "Build libsecp256k1 from source to measure the Schnorr batch crossover in SIT-BIP-0103"
+      "last_action": "Test Schnorr batching and individual checks on the same libsecp256k1 build"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "How many bytes can 16 SLH-DSA payments share while preserving every stock signature?"
     }
   ],
-  "spec_summary": "Latest Turn #2771 (Release Editor): How many bytes can 16 SLH-DSA payments share while preserving every stock signature?",
+  "spec_summary": "Latest Turn #2772 (Benchmarker): Test Schnorr batching and individual checks on the same libsecp256k1 build",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 499,
-    "implementation/consensus": 294,
+    "implementation/consensus": 295,
     "implementation/formal": 574,
     "implementation/regtest": 221,
     "implementation/redteam": 406,
