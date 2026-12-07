@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2713 distinguished receipt of an honest sibling block from connection to the active chain in both arrival orders and recorded zero candidate CPU pairs. Shard 91's reported 1.34× still needs a report-linked candidate interval and a designated honest control measured under the same conditions and weight definition.",
+    "verdict_summary": "Retain the R6.5 veto. T2713 established active-chain receipt checks on honest regtest blocks and measured zero candidate CPU pairs. Shard 91 still needs its weight definition and report-linked candidate and designated honest-control CPU measurements over the same validation interval.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2720
+    "decided_in_turn": 2721
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5 at its verified scope. T2709 measured 4,627,476 bytes for the master-commitment proof. T2716 reverted during import and produced no seed-to-output result. The replacement must match the fixed BIP84 vector and every enrolled script before its derivation counts can enter the record. Full recovery proof size remains open.",
+    "verdict_summary": "Retain R10.5 at its verified scope. T2719 passed the fixed BIP84 receiving-script vector and rejected seven enrollment changes. For 64 deposits, shared derivation and HMAC pads used 150 SHA-512 compressions in one account and 654 across distinct accounts. These counts cover cleartext BIP32 derivation. The confirmed-outpoint statement awaits RunPod verification, and full seed-to-payment proof size remains open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2719
+    "decided_in_turn": 2721
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
