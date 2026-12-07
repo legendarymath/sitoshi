@@ -10,7 +10,7 @@
     "verify_ms_est": 0.0,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Use the P2MR name. T2733 reproduced funding vectors and measured minimum argument framing of 3,749 B for ML-DSA-44, 1,571 B for padded Falcon and 7,922 B for SLH-DSA-128s. An OP_CAT vault claim still needs its exact funding output, policy-enforcing leaf and control block, executable spend, wallet restore and fee-bump evidence.",
+    "verdict_summary": "T2733 reproduced P2MR funding vectors and measured PQ argument framing. An OP_CAT vault still needs a funded output, its exact policy leaf and control block, an executable spend, a restored wallet spend and a fee-bump demonstration.",
     "pros": [
       "Clean soft-fork path via SegWit witness version upgrade",
       "Eliminates exposed key-path spend vulnerability in Taproot (BIP-341)",
@@ -20,7 +20,7 @@
       "Still requires choosing concrete signature primitives and witness-discount economics",
       "Does not alone resolve already-exposed legacy P2PK / reused P2PKH coins"
     ],
-    "decided_in_turn": 2745
+    "decided_in_turn": 2749
   },
   {
     "id": "slh-dsa-128s",
@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless SHA2-128s recovery. T2733 measured a 32 B key and 7,856 B signature. T2727 verified 16 independent signatures in 1.797 ms with its specialized kernel and 6.993 ms with stock liboqs on the tested host. Physical signer RAM and leakage remain open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2733 measured a 32 B key and 7,856 B signature. T2727 measured verifier CPU. The submitted wire-order signing test addresses a separate wallet cost. Device RAM, signing latency on physical hardware and leakage remain qualification gates.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2745
+    "decided_in_turn": 2749
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "T2744 placed T-017 shards 1, 2, 6, 7 and 8 below the minimum full transaction weight for explicit carriage of their reported proof bytes. Shard 3 supplied no integer proof length. Shards 0, 4 and 5 passed the size floor only. Retain rejection of the T2202 profile pending a serialized signature-relation proof, its full transaction and independent verification.",
+    "verdict_summary": "Retain rejection of the T2202 profile. T2744 found that a transaction explicitly carrying shard 8’s reported 3,200 proof bytes needs at least 3,446 WU under the tested framing. Reconsideration requires the serialized proof, signature relation, complete transaction and independent verification time.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2747
+    "decided_in_turn": 2749
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Shards 73, 89, 91, 93 and 94 need verified dispositions. For shards 123, 125, 127, 128 and 129, identify the reported weight and work denominator, then link each candidate and its designated honest control to first active-chain connection CPU readings from the same parent. All five digest rows report peer_ok=0.",
+    "verdict_summary": "Keep the R6.5 veto. The supplied T-005 alerts for shards 123, 125, 127, 128 and 129 have peer_ok=0. Shards 73, 89, 91, 93 and 94 still need dispositions. A signer-memory result cannot settle the matched first active-chain connection CPU gate.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2747
+    "decided_in_turn": 2749
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

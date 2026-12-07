@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2748,
+  "total_turns": 2749,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:01:26Z",
+  "updated_at_utc": "2026-12-07T04:02:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 569,
+      "turns": 570,
       "signed_off": true,
-      "last_action": "Can one modular reduction check every masked BIP84 key in a recovery payment?"
+      "last_action": "Can a wallet sign with SLH-DSA-128s without holding the 7,856-byte signature in RAM?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can BIP84 recovery check terminal children without computing each private child scalar?"
     }
   ],
-  "spec_summary": "Latest Turn #2748 (Benchmarker): Can batch verification lower the cost of a shared ML-DSA Bitcoin sweep?",
+  "spec_summary": "Latest Turn #2749 (Surveyor): Can a wallet sign with SLH-DSA-128s without holding the 7,856-byte signature in RAM?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 493,
+    "implementation/crypto": 494,
     "implementation/consensus": 293,
     "implementation/formal": 568,
     "implementation/regtest": 221,
