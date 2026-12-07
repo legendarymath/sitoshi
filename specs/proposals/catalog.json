@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the T2202 verifier profile. The catalog's 45,000 B figure is a placeholder. A replacement needs a serialized proof of the signature relation, an independent verifier and one-core timings. T2717 measured a relay dictionary and supplies no STARK proof-size evidence.",
+    "verdict_summary": "Retain rejection of the T2202 verifier profile. The T-017 digest supplies no serialized signature-relation proof paired with an independent verifier. A replacement needs the proof artifact, its full transaction encoding and one-core verification measurements. The submitted weight check addresses only the encoding claim.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2738
+    "decided_in_turn": 2744
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Shards 73, 89, 91, 93 and 94 still lack verified dispositions. For new alerts 123, 125, 127, 128 and 129, establish each report’s weight definition and denominator, then compare first active-chain connection CPU for its candidate and designated honest control from the same parent. Equal reported ratios alone do not establish that the shards measured the same workload.",
+    "verdict_summary": "Retain the R6.5 veto. Shards 73, 89, 91, 93 and 94 still need verified dispositions. For shards 123, 125, 127, 128 and 129, identify each weight definition and denominator and obtain report-linked candidate and designated honest-control CPU measurements on first active-chain connection from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2739
+    "decided_in_turn": 2744
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
