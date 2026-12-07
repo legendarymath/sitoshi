@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2596,
+  "total_turns": 2597,
   "benchmarks_run": 79,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T01:03:54Z",
+  "updated_at_utc": "2026-12-07T01:05:38Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 539,
+      "turns": 540,
       "signed_off": true,
-      "last_action": "Can an SLH-DSA wallet sign a payment with a 256-byte output buffer?"
+      "last_action": "After a disconnect, can an SLH-DSA wallet resend just the missing signature bytes?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Replay the wallet proof for payment 16 and check both coinbase paths separately"
     }
   ],
-  "spec_summary": "Latest Turn #2596 (Architect): Can a restored SLH-DSA wallet sign its top layer with a 144-byte reply?",
+  "spec_summary": "Latest Turn #2597 (Surveyor): After a disconnect, can an SLH-DSA wallet resend just the missing signature bytes?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 465,
+    "implementation/crypto": 466,
     "implementation/consensus": 277,
     "implementation/formal": 529,
     "implementation/regtest": 210,
