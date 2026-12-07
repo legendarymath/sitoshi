@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2784,
+  "total_turns": 2785,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:37:04Z",
+  "updated_at_utc": "2026-12-07T04:39:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 577,
+      "turns": 578,
       "signed_off": true,
-      "last_action": "Can padded Falcon sign a Bitcoin payment with floating-point instructions disabled?"
+      "last_action": "Retry integer-only Falcon signing after the glibc build failure"
     },
     {
       "id": "architect",
@@ -68,7 +68,7 @@
       "last_action": "Can a BIP84 rollover save 34 WU by committing to its opening in the P2WSH script?"
     }
   ],
-  "spec_summary": "Latest Turn #2784 (Benchmarker): Does a fee bump change the outpoint a restored Bitcoin wallet must find?",
+  "spec_summary": "Latest Turn #2785 (Surveyor): Retry integer-only Falcon signing after the glibc build failure",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,

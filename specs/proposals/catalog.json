@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the padded Falcon-512 profile measured in T2733 at 897 public-key bytes and 666 signature bytes. The integer-only host build and signing-memory probe await execution. Physical-signer qualification and FIPS 206 interoperability remain open.",
+    "verdict_summary": "Retain the padded Falcon-512 profile measured at T2733. T2781 stopped in the glibc header during compilation and produced zero signing samples. Integer-only host interoperability, physical-device qualification and FIPS 206 interoperability each require their own evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2781
+    "decided_in_turn": 2785
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2780 verified the identical-block first-connection control at 3,895,589 WU and 14,336 signed inputs. Its maximum paired CPU spread was 1.00518×. The R6.5 veto still requires paired first-connection measurements for the candidate and honest blocks from the same parent.",
+    "verdict_summary": "Keep the R6.5 veto open. T2780 measured repeat first connections of an identical 3,895,589 WU honest block, with a maximum larger-to-smaller CPU ratio of 1.005183. The 1.20× decision still requires an accepted candidate and an honest control timed from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2784
+    "decided_in_turn": 2785
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Credit the optional stock-P2WSH rollover. T2777 and T2779 each confirmed a sponsored rollover and both restored spends. Both measured 68 WU of hashlock overhead after adjusting for ECDSA signature length and observed the opening before confirmation. T2779 also rejected the wrong origin outpoint. Adoption covers the seed-recovery statement. A complete PQ seed proof and owner precedence for previously exposed deposits remain open.",
+    "verdict_summary": "Credit the optional outpoint-bound P2WSH rollover. T2779 confirmed both 1,000,000 sat payouts and both restored spends on stock Core. The sponsor paid 4,500 sat, the signature-length-adjusted hashlock cost was 68 WU, and the opening appeared in the mempool before confirmation. A complete PQ seed proof and owner precedence for already exposed keys remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2783
+    "decided_in_turn": 2785
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
