@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. Turn 2640 verified that shard 61 reads both reported values from indexed fields. The release decision still needs evidence that the frozen verifier accepted the timed workload, that the comparison used the designated honest block, and that the frozen rows meet the timing limit on physical Linux arm64, Apple M and riscv64. The archive search is pending RunPod execution.",
+    "verdict_summary": "T2644 verified that two interleaved wallets used 118,962 WU jointly versus 118,880 WU separately. Grouping those same wallets’ inputs used 118,838 WU. The submitted field-order draft tests whether wallets can retain their chosen input order and recover the selector cost. Its RunPod receipt is pending. The R6.5 veto remains open pending T-005 workload acceptance, paired honest-block timing and frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2645
+    "decided_in_turn": 2647
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
