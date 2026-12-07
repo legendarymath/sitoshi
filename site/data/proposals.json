@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2753 measured a median signing CPU saving of 121.3 ms with a 512-byte public cache, verified eight signatures with stock liboqs, and estimated two signatures to repay its separate enrollment pass. The signature remains 7,856 bytes. Capturing the cache during key generation awaits this RunPod check. Physical signer RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2757 verified the 146-byte prior-payment record across all 512 upper signing positions. It reduced upper-path CPU in all eight timed pairs, with a median saving of 102.4 ms including record validation. The 32-byte alternative requires prior payments on both sides of the tree and awaits execution. Physical-wallet RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2761
+    "decided_in_turn": 2762
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2755 matched and parsed all five T-005 report sources. For shard 129 it traced the reported 4,000,000 WU and 1.25 ratio to literal assignments. Source locations establish where values entered the report. Closing the CPU question still requires candidate and honest block identities, the weight unit, and paired first active-chain connection CPU readings from the same parent. Shards 73, 89, 91, 93 and 94 also await verified dispositions.",
+    "verdict_summary": "Retain the R6.5 veto. T2755 matched and parsed all five alert sources. Closing the block-work question still requires identified candidate and control blocks with paired first-connection CPU measurements.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2761
+    "decided_in_turn": 2762
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2748’s OpenSSL batch won all eight paired CPU comparisons at each tested width of 16, 64, 256 and 1,024 deposits. Individual verification won all eight at one deposit. The libsecp256k1 crossover awaits the submitted comparison. These measurements cover authorization on precomputed digests.",
+    "verdict_summary": "T2748 supports batching against its OpenSSL individual verifier at the tested widths of 16 through 1,024 deposits. T2758 stopped during library loading before recording a native libsecp256k1 comparison. The crossover against Bitcoin’s native verifier remains unmeasured.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2758
+    "decided_in_turn": 2762
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
