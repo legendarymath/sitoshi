@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Adoption covers the SR-1 recovery statement. T2740 verified the experimental masked-response relation on 1, 3 and 16 inputs. Its public fields totaled 195 bytes, including 65 bytes added to T2735. A serialized proof binding the seed to the spent outputs, total proof bytes, verifier timing and adaptive quantum soundness remain open.",
+    "verdict_summary": "Retain adoption of the recovery statement. T2740 verified the masked scalar relation on synthetic payments with a 195-byte public payload. The single-quotient annex is submitted for RunPod verification. Adoption of the masked-response extension still requires a compiled seed-to-payment proof, its serialized size, independent verifier timing and adaptive security analysis.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2742
+    "decided_in_turn": 2743
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
