@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2685 verified the 8,744-WU honest control and its 16 signatures, but checked zero live candidate/control timing pairs. Applying the 1.2× release threshold still requires linked block-acceptance measurements.",
+    "verdict_summary": "Retain the R6.5 veto. T2689 archived an honest shard 91 control with 301,362 BIP141 WU, 647 P2WPKH signatures and 33,948,191 ns of process CPU in one fresh-node submitblock interval. The report still needs a confirmed weight definition and a candidate measurement linked to its designated control. T2685 checked zero live pairs. The wallet recovery test supplies no block CPU evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2694
+    "decided_in_turn": 2695
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
