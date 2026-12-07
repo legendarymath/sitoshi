@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. Turn 2628 reverted with an incomplete source audit. Closing the T-005 reports requires reconciling each reported pair with its source and establishing whether an accepted frozen-row workload exceeds 1.2× the identified honest-block timing reference. Physical Linux arm64, Apple M and riscv64 verifier receipts remain outstanding.",
+    "verdict_summary": "T2631 closes the first-disclosure comparison. The joint MAYO-1 and SQIsign record saved 2 detached signature bytes against Falcon but added 640 framed authorization bytes and took 87.46× the paired verification CPU time on the tested host. Retain distinct-key Falcon as the comparison for ordinary payments. Transaction-wide second approval awaits its own receipt. R6.5 remains under veto.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2633
+    "decided_in_turn": 2635
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
