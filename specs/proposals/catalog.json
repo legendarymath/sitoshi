@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain 128s for stateless recovery. Across all 16 enrolled-key pairs in T2649, 128f used less host time. Its median saving was 407.614 ms for 149 additional reports, giving a serial-model crossover of 2.736 ms per report. Physical wallet timing remains open. The inventory experiment has a separate pending receipt.",
+    "verdict_summary": "Retain 128s for stateless recovery. T2654 measured a separate 128f wallet transport. Starting cold, its two enrolled keys saved 3,028 and 3,019 reports over 192 approvals each. Both cache-loss trials needed one additional signature. Same-signature repair awaits its RunPod receipt, and physical wallet latency remains unmeasured.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2654
+    "decided_in_turn": 2657
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2645 found zero recognized candidate/honest timing pairs linked to the five T-005 reports in the archives searched. Closure still requires verifier acceptance, timings against the designated honest block, and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Keep the R6.5 veto open. T2653 verified that the collector timed sibling blocks after each became the active tip on a fresh Core node. A release decision still needs paired timings for accepted frozen workloads against the designated honest block, plus physical Linux arm64, Apple M and riscv64 receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2656
+    "decided_in_turn": 2657
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
