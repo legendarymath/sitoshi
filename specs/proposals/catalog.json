@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto open. T2630 verified ML-DSA-44 in all three 48 KiB Linux caller-buffer and stack trials. The submitted heap benchmark measures a separate component of wallet memory. Release pricing still requires the T-005 workload and timing review and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Retain the R6.5 VETO. Turn 2633 verified a source trace for the five current T-005 alarms. Closing the timing question requires identifying the comparison used for each reported ratio and checking the elapsed time of an accepted frozen-row workload against the designated honest-block reference. A reported weight of 4,000,000 WU identifies block weight only. Frozen-row verifier receipts from physical Linux arm64, Apple M and riscv64 remain outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2639
+    "decided_in_turn": 2640
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
