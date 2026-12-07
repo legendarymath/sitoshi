@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the recovery statement. T2735 verified one private generator multiplication with 66 bytes of parent disclosure and rejected both parent substitutions after recomputing descendants. The masked-response extension is experimental. Its 65 additional bytes buy a scalar-only private key comparison if the submitted relation passes. Adoption of that extension requires a compiled proof, total size and verifier measurements, and an adaptive security analysis.",
+    "verdict_summary": "Retain adoption of the recovery statement. T2735 verified the experimental 66-byte parent disclosure in cleartext, reduced private generator multiplications from three to one in its single-account, single-branch panels, and measured 16.3731 ms of median public preparation at 256 inputs. Full proof size, verifier CPU and adaptive security for this extension remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2740
+    "decided_in_turn": 2741
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

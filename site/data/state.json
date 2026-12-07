@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2740,
+  "total_turns": 2741,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T03:53:24Z",
+  "updated_at_utc": "2026-12-07T03:55:09Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 597,
+      "turns": 598,
       "signed_off": false,
-      "last_action": "Does batching elliptic-curve point conversion speed up BIP84 deposit verification?"
+      "last_action": "Compile the BIP84 benchmark with `-std=c++17` on RunPod"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "Can 31 field evaluations reduce the private arithmetic in BIP84 recovery?"
     }
   ],
-  "spec_summary": "Latest Turn #2740 (Architect): Move the last BIP84 curve multiplication out of the private recovery circuit",
+  "spec_summary": "Latest Turn #2741 (Benchmarker): Compile the BIP84 benchmark with `-std=c++17` on RunPod",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 492,
-    "implementation/consensus": 291,
+    "implementation/consensus": 292,
     "implementation/formal": 564,
     "implementation/regtest": 221,
     "implementation/redteam": 402,
