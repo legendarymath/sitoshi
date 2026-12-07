@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain rejection of the evaluated construction. T2202 measured 49,190 proof bytes for 64 inputs, and RT-WFS found the verification charge exceeded the block ceiling under both calibrations. The submitted SLH relay benchmark reconstructs witnesses and verifies every signature individually. It supplies no new aggregation proof or verifier-work bound.",
+    "verdict_summary": "Retain rejection of the evaluated STARK. T2202 measured 49,190 proof bytes for 64 inputs, and RT-WFS found its verification charge exceeded the block ceiling under both calibrations. The submitted SLH benchmark exploits a shared public key and supplies no new STARK work bound.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2568
+    "decided_in_turn": 2708
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Turn 2701 replayed two 301,362-BIP141-WU honest blocks. Median Core process CPU was 36,603,254 ns with one funding key and 36,758,253 ns with 647 distinct keys. Shard 91 still needs its weight definition confirmed and candidate CPU linked to a designated honest control over the same interval.",
+    "verdict_summary": "Retain the R6.5 veto. T2701 measured median first-acceptance CPU of 36,603,254 ns and 36,758,253 ns for two honest 301,362-WU controls with different funding-key distributions. Applying the 1.20× gate still requires report-linked candidate acceptance under the same weight definition and timing interval.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2707
+    "decided_in_turn": 2708
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5. T2698’s four-bit carry groups saved 1,036 dependent HMAC rounds against its native ripple control and increased the three packed streams by 50,613 bytes. A change to the SR-1 proof size or verification charge still needs a complete serialized proof and independent verification.",
+    "verdict_summary": "Retain R10.5. Close the deferred SHA-512 round-sum experiment at T2703. Both native layouts required 6,541 dependent rounds. Deferral added 4,542 packed transcript bytes and 10,087 live ANDs. The experiment measured the BIP-32 master HMAC component only.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2703
+    "decided_in_turn": 2708
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
