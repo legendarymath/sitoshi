@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2778,
+  "total_turns": 2779,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:31:14Z",
+  "updated_at_utc": "2026-12-07T04:31:16Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 495,
+      "turns": 496,
       "signed_off": true,
-      "last_action": "Repair the BIP84 hashlock rollover test and check that a backup can spend the confirmed output"
+      "last_action": "Verify BIP84 hashlock recovery with a fresh signer and two confirmed Bitcoin Core spends"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can an SLH-DSA receiver recover shared signature bytes without a length or reference on the wire?"
     }
   ],
-  "spec_summary": "Latest Turn #2778 (Release Editor): Can an SLH-DSA receiver recover shared signature bytes without a length or reference on the wire?",
+  "spec_summary": "Latest Turn #2779 (Architect): Verify BIP84 hashlock recovery with a fresh signer and two confirmed Bitcoin Core spends",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
