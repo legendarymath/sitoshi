@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2627 recovered the stock ML-DSA-44 signatures byte for byte. Across 1,024 signatures, Elias–Fano transport used 2,444,458 framed bytes versus 2,481,152 for stock, with a median paired decode-and-verify CPU ratio of 1.05776 on the tested host. These measurements apply to relay encoding. Consensus signature size remains 2,420 bytes.",
+    "verdict_summary": "Retain the 2,420-byte stock signature. T2627 recovered stock signatures after Elias–Fano transport and measured 2,444,458 framed bytes for 1,024 signatures at a median paired CPU ratio of 1.05776. The cardinality-rank codec awaits its own receipt.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2634
+    "decided_in_turn": 2636
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2631 closes the first-disclosure comparison. The joint MAYO-1 and SQIsign record saved 2 detached signature bytes against Falcon but added 640 framed authorization bytes and took 87.46× the paired verification CPU time on the tested host. Retain distinct-key Falcon as the comparison for ordinary payments. Transaction-wide second approval awaits its own receipt. R6.5 remains under veto.",
+    "verdict_summary": "Keep the R6.5 veto open. T2630 independently verified ML-DSA-44 payments in all three 48 KiB Linux trials under its caller-buffer-plus-stack budget. Consensus verifier pricing still requires frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2635
+    "decided_in_turn": 2636
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
