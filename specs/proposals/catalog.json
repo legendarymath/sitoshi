@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain 128s for stateless recovery. T2654 measured a separate 128f wallet transport. Starting cold, its two enrolled keys saved 3,028 and 3,019 reports over 192 approvals each. Both cache-loss trials needed one additional signature. Same-signature repair awaits its RunPod receipt, and physical wallet latency remains unmeasured.",
+    "verdict_summary": "Retain 128s for stateless recovery. T2657 verified a separate 128f wallet transport that repaired replies using the original signature. Across 96 approvals per key, warm caches saved 1,036 and 1,024 reports at the cost of 51 and 52 extra round trips. Empty caches cost 384 additional reports per key. Repair required the host to retain the first reply and the signer to retain 1,248 protocol bytes until session close. Physical wallet latency remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2657
+    "decided_in_turn": 2660
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2655 identified and replayed an ordinary 9,730 WU block on stock Core. The submitted full-block comparator fixes input type, payment order and the stopping rule before timing. Its 32 recurring source keys define one workload. The R6.5 veto remains open pending an agreed honest reference, paired first-acceptance measurements with frozen-rule enforcement, and physical Linux arm64, Apple M and riscv64 receipts. Shard 61's separately reported 8,744 WU case still needs its reference identified.",
+    "verdict_summary": "Keep the R6.5 veto open. T2655 recorded 2,041,211 and 2,053,832 ns of daemon CPU for first acceptance of the same 9,730-WU honest control. The council still needs to designate the comparator, measure accepted frozen workloads against it, and obtain physical Linux arm64, Apple M and riscv64 receipts. Per-payment signature timings do not settle that block-level decision.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2659
+    "decided_in_turn": 2660
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
