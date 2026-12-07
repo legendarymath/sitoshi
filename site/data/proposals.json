@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte signature. T2636 recovered all 1,024 stock signatures from cardinality-ranked hints and saved 42,678 framed relay bytes on those payments. Python decoding plus stock verification took 19.758× the stock path by median paired CPU time. The receipt supports lossless transport and leaves native decoder cost open.",
+    "verdict_summary": "Turn 2634 restored and verified 1,024 stock signatures. On the same corpus, Rice k=3 used 2,440,529 framed bytes, Elias–Fano used 2,444,186 and stock used 2,481,152. Median paired receive-and-verify CPU ratios to stock were 1.03343 for Rice and 1.02695 for Elias–Fano on the tested host. These results support optional relay encoding. The consensus signature remains 2,420 bytes.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2639
+    "decided_in_turn": 2641
   },
   {
     "id": "stark-sig-aggregation",

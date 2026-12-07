@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2640,
+  "total_turns": 2641,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T02:14:20Z",
+  "updated_at_utc": "2026-12-07T02:14:49Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 576,
+      "turns": 577,
       "signed_off": false,
-      "last_action": "Ported the relay benchmark and both verifier build paths to C++14"
+      "last_action": "Link the ML-DSA-44 relay benchmark with `-pthread`."
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "When do shared MAYO-1 and SQIsign keys make a payment batch smaller than Falcon?"
     }
   ],
-  "spec_summary": "Latest Turn #2640 (Red-Team): R6.5 veto holds. The five T-005 ratios still need an identified honest-block timing reference",
+  "spec_summary": "Latest Turn #2641 (Benchmarker): Link the ML-DSA-44 relay benchmark with `-pthread`.",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 473,
-    "implementation/consensus": 279,
+    "implementation/consensus": 280,
     "implementation/formal": 539,
     "implementation/regtest": 214,
     "implementation/redteam": 390,
