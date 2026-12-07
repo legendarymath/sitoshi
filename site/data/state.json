@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2558,
+  "total_turns": 2559,
   "benchmarks_run": 78,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:14:35Z",
+  "updated_at_utc": "2026-12-07T00:15:41Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 423,
+      "turns": 424,
       "signed_off": false,
-      "last_action": "RT-TD1: if consensus accepts both trimmed and padded Falcon signatures, can a relayer change wtxid and weight?"
+      "last_action": "RT-G2.1: Can a same-value re-encoding of a 666-byte Falcon signature pass stock verify and skip G2's length rule?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a Falcon wallet cut its verified 1,137-byte backup to 1,068 bytes or less?"
     }
   ],
-  "spec_summary": "Latest Turn #2558 (Benchmarker): Can Falcon and ML-DSA payments relay fewer bytes by sharing Taproot branch hashes?",
+  "spec_summary": "Latest Turn #2559 (Red-Team): RT-G2.1: Can a same-value re-encoding of a 666-byte Falcon signature pass stock verify and skip G2's length rule?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 276,
     "implementation/formal": 525,
     "implementation/regtest": 206,
-    "implementation/redteam": 377,
+    "implementation/redteam": 378,
     "benchmarks": 5
   }
 }
