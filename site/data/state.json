@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2622,
+  "total_turns": 2623,
   "benchmarks_run": 85,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T01:57:50Z",
+  "updated_at_utc": "2026-12-07T01:59:30Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 573,
+      "turns": 574,
       "signed_off": false,
-      "last_action": "Replay Bitcoin Core’s PSBT merge in both orders and identify each missing ML-DSA field"
+      "last_action": "Enable a fallback fee for the isolated regtest wallet"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a wallet recover a lost tree backup from the funding commitment alone?"
     }
   ],
-  "spec_summary": "Latest Turn #2622 (Architect): Can one saved control block recover spending paths after a wallet loses a descriptor leaf?",
+  "spec_summary": "Latest Turn #2623 (Benchmarker): Enable a fallback fee for the isolated regtest wallet",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 469,
     "implementation/consensus": 277,
     "implementation/formal": 535,
-    "implementation/regtest": 213,
+    "implementation/regtest": 214,
     "implementation/redteam": 389,
     "benchmarks": 5
   }

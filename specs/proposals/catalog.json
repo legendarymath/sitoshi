@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Retain the §6 merger. T2608 measured 7,344-byte UTXO snapshots on all four sibling branches and matched the unspent records after substituting the branch-specific coinbase txid. The measured storage benefit from key omission applies to historical block data. Wallet PSBT transport has a separate benchmark pending.",
+    "verdict_summary": "Retain the §6 merger. T2618 measured 64,410 bytes across two partial PSBTs carrying one shared ML-DSA key at each of 16 inputs. First-input disclosure reduced that total to 44,715 bytes. Only 9 of 72 native merge orders across the full grid preserved a usable result, so wallets relying on these proprietary fields must verify the combined authorization before finalization.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2616
+    "decided_in_turn": 2623
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
