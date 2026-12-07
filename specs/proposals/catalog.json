@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Holds only if verify_cmd passes. R6.6-Z freezes the R6.6 Falcon rule as: accept iff the signature is 666 bytes, the header is 0x39, stock padded verify passes, and every |coef| ≤ 2,047. It reruns H2 (vectors/2), RT-G2.1 and T1 unmodified and requires their pass tokens. Z3 re-proves that FA 1,630 is the exact ceiling of 1,628·(1+43.07/37,680.6) and that the norm bound does not imply the cap. T1 excludes T-005 shards 10–16, and RT-V2.2's rerun is recorded as corroboration. The only blocker left would be the R6.5 physical arm64/apple_m/riscv64 reports.",
+    "verdict_summary": "H2 (T2570) passed 27/27 and adds RT-H1.1's over-cap vectors in sit-falcon-e1-vectors/2. RT-H2.1 checks whether v2 vectors exist exactly at the cap: its accepted vectors peak near 2,022 and its rejected ones start near 2,088. If off-by-one cap verifiers (reject only >2,048, or also reject 2,047) pass all 397 vectors, Architect must fold the 48 ±2,047/±2,048/±2,175 boundary vectors into vectors/3. The FA 1,630 / FE 1,817 WU rows are unchanged. The R6.5 physical-hardware veto stands.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2571
+    "decided_in_turn": 2573
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
