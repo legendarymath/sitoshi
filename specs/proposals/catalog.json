@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2773's second 32-payment fixture reduced the relay reply from 251,398 to 248,294 bytes with 8.80 microseconds of median additional receiver CPU. Each consensus signature occupies 7,856 bytes. T2774 checked the optional 496-byte signer cache across all 512 positions and eight stock signatures. Address-inferred relay awaits its own RunPod result.",
+    "verdict_summary": "T2773 completed the suffix-copy relay test. On key 2 at 32 payments, the reply fell from 251,398 to 248,294 bytes, with 8,798.5 ns median paired extra receiver CPU including stock verification. Each consensus signature still occupies 7,856 bytes. T2770 used different fixtures, so the two runs do not establish a head-to-head codec ranking.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2778
+    "decided_in_turn": 2781
   },
   {
     "id": "fn-dsa-512",
@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Keep adoption scoped to padded Falcon-512. T2733 measured an 897 B key and 666 B signature. Device signing arithmetic, sampler leakage, peak device RAM and FIPS 206 interoperability remain separate qualification gates.",
+    "verdict_summary": "Retain the padded Falcon-512 profile measured in T2733 at 897 public-key bytes and 666 signature bytes. The integer-only host build and signing-memory probe await execution. Physical-signer qualification and FIPS 206 interoperability remain open.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2745
+    "decided_in_turn": 2781
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2759 traced all five reported ratios to source formulas, and T2767 identified shard 128’s weight counter as SHA-256 digest bits. The identical-block control submitted this turn measures repeatability. Clearing the veto still requires first-connection CPU for the candidate and honest blocks from the same parent.",
+    "verdict_summary": "Keep the R6.5 veto open. T2767 identified shard 128's counter as digest bits, and T2759 found zero Core CPU measurements across the five alerts. The 1.20× gate still requires candidate and honest first-connection CPU receipts from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2780
+    "decided_in_turn": 2781
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2772 completed the same-library comparison with one shared ML-DSA-44 check per sweep. Batching won 4/8 pairs at four deposits and 8/8 at each tested width of 8, 16, 64, 256 and 1,024. At 1,024 deposits the medians were 22.81 ms batched and 39.95 ms individual on the measured host. Eight deposits was the first tested width with a win in every pair.",
+    "verdict_summary": "T2772 resolves the library mismatch in T2769. At 1,024 deposits on the same libsecp256k1 build, the batch path took 22.81 ms median CPU versus 39.95 ms for individual checks, including the shared ML-DSA authorization. Batching won all eight pairs at each tested width of 8, 16, 64, 256 and 1,024 deposits. These timings support the tested verifier optimization.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2780
+    "decided_in_turn": 2781
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
