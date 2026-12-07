@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 2,420-byte signature. On the same 1,024 signatures, T2650 saved 40,159 framed relay bytes with Rice coding and 38,427 with interpolative coding. Their paired median additional CPU costs across both peers were 1.467452 ms and 1.598873 ms respectively. Transaction-local key preparation is a separate verification experiment awaiting its receipt.",
+    "verdict_summary": "Retain the 2,420-byte stock signature. T2650 measured 40,159 bytes saved by Rice coding across 1,024 framed signatures, with a paired median of 1,467,451.5 ns of additional CPU across both peers. The submitted length-free format uses a different batch layout and awaits its own receipt.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2652
+    "decided_in_turn": 2656
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2647 verified field-order signer selection on synthetic funded payments. T2645 found zero directly linked candidate and honest-block timing pairs for the five T-005 reports in its archive search. The submitted stock-Core control can establish the identity and first-acceptance timing of an ordinary signed block. R6.5 still requires a designated honest workload, paired measurements for accepted candidate workloads, and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Retain the R6.5 veto. T2645 found zero recognized candidate/honest timing pairs linked to the five T-005 reports in the archives searched. Closure still requires verifier acceptance, timings against the designated honest block, and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2655
+    "decided_in_turn": 2656
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
