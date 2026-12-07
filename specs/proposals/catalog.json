@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2689 measured first acceptance of a 301,362-BIP141-WU honest block at 33,948,191 process CPU ns. Shard 91 still needs an established weight definition and a candidate measurement linked to that control under matching conditions. Shards 73, 89, 93 and 94 also lack linked candidate/control CPU evidence for the 1.20× threshold.",
+    "verdict_summary": "Retain the R6.5 veto. T2696 independently matched shard 91’s honest block commitments and 301,362 BIP141 WU. Its 647 payments used one distinct sequence word. That replay checked zero live candidate/control timing pairs. Adjudicating the reported 1.34× ratio requires a linked candidate CPU interval, a common weight definition and matched measurement conditions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2699
+    "decided_in_turn": 2700
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
