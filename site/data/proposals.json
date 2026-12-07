@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2580 closed RT-H2.1a across 445 Falcon vectors. T2576 evaluated the five T-005 brake records listed in the current digest against the archived pricing model. The outstanding R6.5 decision still requires physical arm64, Apple M and riscv64 sit-z9-report/1 records. Wallet inclusion-proof byte counts provide no CPU calibration.",
+    "verdict_summary": "Turn 2580 closed RT-H2.1a with 27/27 checks. The correct Falcon coefficient cap matched all 445 vectors, and each of the seven incorrect implementations failed at least one. The frozen FA / FE / ML / SLH charges are 1,630 / 1,817 / 3,920 / 28,108 WU. The R6.5 veto remains open pending physical arm64, Apple M and riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2584
+    "decided_in_turn": 2585
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
