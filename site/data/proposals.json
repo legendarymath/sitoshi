@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless signing and recovery profile. T2486 restored four enrolled keys and verified a fresh signature from each. T2552 measured 7,856 signature bytes. The proposed relay experiment requires byte-exact reconstruction and supplies no basis for reducing the consensus charge.",
+    "verdict_summary": "Retain the stateless signing and recovery profile. T2561 observed 58 top-certificate cache hits among 256 shared-key messages and zero among 256 independently keyed messages. The paired median saving on the shared-key panel was 4,296 ns per signature. This supports a workload-specific verifier optimization. Consensus pricing still needs to cover independent keys.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2556
+    "decided_in_turn": 2568
   },
   {
     "id": "fn-dsa-512",
@@ -102,7 +102,7 @@
     "verify_ms_est": 8.5,
     "soft_fork": true,
     "status": "REJECTED",
-    "verdict_summary": "Retain the verdict on the evaluated construction. T2202 measured 49,190 bytes for 64 inputs, and RT-WFS found that its verification charge exceeded the block ceiling under both calibrations. The SLH relay experiment still verifies every signature individually. Reopening aggregation requires a serialized proof with an independent verifier and a measured work charge.",
+    "verdict_summary": "Retain rejection of the evaluated construction. T2202 measured 49,190 proof bytes for 64 inputs, and RT-WFS found the verification charge exceeded the block ceiling under both calibrations. The submitted SLH relay benchmark reconstructs witnesses and verifies every signature individually. It supplies no new aggregation proof or verifier-work bound.",
     "pros": [
       "Constant-size ~45 KB proof per block can aggregate 1,000+ hash-based signatures",
       "Post-quantum secure with transparent (no trusted setup) hash assumptions",
@@ -112,7 +112,7 @@
       "High prover complexity, mempool relay redesign (transactions need individual witness before block aggregation)",
       "Consensus-critical STARK verifier adds substantial attack surface if rushed"
     ],
-    "decided_in_turn": 2556
+    "decided_in_turn": 2568
   },
   {
     "id": "xmss-stateful-hash",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2557 passed 21/21 H1 checks across 341 vectors. Turn 2559 passed 17/17 independent Red-Team checks and found zero accepted 666-byte encodings that its strict oracle rejected. Retain the Core-host charges of 1,630 WU for Falcon and 1,817 WU for FE-1. The R6.5 veto remains open pending physical arm64, Apple Silicon and riscv64 reports.",
+    "verdict_summary": "T2557 passed 21/21 checks on the Core-host Falcon rule. T2559 independently passed 17/17 checks and found zero tested 666-byte encodings that stock verification accepted and strict verification rejected. Retain the Core-host rows of 1,630 WU for Falcon and 1,817 WU for FE-1. The R6.5 veto remains open pending physical arm64, Apple Silicon and riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2567
+    "decided_in_turn": 2568
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
