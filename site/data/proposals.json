@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless signing and recovery. Turn 2568 reconstructed zero additional parent nodes in its 1,024-independent-key relay panel. The signer experiment addresses a different cost, regenerating one enrolled key’s top authentication path. Any signer speed claim awaits its RunPod receipt and applies only to that operation.",
+    "verdict_summary": "Retain stateless recovery. T2579 measured a median 4.005 ms to reconstruct the top authentication path with a 517-byte public cache, versus 127.392 ms from the original key across eight paths. Complete signing latency on physical wallets remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2579
+    "decided_in_turn": 2582
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.6 stays frozen (R66Z, 14/14). This verdict holds only if verify_cmd passes. H3 closes RT-H2.1a by publishing sit-falcon-e1-vectors/3: v2's 397 vectors plus RT-H2.1's 48 vectors at ±2,047, ±2,048 and ±2,175, for 445 in total. The correct cap must match every vector, and all seven cap-bug variants must fail at least one vector in v3 alone. The accepted maximum must be 2,047 and the minimum cap rejection 2,048. Z3 shows the 2,047 and 2,048 vectors together pin any single-threshold cap. Rule text and FA 1,630 / FE 1,817 / ML 3,920 / SLH 28,108 WU are unchanged.",
+    "verdict_summary": "T2580 passed 27/27 checks. Its 445-vector Falcon file accepts the 2,047 boundary, rejects 2,048 and distinguishes all seven tested incorrect cap implementations. This closes RT-H2.1a. The R6.5 veto still requires physical arm64, Apple M and riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2580
+    "decided_in_turn": 2582
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
