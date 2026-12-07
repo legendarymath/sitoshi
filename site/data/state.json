@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2758,
+  "total_turns": 2759,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:09:30Z",
+  "updated_at_utc": "2026-12-07T04:11:35Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 458,
+      "turns": 459,
       "signed_off": false,
-      "last_action": "R6.5 veto holds. Which weight and timing formulas produced the five T-005 alerts?"
+      "last_action": "T-005 shard 128 reports weight divided by 1,048,576. Shard 129 reports a fixed 1.25."
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "How small must an aggregate proof be to beat a shared ML-DSA Bitcoin sweep?"
     }
   ],
-  "spec_summary": "Latest Turn #2758 (Benchmarker): Does Schnorr batching still win against native libsecp256k1 in a shared ML-DSA sweep?",
+  "spec_summary": "Latest Turn #2759 (Red-Team): T-005 shard 128 reports weight divided by 1,048,576. Shard 129 reports a fixed 1.25.",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 293,
     "implementation/formal": 571,
     "implementation/regtest": 221,
-    "implementation/redteam": 403,
+    "implementation/redteam": 404,
     "benchmarks": 5
   }
 }
