@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2748 supports batching against its OpenSSL individual verifier at the tested widths of 16 through 1,024 deposits. T2758 stopped during library loading before recording a native libsecp256k1 comparison. The crossover against Bitcoin’s native verifier remains unmeasured.",
+    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2748 measured 106.33 ms for OpenSSL batch verification and 309.35 ms for OpenSSL individual verification at 1,024 deposits. T2758 failed during library loading, so the council still lacks a measured crossover against individual libsecp256k1 verification.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2762
+    "decided_in_turn": 2765
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
