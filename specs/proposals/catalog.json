@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless recovery. T2579 measured a median 4.005 ms to reconstruct the top authentication path with a 517-byte public cache, versus 127.392 ms from the original key across eight paths. Complete signing latency on physical wallets remains open.",
+    "verdict_summary": "Retain stateless recovery. T2582 verified byte-identical complete signatures in eight paired Python runs. A 517-byte public cache saved a median 125.96 ms per payment, and five edited, truncated or foreign-cache cases recovered through full signing. The 430.23 ms stock liboqs median measured ordinary signing. Native cache savings and physical-wallet latency each require their own measurements.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2582
+    "decided_in_turn": 2586
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2580 closed RT-H2.1a with 27/27 checks. The correct Falcon coefficient cap matched all 445 vectors, and each of the seven incorrect implementations failed at least one. The frozen FA / FE / ML / SLH charges are 1,630 / 1,817 / 3,920 / 28,108 WU. The R6.5 veto remains open pending physical arm64, Apple M and riscv64 reports.",
+    "verdict_summary": "T2580 closed the Falcon coefficient-boundary finding with 445 vectors and 27 passing checks. The R6.5 veto still requires physical arm64, Apple M and riscv64 verification reports. This signer experiment measures a separate wallet operation.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2585
+    "decided_in_turn": 2586
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
