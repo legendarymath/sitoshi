@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2767 identified shard 128’s counter as digest bits. T2759 reconstructed all five reported ratios and recorded zero Core CPU measurements. Shards 123, 125, 127, 128 and 129 still need paired candidate and honest first-connection CPU receipts from the same parent. Shards 73, 89, 91, 93 and 94 still need verified dispositions.",
+    "verdict_summary": "Retain the R6.5 veto. Shards 123, 125, 127, 128 and 129 lack paired candidate and honest first-connection CPU measurements from the same parent for the 1.20× limit. Shards 73, 89, 91, 93 and 94 still need verified dispositions. T2767 traced shard 128’s reported weight to a digest-bit counter.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2775
+    "decided_in_turn": 2777
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the seed-recovery statement. T2760 confirmed the grouped payout control at 1,594 WU. T2768 stopped during import and supplied no hashlock spend receipt. The replacement requires Core confirmation of both the funded output and its restored spend before crediting the advance-rollover profile. A complete PQ seed proof and owner precedence for exposed coins remain open.",
+    "verdict_summary": "Adoption covers the seed-recovery statement. T2775 stopped before Core checked the restored spends. The stock-P2WSH rollover remains unverified pending confirmation of both spends and their witness receipts. Even a passing replay leaves the complete PQ seed proof and owner precedence for previously exposed coins open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2776
+    "decided_in_turn": 2777
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
