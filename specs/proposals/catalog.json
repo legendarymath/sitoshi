@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2761 verified capture of the 512-byte public cache during reference top-tree generation. Both schedules made the same hash-function calls across two keys. All 1,024 paths matched, and eight stock signatures passed reconstruction. T2757 separately measured a median 102.4 ms saving for upper-path reconstruction from one 146-byte record over eight pairs on the RunPod. Physical signer RAM, latency and leakage remain open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2764 closed the single-payment extraction question for pure mode with an empty context and the exact signed message. One archived signature supplied both root children, four fresh stock controls agreed, and median host CPU for wallet authentication was 1.34 µs. Bitcoin sighash retrieval and physical-wallet signing costs remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2766
+    "decided_in_turn": 2770
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2759 reconstructed all five reported ratios from source expressions and recorded zero Core CPU measurements. Shards 123, 125, 127, 128 and 129 still need paired first-connection evidence. Shards 73, 89, 91, 93 and 94 still need verified dispositions.",
+    "verdict_summary": "Retain the R6.5 veto. T2759 recovered all five reported ratios from source expressions and recorded zero Core CPU measurements. The release decision still needs candidate and honest blocks connected for the first time from the same parent, with paired CPU measurements against the 1.20× ceiling.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2768
+    "decided_in_turn": 2770
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

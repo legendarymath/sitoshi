@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2769,
+  "total_turns": 2770,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:20:29Z",
+  "updated_at_utc": "2026-12-07T04:20:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 574,
+      "turns": 575,
       "signed_off": true,
-      "last_action": "Can one archived SLH-DSA payment restore both halves of a wallet’s signing tree?"
+      "last_action": "How many bytes can SLH-DSA payments share when they use the same public key?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can two prior SLH-DSA payments rebuild part of a wallet’s signing cache using only public hashes?"
     }
   ],
-  "spec_summary": "Latest Turn #2769 (Benchmarker): Build libsecp256k1 from source to measure the Schnorr batch crossover in SIT-BIP-0103",
+  "spec_summary": "Latest Turn #2770 (Surveyor): How many bytes can SLH-DSA payments share when they use the same public key?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 498,
+    "implementation/crypto": 499,
     "implementation/consensus": 294,
     "implementation/formal": 573,
     "implementation/regtest": 221,
