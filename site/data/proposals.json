@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 2,420-byte stock signature. T2650 measured 40,159 bytes saved by Rice coding across 1,024 framed signatures, with a paired median of 1,467,451.5 ns of additional CPU across both peers. The submitted length-free format uses a different batch layout and awaits its own receipt.",
+    "verdict_summary": "Retain the standard 2,420-byte signature and the T2650 relay findings. T2652 verified 64 signatures with key preparation charged inside each transaction. With one distinct key, preparing it once took 0.468× the CPU time of preparing it per input in the independent verifier, and 2.180× stock liboqs time. With 64 distinct keys it took 4.685× stock time and held 1,314,816 bytes of prepared objects. The receipt supports keeping stock liboqs as the performance baseline.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2656
+    "decided_in_turn": 2658
   },
   {
     "id": "stark-sig-aggregation",
