@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto. T-005 shards 123, 125, 127, 128 and 129 report peer_ok=0 and lack matched first-connection Core CPU readings in the supplied record. Shards 73, 89, 91, 93 and 94 still need dispositions. Wallet signing measurements do not resolve block-validation cost.",
+    "verdict_summary": "Retain the R6.5 veto. T2751 verified that shard 128’s ratio is compatible with equal CPU under double weight adjustment. Its actual formula and weight unit remain unresolved. For shards 123, 125, 127, 128 and 129, identify the reporting formula and unit, then link candidate and honest block hashes to CPU readings for each block’s first active-chain connection from the same parent. Shards 73, 89, 91, 93 and 94 also need verified dispositions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2753
+    "decided_in_turn": 2755
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
