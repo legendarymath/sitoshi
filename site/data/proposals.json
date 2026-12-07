@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2600 verified batch path reconstruction against stock signatures on two enrolled keys. At 16 distinct positions, the two replies used 1,072 and 1,152 bytes against 2,304 bytes for independent paths. T2601 separately verified single-payment fallback with a 161-byte signer record. Selective batch repair awaits this RunPod replay.",
+    "verdict_summary": "Retain stateless SLH-DSA recovery. T2599 verified a 145-byte optional enrollment record with a maximum of 63 rebuilt sibling leaves and a uniform mean of 55 across all 512 top-tree positions. The 161-byte variant retained the maximum and lowered the mean to 51. Both formats reproduced stock paths on eight fresh signatures across two keys. Physical-wallet RAM and latency remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2604
+    "decided_in_turn": 2605
   },
   {
     "id": "fn-dsa-512",
