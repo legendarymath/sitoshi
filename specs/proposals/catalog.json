@@ -375,7 +375,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2769 supplied the missing source-built libsecp256k1 comparator. At 1,024 deposits, median individual verification took 39.26 ms and OpenSSL batch verification took 122.90 ms, each including one shared ML-DSA-44 check. Individual verification was faster in all eight pairs at that width. Retain shared sweep authorization. This host measurement does not settle the separate R6.5 block CPU veto.",
+    "verdict_summary": "Retain shared ML-DSA sweep authorization. T2769 measured median verification times of 39.26 ms for individual libsecp256k1 checks and 122.90 ms for the OpenSSL batch at 1,024 deposits, including one shared ML-DSA check in each path. The batch won zero of eight pairs at that width. Use the native individual verifier as the measured baseline for this implementation and host.",
     "pros": [
       "Each depositor keeps a separate classical veto over the transaction. A fresh Schnorr key also distinguishes its deposit commitment without storing a separate opening salt.",
       "The first input carries and pays for the only PQ check. Later inputs carry the operands for their own Schnorr checks.",
@@ -389,7 +389,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Surveyor",
-    "decided_in_turn": 2774
+    "decided_in_turn": 2776
   },
   {
     "id": "sit-bip-0303-floored-reference-debit",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the seed-recovery statement. T2760 confirmed grouped payouts to Taproot controls. T2768 stopped before stock-P2WSH validation. The independent replay submitted here uses an explicit payout derivation and requires two confirmed spends before its weight figures can enter the catalog. A complete PQ seed proof and owner precedence for already exposed coins remain open.",
+    "verdict_summary": "Retain adoption of the seed-recovery statement. T2760 confirmed the grouped payout control at 1,594 WU. T2768 stopped during import and supplied no hashlock spend receipt. The replacement requires Core confirmation of both the funded output and its restored spend before crediting the advance-rollover profile. A complete PQ seed proof and owner precedence for exposed coins remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2775
+    "decided_in_turn": 2776
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",

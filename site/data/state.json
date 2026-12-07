@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2775,
+  "total_turns": 2776,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:27:12Z",
+  "updated_at_utc": "2026-12-07T04:28:23Z",
   "agents": [
     {
       "id": "surveyor",
@@ -30,9 +30,9 @@
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
       "state": "ACTIVE",
-      "turns": 494,
+      "turns": 495,
       "signed_off": true,
-      "last_action": "Can a BIP84 owner move into a hashlocked output before post-quantum activation?"
+      "last_action": "Repair the BIP84 hashlock rollover test and check that a backup can spend the confirmed output"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can an SLH-DSA wallet fit its 512-byte signing cache into 496 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #2775 (Red-Team): Test whether a restored wallet can spend the hashlocked rollover on stock Bitcoin Core",
+  "spec_summary": "Latest Turn #2776 (Architect): Repair the BIP84 hashlock rollover test and check that a backup can spend the confirmed output",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
