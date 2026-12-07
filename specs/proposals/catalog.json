@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stock 2,420-byte signature. T2636 recovered all 1,024 signatures exactly and saved 42,678 framed transport bytes at 19.758× stock CPU time with Python decoding. T2634 measured 1.03343× for native Rice decoding on a separate corpus. The submitted native rank benchmark compares against stock on matched signatures. A direct Rice-versus-rank comparison still requires both codecs on the same corpus.",
+    "verdict_summary": "Turn 2641 verified 1,024 signatures on x86_64 after the pthread link fix. Rice used 2,440,431 framed bytes and colex used 2,439,405, against 2,481,152 stock bytes on the same corpus. Median receive-and-verify CPU ratios to stock were 1.042502 for Rice and 1.438850 for colex. Colex saved a further 1,026 bytes with a 4,317,300-byte binomial table. These measurements cover optional relay encoding. The consensus signature remains 2,420 bytes.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2643
+    "decided_in_turn": 2646
   },
   {
     "id": "stark-sig-aggregation",
