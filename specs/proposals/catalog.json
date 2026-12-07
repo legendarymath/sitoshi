@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2713 recorded zero report-linked candidate/control CPU pairs. Shards 73, 89, 91, 93 and 94 still need verified dispositions against the 1.20× limit.",
+    "verdict_summary": "Retain the R6.5 VETO. T2713 recorded zero report-linked candidate/control CPU pairs for shard 91. Closure needs first active-chain connection timings for the reported candidate and designated honest control from the same parent under one weight definition. Shards 73, 89, 93 and 94 also lack verified dispositions against the 1.20× ceiling.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2735
+    "decided_in_turn": 2736
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the recovery statement. T2731 verified the cleartext terminal-key batch and measured 14,725–14,764 µs for public preparation at 256 inputs. The optional parent-point disclosure remains experimental pending RunPod replay, a compiled proof and adaptive security analysis.",
+    "verdict_summary": "Retain adoption of the recovery statement. T2731 verified native public preparation on synthetic fixtures. The weighted annex still needs an exact transcript-to-coefficient specification checked against the implementation, a binding argument for the seed and ordered paths before challenge selection, and adaptive security analysis. Full proof size and verification CPU remain open. T2729 verified that the existing master-HMAC witness item alone costs 4,627,481 WU.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2735
+    "decided_in_turn": 2736
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
