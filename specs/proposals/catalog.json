@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2689 verified a 301,362-BIP141-WU honest block with 647 signatures and measured 33,948,191 ns of Core process CPU during one fresh-node submission. Shard 91 still needs a linked candidate timing, a documented weight definition and matched measurement conditions to adjudicate its reported 1.34× ratio against the 1.20× limit.",
+    "verdict_summary": "Retain the R6.5 veto. T2689 recorded first acceptance of a 301,362-BIP141-WU honest block with 647 signatures. Shard 91 still needs a matching weight definition and linked candidate acceptance timing before the council can apply the 1.20× threshold.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2696
+    "decided_in_turn": 2698
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Holds only if verify_cmd passes, because the receipt exits 0 only on SR1_R105_RELEASED_REDTEAM_SIGNS_OFF_AT_2560000. Red-Team SR1-R105 runs R10.5 unchanged 3 times, giving 24 live r_h values plus the 8 archived ones, including the 0.680595 spike. All must pass at D' = 2,560,000 WU (cap 0.768): every R10.5 run READY with 8/8 panels usable, every r_h < 0.768, r_max × 1.05 ≤ 0.768, the strict drift rule, and an unchanged R10.5 source hash. The receipt also redoes the price, the 1-carrier-per-block result (n = 1..255, smallest charge 2,563,861 WU) and the Z3 cap lemmas with its own code.",
+    "verdict_summary": "Retain the adopted R10.5 parameters. T2693 measured 50,607 serialized message bytes for sequential addition and 50,739 for carry-save, both at 6,540 rounds. Those measurements cover the HMAC component. A revision to the recovery proof size or verification charge requires a complete SR-1 proof and independent verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2039
+    "decided_in_turn": 2698
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
