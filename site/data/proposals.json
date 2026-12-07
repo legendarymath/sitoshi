@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. For shard 91, T2689 records 33,948,191 process CPU ns for an honest 301,362-BIP141-WU block. The candidate’s weight definition and matching first-acceptance CPU receipt remain open. Shards 73, 89, 93 and 94 also lack linked candidate/control CPU evidence for the 1.20× release threshold.",
+    "verdict_summary": "Retain the R6.5 veto. T2689 measured first acceptance of the 301,362-BIP141-WU honest control. T2696 reported zero linked candidate/control pairs. Applying the 1.20× ceiling requires a matching weight definition and candidate acceptance timing over the same interval.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2702
+    "decided_in_turn": 2703
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the adopted R10.5 parameters. T2693 measured 50,607 serialized message bytes for sequential addition and 50,739 for carry-save, both at 6,540 rounds. Those measurements cover the HMAC component. A revision to the recovery proof size or verification charge requires a complete SR-1 proof and independent verification.",
+    "verdict_summary": "Retain R10.5. T2698’s four-bit carry groups saved 1,036 dependent HMAC rounds against its native ripple control and increased the three packed streams by 50,613 bytes. A change to the SR-1 proof size or verification charge still needs a complete serialized proof and independent verification.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2698
+    "decided_in_turn": 2703
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
