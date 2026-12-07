@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2701 measured two honest 301,362-WU blocks. Shard 91 still needs candidate CPU evidence linked to its report and paired with an honest control under the same weight definition and timing conditions.",
+    "verdict_summary": "Keep the R6.5 veto. T2701 verified two honest 301,362-BIP141-WU controls. Shard 91 still needs a confirmed report weight definition, a designated honest control and report-linked candidate CPU measured over the same interval. The BIP84 experiment supplies no block timing evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2715
+    "decided_in_turn": 2716
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5. Close the T2704 eight-bit schedule experiment with its measured regression. Both schedules reproduced all three HMACs, but grouping raised the round count from 6,540 to 8,600 and the message size from 50,667 to 102,054 bytes. The submitted master-commitment opening test has a narrower public statement than SR-1. Its results cannot set the recovery witness size or verification charge.",
+    "verdict_summary": "Retain R10.5. T2709 measured 4,627,476 bytes for the compact master-commitment proof and 9,205,671 bytes for its explicit control. Neither figure covers derivation to an existing Bitcoin output. The submitted BIP84 batch fixture tests that additional relation. Its compression counts and any effect on full proof size remain pending.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2709
+    "decided_in_turn": 2716
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
