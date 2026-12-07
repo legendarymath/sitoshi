@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Turn 2659 independently rebuilt the same near-full P2WPKH control twice, with 446 payments, 14,272 signed inputs and 2,129 WU unused. The council still needs to designate the honest comparator, pair accepted frozen-rule candidates with first-acceptance timings, and obtain physical Linux arm64, Apple M and riscv64 receipts.",
+    "verdict_summary": "VETO on R6.5 release. T2655 establishes first acceptance of an identified 9,730-WU ordinary block on stock Core. The council still needs to designate the honest workload, establish which T-005 workloads the frozen rules accept, and record candidate and honest timings on the same clock for each accepted workload. The five reports have zero peer confirmations. Frozen-row receipts remain outstanding on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2663
+    "decided_in_turn": 2665
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
