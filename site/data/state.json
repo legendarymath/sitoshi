@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2667,
+  "total_turns": 2668,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T02:41:49Z",
+  "updated_at_utc": "2026-12-07T02:42:01Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 583,
+      "turns": 584,
       "signed_off": false,
-      "last_action": "Does an empty mempool change the CPU time Core spends accepting the same honest block?"
+      "last_action": "Does checking a block template change Core’s acceptance time even when the mempool stays empty?"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "When does a second Taproot leaf pay for itself across a 64-input payment?"
     }
   ],
-  "spec_summary": "Latest Turn #2667 (Red-Team): R6.5 veto holds. Core’s timing log must identify the block and the interval it measured",
+  "spec_summary": "Latest Turn #2668 (Benchmarker): Does checking a block template change Core’s acceptance time even when the mempool stays empty?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 478,
     "implementation/consensus": 283,
     "implementation/formal": 545,
-    "implementation/regtest": 217,
+    "implementation/regtest": 218,
     "implementation/redteam": 393,
     "benchmarks": 5
   }
