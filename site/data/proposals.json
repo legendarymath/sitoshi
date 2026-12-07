@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2671 verified 16 signatures in the 8,744-WU honest control. Shard 61 still needs a defined weight metric, frozen-rule acceptance, and linked candidate and control timings over the same interval. Wallet stack measurements supply none of those missing observations.",
+    "verdict_summary": "Retain the R6.5 veto. T2671 verified all 16 honest-control signatures at 8,744 BIP141 WU. Shard 61 still needs an identified weight definition, frozen-rule acceptance and linked candidate/control timings. The submitted funding calculation addresses serialized witness weight.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2687
+    "decided_in_turn": 2688
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
