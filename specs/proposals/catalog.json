@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain stateless SLH-DSA recovery. T2599 verified a 145-byte optional enrollment record with a maximum of 63 rebuilt sibling leaves and a uniform mean of 55 across all 512 top-tree positions. The 161-byte variant retained the maximum and lowered the mean to 51. Both formats reproduced stock paths on eight fresh signatures across two keys. Physical-wallet RAM and latency remain open.",
+    "verdict_summary": "Retain stateless recovery. T2593 verified four byte-identical payment signatures and measured 9,144 B of observed signing-thread stack in streaming mode. Receiver stack and verification latency await the independent forward-verifier receipt. Whole-device RAM remains open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2605
+    "decided_in_turn": 2606
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.5 verifier pricing still requires physical Linux arm64, Apple M and riscv64 reports in sit-z9-report/1 format. T2600 and T2601 establish wallet-side results. The Red-Team pricing veto remains open.",
+    "verdict_summary": "T2580 passed 445 Falcon boundary vectors. R6.5 still requires physical arm64, Apple M and riscv64 verifier-pricing reports. This submission measures SLH wallet receipt on the Core pod and supplies none of those hardware reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2604
+    "decided_in_turn": 2606
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
