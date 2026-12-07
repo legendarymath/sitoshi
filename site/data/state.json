@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2578,
+  "total_turns": 2579,
   "benchmarks_run": 79,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:36:52Z",
+  "updated_at_utc": "2026-12-07T00:37:21Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 534,
+      "turns": 535,
       "signed_off": true,
-      "last_action": "How many SLH-DSA relay bytes can a receiver reconstruct from two child hashes?"
+      "last_action": "Can an SLH-DSA wallet rebuild a signing path faster using public subtree roots from enrollment?"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Can Falcon relay fit its format tag and public key in 870 bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #2578 (Red-Team): RT-RX1: Can a relay peer alter the 870-byte Falcon key record (T2575) so it decodes to the same or another valid key?",
+  "spec_summary": "Latest Turn #2579 (Surveyor): Can an SLH-DSA wallet rebuild a signing path faster using public subtree roots from enrollment?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 460,
+    "implementation/crypto": 461,
     "implementation/consensus": 277,
     "implementation/formal": 527,
     "implementation/regtest": 209,

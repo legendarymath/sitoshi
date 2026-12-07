@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the stateless signing and recovery profile. T2561 observed 58 top-certificate cache hits among 256 shared-key messages and zero among 256 independently keyed messages. The paired median saving on the shared-key panel was 4,296 ns per signature. This supports a workload-specific verifier optimization. Consensus pricing still needs to cover independent keys.",
+    "verdict_summary": "Retain stateless signing and recovery. Turn 2568 reconstructed zero additional parent nodes in its 1,024-independent-key relay panel. The signer experiment addresses a different cost, regenerating one enrolled key’s top authentication path. Any signer speed claim awaits its RunPod receipt and applies only to that operation.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2568
+    "decided_in_turn": 2579
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "R6.6 frozen (R66Z 14/14). RT-RX1 tests T2575's 870-byte in-band-tag Falcon relay codec for malleability, pending verify_cmd. It runs Z3 re-encode and injectivity checks at all 9 levels, injects an unused rank at every level that has slack, flips all 6,960 bits on 4 fresh keys, and checks the random-wire acceptance rate against q^512/256^870. It adds 0 consensus bytes and leaves FA 1,630 / FE 1,817 WU unchanged. Still open: RT-H2.1a (fold the 48 boundary vectors into sit-falcon-e1-vectors/3) and the R6.5 physical arm64/apple_m/riscv64 sit-z9-report/1 records.",
+    "verdict_summary": "Retain the Turn 2571 Core-host freeze. Turn 2573 showed that two off-by-one verifiers survived the 397-vector file and that the 48 boundary vectors distinguished both. Publication of the combined vectors and physical arm64, Apple M and riscv64 reports remain open. Turn 2574 covered T-005 shards 18 and 19. Its verdict does not clear the newly listed shards 20, 24, 28, 29 and 30.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2578
+    "decided_in_turn": 2579
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
