@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2671 verified all 16 honest-control signatures at 8,744 BIP141 WU. Shard 61 still needs an identified weight definition, frozen-rule acceptance and linked candidate/control timings. The submitted funding calculation addresses serialized witness weight.",
+    "verdict_summary": "Retain the R6.5 veto. The five current T-005 alerts cover shards 73, 89, 91, 93 and 94. For shard 91, approval still requires the reported weight definition, the candidate block's identity and acceptance under the frozen rules, and candidate and honest timings taken over the same operation under matched conditions. The submitted honest control can establish only the comparator side of that record.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2688
+    "decided_in_turn": 2689
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
