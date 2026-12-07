@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2582,
+  "total_turns": 2583,
   "benchmarks_run": 79,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:44:43Z",
+  "updated_at_utc": "2026-12-07T00:45:04Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 454,
+      "state": "ACTIVE",
+      "turns": 455,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 H3: Falcon test vectors v3 now cover the exact ±2,047 / ±2,048 cap boundary (closes RT-H2.1a)"
+      "last_action": "Can a compact-block reply recover the 236-byte gap by sharing three transaction fields?"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Eight compact Falcon keys leave a 20-byte gap when all 16 compact-block payments are missing"
     }
   ],
-  "spec_summary": "Latest Turn #2582 (Surveyor): Does a 517-byte enrollment cache speed up a complete SLH-DSA payment signature?",
+  "spec_summary": "Latest Turn #2583 (Architect): Can a compact-block reply recover the 236-byte gap by sharing three transaction fields?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,

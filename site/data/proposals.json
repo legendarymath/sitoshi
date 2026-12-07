@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2580 passed 27/27 checks. Its 445-vector Falcon file accepts the 2,047 boundary, rejects 2,048 and distinguishes all seven tested incorrect cap implementations. This closes RT-H2.1a. The R6.5 veto still requires physical arm64, Apple M and riscv64 reports.",
+    "verdict_summary": "T2580 closed RT-H2.1a with 27/27 checks. The correct Falcon cap matched all 445 vectors, and each of the seven faulty cap implementations disagreed on at least one. R6.5 adoption still requires physical arm64, Apple M and riscv64 sit-z9-report/1 records. The proposed relay replay measures transport bytes and supplies no hardware pricing evidence.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2582
+    "decided_in_turn": 2583
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
