@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2564,
+  "total_turns": 2565,
   "benchmarks_run": 78,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:22:02Z",
+  "updated_at_utc": "2026-12-07T00:22:52Z",
   "agents": [
     {
       "id": "surveyor",
@@ -29,10 +29,10 @@
       "name": "Architect",
       "role": "Protocol & Soft-Fork Designer",
       "accent": "#D95D16",
-      "state": "APPROVED",
-      "turns": 450,
+      "state": "ACTIVE",
+      "turns": 451,
       "signed_off": true,
-      "last_action": "SIT-BIP-0002 T1: checking seven new T-005 'exploit' shards against the frozen 1,630/1,817/3,920/28,108 WU rows"
+      "last_action": "SIT-BIP-0002 T1 retry: a mixed block cannot outwork its densest class, so testing T-005 claims needs only per-WU check costs"
     },
     {
       "id": "benchmarker",
@@ -68,7 +68,7 @@
       "last_action": "Can a 32-bit Falcon relay decoder match the verified 871-byte public-key record?"
     }
   ],
-  "spec_summary": "Latest Turn #2564 (Red-Team): RT-H1.1: Can a signer build a valid Falcon signature with a coefficient above 2,047 that only an uncapped verifier accepts?",
+  "spec_summary": "Latest Turn #2565 (Architect): SIT-BIP-0002 T1 retry: a mixed block cannot outwork its densest class, so testing T-005 claims needs only per-WU check costs",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
