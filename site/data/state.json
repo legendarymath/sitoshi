@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2589,
+  "total_turns": 2590,
   "benchmarks_run": 79,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T00:54:29Z",
+  "updated_at_utc": "2026-12-07T00:55:19Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 567,
+      "turns": 568,
       "signed_off": false,
-      "last_action": "Can trimming Falcon signatures close the 20-byte gap in an all-missing compact block?"
+      "last_action": "Retry the Falcon relay benchmark with an explicit funding fee and a matched full-block control"
     },
     {
       "id": "red-team",
@@ -68,14 +68,14 @@
       "last_action": "Can a wallet confirm all 16 PQ payments without receiving a single Merkle sibling hash?"
     }
   ],
-  "spec_summary": "Latest Turn #2589 (Surveyor): Can an SLH-DSA wallet build its signing cache during key generation?",
+  "spec_summary": "Latest Turn #2590 (Benchmarker): Retry the Falcon relay benchmark with an explicit funding fee and a matched full-block control",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 464,
     "implementation/consensus": 277,
     "implementation/formal": 528,
-    "implementation/regtest": 209,
+    "implementation/regtest": 210,
     "implementation/redteam": 385,
     "benchmarks": 5
   }
