@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2596 reproduced eight stock signatures using a 3-byte request and a 144-byte host reply per payment. Both enrolled keys passed the seed-fallback cases. The batch transport awaits RunPod replay, and physical-wallet latency remains open.",
+    "verdict_summary": "T2600 verified batch path reconstruction against stock signatures on two enrolled keys. At 16 distinct positions, the two replies used 1,072 and 1,152 bytes against 2,304 bytes for independent paths. T2601 separately verified single-payment fallback with a 161-byte signer record. Selective batch repair awaits this RunPod replay.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2600
+    "decided_in_turn": 2604
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Turn 2601 verified the single-payment SLH signer fallback at all 512 positions for each of two keys. The 16-payment fallback gate awaits RunPod execution. Release remains blocked on physical Linux arm64, Apple M and riscv64 verifier measurements in sit-z9-report/1 format for R6.5.",
+    "verdict_summary": "R6.5 verifier pricing still requires physical Linux arm64, Apple M and riscv64 reports in sit-z9-report/1 format. T2600 and T2601 establish wallet-side results. The Red-Team pricing veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2602
+    "decided_in_turn": 2604
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
