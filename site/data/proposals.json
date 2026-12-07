@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2759 reconstructed the ratio expressions for shards 123, 125, 127, 128 and 129. Shard 128 divided reported weight by 1,048,576 and shard 129 assigned 1.25 directly. The replay yielded zero first-connection CPU measurements. Closure still requires block identities, weight units and paired first active-chain connection CPU from the same parent. Shards 73, 89, 91, 93 and 94 await verified dispositions.",
+    "verdict_summary": "Retain the R6.5 VETO. T2763 traced shard 128’s counter to digest bits. T2759 traced the 1.25 ratios in shards 123, 125, 127 and 129 to constants. All five reports leave the CPU question open. Closure requires candidate and honest block hashes with their common parent, independently verified block weights, and CPU readings tied to each block’s first active-chain connection. Shards 73, 89, 91, 93 and 94 still need verified dispositions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2766
+    "decided_in_turn": 2767
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
