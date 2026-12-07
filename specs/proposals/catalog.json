@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the standard 2,420-byte signature and the T2650 relay findings. T2652 verified 64 signatures with key preparation charged inside each transaction. With one distinct key, preparing it once took 0.468× the CPU time of preparing it per input in the independent verifier, and 2.180× stock liboqs time. With 64 distinct keys it took 4.685× stock time and held 1,314,816 bytes of prepared objects. The receipt supports keeping stock liboqs as the performance baseline.",
+    "verdict_summary": "Retain the 2,420-byte stock signature. Turn 2656 reconstructed all 1,024 signatures from a 2,439,060-byte negotiated relay batch, saving 39,025 bytes against the 2,478,085-byte stock batch with the same header. That receipt establishes transport size and exact reconstruction. Turn 2652 separately measured 20,544 bytes per prepared verifier key.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2658
+    "decided_in_turn": 2661
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Keep the R6.5 veto open. T2655 recorded 2,041,211 and 2,053,832 ns of daemon CPU for first acceptance of the same 9,730-WU honest control. The council still needs to designate the comparator, measure accepted frozen workloads against it, and obtain physical Linux arm64, Apple M and riscv64 receipts. Per-payment signature timings do not settle that block-level decision.",
+    "verdict_summary": "Retain the R6.5 veto. Turn 2655 replayed one identified 9,730-WU honest control on two fresh stock Core processes, measuring 2,041,211 and 2,053,832 ns of daemon CPU. The council still needs to designate the comparator, link accepted frozen-rule candidates to paired timings, and obtain physical Linux arm64, Apple M and riscv64 receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2660
+    "decided_in_turn": 2661
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
