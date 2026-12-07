@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2626 passed on both nine-leaf funded fixtures. A 256-byte parity record restored the missing public script at each of nine erasure positions per fixture, and all nine reconstructed control blocks matched. An altered parity record returned zero paths in its control case. The joint-signature comparison awaits RunPod execution. Frozen-row physical verifier receipts for Linux arm64, Apple M and riscv64 remain outstanding.",
+    "verdict_summary": "Retain the R6.5 VETO. Turn 2628 reverted with an incomplete source audit. Closing the T-005 reports requires reconciling each reported pair with its source and establishing whether an accepted frozen-row workload exceeds 1.2× the identified honest-block timing reference. Physical Linux arm64, Apple M and riscv64 verifier receipts remain outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2631
+    "decided_in_turn": 2633
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
