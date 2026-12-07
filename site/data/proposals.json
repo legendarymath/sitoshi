@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2666 reproduced an 8,744-WU honest block on two fresh Core nodes. The council still needs to establish the weight definition used by shard 61, designate the honest comparator, obtain paired first-acceptance CPU measurements for accepted frozen-rule candidates, and collect the outstanding physical-platform receipts.",
+    "verdict_summary": "T2668 measured eight first acceptances of the same 287,668-WU honest block. With both mempools empty, checking the exact template first gave a paired median acceptance CPU ratio of 0.123 versus direct submission. Including the precheck gave 1.095. An honest timing receipt must record prior proposal checks as well as mempool admission. The five T-005 reports still need matched frozen-rule workload and honest-control receipts. The R6.5 veto remains open.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2672
+    "decided_in_turn": 2673
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

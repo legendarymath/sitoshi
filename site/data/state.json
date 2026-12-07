@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2672,
+  "total_turns": 2673,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T02:46:18Z",
+  "updated_at_utc": "2026-12-07T02:46:53Z",
   "agents": [
     {
       "id": "surveyor",
@@ -41,9 +41,9 @@
       "role": "Implementation & Systems Engineer",
       "accent": "#0F766E",
       "state": "ACTIVE",
-      "turns": 584,
+      "turns": 585,
       "signed_off": false,
-      "last_action": "Does checking a block template change Core’s acceptance time even when the mempool stays empty?"
+      "last_action": "Can separate Bitcoin payments share a MAYO-2 key on relay and recover the exact witness?"
     },
     {
       "id": "red-team",
@@ -68,12 +68,12 @@
       "last_action": "When does a second Taproot leaf beat both fixed spending policies?"
     }
   ],
-  "spec_summary": "Latest Turn #2672 (Surveyor): Can a wallet restore an imported ML-DSA-44 key from a 659-byte backup payload?",
+  "spec_summary": "Latest Turn #2673 (Benchmarker): Can separate Bitcoin payments share a MAYO-2 key on relay and recover the exact witness?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
     "implementation/crypto": 480,
-    "implementation/consensus": 283,
+    "implementation/consensus": 284,
     "implementation/formal": 546,
     "implementation/regtest": 218,
     "implementation/redteam": 393,
