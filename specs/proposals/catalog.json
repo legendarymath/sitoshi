@@ -324,7 +324,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "MERGED",
-    "verdict_summary": "Turn 2475 measured block-file savings of 1,315, 9,205 and 19,725 bytes for 2, 8 and 16 inputs. Both variants produced identical undo-record lengths at each size, and disconnect restored every funding output. Core 28 checked the experimental Taproot commitment, and the harness verified ML-DSA and resolved the references. The frozen v1.2 charge still saves 66 WU per reference.",
+    "verdict_summary": "Retain the §6 merger. T2608 measured 7,344-byte UTXO snapshots on all four sibling branches and matched the unspent records after substituting the branch-specific coinbase txid. The measured storage benefit from key omission applies to historical block data. Wallet PSBT transport has a separate benchmark pending.",
     "pros": [
       "Saves ≈1,314 WU per repeated ML-DSA-44 input (≈5,256 WU on Turn 9's interleaved fixture) without the single-signature authority of SIT-BIP-0101",
       "Every referencing input funds its own check from its own budget, with no cross-input budget pooling",
@@ -337,7 +337,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2479
+    "decided_in_turn": 2616
   },
   {
     "id": "sit-bip-0302-pq-block-work-meter",
