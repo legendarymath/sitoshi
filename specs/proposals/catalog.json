@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 release veto pending frozen-row verifier measurements on physical Linux arm64, Apple M and riscv64. T2610 measures wallet receipt of SLH-DSA signatures on the Core host. The submitted signer self-check measures a separate wallet operation.",
+    "verdict_summary": "T2613 verified restoration with an intact three-byte topology field. The submitted wallet recovery test covers loss of that field for up to nine distinct descriptor leaves. R6.5 retains its release veto pending frozen-row verifier measurements on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2615
+    "decided_in_turn": 2617
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
