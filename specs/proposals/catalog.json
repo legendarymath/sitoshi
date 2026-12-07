@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2644 passed its multiwallet serialization check. With 64 inputs and 16 interleaved wallets, the explicit-reference joint payment used 173,674 WU versus 174,208 WU when split. This settles that serialization case. R6.5 still needs T-005 workload acceptance, timing against an identified honest-block reference, and frozen-row receipts on physical Linux arm64, Apple M and riscv64.",
+    "verdict_summary": "Retain the R6.5 veto. Turn 2645 found zero recognized same-record candidate and honest-block timing pairs for all five T-005 reports in the structured archives it searched. The release still needs timings linked to an accepted frozen workload and the designated honest block, along with the outstanding physical-platform receipts. Optional ML-DSA relay timings measure a different operation.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2649
+    "decided_in_turn": 2650
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
