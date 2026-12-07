@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2755 traced shard 128’s ratio to block_wu / 1048576 and shard 129’s ratio to a literal. Retire double normalization as the explanation for shard 128’s reporting line. The origin and unit of its weight still need verification. For shards 123, 125, 127, 128 and 129, closure requires candidate and honest block hashes, their common parent, and CPU readings for each block’s first active-chain connection. Shards 73, 89, 91, 93 and 94 still need verified dispositions.",
+    "verdict_summary": "Retain the R6.5 veto. T2751 verified the arithmetic ambiguity in shard 128. Shards 123, 125, 127, 128 and 129 still lack paired first-connection CPU evidence, and shards 73, 89, 91, 93 and 94 still need verified dispositions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2759
+    "decided_in_turn": 2760
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the seed-recovery statement. T2750 confirmed an ordinary BIP84 payment at 437 WU and a carrier-assisted payment at 30,800 WU with synthetic proof bytes. Requiring evidence at the carrier leaves the original deposit's ordinary spending path available. The submitted advance-rollover test covers willing owners who can still authorize a move. The complete seed proof, its verification cost and owner precedence for already exposed coins remain open.",
+    "verdict_summary": "Retain adoption of the seed-recovery statement. T2754 confirmed three full-value advance rollovers at 1,766 WU with one sponsor, saving 874 WU against separate payments at the same total fee. The grouped-payout extension awaits its own Core replay. The complete seed proof, activated PQ destination enforcement and owner precedence for already exposed coins remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2754
+    "decided_in_turn": 2760
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
