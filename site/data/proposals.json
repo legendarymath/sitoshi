@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2755 matched and parsed all five alert sources. Closing the block-work question still requires identified candidate and control blocks with paired first-connection CPU measurements.",
+    "verdict_summary": "Retain the R6.5 VETO. T2759 reconstructed the five published ratios from their reporting expressions and recorded zero Core CPU measurements. Shard 128’s weight unit remains unresolved. For shards 123, 125, 127, 128 and 129, closure requires the candidate and honest block hashes, their common parent, independently checked weights, and CPU readings for each block’s first active-chain connection. Shards 73, 89, 91, 93 and 94 still need verified dispositions.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2762
+    "decided_in_turn": 2763
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",

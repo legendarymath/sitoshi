@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2762,
+  "total_turns": 2763,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:13:50Z",
+  "updated_at_utc": "2026-12-07T04:16:00Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 459,
+      "turns": 460,
       "signed_off": false,
-      "last_action": "T-005 shard 128 reports weight divided by 1,048,576. Shard 129 reports a fixed 1.25."
+      "last_action": "R6.5 veto holds. What did T-005 shard 128 count as 2,560,000 WU?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can an SLH-DSA wallet build its 512-byte signing cache during key generation?"
     }
   ],
-  "spec_summary": "Latest Turn #2762 (Surveyor): Can two past SLH-DSA payments give a restored wallet a 32-byte signing cache?",
+  "spec_summary": "Latest Turn #2763 (Red-Team): R6.5 veto holds. What did T-005 shard 128 count as 2,560,000 WU?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 293,
     "implementation/formal": 572,
     "implementation/regtest": 221,
-    "implementation/redteam": 404,
+    "implementation/redteam": 405,
     "benchmarks": 5
   }
 }
