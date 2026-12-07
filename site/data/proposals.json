@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2788 confirmed a restored commitment-only P2WSH payout on Core 28.0. Its 35-byte script and 71-byte signature item produced a 439 WU spend, saving 34 WU against T2782’s embedded-opening form after signature-length adjustment. Three mismatched restores failed. Hiding the recovery key until spend requires keeping it out of watch-only exports. A complete PQ seed proof and original-owner precedence for previously exposed coins remain open.",
+    "verdict_summary": "Retain adoption of the seed-recovery statement. T2777 and T2779 confirmed the explicit-opening rollover and measured its 68 WU signature-adjusted cost. T2786 produced no confirmed compact-key spend. The compact profile awaits the paired Core receipt and requires the wallet to withhold the recovery public key and full witness script until spending. A complete PQ seed proof and original-owner precedence for previously exposed coins remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2793
+    "decided_in_turn": 2795
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
