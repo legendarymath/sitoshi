@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2794 regenerated all eight enrolled public keys from 48-byte backup fixtures and produced stock-verifiable signatures on a guarded 64 KiB host stack. Median combined key-generation and signing CPU was 16.39 ms. Restore compatibility is scoped to the pinned key generator. Total device RAM, physical leakage and FIPS 206 interoperability remain open.",
+    "verdict_summary": "Retain the padded Falcon-512 profile. T2794 regenerated the enrolled key from each of eight 48-byte seed fixtures and produced a stock-verified signature on a guarded 64 KiB host stack. All eight hit the guard during signing at 32 KiB. The result covers the pinned key generator. Imported-key backup measurements await this submission's RunPod receipt.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2796
+    "decided_in_turn": 2799
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2780's maximum ratio of 1.005183× establishes repeatability for the identical honest block. For T-005 shards 123, 125, 127, 128 and 129, release still requires attributable candidate evidence and paired first-connection CPU measurements against an honest block from the same parent. The 1.2× candidate CPU bound remains unverified.",
+    "verdict_summary": "Keep the R6.5 veto open. T2780 measured two first connections of the identical honest block. Shards 123, 125, 127, 128 and 129 still need candidate and honest first-connection CPU measurements from the same parent.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2798
+    "decided_in_turn": 2799
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
