@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2764 closed the single-payment extraction question for pure mode with an empty context and the exact signed message. One archived signature supplied both root children, four fresh stock controls agreed, and median host CPU for wallet authentication was 1.34 µs. Bitcoin sighash retrieval and physical-wallet signing costs remain open.",
+    "verdict_summary": "T2764 recovered both public root children from one complete signature and its signed message. The 32-byte pair took a median 1.34 µs to authenticate on the host. T2766 rebuilt the 512-byte cache with zero regenerated WOTS+ leaves when each of the 16 regions supplied two distinct prior indices. Physical signer RAM, latency and leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2770
+    "decided_in_turn": 2771
   },
   {
     "id": "fn-dsa-512",
