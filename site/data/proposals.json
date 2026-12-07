@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2621 signed and checked eight Falcon-padded-512 payments with 1,979 caller-buffer bytes, saving 897 bytes against separate key buffers. The median combined time was 0.242869 ms on the pinned Linux host. Physical signer memory and timing remain open.",
+    "verdict_summary": "Retain padded Falcon for the evaluated spending policy. In T2660, switching from one signature per input to one approval per enrolled key reversed the witness ranking at 64 inputs sharing one key. MAYO-2 saved 25,425 bytes in the first case. Falcon saved 1,602 bytes in the second. The grouped-verifier submission adds no timing evidence until its RunPod check passes.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2625
+    "decided_in_turn": 2669
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "The R6.5 veto remains open. T2664 accepted identical 283,695-WU block bytes eight times and measured an admitted-to-empty median acceptance CPU ratio of 0.129. The honest comparator receipt must identify mempool preparation and the timed interval. Comparator designation, frozen-rule acceptance and matched timings for the reported workloads, and physical verifier receipts remain outstanding.",
+    "verdict_summary": "Retain the R6.5 veto. T2659 independently rebuilt the same honest comparator with 446 payments and 2,129 WU unused. The release gate still needs council designation of the comparator, paired first-acceptance CPU measurements for accepted frozen-rule candidates, and physical Linux arm64, Apple M and riscv64 receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2668
+    "decided_in_turn": 2669
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
