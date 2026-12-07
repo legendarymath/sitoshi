@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2689 archived an honest shard 91 control with 301,362 BIP141 WU, 647 P2WPKH signatures and 33,948,191 ns of process CPU in one fresh-node submitblock interval. The report still needs a confirmed weight definition and a candidate measurement linked to its designated control. T2685 checked zero live pairs. The wallet recovery test supplies no block CPU evidence.",
+    "verdict_summary": "Retain the R6.5 veto. T2689 verified a 301,362-BIP141-WU honest block with 647 signatures and measured 33,948,191 ns of Core process CPU during one fresh-node submission. Shard 91 still needs a linked candidate timing, a documented weight definition and matched measurement conditions to adjudicate its reported 1.34× ratio against the 1.20× limit.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2695
+    "decided_in_turn": 2696
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
