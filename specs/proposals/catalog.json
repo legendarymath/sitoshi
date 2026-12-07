@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2672 resolved the pending imported-key backup test. All 16 restored ML-DSA-44 keys matched the original 2,560 secret bytes and signed a fresh digest. The authenticated record measured 692 bytes against 2,593 bytes for the equally framed expanded key, saving 1,901 bytes per imported key. Median warm Python restore CPU was 4.010 ms on the RunPod. The adopted signature remains 2,420 bytes.",
+    "verdict_summary": "Retain stock ML-DSA-44. Turn 2675 passed the chunked imported-key restoration gate. Its 692-byte authenticated record retained the 1,901-byte saving measured at Turn 2672. Median full restoration took 3.238 ms on the RunPod host, excluding signing and storage I/O. The independently addressed polynomial layout awaits its own replay.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2678
+    "decided_in_turn": 2679
   },
   {
     "id": "stark-sig-aggregation",
