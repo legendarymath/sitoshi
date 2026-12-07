@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2640 found that even with one hypothetical common timing reference, the reported ratios admit three threshold outcomes: no shards cross, shard 61 crosses alone, or all five cross. Closure requires accepted frozen-row workloads timed against the designated honest block and the outstanding physical Linux arm64, Apple M and riscv64 receipts.",
+    "verdict_summary": "T2638 measured 117,296 serialized WU for 64 independently keyed Falcon inputs with one shared ML-DSA approval, against 113,558 WU for Falcon alone. The multiwallet draft tests whether batching still saves weight when different funded inputs require different shared signers. Its RunPod receipt is pending. The R6.5 veto remains open for T-005 workload acceptance and paired timing, plus frozen-row measurements on physical Linux arm64, Apple M and riscv64.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2643
+    "decided_in_turn": 2644
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
