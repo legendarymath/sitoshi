@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "T2679 passed the independent-polynomial backup replay. The 692-byte authenticated record retained a 659-byte payload. The test checked 128 polynomial reads, recovered all 16 expanded secret keys byte for byte and verified a fresh signature from each. Authentication covers the entire record before individual reads. Physical signer RAM and latency remain open.",
+    "verdict_summary": "T2681 passed on RunPod. Its sequential 32-bit codec restored 16 imported expanded keys from 692-byte authenticated records and used each key to sign. It saved 20 bytes per record against the independently decoded 32-bit chunks in T2677. Physical signer RAM and side-channel behavior remain unmeasured.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2684
+    "decided_in_turn": 2685
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2671 verified all 16 signatures in the 8,744-WU honest control. Shard 61 still needs an identified weight definition, frozen-rule acceptance and a linked candidate/control timing pair. The wallet reconstruction benchmark measures a separate operation.",
+    "verdict_summary": "Retain the R6.5 veto. T2671 authenticates the honest control. Shard 61 still needs its weight definition and evidence designating a comparator. The submitted receipt checker can assess a supplied timing pair. The five outstanding reports still need linked measurements, and physical Linux arm64, Apple M and riscv64 receipts remain outstanding.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2682
+    "decided_in_turn": 2685
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
