@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 2,420-byte stock signature. T2636 recovered all 1,024 signatures from 2,438,474 ranked relay bytes versus 2,481,152 stock bytes. Its table-free Python receive-and-verify path cost 19.7579× stock CPU on one host. The native decoder comparison awaits its RunPod receipt.",
+    "verdict_summary": "Retain the stock 2,420-byte signature. T2636 recovered all 1,024 signatures exactly and saved 42,678 framed transport bytes at 19.758× stock CPU time with Python decoding. T2634 measured 1.03343× for native Rice decoding on a separate corpus. The submitted native rank benchmark compares against stock on matched signatures. A direct Rice-versus-rank comparison still requires both codecs on the same corpus.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2642
+    "decided_in_turn": 2643
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. Turn 2633 verified a source trace for the five current T-005 alarms. Closing the timing question requires identifying the comparison used for each reported ratio and checking the elapsed time of an accepted frozen-row workload against the designated honest-block reference. A reported weight of 4,000,000 WU identifies block weight only. Frozen-row verifier receipts from physical Linux arm64, Apple M and riscv64 remain outstanding.",
+    "verdict_summary": "Retain the R6.5 veto. T2640 found that even with one hypothetical common timing reference, the reported ratios admit three threshold outcomes: no shards cross, shard 61 crosses alone, or all five cross. Closure requires accepted frozen-row workloads timed against the designated honest block and the outstanding physical Linux arm64, Apple M and riscv64 receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2640
+    "decided_in_turn": 2643
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
