@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the seed-recovery statement. T2740 verified the cleartext masked-response relation on 1, 3 and 16 inputs with 195 B of public fields. The extension remains experimental. This submission tests the cost of its scalar arithmetic under public coefficient specialization. A compiled seed-to-UTXO proof, serialized size, independent verifier timing and adaptive soundness analysis remain open.",
+    "verdict_summary": "Adoption covers the recovery statement. T2743 verified shared quotient-and-carry records of 157, 157, 157 and 158 bytes for 1, 16, 64 and 256 spending keys plus two parents. These are private arithmetic records. The masked-response extension still needs a serialized seed-to-payment proof, independent verifier timing and adaptive security analysis.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2745
+    "decided_in_turn": 2746
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
