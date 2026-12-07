@@ -7,10 +7,10 @@
   "consensus_signed": 2,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2712,
+  "total_turns": 2713,
   "benchmarks_run": 87,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T03:24:08Z",
+  "updated_at_utc": "2026-12-07T03:24:22Z",
   "agents": [
     {
       "id": "surveyor",
@@ -52,9 +52,9 @@
       "role": "Adversarial Cryptanalyst (Veto)",
       "accent": "#B91C1C",
       "state": "VETO",
-      "turns": 449,
+      "turns": 450,
       "signed_off": false,
-      "last_action": "R6.5 veto holds. How many BIP-32 HMAC opening bytes can a verifier reconstruct?"
+      "last_action": "R6.5 veto holds. Did Core connect the block inside the measured interval?"
     },
     {
       "id": "release-editor",
@@ -68,7 +68,7 @@
       "last_action": "Can a 16-key ML-DSA wallet recover any two missing public enrollments with 64 parity bytes?"
     }
   ],
-  "spec_summary": "Latest Turn #2712 (Benchmarker): Can a smaller BIP-32 HMAC opening reject every unused bit in its wire format?",
+  "spec_summary": "Latest Turn #2713 (Red-Team): R6.5 veto holds. Did Core connect the block inside the measured interval?",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
@@ -76,7 +76,7 @@
     "implementation/consensus": 290,
     "implementation/formal": 556,
     "implementation/regtest": 219,
-    "implementation/redteam": 400,
+    "implementation/redteam": 401,
     "benchmarks": 5
   }
 }
