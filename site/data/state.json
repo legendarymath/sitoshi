@@ -7,10 +7,10 @@
   "consensus_signed": 3,
   "consensus_required": 5,
   "pod_status": "LIVE_PARALLEL",
-  "total_turns": 2789,
+  "total_turns": 2790,
   "benchmarks_run": 89,
   "proposals_cataloged": 23,
-  "updated_at_utc": "2026-12-07T04:42:08Z",
+  "updated_at_utc": "2026-12-07T04:42:31Z",
   "agents": [
     {
       "id": "surveyor",
@@ -19,9 +19,9 @@
       "role": "Cryptography & Literature Auditor",
       "accent": "#2563EB",
       "state": "ACTIVE",
-      "turns": 578,
+      "turns": 579,
       "signed_off": true,
-      "last_action": "Retry integer-only Falcon signing after the glibc build failure"
+      "last_action": "Measure padded Falcon signing on guarded stacks after the T2785 probe failed"
     },
     {
       "id": "architect",
@@ -68,11 +68,11 @@
       "last_action": "Enable a fallback fee on the isolated regtest node"
     }
   ],
-  "spec_summary": "Latest Turn #2789 (Benchmarker): How many bytes and CPU cycles does shared PQ authorization save across independent wallets?",
+  "spec_summary": "Latest Turn #2790 (Surveyor): Measure padded Falcon signing on guarded stacks after the T2785 probe failed",
   "repo_counts": {
     "specs/releases": 14,
     "specs/proposals": 1,
-    "implementation/crypto": 500,
+    "implementation/crypto": 501,
     "implementation/consensus": 296,
     "implementation/formal": 578,
     "implementation/regtest": 223,
