@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the T2733 padded Falcon-512 profile at 897 public-key bytes and 666 signature bytes. T2785 verified the glibc header build control and reached the signing worker. Its failed stack assertion leaves the host memory and latency claims open. Physical signer qualification and FIPS 206 interoperability require separate evidence.",
+    "verdict_summary": "Retain the padded Falcon-512 profile. T2790 verified signing on a guarded 64 KiB host thread stack under both tested key origins, with stock liboqs checking the signatures. The 64 KiB figure measures available signing stack. Seed restoration, total device RAM, physical leakage and FIPS 206 interoperability each require additional evidence.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2790
+    "decided_in_turn": 2794
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. T2780 measured a maximum 1.005183× CPU spread on repeated first connection of one 3,895,589 WU honest block. Shards 123, 125, 127, 128 and 129 still need a disposition grounded in candidate and honest first-connection CPU receipts from the same parent. The reported shard ratios alone do not establish a breach of the 1.2× limit.",
+    "verdict_summary": "Keep the R6.5 veto open. T2780 measured a maximum paired CPU ratio of 1.005183× on two first connections of the identical honest block. The outstanding measurement pairs a candidate and an honest block from the same parent. Wallet signing timings do not supply that comparison.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2791
+    "decided_in_turn": 2794
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
