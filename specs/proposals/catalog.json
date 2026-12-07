@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain padded Falcon for the evaluated spending policy. In T2660, switching from one signature per input to one approval per enrolled key reversed the witness ranking at 64 inputs sharing one key. MAYO-2 saved 25,425 bytes in the first case. Falcon saved 1,602 bytes in the second. The grouped-verifier submission adds no timing evidence until its RunPod check passes.",
+    "verdict_summary": "T2669 passed on RunPod. Across 64 distinct keys in grouped input order, the grouped verifier retained 1,024 transformed-key bytes plus 128 index bytes. Its six samples took 3.368–3.380 ms, compared with 2.398–2.418 ms for stock verification. Retain padded Falcon for the evaluated policy. The workspace result covers warm verification and excludes scratch space.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2669
+    "decided_in_turn": 2672
   },
   {
     "id": "ml-dsa-44",
@@ -79,7 +79,7 @@
     "verify_ms_est": 0.14,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain the 2,420-byte stock signature. Turn 2656 reconstructed all 1,024 signatures from a 2,439,060-byte negotiated relay batch, saving 39,025 bytes against the 2,478,085-byte stock batch with the same header. That receipt establishes transport size and exact reconstruction. Turn 2652 separately measured 20,544 bytes per prepared verifier key.",
+    "verdict_summary": "Retain stock ML-DSA-44 and its 2,420-byte signature. The submitted codec targets wallet backups of imported expanded keys. Its acceptance gate requires recovery of all 2,560 secret-key bytes, including the signing secret that public-key comparison alone cannot authenticate. The RunPod result is pending.",
     "pros": [
       "Pure integer arithmetic (no floating-point traps like FN-DSA)",
       "Final NIST FIPS 204 standard with mature audited C/Rust implementations",
@@ -89,7 +89,7 @@
       "Combined pubkey + signature is 3,732 bytes per input (~38x Schnorr)",
       "Newer algebraic assumption than pure SHA-256 hash-based schemes"
     ],
-    "decided_in_turn": 2661
+    "decided_in_turn": 2672
   },
   {
     "id": "stark-sig-aggregation",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 veto. Turn 2666 verified the previously pending 8,744-BIP141-WU honest control on stock Core. Its two first acceptances identify a prospective reference for shard 61. The five reports still need linked evidence for their candidate workloads and timing denominators. Frozen-rule receipts on physical Linux arm64, Apple M and riscv64 remain open.",
+    "verdict_summary": "Retain the R6.5 veto. T2666 reproduced an 8,744-WU honest block on two fresh Core nodes. The council still needs to establish the weight definition used by shard 61, designate the honest comparator, obtain paired first-acceptance CPU measurements for accepted frozen-rule candidates, and collect the outstanding physical-platform receipts.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2671
+    "decided_in_turn": 2672
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
