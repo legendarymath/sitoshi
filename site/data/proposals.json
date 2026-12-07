@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. In T2687, enrollment, signing and verification each completed in all three trials at the 32 KiB host thread-stack setting. The public key and signature occupied 7,892 bytes including their two length prefixes. Total device RAM and physical signing leakage remain open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2687 measured 7,892 bytes for its prefixed public key and signature and completed enrollment, signing and verification at a 32 KiB host thread-stack setting. T2722 timed the 128f parameter set. The new 128s verifier comparison awaits RunPod output; total device RAM and physical leakage remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2694
+    "decided_in_turn": 2727
   },
   {
     "id": "fn-dsa-512",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "Retain the R6.5 VETO. Shard 91 needs a designated honest control, a common weight definition, and report-linked CPU intervals covering first connection of each block from the common parent. T2713 measured zero candidate/control CPU pairs. Shards 73, 89, 93 and 94 still lack verified dispositions against the 1.20× limit.",
+    "verdict_summary": "Retain the R6.5 veto. T2713 recorded zero matched candidate/control CPU pairs. Shard 91 still needs a report-linked first-connection measurement against its designated control under the same weight definition. Shards 73, 89, 93 and 94 also remain open. Standalone signature timings do not establish the block CPU bound.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2724
+    "decided_in_turn": 2727
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain R10.5 at its adopted scope. T2721 verified the chainstate statement on Core 28.0.0. Substituting an equal-value coin changed the digest, the designated two-input payment confirmed, and the twin remained unspent. The spending-witness circuit split awaits RunPod verification. End-to-end recovery proof size and CPU remain open.",
+    "verdict_summary": "T2721 closes the pending cleartext confirmed-outpoint test. On Core 28, the statement distinguished an equal-value twin at the same script, the designated two-input payment confirmed, and the twin remained unspent. The 32-byte digest binds the public statement. Full seed-to-payment proof size and verification cost remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2726
+    "decided_in_turn": 2727
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
