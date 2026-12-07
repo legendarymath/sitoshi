@@ -33,7 +33,7 @@
     "verify_ms_est": 1.15,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2687 measured 7,892 bytes for its prefixed public key and signature and completed enrollment, signing and verification at a 32 KiB host thread-stack setting. T2722 timed the 128f parameter set. The new 128s verifier comparison awaits RunPod output; total device RAM and physical leakage remain open.",
+    "verdict_summary": "Retain SHA2-128s for stateless recovery. T2727 verified 16 independently keyed payments on one warm CPU. Median verification took 1.797 ms with the padded-block kernel, 2.163 ms with the matched incremental kernel and 6.993 ms with stock liboqs. The padded kernel beat the incremental kernel in all six paired runs. Block connection and physical signer measurements remain open.",
     "pros": [
       "Zero lattice, code, or algebraic assumptions — relies strictly on SHA-256",
       "Stateless (no catastrophic one-time state-reuse footgun for hardware wallets)",
@@ -43,7 +43,7 @@
       "7,856-byte signatures severely constrain block throughput",
       "Slow signing (~200–400 ms on embedded hardware wallets)"
     ],
-    "decided_in_turn": 2727
+    "decided_in_turn": 2732
   },
   {
     "id": "fn-dsa-512",
@@ -504,7 +504,7 @@
     "verify_ms_est": 500.0,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Retain adoption of the recovery statement. T2726 confirmed a three-input payment and verified the split between Core's P2WPKH checks and private equality against the two distinct spending keys. The weighted equality annex awaits native replay, full proof compilation and adaptive security analysis. T2709 measured 4,627,476 bytes for the master-commitment proof alone.",
+    "verdict_summary": "Retain R10.5. T2726 confirmed a three-input BIP84 payment using two distinct witness keys and zero additional key payload bytes. T2729 verified that the 4,627,476-byte master-commitment proof occupies 4,627,481 WU as one witness item, already 627,481 WU above the block ceiling. Full seed-to-UTXO proof size and verifier CPU remain open.",
     "pros": [
       "No elliptic-curve or non-native field arithmetic inside the proof; only SHA-512 compressions and r modular additions",
       "Binds the seed to the spent output, including Taproot script roots; reduces to the minimum of 2 secret compressions at r=0",
@@ -519,7 +519,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2731
+    "decided_in_turn": 2732
   },
   {
     "id": "sit-bip-0304-falcon-evaluation-committed-key",
