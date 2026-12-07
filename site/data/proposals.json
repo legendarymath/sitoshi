@@ -56,7 +56,7 @@
     "verify_ms_est": 0.08,
     "soft_fork": true,
     "status": "ADOPTED",
-    "verdict_summary": "Turn 2551 verified a 1,105-byte backup plus a 32-byte trusted enrollment digest. All 16 fresh enrollments restored the exact signing key and produced a valid payment signature. Verification rejected all 16 changed payment digests, and restoration rejected all 32 tested backup edits.",
+    "verdict_summary": "Turn 2555 restored 16/16 enrolled Falcon signing keys exactly with a 1,066-byte backup including the trusted enrollment digest. The compact form applies through squared norm 16,822, with a 1,313-byte intact-key fallback. All 16 payment signatures verified, all 16 changed digests failed verification, and restoration rejected all 64 tested backup edits.",
     "pros": [
       "Most compact standardized PQC signature (~666 B; ~10x smaller than SLH-DSA-128s)",
       "Very fast verification (~0.08 ms) minimizes IBD & node CPU DoS risk",
@@ -66,7 +66,7 @@
       "Requires constant-time IEEE-754 double-precision floating point during signing",
       "Harder to audit on constrained air-gapped hardware signers than ML-DSA or SLH-DSA"
     ],
-    "decided_in_turn": 2555
+    "decided_in_turn": 2562
   },
   {
     "id": "ml-dsa-44",
@@ -216,7 +216,7 @@
     "verify_ms_est": 0.018,
     "soft_fork": true,
     "status": "UNDER_REVIEW",
-    "verdict_summary": "T2557 passed all 21 H1 checks on RunPod. The two Falcon acceptance rules agreed on all 341 vectors, and the pricing check covered 1,630 WU with a failing control at 1,629 WU. Retain the 1,817 WU FE-1 row. The R6.5 veto remains open pending physical CPU reports.",
+    "verdict_summary": "Turn 2553 passed 18/18 checks. On the Core host, the length check plus stock padded verification gave a Falcon charge of 1,630 WU. Turn 2550’s 1,728 WU figure applies to the explicit byte-window guard. FE-1 retained 1,817 WU. The R6.5 veto remains open pending physical arm64, Apple Silicon and riscv64 reports.",
     "pros": [
       "No general relaxation of the 520 B limit: large items cannot reach OP_CAT-style or hashing opcodes",
       "Validation cost per block scales with paid witness bytes, so the witness discount can stay unchanged",
@@ -231,7 +231,7 @@
     ],
     "origin": "SITOSHI_ORIGINAL",
     "proposed_by": "Architect",
-    "decided_in_turn": 2561
+    "decided_in_turn": 2562
   },
   {
     "id": "sit-bip-0101-salted-mldsa-sweep",
